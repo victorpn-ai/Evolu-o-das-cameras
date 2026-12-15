@@ -1,0 +1,80 @@
+
+/* ===== V14: preços por mercado, aba Lista, Busca ideal ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vb{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;line-height:1;padding:3px 8px;border-radius:99px;border:1px solid transparent;white-space:nowrap;vertical-align:middle}
+.vb.ok{color:#0f6b3a;background:#dcf5e6;border-color:#a9e2c0}
+.vb.es{color:#7a5200;background:#fff2d1;border-color:#f1d68e}
+@media(prefers-color-scheme:dark){html:not([data-theme=light]) .vb.ok{color:#7ee2a8;background:#0f2e1f;border-color:#1d5b3b}html:not([data-theme=light]) .vb.es{color:#f3cc72;background:#33270b;border-color:#6b5316}}
+html[data-theme=dark] .vb.ok{color:#7ee2a8;background:#0f2e1f;border-color:#1d5b3b}html[data-theme=dark] .vb.es{color:#f3cc72;background:#33270b;border-color:#6b5316}
+.pm{display:flex;flex-direction:column;gap:6px;margin:2px 0 6px}
+.pr{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}.pr>b{min-width:52px;font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em}
+.pr small a{color:inherit}
+.pxm h3{font:700 15px "Space Grotesk",sans-serif;margin:16px 0 6px}.pxm ul{padding-left:18px;margin:4px 0}.pxm li{margin:3px 0}
+.pxt{border-collapse:collapse;width:100%;font-size:13px}.pxt th,.pxt td{border-bottom:1px solid var(--bd);padding:6px 8px;text-align:left}
+.pxa{display:flex;flex-direction:column;gap:4px;margin-top:8px;max-height:280px;overflow:auto}
+.srd{margin-top:8px}.srd summary{cursor:pointer;font-size:13px;color:var(--ac);min-height:32px;display:flex;align-items:center}
+.sgl{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);min-width:56px;align-self:center}
+/* lista */
+.lw{max-width:1500px}
+.lbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:10px 0}
+.lbar .lq{flex:1 1 240px}
+.lbar .srch input{width:100%}
+.fl2{display:flex;flex-direction:column;gap:3px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.fl2 select{min-width:140px}
+.lfp{display:flex;flex-direction:column;gap:12px;background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:10px}
+.yr{display:flex;gap:8px;align-items:center}.yr .in{width:96px}
+.ltw{overflow:auto;border:1px solid var(--bd);border-radius:14px;background:var(--cd)}
+table.lt{border-collapse:collapse;width:100%;font-size:13px;min-width:980px}
+table.lt th,table.lt td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
+table.lt thead th{position:sticky;top:0;background:var(--cd);z-index:2;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);white-space:nowrap;padding:0}
+table.lt tbody th{font-weight:600}
+table.lt tbody tr:hover{background:color-mix(in srgb,var(--ac) 5%,transparent)}
+.sbt{font:inherit;font-size:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;background:none;border:0;cursor:pointer;display:inline-flex;gap:6px;align-items:center;padding:10px;min-height:40px;width:100%;text-align:left}
+.sbt:hover{color:var(--fg)}
+th[aria-sort=ascending] .sbt,th[aria-sort=descending] .sbt{color:var(--fg)}
+.sbt .ar{font-size:10px;opacity:.8}
+.nu{white-space:nowrap}.ct{text-align:center}
+.dt{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:6px}
+.gh th{background:color-mix(in srgb,var(--ac) 6%,var(--cd));font-size:13px;color:var(--fg)}
+.ac2{white-space:nowrap}
+.ib{font:inherit;font-size:15px;line-height:1;min-width:32px;min-height:32px;border:1px solid var(--bd);background:transparent;color:var(--fg);border-radius:8px;cursor:pointer}
+.ib.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.em2{text-align:center;padding:40px 16px;border:1px dashed var(--bd);border-radius:14px}
+/* busca ideal */
+.h3{font:700 16px "Space Grotesk",sans-serif;margin:22px 0 4px}
+.ck{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.35;cursor:pointer;min-height:28px}
+.ck input{margin-top:2px;accent-color:var(--ac)}
+.wg{display:grid;gap:8px 24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:8px 0}
+.wr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.wr label{font-size:13px}.wr output{font-size:12px;color:var(--mu);min-width:78px;text-align:right}
+.wr input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--ac)}
+.rc .sc{position:absolute;top:12px;right:14px;font:700 12px "Space Grotesk",sans-serif;background:var(--bg);border:1px solid var(--bd);border-radius:99px;padding:3px 10px}
+.rc{position:relative}
+.bars{display:flex;flex-direction:column;gap:4px;margin:4px 0}
+.br2{display:grid;grid-template-columns:130px 1fr;gap:8px;align-items:center;font-size:12px;color:var(--mu)}
+.b2{display:block;height:6px;background:var(--bd);border-radius:99px;overflow:hidden}.b2 i{display:block;height:100%;background:var(--b,var(--ac));border-radius:99px}
+.rc .wk{color:#9a3412;list-style:none;margin-left:-18px}
+.pr1{font-size:13px}
+.how{margin-top:16px;font-size:13px}.how summary{cursor:pointer;color:var(--ac);min-height:32px;display:flex;align-items:center}
+/* telas pequenas: a tabela vira cartões */
+@media(max-width:760px){
+.ltw{border:0;background:none;overflow:visible}
+table.lt{min-width:0;display:block}table.lt thead{display:none}table.lt tbody{display:block}
+table.lt tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+table.lt tr.gh{display:block;padding:0;border:0;background:none}table.lt tr.gh th{display:block;border-radius:10px;padding:8px 10px}
+table.lt th,table.lt td{display:block;border:0;padding:2px 0}
+table.lt tbody th[scope=row]{grid-column:1/-1;font-size:15px}
+table.lt td::before{content:attr(data-l);display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+table.lt td.ac2{grid-column:1/-1;display:flex;gap:8px;padding-top:6px}table.lt td.ac2::before{display:none}
+table.lt td.ct{text-align:left}
+.br2{grid-template-columns:110px 1fr}
+.lbar .fl2{flex:1 1 140px}
+}
+@media(pointer:coarse){.ib{min-width:44px;min-height:44px}.sbt{min-height:44px}.ck{min-height:44px;align-items:center}.srd summary,.how summary{min-height:44px}}
+/* corrige: no celular a animação de entrada do cabeçalho deslocava o menu fixo para o topo por ~1 s */
+@media(max-width:600px){#app header,#app header .tabs{animation:none!important}}
+/* cabeçalho em uma linha com 7 abas */
+#app .tab{padding:6px 10px}
+@media(max-width:1380px){#app .stat{display:none}}
+/* toque: caixas de marcar e botões de texto com área de toque maior */
+@media(pointer:coarse){#buy .ck,#lst .ck,#lst label.ck{min-height:44px;display:flex;align-items:center;gap:8px}#buy .ck input,#lst .ck input{width:24px;height:24px;flex:none}#buy .lk,#lst .lk{min-height:44px;min-width:44px;padding:10px 6px}}
