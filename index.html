@@ -484,13 +484,13 @@ html[data-theme=dark] :is(#lens,#mc){--ln-body:#5a6473;--ln-metal:#cbd1d9;--ln-o
 #lens .ln-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:4px 0 14px}
 #lens .ln-search{flex:1 1 100%;min-width:0}
 #lens .ln-search input.in{height:46px;font-size:15px;border-radius:12px;background:var(--cd)}
-#lens .ln-sel{display:flex;flex-direction:column;gap:4px;font:600 11px var(--fb);letter-spacing:.07em;text-transform:uppercase;color:var(--mu);flex:1 1 140px;min-width:0}
-#lens .ln-sel select.sl{width:100%;min-height:44px;text-transform:none;letter-spacing:0;font-weight:500;background:var(--cd)}
+:is(#lens,#mc) .ln-sel{display:flex;flex-direction:column;gap:4px;font:600 11px var(--fb);letter-spacing:.07em;text-transform:uppercase;color:var(--mu);flex:1 1 140px;min-width:0}
+:is(#lens,#mc) .ln-sel select.sl{width:100%;min-height:44px;text-transform:none;letter-spacing:0;font-weight:500;background:var(--cd)}
 #lens .ln-ib{min-width:44px;min-height:44px;padding:0 10px}
 #lens .ln-ft2{min-height:44px;gap:8px}
 #lens .ln-ft2 b,#lens .ln-fn{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--brass);color:var(--bg);font:700 11px var(--fb)}
 #lens .ln-ft2 b[hidden],#lens .ln-fn[hidden]{display:none}
-@media(min-width:760px){#lens .ln-search{flex:1 1 360px}#lens .ln-sel{flex:0 0 auto}#lens .ln-sel select.sl{width:auto;min-width:11rem}}
+@media(min-width:760px){#lens .ln-search{flex:1 1 360px}:is(#lens,#mc) .ln-sel{flex:0 0 auto}:is(#lens,#mc) .ln-sel select.sl{width:auto;min-width:11rem}}
 #lens .ln-lay{display:block}
 #lens .ln-fp{display:none;min-width:0;margin:0 0 16px;padding:14px;border:1px solid var(--bd);border-radius:16px;background:var(--cd)}
 #lens .ln-cat.fo .ln-fp{display:block}
@@ -547,10 +547,10 @@ html[data-theme=dark] :is(#lens,#mc){--ln-body:#5a6473;--ln-metal:#cbd1d9;--ln-o
 #lens .ln-li{min-width:0}
 #lens .ln-card{position:relative;display:flex;flex-direction:column;height:100%;background:var(--cd);border:1px solid var(--bd);border-radius:16px;overflow:hidden;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s,border-color .2s}
 #lens .ln-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--bc) 60%,var(--bd))}
-#lens .ln-art{position:relative;height:124px;padding:10px 14px;background:radial-gradient(120% 130% at 50% 0,color-mix(in srgb,var(--bc) 15%,var(--cd)),color-mix(in srgb,var(--bc) 5%,var(--cd)));border-bottom:1px solid var(--bd)}
-#lens .ln-art .ln-svg{width:100%;height:100%}
-#lens .ln-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:6px}
-#lens .ln-art.ph .ln-svg{visibility:hidden}
+:is(#lens,#mc) .ln-art{position:relative;height:124px;padding:10px 14px;background:radial-gradient(120% 130% at 50% 0,color-mix(in srgb,var(--bc) 15%,var(--cd)),color-mix(in srgb,var(--bc) 5%,var(--cd)));border-bottom:1px solid var(--bd)}
+:is(#lens,#mc) .ln-art .ln-svg{width:100%;height:100%}
+:is(#lens,#mc) .ln-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:6px}
+:is(#lens,#mc) .ln-art.ph .ln-svg{visibility:hidden}
 :is(#lens,#mc) .ln-svg{display:block;color:#0a0d11;overflow:visible}
 :is(#lens,#mc) .ln-svg :is(path,rect,ellipse,circle){stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 /* partes da ilustração (prefixo lz- para não colidir com as classes do mapa) */
@@ -565,26 +565,26 @@ html[data-theme=dark] :is(#lens,#mc){--ln-body:#5a6473;--ln-metal:#cbd1d9;--ln-o
 :is(#lens,#mc) .ln-svg .lz-s{fill:url(#ln-gs)}
 :is(#lens,#mc) .ln-svg .lz-r{fill:none;stroke:#fff;stroke-opacity:.3}
 #lens .ln-bd{display:flex;flex-direction:column;gap:8px;flex:1;padding:12px 14px 14px}
-#lens .ln-k{display:flex;justify-content:space-between;gap:8px;margin:0;font:600 11px var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
-#lens .ln-nm{display:flex;align-items:baseline;gap:12px;margin:0}
-#lens .ln-f{font:600 36px/1 var(--fd);letter-spacing:-.025em}
-#lens .ln-f small{margin-left:4px;font:500 13px var(--fb);letter-spacing:0;color:var(--mu)}
-#lens .ln-a{font:600 20px/1 var(--fg2);color:var(--brass)}
+:is(#lens,#mc) .ln-k{display:flex;justify-content:space-between;gap:8px;margin:0;font:600 11px var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+:is(#lens,#mc) .ln-nm{display:flex;align-items:baseline;gap:12px;margin:0}
+:is(#lens,#mc) .ln-f{font:600 36px/1 var(--fd);letter-spacing:-.025em}
+:is(#lens,#mc) .ln-f small{margin-left:4px;font:500 13px var(--fb);letter-spacing:0;color:var(--mu)}
+:is(#lens,#mc) .ln-a{font:600 20px/1 var(--fg2);color:var(--brass)}
 #lens .ln-n{margin:0;font:600 15px/1.3 var(--fb);overflow-wrap:anywhere}
 #lens .ln-open{display:inline;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
 #lens .ln-open::after{content:"";position:absolute;inset:0;border-radius:16px}
 #lens .ln-open:focus-visible{outline:none}
 #lens .ln-open:focus-visible::after{outline:3px solid var(--brass);outline-offset:-3px}
-#lens .ln-pl,#lens .ln-us{display:flex;flex-wrap:wrap;gap:5px;margin:0}
-#lens .ln-pl span{padding:3px 8px;font:600 11.5px var(--fb);border-radius:6px;background:color-mix(in srgb,var(--bc) 11%,var(--cd));border:1px solid color-mix(in srgb,var(--bc) 30%,var(--bd))}
-#lens .ln-us span{font:500 12px var(--fb);color:var(--mu)}
-#lens .ln-us span+span::before{content:"·";margin:0 6px}
+:is(#lens,#mc) :is(.ln-pl,.ln-us){display:flex;flex-wrap:wrap;gap:5px;margin:0}
+:is(#lens,#mc) .ln-pl span{padding:3px 8px;font:600 11.5px var(--fb);border-radius:6px;background:color-mix(in srgb,var(--bc) 11%,var(--cd));border:1px solid color-mix(in srgb,var(--bc) 30%,var(--bd))}
+:is(#lens,#mc) .ln-us span{font:500 12px var(--fb);color:var(--mu)}
+:is(#lens,#mc) .ln-us span+span::before{content:"·";margin:0 6px}
 #lens .ln-mt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:2px 0 0;padding-top:9px;border-top:1px dashed var(--bd)}
 #lens .ln-mt dt{font:600 10px var(--fb);letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
 #lens .ln-mt dd{margin:2px 0 0;font:600 13px var(--fg2)}
 #lens .ln-pr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:auto 0 0;padding-top:4px}
-#lens .ln-pv{font:600 15px var(--fg2)}
-#lens .ln-no{font:500 13px var(--fb);color:var(--mu)}
+:is(#lens,#mc) .ln-pv{font:600 15px var(--fg2)}
+:is(#lens,#mc) .ln-no{font:500 13px var(--fb);color:var(--mu)}
 :is(#lens,#mc) .ln-fit{margin:0;padding:6px 10px;font:600 12px/1.35 var(--fb);border-radius:8px}
 :is(#lens,#mc) .ln-fit.ok{background:var(--ln-ok-bg);color:var(--ln-ok)}
 :is(#lens,#mc) .ln-fit.mid{background:var(--ln-mid-bg);color:var(--ln-mid)}
@@ -593,9 +593,9 @@ html[data-theme=dark] :is(#lens,#mc){--ln-body:#5a6473;--ln-metal:#cbd1d9;--ln-o
  #lens .ln-root{padding:0 12px 56px}
  #lens .ln-grid{grid-template-columns:1fr;gap:12px}
  #lens .ln-card{flex-direction:row}
- #lens .ln-art{flex:0 0 108px;height:auto;padding:8px;display:grid;align-items:center;border-bottom:0;border-right:1px solid var(--bd)}
- #lens .ln-art .ln-svg{height:auto}
- #lens .ln-f{font-size:30px}
+ :is(#lens,#mc) .ln-art{flex:0 0 108px;height:auto;padding:8px;display:grid;align-items:center;border-bottom:0;border-right:1px solid var(--bd)}
+ :is(#lens,#mc) .ln-art .ln-svg{height:auto}
+ :is(#lens,#mc) .ln-f{font-size:30px}
  #lens .ln-bd{padding:10px 12px 12px;min-width:0}
 }
 @media(prefers-reduced-motion:reduce){#lens .ln-card,#lens .ln-sk,#lens .ln-sk::after,#lens .ln-chip,#lens .ln-tab{transition:none}#lens .ln-card:hover{transform:none}}
@@ -603,6 +603,78 @@ html[data-theme=dark] :is(#lens,#mc){--ln-body:#5a6473;--ln-metal:#cbd1d9;--ln-o
 /* encaixes e adaptadores (a ferramenta antiga, dentro da subaba) */
 #lens .ln-enc .gw{max-width:none;padding:0 0 24px;margin:0;animation:none}
 #lens .ln-enc .gw h2{font:600 clamp(22px,2.6vw,28px)/1.15 var(--fd);margin:8px 0 8px}
+
+/* ficha da lente (janela) */
+#mc:has(.ln-det){max-width:1040px;padding:0}
+#mc:has(.ln-det)>.mh{position:sticky;top:0;z-index:5;margin:0;padding:12px 18px;background:var(--cd);border-bottom:1px solid var(--bd)}
+#mc:has(.ln-det)>.mh b{padding-right:12px;font:600 clamp(16px,2.2vw,24px)/1.2 var(--fd);overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#mc:has(.ln-det)>.mh .btn{min-height:44px;flex:none}
+#mc .ln-det{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding:18px 18px 26px}
+@media(min-width:820px){#mc .ln-det{grid-template-columns:minmax(250px,300px) minmax(0,1fr);gap:34px}#mc .ln-dl{position:sticky;top:86px;align-self:start}}
+#mc .ln-dl{display:flex;flex-direction:column;gap:10px;min-width:0}
+#mc .ln-art-l{height:auto;aspect-ratio:16/10;padding:14px;border:1px solid var(--bd);border-radius:14px;border-bottom:1px solid var(--bd);overflow:hidden}
+#mc .ln-art-l .ln-svg{width:100%;height:100%}
+#mc .ln-pc{margin:-4px 0 0;font-size:11.5px;color:var(--mu)}
+#mc .ln-pc[hidden]{display:none}
+#mc .ln-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:4px}
+#mc .ln-act .btn{min-height:44px;gap:8px}
+#mc .ln-cp{font-size:13px;color:var(--mu)}
+#mc .ln-cp input{margin-top:6px}
+#mc .ln-dr{min-width:0;display:flex;flex-direction:column;gap:22px}
+#mc .ln-lead{margin:0;max-width:68ch;font:400 17px/1.6 var(--fb)}
+#mc .ln-sc h3,#mc .ln-tip h3{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 9px;font:600 12.5px var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+#mc .ln-sc p,#mc .ln-tip p{margin:0 0 8px;max-width:68ch;line-height:1.6;font-size:15px}
+#mc .ln-sc p.sub{font-size:13px;color:var(--mu)}
+#mc .ln-ed{font:600 10.5px var(--fb);letter-spacing:.04em;text-transform:none;padding:2px 8px;border:1px dashed var(--brass);color:var(--brass);border-radius:99px}
+#mc .ln-p3s{display:grid;gap:6px;margin-bottom:8px}
+#mc .ln-p3{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:9px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg)}
+#mc .ln-p3>b{font:600 13px var(--fb)}
+#mc .ln-p3 .ln-ph{grid-column:2/-1;line-height:1.45}
+#mc .ln-p3 .ln-ph small{font-size:12px}
+@media(max-width:520px){#mc .ln-p3{grid-template-columns:minmax(0,1fr) auto}#mc .ln-p3>b{grid-column:1/-1}#mc .ln-p3 .ln-ph{grid-column:1/-1}}
+#mc .ln-pc2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+#mc :is(.ln-ps,.ln-pf) ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+#mc :is(.ln-ps,.ln-pf) li{position:relative;padding-left:22px;line-height:1.5;font-size:14.5px}
+#mc :is(.ln-ps,.ln-pf) li::before{position:absolute;left:0;top:0;width:16px;font:700 16px/1.4 var(--fg2);text-align:center}
+#mc .ln-ps li::before{content:"+";color:var(--ln-ok)}
+#mc .ln-pf li::before{content:"−";color:var(--ln-no)}
+#mc .ln-tip{padding:14px 16px 8px;border:1px solid color-mix(in srgb,var(--brass) 40%,var(--bd));border-left:4px solid var(--brass);border-radius:12px;background:color-mix(in srgb,var(--brass) 8%,var(--cd))}
+#mc .ln-rts{display:grid;gap:8px;margin-bottom:8px}
+#mc .ln-rt{display:grid;grid-template-columns:minmax(0,1fr) auto 34px;align-items:center;gap:12px;font-size:14px}
+#mc .ln-rt b{font:600 13px var(--fg2);text-align:right}
+#mc .ln-b5{display:inline-flex;gap:3px}
+#mc .ln-b5 i{width:20px;height:9px;border-radius:2px;background:var(--bd)}
+#mc .ln-b5 i.on{background:var(--brass)}
+#mc .ln-b5.w i.on{background:#b4532a}
+#mc .ln-spec{width:100%;border-collapse:collapse;font-size:14px}
+#mc .ln-spec th{width:36%;padding:8px 14px 8px 0;text-align:left;font-weight:500;color:var(--mu);border-bottom:1px solid var(--bd);vertical-align:top}
+#mc .ln-spec td{padding:8px 0;font-weight:500;border-bottom:1px solid var(--bd);overflow-wrap:anywhere}
+#mc .ln-fctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:14px}
+#mc .ln-sel{display:flex;flex-direction:column;gap:4px;font:600 11px var(--fb);letter-spacing:.07em;text-transform:uppercase;color:var(--mu);min-width:0}
+#mc .ln-sel :is(select.sl,input.in){width:100%;min-height:44px;text-transform:none;letter-spacing:0;font-weight:500}
+#mc .ln-sel input[type=range]{width:100%;min-height:44px;accent-color:var(--brass)}
+#mc .ln-fovrow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:18px;align-items:center}
+@media(max-width:520px){#mc .ln-fovrow{grid-template-columns:minmax(0,1fr)}#mc .ln-fovs{margin:0 auto}}
+#mc .ln-fovs{width:128px;height:128px}
+#mc .ln-fw{fill:color-mix(in srgb,var(--brass) 28%,transparent);stroke:var(--brass);stroke-width:1.5}
+#mc .ln-fr{fill:none;stroke:var(--mu);stroke-width:1.2;stroke-dasharray:4 3}
+#mc .ln-fc{fill:var(--fg);stroke:none}
+#mc .ln-fnum b{font:600 20px var(--fg2)}
+#mc .ln-fnum span{margin:0 4px;color:var(--mu)}
+#mc .ln-fl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#mc .ln-fl details{margin-top:4px;font-size:13px}
+#mc .ln-fl summary{cursor:pointer;color:var(--mu);min-height:32px;display:flex;align-items:center}
+#mc .ln-fl details ul{margin:4px 0 0;padding-left:18px;line-height:1.5}
+#mc .ln-cams{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px}
+#mc .ln-cams .cc{min-height:44px}
+#mc [data-ln-map]{min-height:44px}
+#mc .ln-sim{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+#mc .ln-simb{display:flex;flex-direction:column;gap:2px;width:100%;min-height:44px;padding:10px 12px;font:inherit;text-align:left;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:10px;cursor:pointer}
+#mc .ln-simb:hover{border-color:var(--brass)}
+#mc .ln-simb b{font:600 15px var(--fg2)}
+#mc .ln-simb span{font-size:12.5px;line-height:1.35;color:var(--mu)}
+#mc .ln-src{margin:0;padding-left:18px;display:grid;gap:5px;font-size:14px}
+#mc :is(.ln-simb,.ln-act .btn,[data-ln-map],.ln-fl summary):focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 
 /* ===== V14: preços por mercado, aba Lista, Busca ideal ===== */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -2613,6 +2685,128 @@ function toggleF(k,vs){
  if(fd.m){const i=f[k].indexOf(v);if(i<0)f[k].push(v);else f[k].splice(i,1)}else f[k]=f[k]===v?OFFV(k):v;
  ST.n=PAGE;refresh()}
 function clearF(){const c=ST.f.cam;ST.f=F0();ST.n=PAGE;void c;refresh()}
+
+/* ---------- 10. ficha da lente (janela) ---------- */
+const arr=a=>Array.isArray(a)?a.filter(x=>typeof x==="string"&&x.trim()):[];
+const COBSENS={"full frame":"ff","APS-C":"apsc","APS-H":"apsh","Micro 4/3":"m43","Four Thirds":"m43","1 polegada":"1pol","médio formato 645":"mf645","médio formato 6x6":"mf66","médio formato 6x7":"mf67","médio formato 44x33":"mf44"};
+const CAR=[["nitidez_aberta","Nitidez com a abertura máxima",0],["vinheta_aberta","Vinheta com a abertura máxima",1],["bokeh","Qualidade do desfoque (bokeh)",0],["aberracao_cromatica","Aberração cromática",1],["flare","Controle de flare e reflexos",0]];
+const SEN_ALL=()=>{const o=sensors().slice();SENS_FB.forEach(s=>{if(!o.some(x=>x.id===s.id))o.push(s)});return o};
+const sensById=id=>SEN_ALL().find(s=>s.id===id)||null;
+const lnLink=id=>location.href.split("#")[0]+"#t=lens&l="+encodeURIComponent(id);
+function similar(l){
+ const d=l.$;if(d.pc<0)return[];
+ return L.filter(x=>x!==l&&x.encaixe===l.encaixe&&x.$.pc===d.pc).map(x=>[x,Math.abs(Math.log((x.$.gm||1)/(d.gm||1)))+Math.abs(Math.log2((x.$.ab||4)/(d.ab||4)))*.4]).sort((a,b)=>a[1]-b[1]).slice(0,6).map(x=>x[0])}
+function bar5(v,worse){let s="";for(let i=1;i<=5;i++)s+=`<i${i<=v?" class=\"on\"":""}></i>`;return`<span class="ln-b5${worse?" w":""}" role="img" aria-label="${v} de 5">${s}</span>`}
+function caraterHtml(l){
+ const c=l.carater;if(!c||typeof c!=="object")return"";
+ const rows=CAR.filter(r=>isN(c[r[0]])&&c[r[0]]>=1&&c[r[0]]<=5).map(r=>`<div class="ln-rt"><span>${r[1]}</span>${bar5(c[r[0]],r[2])}<b>${c[r[0]]}/5</b></div>`).join("");
+ const ex=[typeof c.distorcao==="string"&&c.distorcao?`<p><b>Distorção:</b> ${H(c.distorcao)}</p>`:"",typeof c.fontes==="string"&&c.fontes?`<p class="sub">Base: ${H(c.fontes)}</p>`:""].join("");
+ if(!rows&&!ex)return"";
+ return`<div class="ln-sc"><h3>Caráter óptico <span class="ln-ed">avaliação editorial</span></h3>${rows?`<div class="ln-rts">${rows}</div><p class="sub">Notas de 1 a 5, resumo editorial de testes e revisões, não medição própria. Em vinheta e aberração cromática, nota maior é pior; nas demais, maior é melhor.</p>`:""}${ex}</div>`}
+function specRows(l){
+ const d=l.$,yr=d.ano!=null?(isN(l.ano_fim)&&l.ano_fim!==d.ano?d.ano+" a "+l.ano_fim:"desde "+d.ano):null;
+ const foc=l.foco==null?null:FOCOL[l.foco]||l.foco,mm=isN(l.dist_min_foco_m);
+ const R=[["Encaixe",l.encaixe],["Tipo",l.tipo==="zoom"?"Zoom":l.tipo==="fixa"?"Objetiva fixa":l.tipo],["Distância focal",d.f0==null?null:focTxt(l)+" mm"],["Abertura máxima",d.ab==null?null:apTxt(l)],["Abertura mínima",isN(l.ab_min)?"f/"+apN(l.ab_min):null],
+  ["Cobertura do sensor",l.cobertura?cobN(l.cobertura):null],["Lançamento",yr],["Peso",isN(l.peso_g)?nf(l.peso_g)+" g":null],["Rosca do filtro",isN(l.filtro_mm)?"Ø "+nx(l.filtro_mm,1)+" mm":"Sem rosca para filtro"],["Distância mínima de foco",mm?nx(l.dist_min_foco_m,2)+" m":null],
+  ["Foco",foc],["Motor de foco",l.motor],["Estabilização",l.estabilizacao],["Lâminas do diafragma",isN(l.lamelas)?String(l.lamelas):null],["Construção óptica",l.construcao],["Vedação",l.vedada===true?"Sim, contra poeira e umidade":l.vedada===false?"Não":null],["Tipo especial",l.especial?(ESP[l.especial]||l.especial):null],
+  ["Substitui",l.substitui],["Substituída por",l.substituida_por],["Notas de adaptação",l.notas_adaptacao]];
+ return R.filter(r=>r[1]!=null&&String(r[1]).trim()!=="").map(r=>`<tr><th scope="row">${r[0]}</th><td>${H(Array.isArray(r[1])?r[1].join(", "):r[1])}</td></tr>`).join("")}
+function pricesHtml(l){
+ const rows=MKT.map(m=>{const r=priceOf(l,m.k);
+  if(!r)return`<div class="ln-p3"><b>${m.n}</b><span class="ln-no">sem estimativa</span></div>`;
+  const eq=m.k==="br"?"":` <small class="sub">≈ R$ ${rbrl(toBRL((r.lo+r.hi)/2,m.k)).toLocaleString("pt-BR")}</small>`;
+  const how=r.conf==="e"?`<small class="sub">US$ ${nx(r.usd[0],0)} a ${nx(r.usd[1],0)} × câmbio × fator geral ${nx(r.f,2)} (${r.g==="fil"?"lente manual":"lente automática"})</small>`:psrc(r);
+  return`<div class="ln-p3"><b>${m.n}</b><span class="ln-pv">${H(priceTxt(r,m.k))}${eq}</span>${pbadge(r)}<div class="ln-ph">${how}</div></div>`}).join("");
+ const p=l.preco||{},u=Array.isArray(p.usd)?p.usd:null;
+ return`<div class="ln-sc"><h3>Preço de usada</h3><div class="ln-p3s">${rows}</div>${u&&isN(u[0])&&isN(u[1])?`<p class="sub">Faixa de partida: US$ ${nx(u[0],0)} a ${nx(u[1],0)}, usada em bom estado, mercado internacional${p.ref?" ("+H(p.ref)+(p.data?", "+H(p.data):"")+")":""}. Para lentes o fator é geral, sem calibração própria: a estimativa é mais grosseira que a das câmeras. <button type="button" class="lk" data-px>Como calculamos os preços</button></p>`:""}</div>`}
+function fovSrc(){
+ const o=[];const mine=myCams().map(c=>({k:"c:"+c.id,t:"★ "+camName(c)+" · "+sensTxt(camSensor(c)),s:camSensor(c)})).filter(x=>x.s);
+ if(mine.length)o.push({g:"★ Minhas câmeras",o:mine});
+ o.push({g:"Formatos de sensor",o:SEN_ALL().map(s=>({k:"f:"+s.id,t:s.nome+" · "+nx(s.w,1)+"×"+nx(s.h,1)+" mm",s}))});return o}
+function srcResolve(k){
+ if(!k)return null;if(k[0]==="c"){const c=B[k.slice(2)],s=camSensor(c);return s?{s,t:camName(c)}:null}
+ const s=sensById(k.slice(2));return s?{s,t:s.nome}:null}
+function fovOpts(sel,extra){
+ return fovSrc().map(g=>`<optgroup label="${H(g.g)}">${g.o.map(x=>`<option value="${H(x.k)}"${x.k===sel?" selected":""}>${H(x.t)}</option>`).join("")}</optgroup>`).join("")+(extra||"")}
+function fovWedge(th,ref){
+ const R=96,cx=14,cy=60,pt=a=>{const r=a*Math.PI/360;return[cx+R*Math.cos(r),cy-R*Math.sin(r),cx+R*Math.cos(r),cy+R*Math.sin(r)]};
+ const w=a=>{const p=pt(Math.min(a,179));return`M${cx} ${cy}L${r1(p[0])} ${r1(p[1])}A${R} ${R} 0 ${a>180?1:0} 1 ${r1(p[2])} ${r1(p[3])}Z`};
+ return`<svg class="ln-fovs" viewBox="0 0 120 120" role="img" aria-label="Diagrama do ângulo de visão: ${nx(th,1)} graus na horizontal"><path class="ln-fw" d="${w(th)}"/>${ref&&Math.abs(ref-th)>.3?`<path class="ln-fr" d="${w(ref)}"/>`:""}<circle cx="${cx}" cy="${cy}" r="3.5" class="ln-fc"/></svg>`}
+function fovBody(l,key,f,camTxt){
+ const rs=srcResolve(key),out=qs("#ln-fov-out");if(!rs||!out)return;
+ const s=rs.s,v=fovOf(s,f),e=equivOf(s,f,l.$.ab||0),cir=(COB[l.cobertura]||{}).c,dg=Math.hypot(s.w,s.h),warn=cir&&cir<dg*.97;
+ const cat=CATF[catPt(e.f35)].n.toLowerCase();
+ out.innerHTML=`<div class="ln-fovrow">${fovWedge(v.h,fovDeg(36,50))}<div><p class="ln-fnum"><b>${nx(v.h,1)}°</b> horizontal <span>·</span> <b>${nx(v.v,1)}°</b> vertical <span>·</span> <b>${nx(v.d,1)}°</b> diagonal</p><p>Em <b>${H(rs.t)}</b> (${nx(s.w,1)}×${nx(s.h,1)} mm) esta lente mostra o mesmo enquadramento que uma de <b>${nx(e.f35,0)} mm</b> no full frame (${cat}). Fator de corte ${nx(e.crop,2)}×${l.$.ab?`; a profundidade de campo equivale a <b>f/${nx(e.n35,1)}</b> no full frame`:""}.</p>${warn?`<p class="ln-fit mid">Esta lente cobre só um círculo de imagem de cerca de ${nx(cir,1)} mm (${H(cobN(l.cobertura))}); este sensor tem ${nx(dg,1)} mm de diagonal. Aparecem cantos escuros ou a câmera recorta a imagem.</p>`:""}<p class="sub">Tracejado: 50 mm no full frame (39,6°), de referência.</p></div></div>`}
+function fovHtml(l){
+ const d=l.$,key0=(()=>{const m=myCams().find(c=>camSensor(c));if(m)return"c:"+m.id;const sid=COBSENS[l.cobertura];return"f:"+(sid||"ff")})();
+ const zoom=d.f0!=null&&d.f1!=null&&d.f1>d.f0;
+ return`<div class="ln-sc" id="ln-fov"><h3>Campo de visão no seu sensor</h3><div class="ln-fctl"><label class="ln-sel"><span>Câmera ou formato</span><select id="ln-fov-s" class="sl">${fovOpts(key0)}</select></label>
+<label class="ln-sel"><span>Outra câmera do site</span><input id="ln-fov-c" class="in" list="ln-dl" placeholder="Digite o nome da câmera" autocomplete="off"></label>
+${zoom?`<label class="ln-sel"><span>Distância focal: <b id="ln-fov-fv">${nx(d.f0,0)} mm</b></span><input id="ln-fov-f" type="range" min="${d.f0}" max="${d.f1}" step="1" value="${d.f0}"></label>`:""}</div>
+<div id="ln-fov-out" role="status" aria-live="polite"></div>
+<datalist id="ln-dl">${C.filter(c=>!c.fixed&&camSensor(c)).map(c=>`<option value="${H(camName(c))} (${c.y})">`).join("")}</datalist></div>`}
+function updFov(l){
+ const s=qs("#ln-fov-s");if(!s)return;const r=qs("#ln-fov-f");const f=r?Number(r.value):l.$.f0;
+ if(qs("#ln-fov-fv"))qs("#ln-fov-fv").textContent=nx(f,0)+" mm";
+ if(f==null||!isN(f)){qs("#ln-fov-out").textContent="Esta lente não tem distância focal cadastrada.";return}
+ fovBody(l,s.value,f)}
+function fitList(l){
+ const my=myCams();
+ if(!my.length)return`<p class="sub">Você ainda não marcou câmeras com ★. Marque na ficha de uma câmera, no mapa, e aqui aparece se esta lente serve nelas.</p>`;
+ return`<ul class="ln-fl">${mineFit(l).map(x=>`<li><p class="ln-fit ${x.f.c}"><b>${H(camName(x.c))}:</b> ${H(x.f.t)}</p>${x.f.l.length?`<details><summary>Como funciona</summary><ul>${x.f.l.map(t=>`<li>${H(t)}</li>`).join("")}</ul></details>`:""}</li>`).join("")}</ul>`}
+function camChips(ids){return ids.map(c=>`<button type="button" class="cc" style="--b:${H(brandCol(c.b))}" data-tg="${H(c.id)}">${H(camName(c))}<small>${c.y}</small></button>`).join("")}
+function detailHtml(l){
+ const d=l.$,usos=d.usos,fortes=arr(l.pontos_fortes),fracos=arr(l.pontos_fracos),cams=C.filter(c=>!c.fixed&&c.mts.includes(l.encaixe)).sort((a,b)=>a.y-b.y);
+ const kit=arr(l.kit_com).map(id=>B[id]).filter(Boolean),sim=similar(l),srcs=(Array.isArray(l.fontes)?l.fontes:[]).filter(x=>x&&typeof x==="object"&&x.t);
+ const conf=l.confianca==="alta"?"Especificações conferidas em duas ou mais fontes independentes.":l.confianca==="media"?"Confiança média: confira as especificações antes de comprar.":"";
+ return`<div class="mh"><b>${H(lnome(l))}</b><button type="button" class="btn" data-x>Fechar</button></div>
+<div class="ln-det" style="--bc:${H(d.col)}"><div class="ln-dl"><div class="ln-art ln-art-l" data-lid="${H(l.id)}">${artSvg(l,"Ilustração esquemática da lente, sem foto")}</div>
+<p class="ln-pc" id="ln-pc" hidden></p>
+<p class="ln-k"><span>${H(l.marca||"Marca não informada")}</span>${d.ano!=null?`<span>${d.ano}</span>`:""}</p>
+<p class="ln-nm"><b class="ln-f">${focTxt(l)}<small>mm</small></b><b class="ln-a">${apTxt(l)}</b></p>
+<p class="ln-pl">${[l.encaixe,l.tipo==="zoom"?"Zoom":l.tipo==="fixa"?"Fixa":null,l.foco==null?null:l.foco==="manual"?"Manual":"AF",d.est?"Estabilizada":null,l.especial?(ESP[l.especial]||l.especial):null,l.vedada===true?"Vedada":null].filter(Boolean).map(b=>`<span>${H(b)}</span>`).join("")}</p>
+${usos.length?`<p class="ln-us">${usos.map(u=>`<span>${H(USO[u]||u)}</span>`).join("")}</p>`:""}
+<div class="ln-act"><button type="button" class="btn p" data-ln-copy="${H(l.id)}">${ico("link")||""}Copiar link da lente</button><span class="ln-cp" id="ln-cp" role="status" aria-live="polite"></span></div>
+${conf?`<p class="sub">${conf}</p>`:""}</div>
+<div class="ln-dr">${typeof l.resumo==="string"&&l.resumo?`<p class="ln-lead">${H(l.resumo)}</p>`:""}
+${pricesHtml(l)}
+${fortes.length||fracos.length?`<div class="ln-pc2">${fortes.length?`<div class="ln-sc ln-ps"><h3>Pontos fortes</h3><ul>${fortes.map(x=>`<li>${H(x)}</li>`).join("")}</ul></div>`:""}${fracos.length?`<div class="ln-sc ln-pf"><h3>Pontos fracos</h3><ul>${fracos.map(x=>`<li>${H(x)}</li>`).join("")}</ul></div>`:""}</div>`:""}
+${typeof l.dica_usada==="string"&&l.dica_usada?`<div class="ln-tip"><h3>Dica para comprar usada</h3><p>${H(l.dica_usada)}</p></div>`:""}
+${typeof l.curiosidade==="string"&&l.curiosidade?`<div class="ln-sc"><h3>Curiosidade</h3><p>${H(l.curiosidade)}</p></div>`:""}
+${caraterHtml(l)}
+<div class="ln-sc"><h3>Ficha técnica</h3><table class="ln-spec"><tbody>${specRows(l)}</tbody></table></div>
+${d.f0!=null?fovHtml(l):""}
+<div class="ln-sc"><h3>Serve nas suas câmeras?</h3>${fitList(l)}</div>
+<div class="ln-sc"><h3>Câmeras do site com este encaixe</h3>${cams.length?`<p class="sub">${plr(cams.length,"câmera","câmeras")} com encaixe ${H(l.encaixe)}.</p><div class="ln-cams">${camChips(cams.slice(0,14))}${cams.length>14?`<span class="sub">e mais ${cams.length-14}</span>`:""}</div><button type="button" class="btn" data-ln-map="${H(l.encaixe)}">Ver todas no mapa</button>`:`<p class="sub">Nenhuma câmera do site usa o encaixe ${H(l.encaixe)} de forma nativa.</p>`}</div>
+${kit.length?`<div class="ln-sc"><h3>Vendida em kit com</h3><div class="ln-cams">${camChips(kit)}</div></div>`:""}
+${sim.length?`<div class="ln-sc"><h3>Lentes parecidas</h3><p class="sub">Mesma faixa de distância focal e mesmo encaixe.</p><ul class="ln-sim">${sim.map(x=>`<li><button type="button" class="ln-simb" data-ln-open="${H(x.id)}"><b>${focTxt(x)} mm ${apTxt(x)}</b><span>${H(lnome(x))}</span></button></li>`).join("")}</ul></div>`:""}
+${srcs.length?`<div class="ln-sc"><h3>Fontes</h3><ul class="ln-src">${srcs.map(x=>`<li>${lnk(x.u,x.t)}</li>`).join("")}</ul></div>`:""}
+</div></div>`}
+function openLens(id,opener,noPush){
+ const l=LI[id];if(!l)return;
+ ST.l=id;const mc=qs("#mc"),md=qs("#modal");mc.innerHTML=detailHtml(l);mc.scrollTop=0;md.hidden=false;
+ updFov(l);
+ const box=qs("#mc .ln-art-l");if(box&&l.wiki){wikiPhoto(l.wiki).then(u=>{if(!u||!box.isConnected||box.querySelector("img"))return;const im=new Image();im.alt="Foto da lente: "+lnome(l);im.referrerPolicy="no-referrer";
+  im.onload=()=>{if(!box.isConnected||box.querySelector("img"))return;box.appendChild(im);box.classList.add("ph");const c=qs("#ln-pc");if(c){c.hidden=false;c.innerHTML="Foto: "+lnk("https://en.wikipedia.org/wiki/"+encodeURIComponent(String(l.wiki).replace(/ /g,"_")),"Wikipédia (en)")+", reproduzida de lá"}};im.onerror=()=>{};im.src=u})}
+ if(!noPush)lnSync(true)}
+HOOK.open=openLens;
+HOOK.close=()=>{const md=qs("#modal");if(md&&!md.hidden&&qs("#mc .ln-det"))md.hidden=true};
+/* ao fechar a janela, tira a lente do link */
+new MutationObserver(()=>{const md=qs("#modal");if(md&&md.hidden&&ST.l){ST.l=null;lnSync(false)}}).observe(qs("#modal"),{attributes:true,attributeFilter:["hidden"]});
+document.addEventListener("click",e=>{
+ const t=e.target;if(!t||!t.closest||!t.closest("#mc .ln-det"))return;let b;
+ if(b=t.closest("[data-ln-copy]")){const url=lnLink(b.dataset.lnCopy),msg=qs("#ln-cp");
+  const ok=()=>{if(msg)msg.textContent="Link copiado.";if(typeof toast==="function")try{toast("Link da lente copiado")}catch(x){}};
+  const fb=()=>{try{const ta=document.createElement("textarea");ta.value=url;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();const r=document.execCommand("copy");ta.remove();if(r)ok();else throw 0}catch(x){if(msg)msg.innerHTML=`Copie o link: <input class="in" readonly value="${H(url)}" onfocus="this.select()">`}};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(ok,fb);else fb();return}
+ if(b=t.closest("[data-ln-map]")){qs("#modal").hidden=true;goMount(b.dataset.lnMap);return}
+});
+document.addEventListener("change",e=>{const t=e.target;if(!t||!t.id||!ST.l||!LI[ST.l])return;const l=LI[ST.l];
+ if(t.id==="ln-fov-s"){const c=qs("#ln-fov-c");if(c)c.value="";updFov(l)}
+ else if(t.id==="ln-fov-c"){const v=t.value.trim();if(!v)return;const c=C.find(x=>(camName(x)+" ("+x.y+")")===v)||C.find(x=>qNorm(camName(x))===qNorm(v));const s=c&&camSensor(c);
+  if(!s){t.setCustomValidity("Câmera não encontrada");t.reportValidity();t.setCustomValidity("");return}
+  const sel=qs("#ln-fov-s");let o=qs("#ln-fov-o");if(!o){o=document.createElement("option");o.id="ln-fov-o";sel.prepend(o)}o.value="c:"+c.id;o.textContent="Câmera escolhida: "+camName(c)+" · "+sensTxt(s);sel.value=o.value;updFov(l)}});
+document.addEventListener("input",e=>{const t=e.target;if(t&&t.id==="ln-fov-f"&&ST.l&&LI[ST.l])updFov(LI[ST.l])});
 
 /* ---------- 9. casca da aba (subabas), eventos e inicialização ---------- */
 const LN0=new URLSearchParams(location.hash.slice(1));      /* o link como chegou: o mapa limpa o endereço ao abrir, então guardamos antes */

@@ -348,6 +348,128 @@ function toggleF(k,vs){
  ST.n=PAGE;refresh()}
 function clearF(){const c=ST.f.cam;ST.f=F0();ST.n=PAGE;void c;refresh()}
 
+/* ---------- 10. ficha da lente (janela) ---------- */
+const arr=a=>Array.isArray(a)?a.filter(x=>typeof x==="string"&&x.trim()):[];
+const COBSENS={"full frame":"ff","APS-C":"apsc","APS-H":"apsh","Micro 4/3":"m43","Four Thirds":"m43","1 polegada":"1pol","médio formato 645":"mf645","médio formato 6x6":"mf66","médio formato 6x7":"mf67","médio formato 44x33":"mf44"};
+const CAR=[["nitidez_aberta","Nitidez com a abertura máxima",0],["vinheta_aberta","Vinheta com a abertura máxima",1],["bokeh","Qualidade do desfoque (bokeh)",0],["aberracao_cromatica","Aberração cromática",1],["flare","Controle de flare e reflexos",0]];
+const SEN_ALL=()=>{const o=sensors().slice();SENS_FB.forEach(s=>{if(!o.some(x=>x.id===s.id))o.push(s)});return o};
+const sensById=id=>SEN_ALL().find(s=>s.id===id)||null;
+const lnLink=id=>location.href.split("#")[0]+"#t=lens&l="+encodeURIComponent(id);
+function similar(l){
+ const d=l.$;if(d.pc<0)return[];
+ return L.filter(x=>x!==l&&x.encaixe===l.encaixe&&x.$.pc===d.pc).map(x=>[x,Math.abs(Math.log((x.$.gm||1)/(d.gm||1)))+Math.abs(Math.log2((x.$.ab||4)/(d.ab||4)))*.4]).sort((a,b)=>a[1]-b[1]).slice(0,6).map(x=>x[0])}
+function bar5(v,worse){let s="";for(let i=1;i<=5;i++)s+=`<i${i<=v?" class=\"on\"":""}></i>`;return`<span class="ln-b5${worse?" w":""}" role="img" aria-label="${v} de 5">${s}</span>`}
+function caraterHtml(l){
+ const c=l.carater;if(!c||typeof c!=="object")return"";
+ const rows=CAR.filter(r=>isN(c[r[0]])&&c[r[0]]>=1&&c[r[0]]<=5).map(r=>`<div class="ln-rt"><span>${r[1]}</span>${bar5(c[r[0]],r[2])}<b>${c[r[0]]}/5</b></div>`).join("");
+ const ex=[typeof c.distorcao==="string"&&c.distorcao?`<p><b>Distorção:</b> ${H(c.distorcao)}</p>`:"",typeof c.fontes==="string"&&c.fontes?`<p class="sub">Base: ${H(c.fontes)}</p>`:""].join("");
+ if(!rows&&!ex)return"";
+ return`<div class="ln-sc"><h3>Caráter óptico <span class="ln-ed">avaliação editorial</span></h3>${rows?`<div class="ln-rts">${rows}</div><p class="sub">Notas de 1 a 5, resumo editorial de testes e revisões, não medição própria. Em vinheta e aberração cromática, nota maior é pior; nas demais, maior é melhor.</p>`:""}${ex}</div>`}
+function specRows(l){
+ const d=l.$,yr=d.ano!=null?(isN(l.ano_fim)&&l.ano_fim!==d.ano?d.ano+" a "+l.ano_fim:"desde "+d.ano):null;
+ const foc=l.foco==null?null:FOCOL[l.foco]||l.foco,mm=isN(l.dist_min_foco_m);
+ const R=[["Encaixe",l.encaixe],["Tipo",l.tipo==="zoom"?"Zoom":l.tipo==="fixa"?"Objetiva fixa":l.tipo],["Distância focal",d.f0==null?null:focTxt(l)+" mm"],["Abertura máxima",d.ab==null?null:apTxt(l)],["Abertura mínima",isN(l.ab_min)?"f/"+apN(l.ab_min):null],
+  ["Cobertura do sensor",l.cobertura?cobN(l.cobertura):null],["Lançamento",yr],["Peso",isN(l.peso_g)?nf(l.peso_g)+" g":null],["Rosca do filtro",isN(l.filtro_mm)?"Ø "+nx(l.filtro_mm,1)+" mm":"Sem rosca para filtro"],["Distância mínima de foco",mm?nx(l.dist_min_foco_m,2)+" m":null],
+  ["Foco",foc],["Motor de foco",l.motor],["Estabilização",l.estabilizacao],["Lâminas do diafragma",isN(l.lamelas)?String(l.lamelas):null],["Construção óptica",l.construcao],["Vedação",l.vedada===true?"Sim, contra poeira e umidade":l.vedada===false?"Não":null],["Tipo especial",l.especial?(ESP[l.especial]||l.especial):null],
+  ["Substitui",l.substitui],["Substituída por",l.substituida_por],["Notas de adaptação",l.notas_adaptacao]];
+ return R.filter(r=>r[1]!=null&&String(r[1]).trim()!=="").map(r=>`<tr><th scope="row">${r[0]}</th><td>${H(Array.isArray(r[1])?r[1].join(", "):r[1])}</td></tr>`).join("")}
+function pricesHtml(l){
+ const rows=MKT.map(m=>{const r=priceOf(l,m.k);
+  if(!r)return`<div class="ln-p3"><b>${m.n}</b><span class="ln-no">sem estimativa</span></div>`;
+  const eq=m.k==="br"?"":` <small class="sub">≈ R$ ${rbrl(toBRL((r.lo+r.hi)/2,m.k)).toLocaleString("pt-BR")}</small>`;
+  const how=r.conf==="e"?`<small class="sub">US$ ${nx(r.usd[0],0)} a ${nx(r.usd[1],0)} × câmbio × fator geral ${nx(r.f,2)} (${r.g==="fil"?"lente manual":"lente automática"})</small>`:psrc(r);
+  return`<div class="ln-p3"><b>${m.n}</b><span class="ln-pv">${H(priceTxt(r,m.k))}${eq}</span>${pbadge(r)}<div class="ln-ph">${how}</div></div>`}).join("");
+ const p=l.preco||{},u=Array.isArray(p.usd)?p.usd:null;
+ return`<div class="ln-sc"><h3>Preço de usada</h3><div class="ln-p3s">${rows}</div>${u&&isN(u[0])&&isN(u[1])?`<p class="sub">Faixa de partida: US$ ${nx(u[0],0)} a ${nx(u[1],0)}, usada em bom estado, mercado internacional${p.ref?" ("+H(p.ref)+(p.data?", "+H(p.data):"")+")":""}. Para lentes o fator é geral, sem calibração própria: a estimativa é mais grosseira que a das câmeras. <button type="button" class="lk" data-px>Como calculamos os preços</button></p>`:""}</div>`}
+function fovSrc(){
+ const o=[];const mine=myCams().map(c=>({k:"c:"+c.id,t:"★ "+camName(c)+" · "+sensTxt(camSensor(c)),s:camSensor(c)})).filter(x=>x.s);
+ if(mine.length)o.push({g:"★ Minhas câmeras",o:mine});
+ o.push({g:"Formatos de sensor",o:SEN_ALL().map(s=>({k:"f:"+s.id,t:s.nome+" · "+nx(s.w,1)+"×"+nx(s.h,1)+" mm",s}))});return o}
+function srcResolve(k){
+ if(!k)return null;if(k[0]==="c"){const c=B[k.slice(2)],s=camSensor(c);return s?{s,t:camName(c)}:null}
+ const s=sensById(k.slice(2));return s?{s,t:s.nome}:null}
+function fovOpts(sel,extra){
+ return fovSrc().map(g=>`<optgroup label="${H(g.g)}">${g.o.map(x=>`<option value="${H(x.k)}"${x.k===sel?" selected":""}>${H(x.t)}</option>`).join("")}</optgroup>`).join("")+(extra||"")}
+function fovWedge(th,ref){
+ const R=96,cx=14,cy=60,pt=a=>{const r=a*Math.PI/360;return[cx+R*Math.cos(r),cy-R*Math.sin(r),cx+R*Math.cos(r),cy+R*Math.sin(r)]};
+ const w=a=>{const p=pt(Math.min(a,179));return`M${cx} ${cy}L${r1(p[0])} ${r1(p[1])}A${R} ${R} 0 ${a>180?1:0} 1 ${r1(p[2])} ${r1(p[3])}Z`};
+ return`<svg class="ln-fovs" viewBox="0 0 120 120" role="img" aria-label="Diagrama do ângulo de visão: ${nx(th,1)} graus na horizontal"><path class="ln-fw" d="${w(th)}"/>${ref&&Math.abs(ref-th)>.3?`<path class="ln-fr" d="${w(ref)}"/>`:""}<circle cx="${cx}" cy="${cy}" r="3.5" class="ln-fc"/></svg>`}
+function fovBody(l,key,f,camTxt){
+ const rs=srcResolve(key),out=qs("#ln-fov-out");if(!rs||!out)return;
+ const s=rs.s,v=fovOf(s,f),e=equivOf(s,f,l.$.ab||0),cir=(COB[l.cobertura]||{}).c,dg=Math.hypot(s.w,s.h),warn=cir&&cir<dg*.97;
+ const cat=CATF[catPt(e.f35)].n.toLowerCase();
+ out.innerHTML=`<div class="ln-fovrow">${fovWedge(v.h,fovDeg(36,50))}<div><p class="ln-fnum"><b>${nx(v.h,1)}°</b> horizontal <span>·</span> <b>${nx(v.v,1)}°</b> vertical <span>·</span> <b>${nx(v.d,1)}°</b> diagonal</p><p>Em <b>${H(rs.t)}</b> (${nx(s.w,1)}×${nx(s.h,1)} mm) esta lente mostra o mesmo enquadramento que uma de <b>${nx(e.f35,0)} mm</b> no full frame (${cat}). Fator de corte ${nx(e.crop,2)}×${l.$.ab?`; a profundidade de campo equivale a <b>f/${nx(e.n35,1)}</b> no full frame`:""}.</p>${warn?`<p class="ln-fit mid">Esta lente cobre só um círculo de imagem de cerca de ${nx(cir,1)} mm (${H(cobN(l.cobertura))}); este sensor tem ${nx(dg,1)} mm de diagonal. Aparecem cantos escuros ou a câmera recorta a imagem.</p>`:""}<p class="sub">Tracejado: 50 mm no full frame (39,6°), de referência.</p></div></div>`}
+function fovHtml(l){
+ const d=l.$,key0=(()=>{const m=myCams().find(c=>camSensor(c));if(m)return"c:"+m.id;const sid=COBSENS[l.cobertura];return"f:"+(sid||"ff")})();
+ const zoom=d.f0!=null&&d.f1!=null&&d.f1>d.f0;
+ return`<div class="ln-sc" id="ln-fov"><h3>Campo de visão no seu sensor</h3><div class="ln-fctl"><label class="ln-sel"><span>Câmera ou formato</span><select id="ln-fov-s" class="sl">${fovOpts(key0)}</select></label>
+<label class="ln-sel"><span>Outra câmera do site</span><input id="ln-fov-c" class="in" list="ln-dl" placeholder="Digite o nome da câmera" autocomplete="off"></label>
+${zoom?`<label class="ln-sel"><span>Distância focal: <b id="ln-fov-fv">${nx(d.f0,0)} mm</b></span><input id="ln-fov-f" type="range" min="${d.f0}" max="${d.f1}" step="1" value="${d.f0}"></label>`:""}</div>
+<div id="ln-fov-out" role="status" aria-live="polite"></div>
+<datalist id="ln-dl">${C.filter(c=>!c.fixed&&camSensor(c)).map(c=>`<option value="${H(camName(c))} (${c.y})">`).join("")}</datalist></div>`}
+function updFov(l){
+ const s=qs("#ln-fov-s");if(!s)return;const r=qs("#ln-fov-f");const f=r?Number(r.value):l.$.f0;
+ if(qs("#ln-fov-fv"))qs("#ln-fov-fv").textContent=nx(f,0)+" mm";
+ if(f==null||!isN(f)){qs("#ln-fov-out").textContent="Esta lente não tem distância focal cadastrada.";return}
+ fovBody(l,s.value,f)}
+function fitList(l){
+ const my=myCams();
+ if(!my.length)return`<p class="sub">Você ainda não marcou câmeras com ★. Marque na ficha de uma câmera, no mapa, e aqui aparece se esta lente serve nelas.</p>`;
+ return`<ul class="ln-fl">${mineFit(l).map(x=>`<li><p class="ln-fit ${x.f.c}"><b>${H(camName(x.c))}:</b> ${H(x.f.t)}</p>${x.f.l.length?`<details><summary>Como funciona</summary><ul>${x.f.l.map(t=>`<li>${H(t)}</li>`).join("")}</ul></details>`:""}</li>`).join("")}</ul>`}
+function camChips(ids){return ids.map(c=>`<button type="button" class="cc" style="--b:${H(brandCol(c.b))}" data-tg="${H(c.id)}">${H(camName(c))}<small>${c.y}</small></button>`).join("")}
+function detailHtml(l){
+ const d=l.$,usos=d.usos,fortes=arr(l.pontos_fortes),fracos=arr(l.pontos_fracos),cams=C.filter(c=>!c.fixed&&c.mts.includes(l.encaixe)).sort((a,b)=>a.y-b.y);
+ const kit=arr(l.kit_com).map(id=>B[id]).filter(Boolean),sim=similar(l),srcs=(Array.isArray(l.fontes)?l.fontes:[]).filter(x=>x&&typeof x==="object"&&x.t);
+ const conf=l.confianca==="alta"?"Especificações conferidas em duas ou mais fontes independentes.":l.confianca==="media"?"Confiança média: confira as especificações antes de comprar.":"";
+ return`<div class="mh"><b>${H(lnome(l))}</b><button type="button" class="btn" data-x>Fechar</button></div>
+<div class="ln-det" style="--bc:${H(d.col)}"><div class="ln-dl"><div class="ln-art ln-art-l" data-lid="${H(l.id)}">${artSvg(l,"Ilustração esquemática da lente, sem foto")}</div>
+<p class="ln-pc" id="ln-pc" hidden></p>
+<p class="ln-k"><span>${H(l.marca||"Marca não informada")}</span>${d.ano!=null?`<span>${d.ano}</span>`:""}</p>
+<p class="ln-nm"><b class="ln-f">${focTxt(l)}<small>mm</small></b><b class="ln-a">${apTxt(l)}</b></p>
+<p class="ln-pl">${[l.encaixe,l.tipo==="zoom"?"Zoom":l.tipo==="fixa"?"Fixa":null,l.foco==null?null:l.foco==="manual"?"Manual":"AF",d.est?"Estabilizada":null,l.especial?(ESP[l.especial]||l.especial):null,l.vedada===true?"Vedada":null].filter(Boolean).map(b=>`<span>${H(b)}</span>`).join("")}</p>
+${usos.length?`<p class="ln-us">${usos.map(u=>`<span>${H(USO[u]||u)}</span>`).join("")}</p>`:""}
+<div class="ln-act"><button type="button" class="btn p" data-ln-copy="${H(l.id)}">${ico("link")||""}Copiar link da lente</button><span class="ln-cp" id="ln-cp" role="status" aria-live="polite"></span></div>
+${conf?`<p class="sub">${conf}</p>`:""}</div>
+<div class="ln-dr">${typeof l.resumo==="string"&&l.resumo?`<p class="ln-lead">${H(l.resumo)}</p>`:""}
+${pricesHtml(l)}
+${fortes.length||fracos.length?`<div class="ln-pc2">${fortes.length?`<div class="ln-sc ln-ps"><h3>Pontos fortes</h3><ul>${fortes.map(x=>`<li>${H(x)}</li>`).join("")}</ul></div>`:""}${fracos.length?`<div class="ln-sc ln-pf"><h3>Pontos fracos</h3><ul>${fracos.map(x=>`<li>${H(x)}</li>`).join("")}</ul></div>`:""}</div>`:""}
+${typeof l.dica_usada==="string"&&l.dica_usada?`<div class="ln-tip"><h3>Dica para comprar usada</h3><p>${H(l.dica_usada)}</p></div>`:""}
+${typeof l.curiosidade==="string"&&l.curiosidade?`<div class="ln-sc"><h3>Curiosidade</h3><p>${H(l.curiosidade)}</p></div>`:""}
+${caraterHtml(l)}
+<div class="ln-sc"><h3>Ficha técnica</h3><table class="ln-spec"><tbody>${specRows(l)}</tbody></table></div>
+${d.f0!=null?fovHtml(l):""}
+<div class="ln-sc"><h3>Serve nas suas câmeras?</h3>${fitList(l)}</div>
+<div class="ln-sc"><h3>Câmeras do site com este encaixe</h3>${cams.length?`<p class="sub">${plr(cams.length,"câmera","câmeras")} com encaixe ${H(l.encaixe)}.</p><div class="ln-cams">${camChips(cams.slice(0,14))}${cams.length>14?`<span class="sub">e mais ${cams.length-14}</span>`:""}</div><button type="button" class="btn" data-ln-map="${H(l.encaixe)}">Ver todas no mapa</button>`:`<p class="sub">Nenhuma câmera do site usa o encaixe ${H(l.encaixe)} de forma nativa.</p>`}</div>
+${kit.length?`<div class="ln-sc"><h3>Vendida em kit com</h3><div class="ln-cams">${camChips(kit)}</div></div>`:""}
+${sim.length?`<div class="ln-sc"><h3>Lentes parecidas</h3><p class="sub">Mesma faixa de distância focal e mesmo encaixe.</p><ul class="ln-sim">${sim.map(x=>`<li><button type="button" class="ln-simb" data-ln-open="${H(x.id)}"><b>${focTxt(x)} mm ${apTxt(x)}</b><span>${H(lnome(x))}</span></button></li>`).join("")}</ul></div>`:""}
+${srcs.length?`<div class="ln-sc"><h3>Fontes</h3><ul class="ln-src">${srcs.map(x=>`<li>${lnk(x.u,x.t)}</li>`).join("")}</ul></div>`:""}
+</div></div>`}
+function openLens(id,opener,noPush){
+ const l=LI[id];if(!l)return;
+ ST.l=id;const mc=qs("#mc"),md=qs("#modal");mc.innerHTML=detailHtml(l);mc.scrollTop=0;md.hidden=false;
+ updFov(l);
+ const box=qs("#mc .ln-art-l");if(box&&l.wiki){wikiPhoto(l.wiki).then(u=>{if(!u||!box.isConnected||box.querySelector("img"))return;const im=new Image();im.alt="Foto da lente: "+lnome(l);im.referrerPolicy="no-referrer";
+  im.onload=()=>{if(!box.isConnected||box.querySelector("img"))return;box.appendChild(im);box.classList.add("ph");const c=qs("#ln-pc");if(c){c.hidden=false;c.innerHTML="Foto: "+lnk("https://en.wikipedia.org/wiki/"+encodeURIComponent(String(l.wiki).replace(/ /g,"_")),"Wikipédia (en)")+", reproduzida de lá"}};im.onerror=()=>{};im.src=u})}
+ if(!noPush)lnSync(true)}
+HOOK.open=openLens;
+HOOK.close=()=>{const md=qs("#modal");if(md&&!md.hidden&&qs("#mc .ln-det"))md.hidden=true};
+/* ao fechar a janela, tira a lente do link */
+new MutationObserver(()=>{const md=qs("#modal");if(md&&md.hidden&&ST.l){ST.l=null;lnSync(false)}}).observe(qs("#modal"),{attributes:true,attributeFilter:["hidden"]});
+document.addEventListener("click",e=>{
+ const t=e.target;if(!t||!t.closest||!t.closest("#mc .ln-det"))return;let b;
+ if(b=t.closest("[data-ln-copy]")){const url=lnLink(b.dataset.lnCopy),msg=qs("#ln-cp");
+  const ok=()=>{if(msg)msg.textContent="Link copiado.";if(typeof toast==="function")try{toast("Link da lente copiado")}catch(x){}};
+  const fb=()=>{try{const ta=document.createElement("textarea");ta.value=url;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();const r=document.execCommand("copy");ta.remove();if(r)ok();else throw 0}catch(x){if(msg)msg.innerHTML=`Copie o link: <input class="in" readonly value="${H(url)}" onfocus="this.select()">`}};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(ok,fb);else fb();return}
+ if(b=t.closest("[data-ln-map]")){qs("#modal").hidden=true;goMount(b.dataset.lnMap);return}
+});
+document.addEventListener("change",e=>{const t=e.target;if(!t||!t.id||!ST.l||!LI[ST.l])return;const l=LI[ST.l];
+ if(t.id==="ln-fov-s"){const c=qs("#ln-fov-c");if(c)c.value="";updFov(l)}
+ else if(t.id==="ln-fov-c"){const v=t.value.trim();if(!v)return;const c=C.find(x=>(camName(x)+" ("+x.y+")")===v)||C.find(x=>qNorm(camName(x))===qNorm(v));const s=c&&camSensor(c);
+  if(!s){t.setCustomValidity("Câmera não encontrada");t.reportValidity();t.setCustomValidity("");return}
+  const sel=qs("#ln-fov-s");let o=qs("#ln-fov-o");if(!o){o=document.createElement("option");o.id="ln-fov-o";sel.prepend(o)}o.value="c:"+c.id;o.textContent="Câmera escolhida: "+camName(c)+" · "+sensTxt(s);sel.value=o.value;updFov(l)}});
+document.addEventListener("input",e=>{const t=e.target;if(t&&t.id==="ln-fov-f"&&ST.l&&LI[ST.l])updFov(LI[ST.l])});
+
 /* ---------- 9. casca da aba (subabas), eventos e inicialização ---------- */
 const LN0=new URLSearchParams(location.hash.slice(1));      /* o link como chegou: o mapa limpa o endereço ao abrir, então guardamos antes */
 let built=false,booted=false;
