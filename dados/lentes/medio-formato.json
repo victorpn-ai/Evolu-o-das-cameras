@@ -1,0 +1,274 @@
+[
+  {
+    "id": "hasselblad-v-planar-cf-80-f28",
+    "nome": "Hasselblad Planar CF 80mm f/2.8 T*",
+    "marca": "Hasselblad",
+    "encaixe": "Hasselblad V",
+    "tipo": "fixa",
+    "focal_min": 80,
+    "focal_max": 80,
+    "ab_max": 2.8,
+    "ab_max_tele": 2.8,
+    "ab_min": 22,
+    "cobertura": "médio formato 6x6",
+    "ano": 1982,
+    "ano_fim": 1999,
+    "peso_g": 510,
+    "filtro_mm": null,
+    "dist_min_foco_m": 0.9,
+    "foco": "manual",
+    "motor": null,
+    "estabilizacao": null,
+    "lamelas": 5,
+    "construcao": "7 elementos em 5 grupos",
+    "vedada": null,
+    "uso": ["retrato", "paisagem", "uso-geral"],
+    "resumo": "Normal de 80 mm para o sistema Hasselblad V, com ótica Zeiss e revestimento T*. Abertura máxima f/2.8 e foco totalmente manual. As fontes divergem sobre a construção ótica e a distância mínima de foco, e as datas de produção também variam entre elas.",
+    "pontos_fortes": [
+      "Ótica Zeiss com revestimento T* para o formato 6x6",
+      "Abertura máxima de f/2.8 em uma lente de 80 mm",
+      "Obturador de lâmina Prontor CF integrado"
+    ],
+    "pontos_fracos": [
+      "Foco manual, sem recursos automáticos",
+      "Pesa cerca de 510 g",
+      "Fontes divergem sobre construção e distância mínima de foco"
+    ],
+    "dica_usada": "Teste o obturador Prontor CF em todas as velocidades e o sincronismo de flash, já que é um obturador de lâmina. A montagem é baioneta B60, não rosca de filtro. Ken Rockwell indica 4 elementos em 3 grupos e 2,5 m de foco mínimo; o datasheet da Zeiss indica 7 em 5 e 0,9 m. Vale conferir a versão à venda.",
+    "preco": {
+      "usd": [250, 600],
+      "ref": "estimativa a partir das faixas citadas por Ken Rockwell (US$ 400 a 750 atualmente; US$ 175 a 500 em 2015)",
+      "data": "2026-12",
+      "vistos": []
+    },
+    "fontes": [
+      {
+        "t": "Datasheet Zeiss: Planar T* f/2.8 80 mm (Hasselblad)",
+        "u": "https://www.zeiss.com/content/dam/consumer-products/downloads/historical-products/photography/hasselblad-cf/en/datasheet-zeiss-planar-2880-en.pdf"
+      },
+      {
+        "t": "Ken Rockwell: Hasselblad 80mm f/2.8 CF",
+        "u": "https://kenrockwell.com/hasselblad/80mm-f28-cf.htm"
+      }
+    ],
+    "confianca": "media"
+  },
+  {
+    "id": "hasselblad-v-sonnar-cf-150-f4",
+    "nome": "Hasselblad Sonnar CF 150mm f/4 T*",
+    "marca": "Hasselblad",
+    "encaixe": "Hasselblad V",
+    "tipo": "fixa",
+    "focal_min": 150,
+    "focal_max": 150,
+    "ab_max": 4,
+    "ab_max_tele": 4,
+    "ab_min": 32,
+    "cobertura": "médio formato 6x6",
+    "ano": 1982,
+    "ano_fim": null,
+    "peso_g": 785,
+    "filtro_mm": null,
+    "dist_min_foco_m": 1.4,
+    "foco": "manual",
+    "motor": null,
+    "estabilizacao": null,
+    "lamelas": 5,
+    "construcao": "5 elementos em 3 grupos",
+    "vedada": null,
+    "uso": ["retrato", "uso-geral"],
+    "resumo": "Teleobjetiva de 150 mm para o sistema Hasselblad V, com projeto de cinco elementos em três grupos e abertura máxima f/4. Tem foco manual, obturador Prontor de lâmina e montagem de filtro em baioneta B60. As fontes consultadas concordam nos dados principais.",
+    "pontos_fortes": [
+      "Projeto simples, com cinco elementos em três grupos",
+      "Obturador Prontor de 1 s a 1/500 s, com posições B e F"
+    ],
+    "pontos_fracos": [
+      "Pesa entre 777 e 785 g, conforme a fonte",
+      "Distância mínima de foco de 1,4 m"
+    ],
+    "dica_usada": "Confirme que o obturador Prontor abre e fecha em todas as velocidades e que o flash sincroniza. A lente usa baioneta B60 em vez de rosca de filtro, então confira que o acessório encaixa nessa baioneta.",
+    "preco": {
+      "usd": [350, 600],
+      "ref": "estimativa; sem preço visto em US$ (uma loja europeia lista €549 como referência de condição, sem data)",
+      "data": "2026-12",
+      "vistos": []
+    },
+    "fontes": [
+      {
+        "t": "Datasheet Zeiss: Sonnar T* f/4 150 mm (Hasselblad)",
+        "u": "https://www.zeiss.com/content/dam/consumer-products/downloads/historical-products/photography/hasselblad-cf/en/datasheet-zeiss-sonnar-4150-en.pdf"
+      },
+      {
+        "t": "Kamerastore: Hasselblad 150mm f/4 Sonnar T* CF",
+        "u": "https://kamerastore.com/products/hasselblad-150mm-f4-sonnar-t-cf-hasselblad-v-4"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "hasselblad-v-distagon-cf-50-f4-fle",
+    "nome": "Hasselblad Distagon T* CF 50mm f/4 FLE",
+    "marca": "Hasselblad",
+    "encaixe": "Hasselblad V",
+    "tipo": "fixa",
+    "focal_min": 50,
+    "focal_max": 50,
+    "ab_max": 4,
+    "ab_max_tele": 4,
+    "ab_min": 22,
+    "cobertura": "médio formato 6x6",
+    "ano": 1989,
+    "ano_fim": 2000,
+    "peso_g": 802,
+    "filtro_mm": null,
+    "dist_min_foco_m": 0.5,
+    "foco": "manual",
+    "motor": null,
+    "estabilizacao": null,
+    "lamelas": 5,
+    "construcao": "9 elementos em 8 grupos",
+    "vedada": null,
+    "uso": ["arquitetura", "paisagem", "uso-geral"],
+    "resumo": "Lente de 50 mm para o sistema Hasselblad V, na versão FLE, com elementos flutuantes para melhorar o desempenho em distância curta. Abertura máxima f/4, foco manual e montagem de filtro em baioneta B60. Segundo as fontes, a versão CF FLE foi produzida de 1989 a 2000.",
+    "pontos_fortes": [
+      "Elementos flutuantes (FLE) para melhor desempenho em distância curta",
+      "Desenho óptico diferente da versão CF anterior, segundo Ken Rockwell"
+    ],
+    "pontos_fracos": [
+      "Pesa cerca de 800 g",
+      "Versões CFi FLE têm marcações menos legíveis e pegada diferente"
+    ],
+    "dica_usada": "Distinga a CF FLE (1989 a 2000) da CFi FLE (2000 a 2013). Ken Rockwell afirma que a ótica é a mesma, mas as marcações e a pegada mudam. Confirme o obturador Prontor e se o ajuste manual dos elementos flutuantes funciona. A montagem é baioneta B60.",
+    "preco": {
+      "usd": [700, 1000],
+      "ref": "estimativa; sem preço visto em US$ (uma loja europeia lista unidades restauradas entre €779 e €949, com referência de €999)",
+      "data": "2026-12",
+      "vistos": []
+    },
+    "fontes": [
+      {
+        "t": "Kamerastore: Hasselblad 50mm f/4 Distagon T* CF FLE (20046)",
+        "u": "https://kamerastore.com/products/hasselblad-50mm-f4-distagon-t-fle-cf-hasselblad-v"
+      },
+      {
+        "t": "Ken Rockwell: Hasselblad Distagon 50mm f/4 CF",
+        "u": "https://www.kenrockwell.com/hasselblad/50mm-f4-cf.htm"
+      }
+    ],
+    "confianca": "media"
+  },
+  {
+    "id": "hasselblad-h-hc-80-f28",
+    "nome": "Hasselblad HC 80mm f/2.8",
+    "marca": "Hasselblad",
+    "encaixe": "Hasselblad H",
+    "tipo": "fixa",
+    "focal_min": 80,
+    "focal_max": 80,
+    "ab_max": 2.8,
+    "ab_max_tele": 2.8,
+    "ab_min": 32,
+    "cobertura": "médio formato 44x33",
+    "ano": 2002,
+    "ano_fim": null,
+    "peso_g": 475,
+    "filtro_mm": 67,
+    "dist_min_foco_m": 0.7,
+    "foco": "motor na lente",
+    "motor": "autofocus com motor na lente (segundo KEH)",
+    "estabilizacao": null,
+    "lamelas": null,
+    "construcao": "6 elementos em 6 grupos",
+    "vedada": null,
+    "uso": ["uso-geral", "retrato"],
+    "resumo": "Lente normal de 80 mm para o sistema H, com foco automático pelo motor da própria lente e abertura máxima f/2.8. Pesa 475 g, tem rosca de filtro de 67 mm e foco mínimo de 0,7 m. Um anúncio da KEH também a lista para a montagem Fuji GX645AF.",
+    "pontos_fortes": [
+      "Foco automático com motor na lente",
+      "Rosca de filtro de 67 mm"
+    ],
+    "pontos_fracos": [
+      "Abertura máxima de f/2.8",
+      "Distância mínima de foco de 0,7 m"
+    ],
+    "dica_usada": "Como o foco automático depende do motor da lente, teste o foco em toda a faixa de distância. Confira também a abertura de f/2.8 até f/32, que as fontes dão como faixa de diafragma.",
+    "preco": {
+      "usd": [400, 550],
+      "ref": "KEH: US$ 488 em condição excelente, visto em 2026-12-16",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 488,
+          "max": 488,
+          "fonte": "KEH",
+          "url": "https://www.keh.com/shop/hasselblad-80mm-f-2-8-hc-lens-for-hasselblad-h-fuji-gx645-series-67.html",
+          "data": "2026-12-16",
+          "obs": "condição EX; anúncio com uma unidade restante"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Shuttermuse: Hasselblad HC 80mm f/2.8",
+        "u": "https://shuttermuse.com/lens/hasselblad-hc-80mm-f-2-8/"
+      },
+      {
+        "t": "Robisa: ficha técnica HCD 2,8/80 (HC80_EN_v4)",
+        "u": "https://www.robisa.es/wp-content/uploads/2021/03/HC80_EN_v4.pdf"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "hasselblad-xcd-45-f35",
+    "nome": "Hasselblad XCD 45mm f/3.5",
+    "marca": "Hasselblad",
+    "encaixe": "Hasselblad XCD",
+    "tipo": "fixa",
+    "focal_min": 45,
+    "focal_max": 45,
+    "ab_max": 3.5,
+    "ab_max_tele": 3.5,
+    "ab_min": 32,
+    "cobertura": "médio formato 44x33",
+    "ano": 2016,
+    "ano_fim": null,
+    "peso_g": 417,
+    "filtro_mm": 67,
+    "dist_min_foco_m": 0.4,
+    "foco": "motor na lente",
+    "motor": null,
+    "estabilizacao": null,
+    "lamelas": null,
+    "construcao": "9 elementos em 7 grupos",
+    "vedada": null,
+    "uso": ["paisagem", "arquitetura", "uso-geral"],
+    "resumo": "Lente normal de 45 mm para o sistema X, anunciada em 2016 para o formato 44x33. Tem abertura f/3.5, foco automático e distância mínima de 0,4 m, com 9 elementos em 7 grupos e 417 g. As fontes consultadas não confirmam o número de lâminas do diafragma.",
+    "pontos_fortes": [
+      "Leve para o formato, com 417 g",
+      "Distância mínima de foco de 0,4 m"
+    ],
+    "pontos_fracos": [
+      "Abertura máxima de f/3.5",
+      "Número de lâminas não confirmado nas fontes"
+    ],
+    "dica_usada": "Teste o foco automático e o diafragma de f/3.5 a f/32. A rosca de filtro é de 67 mm. As fontes dizem apenas que a lente tem foco automático e manual, sem detalhar o motor.",
+    "preco": {
+      "usd": [1000, 1500],
+      "ref": "estimativa; sem preço visto em US$ (a página de aluguel e venda da Lensrentals não mostrou preço de uso)",
+      "data": "2026-12",
+      "vistos": []
+    },
+    "fontes": [
+      {
+        "t": "Lenstip: Hasselblad XCD 45 mm f/3.5, especificações",
+        "u": "https://www.lenstip.com/1454-Hasselblad_XCD_45_mm_f_3.5-lens_specifications.html"
+      },
+      {
+        "t": "Sansmirror: Hasselblad XCD 45mm f/3.5",
+        "u": "https://sansmirror.com/lenses/lens-database/lenses-from-camera-makers/hasselblad-xcd-lenses/hasselblad-xcd-45mm-f35.html"
+      }
+    ],
+    "confianca": "alta"
+  }
+]
