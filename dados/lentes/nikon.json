@@ -1,0 +1,1609 @@
+[
+ {
+  "id": "nikkor-ai-s-50-f14",
+  "nome": "Ai-S Nikkor 50mm f/1.4S",
+  "marca": "Nikon",
+  "encaixe": "Nikon F",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 1.4,
+  "ab_max_tele": 1.4,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1981,
+  "ano_fim": null,
+  "peso_g": 246,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 0.45,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": "7 elementos em 6 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "baixa-luz",
+   "rua"
+  ],
+  "resumo": "Versão Ai-S, de 1981, do 50 mm f/1.4 de foco manual da Nikon: sete elementos em seis grupos, diafragma de 7 lâminas e rosca de filtro de 52 mm. Pesa cerca de 246 g, foca a partir de 45 cm e tem anel de abertura mecânico, sem eletrônica nem foco automático.",
+  "pontos_fortes": [
+   "f/1,4 em uma lente compacta: cerca de 246 g e filtro de 52 mm",
+   "Construção mecânica simples, com anel de abertura próprio e sem eletrônica para falhar",
+   "Encaixe Nikon F: serve em câmeras de filme Nikon e, com adaptador, em mirrorless"
+  ],
+  "pontos_fracos": [
+   "Sem foco automático: foco e abertura são totalmente manuais",
+   "Foco mínimo de 45 cm, sem recursos de macro"
+  ],
+  "dica_usada": "É uma lente de 1981: procure névoa ou fungo no interior contra a luz, óleo nas lâminas do diafragma e graxa ressecada no anel de foco (giro duro ou irregular). Confirme que o anel de abertura clica em cada valor e que as lâminas abrem e fecham sem demora.",
+  "preco": {
+   "usd": [
+    120,
+    220
+   ],
+   "ref": "Estimativa editorial: Ken Rockwell cita cerca de US$ 150 para exemplares usados; a loja japonesa minnacamera listou unidades já vendidas entre ¥23.038 e ¥37.160. Nenhum anúncio americano visto.",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "jp",
+     "min": 23038,
+     "max": 37160,
+     "fonte": "minnacamera (Japão)",
+     "url": "https://www.minnacamera.com/products/l1137",
+     "data": "2026-12-16",
+     "obs": "Unidades listadas como vendidas na loja, sem data da venda; preço varia com a condição."
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Nikon USA: Nikkor 50mm f/1.4 (página do produto)",
+    "u": "https://www.nikonusa.com/p/nikkor-50mm-f14/1433/overview"
+   },
+   {
+    "t": "Photography Life: Nikon Nikkor 50mm f/1.4 Ai-S",
+    "u": "https://photographylife.com/lenses/nikon-nikkor-50mm-f1-4-ai-s"
+   },
+   {
+    "t": "Ken Rockwell: Nikon 50mm f/1.4 AI-S",
+    "u": "https://kenrockwell.com/nikon/50mm-f14-ais.htm"
+   },
+   {
+    "t": "Yodobashi (Nikon): Ai-S Nikkor 50mm f/1.4S",
+    "u": "https://photo.yodobashi.com/nikon/lens/ai50_f14s/index_e.html"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": null,
+  "kit_com": []
+ },
+ {
+  "id": "af-nikkor-50-f18d",
+  "nome": "AF Nikkor 50mm f/1.8D",
+  "marca": "Nikon",
+  "encaixe": "Nikon F",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 1.8,
+  "ab_max_tele": 1.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 2002,
+  "ano_fim": null,
+  "peso_g": 155,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 0.45,
+  "foco": "motor no corpo",
+  "motor": "parafuso de foco do corpo (AF-D, sem motor na lente)",
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "baixa-luz",
+   "uso-geral"
+  ],
+  "resumo": "Versão D do 50 mm f/1.8 com foco automático, apresentada em fevereiro de 2002. Tem seis elementos em cinco grupos, 7 lâminas, rosca de 52 mm e pesa cerca de 155 g. Não possui motor próprio: o foco automático depende do motor no corpo da câmera.",
+  "pontos_fortes": [
+   "Muito leve (cerca de 155 g) e compacta",
+   "Abertura f/1,8 a preço baixo no mercado de usadas",
+   "Rosca de 52 mm e foco mínimo de 45 cm"
+  ],
+  "pontos_fracos": [
+   "Sem motor de foco: nas D40 e D3100, por exemplo, só funciona com foco manual",
+   "Foco mínimo de 45 cm, sem recursos de macro"
+  ],
+  "dica_usada": "Confirme que sua câmera tem motor de foco no corpo (D90 e D7000, por exemplo); em corpos de entrada sem motor, como as famílias D40, D60, D3000 e D5000, a lente só foca à mão. Procure fungo e poeira contra a luz e teste o foco automático do infinito ao mínimo.",
+  "preco": {
+   "usd": [
+    60,
+    110
+   ],
+   "ref": "Anúncios vistos em 16/12/2026: MPB (33 unidades usadas, US$ 61 a US$ 91), Adorama (média de US$ 82) e B&H (US$ 108,95, estado 9).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 61,
+     "max": 91,
+     "fonte": "MPB",
+     "url": "https://www.mpb.com/en-us/product/nikon-af-nikkor-50mm-f-1-8d",
+     "data": "2026-12-16",
+     "obs": "33 unidades usadas; Excellent US$ 89, Good US$ 76."
+    },
+    {
+     "m": "us",
+     "min": 82,
+     "max": 82,
+     "fonte": "Adorama",
+     "url": "https://www.adorama.com/us1948707.html",
+     "data": "2026-12-16",
+     "obs": "Valor médio exibido pela loja para a lente usada."
+    },
+    {
+     "m": "us",
+     "min": 108.95,
+     "max": 108.95,
+     "fonte": "B&H Photo (usadas)",
+     "url": "https://www.bhphotovideo.com/c/product/803473627-USE/nikon_2137_af_nikkor_50mm_f_1_8d.html",
+     "data": "2026-12-16",
+     "obs": "Usada, estado 9 na escala da loja."
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Nikon USA: AF Nikkor 50mm f/1.8D (página do produto)",
+    "u": "https://www.nikonusa.com/p/af-nikkor-50mm-f18d/2137/overview"
+   },
+   {
+    "t": "Wikipédia: Nikon AF Nikkor 50 mm f/1.8D",
+    "u": "https://en.wikipedia.org/wiki/Nikon_AF_Nikkor_50_mm_f/1.8D"
+   },
+   {
+    "t": "MPB: Nikon AF Nikkor 50mm f/1.8D (usadas)",
+    "u": "https://www.mpb.com/en-us/product/nikon-af-nikkor-50mm-f-1-8d"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": "Nikon AF Nikkor 50 mm f/1.8D",
+  "kit_com": [],
+  "substituida_por": "AF-S Nikkor 50mm f/1.8G"
+ },
+ {
+  "id": "af-s-nikkor-50-f18g",
+  "nome": "AF-S Nikkor 50mm f/1.8G",
+  "marca": "Nikon",
+  "encaixe": "Nikon F",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 1.8,
+  "ab_max_tele": 1.8,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 2011,
+  "ano_fim": null,
+  "peso_g": 185,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 0.45,
+  "foco": "motor na lente",
+  "motor": "AF-S (Silent Wave Motor)",
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": "7 elementos em 6 grupos (1 asférico)",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "baixa-luz",
+   "rua",
+   "uso-geral"
+  ],
+  "resumo": "50 mm f/1.8 com motor AF-S, anunciado em abril de 2011. O motor fica na lente, então o foco automático funciona também em corpos de entrada sem motor. Tem sete elementos em seis grupos (um asférico), sete lâminas arredondadas, rosca de 58 mm e cerca de 185 g.",
+  "pontos_fortes": [
+   "Foco automático com motor na lente, inclusive em câmeras de entrada",
+   "Leve (cerca de 185 g) e com diafragma de 7 lâminas arredondadas",
+   "Preço baixo no mercado de usadas para um f/1,8 AF-S"
+  ],
+  "pontos_fracos": [
+   "Sem estabilização de imagem (VR)",
+   "Foco mínimo de 45 cm: não serve para aproximações",
+   "Rosca de 58 mm, diferente da de 52 mm das 50 mm anteriores"
+  ],
+  "dica_usada": "Teste o foco automático em várias distâncias, atento a ruído ou hesitação do motor, e confirme que o anel de foco manual gira sem folga. Procure poeira, fungo ou riscos na lente frontal. Anúncios com névoa interna aparecem por preço bem abaixo do normal.",
+  "preco": {
+   "usd": [
+    80,
+    140
+   ],
+   "ref": "MPB: 84 unidades usadas de US$ 76 a US$ 135 (cópia da página de 12/12/2026); Map Camera (Japão): ¥17.000 por uma unidade com névoa leve.",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 76,
+     "max": 135,
+     "fonte": "MPB",
+     "url": "https://www.mpb.com/en-us/product/nikon-af-s-nikkor-50mm-f-1-8g",
+     "data": "2026-12-12",
+     "obs": "84 unidades; Like new US$ 135, Excellent US$ 111, Good US$ 108."
+    },
+    {
+     "m": "jp",
+     "min": 17000,
+     "max": 17000,
+     "fonte": "Map Camera (Japão)",
+     "url": "https://www.mapcamera.com/item/3717030833474",
+     "data": "2026-12-16",
+     "obs": "Unidade usada com névoa leve informada pela loja; preço abaixo do típico."
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Nikon Imaging: AF-S NIKKOR 50mm f/1.8G",
+    "u": "https://imaging.nikon.com/lineup/lens/f-mount/singlefocal/normal/af-s_50mmf_18g"
+   },
+   {
+    "t": "Nikon (comunicado, 27/04/2011): AF-S NIKKOR 50mm f/1.8G",
+    "u": "https://nikon.com/news/2011/0427_af-s50mmf18g_01.htm"
+   },
+   {
+    "t": "MPB: Nikon AF-S Nikkor 50mm f/1.8G (usadas)",
+    "u": "https://www.mpb.com/en-us/product/nikon-af-s-nikkor-50mm-f-1-8g"
+   }
+  ],
+  "confianca": "media",
+  "wiki": null,
+  "kit_com": [],
+  "substitui": "AF Nikkor 50mm f/1.8D"
+ },
+ {
+  "id": "af-s-nikkor-24-70-f28g",
+  "nome": "AF-S Nikkor 24-70mm f/2.8G ED",
+  "marca": "Nikon",
+  "encaixe": "Nikon F",
+  "tipo": "zoom",
+  "focal_min": 24,
+  "focal_max": 70,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 2007,
+  "ano_fim": null,
+  "peso_g": 900,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 0.38,
+  "foco": "motor na lente",
+  "motor": "AF-S (Silent Wave Motor)",
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": "15 elementos em 11 grupos",
+  "vedada": true,
+  "uso": [
+   "casamento",
+   "paisagem",
+   "retrato",
+   "documental",
+   "uso-geral"
+  ],
+  "resumo": "Zoom padrão f/2.8 constante para full frame, anunciado em 23/08/2007 e à venda desde novembro daquele ano. Tem 15 elementos em 11 grupos, 9 lâminas, filtro de 77 mm e cerca de 900 g. Não tem estabilização; foi sucedido pelo 24-70 f/2.8E ED VR.",
+  "pontos_fortes": [
+   "Abertura constante f/2,8 em toda a faixa de 24 a 70 mm",
+   "Motor AF-S na lente, com foco automático nos corpos Nikon compatíveis",
+   "Construção resistente a poeira e umidade, segundo a Wikipédia",
+   "Foco mínimo de 38 cm"
+  ],
+  "pontos_fracos": [
+   "Pesada e volumosa: cerca de 900 g e filtro de 77 mm",
+   "Sem estabilização de imagem (VR), ao contrário do sucessor"
+  ],
+  "dica_usada": "Lente de uso profissional intenso: inspecione contra a luz fungo, poeira e riscos na lente frontal, teste o foco automático em toda a faixa de zoom e confirme que os anéis de zoom e de foco giram sem folga. Fotografe uma cena de alto contraste em f/2,8 para ver se a imagem está nítida de modo uniforme.",
+  "preco": {
+   "usd": [
+    350,
+    600
+   ],
+   "ref": "MPB (16/12/2026): 40 unidades usadas de US$ 219 a US$ 654 (Like new US$ 654, Excellent US$ 589, Good US$ 419, Well used US$ 404); a faixa exclui os exemplares mais gastos.",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 219,
+     "max": 654,
+     "fonte": "MPB",
+     "url": "https://www.mpb.com/en-us/product/nikon-af-s-nikkor-24-70mm-f-2-8g-if-ed",
+     "data": "2026-12-16",
+     "obs": "40 unidades; Like new US$ 654, Excellent US$ 589, Good US$ 419, Well used US$ 404."
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Nikon USA (comunicado, 2007): zoom profissionais AF-S NIKKOR 24-70mm f/2.8G ED",
+    "u": "https://www.nikonusa.com/press-room/professional-zoom-lenses-enter"
+   },
+   {
+    "t": "Nikon Imaging: AF-S NIKKOR 24-70mm f/2.8G ED",
+    "u": "https://imaging.nikon.com/imaging/lineup/lens/f-mount/zoom/normalzoom/af-s_zoom24-70mmf_28g/"
+   },
+   {
+    "t": "Wikipédia: Nikon AF-S NIKKOR 24-70 mm 1:2,8G ED",
+    "u": "https://en.wikipedia.org/wiki/Nikon_AF-S_NIKKOR_24%E2%80%9370_mm_1:2,8G_ED"
+   },
+   {
+    "t": "MPB: Nikon AF-S Nikkor 24-70mm f/2.8G IF-ED (usadas)",
+    "u": "https://www.mpb.com/en-us/product/nikon-af-s-nikkor-24-70mm-f-2-8g-if-ed"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": "Nikon AF-S NIKKOR 24–70 mm 1:2,8G ED",
+  "kit_com": [],
+  "substituida_por": "AF-S Nikkor 24-70mm f/2.8E ED VR"
+ },
+ {
+  "id": "af-p-dx-nikkor-18-55-vr",
+  "nome": "AF-P DX Nikkor 18-55mm f/3.5-5.6G VR",
+  "marca": "Nikon",
+  "encaixe": "Nikon F",
+  "tipo": "zoom",
+  "focal_min": 18,
+  "focal_max": 55,
+  "ab_max": 3.5,
+  "ab_max_tele": 5.6,
+  "ab_min": 38,
+  "cobertura": "APS-C",
+  "ano": 2016,
+  "ano_fim": null,
+  "peso_g": 205,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 0.25,
+  "foco": "motor na lente",
+  "motor": "AF-P (motor de passo)",
+  "estabilizacao": "VR, até 4,0 stops",
+  "lamelas": 7,
+  "construcao": "12 elementos em 9 grupos (2 asféricos)",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "viagem",
+   "rua"
+  ],
+  "resumo": "Zoom padrão DX com estabilização, motor de passo AF-P e tubo retrátil, anunciado em janeiro de 2016. Foi a lente de kit da D3500. Tem 12 elementos em 9 grupos, filtro de 55 mm e cerca de 205 g. Só funciona em câmeras compatíveis com AF-P.",
+  "pontos_fortes": [
+   "Leve (cerca de 205 g) e curta quando recolhida",
+   "Estabilização VR de até 4,0 stops",
+   "Foco automático por motor de passo na lente (AF-P)",
+   "Foco mínimo de 25 cm"
+  ],
+  "pontos_fracos": [
+   "Compatibilidade restrita: o manual da D3500 informa que não funciona em SLRs de filme nem na D3300 e anteriores",
+   "Abertura variável e modesta (f/3,5 a f/5,6), limitada em pouca luz",
+   "O flash embutido pode causar vinheta em 18 mm abaixo de 1 m, segundo o manual da D3500"
+  ],
+  "dica_usada": "Confirme que sua câmera aceita AF-P: o manual da D3500 avisa que corpos mais antigos não são compatíveis e que alguns precisam de atualização de firmware. Verifique se o tubo retrátil estende e recolhe sem folga e se o VR não faz ruído estranho. Não confunda com os 18-55 AF-S DX VR, que são outras lentes.",
+  "preco": {
+   "usd": [
+    60,
+    100
+   ],
+   "ref": "Único anúncio visto: B&H (usada, estado 9) por US$ 74,95; o restante da faixa é estimativa editorial.",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 74.95,
+     "max": 74.95,
+     "fonte": "B&H Photo (usadas)",
+     "url": "https://www.bhphotovideo.com/c/product/803418068-USE/nikon_20059_af_p_dx_nikkor_18_55mm.html",
+     "data": "2026-12-16",
+     "obs": "Usada, estado 9 na escala da loja."
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Nikon (comunicado, 05/01/2016): AF-P DX NIKKOR 18-55mm f/3.5-5.6G VR",
+    "u": "https://www.nikon.com/company/news/2016/0105_lens_01/"
+   },
+   {
+    "t": "Manual online da D3500: lentes de kit",
+    "u": "https://onlinemanual.nikonimglib.com/d3500/en/17_kit_lenses_01.html"
+   },
+   {
+    "t": "B&H Photo: AF-P DX Nikkor 18-55mm f/3.5-5.6G VR (usada)",
+    "u": "https://www.bhphotovideo.com/c/product/803418068-USE/nikon_20059_af_p_dx_nikkor_18_55mm.html"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": null,
+  "kit_com": [
+   "nd3500"
+  ]
+ },
+ {
+  "id": "af-s-dx-nikkor-35-f18g",
+  "nome": "AF-S DX Nikkor 35mm f/1.8G",
+  "marca": "Nikon",
+  "encaixe": "Nikon F",
+  "tipo": "fixa",
+  "focal_min": 35,
+  "focal_max": 35,
+  "ab_max": 1.8,
+  "ab_max_tele": 1.8,
+  "ab_min": 22,
+  "cobertura": "APS-C",
+  "ano": 2009,
+  "ano_fim": null,
+  "peso_g": 200,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 0.3,
+  "foco": "motor na lente",
+  "motor": "AF-S (Silent Wave Motor)",
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": "8 elementos em 6 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "rua",
+   "baixa-luz",
+   "uso-geral"
+  ],
+  "resumo": "Lente normal para câmeras DX (APS-C), com campo de visão equivalente a cerca de 52 mm em full frame, anunciada em fevereiro de 2009. Tem motor AF-S, oito elementos em seis grupos, sete lâminas, rosca de 52 mm e cerca de 200 g. Foi projetada para o círculo de imagem DX.",
+  "pontos_fortes": [
+   "Abertura f/1,8 em lente leve, de cerca de 200 g",
+   "Motor AF-S na lente: foco automático também em câmeras DX de entrada",
+   "Foco mínimo de 30 cm"
+  ],
+  "pontos_fracos": [
+   "Projetada para APS-C: em câmeras full frame a imagem é recortada (modo DX)",
+   "Sem estabilização de imagem (VR)"
+  ],
+  "dica_usada": "Não confunda com o AF-S Nikkor 35mm f/1.8G ED, que é a versão para full frame, maior e mais cara. Teste o foco automático em várias distâncias e examine contra a luz poeira, fungo e riscos na lente frontal.",
+  "preco": {
+   "usd": [
+    105,
+    140
+   ],
+   "ref": "MPB (cópia da página de 12/12/2026): 94 unidades usadas de US$ 105 a US$ 139 (Well used US$ 105, Good US$ 130, Excellent US$ 139).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 105,
+     "max": 139,
+     "fonte": "MPB",
+     "url": "https://www.mpb.com/en-us/product/nikon-af-s-dx-nikkor-35mm-f-1-8g",
+     "data": "2026-12-12",
+     "obs": "94 unidades; Well used US$ 105, Good US$ 130, Excellent US$ 139."
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Nikon (comunicado, 09/02/2009): AF-S DX NIKKOR 35mm f/1.8G",
+    "u": "https://www.nikon.com/news/2009/0209_nikkor_01.htm"
+   },
+   {
+    "t": "Wikipédia: Nikon AF-S DX Nikkor 35mm f/1.8G",
+    "u": "https://en.wikipedia.org/wiki/Nikon_AF-S_DX_Nikkor_35mm_f/1.8G"
+   },
+   {
+    "t": "MPB: Nikon AF-S DX Nikkor 35mm f/1.8G (usadas)",
+    "u": "https://www.mpb.com/en-us/product/nikon-af-s-dx-nikkor-35mm-f-1-8g"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": "Nikon AF-S DX Nikkor 35mm f/1.8G",
+  "kit_com": []
+ },
+ {
+  "id": "af-s-nikkor-85-f18g",
+  "nome": "AF-S Nikkor 85mm f/1.8G",
+  "marca": "Nikon",
+  "encaixe": "Nikon F",
+  "tipo": "fixa",
+  "focal_min": 85,
+  "focal_max": 85,
+  "ab_max": 1.8,
+  "ab_max_tele": 1.8,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 2012,
+  "ano_fim": null,
+  "peso_g": 350,
+  "filtro_mm": 67,
+  "dist_min_foco_m": 0.8,
+  "foco": "motor na lente",
+  "motor": "AF-S (Silent Wave Motor)",
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": "9 elementos em 9 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "casamento",
+   "baixa-luz"
+  ],
+  "resumo": "Telefoto curta para retrato, lançada em janeiro de 2012 como sucessora da AF 85 mm f/1.8D. O motor AF-S fica na lente, então o foco automático funciona também em corpos de entrada sem motor. Tem nove elementos em nove grupos, sete lâminas arredondadas, rosca de 67 mm e cerca de 350 g.",
+  "pontos_fortes": [
+   "Motor AF-S na lente: foco automático inclusive em corpos sem motor",
+   "f/1,8 na distância clássica de retrato (85 mm)",
+   "Peso moderado, de cerca de 350 g"
+  ],
+  "pontos_fracos": [
+   "Foco mínimo de 80 cm",
+   "Sem estabilização de imagem (VR)"
+  ],
+  "dica_usada": "Teste o foco automático em várias distâncias, atento a hesitação ou ruído do motor AF-S, e examine contra a luz fungo, poeira e riscos. A faixa de preço de usadas é ampla, então compare vários anúncios e a condição de cada um.",
+  "preco": {
+   "usd": [
+    170,
+    290
+   ],
+   "ref": "MPB (cópia da página de 28/10/2026): 43 unidades usadas de US$ 169 a US$ 289.",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 169,
+     "max": 289,
+     "fonte": "MPB",
+     "url": "https://www.mpb.com/en-us/product/nikon-af-s-nikkor-85mm-f-1-8g?page=2",
+     "data": "2026-10-28",
+     "obs": "43 unidades; cópia da página de 28/10/2026, mais antiga que as demais."
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Nikon Imaging: AF-S NIKKOR 85mm f/1.8G",
+    "u": "https://imaging.nikon.com/lineup/lens/f-mount/singlefocal/normal/af-s_nikkor85mmf_18g/"
+   },
+   {
+    "t": "MPB: Nikon AF-S Nikkor 85mm f/1.8G (usadas)",
+    "u": "https://www.mpb.com/en-us/product/nikon-af-s-nikkor-85mm-f-1-8g?page=2"
+   }
+  ],
+  "confianca": "media",
+  "wiki": null,
+  "kit_com": [],
+  "substitui": "AF Nikkor 85mm f/1.8D"
+ },
+ {
+  "id": "af-s-nikkor-70-200-f28g-vr2",
+  "nome": "AF-S Nikkor 70-200mm f/2.8G ED VR II",
+  "marca": "Nikon",
+  "encaixe": "Nikon F",
+  "tipo": "zoom",
+  "focal_min": 70,
+  "focal_max": 200,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 2009,
+  "ano_fim": null,
+  "peso_g": 1540,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 1.4,
+  "foco": "motor na lente",
+  "motor": "AF-S (Silent Wave Motor)",
+  "estabilizacao": "VR II, até 4 stops",
+  "lamelas": 9,
+  "construcao": "21 elementos em 16 grupos (a Imaging Resource cita 15 grupos)",
+  "vedada": null,
+  "uso": [
+   "esporte",
+   "vida-selvagem",
+   "casamento",
+   "retrato",
+   "documental"
+  ],
+  "resumo": "Zoom tele f/2.8 constante com estabilização VR II, anunciado em 30/07/2009 e nas lojas a partir de novembro daquele ano. Tem 21 elementos em 16 grupos, 9 lâminas, rosca de 77 mm e cerca de 1,54 kg. Foi sucedido pelo 70-200 f/2.8E FL ED VR.",
+  "pontos_fortes": [
+   "Abertura constante f/2,8 em toda a faixa de 70 a 200 mm",
+   "VR II, com ganho de cerca de 4 stops segundo a Nikon",
+   "Motor AF-S na lente"
+  ],
+  "pontos_fracos": [
+   "Pesada e volumosa: cerca de 1,54 kg e filtro de 77 mm",
+   "Foco mínimo de 1,4 m"
+  ],
+  "dica_usada": "Lente profissional muito usada: confira folga no anel de zoom e no colar de tripé, ative o VR (ruído e imagem estável no visor) e teste o foco automático em toda a faixa. Procure fungo, poeira e riscos; no MPB a classificação é de condição cosmética e a diferença entre Good (US$ 544) e Excellent (US$ 894) é grande.",
+  "preco": {
+   "usd": [
+    540,
+    900
+   ],
+   "ref": "MPB (16/12/2026): unidades individuais de US$ 544 (Good) a US$ 964 (Like new); a lista de relacionados do MPB mostrava 10+ unidades entre US$ 259 e US$ 964, incluindo exemplares mais gastos.",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 544,
+     "max": 964,
+     "fonte": "MPB",
+     "url": "https://www.mpb.com/en-us/product/nikon-af-s-nikkor-70-200mm-f-2-8g-ed-vr-ii/excellent",
+     "data": "2026-12-16",
+     "obs": "Unidades listadas: Good US$ 544, Excellent US$ 894, Like new US$ 964 (condição cosmética)."
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Nikon (comunicado, 30/07/2009): AF-S NIKKOR 70-200mm f/2.8G ED VR II",
+    "u": "https://nikon.com/news/2009/0730_nikkor_04.htm"
+   },
+   {
+    "t": "Imaging Resource: especificações do AF-S Nikkor 70-200mm f/2.8G ED VR II",
+    "u": "https://imaging-resource.com/lenses/nikon/70-200mm-f2.8g-ed-vr-ii-af-s-nikkor/specifications/"
+   },
+   {
+    "t": "MPB: Nikon AF-S Nikkor 70-200mm f/2.8G ED VR II (usadas)",
+    "u": "https://www.mpb.com/en-us/product/nikon-af-s-nikkor-70-200mm-f-2-8g-ed-vr-ii/excellent"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": null,
+  "kit_com": [],
+  "substituida_por": "AF-S Nikkor 70-200mm f/2.8E FL ED VR"
+ },
+ {
+  "id": "af-s-nikkor-14-24-f28g",
+  "nome": "AF-S Nikkor 14-24mm f/2.8G ED",
+  "marca": "Nikon",
+  "encaixe": "Nikon F",
+  "tipo": "zoom",
+  "focal_min": 14,
+  "focal_max": 24,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 2007,
+  "ano_fim": null,
+  "peso_g": 1000,
+  "filtro_mm": null,
+  "dist_min_foco_m": 0.28,
+  "foco": "motor na lente",
+  "motor": "AF-S (Silent Wave Motor)",
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": "14 elementos em 11 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "arquitetura",
+   "astrofotografia",
+   "documental"
+  ],
+  "resumo": "Zoom ultra grande-angular f/2.8 constante para full frame, anunciado em agosto de 2007. A lente frontal é abaulada e a Nikon não informa rosca para filtro frontal. Tem 14 elementos em 11 grupos, 9 lâminas, motor AF-S e cerca de 1 kg.",
+  "pontos_fortes": [
+   "f/2,8 constante em um zoom ultra-angular de 14 a 24 mm",
+   "Motor AF-S na lente",
+   "Foco mínimo de 28 cm"
+  ],
+  "pontos_fracos": [
+   "Pesada para um grande-angular: cerca de 1 kg",
+   "Lente frontal abaulada, sem rosca informada para filtros frontais comuns",
+   "Sem estabilização de imagem (VR)"
+  ],
+  "dica_usada": "Examine a lente frontal abaulada contra a luz: riscos e marcas são visíveis e podem afetar flare e contraste. Teste o foco automático e o anel de zoom e procure poeira ou fungo no interior.",
+  "preco": {
+   "usd": [
+    440,
+    700
+   ],
+   "ref": "MPB (cópia da página de 24/11/2026): 23 unidades usadas de US$ 229 a US$ 694 (Well used US$ 444, Good US$ 489, Excellent US$ 589, Like new US$ 694).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 229,
+     "max": 694,
+     "fonte": "MPB",
+     "url": "https://www.mpb.com/en-us/product/nikon-af-s-nikkor-14-24mm-f-2-8g-if-ed",
+     "data": "2026-11-24",
+     "obs": "23 unidades; Well used US$ 444, Good US$ 489, Excellent US$ 589, Like new US$ 694."
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Nikon Imaging: AF-S NIKKOR 14-24mm f/2.8G ED",
+    "u": "https://imaging.nikon.com/imaging/lineup/lens/f-mount/zoom/widezoom/af-s_zoom14-24mmf_28g/"
+   },
+   {
+    "t": "Nikon Canadá: AF-S NIKKOR 14-24mm f/2.8G ED",
+    "u": "https://en.nikon.ca/p/af-s-nikkor-14-24mm-f-2-8g-ed/2163/overview"
+   },
+   {
+    "t": "Nikon USA (comunicado, 2007): zoom profissionais AF-S NIKKOR",
+    "u": "https://www.nikonusa.com/press-room/professional-zoom-lenses-enter"
+   },
+   {
+    "t": "MPB: Nikon AF-S Nikkor 14-24mm f/2.8G IF-ED (usadas)",
+    "u": "https://www.mpb.com/en-us/product/nikon-af-s-nikkor-14-24mm-f-2-8g-if-ed"
+   }
+  ],
+  "confianca": "media",
+  "wiki": null,
+  "kit_com": []
+ },
+ {
+  "id": "af-s-vr-micro-nikkor-105-f28g",
+  "nome": "AF-S VR Micro-Nikkor 105mm f/2.8G IF-ED",
+  "marca": "Nikon",
+  "encaixe": "Nikon F",
+  "tipo": "fixa",
+  "focal_min": 105,
+  "focal_max": 105,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 32,
+  "cobertura": "full frame",
+  "ano": 2006,
+  "ano_fim": null,
+  "peso_g": 790,
+  "filtro_mm": 62,
+  "dist_min_foco_m": 0.314,
+  "foco": "motor na lente",
+  "motor": "AF-S (Silent Wave Motor)",
+  "estabilizacao": "VR II, até 4 stops",
+  "lamelas": 9,
+  "construcao": "14 elementos em 12 grupos",
+  "vedada": null,
+  "uso": [
+   "macro",
+   "retrato",
+   "produto"
+  ],
+  "resumo": "Macro de 105 mm com reprodução 1:1, apresentada em fevereiro de 2006 como a primeira lente Micro-Nikkor com estabilização VR. Tem 14 elementos em 12 grupos, 9 lâminas, rosca de 62 mm e motor AF-S. O peso aparece como 790 g (ficha da Nikon, Wikipédia, Imaging Resource) ou 720 g (página da Nikon USA).",
+  "pontos_fortes": [
+   "Reprodução 1:1 com foco mínimo de 31 cm",
+   "Estabilização VR, de até 4 stops segundo a Nikon",
+   "Motor AF-S na lente"
+  ],
+  "pontos_fracos": [
+   "Pesada para uma macro de 105 mm (cerca de 790 g, segundo a ficha da Nikon)"
+  ],
+  "dica_usada": "Teste o VR (ruído de ativação e imagem estável no visor) e o foco automático em toda a faixa, inclusive perto do 1:1. Procure poeira ou fungo e folga no anel de foco. O peso informado varia entre fontes (720 a 790 g), então não use esse número para avaliar o exemplar.",
+  "preco": {
+   "usd": [
+    250,
+    450
+   ],
+   "ref": "MPB (cópia de 24/11/2026): 10+ unidades usadas de US$ 254 a US$ 449, vistas na lista de produtos relacionados da página do 14-24 f/2.8G, não na página do próprio produto.",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 254,
+     "max": 449,
+     "fonte": "MPB",
+     "url": "https://www.mpb.com/en-us/product/nikon-af-s-nikkor-14-24mm-f-2-8g-if-ed",
+     "data": "2026-11-24",
+     "obs": "Visto em produtos relacionados da página do 14-24; 10+ unidades."
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Nikon USA (comunicado, 2006): primeira Micro-Nikkor com VR",
+    "u": "https://www.nikonusa.com/press-room/nikon-unveils-first-ever-macro"
+   },
+   {
+    "t": "Nikon USA: AF-S VR Micro-Nikkor 105mm f/2.8G IF-ED",
+    "u": "https://www.nikonusa.com/p/af-s-vr-micro-nikkor-105mm-f-2-8g-if-ed/2160/overview"
+   },
+   {
+    "t": "Nikon USA: ficha técnica (sell sheet) da lente",
+    "u": "https://www.nikonusa.com/fileuploads/pdfs/105mm%20sell%20sheet.pdf"
+   },
+   {
+    "t": "Imaging Resource: especificações do AF-S VR Micro-Nikkor 105mm f/2.8G",
+    "u": "https://imaging-resource.com/lenses/nikon/105mm-f2.8g-if-ed-af-s-vr-micro-nikkor/specifications"
+   },
+   {
+    "t": "Wikipédia: Nikon AF-S VR 105mm f/2.8G IF-ED",
+    "u": "https://en.wikipedia.org/wiki/Nikon_AF-S_VR_105mm_f/2.8G_IF-ED"
+   }
+  ],
+  "confianca": "media",
+  "especial": "macro",
+  "wiki": "Nikon AF-S VR 105mm f/2.8G IF-ED",
+  "kit_com": []
+ },
+ {
+  "id": "af-s-nikkor-200-500-f56e-vr",
+  "nome": "AF-S Nikkor 200-500mm f/5.6E ED VR",
+  "marca": "Nikon",
+  "encaixe": "Nikon F",
+  "tipo": "zoom",
+  "focal_min": 200,
+  "focal_max": 500,
+  "ab_max": 5.6,
+  "ab_max_tele": 5.6,
+  "ab_min": 32,
+  "cobertura": "full frame",
+  "ano": 2015,
+  "ano_fim": null,
+  "peso_g": 2300,
+  "filtro_mm": 95,
+  "dist_min_foco_m": 2.2,
+  "foco": "motor na lente",
+  "motor": "AF-S (Silent Wave Motor)",
+  "estabilizacao": "VR, até 4,5 stops (CIPA)",
+  "lamelas": 9,
+  "construcao": "19 elementos em 12 grupos",
+  "vedada": null,
+  "uso": [
+   "vida-selvagem",
+   "esporte"
+  ],
+  "resumo": "Zoom super-telefoto f/5.6 constante com VR, anunciado em 4 de agosto de 2015 e usado em fauna e esporte. Tem 19 elementos em 12 grupos, 9 lâminas, rosca de 95 mm e motor AF-S. Pesa cerca de 2,3 kg com o colar de tripé (2,09 kg sem ele).",
+  "pontos_fortes": [
+   "Abertura constante f/5,6 em toda a faixa, de 200 a 500 mm",
+   "VR de até 4,5 stops (padrão CIPA, segundo a Nikon)",
+   "Motor AF-S na lente"
+  ],
+  "pontos_fracos": [
+   "Grande e pesada: cerca de 2,3 kg com o colar de tripé",
+   "Foco mínimo de 2,2 m e filtro de 95 mm"
+  ],
+  "dica_usada": "Examine o colar de tripé (giro e trava), o anel de zoom (folga ou dureza) e o VR ligado e desligado. Procure fungo, poeira e riscos na lente frontal e teste o foco automático em longa distância. Confira se o colar de tripé e o para-sol acompanham a lente.",
+  "preco": {
+   "usd": [
+    650,
+    900
+   ],
+   "ref": "MPB (cópia de 13/12/2026): 51 unidades usadas de US$ 399 a US$ 909 (Good US$ 789, Excellent US$ 889); a faixa exclui os exemplares mais gastos.",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 399,
+     "max": 909,
+     "fonte": "MPB",
+     "url": "https://www.mpb.com/en-us/product/nikon-af-s-nikkor-200-500mm-f-5-6e-ed-vr",
+     "data": "2026-12-13",
+     "obs": "51 unidades; Good US$ 789, Excellent US$ 889."
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Nikon (comunicado, 04/08/2015): AF-S NIKKOR 200-500mm f/5.6E ED VR",
+    "u": "https://www.nikon.com/company/news/2015/0804_lens_02/"
+   },
+   {
+    "t": "Nikon Imaging: AF-S NIKKOR 200-500mm f/5.6E ED VR",
+    "u": "https://imaging.nikon.com/lineup/lens/f-mount/zoom/telephotozoom/af-s_200-500mmf_56e_ed_vr"
+   },
+   {
+    "t": "MPB: Nikon AF-S Nikkor 200-500mm f/5.6E ED VR (usadas)",
+    "u": "https://www.mpb.com/en-us/product/nikon-af-s-nikkor-200-500mm-f-5-6e-ed-vr"
+   }
+  ],
+  "confianca": "media",
+  "wiki": null,
+  "kit_com": []
+ },
+ {
+  "id": "nikkor-z-50-f18-s",
+  "nome": "NIKKOR Z 50mm f/1.8 S",
+  "marca": "Nikon",
+  "encaixe": "Nikon Z",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 1.8,
+  "ab_max_tele": 1.8,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 2018,
+  "ano_fim": null,
+  "peso_g": 415,
+  "filtro_mm": 62,
+  "dist_min_foco_m": 0.4,
+  "foco": "motor na lente",
+  "motor": "STM (motor de passo)",
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": "12 elementos em 9 grupos (2 ED, 2 asféricos)",
+  "vedada": true,
+  "uso": [
+   "retrato",
+   "baixa-luz",
+   "rua",
+   "uso-geral"
+  ],
+  "resumo": "Normal f/1.8 da linha S para câmeras Nikon Z full frame, anunciada em agosto de 2018. Tem 12 elementos em 9 grupos (dois ED e dois asféricos), 9 lâminas, rosca de 62 mm e motor de passo STM. Pesa cerca de 415 g, bem mais que as 50 mm f/1.8 do sistema F, e a Nikon descreve projeto resistente a poeira e respingos, sem garantia de vedação total.",
+  "pontos_fortes": [
+   "Projeto da linha S, resistente a poeira e respingos segundo a Nikon",
+   "Foco automático por motor de passo STM",
+   "Foco mínimo de 40 cm"
+  ],
+  "pontos_fracos": [
+   "Mais pesada e maior que as 50 mm f/1.8 do sistema F (415 g)",
+   "Sem estabilização de imagem na lente"
+  ],
+  "dica_usada": "Lente recente: teste o foco automático e o foco manual em várias distâncias, procure poeira interna e riscos na lente frontal e confirme que a câmera reconhece a lente. Como a vedação não é garantida, desconfie de exemplares com sinais de umidade.",
+  "preco": {
+   "usd": [
+    340,
+    420
+   ],
+   "ref": "MPB (16/12/2026): três unidades individuais, de US$ 369 (Good) a US$ 389 (Excellent); a página não exibe faixa total.",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 369,
+     "max": 389,
+     "fonte": "MPB",
+     "url": "https://www.mpb.com/en-us/product/nikon-nikkor-z-50mm-f-1-8-s/good",
+     "data": "2026-12-16",
+     "obs": "Unidades listadas: Good US$ 369; Excellent US$ 374 e US$ 389."
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Nikon (comunicado, 23/08/2018): primeiras lentes NIKKOR Z",
+    "u": "https://nikon.com/news/2018/0823_nikkor-z_01.htm"
+   },
+   {
+    "t": "Nikon Imaging: NIKKOR Z 50mm f/1.8 S",
+    "u": "https://imaging.nikon.com/lineup/lens/z-mount/z_50mmf18s"
+   },
+   {
+    "t": "MPB: Nikon Nikkor Z 50mm f/1.8 S (usadas)",
+    "u": "https://www.mpb.com/en-us/product/nikon-nikkor-z-50mm-f-1-8-s/good"
+   }
+  ],
+  "confianca": "media",
+  "wiki": null,
+  "kit_com": []
+ },
+ {
+  "id": "nikkor-z-24-70-f4-s",
+  "nome": "NIKKOR Z 24-70mm f/4 S",
+  "marca": "Nikon",
+  "encaixe": "Nikon Z",
+  "tipo": "zoom",
+  "focal_min": 24,
+  "focal_max": 70,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 2018,
+  "ano_fim": null,
+  "peso_g": 500,
+  "filtro_mm": 72,
+  "dist_min_foco_m": 0.3,
+  "foco": "motor na lente",
+  "motor": "STM (motor de passo)",
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": "14 elementos em 11 grupos",
+  "vedada": true,
+  "uso": [
+   "viagem",
+   "paisagem",
+   "uso-geral",
+   "documental"
+  ],
+  "resumo": "Zoom padrão f/4 da linha S para câmeras Nikon Z full frame, anunciado em agosto de 2018. O tubo é retrátil e recolhe para o transporte. Tem 14 elementos em 11 grupos, 7 lâminas, rosca de 72 mm, motor STM e cerca de 500 g. A Nikon descreve projeto resistente a poeira e respingos, sem garantia de vedação total.",
+  "pontos_fortes": [
+   "Leve para um zoom padrão full frame: cerca de 500 g, com tubo retrátil",
+   "Foco mínimo de 30 cm",
+   "Projeto resistente a poeira e respingos, segundo a Nikon"
+  ],
+  "pontos_fracos": [
+   "Abertura f/4: menos luz e menos desfoque que um zoom f/2,8",
+   "Tubo retrátil, que precisa ser estendido para fotografar"
+  ],
+  "dica_usada": "Teste o mecanismo retrátil (destravar, estender e recolher sem folga ou trancos), o foco automático e o zoom em toda a faixa. Procure poeira interna e riscos e confirme que a câmera Z reconhece a lente.",
+  "preco": {
+   "usd": [
+    320,
+    430
+   ],
+   "ref": "MPB (cópia da página de 11/12/2026): 48 unidades usadas de US$ 319 a US$ 429 (Good US$ 344, Excellent US$ 384, Like new US$ 429).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 319,
+     "max": 429,
+     "fonte": "MPB",
+     "url": "https://www.mpb.com/en-us/product/nikon-nikkor-z-24-70mm-f-4-s",
+     "data": "2026-12-11",
+     "obs": "48 unidades; Good US$ 344, Excellent US$ 384, Like new US$ 429."
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Nikon Imaging: NIKKOR Z 24-70mm f/4 S",
+    "u": "https://imaging.nikon.com/lineup/lens/z-mount/z_24-70mmf4s/"
+   },
+   {
+    "t": "MPB: Nikon NIKKOR Z 24-70mm f/4 S (usadas)",
+    "u": "https://www.mpb.com/en-us/product/nikon-nikkor-z-24-70mm-f-4-s"
+   }
+  ],
+  "confianca": "media",
+  "wiki": null,
+  "kit_com": []
+ },
+ {
+  "id": "tamron-sp-70-200-f28-di-vc-usd-a009",
+  "nome": "Tamron SP 70-200mm f/2.8 Di VC USD (A009)",
+  "marca": "Tamron",
+  "encaixe": "Nikon F",
+  "tipo": "zoom",
+  "focal_min": 70,
+  "focal_max": 200,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 32,
+  "cobertura": "full frame",
+  "ano": 2012,
+  "ano_fim": null,
+  "peso_g": 1470,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 1.3,
+  "foco": "motor na lente",
+  "motor": "USD (Ultrasonic Silent Drive)",
+  "estabilizacao": "VC (Vibration Compensation)",
+  "lamelas": 9,
+  "construcao": "23 elementos em 17 grupos",
+  "vedada": null,
+  "uso": [
+   "esporte",
+   "casamento",
+   "retrato",
+   "vida-selvagem"
+  ],
+  "resumo": "Zoom tele f/2.8 constante da Tamron com estabilização VC e motor ultrassônico USD, anunciado em setembro de 2012; a versão para encaixe Nikon saiu em 22/11/2012. Tem 23 elementos em 17 grupos, 9 lâminas arredondadas, rosca de 77 mm e 1.470 g com o colar de tripé. A Tamron lista a lente como fora de venda.",
+  "pontos_fortes": [
+   "Abertura constante f/2,8 com estabilização VC",
+   "Motor ultrassônico USD na lente",
+   "Preço de usada abaixo do Nikkor 70-200 f/2.8G VR II no MPB (US$ 314 a US$ 609, contra US$ 544 a US$ 964)"
+  ],
+  "pontos_fracos": [
+   "Pesada: cerca de 1,47 kg com o colar de tripé",
+   "A Tamron lista a lente como fora de venda"
+  ],
+  "dica_usada": "Teste o VC (ligado e desligado) e o foco automático em toda a faixa, confira folga no colar de tripé e procure poeira, fungo e riscos. Em anúncios usados, confira se o colar de tripé acompanha a lente.",
+  "preco": {
+   "usd": [
+    310,
+    610
+   ],
+   "ref": "MPB (cópia de 02/12/2026): 6 unidades usadas; Good US$ 314, Well used US$ 424, Excellent US$ 609. Um item de US$ 214 é para peças e reparo e ficou fora da faixa.",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 314,
+     "max": 609,
+     "fonte": "MPB",
+     "url": "https://www.mpb.com/en-us/product/tamron-sp-70-200mm-f-2-8-di-vc-usd-nikon-fit",
+     "data": "2026-12-02",
+     "obs": "6 unidades; fora o item para peças (US$ 214): Good US$ 314, Well used US$ 424, Excellent US$ 609."
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Tamron: especificações do SP 70-200mm f/2.8 Di VC USD (A009)",
+    "u": "https://www.tamron.com/global/consumer/lenses/a009/spec.html"
+   },
+   {
+    "t": "Imaging Resource: especificações do Tamron SP 70-200mm f/2.8 Di VC USD",
+    "u": "https://www.imaging-resource.com/lenses/tamron/70-200mm-f2.8-di-vc-usd-sp/specifications/"
+   },
+   {
+    "t": "MPB: Tamron SP 70-200mm f/2.8 Di VC USD, encaixe Nikon (usadas)",
+    "u": "https://www.mpb.com/en-us/product/tamron-sp-70-200mm-f-2-8-di-vc-usd-nikon-fit"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": null,
+  "kit_com": []
+ },
+ {
+  "id": "af-nikkor-85-f18d",
+  "nome": "AF Nikkor 85mm f/1.8D",
+  "marca": "Nikon",
+  "encaixe": "Nikon F",
+  "tipo": "fixa",
+  "focal_min": 85,
+  "focal_max": 85,
+  "ab_max": 1.8,
+  "ab_max_tele": 1.8,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1994,
+  "ano_fim": null,
+  "peso_g": 380,
+  "filtro_mm": 62,
+  "dist_min_foco_m": 0.85,
+  "foco": "motor no corpo",
+  "motor": "parafuso de foco do corpo (AF-D, sem motor na lente)",
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": "6 elementos em 6 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "casamento",
+   "baixa-luz"
+  ],
+  "resumo": "Versão D do 85 mm f/1.8 autofoco da Nikon, lançada em 1994 como evolução da AF Nikkor 85mm f/1.8 de 1987. Tem seis elementos em seis grupos, 9 lâminas, rosca de 62 mm e cerca de 380 g. O foco automático depende do motor no corpo da câmera.",
+  "pontos_fortes": [
+   "Diafragma de 9 lâminas, para pontos de luz arredondados",
+   "Cerca de 380 g",
+   "Preço de usada menor que o da versão AF-S G (US$ 146 a US$ 154 contra US$ 169 a US$ 289 no MPB, em outubro de 2026)"
+  ],
+  "pontos_fracos": [
+   "Sem motor de foco: nas D40, D60, D3000 e D5000 só funciona com foco manual",
+   "Foco mínimo de 85 cm"
+  ],
+  "dica_usada": "Confirme que a câmera tem motor de foco no corpo (D90 e D7000, por exemplo); nas famílias D40, D60, D3000 e D5000 só há foco manual. Examine fungo, poeira e riscos e teste o foco automático do infinito ao mínimo.",
+  "preco": {
+   "usd": [
+    130,
+    190
+   ],
+   "ref": "MPB (cópia de 28/10/2026): 3 unidades usadas de US$ 146 a US$ 154, vistas na lista de relacionados da página do 85 f/1.8G; a faixa foi ampliada por estimativa editorial.",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 146,
+     "max": 154,
+     "fonte": "MPB",
+     "url": "https://www.mpb.com/en-us/product/nikon-af-s-nikkor-85mm-f-1-8g?page=2",
+     "data": "2026-10-28",
+     "obs": "Visto na seção de produtos relacionados da página do 85 f/1.8G; 3 unidades; cópia de 28/10/2026."
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Nikon USA: AF Nikkor 85mm f/1.8D (página do produto)",
+    "u": "https://www.nikonusa.com/p/af-nikkor-85mm-f18d/1931/overview"
+   },
+   {
+    "t": "lens-db: Nikon AF Nikkor 85mm f/1.8D (1994)",
+    "u": "https://lens-db.com/nikon-af-nikkor-85mm-f18d-1994"
+   },
+   {
+    "t": "MPB: página do AF-S Nikkor 85mm f/1.8G com relacionados (usadas)",
+    "u": "https://www.mpb.com/en-us/product/nikon-af-s-nikkor-85mm-f-1-8g?page=2"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": null,
+  "kit_com": [],
+  "substitui": "AF Nikkor 85mm f/1.8",
+  "substituida_por": "AF-S Nikkor 85mm f/1.8G"
+ },
+ {
+  "id": "nikon-series-e-50-f18",
+  "nome": "Nikon Lens Series E 50mm f/1.8 (versão de 1981)",
+  "marca": "Nikon",
+  "encaixe": "Nikon F",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 1.8,
+  "ab_max_tele": 1.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1981,
+  "ano_fim": null,
+  "peso_g": 155,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 0.6,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "rua",
+   "uso-geral"
+  ],
+  "resumo": "Normal f/1.8 manual da linha Series E, criada pela Nikon para câmeras compactas e econômicas como a EM; segundo a Nikon, a óptica é compartilhada com a Ai Nikkor 50mm f/1.8S de perfil baixo. Existiram duas versões: a preta de 1979 (135 g) e esta prateada de 1981 (155 g). Tem seis elementos em cinco grupos, 7 lâminas e filtro de 52 mm.",
+  "pontos_fortes": [
+   "Muito leve e compacta (cerca de 155 g)",
+   "f/1,8 com preço baixo no mercado de usadas",
+   "Encaixe Nikon F: serve em câmeras de filme Nikon e, com adaptador, em mirrorless"
+  ],
+  "pontos_fracos": [
+   "Foco e abertura totalmente manuais, sem eletrônica",
+   "Linha econômica da Nikon: Ken Rockwell relata revestimento simples (single coating)",
+   "Foco mínimo de 60 cm"
+  ],
+  "dica_usada": "Há duas versões (preta, de 1979, 135 g; e prateada, de 1981, 155 g), então confirme qual está sendo vendida. Procure fungo, névoa interna e graxa seca no anel de foco, e confirme que o anel de abertura clica de forma limpa.",
+  "preco": {
+   "usd": [
+    130,
+    210
+   ],
+   "ref": "KEH (16/12/2026): Excellent US$ 193 (US$ 206 com tampas) e Bargain US$ 137; exemplares em estado Ugly custam de US$ 42 a US$ 60 e ficaram fora da faixa.",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 42,
+     "max": 206,
+     "fonte": "KEH",
+     "url": "https://www.keh.com/shop/50-f1-8-ser-e-ais-52-lens.html",
+     "data": "2026-12-16",
+     "obs": "Excellent US$ 193 (US$ 206 com tampas); Bargain US$ 137 (US$ 104 com anel do filtro danificado); Ugly US$ 60 (US$ 42 com dano)."
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Nikon Imaging (história das Nikkor): No. 60, linha Series E",
+    "u": "https://imaging.nikon.com/history/story/0060/index.htm"
+   },
+   {
+    "t": "Ken Rockwell: Nikon 50mm f/1.8 Series E",
+    "u": "https://www.kenrockwell.com/nikon/50f18E.htm"
+   },
+   {
+    "t": "KEH: Nikon 50mm f/1.8 Series E Ai-S (usadas)",
+    "u": "https://www.keh.com/shop/50-f1-8-ser-e-ais-52-lens.html"
+   }
+  ],
+  "confianca": "media",
+  "wiki": null,
+  "kit_com": []
+ },
+ {
+  "id": "nikkor-ai-s-85-f14",
+  "nome": "Ai-S Nikkor 85mm f/1.4S",
+  "marca": "Nikon",
+  "encaixe": "Nikon F",
+  "tipo": "fixa",
+  "focal_min": 85,
+  "focal_max": 85,
+  "ab_max": 1.4,
+  "ab_max_tele": 1.4,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1981,
+  "ano_fim": null,
+  "peso_g": 620,
+  "filtro_mm": 72,
+  "dist_min_foco_m": 0.85,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": "7 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "casamento",
+   "baixa-luz"
+  ],
+  "resumo": "85 mm f/1.4 manual lançado em setembro de 1981; segundo a história da Nikon, só existiu a versão Ai-S dessa lente manual, e a sucessora AF (AF Nikkor 85mm f/1.4D IF) chegou em dezembro de 1995. Tem sete elementos em cinco grupos, 9 lâminas, rosca de 72 mm e cerca de 620 g. Ken Rockwell relata que a produção terminou em dezembro de 2005.",
+  "pontos_fortes": [
+   "f/1,4 em 85 mm, com diafragma de 9 lâminas",
+   "Construção mecânica, com anel de abertura próprio",
+   "Encaixe Nikon F: serve em câmeras de filme Nikon e, com adaptador, em mirrorless"
+  ],
+  "pontos_fracos": [
+   "Foco totalmente manual e distância mínima de 85 cm",
+   "Pesada para uma 85 mm manual (cerca de 620 g), com filtro de 72 mm"
+  ],
+  "dica_usada": "Procure fungo, névoa e óleo nas lâminas do diafragma, folga no anel de foco e verifique se o anel de abertura clica com firmeza. Compare com os preços de unidades gastas: a Adorama listava exemplares Well Used por US$ 325 e Heavy Use por US$ 226.",
+  "preco": {
+   "usd": [
+    330,
+    550
+   ],
+   "ref": "Adorama (16/12/2026): US$ 325 (Well Used) e US$ 226 (Heavy Use); Ken Rockwell cita de US$ 375 a US$ 550 para usadas (típico US$ 450, em 2024).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 226,
+     "max": 325,
+     "fonte": "Adorama (usadas)",
+     "url": "https://www.adorama.com/used-nikon-85mm-f-14-nikkor-ai-s-telephoto-manual-focus-lens/p/nkl8514",
+     "data": "2026-12-16",
+     "obs": "Well Used US$ 325; Heavy Use US$ 226."
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Nikon Imaging (história das Nikkor): No. 89, Ai-S Nikkor 85mm f/1.4S",
+    "u": "https://imaging.nikon.com/history/story/0089/index.htm"
+   },
+   {
+    "t": "Ken Rockwell: Nikon 85mm f/1.4",
+    "u": "https://kenrockwell.com/nikon/85mm-f14.htm"
+   },
+   {
+    "t": "Photography Life: Nikon NIKKOR 85mm f/1.4",
+    "u": "https://photographylife.com/lenses/nikon-nikkor-85mm-f1-4"
+   },
+   {
+    "t": "CineLensWiki: Nikon Nikkor Ai-S 85mm f/1.4",
+    "u": "https://www.cinelenswiki.com/lens:nikonnikkorai-s85mmf_1.4"
+   },
+   {
+    "t": "Adorama: Nikon 85mm f/1.4 Nikkor Ai-S (usada)",
+    "u": "https://www.adorama.com/used-nikon-85mm-f-14-nikkor-ai-s-telephoto-manual-focus-lens/p/nkl8514"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": null,
+  "kit_com": [],
+  "substituida_por": "AF Nikkor 85mm f/1.4D IF"
+ },
+ {
+  "id": "nikkor-ai-s-105-f25",
+  "nome": "Ai-S Nikkor 105mm f/2.5S",
+  "marca": "Nikon",
+  "encaixe": "Nikon F",
+  "tipo": "fixa",
+  "focal_min": 105,
+  "focal_max": 105,
+  "ab_max": 2.5,
+  "ab_max_tele": 2.5,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1981,
+  "ano_fim": null,
+  "peso_g": 435,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 1.0,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": "5 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "rua",
+   "documental"
+  ],
+  "resumo": "Tele curto de 105 mm f/2.5 manual, cujo projeto óptico remonta a 1971 segundo a Nikon; a versão Ai-S é de 1981 e recebeu o tratamento multicamada NSIC. Tem cinco elementos em quatro grupos, 7 lâminas, rosca de 52 mm, foco mínimo de 1 m e cerca de 435 g.",
+  "pontos_fortes": [
+   "Compacta para um 105 mm: cerca de 435 g e filtro de 52 mm",
+   "Projeto óptico simples, de cinco elementos",
+   "Rosca de 52 mm, a mesma de outras Nikkor manuais da época"
+  ],
+  "pontos_fracos": [
+   "Foco totalmente manual, com mínimo de 1 m",
+   "Sem eletrônica: não informa abertura nem distância à câmera"
+  ],
+  "dica_usada": "Procure fungo, névoa interna e graxa dura no foco (o giro deve ser uniforme). Confirme que o anel de abertura clica com firmeza e que o diafragma fecha por inteiro. A Adorama listava exemplares Well Used por cerca de US$ 136.",
+  "preco": {
+   "usd": [
+    110,
+    250
+   ],
+   "ref": "Adorama (16/12/2026): US$ 136 (Well Used); Ken Rockwell cita de US$ 50 a US$ 250 para usadas.",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 136,
+     "max": 136,
+     "fonte": "Adorama (usadas)",
+     "url": "https://www.adorama.com/used-nikon-105mm-f-25-ais-telephoto-nikkor-manual-focus-lens/p/nkl10525s",
+     "data": "2026-12-16",
+     "obs": "Exemplar Well Used (bem usado)."
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "lens-db: Nikon Ai-S Nikkor 105mm f/2.5 (1981)",
+    "u": "https://lens-db.com/nikon-ai-s-nikkor-105mm-f25-1981"
+   },
+   {
+    "t": "Photography Life: Nikon Nikkor 105mm f/2.5",
+    "u": "https://photographylife.com/lenses/nikon-nikkor-105mm-f2-5"
+   },
+   {
+    "t": "Ken Rockwell: Nikon 105mm f/2.5",
+    "u": "https://kenrockwell.com/nikon/105f25.htm"
+   },
+   {
+    "t": "Nikon Imaging (história das Nikkor): No. 5, 105mm f/2.5",
+    "u": "https://imaging.nikon.com/imaging/information/story/0005/"
+   },
+   {
+    "t": "Adorama: Nikon 105mm f/2.5 Ai-S (usada)",
+    "u": "https://www.adorama.com/used-nikon-105mm-f-25-ais-telephoto-nikkor-manual-focus-lens/p/nkl10525s"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": null,
+  "kit_com": []
+ },
+ {
+  "id": "nikkor-ai-s-28-f28",
+  "nome": "Ai-S Nikkor 28mm f/2.8S",
+  "marca": "Nikon",
+  "encaixe": "Nikon F",
+  "tipo": "fixa",
+  "focal_min": 28,
+  "focal_max": 28,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1981,
+  "ano_fim": null,
+  "peso_g": 250,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 0.2,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": "8 elementos em 8 grupos",
+  "vedada": null,
+  "uso": [
+   "rua",
+   "paisagem",
+   "documental",
+   "viagem"
+  ],
+  "resumo": "Grande-angular de 28 mm f/2.8 manual, versão Ai-S de 1981, com sistema de correção para curtas distâncias. Tem oito elementos em oito grupos, 7 lâminas, rosca de 52 mm e cerca de 250 g. Foca a partir de 20 cm e, segundo a Nikon, apresenta distorção em barril de cerca de 1%.",
+  "pontos_fortes": [
+   "Compacta e leve: cerca de 250 g e filtro de 52 mm",
+   "Foco mínimo de 20 cm, que permite aproximações",
+   "Distorção em barril de cerca de 1%, segundo a Nikon"
+  ],
+  "pontos_fracos": [
+   "Foco e abertura totalmente manuais, sem eletrônica"
+  ],
+  "dica_usada": "Procure fungo e névoa interna, óleo nas lâminas do diafragma e folga no anel de foco, que deve girar de modo uniforme até os 20 cm de distância mínima.",
+  "preco": {
+   "usd": [
+    160,
+    280
+   ],
+   "ref": "KEH (16/12/2026): a lente aparece a partir de US$ 176; o teto da faixa é estimativa editorial, sem anúncio visto.",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 176,
+     "max": 176,
+     "fonte": "KEH",
+     "url": "https://www.keh.com/shop/nikon-nikkor-28mm-f-2-8-ai-s-wide-angle-lens.html",
+     "data": "2026-12-16",
+     "obs": "Preço a partir de, exibido pela loja."
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Nikon Imaging (história das Nikkor): No. 57, Ai-S Nikkor 28mm f/2.8S",
+    "u": "https://imaging.nikon.com/history/story/0057/index.htm"
+   },
+   {
+    "t": "Photography Life: Nikon Nikkor 28mm f/2.8 Ai-S",
+    "u": "https://photographylife.com/lenses/nikon-nikkor-28mm-f2-8-ai-s"
+   },
+   {
+    "t": "Ken Rockwell: Nikon 28mm f/2.8 Ai-S",
+    "u": "https://kenrockwell.com/nikon/28f28ais.htm"
+   },
+   {
+    "t": "Imaging Resource: especificações do Ai-S Nikkor 28mm f/2.8",
+    "u": "https://imaging-resource.com/lenses/nikon/28mm-f2.8-ais-nikkor/specifications"
+   },
+   {
+    "t": "KEH: Nikon Nikkor 28mm f/2.8 Ai-S (usadas)",
+    "u": "https://www.keh.com/shop/nikon-nikkor-28mm-f-2-8-ai-s-wide-angle-lens.html"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": null,
+  "kit_com": []
+ },
+ {
+  "id": "af-zoom-nikkor-80-200-f28d-ed",
+  "nome": "AF Zoom-Nikkor 80-200mm f/2.8D ED (dois anéis)",
+  "marca": "Nikon",
+  "encaixe": "Nikon F",
+  "tipo": "zoom",
+  "focal_min": 80,
+  "focal_max": 200,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1997,
+  "ano_fim": null,
+  "peso_g": 1300,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 1.5,
+  "foco": "motor no corpo",
+  "motor": "parafuso de foco do corpo (AF-D, sem motor na lente)",
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": "16 elementos em 11 grupos",
+  "vedada": null,
+  "uso": [
+   "esporte",
+   "casamento",
+   "vida-selvagem",
+   "retrato"
+  ],
+  "resumo": "Zoom tele f/2.8 constante de dois anéis (zoom e foco separados), de 1997, que substituiu a versão de puxa-e-empurra de 1992 e antecedeu o AF-S de 1998. Tem 16 elementos em 11 grupos, 9 lâminas, rosca de 77 mm e cerca de 1,3 kg. O foco automático depende do motor no corpo; Ken Rockwell indica produção até 2020.",
+  "pontos_fortes": [
+   "Abertura constante f/2,8 em toda a faixa de 80 a 200 mm",
+   "Anéis de zoom e de foco separados, ao contrário da versão de puxa-e-empurra",
+   "Preço de usada bem abaixo do dos 70-200 f/2.8 com VR"
+  ],
+  "pontos_fracos": [
+   "Sem estabilização de imagem e sem motor na lente: o foco automático depende do corpo",
+   "Pesada: cerca de 1,3 kg e filtro de 77 mm"
+  ],
+  "dica_usada": "Confirme que a câmera tem motor de foco no corpo (D90 e D7000, por exemplo); em corpos de entrada o foco é só manual. Confira folga no anel de zoom e no colar de tripé, fungo e poeira interna. Não confunda com a versão puxa-e-empurra de 1992 nem com o 80-200 f/2.8D AF-S, que tem motor na lente.",
+  "preco": {
+   "usd": [
+    350,
+    500
+   ],
+   "ref": "Ken Rockwell (2020-21) cita cerca de US$ 350 a US$ 450 para usadas; nenhum anúncio visto agora, então a faixa é estimativa editorial.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Nikon USA: AF Zoom-Nikkor 80-200mm f/2.8D ED (página do produto)",
+    "u": "https://www.nikonusa.com/p/af-zoom-nikkor-80-200mm-f28d-ed/1986/overview"
+   },
+   {
+    "t": "Ken Rockwell: Nikon 80-200mm f/2.8 AF",
+    "u": "https://kenrockwell.com/nikon/80-200mm-f28-af.htm"
+   },
+   {
+    "t": "Ken Rockwell: histórico dos Nikon 80-200 e 70-200 f/2.8",
+    "u": "https://kenrockwell.com/nikon/80-200mm-history.htm"
+   },
+   {
+    "t": "Photography Life: Nikon AF Nikkor 80-200mm f/2.8D ED",
+    "u": "https://photographylife.com/lenses/nikon-af-nikkor-80-200mm-f2-8d-ed"
+   },
+   {
+    "t": "Wikipédia: Nikon F 80-200mm lens",
+    "u": "https://en.wikipedia.org/wiki/Nikon_F_80-200mm_lens"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": null,
+  "kit_com": []
+ }
+]
