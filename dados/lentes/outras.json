@@ -1377,5 +1377,418 @@
     ],
     "confianca": "media",
     "substitui": "Panasonic Lumix G 20mm F1.7 ASPH (versão I)"
+  },
+  {
+    "id": "pentax-da-18-55-f35-56-al-wr",
+    "nome": "smc Pentax-DA 18-55mm F3.5-5.6 AL WR",
+    "marca": "Pentax",
+    "encaixe": "Pentax K",
+    "tipo": "zoom",
+    "focal_min": 18,
+    "focal_max": 55,
+    "ab_max": 3.5,
+    "ab_max_tele": 5.6,
+    "ab_min": 38,
+    "cobertura": "APS-C",
+    "ano": 2009,
+    "ano_fim": null,
+    "peso_g": 235,
+    "filtro_mm": 52,
+    "dist_min_foco_m": 0.25,
+    "foco": "motor no corpo",
+    "motor": "parafuso no corpo (motor do corpo)",
+    "estabilizacao": null,
+    "lamelas": 6,
+    "construcao": "11 elementos em 8 grupos",
+    "vedada": true,
+    "uso": [
+      "viagem",
+      "uso-geral",
+      "paisagem",
+      "rua"
+    ],
+    "resumo": "Zoom de kit 18-55 mm f/3.5-5.6 para câmeras Pentax K de sensor APS-C (equivale a cerca de 27-83 mm), com construção WR, resistente a poeira e respingos. Foi anunciado em maio de 2009, pesa cerca de 235 g, usa filtros de 52 mm e tem 11 elementos em 8 grupos e 6 lâminas. O foco automático depende do motor do corpo.",
+    "pontos_fortes": [
+      "Construção WR (resistente a poeira e respingos) em um zoom de kit",
+      "Leve (cerca de 235 g) e compacto",
+      "Foca a partir de 25 cm",
+      "Preço de usado muito baixo"
+    ],
+    "pontos_fracos": [
+      "Sem estabilização na lente (depende do sensor do corpo)",
+      "O foco automático depende do motor do corpo",
+      "Abertura variável: fecha para f/5.6 na ponta de 55 mm"
+    ],
+    "dica_usada": "Gire o zoom em toda a faixa e confira se o tubo não balança e se o anel gira sem folga; teste o foco automático, que depende do motor do corpo. Contra uma luz forte, procure poeira, fungo e riscos. Confirme no anúncio que é a DA 18-55 AL WR: o MPB lista à parte a DA L 18-55 AL WR e a DA 18-55 AL (sem WR). A Ricoh cita 235 g na página do produto e 230 g no comunicado de 2009.",
+    "preco": {
+      "usd": [
+        35,
+        45
+      ],
+      "ref": "MPB (EUA): 2 unidades em estado Good, US$ 35 e US$ 42 (poucos anúncios; faixa aproximada)",
+      "data": "2026-10",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 35,
+          "max": 42,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/pentax-smc-pentax-da-18-55mm-f-3-5-5-6-al-wr",
+          "data": "2026-10-23",
+          "obs": "2 unidades, ambas em estado Good"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Ricoh Imaging: smc PENTAX-DA 18-55mm F3.5-5.6 AL WR",
+        "u": "https://www.ricoh-imaging.co.jp/english/products/lens/k/standard/smcpentax-da18-55/"
+      },
+      {
+        "t": "Ricoh Imaging: comunicado do lançamento (maio de 2009)",
+        "u": "https://www.ricoh-imaging.co.jp/english/news/2009/200907.html"
+      },
+      {
+        "t": "Wikipédia: Pentax DA 18-55mm lens",
+        "u": "https://en.wikipedia.org/wiki/Pentax_DA_18-55mm_lens"
+      },
+      {
+        "t": "MPB: Pentax DA 18-55mm f/3.5-5.6 AL WR usada",
+        "u": "https://www.mpb.com/en-us/product/pentax-smc-pentax-da-18-55mm-f-3-5-5-6-al-wr"
+      }
+    ],
+    "confianca": "alta",
+    "wiki": "Pentax DA 18-55mm lens"
+  },
+  {
+    "id": "pentax-da-35-f24-al",
+    "nome": "smc Pentax-DA 35mm F2.4 AL",
+    "marca": "Pentax",
+    "encaixe": "Pentax K",
+    "tipo": "fixa",
+    "focal_min": 35,
+    "focal_max": 35,
+    "ab_max": 2.4,
+    "ab_max_tele": 2.4,
+    "ab_min": 22,
+    "cobertura": "APS-C",
+    "ano": 2010,
+    "ano_fim": null,
+    "peso_g": 124,
+    "filtro_mm": 49,
+    "dist_min_foco_m": 0.3,
+    "foco": "motor no corpo",
+    "motor": "parafuso no corpo (motor do corpo)",
+    "estabilizacao": null,
+    "lamelas": 6,
+    "construcao": "6 elementos em 5 grupos (1 asférico)",
+    "vedada": false,
+    "uso": [
+      "rua",
+      "viagem",
+      "documental",
+      "uso-geral"
+    ],
+    "resumo": "Normal de 35 mm f/2.4 para câmeras Pentax K de sensor APS-C (equivale a cerca de 52 mm), anunciada em setembro de 2010. Pesa cerca de 124 g, usa filtros de 49 mm, tem 6 elementos em 5 grupos com 1 asférico e 6 lâminas. Foca a partir de 30 cm com o motor de parafuso do corpo e não tem vedação contra poeira e umidade.",
+    "pontos_fortes": [
+      "Leve (124 g) e pequena",
+      "f/2.4 em cerca de 52 mm equivalentes",
+      "Foca a partir de 30 cm (ampliação de 0,17x)",
+      "Preço de usada baixo"
+    ],
+    "pontos_fracos": [
+      "Sem vedação contra poeira e umidade",
+      "Foco por parafuso: depende do motor do corpo",
+      "f/2.4 é menos luminosa que normais f/1.8"
+    ],
+    "dica_usada": "Teste o foco automático (depende do motor do corpo) e o anel de foco manual, que deve girar sem falhas. Procure poeira e fungo contra uma luz forte. O MPB grafa o modelo como 'Pentax 35mm DA L f/2.4 AL'; confirme no anúncio que é a mesma 35 mm f/2.4 AL. A Ricoh cita 124 g e a PentaxForums 125 g.",
+    "preco": {
+      "usd": [
+        85,
+        95
+      ],
+      "ref": "MPB (EUA): 4 unidades de US$ 86 a 92 (Excellent US$ 87-92, Good US$ 86); o MPB grafa o modelo como 'DA L 35mm f/2.4 AL'",
+      "data": "2026-10",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 86,
+          "max": 92,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/pentax-35mm-da-l-f-2-4-al",
+          "data": "2026-10-31",
+          "obs": "4 unidades: Excellent US$ 87-92, Good US$ 86; o MPB grafa 'Pentax 35mm DA L f/2.4 AL'"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Ricoh Imaging: smc PENTAX-DA 35mm F2.4 AL",
+        "u": "https://www.ricoh-imaging.co.jp/english/products/lens/k/standard/smcpentax-da35/"
+      },
+      {
+        "t": "PentaxForums: smc Pentax-DA 35mm F2.4 AL (especificações)",
+        "u": "https://www.pentaxforums.com/reviews/pentax-da-35mm-f24-al/specifications.html"
+      },
+      {
+        "t": "DPReview: Pentax anuncia a DA 35mm F2.4 AL (setembro de 2010)",
+        "u": "https://www.dpreview.com/articles/7500392334/pentax35mm"
+      },
+      {
+        "t": "MPB: Pentax 35mm DA f/2.4 AL usada",
+        "u": "https://www.mpb.com/en-us/product/pentax-35mm-da-l-f-2-4-al"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "pentax-fa-43-f19-limited",
+    "nome": "smc Pentax-FA 43mm F1.9 Limited",
+    "marca": "Pentax",
+    "encaixe": "Pentax K",
+    "tipo": "fixa",
+    "focal_min": 43,
+    "focal_max": 43,
+    "ab_max": 1.9,
+    "ab_max_tele": 1.9,
+    "ab_min": 22,
+    "cobertura": "full frame",
+    "ano": 1997,
+    "ano_fim": null,
+    "peso_g": 155,
+    "filtro_mm": 49,
+    "dist_min_foco_m": 0.45,
+    "foco": "motor no corpo",
+    "motor": "parafuso no corpo (motor do corpo)",
+    "estabilizacao": null,
+    "lamelas": 8,
+    "construcao": "7 elementos em 6 grupos",
+    "vedada": false,
+    "uso": [
+      "retrato",
+      "rua",
+      "viagem",
+      "documental",
+      "uso-geral"
+    ],
+    "resumo": "Normal compacta de 43 mm f/1.9 da linha Limited da Pentax, que cobre o formato completo e funciona em câmeras Pentax K de filme e digitais (equivale a cerca de 65 mm em APS-C). Anunciada em outubro de 1997, pesa 155 g, usa filtros de 49 mm e tem 7 elementos em 6 grupos e 8 lâminas. Foca a partir de 45 cm.",
+    "pontos_fortes": [
+      "Compacta e leve (155 g; 64 x 27 mm)",
+      "Cobre o formato completo",
+      "Corpo e para-sol de metal, com posição A no anel de abertura",
+      "Diafragma de 8 lâminas"
+    ],
+    "pontos_fracos": [
+      "Sem vedação contra poeira e umidade",
+      "O foco automático depende do motor do corpo",
+      "O anel de foco gira durante o foco automático",
+      "Preço de usada alto em comparação com outras lentes Pentax"
+    ],
+    "dica_usada": "Não segure o anel de foco durante o foco automático, pois ele gira junto. Confira o anel de abertura (posição A) e o para-sol de metal. Existe a versão HD Pentax-FA 43mm F1.9 Limited, listada à parte pela Ricoh e pelo MPB; confirme no anúncio se é a smc original. Procure poeira, fungo e riscos contra uma luz forte.",
+    "preco": {
+      "usd": [
+        385,
+        410
+      ],
+      "ref": "MPB (EUA): 3 unidades, Good US$ 384 e Excellent US$ 409 (poucos anúncios)",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 384,
+          "max": 409,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/20180",
+          "data": "2026-12-16",
+          "obs": "3 unidades: Good US$ 384, Excellent US$ 409"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Ricoh Imaging: smc PENTAX-FA 43mmF1.9 Limited",
+        "u": "https://www.ricoh-imaging.co.jp/english/products/lens/k/standard/smcpentax-fa43/"
+      },
+      {
+        "t": "Lens-db: smc Pentax-FA 43mm f/1.9 Limited (1997)",
+        "u": "https://lens-db.com/smc-pentax-fa-43mm-f19-limited-1997"
+      },
+      {
+        "t": "Imaging Resource: Pentax smc FA 43mm f/1.9 Limited",
+        "u": "https://imaging-resource.com/lenses/pentax/43mm-f1.9-limited-smc-p-fa/specifications"
+      },
+      {
+        "t": "Wikipédia: Pentax FA 43mm Limited lens",
+        "u": "https://en.wikipedia.org/wiki/Pentax_FA_43mm_Limited_lens"
+      },
+      {
+        "t": "PentaxForums: construção e manuseio da FA 43mm F1.9 Limited",
+        "u": "https://www.pentaxforums.com/reviews/smc-pentax-fa-43mm-f19-limited/construction-and-handling.html"
+      },
+      {
+        "t": "MPB: Pentax FA 43mm f/1.9 Limited usada",
+        "u": "https://www.mpb.com/en-us/product/20180"
+      }
+    ],
+    "confianca": "alta",
+    "wiki": "Pentax FA 43mm Limited lens"
+  },
+  {
+    "id": "pentax-da-star-16-50-f28-sdm",
+    "nome": "smc Pentax-DA* 16-50mm F2.8 ED AL [IF] SDM",
+    "marca": "Pentax",
+    "encaixe": "Pentax K",
+    "tipo": "zoom",
+    "focal_min": 16,
+    "focal_max": 50,
+    "ab_max": 2.8,
+    "ab_max_tele": 2.8,
+    "ab_min": 22,
+    "cobertura": "APS-C",
+    "ano": 2007,
+    "ano_fim": null,
+    "peso_g": 565,
+    "filtro_mm": 77,
+    "dist_min_foco_m": 0.3,
+    "foco": "motor na lente",
+    "motor": "SDM (motor ultrassônico na lente)",
+    "estabilizacao": null,
+    "lamelas": 9,
+    "construcao": "15 elementos em 12 grupos (3 asféricos, 2 ED)",
+    "vedada": true,
+    "uso": [
+      "viagem",
+      "casamento",
+      "paisagem",
+      "documental",
+      "uso-geral"
+    ],
+    "resumo": "Zoom padrão f/2.8 constante da linha DA* da Pentax para APS-C (equivale a cerca de 24-75 mm), lançado em 2007. Pesa 565 g, usa filtros de 77 mm, tem 9 lâminas e foco por motor ultrassônico SDM na lente. A construção é vedada contra poeira e água. A Ricoh o lista entre os produtos descontinuados.",
+    "pontos_fortes": [
+      "f/2.8 constante em todo o zoom",
+      "Vedado contra poeira e água",
+      "Foca a partir de 30 cm (ampliação de 0,21x)",
+      "Diafragma de 9 lâminas"
+    ],
+    "pontos_fracos": [
+      "Pesado (565 g) e com rosca grande (77 mm) para um zoom APS-C",
+      "Sem estabilização na lente (depende do sensor do corpo)",
+      "Descontinuado: existe um modelo mais novo na mesma faixa (HD Pentax-DA* 16-50mm f/2.8 ED PLM AW)"
+    ],
+    "dica_usada": "Teste o foco automático SDM em toda a faixa do zoom e em várias distâncias, além do anel de zoom e do anel de foco (sem folga). Procure poeira e fungo; como a lente é vedada, sinal de umidade interna é motivo para desistir. Não confunda com o HD Pentax-DA* 16-50mm f/2.8 ED PLM AW, modelo mais novo e diferente.",
+    "preco": {
+      "usd": [
+        160,
+        175
+      ],
+      "ref": "MPB (EUA): 3 unidades em estado Good, US$ 159, 164 e 174 (poucos anúncios)",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 159,
+          "max": 174,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/pentax-smc-da-16-50mm-f-2-8-ed-al-if",
+          "data": "2026-12-16",
+          "obs": "3 unidades, todas em estado Good"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Ricoh Imaging: smc PENTAX-DA* 16-50mmF2.8 ED AL [IF] SDM",
+        "u": "https://www.ricoh-imaging.co.jp/english/products/lens/k/standard/smcpentax-das16-50/"
+      },
+      {
+        "t": "Photography Life: Pentax smc DA 16-50mm f/2.8 ED AL SDM",
+        "u": "https://photographylife.com/lenses/pentax-smc-da-16-50mm-f2-8-ed-al-sdm"
+      },
+      {
+        "t": "MPB: Pentax SMC DA 16-50mm f/2.8 ED AL [IF] usada",
+        "u": "https://www.mpb.com/en-us/product/pentax-smc-da-16-50mm-f-2-8-ed-al-if"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "olympus-zd-50-f2-macro",
+    "nome": "Olympus Zuiko Digital ED 50mm f/2 Macro",
+    "marca": "Olympus",
+    "encaixe": "Four Thirds",
+    "tipo": "fixa",
+    "focal_min": 50,
+    "focal_max": 50,
+    "ab_max": 2.0,
+    "ab_max_tele": 2.0,
+    "ab_min": 22,
+    "cobertura": "Four Thirds",
+    "ano": 2003,
+    "ano_fim": null,
+    "peso_g": 300,
+    "filtro_mm": 52,
+    "dist_min_foco_m": 0.24,
+    "foco": "motor na lente",
+    "motor": null,
+    "estabilizacao": null,
+    "lamelas": 7,
+    "construcao": "11 elementos em 10 grupos (1 ED)",
+    "vedada": true,
+    "uso": [
+      "macro",
+      "retrato",
+      "produto",
+      "documental"
+    ],
+    "resumo": "Macro de 50 mm f/2 do sistema Four Thirds, o das DSLRs Olympus da linha E, que equivale a cerca de 100 mm em formato 35 mm. Chega à ampliação de 1:2 (0,5x) e foca a partir de 24 cm do sensor. Anunciada em 2003, pesa 300 g, usa filtros de 52 mm e é resistente a poeira e respingos.",
+    "pontos_fortes": [
+      "Ampliação de 1:2, equivalente a cerca de 1:1 em formato 35 mm",
+      "Resistente a poeira e respingos",
+      "f/2 de abertura máxima, luminosa para uma macro",
+      "Diafragma de 7 lâminas"
+    ],
+    "pontos_fracos": [
+      "Pertence ao Four Thirds, sistema de DSLR anterior ao Micro 4/3: em câmeras Micro 4/3 exige adaptador",
+      "Sem estabilização na lente (depende do corpo)",
+      "Pesa 300 g"
+    ],
+    "dica_usada": "Confirme no anúncio que é a versão Four Thirds, sem adaptador. Teste o foco automático em várias distâncias e o anel de foco manual, importante em macro. Procure poeira, fungo e riscos contra uma luz forte; como a lente é vedada, sinal de umidade interna é motivo para desistir.",
+    "preco": {
+      "usd": [
+        175,
+        220
+      ],
+      "ref": "Um único preço visto: Unique Photo (EUA) listou um exemplar em estado Excellent a US$ 184,95 (esgotado). A faixa é aproximada em torno desse valor; não encontrei outros anúncios.",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 184.95,
+          "max": 184.95,
+          "fonte": "Unique Photo",
+          "url": "https://www.uniquephoto.com/product/usedexcellentconditionolympusdigitalzuiko50mmf20macrousedexcellentoll50f2macro",
+          "data": "2026-12-16",
+          "obs": "um exemplar em estado Excellent, esgotado na consulta"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Imaging Resource: Olympus Zuiko Digital ED 50mm f/2 Macro",
+        "u": "https://imaging-resource.com/lenses/olympus/50mm-f2-zuiko-digital-macro/specifications"
+      },
+      {
+        "t": "Wikipédia: Olympus Zuiko Digital ED 50mm f/2.0 Macro",
+        "u": "https://en.wikipedia.org/wiki/Olympus_Zuiko_Digital_ED_50mm_f/2.0_Macro"
+      },
+      {
+        "t": "Unique Photo: Olympus Digital Zuiko 50mm F2.0 Macro usada",
+        "u": "https://www.uniquephoto.com/product/usedexcellentconditionolympusdigitalzuiko50mmf20macrousedexcellentoll50f2macro"
+      }
+    ],
+    "confianca": "alta",
+    "especial": "macro",
+    "wiki": "Olympus Zuiko Digital ED 50mm f/2.0 Macro",
+    "notas_adaptacao": "Em câmeras Micro 4/3 exige o adaptador Four Thirds para Micro 4/3; confirme se a combinação mantém o foco automático."
   }
 ]
