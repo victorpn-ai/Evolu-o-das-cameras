@@ -1790,5 +1790,323 @@
     "especial": "macro",
     "wiki": "Olympus Zuiko Digital ED 50mm f/2.0 Macro",
     "notas_adaptacao": "Em câmeras Micro 4/3 exige o adaptador Four Thirds para Micro 4/3; confirme se a combinação mantém o foco automático."
+  },
+  {
+    "id": "sony-fe-35-f18",
+    "nome": "Sony FE 35mm F1.8 (SEL35F18F)",
+    "marca": "Sony",
+    "encaixe": "Sony E",
+    "tipo": "fixa",
+    "focal_min": 35,
+    "focal_max": 35,
+    "ab_max": 1.8,
+    "ab_max_tele": 1.8,
+    "ab_min": 22,
+    "cobertura": "full frame",
+    "ano": 2019,
+    "ano_fim": null,
+    "peso_g": 280,
+    "filtro_mm": 55,
+    "dist_min_foco_m": 0.22,
+    "foco": "motor na lente",
+    "motor": "motor linear (Linear Motor AF)",
+    "estabilizacao": null,
+    "lamelas": 9,
+    "construcao": "11 elementos em 9 grupos (com elemento asférico)",
+    "vedada": true,
+    "uso": [
+      "rua",
+      "viagem",
+      "documental",
+      "baixa-luz",
+      "uso-geral"
+    ],
+    "resumo": "Grande-angular normal de 35 mm f/1.8 para câmeras Sony E de formato completo (equivale a cerca de 52 mm em APS-C). Pesa 280 g, usa filtros de 55 mm, tem 9 lâminas circulares e foco por motor linear. Foca a partir de 22 cm (ampliação de 0,24x) e a Sony a descreve como resistente a poeira e umidade.",
+    "pontos_fortes": [
+      "Foca a partir de 22 cm, com ampliação de 0,24x",
+      "9 lâminas circulares",
+      "Foco por motor linear",
+      "Projeto resistente a poeira e umidade, segundo a Sony"
+    ],
+    "pontos_fracos": [
+      "Sem estabilização na lente (depende do sensor do corpo)",
+      "f/1.8 é menos luminosa que 35 mm f/1.4"
+    ],
+    "dica_usada": "Teste o foco automático em distâncias curta e longa e o anel de foco manual. Procure poeira e fungo contra uma luz forte. Como a Sony descreve a lente como resistente a poeira e umidade, sinal de umidade interna é motivo para desistir.",
+    "preco": {
+      "usd": [
+        375,
+        480
+      ],
+      "ref": "MPB (EUA): 44 unidades de US$ 374 a 504; Good US$ 374, Excellent US$ 444, Like new US$ 479",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 374,
+          "max": 504,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/sony-fe-35mm-f-1-8",
+          "data": "2026-12-16",
+          "obs": "44 unidades; Good US$ 374, Excellent US$ 444, Like new US$ 479"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Sony: especificações do FE 35mm F1.8 (SEL35F18F)",
+        "u": "https://www.sony.com.tw/en/electronics/camera-lenses/sel35f18f/specifications"
+      },
+      {
+        "t": "Wikipédia: List of Sony E-mount lenses",
+        "u": "https://en.wikipedia.org/wiki/List_of_Sony_E-mount_lenses"
+      },
+      {
+        "t": "MPB: Sony FE 35mm f/1.8 usada",
+        "u": "https://www.mpb.com/en-us/product/sony-fe-35mm-f-1-8"
+      }
+    ],
+    "confianca": "media"
+  },
+  {
+    "id": "sony-fe-70-200-f4-g-oss",
+    "nome": "Sony FE 70-200mm F4 G OSS (SEL70200G)",
+    "marca": "Sony",
+    "encaixe": "Sony E",
+    "tipo": "zoom",
+    "focal_min": 70,
+    "focal_max": 200,
+    "ab_max": 4.0,
+    "ab_max_tele": 4.0,
+    "ab_min": 22,
+    "cobertura": "full frame",
+    "ano": 2014,
+    "ano_fim": null,
+    "peso_g": 840,
+    "filtro_mm": 72,
+    "dist_min_foco_m": 1.0,
+    "foco": "motor na lente",
+    "motor": "duplo motor linear (Dual Linear Motor)",
+    "estabilizacao": "OSS (Optical SteadyShot)",
+    "lamelas": 9,
+    "construcao": "21 elementos em 15 grupos",
+    "vedada": true,
+    "uso": [
+      "esporte",
+      "vida-selvagem",
+      "casamento",
+      "paisagem",
+      "viagem"
+    ],
+    "resumo": "Zoom tele f/4 constante para câmeras Sony E de formato completo (equivale a cerca de 105-300 mm em APS-C), com estabilização óptica OSS e zoom interno. Pesa 840 g sem o colar de tripé, usa filtros de 72 mm, tem 9 lâminas e foco por duplo motor linear. Foca a partir de 1 m (ampliação de 0,13x) e a Sony a descreve como resistente a poeira e umidade.",
+    "pontos_fortes": [
+      "f/4 constante em todo o zoom",
+      "Estabilização óptica OSS na lente",
+      "Zoom interno: o tubo não se estende",
+      "Projeto resistente a poeira e umidade, segundo a Sony"
+    ],
+    "pontos_fracos": [
+      "Pesa 840 g sem o colar de tripé e mede 175 mm de comprimento",
+      "Distância mínima de foco de 1 m (ampliação de 0,13x)",
+      "Foi sucedida pela FE 70-200mm F4 Macro G OSS II (2023)"
+    ],
+    "dica_usada": "Teste o foco automático em todo o zoom e em várias distâncias, o estabilizador OSS e o zoom interno (sem folga nem ruído). Confira se acompanha o colar de tripé: o peso de 840 g da Sony é sem ele. Procure poeira e fungo contra uma luz forte; como a lente é descrita como resistente a poeira e umidade, sinal de umidade interna é motivo para desistir.",
+    "preco": {
+      "usd": [
+        650,
+        800
+      ],
+      "ref": "MPB (EUA): 3 anúncios exibidos: Well used US$ 644, Good US$ 749 e US$ 799",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 644,
+          "max": 799,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/sony-fe-70-200mm-f-4-g-oss/well-used",
+          "data": "2026-12-16",
+          "obs": "3 anúncios exibidos: Well used US$ 644; Good US$ 749 e US$ 799"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Sony: especificações do FE 70-200mm F4 G OSS (SEL70200G)",
+        "u": "https://www.sony-asia.com/electronics/camera-lenses/sel70200g/specifications"
+      },
+      {
+        "t": "B&H: Sony FE 70-200mm f/4 G OSS",
+        "u": "https://www.bhphotovideo.com/c/product/803473216-USE/sony_sel70200g_fe_70_200mm_f_4_g.html"
+      },
+      {
+        "t": "Wikipédia: List of Sony E-mount lenses",
+        "u": "https://en.wikipedia.org/wiki/List_of_Sony_E-mount_lenses"
+      },
+      {
+        "t": "MPB: Sony FE 70-200mm f/4 G OSS usada",
+        "u": "https://www.mpb.com/en-us/product/sony-fe-70-200mm-f-4-g-oss/well-used"
+      }
+    ],
+    "confianca": "alta",
+    "substituida_por": "Sony FE 70-200mm F4 Macro G OSS II (SEL70200G2)"
+  },
+  {
+    "id": "samyang-af-35-f28-fe",
+    "nome": "Samyang AF 35mm F2.8 FE",
+    "marca": "Samyang",
+    "encaixe": "Sony E",
+    "tipo": "fixa",
+    "focal_min": 35,
+    "focal_max": 35,
+    "ab_max": 2.8,
+    "ab_max_tele": 2.8,
+    "ab_min": 22,
+    "cobertura": "full frame",
+    "ano": 2017,
+    "ano_fim": null,
+    "peso_g": 86,
+    "filtro_mm": 49,
+    "dist_min_foco_m": 0.35,
+    "foco": "motor na lente",
+    "motor": null,
+    "estabilizacao": null,
+    "lamelas": 7,
+    "construcao": "7 elementos em 6 grupos (2 asféricos, 1 de alto índice)",
+    "vedada": null,
+    "uso": [
+      "rua",
+      "viagem",
+      "documental",
+      "uso-geral"
+    ],
+    "resumo": "Lente compacta de 35 mm f/2.8 com foco automático para câmeras Sony E de formato completo, anunciada pela Samyang em junho de 2017. Pesa cerca de 86 g, mede 33 mm de comprimento, usa filtros de 49 mm e tem 7 elementos em 6 grupos e 7 lâminas. Foca a partir de 35 cm (ampliação de 0,12x).",
+    "pontos_fortes": [
+      "Pesa cerca de 86 g e mede 33 mm de comprimento",
+      "Foco automático e cobertura de formato completo em tamanho de pancake",
+      "7 lâminas arredondadas",
+      "Foca a partir de 35 cm"
+    ],
+    "pontos_fracos": [
+      "f/2.8 é menos luminosa que as 35 mm f/1.8 do sistema, como a Sony FE 35mm f/1.8",
+      "Sem estabilização na lente (depende do sensor do corpo)",
+      "Ampliação máxima de apenas 0,12x"
+    ],
+    "dica_usada": "Teste o foco automático em pouca luz e em distâncias curta e longa, além do anel de foco manual. Procure poeira e fungo contra uma luz forte. Confira no anúncio se o para-sol acompanha a lente e se o preço inclui garantia, pois a oferta de usadas é pequena.",
+    "preco": {
+      "usd": [
+        140,
+        165
+      ],
+      "ref": "MPB (EUA): um único anúncio em estado Excellent, US$ 147 (faixa aproximada em torno desse valor)",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 147,
+          "max": 147,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/samyang-af-35mm-f-2-8-sony-fe-fit",
+          "data": "2026-12-07",
+          "obs": "um anúncio em estado Excellent"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Samyang: AF 35mm F2.8 FE",
+        "u": "https://samyanglens.com/en/product/product-view.php?seq=151"
+      },
+      {
+        "t": "LensTip: Samyang AF 35 mm f/2.8 FE (especificações)",
+        "u": "https://www.lenstip.com/1469-Samyang_AF_35_mm_f_2.8_FE-lens_specifications.html"
+      },
+      {
+        "t": "The Digital Picture: Samyang anuncia a AF 35mm F2.8 FE",
+        "u": "https://www.the-digital-picture.com/News/Samyang-Announces-AF-35mm-F2-8-FE-A-Pancake-Lens-for-Sony-E"
+      },
+      {
+        "t": "MPB: Samyang AF 35mm f/2.8 FE usada",
+        "u": "https://www.mpb.com/en-us/product/samyang-af-35mm-f-2-8-sony-fe-fit"
+      }
+    ],
+    "confianca": "alta",
+    "especial": "panqueca"
+  },
+  {
+    "id": "fuji-xc-15-45-f35-56-ois-pz",
+    "nome": "Fujifilm XC 15-45mm F3.5-5.6 OIS PZ",
+    "marca": "Fujifilm",
+    "encaixe": "Fujifilm X",
+    "tipo": "zoom",
+    "focal_min": 15,
+    "focal_max": 45,
+    "ab_max": 3.5,
+    "ab_max_tele": 5.6,
+    "ab_min": 22,
+    "cobertura": "APS-C",
+    "ano": 2018,
+    "ano_fim": null,
+    "peso_g": 135,
+    "filtro_mm": 52,
+    "dist_min_foco_m": 0.13,
+    "foco": "motor na lente",
+    "motor": null,
+    "estabilizacao": "OIS, 3 stops (CIPA, segundo a PetaPixel)",
+    "lamelas": 7,
+    "construcao": "10 elementos em 9 grupos (3 asféricos, 2 ED)",
+    "vedada": false,
+    "uso": [
+      "viagem",
+      "uso-geral",
+      "rua",
+      "video"
+    ],
+    "resumo": "Zoom de kit 15-45 mm f/3.5-5.6 para câmeras Fujifilm X de sensor APS-C (equivale a cerca de 22-68 mm), com estabilização óptica e zoom motorizado (o PZ do nome). Anunciado em janeiro de 2018, pesa cerca de 135 g, usa filtros de 52 mm e tem 10 elementos em 9 grupos. Foca a partir de 13 cm no lado grande-angular.",
+    "pontos_fortes": [
+      "Muito leve (cerca de 135 g) e compacto, com tubo que recolhe",
+      "Estabilização óptica na lente",
+      "Foca a partir de 13 cm (ampliação de 0,24x)",
+      "Preço de usado baixo"
+    ],
+    "pontos_fracos": [
+      "Sem vedação contra poeira e umidade",
+      "Abertura variável: fecha para f/5.6 na ponta de 45 mm"
+    ],
+    "dica_usada": "Teste o zoom motorizado em toda a faixa (o movimento deve ser suave, sem travar), confirme que o tubo estende e recolhe normalmente e verifique o estabilizador OIS. Confira o foco automático e procure poeira ou fungo contra uma luz forte.",
+    "preco": {
+      "usd": [
+        130,
+        165
+      ],
+      "ref": "MPB (EUA): 31 unidades; Well used US$ 132, Good US$ 149, Excellent US$ 159, Like new US$ 164",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 132,
+          "max": 164,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/fujifilm-xc-15-45mm-f-3-5-5-6-ois-pz",
+          "data": "2026-12-16",
+          "obs": "31 unidades; anúncios de destaque: Well used US$ 132, Good US$ 149, Excellent US$ 159, Like new US$ 164"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Fujifilm: especificações da XC15-45mmF3.5-5.6 OIS PZ",
+        "u": "https://fujifilm-x.com/global/products/lenses/xc15-45mmf35-56-ois-pz/specifications/"
+      },
+      {
+        "t": "PetaPixel: Fujifilm XC 15-45mm f/3.5-5.6 OIS PZ",
+        "u": "https://petapixel.com/pixelmeter/fujifilm-xc-15-45mm-f3-5-5-6-ois-pz/"
+      },
+      {
+        "t": "MPB: Fujifilm XC 15-45mm f/3.5-5.6 OIS PZ usada",
+        "u": "https://www.mpb.com/en-us/product/fujifilm-xc-15-45mm-f-3-5-5-6-ois-pz"
+      }
+    ],
+    "confianca": "alta"
   }
 ]
