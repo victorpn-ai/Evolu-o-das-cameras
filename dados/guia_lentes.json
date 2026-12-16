@@ -334,8 +334,260 @@
    ]
   }
  ],
- "glossario": [],
- "checklist_usada": [],
+ "glossario": [
+  {
+   "termo": "L",
+   "def": "Canon: série profissional das linhas EF e RF, identificada por um anel vermelho na frente da lente. A letra vem de “Luxury” (luxo). Costuma indicar abertura grande, construção robusta e vidros especiais, e muitos modelos têm vedação."
+  },
+  {
+   "termo": "USM",
+   "def": "Canon: Ultrasonic Motor, motor de foco ultrassônico, rápido e silencioso. A versão em anel (ring USM) permite ajustar o foco à mão a qualquer momento; o micro USM, mais simples, em geral não permite."
+  },
+  {
+   "termo": "STM",
+   "def": "Canon: Stepping Motor, motor de passo silencioso e suave, adequado a vídeo. Em geral o anel de foco manual é eletrônico (foco por fio), sem ligação mecânica com os elementos de foco."
+  },
+  {
+   "termo": "IS",
+   "def": "Canon: Image Stabilizer, estabilização óptica na lente, que reduz o borrão causado pela tremida da câmera. Não corrige o movimento do assunto. O ganho divulgado, em stops, segue em geral o método CIPA."
+  },
+  {
+   "termo": "VR",
+   "def": "Nikon: Vibration Reduction, estabilização óptica de imagem na lente. A sigla VR II indica a segunda geração do estabilizador daquele modelo de lente."
+  },
+  {
+   "termo": "OSS",
+   "def": "Sony: Optical SteadyShot, nome da estabilização óptica nas lentes da marca. O efeito somado à estabilização no corpo da câmera depende do modelo."
+  },
+  {
+   "termo": "OIS",
+   "def": "Panasonic e Fujifilm: Optical Image Stabilization, estabilização óptica de imagem feita por elementos móveis na lente. É o nome usado nas lentes dessas marcas para o mesmo recurso que a Canon chama de IS."
+  },
+  {
+   "termo": "OS e VC",
+   "def": "Sigma (OS, Optical Stabilizer) e Tamron (VC, Vibration Compensation): nomes da estabilização óptica nas lentes dessas duas marcas, equivalentes ao IS da Canon e ao VR da Nikon."
+  },
+  {
+   "termo": "HSM",
+   "def": "Sigma: Hyper Sonic Motor, motor de foco ultrassônico das lentes da marca, equivalente em ideia ao USM da Canon. Em encaixes Nikon, versões antigas sem HSM dependem do motor do corpo da câmera."
+  },
+  {
+   "termo": "SWM",
+   "def": "Nikon: Silent Wave Motor, motor de foco ultrassônico dentro das lentes AF-S, rápido e silencioso."
+  },
+  {
+   "termo": "AF-S",
+   "def": "Nikon: lente de autofoco com motor SWM na própria lente. Foca em corpos Nikon F de autofoco, com ou sem motor no corpo, e, com o adaptador FTZ, também nas Nikon Z."
+  },
+  {
+   "termo": "AF-D",
+   "def": "Nikon: lente de autofoco movida pelo motor do corpo da câmera, por um parafuso no encaixe, que também informa a distância do assunto (D). Não foca em corpos sem motor, como as D40 e D60 e as séries D3xxx e D5xxx, nem nas Z com o adaptador FTZ."
+  },
+  {
+   "termo": "AF-P",
+   "def": "Nikon: lente de autofoco com motor de passo (stepping), silencioso e adequado a vídeo. Exige corpo compatível, às vezes com atualização de firmware, e funciona nas Z com o adaptador FTZ."
+  },
+  {
+   "termo": "DX",
+   "def": "Nikon: formato APS-C da marca (cerca de 23,5 × 15,6 mm, fator de corte de 1,5×) e as lentes desenhadas para ele. Em corpos FX, a câmera recorta automaticamente a área DX."
+  },
+  {
+   "termo": "FX",
+   "def": "Nikon: formato full frame da marca (cerca de 36 × 24 mm). Lentes FX funcionam também em corpos DX, com fator de corte de 1,5×."
+  },
+  {
+   "termo": "DG",
+   "def": "Sigma: lente com círculo de imagem para full frame (e filme de 35 mm). Funciona também em câmeras APS-C do mesmo encaixe, com o fator de corte."
+  },
+  {
+   "termo": "DC",
+   "def": "Sigma: lente com círculo de imagem dimensionado para sensores APS-C. Em corpos full frame, o quadro é recortado ou fica com cantos escuros, conforme a câmera."
+  },
+  {
+   "termo": "DN",
+   "def": "Sigma: sufixo das lentes projetadas para câmeras sem espelho, com desenho óptico ajustado à distância de flange curta desses sistemas."
+  },
+  {
+   "termo": "Di, Di II, Di III",
+   "def": "Tamron: Di (Digitally Integrated Design) indica lentes com projeto e tratamento voltados a câmeras digitais. Di II é para sensores APS-C e Di III, para câmeras sem espelho."
+  },
+  {
+   "termo": "XR",
+   "def": "Tamron: Extra Refractive Index, vidro de alto índice de refração que permite lentes mais curtas e compactas para a mesma focal e abertura."
+  },
+  {
+   "termo": "ED",
+   "def": "Nikon: Extra-low Dispersion, vidro de baixa dispersão que reduz a aberração cromática. Outras marcas têm siglas parecidas, como SLD e ELD (Sigma) e LD e XLD (Tamron)."
+  },
+  {
+   "termo": "UD",
+   "def": "Canon: Ultra-low Dispersion, vidro de baixa dispersão usado para reduzir a aberração cromática, com a mesma finalidade do ED da Nikon."
+  },
+  {
+   "termo": "Fluorita",
+   "def": "Cristal de fluoreto de cálcio, de dispersão muito baixa, usado em elementos de lentes de alto desempenho, como várias lentes L da Canon, para reduzir a aberração cromática. É mais caro que o vidro comum."
+  },
+  {
+   "termo": "Asférica (ASP, ASPH)",
+   "def": "Elemento de superfície não esférica, que corrige a aberração esférica e a distorção com menos elementos. Aparece nas fichas como ASP, ASPH ou Aspherical. Imperfeições na superfície podem deixar anéis no desfoque (bokeh de cebola)."
+  },
+  {
+   "termo": "APO",
+   "def": "Apocromática: projeto que corrige a aberração cromática para três comprimentos de onda, em vez de dois como nas lentes acromáticas. A Sigma e outras marcas usam a sigla em lentes com vidros de baixa dispersão."
+  },
+  {
+   "termo": "IF",
+   "def": "Internal Focusing, foco interno: só um grupo de elementos no meio da lente se move ao focar. O comprimento da lente não muda e o foco costuma ser mais rápido (termo usado, por exemplo, pela Nikon)."
+  },
+  {
+   "termo": "RF (foco traseiro)",
+   "def": "Nikon: Rear Focusing, foco traseiro, em que o grupo de elementos que se move ao focar fica na parte de trás da lente. Não tem relação com o encaixe RF da Canon."
+  },
+  {
+   "termo": "G",
+   "def": "Nikon: lente sem anel de abertura; a câmera define o diafragma. Em corpos antigos o diafragma não pode ser ajustado, e em outros sistemas, como o Micro 4/3, são necessários adaptadores especiais, com anel de abertura."
+  },
+  {
+   "termo": "E",
+   "def": "Nikon: lente com diafragma eletromagnético, controlado por eletrônica e não por uma alavanca mecânica. Exige um corpo compatível."
+  },
+  {
+   "termo": "D",
+   "def": "Nikon: lente que informa à câmera a distância do assunto, usada na medição de exposição e de flash. As lentes D têm anel de abertura, que deve ficar travado no menor valor (marca laranja) em câmeras que controlam o diafragma."
+  },
+  {
+   "termo": "AI",
+   "def": "Nikon: Auto Indexing, sistema de 1977 em que o anel de abertura da lente se acopla mecanicamente ao medidor da câmera e informa a abertura ajustada. Lentes mais antigas (não AI) podem danificar corpos de filme mais novos; confira antes de montar."
+  },
+  {
+   "termo": "AI-S",
+   "def": "Nikon: evolução do AI, do início dos anos 1980, com controle de abertura padronizado e um ressalto que informa a focal à câmera. Foi pensada para corpos com exposição automática por prioridade de tempo e programa; câmeras posteriores aceitam AI e AI-S."
+  },
+  {
+   "termo": "FD",
+   "def": "Canon: encaixe e família de lentes manuais das câmeras de filme Canon anteriores a 1987, com distância de flange de 42 mm. Adapta-se bem a câmeras sem espelho; em corpos EF só com ótica corretora."
+  },
+  {
+   "termo": "EF",
+   "def": "Canon: encaixe das câmeras EOS de autofoco, de 1987, totalmente eletrônico, com distância de flange de 44 mm. Aceita lentes EF e, em corpos APS-C, também EF-S."
+  },
+  {
+   "termo": "EF-S",
+   "def": "Canon: lentes do encaixe EF desenhadas só para sensores APS-C da marca (fator de corte de 1,6×). Não podem ser montadas em corpos EOS de espelho full frame; nas EOS R funcionam com o adaptador EF-EOS R, com recorte APS-C."
+  },
+  {
+   "termo": "RF (Canon)",
+   "def": "Canon: encaixe das câmeras EOS R sem espelho, com distância de flange de 20 mm. As lentes RF-S são para APS-C; lentes EF e EF-S funcionam com o adaptador EF-EOS R."
+  },
+  {
+   "termo": "FE",
+   "def": "Sony: designação das lentes do encaixe E feitas para full frame (Full-frame E-mount). As lentes E sem o F são para sensores APS-C."
+  },
+  {
+   "termo": "T*",
+   "def": "Zeiss: símbolo (T-star) do tratamento antirreflexo multicamadas aplicado às lentes da marca, para reduzir reflexos internos, flare e fantasmas. O primeiro tratamento antirreflexo da Zeiss, o T, foi desenvolvido por Smakula em 1935."
+  },
+  {
+   "termo": "Art, Contemporary, Sports",
+   "def": "Sigma: as três linhas da marca, adotadas em 2013. Art prioriza qualidade de imagem e abertura grande; Contemporary busca equilíbrio entre desempenho e tamanho; Sports é voltada a ação, com construção mais robusta."
+  },
+  {
+   "termo": "Planar",
+   "def": "Zeiss: projeto óptico simétrico criado por Paul Rudolph em 1896, derivado do duplo-gauss de seis elementos. É a base de muitas lentes normais luminosas, de várias marcas."
+  },
+  {
+   "termo": "Sonnar",
+   "def": "Zeiss: projeto óptico de Ludwig Bertele, de 1929, desenvolvido para lentes luminosas e compactas, com poucos elementos. É a base de muitas lentes normais e teles curtas da Zeiss e de outras marcas."
+  },
+  {
+   "termo": "Biogon",
+   "def": "Zeiss: projeto de grande-angular quase simétrico, de Ludwig Bertele, com distorção muito baixa. Usado em câmeras de telêmetro e câmeras técnicas, que não têm espelho."
+  },
+  {
+   "termo": "Distagon",
+   "def": "Zeiss: projeto de grande-angular retrofoco para câmeras reflex, em que o elemento traseiro fica mais longe do plano do filme que a focal, para liberar espaço ao espelho. O primeiro foi um 60 mm f/5.6 para a Hasselblad 1000F, em 1952."
+  },
+  {
+   "termo": "Macro",
+   "def": "Lente capaz de reproduzir o assunto em tamanho próximo ao real no sensor; 1:1 (tamanho natural) é a referência de macro verdadeiro. A Nikon chama essas lentes de “Micro”. Algumas lentes vendidas como macro chegam só a 1:2 ou 1:4."
+  },
+  {
+   "termo": "Tilt-shift (TS-E, PC-E)",
+   "def": "Lente que desloca (shift) e inclina (tilt) o plano da imagem em relação ao sensor. O shift corrige linhas verticais convergentes na arquitetura e o tilt muda o plano de foco. Canon: TS-E; Nikon: PC-E (Perspective Control, com diafragma elétrico)."
+  }
+ ],
+ "checklist_usada": [
+  {
+   "item": "Fungo",
+   "como": "Segure a lente contra uma luz forte, como uma lanterna, e olhe pela frente e por trás, girando-a devagar. Fungo aparece como fios ramificados ou manchas com aspecto de teia, em geral perto do diafragma ou entre os elementos. Se houver, evite: ele tende a se espalhar e a limpeza exige desmontar a lente.",
+   "gravidade": "alta"
+  },
+  {
+   "item": "Névoa interna",
+   "como": "Ilumine a lente com uma lanterna de um lado e olhe por outro ângulo. Névoa interna aparece como um brilho leitoso e difuso dentro do conjunto, que não sai ao limpar a frente e a traseira. Nas fotos ela reduz o contraste e fica mais evidente em contraluz.",
+   "gravidade": "alta"
+  },
+  {
+   "item": "Poeira interna",
+   "como": "Olhe contra a luz: alguns pontos de poeira dentro da lente são comuns em lentes usadas e, em pequena quantidade, em geral não aparecem nas fotos. Desconfie se houver muita poeira, fiapos grandes ou sinais de umidade, que indicam que a lente foi mal guardada.",
+   "gravidade": "baixa"
+  },
+  {
+   "item": "Riscos e marcas na lente frontal",
+   "como": "Incline a lente sob uma luz e procure riscos finos, marcas de limpeza em forma de teia e falhas no tratamento antirreflexo. Riscos leves na frente costumam ter pouco efeito na imagem, mas aumentam o flare com luz forte; riscos profundos e marcas no centro pesam mais no preço.",
+   "gravidade": "media"
+  },
+  {
+   "item": "Riscos e marcas na lente traseira",
+   "como": "Repita a inspeção na lente de trás. Por estar perto do sensor, ela tende a mostrar mais nas fotos as marcas, os riscos e as manchas de óleo. Desconfie de qualquer risco, mancha que não sai com limpeza suave ou falha do tratamento antirreflexo.",
+   "gravidade": "alta"
+  },
+  {
+   "item": "Bolhas ou descolamento de elementos",
+   "como": "Contra a luz, procure manchas irregulares, bordas com aspecto de rachadura ou regiões com reflexos coloridos, como arco-íris, entre elementos que deveriam estar colados. Isso indica descolamento do cimento óptico, que pode piorar com o tempo e reduzir a nitidez e o contraste.",
+   "gravidade": "alta"
+  },
+  {
+   "item": "Diafragma oleoso ou lento",
+   "como": "Olhe pela traseira com a lente aberta e feche o diafragma em várias aberturas, repetidas vezes; as lâminas devem se mover rápido, sem brilho de óleo. Na câmera, fotografe uma parede lisa várias vezes na mesma abertura (por exemplo f/8): o brilho do quadro deve ser igual em todas as fotos.",
+   "gravidade": "alta"
+  },
+  {
+   "item": "Folga no encaixe e no corpo da lente",
+   "como": "Monte a lente, segure o corpo da câmera com firmeza e mova a lente para os lados e para a frente e para trás. Folga na baioneta, na rosca ou entre as partes do tubo indica desgaste ou queda anterior. Verifique também parafusos faltando ou com marcas de ferramenta.",
+   "gravidade": "media"
+  },
+  {
+   "item": "Anéis de foco e de zoom",
+   "como": "Gire todos os anéis por todo o curso, devagar. O movimento deve ser suave e uniforme, sem pontos duros, ruído de areia ou folga. Em um zoom extensível, aponte a lente para baixo e observe se o tubo escorrega sozinho (zoom creep).",
+   "gravidade": "media"
+  },
+  {
+   "item": "Autofoco",
+   "como": "Teste na sua câmera, com boa luz, em distâncias curtas, médias e longas, repetindo várias vezes sem mudar o assunto. Ouça ruídos incomuns e confira se o foco acerta sempre e não demora a se decidir. Teste também o ajuste manual do foco, inclusive com o anel eletrônico.",
+   "gravidade": "alta"
+  },
+  {
+   "item": "Estabilizador",
+   "como": "Faça uma série de fotos a mão em tempo lento (por exemplo 1/15 s a 50 mm), com e sem o estabilizador, e compare a nitidez. Com ele ligado, a imagem no visor ou na tela deve ficar mais calma, sem saltos nem zumbido alto.",
+   "gravidade": "alta"
+  },
+  {
+   "item": "Contatos elétricos",
+   "como": "Olhe os contatos dourados na traseira da lente: devem estar limpos, sem oxidação, sem marcas de queimado e todos no lugar. Na câmera, confirme que ela reconhece a lente, mostra a abertura e ajusta o diafragma; mensagens de erro de comunicação indicam problema.",
+   "gravidade": "media"
+  },
+  {
+   "item": "Rosca do filtro amassada e sinais de queda",
+   "como": "Examine a rosca da frente e o aro: amassados, rosca deformada ou aro torto indicam queda. Rosqueie um filtro ou a tampa para ver se entra sem esforço. Procure também marcas de impacto no corpo, tinta lascada e partes desalinhadas, pois uma queda pode ter desalinhado elementos mesmo sem dano visível.",
+   "gravidade": "media"
+  },
+  {
+   "item": "Teste de nitidez e centragem",
+   "como": "Com a câmera em um tripé, paralela a uma parede plana e bem iluminada com uma folha de texto impresso, fotografe na abertura máxima e em f/5.6. Amplie a 100% e compare os dois lados e os cantos. Um lado nitidamente mais borrado que o oposto indica descentragem; pequenas diferenças entre cantos são normais.",
+   "gravidade": "alta"
+  }
+ ],
  "usos": [],
  "sensores": [],
  "fontes": []
