@@ -1,0 +1,201 @@
+/* ===== Visual 2026 · tokens, tipografia, ícones, navegação, mapa, ficha, lista =====
+   Carregado depois de novo.css, então estas regras vencem as antigas de mesmo peso.
+   A tela inicial tem o seu próprio arquivo: hero.css. O comportamento está em src/js/12-visual.js. */
+
+/* ---- fontes: pilhas com boas alternativas, para o layout não quebrar se a fonte da web não chegar ---- */
+:root{
+ --fd:"Fraunces","Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+ --fb:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+ --fg2:"Space Grotesk","DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+
+/* ---- paleta: neutros quentes (papel e grafite), mesmo vermelho de ação, latão como traço de apoio ---- */
+:root{--bg:#f4f1ea;--fg:#16130f;--mu:#645c4f;--cd:#fffdf8;--nf:#fff;--bd:#e0d9ca;--ac:#d4002a;--brass:#7d5f25;--sh:0 8px 26px rgba(48,34,12,.07)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0d0c;--fg:#f2ede3;--mu:#a59d8f;--cd:#171513;--nf:#211e1b;--bd:#2e2a25;--ac:#ff3358;--brass:#d4b06a;--sh:0 12px 36px rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--bg:#0e0d0c;--fg:#f2ede3;--mu:#a59d8f;--cd:#171513;--nf:#211e1b;--bd:#2e2a25;--ac:#ff3358;--brass:#d4b06a;--sh:0 12px 36px rgba(0,0,0,.5)}
+body{font-family:var(--fb);background:radial-gradient(1000px 320px at 4% -16%,color-mix(in srgb,var(--brass) 7%,transparent),transparent 70%),var(--bg)}
+h1,.card h2,.gw h2,.dc,.gc h3,.rc h3,.h3,.mo2 h3,.mh b,.stat b,.pxm h3,.vd b.t{font-family:var(--fd)}
+.ln,.tk,.lb,.pop h4,.ty,.rc .nb,.fb,.sc,.lgf,.fo text,.n .vs{font-family:var(--fg2)}
+
+/* ---- títulos: hierarquia de revista ---- */
+#app header h1{font:600 clamp(19px,2vw,25px)/1.1 var(--fd);letter-spacing:-.015em}
+#app h1 span,h1 span{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ac);font-style:italic;font-weight:500}
+.gw h2{font:600 clamp(26px,3.2vw,36px)/1.08 var(--fd);letter-spacing:-.02em;margin:26px 0 10px}
+.gw>h2:first-child{margin-top:22px}
+.card h2{font:600 26px/1.1 var(--fd);letter-spacing:-.015em;margin:2px 0 4px}
+.dc{font:600 24px/1.15 var(--fd);letter-spacing:-.01em}.dc small{font-family:var(--fb)}
+.gc h3,.rc h3{font:600 18px/1.2 var(--fd);letter-spacing:-.005em}
+.h3{font:600 19px/1.2 var(--fd)}
+.stat b{font:500 28px/1 var(--fd);letter-spacing:-.01em}
+.mh b{font:600 21px/1.2 var(--fd)}
+.sub{line-height:1.5}
+
+/* ---- ícones ---- */
+.ic{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;display:inline-block}
+.btn,.home,.tab,.ib,.pi2,.chx,.zb-i{align-items:center}
+.btn{display:inline-flex;gap:7px;justify-content:center}
+.btn .ic{margin:0 -1px}
+.home{display:inline-flex;gap:7px}
+.pip{display:inline-block;width:9px;height:4px;border-radius:2px;margin-right:2px;vertical-align:.12em;background:currentColor;opacity:.28}
+.pip.on{opacity:1}
+.pip:last-child{margin-right:0}
+.pi{letter-spacing:0}
+.lgi .pip{display:inline-block;margin:0 1px 3px;width:10px}
+.ib .ic{width:17px;height:17px;vertical-align:middle}
+.ib{display:inline-grid;place-items:center}
+.sbt .ar .ic{width:12px;height:12px;vertical-align:-.1em}
+.sbt{gap:4px}
+.nv2 .btn .ic,.fbar .btn .ic{width:17px;height:17px}
+.x{display:inline-grid;place-items:center;width:34px;height:34px;padding:0;border-radius:50%;font-size:0}
+.x .ic{width:17px;height:17px}
+.cp button{display:inline-grid;place-items:center}.cp button .ic{width:14px;height:14px}
+.af::after{content:"";width:12px;height:12px;background:currentColor;opacity:.6;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/contain no-repeat}
+.cc::after{content:"";display:inline-block;width:.9em;height:.9em;margin-left:.35em;vertical-align:-.12em;background:color-mix(in srgb,var(--b) 55%,var(--fg));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
+.n .st{fill:#d98a00}.n.s .st{fill:var(--ct,#fff)}
+.n .chv{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.fo .chv{stroke:var(--fg);opacity:.7}
+
+/* ---- menos brilho: sem pulso infinito, sombras mais curtas ---- */
+.n.s rect,.n.rv rect:first-of-type{animation:none}
+.n.s rect:first-of-type{stroke-width:2.5}
+.n:hover rect{filter:drop-shadow(0 3px 5px color-mix(in srgb,var(--c) 30%,transparent))}
+#modal{background:rgba(10,8,6,.55);backdrop-filter:blur(3px)}
+
+/* ---- cabeçalho e abas ----
+   Preparado para 8 abas: no desktop as abas rolam na horizontal se faltar espaço; abaixo de 1280 px elas ganham
+   uma linha própria, e o botão de tema fica na linha do título. No celular a barra inferior mostra só as abas de
+   NAV_PRIMARY (12-visual.js) e as demais entram em "Mais". Cada alvo tem pelo menos 44 px. */
+#app header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:10px 18px 0}
+#app header .tt{order:1;min-width:0}
+#app header .thb{order:2;margin-left:auto}
+#app header .stat{order:3}
+#app header .tabs{order:4;flex:1 1 100%;min-width:0;display:flex;gap:2px;margin:0;padding:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#app header .tabs::-webkit-scrollbar{display:none}
+#app .tab{flex:none;white-space:nowrap;padding:8px 12px;font:500 14.5px/1.2 var(--fb);min-height:40px}
+#app .tab.on{font-weight:700}
+@media(min-width:601px){#app .home{flex:none;align-self:center;margin-right:10px;font-size:14px;padding:6px 14px 6px 11px}}
+.tab.more{display:none}
+@media(min-width:1280px){
+ #app header{flex-wrap:nowrap}
+ #app header .tabs{order:2;flex:0 1 auto}
+ #app header .thb{order:4;margin-left:0}
+ #app header .stat{margin-left:auto}
+}
+@media(min-width:1280px) and (max-width:1380px){#app header .thb{margin-left:auto}}
+
+/* barra inferior no celular */
+@media(max-width:600px){
+ #app header{gap:0 12px;padding:6px 10px 0 58px}
+ #app header .tabs{position:fixed;left:0;right:0;bottom:0;z-index:12;display:flex;overflow:visible;width:100%;padding:0 0 env(safe-area-inset-bottom,0px);background:color-mix(in srgb,var(--cd) 96%,transparent);border-top:1px solid var(--bd);box-shadow:0 -8px 24px rgba(10,16,28,.08)}
+ #app .tab{flex:1 1 0;min-width:0;min-height:58px;padding:7px 2px 6px;font-size:11px;border-radius:0}
+ #app .tab.sec{display:none}
+ #app .tab.more{display:flex}
+ #app header h1{font-size:18px}
+}
+#more{position:fixed;left:10px;right:10px;bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:14;display:grid;gap:2px;padding:6px;background:var(--cd);border:1px solid var(--bd);border-radius:16px;box-shadow:0 18px 50px rgba(10,8,6,.28);transform-origin:bottom right;animation:up .22s cubic-bezier(.2,.8,.2,1) backwards}
+#more[hidden],#more.hide{display:none}
+#more button{display:flex;align-items:center;gap:14px;min-height:52px;padding:0 14px;background:none;border:0;border-radius:11px;font:500 16px/1.2 var(--fb);color:var(--fg);text-align:left;cursor:pointer}
+#more button .ic{width:22px;height:22px;color:var(--mu)}
+#more button:hover{background:var(--bg)}
+#more button.on{font-weight:700;background:color-mix(in srgb,var(--ac) 8%,transparent)}
+#more button.on .ic{color:var(--ac)}
+@media(min-width:601px){#more{display:none!important}}
+
+/* ---- barra de busca e filtros ---- */
+#app .tb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;margin:6px 12px 8px;position:relative}
+#app .tb .srch{flex:1 1 280px;min-width:0;order:1}
+#app .tb .row{display:contents}
+#app .tb .row>span:last-child{display:contents}
+#app .tb #cnt{order:2;flex:0 0 auto;font-size:13px}
+#app .tb #ft{order:3}
+#app .tb .mn-w{order:4}
+#app .tb #afs{order:5;flex:1 1 100%}
+#ft::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 6h16M7 12h10M10 18h4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 6h16M7 12h10M10 18h4'/%3E%3C/svg%3E") center/contain no-repeat}
+.mn-w{position:static}
+#mnb[aria-expanded=true]{background:var(--bg);border-color:var(--fg)}
+#mn{position:absolute;right:12px;top:calc(100% + 6px);z-index:25;min-width:230px;display:grid;gap:2px;padding:6px;background:var(--cd);border:1px solid var(--bd);border-radius:14px;box-shadow:0 18px 50px rgba(10,8,6,.22);animation:up .18s cubic-bezier(.2,.8,.2,1) backwards}
+#mn[hidden]{display:none}
+#app .tb #mn .btn{justify-content:flex-start;width:100%;min-height:42px;padding:0 12px;border:0;background:none;border-radius:9px;font-size:14.5px}
+#app .tb #mn .btn:hover{background:var(--bg);filter:none}
+#mn .btn .ic{width:18px;height:18px;color:var(--mu)}
+.afs .chx{margin-left:auto}
+@media(max-width:600px){
+ #app .tb{margin:6px 8px;padding:8px;gap:8px}
+ #app .tb .srch{flex:1 1 100%}
+ #app .tb #cnt{flex:1 1 0;min-width:0;white-space:normal;line-height:1.25;font-size:12.5px}
+ #app .tb .btn{font-size:13.5px}
+ #mn{right:8px}
+}
+
+/* ---- controles do mapa: uma linha de ícones ---- */
+#zb{left:10px;right:auto;bottom:10px;top:auto;flex-wrap:nowrap;gap:2px;padding:4px;background:color-mix(in srgb,var(--cd) 93%,transparent);backdrop-filter:blur(6px);border:1px solid var(--bd);border-radius:14px;box-shadow:var(--sh)}
+#zb .btn{min-width:40px;min-height:40px;padding:0 9px;border:0;border-radius:10px;background:transparent;backdrop-filter:none;font-size:13.5px}
+#zb .btn:hover{background:var(--bg);filter:none}
+#zb .btn[aria-expanded=true],#zb .btn[aria-pressed=true]{background:color-mix(in srgb,var(--ac) 11%,transparent);color:var(--ac)}
+#zb .ic{width:19px;height:19px}
+#zb .zl{display:none}
+@media(min-width:1100px){#zb .btn:not(#mmb) .zl{display:inline}}
+#hint{left:auto;right:12px;translate:none;bottom:12px}
+@media(max-width:600px){#zb{left:8px;right:auto;flex-wrap:nowrap}}
+@media(pointer:coarse){#zb .btn{min-width:44px;min-height:44px}}
+
+/* minimapa: pequeno, translúcido e só quando pedido (botão no controle do mapa) */
+#mm{display:none;left:10px;right:auto;bottom:72px;width:136px;padding:3px;background:color-mix(in srgb,var(--cd) 72%,transparent);border-radius:10px;backdrop-filter:blur(4px)}
+#tw.mm-on #mm{display:block}
+#mm svg{display:block;width:100%;height:88px;max-height:none}
+#mm .vp{fill:var(--ac);fill-opacity:.16}
+
+/* ---- ficha: título primeiro; Anterior/Próxima/Rival numa barra fixa no rodapé ---- */
+#info{padding-bottom:0}
+#info>.sub:only-child{padding-bottom:18px}
+#info .fade>.x{float:right;margin:-4px -6px 0 8px}
+#info .tg{gap:5px;margin:2px 0 10px}
+#info .pl{font-size:11.5px;padding:2px 9px}
+#info .fade>h2{margin-top:0}
+#info .fade>.btn{margin:2px 6px 14px 0}
+.fbar{position:sticky;bottom:0;z-index:3;display:flex;gap:8px;margin:2px -18px 0;padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px));background:var(--cd);border-top:1px solid var(--bd);border-radius:0 0 15px 15px}
+.fbar .btn{flex:1 1 0;min-width:0;white-space:nowrap;padding:8px 6px}
+@media(pointer:coarse){.fbar .btn{min-height:46px}}
+@media(max-width:600px){
+ #info .tg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-18px;padding-right:18px}
+ #info .tg::-webkit-scrollbar{display:none}
+ #info .pl{flex:none}
+ #app aside{max-height:46%}
+}
+
+/* ---- lista: texto escuro, sublinhado só no foco; selos em palavras; legenda curta ---- */
+table.lt .lk,#lst .lk.nm{color:var(--fg);text-decoration:none;font-weight:600;text-align:left;text-underline-offset:3px;text-decoration-thickness:1.5px}
+table.lt .lk:hover,table.lt .lk:focus-visible{color:var(--ac);text-decoration:underline}
+#lst .vb{font-size:11.5px;font-weight:600;padding:3px 9px}
+#lst .vb.es{background:transparent;border:1px dashed color-mix(in srgb,var(--mu) 55%,transparent);color:var(--mu);font-weight:500}
+#lst td.ct{text-align:left}
+.lgd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin:2px 0 10px;font-size:12.5px;line-height:1.4;color:var(--mu)}
+.lgd>span{display:inline-flex;align-items:center;gap:7px}
+table.lt thead th{background:color-mix(in srgb,var(--bg) 60%,var(--cd))}
+table.lt td,table.lt tbody th{font-size:13.5px}
+table.lt tbody tr:hover{background:color-mix(in srgb,var(--brass) 7%,transparent)}
+.gh th{background:color-mix(in srgb,var(--brass) 9%,var(--cd))!important}
+
+/* ---- pequenos acertos ---- */
+.card,.tb,#tree,.gc,.rc,.vd,.ltw{box-shadow:var(--sh)}
+.gc{border-left-width:3px}
+#toast{font-size:14px}
+::selection{background:color-mix(in srgb,var(--ac) 24%,transparent)}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ #more,#mn{animation:none!important}
+}
+/* ícones e rótulos dentro de botões não capturam o toque: vários módulos antigos testam e.target.id */
+button .ic,button .zl,button .pip,button .ti,button .sx,button .tx{pointer-events:none}
+@media(max-width:600px){
+ #app .home::before{content:none}
+ #app .home .ic{width:21px;height:21px;margin:0}
+}
+
+/* toque: alvos de 44 px também dentro da ficha e no botão "⋯" */
+#mnb{padding:0 12px}
+@media(pointer:coarse){
+ #mnb{min-width:44px}
+ #info .lk,#info .pr a,#info .srd a,#info .pxm .lk{display:inline-flex;align-items:center;min-height:44px;padding-block:0}
+ #info dd .lk{margin-right:2px}
+}
