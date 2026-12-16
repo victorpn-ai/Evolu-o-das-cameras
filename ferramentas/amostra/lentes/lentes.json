@@ -1,0 +1,2099 @@
+[
+ {
+  "id": "amostra-ef-50-f18",
+  "nome": "[AMOSTRA] Canon EF 50mm f/1.8 II",
+  "marca": "Canon",
+  "encaixe": "Canon EF",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 1.8,
+  "ab_max_tele": 1.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1990,
+  "ano_fim": 2015,
+  "peso_g": 130,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 0.45,
+  "foco": "motor na lente",
+  "motor": "micromotor (sem USM)",
+  "estabilizacao": null,
+  "lamelas": 5,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": false,
+  "uso": [
+   "retrato",
+   "baixa-luz",
+   "uso-geral"
+  ],
+  "resumo": "Amostra fictícia. Normal luminosa, leve e barata. É a porta de entrada para fundo desfocado em câmeras EF, com construção simples de plástico.",
+  "pontos_fortes": [
+   "Muito leve e barata",
+   "f/1.8 dá fundo desfocado e boa luz em ambientes escuros"
+  ],
+  "pontos_fracos": [
+   "Acabamento todo de plástico",
+   "Foco automático barulhento",
+   "Diafragma de 5 lâminas deixa pontos de luz pentagonais"
+  ],
+  "dica_usada": "Teste o foco automático e o anel de foco manual (folga ou ruído) e procure poeira entre os elementos contra a luz.",
+  "preco": {
+   "usd": [
+    45,
+    90
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "br",
+     "min": 180,
+     "max": 350,
+     "fonte": "Mercado Livre (amostra)",
+     "url": "https://example.com/anuncio/br-2026-12-10",
+     "data": "2026-12-10",
+     "obs": "anúncios de amostra"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-ef-50-f18)",
+    "u": "https://example.com/amostra/amostra-ef-50-f18"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-ef-50-f18)",
+    "u": "https://example.org/amostra/amostra-ef-50-f18"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": "Canon EF 50mm lens",
+  "kit_com": [
+   "e3000n",
+   "300d"
+  ],
+  "substituida_por": "amostra-ef-50-f18-stm",
+  "carater": {
+   "nitidez_aberta": 3,
+   "vinheta_aberta": 3,
+   "bokeh": 3,
+   "aberracao_cromatica": 3,
+   "flare": 2,
+   "distorcao": "Distorção de barril discreta",
+   "fontes": "Média de testes de amostra (fictícia)"
+  },
+  "curiosidade": "Apelidada de “nifty fifty”, é a lente mais vendida de muitas marcas (frase de amostra)."
+ },
+ {
+  "id": "amostra-ef-85-f18-usm",
+  "nome": "[AMOSTRA] Canon EF 85mm f/1.8 USM",
+  "marca": "Canon",
+  "encaixe": "Canon EF",
+  "tipo": "fixa",
+  "focal_min": 85,
+  "focal_max": 85,
+  "ab_max": 1.8,
+  "ab_max_tele": 1.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1992,
+  "ano_fim": null,
+  "peso_g": 425,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 0.85,
+  "foco": "motor na lente",
+  "motor": "USM micro",
+  "estabilizacao": null,
+  "lamelas": 8,
+  "construcao": "9 elementos em 7 grupos",
+  "vedada": false,
+  "uso": [
+   "retrato",
+   "casamento",
+   "baixa-luz"
+  ],
+  "resumo": "Amostra fictícia. Tele curta clássica de retrato: foco rápido e silencioso, fundo bem desfocado e peso moderado. Uma das mais recomendadas para quem quer retratos sem gastar muito.",
+  "pontos_fortes": [
+   "Foco automático rápido e silencioso",
+   "Boa nitidez em f/2.8",
+   "Preço justo para a categoria"
+  ],
+  "pontos_fracos": [
+   "Aberração cromática em contraluz",
+   "Sem vedação"
+  ],
+  "dica_usada": "Cheque se o anel de foco manual gira sem folga e se o foco automático não “caça” em ambientes escuros.",
+  "preco": {
+   "usd": [
+    250,
+    400
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 270,
+     "max": 360,
+     "fonte": "KEH (amostra)",
+     "url": "https://example.com/anuncio/us-2026-11-28",
+     "data": "2026-11-28"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-ef-85-f18-usm)",
+    "u": "https://example.com/amostra/amostra-ef-85-f18-usm"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-ef-85-f18-usm)",
+    "u": "https://example.org/amostra/amostra-ef-85-f18-usm"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": null,
+  "kit_com": [
+   "40d"
+  ],
+  "carater": {
+   "nitidez_aberta": 4,
+   "vinheta_aberta": 2,
+   "bokeh": 4,
+   "aberracao_cromatica": 3,
+   "flare": 3,
+   "distorcao": "Praticamente sem distorção",
+   "fontes": "Revisões de amostra"
+  }
+ },
+ {
+  "id": "amostra-ef-70-200-f28-is",
+  "nome": "[AMOSTRA] Canon EF 70-200mm f/2.8L IS II USM",
+  "marca": "Canon",
+  "encaixe": "Canon EF",
+  "tipo": "zoom",
+  "focal_min": 70,
+  "focal_max": 200,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 32,
+  "cobertura": "full frame",
+  "ano": 2010,
+  "ano_fim": null,
+  "peso_g": 1490,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 1.2,
+  "foco": "motor na lente",
+  "motor": "USM anel",
+  "estabilizacao": "IS, 4 stops (CIPA)",
+  "lamelas": 8,
+  "construcao": "23 elementos em 19 grupos",
+  "vedada": true,
+  "uso": [
+   "esporte",
+   "casamento",
+   "vida-selvagem",
+   "retrato"
+  ],
+  "resumo": "Amostra fictícia. Zoom tele profissional de abertura constante. Foco muito rápido, estabilização eficiente e construção vedada. É pesada e cara, mas dispensa trocar de lente em eventos, esporte e casamentos. A versão com sufixo II tem ótica melhor que a original e vale a diferença de preço no usado.",
+  "pontos_fortes": [
+   "Abertura constante f/2.8 em toda a faixa",
+   "Nitidez excelente já a f/2.8",
+   "Vedação contra poeira e umidade",
+   "Estabilização de imagem eficiente"
+  ],
+  "pontos_fracos": [
+   "Pesada para uso longo sem apoio",
+   "Preço alto mesmo usada"
+  ],
+  "dica_usada": "Gire o zoom de ponta a ponta: não pode haver ruído, areia ou folga. Veja se o IS não faz barulho de “batida” ao ligar e se o colar de tripé não está torto.",
+  "preco": {
+   "usd": [
+    1000,
+    1500
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-ef-70-200-f28-is)",
+    "u": "https://example.com/amostra/amostra-ef-70-200-f28-is"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-ef-70-200-f28-is)",
+    "u": "https://example.org/amostra/amostra-ef-70-200-f28-is"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": "Canon EF 70–200mm lens",
+  "kit_com": [],
+  "carater": {
+   "nitidez_aberta": 5,
+   "vinheta_aberta": 2,
+   "bokeh": 4,
+   "aberracao_cromatica": 1,
+   "flare": 2,
+   "distorcao": "Distorção muito baixa",
+   "fontes": "Média de revisões de amostra"
+  },
+  "notas_adaptacao": "No adaptador oficial EF para RF mantém foco automático e estabilização."
+ },
+ {
+  "id": "amostra-efs-18-55-is",
+  "nome": "[AMOSTRA] Canon EF-S 18-55mm f/3.5-5.6 IS",
+  "marca": "Canon",
+  "encaixe": "Canon EF-S",
+  "tipo": "zoom",
+  "focal_min": 18,
+  "focal_max": 55,
+  "ab_max": 3.5,
+  "ab_max_tele": 5.6,
+  "ab_min": 38,
+  "cobertura": "APS-C",
+  "ano": 2007,
+  "ano_fim": 2013,
+  "peso_g": 200,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 0.25,
+  "foco": "motor na lente",
+  "motor": "micromotor",
+  "estabilizacao": "IS, 3 stops",
+  "lamelas": 6,
+  "construcao": "11 elementos em 9 grupos",
+  "vedada": false,
+  "uso": [
+   "viagem",
+   "uso-geral"
+  ],
+  "resumo": "Amostra fictícia. A lente de kit de várias câmeras APS-C. Leve e versátil, cumpre o básico para o dia a dia, mas perde para as fixas em nitidez e em baixa luz.",
+  "pontos_fortes": [
+   "Leve e compacta",
+   "Cobre do grande-angular ao tele curto",
+   "Muito fácil de achar usada"
+  ],
+  "pontos_fracos": [
+   "Abertura pequena na ponta tele",
+   "Plástico em tudo, inclusive no encaixe"
+  ],
+  "dica_usada": "Gire o zoom e o foco com a câmera ligada; ruídos de motor e anel de zoom solto são comuns em exemplares muito usados.",
+  "preco": {
+   "usd": [
+    30,
+    70
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "br",
+     "min": 120,
+     "max": 260,
+     "fonte": "OLX (amostra)",
+     "url": "https://example.com/anuncio/br-2026-12-02",
+     "data": "2026-12-02"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-efs-18-55-is)",
+    "u": "https://example.com/amostra/amostra-efs-18-55-is"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-efs-18-55-is)",
+    "u": "https://example.org/amostra/amostra-efs-18-55-is"
+   }
+  ],
+  "confianca": "media",
+  "wiki": null,
+  "kit_com": [
+   "300d",
+   "40d"
+  ]
+ },
+ {
+  "id": "amostra-ef-100-f28-macro",
+  "nome": "[AMOSTRA] Canon EF 100mm f/2.8 Macro USM",
+  "marca": "Canon",
+  "encaixe": "Canon EF",
+  "tipo": "fixa",
+  "focal_min": 100,
+  "focal_max": 100,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 32,
+  "cobertura": "full frame",
+  "ano": 2000,
+  "ano_fim": null,
+  "peso_g": 600,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 0.31,
+  "foco": "motor na lente",
+  "motor": "USM micro",
+  "estabilizacao": null,
+  "lamelas": 8,
+  "construcao": "12 elementos em 8 grupos",
+  "vedada": false,
+  "uso": [
+   "macro",
+   "retrato",
+   "produto"
+  ],
+  "resumo": "Amostra fictícia. Macro 1:1 que também funciona como tele curta de retrato. O foco interno mantém o tamanho constante, e o anel de foco manual é suave.",
+  "pontos_fortes": [
+   "Reprodução 1:1 sem acessórios",
+   "Excelente também para retrato",
+   "Foco interno"
+  ],
+  "pontos_fracos": [
+   "Foco automático lento em macro extremo",
+   "Sem estabilização na versão listada"
+  ],
+  "dica_usada": "Procure marcas de uso no anel de foco e teste o foco em toda a faixa, de perto e de longe.",
+  "preco": {
+   "usd": [
+    350,
+    500
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-ef-100-f28-macro)",
+    "u": "https://example.com/amostra/amostra-ef-100-f28-macro"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-ef-100-f28-macro)",
+    "u": "https://example.org/amostra/amostra-ef-100-f28-macro"
+   }
+  ],
+  "confianca": "alta",
+  "especial": "macro",
+  "wiki": "Canon EF 100mm lens",
+  "kit_com": [],
+  "carater": {
+   "nitidez_aberta": 5,
+   "vinheta_aberta": 2,
+   "bokeh": 4,
+   "aberracao_cromatica": 2,
+   "flare": 3,
+   "distorcao": null,
+   "fontes": null
+  }
+ },
+ {
+  "id": "amostra-ef-15-f28-fisheye",
+  "nome": "[AMOSTRA] Canon EF 15mm f/2.8 Fisheye",
+  "marca": "Canon",
+  "encaixe": "Canon EF",
+  "tipo": "fixa",
+  "focal_min": 15,
+  "focal_max": 15,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1987,
+  "ano_fim": 2010,
+  "peso_g": 330,
+  "filtro_mm": null,
+  "dist_min_foco_m": 0.2,
+  "foco": "motor na lente",
+  "motor": "micromotor",
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": "8 elementos em 7 grupos",
+  "vedada": false,
+  "uso": [
+   "arquitetura",
+   "paisagem",
+   "astrofotografia"
+  ],
+  "resumo": "Amostra fictícia. Olho de peixe de 180 graus na diagonal: curva as linhas e mostra o céu inteiro. Usa filtros de gelatina no fundo, atrás da lente.",
+  "pontos_fortes": [
+   "Cobre 180 graus na diagonal",
+   "Compacta",
+   "Foca perto"
+  ],
+  "pontos_fracos": [
+   "Sem rosca de filtro na frente",
+   "Distorção de olho de peixe é proposital e não serve para tudo"
+  ],
+  "dica_usada": "A lente frontal bulbosa risca fácil: examine com luz rasante e cheque se a proteção de borracha está inteira.",
+  "preco": {
+   "usd": [
+    250,
+    450
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-ef-15-f28-fisheye)",
+    "u": "https://example.com/amostra/amostra-ef-15-f28-fisheye"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-ef-15-f28-fisheye)",
+    "u": "https://example.org/amostra/amostra-ef-15-f28-fisheye"
+   }
+  ],
+  "confianca": "media",
+  "especial": "olho-de-peixe",
+  "wiki": null
+ },
+ {
+  "id": "amostra-ef-600-f4-is",
+  "nome": "[AMOSTRA] Canon EF 600mm f/4L IS II USM",
+  "marca": "Canon",
+  "encaixe": "Canon EF",
+  "tipo": "fixa",
+  "focal_min": 600,
+  "focal_max": 600,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 32,
+  "cobertura": "full frame",
+  "ano": 2011,
+  "ano_fim": null,
+  "peso_g": 3920,
+  "filtro_mm": null,
+  "dist_min_foco_m": 4.5,
+  "foco": "motor na lente",
+  "motor": "USM anel",
+  "estabilizacao": "IS, 4 stops, com modos para panorâmica",
+  "lamelas": 9,
+  "construcao": "17 elementos em 13 grupos",
+  "vedada": true,
+  "uso": [
+   "vida-selvagem",
+   "esporte"
+  ],
+  "resumo": "Amostra fictícia. Super-tele profissional para fauna e esporte. Pesa quase 4 kg e exige monopé ou tripé. Os filtros ficam numa gaveta atrás da lente.",
+  "pontos_fortes": [
+   "Alcance enorme com f/4",
+   "Foco e estabilização de ponta",
+   "Construção vedada"
+  ],
+  "pontos_fracos": [
+   "Muito pesada",
+   "Preço de carro popular, mesmo usada",
+   "Exige apoio e maleta própria"
+  ],
+  "dica_usada": "Verifique cada anel e a gaveta de filtros, a pintura do corpo e se há amassados no para-sol. Peça o número de série para consultar o histórico de manutenção.",
+  "preco": {
+   "usd": [
+    6500,
+    9500
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-ef-600-f4-is)",
+    "u": "https://example.com/amostra/amostra-ef-600-f4-is"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-ef-600-f4-is)",
+    "u": "https://example.org/amostra/amostra-ef-600-f4-is"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": "Canon EF 600mm lens",
+  "kit_com": []
+ },
+ {
+  "id": "amostra-rf-50-f18-stm",
+  "nome": "[AMOSTRA] Canon RF 50mm f/1.8 STM",
+  "marca": "Canon",
+  "encaixe": "Canon RF",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 1.8,
+  "ab_max_tele": 1.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 2020,
+  "ano_fim": null,
+  "peso_g": 160,
+  "filtro_mm": 43,
+  "dist_min_foco_m": 0.3,
+  "foco": "motor na lente",
+  "motor": "STM",
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": false,
+  "uso": [
+   "retrato",
+   "rua",
+   "baixa-luz"
+  ],
+  "resumo": "Amostra fictícia. Normal compacta para câmeras RF. Foco silencioso, boa para vídeo e para quem quer algo leve e barato no sistema.",
+  "pontos_fortes": [
+   "Leve e silenciosa",
+   "Preço baixo para o sistema",
+   "Foca perto"
+  ],
+  "pontos_fracos": [
+   "Nitidez nas bordas abertas fica atrás das versões L"
+  ],
+  "dica_usada": "Peça para ver a lente montada: o foco deve ser silencioso e sem vibração. Confira o anel de controle, se houver.",
+  "preco": {
+   "usd": [
+    120,
+    190
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 130,
+     "max": 185,
+     "fonte": "MPB (amostra)",
+     "url": "https://example.com/anuncio/us-2026-12-04",
+     "data": "2026-12-04"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-rf-50-f18-stm)",
+    "u": "https://example.com/amostra/amostra-rf-50-f18-stm"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-rf-50-f18-stm)",
+    "u": "https://example.org/amostra/amostra-rf-50-f18-stm"
+   }
+  ],
+  "confianca": "media",
+  "wiki": null,
+  "kit_com": [
+   "r5"
+  ]
+ },
+ {
+  "id": "amostra-fd-50-f14-ssc",
+  "nome": "[AMOSTRA] Canon FD 50mm f/1.4 S.S.C.",
+  "marca": "Canon",
+  "encaixe": "Canon FD",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 1.4,
+  "ab_max_tele": 1.4,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1971,
+  "ano_fim": 1979,
+  "peso_g": 270,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 0.6,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 8,
+  "construcao": "7 elementos em 6 grupos",
+  "vedada": false,
+  "uso": [
+   "retrato",
+   "baixa-luz",
+   "rua"
+  ],
+  "resumo": "Amostra fictícia. Normal manual clássica do sistema FD, muito usada com adaptador em mirrorless. Foco e abertura no próprio anel.",
+  "pontos_fortes": [
+   "f/1.4 luminosa",
+   "Construção metálica",
+   "Preço baixo para uma f/1.4"
+  ],
+  "pontos_fracos": [
+   "Foco manual obrigatório",
+   "Cuidado com lentes com velamento ou fungo",
+   "Precisa de adaptador com vidro em DSLR EF"
+  ],
+  "dica_usada": "Procure fungo e névoa contra a luz, verifique se as lâminas do diafragma estão secas (sem óleo) e se o anel de abertura gira com clique firme.",
+  "preco": {
+   "usd": [
+    60,
+    130
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "br",
+     "min": 250,
+     "max": 520,
+     "fonte": "Mercado Livre (amostra)",
+     "url": "https://example.com/anuncio/br-2026-12-08",
+     "data": "2026-12-08",
+     "obs": "alguns anúncios com adaptador"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-fd-50-f14-ssc)",
+    "u": "https://example.com/amostra/amostra-fd-50-f14-ssc"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-fd-50-f14-ssc)",
+    "u": "https://example.org/amostra/amostra-fd-50-f14-ssc"
+   }
+  ],
+  "confianca": "media",
+  "wiki": "Canon FD 50mm lens",
+  "kit_com": [
+   "f1",
+   "ae1"
+  ],
+  "carater": {
+   "nitidez_aberta": 3,
+   "vinheta_aberta": 4,
+   "bokeh": 4,
+   "aberracao_cromatica": 3,
+   "flare": 3,
+   "distorcao": null,
+   "fontes": null
+  },
+  "notas_adaptacao": "Em mirrorless fica sem foco automático; o foco é manual."
+ },
+ {
+  "id": "amostra-nikkor-ais-50-f14",
+  "nome": "[AMOSTRA] Nikkor AI-S 50mm f/1.4",
+  "marca": "Nikon",
+  "encaixe": "Nikon F",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 1.4,
+  "ab_max_tele": 1.4,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1981,
+  "ano_fim": 2005,
+  "peso_g": 245,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 0.45,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": "7 elementos em 6 grupos",
+  "vedada": false,
+  "uso": [
+   "retrato",
+   "baixa-luz",
+   "rua"
+  ],
+  "resumo": "Amostra fictícia. Normal manual de construção metálica, com o anel de abertura clássico. Funciona em câmeras de filme e, no manual, em digitais Nikon.",
+  "pontos_fortes": [
+   "Construção sólida",
+   "Anel de foco muito agradável",
+   "Funciona em quase todas as Nikon por adaptador ou direto"
+  ],
+  "pontos_fracos": [
+   "Sem foco automático",
+   "Aberta, perde contraste em contraluz"
+  ],
+  "dica_usada": "Teste o anel de abertura em todos os pontos, abra e feche o diafragma olhando para dentro e verifique se há óleo nas lâminas.",
+  "preco": {
+   "usd": [
+    90,
+    160
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "jp",
+     "min": 12000,
+     "max": 24000,
+     "fonte": "Mercari JP (amostra)",
+     "url": "https://example.com/anuncio/jp-2026-12-01",
+     "data": "2026-12-01"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-nikkor-ais-50-f14)",
+    "u": "https://example.com/amostra/amostra-nikkor-ais-50-f14"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-nikkor-ais-50-f14)",
+    "u": "https://example.org/amostra/amostra-nikkor-ais-50-f14"
+   }
+  ],
+  "confianca": "media",
+  "wiki": null,
+  "kit_com": [
+   "nf3"
+  ]
+ },
+ {
+  "id": "amostra-nikkor-afs-24-70-f28",
+  "nome": "[AMOSTRA] Nikkor AF-S 24-70mm f/2.8G ED",
+  "marca": "Nikon",
+  "encaixe": "Nikon F",
+  "tipo": "zoom",
+  "focal_min": 24,
+  "focal_max": 70,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 2007,
+  "ano_fim": null,
+  "peso_g": 900,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 0.38,
+  "foco": "motor na lente",
+  "motor": "AF-S (SWM)",
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": "15 elementos em 11 grupos",
+  "vedada": true,
+  "uso": [
+   "casamento",
+   "documental",
+   "viagem"
+  ],
+  "resumo": "Amostra fictícia. Zoom padrão profissional da Nikon: nítido de ponta a ponta, vedado, mas sem estabilização. Pesa 900 g e dispensa trocar de lente em muitas situações.",
+  "pontos_fortes": [
+   "Nitidez de ponta a ponta",
+   "Abertura constante f/2.8",
+   "Vedada"
+  ],
+  "pontos_fracos": [
+   "Sem estabilização",
+   "Pesada",
+   "Zoom extensível com folga em exemplares muito usados"
+  ],
+  "dica_usada": "Estique o zoom e balance o tubo frontal: qualquer folga lateral indica desgaste. Teste o foco automático em várias distâncias.",
+  "preco": {
+   "usd": [
+    600,
+    900
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-nikkor-afs-24-70-f28)",
+    "u": "https://example.com/amostra/amostra-nikkor-afs-24-70-f28"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-nikkor-afs-24-70-f28)",
+    "u": "https://example.org/amostra/amostra-nikkor-afs-24-70-f28"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": null,
+  "kit_com": [],
+  "carater": {
+   "nitidez_aberta": 5,
+   "vinheta_aberta": 3,
+   "bokeh": 3,
+   "aberracao_cromatica": 2,
+   "flare": 3,
+   "distorcao": "Distorção moderada em 24 mm",
+   "fontes": "Revisões de amostra"
+  }
+ },
+ {
+  "id": "amostra-nikkor-z-35-f18",
+  "nome": "[AMOSTRA] Nikkor Z 35mm f/1.8 S",
+  "marca": "Nikon",
+  "encaixe": "Nikon Z",
+  "tipo": "fixa",
+  "focal_min": 35,
+  "focal_max": 35,
+  "ab_max": 1.8,
+  "ab_max_tele": 1.8,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 2019,
+  "ano_fim": null,
+  "peso_g": 370,
+  "filtro_mm": 62,
+  "dist_min_foco_m": 0.25,
+  "foco": "motor na lente",
+  "motor": "STM",
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": "11 elementos em 9 grupos",
+  "vedada": true,
+  "uso": [
+   "rua",
+   "viagem",
+   "documental"
+  ],
+  "resumo": "Amostra fictícia. Grande-angular curta e luminosa para o sistema Z. Muito nítida desde a abertura máxima, vedada e silenciosa para vídeo.",
+  "pontos_fortes": [
+   "Nitidez muito alta aberta",
+   "Vedada",
+   "Foco silencioso"
+  ],
+  "pontos_fracos": [
+   "Mais cara que equivalentes de outras marcas",
+   "Sem estabilização própria"
+  ],
+  "dica_usada": "Veja se o anel de controle personalizável gira sem folga e se não há poeira atrás do elemento frontal.",
+  "preco": {
+   "usd": [
+    450,
+    600
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 480,
+     "max": 590,
+     "fonte": "KEH (amostra)",
+     "url": "https://example.com/anuncio/us-2026-12-06",
+     "data": "2026-12-06"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-nikkor-z-35-f18)",
+    "u": "https://example.com/amostra/amostra-nikkor-z-35-f18"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-nikkor-z-35-f18)",
+    "u": "https://example.org/amostra/amostra-nikkor-z-35-f18"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": null,
+  "kit_com": []
+ },
+ {
+  "id": "amostra-nikkor-dx-18-140-vr",
+  "nome": "[AMOSTRA] Nikkor AF-S DX 18-140mm f/3.5-5.6G ED VR",
+  "marca": "Nikon",
+  "encaixe": "Nikon F",
+  "tipo": "zoom",
+  "focal_min": 18,
+  "focal_max": 140,
+  "ab_max": 3.5,
+  "ab_max_tele": 5.6,
+  "ab_min": 22,
+  "cobertura": "APS-C",
+  "ano": 2013,
+  "ano_fim": null,
+  "peso_g": 490,
+  "filtro_mm": 67,
+  "dist_min_foco_m": 0.45,
+  "foco": "motor na lente",
+  "motor": "AF-S (SWM)",
+  "estabilizacao": "VR, 4 stops",
+  "lamelas": 7,
+  "construcao": "17 elementos em 12 grupos",
+  "vedada": false,
+  "uso": [
+   "viagem",
+   "uso-geral"
+  ],
+  "resumo": "Amostra fictícia. Superzoom para câmeras APS-C da Nikon. Uma lente só cobre do grande-angular ao tele, útil para viagem.",
+  "pontos_fortes": [
+   "Zoom 7,8x em uma lente só",
+   "VR eficaz"
+  ],
+  "pontos_fracos": [
+   "Abertura pequena no tele",
+   "Distorção visível em 18 mm"
+  ],
+  "dica_usada": "Teste o VR em tele (deve estabilizar o visor) e o zoom: se o tubo recolher sozinho, a lente está solta.",
+  "preco": {
+   "usd": [
+    220,
+    330
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-nikkor-dx-18-140-vr)",
+    "u": "https://example.com/amostra/amostra-nikkor-dx-18-140-vr"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-nikkor-dx-18-140-vr)",
+    "u": "https://example.org/amostra/amostra-nikkor-dx-18-140-vr"
+   }
+  ],
+  "confianca": "media",
+  "wiki": null,
+  "kit_com": [
+   "nd70"
+  ]
+ },
+ {
+  "id": "amostra-sony-e-35-f18-oss",
+  "nome": "[AMOSTRA] Sony E 35mm f/1.8 OSS",
+  "marca": "Sony",
+  "encaixe": "Sony E",
+  "tipo": "fixa",
+  "focal_min": 35,
+  "focal_max": 35,
+  "ab_max": 1.8,
+  "ab_max_tele": 1.8,
+  "ab_min": 22,
+  "cobertura": "APS-C",
+  "ano": 2013,
+  "ano_fim": null,
+  "peso_g": 155,
+  "filtro_mm": 49,
+  "dist_min_foco_m": 0.3,
+  "foco": "motor na lente",
+  "motor": "motor de passo",
+  "estabilizacao": "OSS",
+  "lamelas": 7,
+  "construcao": "8 elementos em 6 grupos",
+  "vedada": false,
+  "uso": [
+   "rua",
+   "viagem",
+   "baixa-luz"
+  ],
+  "resumo": "Amostra fictícia. Normal em APS-C para câmeras Sony E, com estabilização ótica e foco rápido. Em corpos full frame cobre só parte do sensor.",
+  "pontos_fortes": [
+   "Estabilização ótica",
+   "Leve e compacta",
+   "Foco rápido"
+  ],
+  "pontos_fracos": [
+   "Cobertura APS-C: em full frame o sensor é recortado"
+  ],
+  "dica_usada": "Confira se o anel de foco tem folga e se a lente reconhece a câmera (peça um teste montada).",
+  "preco": {
+   "usd": [
+    180,
+    280
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-sony-e-35-f18-oss)",
+    "u": "https://example.com/amostra/amostra-sony-e-35-f18-oss"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-sony-e-35-f18-oss)",
+    "u": "https://example.org/amostra/amostra-sony-e-35-f18-oss"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": "Sony E 35mm F1.8 OSS",
+  "kit_com": [
+   "a6000"
+  ]
+ },
+ {
+  "id": "amostra-sony-fe-85-f14-gm",
+  "nome": "[AMOSTRA] Sony FE 85mm f/1.4 GM",
+  "marca": "Sony",
+  "encaixe": "Sony E",
+  "tipo": "fixa",
+  "focal_min": 85,
+  "focal_max": 85,
+  "ab_max": 1.4,
+  "ab_max_tele": 1.4,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 2016,
+  "ano_fim": null,
+  "peso_g": 820,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 0.85,
+  "foco": "motor na lente",
+  "motor": "XD linear",
+  "estabilizacao": null,
+  "lamelas": 11,
+  "construcao": "11 elementos em 8 grupos",
+  "vedada": true,
+  "uso": [
+   "retrato",
+   "casamento"
+  ],
+  "resumo": "Amostra fictícia. Tele curta de retrato topo de linha para Sony full frame. Fundo desfocado suave e foco automático muito preciso; é grande e pesada para uma 85.",
+  "pontos_fortes": [
+   "Bokeh suave",
+   "Foco automático preciso",
+   "Vedada"
+  ],
+  "pontos_fracos": [
+   "Preço alto",
+   "Peso e tamanho acima da média"
+  ],
+  "dica_usada": "Teste o foco automático em olhos, com retratos em contraluz. Confira o botão de abertura e o anel de desfoque, se houver.",
+  "preco": {
+   "usd": [
+    1000,
+    1400
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-sony-fe-85-f14-gm)",
+    "u": "https://example.com/amostra/amostra-sony-fe-85-f14-gm"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-sony-fe-85-f14-gm)",
+    "u": "https://example.org/amostra/amostra-sony-fe-85-f14-gm"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": null,
+  "kit_com": []
+ },
+ {
+  "id": "amostra-sigma-art-35-f14",
+  "nome": "[AMOSTRA] Sigma 35mm f/1.4 DG HSM Art",
+  "marca": "Sigma",
+  "encaixe": "Canon EF",
+  "tipo": "fixa",
+  "focal_min": 35,
+  "focal_max": 35,
+  "ab_max": 1.4,
+  "ab_max_tele": 1.4,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 2012,
+  "ano_fim": null,
+  "peso_g": 665,
+  "filtro_mm": 67,
+  "dist_min_foco_m": 0.3,
+  "foco": "motor na lente",
+  "motor": "HSM",
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": "13 elementos em 11 grupos",
+  "vedada": false,
+  "uso": [
+   "rua",
+   "documental",
+   "baixa-luz"
+  ],
+  "resumo": "Amostra fictícia. Grande-angular curta de terceiros, famosa pela nitidez. Pesada para uma 35 mm. Em exemplares usados, vale calibrar o foco na câmera.",
+  "pontos_fortes": [
+   "Nitidez muito alta aberta",
+   "Preço bem abaixo das equivalentes de marca",
+   "Boa em baixa luz"
+  ],
+  "pontos_fracos": [
+   "Pesada",
+   "Foco pode precisar de ajuste fino na câmera"
+  ],
+  "dica_usada": "Teste o foco automático em pelo menos três distâncias e compare com o foco ao vivo: desvios sistemáticos são comuns antes da calibração.",
+  "preco": {
+   "usd": [
+    380,
+    520
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-sigma-art-35-f14)",
+    "u": "https://example.com/amostra/amostra-sigma-art-35-f14"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-sigma-art-35-f14)",
+    "u": "https://example.org/amostra/amostra-sigma-art-35-f14"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": "Sigma 35mm f/1.4 DG HSM Art",
+  "kit_com": [],
+  "carater": {
+   "nitidez_aberta": 5,
+   "vinheta_aberta": 3,
+   "bokeh": 4,
+   "aberracao_cromatica": 2,
+   "flare": 3,
+   "distorcao": "Leve distorção de barril",
+   "fontes": "Revisões de amostra"
+  }
+ },
+ {
+  "id": "amostra-tamron-24-70-f28-vc",
+  "nome": "[AMOSTRA] Tamron SP 24-70mm f/2.8 Di VC USD",
+  "marca": "Tamron",
+  "encaixe": "Nikon F",
+  "tipo": "zoom",
+  "focal_min": 24,
+  "focal_max": 70,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 2012,
+  "ano_fim": 2017,
+  "peso_g": 825,
+  "filtro_mm": 82,
+  "dist_min_foco_m": 0.38,
+  "foco": "motor na lente",
+  "motor": "USD",
+  "estabilizacao": "VC, 5 stops",
+  "lamelas": 9,
+  "construcao": "17 elementos em 12 grupos",
+  "vedada": true,
+  "uso": [
+   "casamento",
+   "viagem",
+   "documental"
+  ],
+  "resumo": "Amostra fictícia. Zoom padrão de terceiros com estabilização, o que a concorrente de marca não oferecia na época. Boa nitidez e preço menor.",
+  "pontos_fortes": [
+   "Estabilização VC eficiente",
+   "Preço menor que o de marca",
+   "Vedada"
+  ],
+  "pontos_fracos": [
+   "Nitidez aberta fica um pouco atrás da concorrente de marca",
+   "Pesada"
+  ],
+  "dica_usada": "Ligue e desligue o VC ouvindo o motor: ruídos de arranho indicam desgaste. Confira o interruptor de foco e o zoom.",
+  "preco": {
+   "usd": [
+    450,
+    650
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-tamron-24-70-f28-vc)",
+    "u": "https://example.com/amostra/amostra-tamron-24-70-f28-vc"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-tamron-24-70-f28-vc)",
+    "u": "https://example.org/amostra/amostra-tamron-24-70-f28-vc"
+   }
+  ],
+  "confianca": "media",
+  "wiki": null,
+  "kit_com": []
+ },
+ {
+  "id": "amostra-samyang-14-f28",
+  "nome": "[AMOSTRA] Samyang 14mm f/2.8 ED AS IF UMC",
+  "marca": "Samyang",
+  "encaixe": "Nikon F",
+  "tipo": "fixa",
+  "focal_min": 14,
+  "focal_max": 14,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 2009,
+  "ano_fim": null,
+  "peso_g": 550,
+  "filtro_mm": null,
+  "dist_min_foco_m": 0.28,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 6,
+  "construcao": "14 elementos em 10 grupos",
+  "vedada": false,
+  "uso": [
+   "astrofotografia",
+   "paisagem",
+   "arquitetura"
+  ],
+  "resumo": "Amostra fictícia. Ultra-grande-angular totalmente manual e barata. Muito usada para céu noturno e arquitetura. Vinheta forte aberta e distorção ondulada.",
+  "pontos_fortes": [
+   "Preço muito baixo para um 14 mm",
+   "Boa para astrofotografia",
+   "Construção metálica"
+  ],
+  "pontos_fracos": [
+   "Foco e abertura só manuais",
+   "Distorção ondulada de bigode",
+   "Sem rosca de filtro na frente"
+  ],
+  "dica_usada": "Ao procurar uma usada, olhe o para-sol embutido (não pode estar solto) e o alinhamento do foco no infinito: a marca do anel nem sempre coincide.",
+  "preco": {
+   "usd": [
+    200,
+    330
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-samyang-14-f28)",
+    "u": "https://example.com/amostra/amostra-samyang-14-f28"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-samyang-14-f28)",
+    "u": "https://example.org/amostra/amostra-samyang-14-f28"
+   }
+  ],
+  "confianca": "media",
+  "wiki": null,
+  "kit_com": [],
+  "carater": {
+   "nitidez_aberta": 3,
+   "vinheta_aberta": 5,
+   "bokeh": 2,
+   "aberracao_cromatica": 3,
+   "flare": 3,
+   "distorcao": "Distorção ondulada visível",
+   "fontes": null
+  }
+ },
+ {
+  "id": "amostra-zeiss-planar-50-f14-cy",
+  "nome": "[AMOSTRA] Zeiss Planar T* 50mm f/1.4",
+  "marca": "Zeiss",
+  "encaixe": "Contax/Yashica C/Y",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 1.4,
+  "ab_max_tele": 1.4,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1975,
+  "ano_fim": 2005,
+  "peso_g": 280,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 0.45,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 6,
+  "construcao": "7 elementos em 6 grupos",
+  "vedada": false,
+  "uso": [
+   "retrato",
+   "baixa-luz"
+  ],
+  "resumo": "Amostra fictícia. Planar clássica de encaixe C/Y, valorizada pelo contraste e pelo desenho de desfoque. Muito adaptada a mirrorless.",
+  "pontos_fortes": [
+   "Contraste e cor muito bons",
+   "Construção de metal",
+   "Fácil de adaptar em mirrorless"
+  ],
+  "pontos_fracos": [
+   "Preço alto para uma 50 mm manual",
+   "Aberta, o foco fica sensível"
+  ],
+  "dica_usada": "Peça fotos de teste: ótica com névoa perde contraste. Verifique as lâminas e o anel de abertura (clique firme).",
+  "preco": {
+   "usd": [
+    350,
+    600
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 380,
+     "max": 560,
+     "fonte": "eBay vendidos (amostra)",
+     "url": "https://example.com/anuncio/us-2026-11-30",
+     "data": "2026-11-30"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-zeiss-planar-50-f14-cy)",
+    "u": "https://example.com/amostra/amostra-zeiss-planar-50-f14-cy"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-zeiss-planar-50-f14-cy)",
+    "u": "https://example.org/amostra/amostra-zeiss-planar-50-f14-cy"
+   }
+  ],
+  "confianca": "media",
+  "wiki": "Zeiss Planar",
+  "kit_com": [
+   "crts"
+  ],
+  "carater": {
+   "nitidez_aberta": 4,
+   "vinheta_aberta": 3,
+   "bokeh": 5,
+   "aberracao_cromatica": 2,
+   "flare": 3,
+   "distorcao": null,
+   "fontes": null
+  },
+  "curiosidade": "O desenho Planar existe desde 1896 e inspirou dezenas de normais de outras marcas (frase de amostra)."
+ },
+ {
+  "id": "amostra-leica-summicron-50-m",
+  "nome": "[AMOSTRA] Leica Summicron-M 50mm f/2",
+  "marca": "Leica",
+  "encaixe": "Leica M",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 2,
+  "ab_max_tele": 2,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1994,
+  "ano_fim": null,
+  "peso_g": 240,
+  "filtro_mm": 39,
+  "dist_min_foco_m": 0.7,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 10,
+  "construcao": "6 elementos em 4 grupos",
+  "vedada": false,
+  "uso": [
+   "rua",
+   "documental",
+   "retrato"
+  ],
+  "resumo": "Amostra fictícia. Normal compacta para telemétricas Leica M. Nitidez muito alta já aberta e foco por telêmetro; funciona em mirrorless com adaptador, no manual.",
+  "pontos_fortes": [
+   "Pequena e leve",
+   "Nitidez muito alta",
+   "10 lâminas no diafragma"
+  ],
+  "pontos_fracos": [
+   "Preço elevado",
+   "Distância mínima de foco de 0,7 m"
+  ],
+  "dica_usada": "Cheque se o acoplamento do telêmetro está calibrado (foco no infinito e a 1 m) e procure marcas de limpeza na lente frontal.",
+  "preco": {
+   "usd": [
+    1500,
+    2200
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-leica-summicron-50-m)",
+    "u": "https://example.com/amostra/amostra-leica-summicron-50-m"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-leica-summicron-50-m)",
+    "u": "https://example.org/amostra/amostra-leica-summicron-50-m"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": null,
+  "kit_com": [
+   "leicam6"
+  ]
+ },
+ {
+  "id": "amostra-helios-44-2-m42",
+  "nome": "[AMOSTRA] Helios 44-2 58mm f/2",
+  "marca": "Helios",
+  "encaixe": "M42 (rosca)",
+  "tipo": "fixa",
+  "focal_min": 58,
+  "focal_max": 58,
+  "ab_max": 2,
+  "ab_max_tele": 2,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1958,
+  "ano_fim": 1992,
+  "peso_g": 230,
+  "filtro_mm": 49,
+  "dist_min_foco_m": 0.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 8,
+  "construcao": "6 elementos em 4 grupos",
+  "vedada": false,
+  "uso": [
+   "retrato",
+   "uso-geral"
+  ],
+  "resumo": "Amostra fictícia. Normal soviética de rosca M42, baratíssima. Seu desfoque em redemoinho virou fama entre fotógrafos de retrato.",
+  "pontos_fortes": [
+   "Preço muito baixo",
+   "Desfoque em redemoinho característico",
+   "Fácil de adaptar"
+  ],
+  "pontos_fracos": [
+   "Contraste baixo em contraluz",
+   "A qualidade varia muito entre exemplares"
+  ],
+  "dica_usada": "Cheque se o anel de pré-seleção gira sem travar e se não há óleo nas lâminas; peça uma foto de teste contra a luz.",
+  "preco": {
+   "usd": [
+    25,
+    70
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-helios-44-2-m42)",
+    "u": "https://example.com/amostra/amostra-helios-44-2-m42"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-helios-44-2-m42)",
+    "u": "https://example.org/amostra/amostra-helios-44-2-m42"
+   }
+  ],
+  "confianca": "media",
+  "wiki": "Helios-44",
+  "kit_com": [
+   "zenite"
+  ],
+  "carater": {
+   "nitidez_aberta": 2,
+   "vinheta_aberta": 3,
+   "bokeh": 5,
+   "aberracao_cromatica": 3,
+   "flare": 4,
+   "distorcao": null,
+   "fontes": null
+  },
+  "curiosidade": "Teve mais de dez milhões de unidades fabricadas na União Soviética (frase de amostra)."
+ },
+ {
+  "id": "amostra-pentax-da-40-f28-ltd",
+  "nome": "[AMOSTRA] smc Pentax-DA 40mm f/2.8 Limited",
+  "marca": "Pentax",
+  "encaixe": "Pentax K",
+  "tipo": "fixa",
+  "focal_min": 40,
+  "focal_max": 40,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "APS-C",
+  "ano": 2004,
+  "ano_fim": null,
+  "peso_g": 90,
+  "filtro_mm": 49,
+  "dist_min_foco_m": 0.4,
+  "foco": "motor no corpo",
+  "motor": "parafuso no corpo",
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": "6 elementos em 4 grupos",
+  "vedada": false,
+  "uso": [
+   "rua",
+   "viagem",
+   "uso-geral"
+  ],
+  "resumo": "Amostra fictícia. Panqueca: tão fina que a câmera parece não ter lente. Corpo de metal, desenho cuidadoso e foco rápido o bastante para a rua.",
+  "pontos_fortes": [
+   "Fina e leve",
+   "Acabamento de metal",
+   "Nitidez muito boa"
+  ],
+  "pontos_fracos": [
+   "Foco por parafuso é mais barulhento",
+   "Abertura máxima só f/2.8"
+  ],
+  "dica_usada": "Veja se o encaixe tem folga e se o anel de foco, bem fino, não está riscado.",
+  "preco": {
+   "usd": [
+    220,
+    350
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-pentax-da-40-f28-ltd)",
+    "u": "https://example.com/amostra/amostra-pentax-da-40-f28-ltd"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-pentax-da-40-f28-ltd)",
+    "u": "https://example.org/amostra/amostra-pentax-da-40-f28-ltd"
+   }
+  ],
+  "confianca": "media",
+  "especial": "panqueca",
+  "wiki": null,
+  "kit_com": [
+   "k1000"
+  ]
+ },
+ {
+  "id": "amostra-m43-12-40-f28",
+  "nome": "[AMOSTRA] M.Zuiko 12-40mm f/2.8 PRO",
+  "marca": "Olympus",
+  "encaixe": "Micro Four Thirds",
+  "tipo": "zoom",
+  "focal_min": 12,
+  "focal_max": 40,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "Micro 4/3",
+  "ano": 2013,
+  "ano_fim": null,
+  "peso_g": 382,
+  "filtro_mm": 62,
+  "dist_min_foco_m": 0.2,
+  "foco": "motor na lente",
+  "motor": "motor de passo (MSC)",
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": "14 elementos em 9 grupos",
+  "vedada": true,
+  "uso": [
+   "viagem",
+   "documental",
+   "casamento"
+  ],
+  "resumo": "Amostra fictícia. Zoom padrão de abertura constante para Micro 4/3 (equivalente a 24 a 80 mm). Vedado e com anel de foco mecânico, ótimo para vídeo e viagem.",
+  "pontos_fortes": [
+   "Abertura constante f/2.8",
+   "Vedada",
+   "Anel de foco manual com embreagem"
+  ],
+  "pontos_fracos": [
+   "Sem estabilização própria (conta com a do corpo)"
+  ],
+  "dica_usada": "Ao testar, puxe o anel de foco para ver o modo manual; confira o botão L-Fn e se o anel de zoom está sem folga.",
+  "preco": {
+   "usd": [
+    380,
+    520
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-m43-12-40-f28)",
+    "u": "https://example.com/amostra/amostra-m43-12-40-f28"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-m43-12-40-f28)",
+    "u": "https://example.org/amostra/amostra-m43-12-40-f28"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": null,
+  "kit_com": [
+   "em5"
+  ]
+ },
+ {
+  "id": "amostra-m43-45-f18",
+  "nome": "[AMOSTRA] M.Zuiko 45mm f/1.8",
+  "marca": "Olympus",
+  "encaixe": "Micro Four Thirds",
+  "tipo": "fixa",
+  "focal_min": 45,
+  "focal_max": 45,
+  "ab_max": 1.8,
+  "ab_max_tele": 1.8,
+  "ab_min": 22,
+  "cobertura": "Micro 4/3",
+  "ano": 2011,
+  "ano_fim": null,
+  "peso_g": 116,
+  "filtro_mm": 37,
+  "dist_min_foco_m": 0.5,
+  "foco": "motor na lente",
+  "motor": "motor de passo",
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": "8 elementos em 6 grupos",
+  "vedada": false,
+  "uso": [
+   "retrato",
+   "baixa-luz"
+  ],
+  "resumo": "Amostra fictícia. Tele curta de retrato para Micro 4/3 (equivalente a 90 mm), muito leve e barata. Nitidez ótima.",
+  "pontos_fortes": [
+   "Pequena e leve",
+   "Preço baixo",
+   "Boa em baixa luz"
+  ],
+  "pontos_fracos": [
+   "Acabamento de plástico",
+   "Sem vedação"
+  ],
+  "dica_usada": "Teste o foco em vários pontos do quadro e confira o encaixe da câmera.",
+  "preco": {
+   "usd": [
+    110,
+    190
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 120,
+     "max": 175,
+     "fonte": "MPB (amostra)",
+     "url": "https://example.com/anuncio/us-2026-12-03",
+     "data": "2026-12-03"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-m43-45-f18)",
+    "u": "https://example.com/amostra/amostra-m43-45-f18"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-m43-45-f18)",
+    "u": "https://example.org/amostra/amostra-m43-45-f18"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": null,
+  "kit_com": []
+ },
+ {
+  "id": "amostra-fuji-x-56-f12",
+  "nome": "[AMOSTRA] Fujifilm XF 56mm f/1.2 R",
+  "marca": "Fujifilm",
+  "encaixe": "Fujifilm X",
+  "tipo": "fixa",
+  "focal_min": 56,
+  "focal_max": 56,
+  "ab_max": 1.2,
+  "ab_max_tele": 1.2,
+  "ab_min": 16,
+  "cobertura": "APS-C",
+  "ano": 2014,
+  "ano_fim": null,
+  "peso_g": 405,
+  "filtro_mm": 62,
+  "dist_min_foco_m": 0.7,
+  "foco": "motor na lente",
+  "motor": "motor de passo",
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": "11 elementos em 8 grupos",
+  "vedada": false,
+  "uso": [
+   "retrato",
+   "casamento",
+   "baixa-luz"
+  ],
+  "resumo": "Amostra fictícia. Tele curta luminosa para câmeras X (equivalente a 85 mm). Desfoque muito suave e anel de abertura físico, no estilo clássico.",
+  "pontos_fortes": [
+   "f/1.2 muito luminosa",
+   "Bokeh suave",
+   "Anel de abertura físico"
+  ],
+  "pontos_fracos": [
+   "Foco lento em comparação com as versões mais novas",
+   "Preço alto"
+  ],
+  "dica_usada": "Confira o anel de abertura (cliques firmes) e a frente da lente: a lente frontal é grande e fica exposta a arranhões.",
+  "preco": {
+   "usd": [
+    550,
+    750
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-fuji-x-56-f12)",
+    "u": "https://example.com/amostra/amostra-fuji-x-56-f12"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-fuji-x-56-f12)",
+    "u": "https://example.org/amostra/amostra-fuji-x-56-f12"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": null,
+  "kit_com": [
+   "xt3"
+  ]
+ },
+ {
+  "id": "amostra-hasselblad-planar-80-v",
+  "nome": "[AMOSTRA] Hasselblad Planar CF 80mm f/2.8",
+  "marca": "Zeiss",
+  "encaixe": "Hasselblad V",
+  "tipo": "fixa",
+  "focal_min": 80,
+  "focal_max": 80,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "médio formato 6x6",
+  "ano": 1982,
+  "ano_fim": 2004,
+  "peso_g": 480,
+  "filtro_mm": 60,
+  "dist_min_foco_m": 0.9,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": "7 elementos em 6 grupos",
+  "vedada": false,
+  "uso": [
+   "retrato",
+   "produto",
+   "casamento"
+  ],
+  "resumo": "Amostra fictícia. Normal do sistema V (equivalente a cerca de 50 mm em 35 mm), com obturador central embutido. Referência de nitidez no médio formato 6x6.",
+  "pontos_fortes": [
+   "Obturador central sincroniza flash em qualquer tempo",
+   "Nitidez excelente",
+   "Muito fácil de achar usada"
+  ],
+  "pontos_fracos": [
+   "Obturador pode precisar de revisão (cerca de 5 anos de uso intenso)"
+  ],
+  "dica_usada": "Teste todas as velocidades do obturador de ouvido e com folha de teste. Desconfie de tempos longos “colados”.",
+  "preco": {
+   "usd": [
+    500,
+    800
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "jp",
+     "min": 70000,
+     "max": 110000,
+     "fonte": "Map Camera (amostra)",
+     "url": "https://example.com/anuncio/jp-2026-12-01",
+     "data": "2026-12-01"
+    },
+    {
+     "m": "us",
+     "min": 520,
+     "max": 780,
+     "fonte": "KEH (amostra)",
+     "url": "https://example.com/anuncio/us-2026-12-06",
+     "data": "2026-12-06"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-hasselblad-planar-80-v)",
+    "u": "https://example.com/amostra/amostra-hasselblad-planar-80-v"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-hasselblad-planar-80-v)",
+    "u": "https://example.org/amostra/amostra-hasselblad-planar-80-v"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": null,
+  "kit_com": [
+   "h500cm",
+   "h503cw"
+  ],
+  "substitui": "[AMOSTRA] Planar C 80mm f/2.8"
+ },
+ {
+  "id": "amostra-mamiya-sekor-80-f19-645",
+  "nome": "[AMOSTRA] Mamiya Sekor C 80mm f/1.9 N",
+  "marca": "Mamiya",
+  "encaixe": "Mamiya 645",
+  "tipo": "fixa",
+  "focal_min": 80,
+  "focal_max": 80,
+  "ab_max": 1.9,
+  "ab_max_tele": 1.9,
+  "ab_min": 22,
+  "cobertura": "médio formato 645",
+  "ano": 1985,
+  "ano_fim": 2000,
+  "peso_g": 390,
+  "filtro_mm": 67,
+  "dist_min_foco_m": 0.7,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 8,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": false,
+  "uso": [
+   "retrato",
+   "casamento"
+  ],
+  "resumo": "Amostra fictícia. Normal luminosa do sistema Mamiya 645. Abertura grande para o formato, com desfoque agradável.",
+  "pontos_fortes": [
+   "Abertura grande para o médio formato",
+   "Preço acessível"
+  ],
+  "pontos_fracos": [
+   "Obturador está no corpo, não na lente",
+   "Anel de foco pouco firme em exemplares usados"
+  ],
+  "dica_usada": "Cheque o anel de foco (folga) e a lente frontal; peça fotos de teste em f/2 para avaliar o contraste.",
+  "preco": {
+   "usd": [
+    250,
+    420
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-mamiya-sekor-80-f19-645)",
+    "u": "https://example.com/amostra/amostra-mamiya-sekor-80-f19-645"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-mamiya-sekor-80-f19-645)",
+    "u": "https://example.org/amostra/amostra-mamiya-sekor-80-f19-645"
+   }
+  ],
+  "confianca": "media",
+  "wiki": null,
+  "kit_com": [
+   "m645"
+  ]
+ },
+ {
+  "id": "amostra-oly-om-500-f8-espelhada",
+  "nome": "[AMOSTRA] Zuiko 500mm f/8 espelhada",
+  "marca": "Olympus",
+  "encaixe": "Olympus OM",
+  "tipo": "fixa",
+  "focal_min": 500,
+  "focal_max": 500,
+  "ab_max": 8,
+  "ab_max_tele": 8,
+  "ab_min": 11,
+  "cobertura": "full frame",
+  "ano": 1980,
+  "ano_fim": 1992,
+  "peso_g": 690,
+  "filtro_mm": 72,
+  "dist_min_foco_m": 3,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 5 grupos",
+  "vedada": false,
+  "uso": [
+   "vida-selvagem",
+   "esporte"
+  ],
+  "resumo": "Amostra fictícia. Teleobjetiva catadióptrica (espelhada): bem curta e leve para 500 mm. Abertura fixa f/8 e desfoque em forma de rosquinha.",
+  "pontos_fortes": [
+   "500 mm em tamanho compacto",
+   "Leve para o alcance"
+  ],
+  "pontos_fracos": [
+   "Abertura fixa f/8",
+   "Desfoque em forma de anel",
+   "Contraste baixo"
+  ],
+  "dica_usada": "Olhe o espelho traseiro e a lente frontal contra a luz: manchas e oxidação no espelho são irreparáveis.",
+  "preco": {
+   "usd": [
+    180,
+    320
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-oly-om-500-f8-espelhada)",
+    "u": "https://example.com/amostra/amostra-oly-om-500-f8-espelhada"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-oly-om-500-f8-espelhada)",
+    "u": "https://example.org/amostra/amostra-oly-om-500-f8-espelhada"
+   }
+  ],
+  "confianca": "media",
+  "especial": "catadioptrica",
+  "wiki": null,
+  "kit_com": []
+ },
+ {
+  "id": "amostra-ef-ts-e-24-f35",
+  "nome": "[AMOSTRA] Canon TS-E 24mm f/3.5L II",
+  "marca": "Canon",
+  "encaixe": "Canon EF",
+  "tipo": "fixa",
+  "focal_min": 24,
+  "focal_max": 24,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 2009,
+  "ano_fim": null,
+  "peso_g": 780,
+  "filtro_mm": 82,
+  "dist_min_foco_m": 0.21,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 8,
+  "construcao": "16 elementos em 11 grupos",
+  "vedada": true,
+  "uso": [
+   "arquitetura",
+   "paisagem",
+   "produto"
+  ],
+  "resumo": "Amostra fictícia. Grande-angular de perspectiva controlada (tilt-shift). Corrige linhas que convergem em prédios e controla o plano de foco. Todo o controle é manual.",
+  "pontos_fortes": [
+   "Corrige perspectiva em arquitetura",
+   "Nitidez excelente",
+   "Vedada"
+  ],
+  "pontos_fracos": [
+   "Preço muito alto",
+   "Exige prática para usar bem"
+  ],
+  "dica_usada": "Teste as duas travas (tilt e shift) em todas as direções e veja se o movimento é suave, sem folgas ou arranhões.",
+  "preco": {
+   "usd": [
+    1300,
+    1900
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-ef-ts-e-24-f35)",
+    "u": "https://example.com/amostra/amostra-ef-ts-e-24-f35"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-ef-ts-e-24-f35)",
+    "u": "https://example.org/amostra/amostra-ef-ts-e-24-f35"
+   }
+  ],
+  "confianca": "alta",
+  "especial": "tilt-shift",
+  "wiki": null,
+  "kit_com": []
+ },
+ {
+  "id": "amostra-sigma-150-600-contemporary-nome-longo",
+  "nome": "[AMOSTRA] Sigma 150-600mm f/5-6.3 DG OS HSM Contemporary (nome muito longo de propósito para testar a quebra de linha nos cartões)",
+  "marca": "Sigma",
+  "encaixe": "Nikon F",
+  "tipo": "zoom",
+  "focal_min": 150,
+  "focal_max": 600,
+  "ab_max": 5,
+  "ab_max_tele": 6.3,
+  "ab_min": 32,
+  "cobertura": "full frame",
+  "ano": 2014,
+  "ano_fim": null,
+  "peso_g": 1930,
+  "filtro_mm": 95,
+  "dist_min_foco_m": 2.8,
+  "foco": "motor na lente",
+  "motor": "HSM",
+  "estabilizacao": "OS, 4 stops",
+  "lamelas": 9,
+  "construcao": "20 elementos em 14 grupos",
+  "vedada": true,
+  "uso": [
+   "vida-selvagem",
+   "esporte"
+  ],
+  "resumo": "Amostra fictícia. Superzoom tele de terceiros com 600 mm de alcance por preço bem menor que as de marca. É grande, pesada e abre pouco nas pontas, mas dá imagens muito úteis para fauna e aviação em dia claro.",
+  "pontos_fortes": [
+   "600 mm de alcance com preço acessível",
+   "Estabilização eficiente",
+   "Vedada"
+  ],
+  "pontos_fracos": [
+   "Pesada e longa",
+   "f/6.3 no tele exige muita luz",
+   "Foco pode ser lento em baixo contraste"
+  ],
+  "dica_usada": "Gire o zoom (sem arranhões) e confira o travamento em 150 mm: o tubo não pode ceder sozinho. Teste o OS e o interruptor de limite de foco.",
+  "preco": {
+   "usd": [
+    750,
+    1050
+   ],
+   "ref": "faixa de amostra (fictícia)",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Amostra fictícia: página de especificações (amostra-sigma-150-600-contemporary-nome-longo)",
+    "u": "https://example.com/amostra/amostra-sigma-150-600-contemporary-nome-longo"
+   },
+   {
+    "t": "Amostra fictícia: teste de bancada (amostra-sigma-150-600-contemporary-nome-longo)",
+    "u": "https://example.org/amostra/amostra-sigma-150-600-contemporary-nome-longo"
+   }
+  ],
+  "confianca": "media",
+  "wiki": null,
+  "kit_com": [],
+  "carater": {
+   "nitidez_aberta": 3,
+   "vinheta_aberta": 3,
+   "bokeh": 3,
+   "aberracao_cromatica": 3,
+   "flare": 3,
+   "distorcao": null,
+   "fontes": null
+  }
+ }
+]
