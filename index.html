@@ -676,6 +676,76 @@ html[data-theme=dark] :is(#lens,#mc){--ln-body:#5a6473;--ln-metal:#cbd1d9;--ln-o
 #mc .ln-src{margin:0;padding-left:18px;display:grid;gap:5px;font-size:14px}
 #mc :is(.ln-simb,.ln-act .btn,[data-ln-map],.ln-fl summary):focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 
+/* guia de escolha */
+#lens .ln-guia{display:block}
+#lens .ln-toc{margin:0 0 20px;padding:14px;border:1px solid var(--bd);border-radius:14px;background:var(--cd)}
+#lens .ln-toct{margin:0 0 8px;font:600 11px var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+#lens .ln-toc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+#lens .ln-toc button{min-height:44px;padding:0 14px;font:500 13.5px var(--fb);color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:99px;cursor:pointer}
+#lens .ln-toc button:hover{border-color:var(--brass)}
+#lens :is(.ln-toc button,.ln-vt .lk,.ln-ci input,.ln-ut .btn):focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+@media(min-width:980px){
+ #lens .ln-guia{display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;align-items:start}
+ #lens .ln-toc{position:sticky;top:76px;margin:0;max-height:calc(100vh - 110px);overflow:auto}
+ #lens .ln-toc ul{flex-direction:column;gap:0}
+ #lens .ln-toc button{width:100%;min-height:40px;padding:6px 10px;text-align:left;border:0;border-radius:8px;background:none;font-size:14px;line-height:1.35}
+ #lens .ln-toc button:hover{background:color-mix(in srgb,var(--brass) 12%,var(--cd))}}
+#lens .ln-gs{scroll-margin-top:86px;margin:0 0 44px}
+#lens .ln-gs:focus-visible{outline:none}
+#lens .ln-gs h3{margin:0 0 12px;font:600 clamp(23px,2.7vw,32px)/1.15 var(--fd);letter-spacing:-.018em}
+#lens .ln-gs p{margin:0 0 14px;max-width:68ch;font:400 16.5px/1.72 var(--fb)}
+#lens .ln-gs p.ln-gres{font:italic 400 19px/1.55 var(--fd);color:var(--mu)}
+#lens .ln-gs p.ln-vt{font-size:14.5px;color:var(--mu)}
+#lens .ln-gs p.sub{font-size:13.5px;color:var(--mu)}
+#lens .ln-form{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;max-width:68ch;margin:0 0 16px;padding:10px 14px;border-left:3px solid var(--brass);border-radius:0 10px 10px 0;background:color-mix(in srgb,var(--brass) 7%,var(--cd))}
+#lens .ln-form span{font:600 10.5px var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--brass)}
+#lens .ln-form code{font:500 14px/1.55 var(--fg2);color:var(--fg);overflow-wrap:anywhere}
+#lens .ln-tip{max-width:68ch;margin:0 0 16px;padding:13px 16px 6px;border:1px solid color-mix(in srgb,var(--brass) 40%,var(--bd));border-left:4px solid var(--brass);border-radius:12px;background:color-mix(in srgb,var(--brass) 8%,var(--cd))}
+#lens .ln-tip h4{margin:0 0 6px;font:600 12px var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+#lens .ln-tip p{margin:0 0 8px;font-size:15.5px}
+#lens .ln-tw{overflow-x:auto;border:1px solid var(--bd);border-radius:12px;background:var(--cd)}
+#lens .ln-ut{width:100%;border-collapse:collapse;font-size:14.5px}
+#lens .ln-ut :is(th,td){padding:11px 14px;text-align:left;vertical-align:top;line-height:1.5;border-bottom:1px solid var(--bd)}
+#lens .ln-ut thead th{font:600 11px var(--fb);letter-spacing:.08em;text-transform:uppercase;color:var(--mu);background:var(--bg)}
+#lens .ln-ut tbody th{font-weight:600;white-space:nowrap}
+#lens .ln-ut tbody tr:last-child>*{border-bottom:0}
+#lens .ln-ut .btn{min-height:44px;white-space:nowrap}
+@media(max-width:760px){
+ #lens .ln-ut thead{display:none}
+ #lens :is(.ln-ut,.ln-ut tbody,.ln-ut tr,.ln-ut th,.ln-ut td){display:block}
+ #lens .ln-ut tr{padding:12px 14px;border-bottom:1px solid var(--bd)}
+ #lens .ln-ut tbody tr:last-child{border-bottom:0}
+ #lens .ln-ut :is(td,tbody th){padding:3px 0;border:0}
+ #lens .ln-ut tbody th{font:600 17px var(--fd);white-space:normal}
+ #lens .ln-ut td[data-l]::before{content:attr(data-l) ": ";font-weight:600;color:var(--mu)}
+ #lens .ln-ut td .btn{margin-top:6px}}
+#lens .ln-ck{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px;max-width:72ch}
+#lens .ln-ci{border:1px solid var(--bd);border-left:4px solid var(--mu);border-radius:10px;background:var(--cd)}
+#lens .ln-ci.alta{border-left-color:#c0392b}
+#lens .ln-ci.media{border-left-color:#d38b0b}
+#lens .ln-ci.baixa{border-left-color:#5b8f6a}
+#lens .ln-ci label{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:12px 14px;cursor:pointer}
+#lens .ln-ci input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--brass)}
+#lens .ln-cb{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+#lens .ln-cb b{font:600 15.5px var(--fb)}
+#lens .ln-cb small{font-size:14px;line-height:1.55;color:var(--mu)}
+#lens .ln-gv{display:inline-block;padding:1px 8px;font:600 11px var(--fb);font-style:normal;letter-spacing:.04em;text-transform:uppercase;border-radius:99px}
+#lens .alta .ln-gv{background:var(--ln-no-bg);color:var(--ln-no)}
+#lens .media .ln-gv{background:var(--ln-mid-bg);color:var(--ln-mid)}
+#lens .baixa .ln-gv{background:var(--ln-ok-bg);color:var(--ln-ok)}
+#lens .ln-ci:has(input:checked){opacity:.72}
+#lens .ln-ci:has(input:checked) b{text-decoration:line-through}
+#lens .ln-gs .ln-cpg{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:14px}
+#lens .ln-cpg .btn{min-height:44px}
+#lens .ln-gq{max-width:420px;margin:0 0 6px}
+#lens .ln-gq input.in{min-height:44px;background:var(--cd)}
+#lens .ln-gl{display:block;max-width:72ch;margin:0}
+#lens .ln-gt{padding:13px 0;border-bottom:1px solid var(--bd)}
+#lens .ln-gt[hidden]{display:none}
+#lens .ln-gt dt{font:600 17px var(--fd)}
+#lens .ln-gt dd{margin:4px 0 0;font:400 15.5px/1.65 var(--fb)}
+#lens .ln-src{margin:0;padding-left:18px;display:grid;gap:5px;font-size:14.5px}
+
 /* ===== V14: preços por mercado, aba Lista, Busca ideal ===== */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .vb{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;line-height:1;padding:3px 8px;border-radius:99px;border:1px solid transparent;white-space:nowrap;vertical-align:middle}
@@ -2807,6 +2877,48 @@ document.addEventListener("change",e=>{const t=e.target;if(!t||!t.id||!ST.l||!LI
   if(!s){t.setCustomValidity("Câmera não encontrada");t.reportValidity();t.setCustomValidity("");return}
   const sel=qs("#ln-fov-s");let o=qs("#ln-fov-o");if(!o){o=document.createElement("option");o.id="ln-fov-o";sel.prepend(o)}o.value="c:"+c.id;o.textContent="Câmera escolhida: "+camName(c)+" · "+sensTxt(s);sel.value=o.value;updFov(l)}});
 document.addEventListener("input",e=>{const t=e.target;if(t&&t.id==="ln-fov-f"&&ST.l&&LI[ST.l])updFov(LI[ST.l])});
+
+/* ---------- 11. guia de escolha (dados/guia_lentes.json) ---------- */
+const GS={ck:new Set(),gq:""};                      /* marcas do checklist e busca do glossário: só na memória, somem ao recarregar */
+const GRAV={alta:["Gravidade alta","alta"],media:["Gravidade média","media"],baixa:["Gravidade baixa","baixa"]};
+const gid=s=>"g-"+String(s).replace(/[^a-zA-Z0-9_-]+/g,"-").slice(0,40);
+function guiaData(){
+ const G=DADOS.guia_lentes&&typeof DADOS.guia_lentes==="object"?DADOS.guia_lentes:{},A=k=>Array.isArray(G[k])?G[k]:[];
+ return{sec:A("secoes").filter(s=>s&&typeof s==="object"&&s.id&&s.titulo),gl:A("glossario").filter(g=>g&&g.termo&&g.def),ck:A("checklist_usada").filter(c=>c&&c.item),us:A("usos").filter(u=>u&&u.uso),fo:A("fontes").filter(f=>f&&f.t),sen:A("sensores").filter(s=>s&&isN(s.w)&&isN(s.h))}}
+function guiaHtml(){
+ const g=guiaData();
+ if(!g.sec.length&&!g.gl.length&&!g.ck.length&&!g.us.length)return`<div class="ln-es"><h3>O guia de escolha ainda está sendo escrito</h3><p>Quando estiver pronto, ele traz explicações sobre distância focal, abertura e sensores, um glossário, um checklist para comprar lente usada e uma tabela de qual lente serve para cada uso.</p></div>`;
+ const toc=[...g.sec.map(s=>[gid(s.id),s.titulo]),g.us.length?["g-usos","Qual lente para cada uso"]:null,g.ck.length?["g-checklist","Checklist para comprar lente usada"]:null,g.gl.length?["g-glossario","Glossário"]:null,g.sen.length?["g-sensores","Tamanhos de sensor"]:null,g.fo.length?["g-fontes","Fontes"]:null].filter(Boolean);
+ const idOf=id=>{const s=g.sec.find(x=>x.id===id);return s?gid(s.id):null};
+ const secs=g.sec.map(s=>{
+  const corpo=arr(s.corpo),vt=arr(s.ver_tambem).map(id=>({id:idOf(id),t:(g.sec.find(x=>x.id===id)||{}).titulo})).filter(x=>x.id);
+  return`<article class="ln-gs" id="${gid(s.id)}" tabindex="-1"><h3>${H(s.titulo)}</h3>${s.resumo?`<p class="ln-gres">${H(s.resumo)}</p>`:""}${corpo.map(t=>`<p>${H(t)}</p>`).join("")}
+${s.formula?`<div class="ln-form"><span>Fórmula</span><code>${H(s.formula)}</code></div>`:""}${s.dica?`<div class="ln-tip"><h4>Dica</h4><p>${H(s.dica)}</p></div>`:""}
+${vt.length?`<p class="ln-vt">Ver também: ${vt.map(x=>`<button type="button" class="lk" data-ln-go="${x.id}">${H(x.t)}</button>`).join(", ")}</p>`:""}</article>`}).join("");
+ const usos=g.us.length?`<article class="ln-gs" id="g-usos" tabindex="-1"><h3>Qual lente para cada uso</h3><p class="ln-gres">Pontos de partida, não regras. As distâncias focais valem para full frame; em outros sensores, divida pelo fator de corte.</p>
+<div class="ln-tw"><table class="ln-ut"><thead><tr><th scope="col">Uso</th><th scope="col">Distância focal</th><th scope="col">Abertura</th><th scope="col">Dica</th>${L.length?`<th scope="col"><span class="ln-sr">Catálogo</span></th>`:""}</tr></thead><tbody>${g.us.map(u=>`<tr><th scope="row" data-l="Uso">${H(USO[u.uso]||u.uso)}</th><td data-l="Distância focal">${H(u.focais_ff||"—")}</td><td data-l="Abertura">${H(u.abertura||"—")}</td><td data-l="Dica">${H(u.dica||"")}</td>${L.length?`<td>${FOPT.uso&&FOPT.uso.includes(u.uso)?`<button type="button" class="btn" data-ln-uso="${H(u.uso)}">Ver lentes</button>`:""}</td>`:""}</tr>`).join("")}</tbody></table></div></article>`:"";
+ const ck=g.ck.length?`<article class="ln-gs" id="g-checklist" tabindex="-1"><h3>Checklist para comprar lente usada</h3><p class="ln-gres">Marque o que você já conferiu. As marcas não são salvas: somem ao recarregar a página.</p>
+<ul class="ln-ck" role="list">${g.ck.map((c,i)=>{const gr=GRAV[c.gravidade]||["Gravidade não informada","baixa"],on=GS.ck.has(i);return`<li class="ln-ci ${gr[1]}"><label><input type="checkbox" data-ln-ck="${i}"${on?" checked":""}><span class="ln-cb"><b>${H(c.item)}</b><em class="ln-gv">${gr[0]}</em><small>${H(c.como||"")}</small></span></label></li>`}).join("")}</ul>
+<p class="ln-cpg"><span id="ln-ckp" role="status" aria-live="polite"></span> <button type="button" class="btn" data-ln-ckreset>Desmarcar tudo</button></p></article>`:"";
+ const gl=g.gl.length?`<article class="ln-gs" id="g-glossario" tabindex="-1"><h3>Glossário</h3><div class="ln-gq"><label class="ln-sr" for="ln-gq">Buscar no glossário</label><input id="ln-gq" class="in" type="search" placeholder="Buscar termo" autocomplete="off" value="${H(GS.gq)}"></div><p class="sub" id="ln-gn" role="status" aria-live="polite"></p><dl class="ln-gl">${g.gl.slice().sort((a,b)=>String(a.termo).localeCompare(String(b.termo),"pt-BR")).map(x=>`<div class="ln-gt" data-k="${H(qNorm(x.termo+" "+x.def))}"><dt>${H(x.termo)}</dt><dd>${H(x.def)}</dd></div>`).join("")}</dl></article>`:"";
+ const se=g.sen.length?`<article class="ln-gs" id="g-sensores" tabindex="-1"><h3>Tamanhos de sensor</h3><p class="ln-gres">Medidas reais em milímetros e fator de corte (quanto a distância focal “vale” a mais que no full frame).</p><div class="ln-tw"><table class="ln-ut ln-st2"><thead><tr><th scope="col">Sensor</th><th scope="col">Medida</th><th scope="col">Fator de corte</th></tr></thead><tbody>${g.sen.map(s=>`<tr><th scope="row" data-l="Sensor">${H(s.nome||s.id)}</th><td data-l="Medida">${nx(s.w,1)} × ${nx(s.h,1)} mm</td><td data-l="Fator de corte">${nx(cropOf(s),2)}×</td></tr>`).join("")}</tbody></table></div></article>`:"";
+ const fo=g.fo.length?`<article class="ln-gs" id="g-fontes" tabindex="-1"><h3>Fontes</h3><ul class="ln-src">${g.fo.map(f=>`<li>${lnk(f.u,f.t)}</li>`).join("")}</ul></article>`:"";
+ return`<div class="ln-guia"><nav class="ln-toc" aria-label="Índice do guia"><p class="ln-toct">Neste guia</p><ul>${toc.map(t=>`<li><button type="button" data-ln-go="${t[0]}">${H(t[1])}</button></li>`).join("")}</ul></nav><div class="ln-gm">${secs}${usos}${ck}${gl}${se}${fo}</div></div>`}
+function ckProg(){const g=guiaData(),n=g.ck.length,k=[...GS.ck].filter(i=>i<n).length,e=qs("#ln-ckp");if(e)e.textContent=n?k+" de "+n+" itens conferidos":""}
+function glFilter(){
+ const w=qNorm(GS.gq).split(/\s+/).filter(Boolean);let n=0;
+ qa("#ln-p-guia .ln-gt").forEach(d=>{const sh=w.every(x=>d.dataset.k.includes(x));d.hidden=!sh;if(sh)n++});
+ const e=qs("#ln-gn");if(e)e.textContent=!qa("#ln-p-guia .ln-gt").length?"":n?(w.length?plr(n,"termo encontrado","termos encontrados"):plr(n,"termo","termos")):"Nenhum termo encontrado. Tente outra palavra."}
+/* rola só a aba (#lens); scrollIntoView mexeria também no #app, que tem overflow oculto */
+function lnScrollTo(el){const sc=qs("#lens"),tb=qs("#ln-tabs"),top=sc.scrollTop+el.getBoundingClientRect().top-sc.getBoundingClientRect().top-(tb?tb.offsetHeight:0)-6;sc.scrollTo({top:Math.max(0,top),behavior:RM.matches?"auto":"smooth"})}
+RENDER.guia=p=>{p.innerHTML=guiaHtml();ckProg();glFilter()};
+document.addEventListener("click",e=>{
+ const t=e.target;if(!t||!t.closest||!t.closest("#ln-p-guia"))return;let b;
+ if(b=t.closest("[data-ln-go]")){const el=document.getElementById(b.dataset.lnGo);if(el){lnScrollTo(el);el.focus({preventScroll:true})}return}
+ if(b=t.closest("[data-ln-uso]")){const f=F0(),u=b.dataset.lnUso;if(FOPT.uso.includes(u))f.uso=[u];ST.f=f;ST.n=PAGE;showSub("cat",true);return}
+ if(t.closest("[data-ln-ckreset]")){GS.ck.clear();qa("#ln-p-guia [data-ln-ck]").forEach(i=>{i.checked=false});ckProg();return}});
+document.addEventListener("change",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.lnCk!==undefined&&t.closest("#ln-p-guia")){const i=Number(t.dataset.lnCk);if(t.checked)GS.ck.add(i);else GS.ck.delete(i);ckProg()}});
+document.addEventListener("input",e=>{const t=e.target;if(t&&t.id==="ln-gq"){GS.gq=t.value.slice(0,60);glFilter()}});
 
 /* ---------- 9. casca da aba (subabas), eventos e inicialização ---------- */
 const LN0=new URLSearchParams(location.hash.slice(1));      /* o link como chegou: o mapa limpa o endereço ao abrir, então guardamos antes */

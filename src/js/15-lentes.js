@@ -470,6 +470,48 @@ document.addEventListener("change",e=>{const t=e.target;if(!t||!t.id||!ST.l||!LI
   const sel=qs("#ln-fov-s");let o=qs("#ln-fov-o");if(!o){o=document.createElement("option");o.id="ln-fov-o";sel.prepend(o)}o.value="c:"+c.id;o.textContent="Câmera escolhida: "+camName(c)+" · "+sensTxt(s);sel.value=o.value;updFov(l)}});
 document.addEventListener("input",e=>{const t=e.target;if(t&&t.id==="ln-fov-f"&&ST.l&&LI[ST.l])updFov(LI[ST.l])});
 
+/* ---------- 11. guia de escolha (dados/guia_lentes.json) ---------- */
+const GS={ck:new Set(),gq:""};                      /* marcas do checklist e busca do glossário: só na memória, somem ao recarregar */
+const GRAV={alta:["Gravidade alta","alta"],media:["Gravidade média","media"],baixa:["Gravidade baixa","baixa"]};
+const gid=s=>"g-"+String(s).replace(/[^a-zA-Z0-9_-]+/g,"-").slice(0,40);
+function guiaData(){
+ const G=DADOS.guia_lentes&&typeof DADOS.guia_lentes==="object"?DADOS.guia_lentes:{},A=k=>Array.isArray(G[k])?G[k]:[];
+ return{sec:A("secoes").filter(s=>s&&typeof s==="object"&&s.id&&s.titulo),gl:A("glossario").filter(g=>g&&g.termo&&g.def),ck:A("checklist_usada").filter(c=>c&&c.item),us:A("usos").filter(u=>u&&u.uso),fo:A("fontes").filter(f=>f&&f.t),sen:A("sensores").filter(s=>s&&isN(s.w)&&isN(s.h))}}
+function guiaHtml(){
+ const g=guiaData();
+ if(!g.sec.length&&!g.gl.length&&!g.ck.length&&!g.us.length)return`<div class="ln-es"><h3>O guia de escolha ainda está sendo escrito</h3><p>Quando estiver pronto, ele traz explicações sobre distância focal, abertura e sensores, um glossário, um checklist para comprar lente usada e uma tabela de qual lente serve para cada uso.</p></div>`;
+ const toc=[...g.sec.map(s=>[gid(s.id),s.titulo]),g.us.length?["g-usos","Qual lente para cada uso"]:null,g.ck.length?["g-checklist","Checklist para comprar lente usada"]:null,g.gl.length?["g-glossario","Glossário"]:null,g.sen.length?["g-sensores","Tamanhos de sensor"]:null,g.fo.length?["g-fontes","Fontes"]:null].filter(Boolean);
+ const idOf=id=>{const s=g.sec.find(x=>x.id===id);return s?gid(s.id):null};
+ const secs=g.sec.map(s=>{
+  const corpo=arr(s.corpo),vt=arr(s.ver_tambem).map(id=>({id:idOf(id),t:(g.sec.find(x=>x.id===id)||{}).titulo})).filter(x=>x.id);
+  return`<article class="ln-gs" id="${gid(s.id)}" tabindex="-1"><h3>${H(s.titulo)}</h3>${s.resumo?`<p class="ln-gres">${H(s.resumo)}</p>`:""}${corpo.map(t=>`<p>${H(t)}</p>`).join("")}
+${s.formula?`<div class="ln-form"><span>Fórmula</span><code>${H(s.formula)}</code></div>`:""}${s.dica?`<div class="ln-tip"><h4>Dica</h4><p>${H(s.dica)}</p></div>`:""}
+${vt.length?`<p class="ln-vt">Ver também: ${vt.map(x=>`<button type="button" class="lk" data-ln-go="${x.id}">${H(x.t)}</button>`).join(", ")}</p>`:""}</article>`}).join("");
+ const usos=g.us.length?`<article class="ln-gs" id="g-usos" tabindex="-1"><h3>Qual lente para cada uso</h3><p class="ln-gres">Pontos de partida, não regras. As distâncias focais valem para full frame; em outros sensores, divida pelo fator de corte.</p>
+<div class="ln-tw"><table class="ln-ut"><thead><tr><th scope="col">Uso</th><th scope="col">Distância focal</th><th scope="col">Abertura</th><th scope="col">Dica</th>${L.length?`<th scope="col"><span class="ln-sr">Catálogo</span></th>`:""}</tr></thead><tbody>${g.us.map(u=>`<tr><th scope="row" data-l="Uso">${H(USO[u.uso]||u.uso)}</th><td data-l="Distância focal">${H(u.focais_ff||"—")}</td><td data-l="Abertura">${H(u.abertura||"—")}</td><td data-l="Dica">${H(u.dica||"")}</td>${L.length?`<td>${FOPT.uso&&FOPT.uso.includes(u.uso)?`<button type="button" class="btn" data-ln-uso="${H(u.uso)}">Ver lentes</button>`:""}</td>`:""}</tr>`).join("")}</tbody></table></div></article>`:"";
+ const ck=g.ck.length?`<article class="ln-gs" id="g-checklist" tabindex="-1"><h3>Checklist para comprar lente usada</h3><p class="ln-gres">Marque o que você já conferiu. As marcas não são salvas: somem ao recarregar a página.</p>
+<ul class="ln-ck" role="list">${g.ck.map((c,i)=>{const gr=GRAV[c.gravidade]||["Gravidade não informada","baixa"],on=GS.ck.has(i);return`<li class="ln-ci ${gr[1]}"><label><input type="checkbox" data-ln-ck="${i}"${on?" checked":""}><span class="ln-cb"><b>${H(c.item)}</b><em class="ln-gv">${gr[0]}</em><small>${H(c.como||"")}</small></span></label></li>`}).join("")}</ul>
+<p class="ln-cpg"><span id="ln-ckp" role="status" aria-live="polite"></span> <button type="button" class="btn" data-ln-ckreset>Desmarcar tudo</button></p></article>`:"";
+ const gl=g.gl.length?`<article class="ln-gs" id="g-glossario" tabindex="-1"><h3>Glossário</h3><div class="ln-gq"><label class="ln-sr" for="ln-gq">Buscar no glossário</label><input id="ln-gq" class="in" type="search" placeholder="Buscar termo" autocomplete="off" value="${H(GS.gq)}"></div><p class="sub" id="ln-gn" role="status" aria-live="polite"></p><dl class="ln-gl">${g.gl.slice().sort((a,b)=>String(a.termo).localeCompare(String(b.termo),"pt-BR")).map(x=>`<div class="ln-gt" data-k="${H(qNorm(x.termo+" "+x.def))}"><dt>${H(x.termo)}</dt><dd>${H(x.def)}</dd></div>`).join("")}</dl></article>`:"";
+ const se=g.sen.length?`<article class="ln-gs" id="g-sensores" tabindex="-1"><h3>Tamanhos de sensor</h3><p class="ln-gres">Medidas reais em milímetros e fator de corte (quanto a distância focal “vale” a mais que no full frame).</p><div class="ln-tw"><table class="ln-ut ln-st2"><thead><tr><th scope="col">Sensor</th><th scope="col">Medida</th><th scope="col">Fator de corte</th></tr></thead><tbody>${g.sen.map(s=>`<tr><th scope="row" data-l="Sensor">${H(s.nome||s.id)}</th><td data-l="Medida">${nx(s.w,1)} × ${nx(s.h,1)} mm</td><td data-l="Fator de corte">${nx(cropOf(s),2)}×</td></tr>`).join("")}</tbody></table></div></article>`:"";
+ const fo=g.fo.length?`<article class="ln-gs" id="g-fontes" tabindex="-1"><h3>Fontes</h3><ul class="ln-src">${g.fo.map(f=>`<li>${lnk(f.u,f.t)}</li>`).join("")}</ul></article>`:"";
+ return`<div class="ln-guia"><nav class="ln-toc" aria-label="Índice do guia"><p class="ln-toct">Neste guia</p><ul>${toc.map(t=>`<li><button type="button" data-ln-go="${t[0]}">${H(t[1])}</button></li>`).join("")}</ul></nav><div class="ln-gm">${secs}${usos}${ck}${gl}${se}${fo}</div></div>`}
+function ckProg(){const g=guiaData(),n=g.ck.length,k=[...GS.ck].filter(i=>i<n).length,e=qs("#ln-ckp");if(e)e.textContent=n?k+" de "+n+" itens conferidos":""}
+function glFilter(){
+ const w=qNorm(GS.gq).split(/\s+/).filter(Boolean);let n=0;
+ qa("#ln-p-guia .ln-gt").forEach(d=>{const sh=w.every(x=>d.dataset.k.includes(x));d.hidden=!sh;if(sh)n++});
+ const e=qs("#ln-gn");if(e)e.textContent=!qa("#ln-p-guia .ln-gt").length?"":n?(w.length?plr(n,"termo encontrado","termos encontrados"):plr(n,"termo","termos")):"Nenhum termo encontrado. Tente outra palavra."}
+/* rola só a aba (#lens); scrollIntoView mexeria também no #app, que tem overflow oculto */
+function lnScrollTo(el){const sc=qs("#lens"),tb=qs("#ln-tabs"),top=sc.scrollTop+el.getBoundingClientRect().top-sc.getBoundingClientRect().top-(tb?tb.offsetHeight:0)-6;sc.scrollTo({top:Math.max(0,top),behavior:RM.matches?"auto":"smooth"})}
+RENDER.guia=p=>{p.innerHTML=guiaHtml();ckProg();glFilter()};
+document.addEventListener("click",e=>{
+ const t=e.target;if(!t||!t.closest||!t.closest("#ln-p-guia"))return;let b;
+ if(b=t.closest("[data-ln-go]")){const el=document.getElementById(b.dataset.lnGo);if(el){lnScrollTo(el);el.focus({preventScroll:true})}return}
+ if(b=t.closest("[data-ln-uso]")){const f=F0(),u=b.dataset.lnUso;if(FOPT.uso.includes(u))f.uso=[u];ST.f=f;ST.n=PAGE;showSub("cat",true);return}
+ if(t.closest("[data-ln-ckreset]")){GS.ck.clear();qa("#ln-p-guia [data-ln-ck]").forEach(i=>{i.checked=false});ckProg();return}});
+document.addEventListener("change",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.lnCk!==undefined&&t.closest("#ln-p-guia")){const i=Number(t.dataset.lnCk);if(t.checked)GS.ck.add(i);else GS.ck.delete(i);ckProg()}});
+document.addEventListener("input",e=>{const t=e.target;if(t&&t.id==="ln-gq"){GS.gq=t.value.slice(0,60);glFilter()}});
+
 /* ---------- 9. casca da aba (subabas), eventos e inicialização ---------- */
 const LN0=new URLSearchParams(location.hash.slice(1));      /* o link como chegou: o mapa limpa o endereço ao abrir, então guardamos antes */
 let built=false,booted=false;
