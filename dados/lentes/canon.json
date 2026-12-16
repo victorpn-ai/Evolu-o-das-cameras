@@ -917,5 +917,733 @@
     ],
     "confianca": "alta",
     "wiki": "Canon EF 24-105mm lens"
+  },
+  {
+    "id": "ef-50-f18-stm",
+    "nome": "Canon EF 50mm f/1.8 STM",
+    "marca": "Canon",
+    "encaixe": "Canon EF",
+    "tipo": "fixa",
+    "focal_min": 50,
+    "focal_max": 50,
+    "ab_max": 1.8,
+    "ab_max_tele": 1.8,
+    "ab_min": 22,
+    "cobertura": "full frame",
+    "ano": 2015,
+    "ano_fim": null,
+    "peso_g": 160,
+    "filtro_mm": 49,
+    "dist_min_foco_m": 0.35,
+    "foco": "motor na lente",
+    "motor": "STM",
+    "estabilizacao": null,
+    "lamelas": 7,
+    "construcao": "6 elementos em 5 grupos",
+    "vedada": null,
+    "uso": [
+      "retrato",
+      "baixa-luz",
+      "rua",
+      "uso-geral"
+    ],
+    "resumo": "Sucessora da f/1,8 II, lançada em 2015, com foco STM, encaixe metálico, 7 lâminas e distância mínima de foco menor (0,35 m). Mantém a fórmula óptica de 6 elementos em 5 grupos da versão anterior e pesa 160 g. Continua sendo uma das formas mais baratas de ter uma lente f/1,8 em câmeras EF e EF-S.",
+    "pontos_fortes": [
+      "Encaixe metálico, ao contrário da versão II",
+      "Foco STM, mais silencioso que o micromotor da II",
+      "7 lâminas no diafragma, com pontos de luz desfocados mais arredondados",
+      "Foco mínimo de 0,35 m"
+    ],
+    "pontos_fracos": [
+      "Sem estabilizador de imagem",
+      "Construção simples, de plástico, apesar do encaixe metálico"
+    ],
+    "dica_usada": "Não encontrei, nas fontes consultadas, um defeito crônico específico deste modelo. Confira o foco automático e o anel de foco manual e procure poeira ou fungo no interior com a lente contra a luz.",
+    "preco": {
+      "usd": [
+        80,
+        125
+      ],
+      "ref": "Estimativa editorial para usada em bom estado; nenhum anúncio desta lente foi visto nesta pesquisa (confira em KEH, MPB ou Mercado Livre).",
+      "data": "2026-12",
+      "vistos": []
+    },
+    "fontes": [
+      {
+        "t": "Canon Museum: EF 50mm f/1.8 STM",
+        "u": "https://global.canon/en/c-museum/product/ef451.html"
+      },
+      {
+        "t": "Canon Europe: especificações do EF 50mm f/1.8 STM",
+        "u": "https://www.canon-europe.com/lenses/ef-50mm-f-1-8-stm-lens/specification.html"
+      },
+      {
+        "t": "Imaging Resource: especificações do EF 50mm f/1.8 STM",
+        "u": "https://imaging-resource.com/lenses/canon/ef-50mm-f1.8-stm/specifications"
+      },
+      {
+        "t": "Wikipedia: Canon EF 50mm lens",
+        "u": "https://en.wikipedia.org/wiki/Canon_EF_50mm_lens"
+      }
+    ],
+    "confianca": "alta",
+    "wiki": "Canon EF 50mm lens",
+    "substitui": "Canon EF 50mm f/1.8 II"
+  },
+  {
+    "id": "ef-100-f28-macro-usm",
+    "nome": "Canon EF 100mm f/2.8 Macro USM",
+    "marca": "Canon",
+    "encaixe": "Canon EF",
+    "tipo": "fixa",
+    "focal_min": 100,
+    "focal_max": 100,
+    "ab_max": 2.8,
+    "ab_max_tele": 2.8,
+    "ab_min": 32,
+    "cobertura": "full frame",
+    "ano": 2000,
+    "ano_fim": null,
+    "peso_g": 600,
+    "filtro_mm": 58,
+    "dist_min_foco_m": 0.31,
+    "foco": "motor na lente",
+    "motor": "USM anelar",
+    "estabilizacao": null,
+    "lamelas": 8,
+    "construcao": "12 elementos em 8 grupos",
+    "vedada": false,
+    "uso": [
+      "macro",
+      "retrato",
+      "produto"
+    ],
+    "resumo": "Macro 1:1 não L da Canon, lançada em 2000, com 100 mm f/2,8, foco USM anelar e 12 elementos em 8 grupos. Foca a partir de 0,31 m, pesa 600 g e usa filtros de 58 mm. Não tem estabilizador nem vedação; serve tanto para macro quanto para retratos.",
+    "pontos_fortes": [
+      "Macro verdadeira, com ampliação de 1:1",
+      "Foco USM anelar",
+      "100 mm dá boa distância de trabalho para insetos e flores"
+    ],
+    "pontos_fracos": [
+      "Sem estabilizador de imagem",
+      "Sem vedação contra poeira e umidade (Canon Ásia)"
+    ],
+    "dica_usada": "Não encontrei, nas fontes consultadas, um defeito crônico específico deste modelo. Teste o foco USM em todo o curso, inclusive na faixa macro, e a folga do anel; procure poeira ou fungo no interior com a lente contra a luz.",
+    "preco": {
+      "usd": [
+        270,
+        380
+      ],
+      "ref": "Estimativa editorial para usada em bom estado; nenhum anúncio desta lente foi visto nesta pesquisa (confira em KEH, MPB ou Mercado Livre).",
+      "data": "2026-12",
+      "vistos": []
+    },
+    "fontes": [
+      {
+        "t": "Canon Museum: EF 100mm f/2.8 Macro USM",
+        "u": "https://global.canon/en/c-museum/product/ef357.html"
+      },
+      {
+        "t": "Canon Europe: especificações do EF 100mm f/2.8 Macro USM",
+        "u": "https://www.canon-europe.com/lenses/ef-100mm-f-2-8-macro-usm-lens/specification.html"
+      },
+      {
+        "t": "Canon Ásia: especificações do EF 100mm f/2.8 Macro USM",
+        "u": "https://asia.canon/en/consumer/ef100mm-f-2-8-macro-usm/specification"
+      },
+      {
+        "t": "PetaPixel Pixelmeter: Canon EF 100mm f/2.8 Macro USM",
+        "u": "https://petapixel.com/pixelmeter/canon-ef-100mm-f2-8-macro-usm/"
+      }
+    ],
+    "confianca": "alta",
+    "especial": "macro",
+    "wiki": "Canon EF 100mm lens"
+  },
+  {
+    "id": "ef-28-135-is-usm",
+    "nome": "Canon EF 28-135mm f/3.5-5.6 IS USM",
+    "marca": "Canon",
+    "encaixe": "Canon EF",
+    "tipo": "zoom",
+    "focal_min": 28,
+    "focal_max": 135,
+    "ab_max": 3.5,
+    "ab_max_tele": 5.6,
+    "ab_min": 36,
+    "cobertura": "full frame",
+    "ano": 1998,
+    "ano_fim": null,
+    "peso_g": 540,
+    "filtro_mm": 72,
+    "dist_min_foco_m": 0.5,
+    "foco": "motor na lente",
+    "motor": "USM anelar",
+    "estabilizacao": "IS óptico, cerca de 2 stops (Canon)",
+    "lamelas": 6,
+    "construcao": "16 elementos em 12 grupos",
+    "vedada": false,
+    "uso": [
+      "viagem",
+      "uso-geral",
+      "rua"
+    ],
+    "resumo": "Zoom de viagem de 1998, de 28 a 135 mm, com estabilizador de cerca de 2 stops e foco USM anelar. Pesa 540 g, usa filtros de 72 mm e o barril se estende ao dar zoom. A Wikipedia o descreve como uma boa relação desempenho/preço, e a usada custa pouco, mas é uma lente antiga e sem vedação.",
+    "pontos_fortes": [
+      "Alcance versátil de 28 a 135 mm em câmeras full frame e APS-C",
+      "Estabilizador de cerca de 2 stops",
+      "Boa relação desempenho/preço (Wikipedia)"
+    ],
+    "pontos_fracos": [
+      "Abertura variável f/3,5-5,6",
+      "O barril se estende ao dar zoom (Wikipedia)",
+      "Sem vedação contra poeira e umidade (Canon Ásia)"
+    ],
+    "dica_usada": "Não encontrei, nas fontes consultadas, um defeito crônico específico deste modelo. Teste o zoom em todo o curso (procure folga no barril), o foco USM e o estabilizador. As fontes divergem no peso (549 g no Canon Museum, 540 g na Canon Ásia e na Wikipedia): adotei 540 g.",
+    "preco": {
+      "usd": [
+        80,
+        150
+      ],
+      "ref": "Estimativa editorial para usada em bom estado; nenhum anúncio desta lente foi visto nesta pesquisa (confira em KEH, MPB ou Mercado Livre).",
+      "data": "2026-12",
+      "vistos": []
+    },
+    "fontes": [
+      {
+        "t": "Canon Museum: EF 28-135mm f/3.5-5.6 IS USM",
+        "u": "https://global.canon/en/c-museum/product/ef342.html"
+      },
+      {
+        "t": "Canon Ásia: especificações do EF 28-135mm f/3.5-5.6 IS USM",
+        "u": "https://asia.canon/en/consumer/ef28-135mm-f-3-5-5-6-is-usm/specification"
+      },
+      {
+        "t": "PetaPixel Pixelmeter: Canon EF 28-135mm f/3.5-5.6 IS USM",
+        "u": "https://petapixel.com/pixelmeter/canon-ef-28-135mm-f3-5-5-6-is-usm/"
+      },
+      {
+        "t": "Wikipedia: Canon EF 28-135mm lens",
+        "u": "https://en.wikipedia.org/wiki/Canon_EF_28-135mm_lens"
+      }
+    ],
+    "confianca": "alta",
+    "wiki": "Canon EF 28-135mm lens"
+  },
+  {
+    "id": "ef-70-300-f4-56-is-usm",
+    "nome": "Canon EF 70-300mm f/4-5.6 IS USM",
+    "marca": "Canon",
+    "encaixe": "Canon EF",
+    "tipo": "zoom",
+    "focal_min": 70,
+    "focal_max": 300,
+    "ab_max": 4,
+    "ab_max_tele": 5.6,
+    "ab_min": 45,
+    "cobertura": "full frame",
+    "ano": 2005,
+    "ano_fim": null,
+    "peso_g": 630,
+    "filtro_mm": 58,
+    "dist_min_foco_m": 1.5,
+    "foco": "motor na lente",
+    "motor": "Micro USM",
+    "estabilizacao": "IS óptico, 3 stops (Canon)",
+    "lamelas": 8,
+    "construcao": "15 elementos em 10 grupos",
+    "vedada": false,
+    "uso": [
+      "vida-selvagem",
+      "esporte",
+      "viagem"
+    ],
+    "resumo": "Tele zoom econômico lançado em 2005, de 70 a 300 mm, com estabilizador de 3 stops, foco Micro USM e 630 g. Usa filtros de 58 mm e foca a partir de 1,5 m. É uma porta de entrada para fotografar de longe com câmeras EF e EF-S; não tem vedação.",
+    "pontos_fortes": [
+      "Alcance de 70 a 300 mm com estabilizador de 3 stops",
+      "Relativamente leve (630 g) para uma tele de 300 mm",
+      "Preço de usada acessível"
+    ],
+    "pontos_fracos": [
+      "Abertura máxima pequena (f/5,6 na ponta longa)",
+      "Sem vedação contra poeira e umidade (Canon Ásia)",
+      "Distância mínima de foco de 1,5 m"
+    ],
+    "dica_usada": "Não encontrei, nas fontes consultadas, um defeito crônico específico deste modelo. Teste o estabilizador, o foco automático nas duas pontas do zoom e a folga do barril.",
+    "preco": {
+      "usd": [
+        180,
+        270
+      ],
+      "ref": "Faixa de usada em bom estado, com base em um único anúncio visto (Adorama, condição 'Average', US$ 260) e estimativa editorial; sem preço do KEH ou da MPB para este modelo.",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 260,
+          "max": 260,
+          "fonte": "Adorama (usada, condição 'Average')",
+          "url": "https://www.adorama.com/us1956894.html",
+          "data": "2026-12-16",
+          "obs": "página vista em cópia (cache) cuja data de captura não foi informada"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Canon Museum: EF 70-300mm f/4-5.6 IS USM",
+        "u": "https://global.canon/en/c-museum/product/ef388.html"
+      },
+      {
+        "t": "Canon Europe: especificações do EF 70-300mm f/4-5.6 IS USM",
+        "u": "https://canon-europe.com/lenses/ef-70-300mm-f-4-5-6-is-usm-lens/specification.html"
+      },
+      {
+        "t": "Canon Ásia: especificações do EF 70-300mm f/4-5.6 IS USM",
+        "u": "https://asia.canon/en/business/ef70-300mm-f-4-5-6-is-usm/specification"
+      },
+      {
+        "t": "PetaPixel Pixelmeter: Canon EF 70-300mm f/4-5.6 IS USM",
+        "u": "https://petapixel.com/pixelmeter/canon-ef-70-300mm-f4-5-6-is-usm/"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "ef-70-200-f4l-usm",
+    "nome": "Canon EF 70-200mm f/4L USM",
+    "marca": "Canon",
+    "encaixe": "Canon EF",
+    "tipo": "zoom",
+    "focal_min": 70,
+    "focal_max": 200,
+    "ab_max": 4,
+    "ab_max_tele": 4,
+    "ab_min": 32,
+    "cobertura": "full frame",
+    "ano": 1999,
+    "ano_fim": null,
+    "peso_g": 705,
+    "filtro_mm": 67,
+    "dist_min_foco_m": 1.2,
+    "foco": "motor na lente",
+    "motor": "USM anelar",
+    "estabilizacao": null,
+    "lamelas": 8,
+    "construcao": "16 elementos em 13 grupos",
+    "vedada": false,
+    "uso": [
+      "paisagem",
+      "retrato",
+      "esporte",
+      "viagem"
+    ],
+    "resumo": "Tele zoom f/4 da linha L lançado em 1999, sem estabilizador, leve (705 g) e com foco USM anelar. É a alternativa mais leve às versões f/2,8; a Wikipedia cita a linha f/4 como favorita de quem fotografa paisagens e prioriza pouco peso. Sem vedação, segundo a Canon.",
+    "pontos_fortes": [
+      "Leve para uma tele zoom L (705 g)",
+      "Foco USM anelar rápido",
+      "Construção da linha L com filtro de 67 mm"
+    ],
+    "pontos_fracos": [
+      "Sem estabilizador de imagem",
+      "Sem vedação contra poeira e umidade (Canon Ásia)",
+      "Distância mínima de foco de 1,2 m"
+    ],
+    "dica_usada": "Não encontrei, nas fontes consultadas, um defeito crônico específico deste modelo. Confirme que é a versão sem IS de 1999 (existe uma versão f/4L IS USM, mais nova e mais cara), teste o foco em todo o curso e procure poeira ou fungo com a lente contra a luz.",
+    "preco": {
+      "usd": [
+        350,
+        500
+      ],
+      "ref": "Estimativa editorial para usada em bom estado; nenhum anúncio desta lente foi visto nesta pesquisa (confira em KEH, MPB ou Mercado Livre).",
+      "data": "2026-12",
+      "vistos": []
+    },
+    "fontes": [
+      {
+        "t": "Canon Museum: EF 70-200mm f/4L USM",
+        "u": "https://global.canon/en/c-museum/product/ef356.html"
+      },
+      {
+        "t": "Canon Europe: especificações do EF 70-200mm f/4L USM",
+        "u": "https://www.canon-europe.com/lenses/ef-70-200mm-f-4l-usm-lens/specification.html"
+      },
+      {
+        "t": "Canon Ásia: especificações do EF 70-200mm f/4L USM",
+        "u": "https://asia.canon/en/consumer/ef70-200mm-f-4l-usm/specification"
+      },
+      {
+        "t": "Photography Life: Canon EF 70-200mm f/4L USM",
+        "u": "https://photographylife.com/lenses/canon-ef-70-200mm-f4l-usm"
+      },
+      {
+        "t": "Wikipedia: Canon EF 70-200mm lens",
+        "u": "https://en.wikipedia.org/wiki/Canon_EF_70-200mm_lens"
+      }
+    ],
+    "confianca": "alta",
+    "wiki": "Canon EF 70–200mm lens"
+  },
+  {
+    "id": "ef-8-15-f4l-fisheye-usm",
+    "nome": "Canon EF 8-15mm f/4L Fisheye USM",
+    "marca": "Canon",
+    "encaixe": "Canon EF",
+    "tipo": "zoom",
+    "focal_min": 8,
+    "focal_max": 15,
+    "ab_max": 4,
+    "ab_max_tele": 4,
+    "ab_min": 22,
+    "cobertura": "full frame",
+    "ano": 2011,
+    "ano_fim": null,
+    "peso_g": 540,
+    "filtro_mm": null,
+    "dist_min_foco_m": 0.15,
+    "foco": "motor na lente",
+    "motor": "USM anelar",
+    "estabilizacao": null,
+    "lamelas": 7,
+    "construcao": "14 elementos em 11 grupos",
+    "vedada": true,
+    "uso": [
+      "paisagem",
+      "astrofotografia",
+      "arquitetura"
+    ],
+    "resumo": "Zoom fisheye da linha L lançado em 2011: no full frame vai de um círculo de imagem (8 mm) a um fisheye diagonal de 180° (15 mm). Tem foco USM anelar, 540 g e vedação contra poeira e umidade; não tem rosca de filtro, só um suporte de filtro de gel atrás. É cara e específica, para paisagem, astrofotografia e interiores.",
+    "pontos_fortes": [
+      "Dois efeitos em uma lente: fisheye circular (8 mm) e diagonal de 180° (15 mm) no full frame",
+      "Vedação contra poeira e umidade (Canon)",
+      "Foco mínimo de 0,15 m: dá para chegar muito perto do assunto"
+    ],
+    "pontos_fracos": [
+      "Sem rosca de filtro frontal (só filtro de gel atrás)",
+      "Preço alto mesmo usada",
+      "Lente frontal bulbosa, exposta a riscos"
+    ],
+    "dica_usada": "Confira com cuidado a lente frontal bulbosa (riscos e marcas de limpeza) e o parasol integrado; teste o zoom e o foco em todo o curso. A PetaPixel lista a vedação como 'nenhuma', mas a Canon Europe e a Canon Ásia indicam suporte a poeira e umidade: adotei o dado da Canon.",
+    "preco": {
+      "usd": [
+        750,
+        1000
+      ],
+      "ref": "Estimativa editorial para usada em bom estado; nenhum anúncio desta lente foi visto nesta pesquisa (confira em KEH, MPB ou Mercado Livre).",
+      "data": "2026-12",
+      "vistos": []
+    },
+    "fontes": [
+      {
+        "t": "Canon Museum: EF 8-15mm f/4L Fisheye USM",
+        "u": "https://global.canon/en/c-museum/product/ef415.html"
+      },
+      {
+        "t": "Canon Europe: especificações do EF 8-15mm f/4L Fisheye USM",
+        "u": "https://canon-europe.com/lenses/ef-8-15mm-f-4l-fisheye-usm-lens/specification.html"
+      },
+      {
+        "t": "Canon Ásia: especificações do EF 8-15mm f/4L Fisheye USM",
+        "u": "https://asia.canon/en/consumer/ef8-15mm-f4L-fisheye-usm/specification"
+      },
+      {
+        "t": "PetaPixel Pixelmeter: Canon EF 8-15mm f/4L Fisheye USM",
+        "u": "https://petapixel.com/pixelmeter/canon-ef-8-15mm-f4l-fisheye-usm/"
+      }
+    ],
+    "confianca": "alta",
+    "especial": "olho-de-peixe",
+    "wiki": "Canon EF 8-15mm lens"
+  },
+  {
+    "id": "ef-400-f56l-usm",
+    "nome": "Canon EF 400mm f/5.6L USM",
+    "marca": "Canon",
+    "encaixe": "Canon EF",
+    "tipo": "fixa",
+    "focal_min": 400,
+    "focal_max": 400,
+    "ab_max": 5.6,
+    "ab_max_tele": 5.6,
+    "ab_min": 32,
+    "cobertura": "full frame",
+    "ano": 1993,
+    "ano_fim": null,
+    "peso_g": 1250,
+    "filtro_mm": 77,
+    "dist_min_foco_m": 3.5,
+    "foco": "motor na lente",
+    "motor": "USM anelar",
+    "estabilizacao": null,
+    "lamelas": 8,
+    "construcao": "7 elementos em 6 grupos",
+    "vedada": false,
+    "uso": [
+      "vida-selvagem",
+      "esporte"
+    ],
+    "resumo": "Super tele fixo de 400 mm lançado em 1993, sem estabilizador, com f/5,6, foco USM anelar e 1.250 g. É leve e compacto para a categoria e foi muito usado para aves e aviação, mas pede velocidades de obturador altas e só foca a partir de 3,5 m. Sem vedação, segundo a Canon.",
+    "pontos_fortes": [
+      "Leve para uma lente de 400 mm (1.250 g)",
+      "Foco USM anelar",
+      "Filtro de rosca de 77 mm na frente"
+    ],
+    "pontos_fracos": [
+      "Sem estabilizador de imagem",
+      "Distância mínima de foco longa (3,5 m)",
+      "Sem vedação contra poeira e umidade (Canon Ásia)"
+    ],
+    "dica_usada": "Não encontrei, nas fontes consultadas, um defeito crônico específico deste modelo. Teste o foco USM em todo o curso, a folga do anel e do colar de tripé e procure poeira ou fungo com a lente contra a luz. A página da Canon Europe consultada trazia dados de outra lente, por isso usei Canon Museum, Canon Ásia e PetaPixel.",
+    "preco": {
+      "usd": [
+        800,
+        1100
+      ],
+      "ref": "Estimativa editorial para usada em bom estado; nenhum anúncio desta lente foi visto nesta pesquisa (confira em KEH, MPB ou Mercado Livre).",
+      "data": "2026-12",
+      "vistos": []
+    },
+    "fontes": [
+      {
+        "t": "Canon Museum: EF 400mm f/5.6L USM",
+        "u": "https://global.canon/en/c-museum/product/ef317.html"
+      },
+      {
+        "t": "Canon Ásia: especificações do EF 400mm f/5.6L USM",
+        "u": "https://asia.canon/en/consumer/ef400mm-f-5-6l-usm/specification"
+      },
+      {
+        "t": "PetaPixel Pixelmeter: Canon EF 400mm f/5.6L USM",
+        "u": "https://petapixel.com/pixelmeter/canon-ef-400mm-f5-6l-usm/"
+      }
+    ],
+    "confianca": "alta",
+    "wiki": "Canon EF 400mm lens"
+  },
+  {
+    "id": "efs-18-55-f35-56-is-ii",
+    "nome": "Canon EF-S 18-55mm f/3.5-5.6 IS II",
+    "marca": "Canon",
+    "encaixe": "Canon EF-S",
+    "tipo": "zoom",
+    "focal_min": 18,
+    "focal_max": 55,
+    "ab_max": 3.5,
+    "ab_max_tele": 5.6,
+    "ab_min": 38,
+    "cobertura": "APS-C",
+    "ano": 2011,
+    "ano_fim": null,
+    "peso_g": 200,
+    "filtro_mm": 58,
+    "dist_min_foco_m": 0.25,
+    "foco": "motor na lente",
+    "motor": "micromotor (sem USM)",
+    "estabilizacao": "IS óptico, 4 stops (Canon)",
+    "lamelas": 6,
+    "construcao": "11 elementos em 9 grupos",
+    "vedada": false,
+    "uso": [
+      "viagem",
+      "uso-geral",
+      "rua"
+    ],
+    "resumo": "Zoom de kit EF-S de 2011, na versão IS II: 18-55 mm com estabilizador de 4 stops, foco por micromotor, 200 g e filtros de 58 mm. A Wikipedia diz que é idêntica à versão IS de 2007, só com design externo revisado, e que foi vendida com a EOS 600D. A IS de 2007 acompanhou a EOS 40D em kit no Japão. Barata, leve e simples.",
+    "pontos_fortes": [
+      "Muito leve (200 g) e compacta",
+      "Estabilizador de 4 stops (Canon)",
+      "Foco mínimo de 0,25 m (0,34x)"
+    ],
+    "pontos_fracos": [
+      "Construção de plástico, encaixe incluído (Wikipedia)",
+      "Sem vedação contra poeira e umidade (Canon Ásia)",
+      "Abertura máxima modesta (f/3,5-5,6)"
+    ],
+    "dica_usada": "A IS II é, segundo a Wikipedia, idêntica por dentro à IS de 2007: escolha pelo estado do exemplar, não pela versão. Teste o zoom em todo o curso (procure folga no barril), o foco automático e o estabilizador.",
+    "preco": {
+      "usd": [
+        30,
+        55
+      ],
+      "ref": "Estimativa editorial para usada em bom estado; nenhum anúncio desta lente foi visto nesta pesquisa (confira em KEH, MPB ou Mercado Livre).",
+      "data": "2026-12",
+      "vistos": []
+    },
+    "fontes": [
+      {
+        "t": "Canon Museum: EF-S 18-55mm f/3.5-5.6 IS II",
+        "u": "https://global.canon/en/c-museum/product/ef411.html"
+      },
+      {
+        "t": "Canon Europe: especificações do EF-S 18-55mm f/3.5-5.6 IS II",
+        "u": "https://www.canon-europe.com/lenses/ef-s-18-55mm-f-3-5-5-6-is-ii-lens/specification.aspx"
+      },
+      {
+        "t": "Canon Ásia: especificações do EF-S 18-55mm f/3.5-5.6 IS II",
+        "u": "https://asia.canon/en/business/ef-s-18-55mm-f35-56-is-ii/specification"
+      },
+      {
+        "t": "Wikipedia: Canon EF-S 18-55mm lens",
+        "u": "https://en.wikipedia.org/wiki/Canon_EF-S_18%E2%80%9355mm_lens"
+      },
+      {
+        "t": "Canon Japão: lançamento da EOS 40D e seus kits (20/08/2007)",
+        "u": "https://canon.jp/corporate/newsrelease/2007/2007-08/pr-eos40d"
+      }
+    ],
+    "confianca": "alta",
+    "wiki": "Canon EF-S 18–55mm lens",
+    "kit_com": [
+      "600d"
+    ],
+    "substitui": "Canon EF-S 18-55mm f/3.5-5.6 IS (2007, kit da EOS 40D no Japão)",
+    "substituida_por": "Canon EF-S 18-55mm f/3.5-5.6 IS STM (2013)"
+  },
+  {
+    "id": "efs-10-22-f35-45-usm",
+    "nome": "Canon EF-S 10-22mm f/3.5-4.5 USM",
+    "marca": "Canon",
+    "encaixe": "Canon EF-S",
+    "tipo": "zoom",
+    "focal_min": 10,
+    "focal_max": 22,
+    "ab_max": 3.5,
+    "ab_max_tele": 4.5,
+    "ab_min": 27,
+    "cobertura": "APS-C",
+    "ano": 2004,
+    "ano_fim": null,
+    "peso_g": 385,
+    "filtro_mm": 77,
+    "dist_min_foco_m": 0.24,
+    "foco": "motor na lente",
+    "motor": "USM anelar",
+    "estabilizacao": null,
+    "lamelas": 6,
+    "construcao": "13 elementos em 10 grupos",
+    "vedada": false,
+    "uso": [
+      "paisagem",
+      "arquitetura",
+      "viagem"
+    ],
+    "resumo": "Grande-angular zoom ultra para câmeras EF-S, lançada em 2004: equivale a cerca de 16 a 35 mm em full frame. Tem foco USM anelar, 385 g, filtros de 77 mm e foco mínimo de 0,24 m, mas não tem estabilizador nem vedação. Boa para paisagem e arquitetura em câmeras EOS APS-C.",
+    "pontos_fortes": [
+      "Ângulo bem aberto: cerca de 16 mm equivalentes no ponto mais largo",
+      "Foco USM anelar",
+      "Foco mínimo de 0,24 m"
+    ],
+    "pontos_fracos": [
+      "Só monta em câmeras EOS APS-C (EF-S)",
+      "Sem estabilizador e sem vedação (Canon Ásia)",
+      "Abertura variável (f/3,5-4,5)"
+    ],
+    "dica_usada": "Não encontrei, nas fontes consultadas, um defeito crônico específico deste modelo. Teste o zoom e o foco USM em todo o curso, procure poeira ou fungo e confira a lente frontal (grande-angulares expõem riscos nas bordas) com a lente contra a luz.",
+    "preco": {
+      "usd": [
+        250,
+        350
+      ],
+      "ref": "Estimativa editorial para usada em bom estado; nenhum anúncio desta lente foi visto nesta pesquisa (confira em KEH, MPB ou Mercado Livre).",
+      "data": "2026-12",
+      "vistos": []
+    },
+    "fontes": [
+      {
+        "t": "Canon Museum: EF-S 10-22mm f/3.5-4.5 USM",
+        "u": "https://global.canon/en/c-museum/product/ef383.html"
+      },
+      {
+        "t": "Canon Ásia: especificações do EF-S 10-22mm f/3.5-4.5 USM",
+        "u": "https://asia.canon/en/consumer/ef-s10-22mm-f-3-5-4-5-usm/specification"
+      },
+      {
+        "t": "DXOMark: especificações do EF-S 10-22mm f/3.5-4.5 USM",
+        "u": "https://cdn.dxomark.com/Lenses/Canon/Canon-EF-S-10-22mm-F35-45-USM-mounted-on-Canon-EOS-30D---Specifications__179"
+      }
+    ],
+    "confianca": "alta",
+    "wiki": "Canon EF-S 10–22mm lens"
+  },
+  {
+    "id": "efs-17-55-f28-is-usm",
+    "nome": "Canon EF-S 17-55mm f/2.8 IS USM",
+    "marca": "Canon",
+    "encaixe": "Canon EF-S",
+    "tipo": "zoom",
+    "focal_min": 17,
+    "focal_max": 55,
+    "ab_max": 2.8,
+    "ab_max_tele": 2.8,
+    "ab_min": 22,
+    "cobertura": "APS-C",
+    "ano": 2006,
+    "ano_fim": null,
+    "peso_g": 645,
+    "filtro_mm": 77,
+    "dist_min_foco_m": 0.35,
+    "foco": "motor na lente",
+    "motor": "USM anelar",
+    "estabilizacao": "IS óptico, 3 stops (Canon)",
+    "lamelas": 7,
+    "construcao": "19 elementos em 12 grupos",
+    "vedada": null,
+    "uso": [
+      "retrato",
+      "casamento",
+      "viagem",
+      "baixa-luz"
+    ],
+    "resumo": "Zoom padrão EF-S f/2,8 constante lançado em 2006, de 17 a 55 mm (cerca de 27 a 88 mm em full frame), com estabilizador de 3 stops e foco USM anelar. Pesa 645 g e usa filtros de 77 mm. É a opção f/2,8 de alta qualidade para APS-C; a Wikipedia a coloca acima do 17-85 em qualidade de imagem e construção.",
+    "pontos_fortes": [
+      "f/2,8 constante em um zoom para APS-C",
+      "Estabilizador de 3 stops (Canon)",
+      "Foco USM anelar",
+      "Qualidade de imagem e construção superiores às do EF-S 17-85 (Wikipedia)"
+    ],
+    "pontos_fracos": [
+      "Pesada e grande para uma lente EF-S (645 g, filtro de 77 mm)",
+      "Preço alto para uma lente EF-S, mesmo usada"
+    ],
+    "dica_usada": "Não encontrei, nas fontes consultadas, um defeito crônico específico deste modelo. Teste todas as aberturas e o estabilizador, confira o elemento traseiro (riscos e marcas) e procure poeira ou fungo com a lente contra a luz.",
+    "preco": {
+      "usd": [
+        400,
+        600
+      ],
+      "ref": "Faixa de usada em bom estado, com base em um anúncio visto (B&H, unidade usada de US$ 574,95) e estimativa editorial para estados inferiores.",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 574.95,
+          "max": 574.95,
+          "fonte": "B&H (unidade usada; a loja só lista usadas deste modelo)",
+          "url": "https://www.bhphotovideo.com/c/product/539951-USA/Canon_EF_S_17_55mm_f_2_8_IS.html",
+          "data": "2026-12-16",
+          "obs": "página vista em cópia (cache) cuja data de captura não foi informada"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Canon Museum: EF-S 17-55mm f/2.8 IS USM",
+        "u": "https://global.canon/en/c-museum/product/ef390.html"
+      },
+      {
+        "t": "Canon Europe: especificações do EF-S 17-55mm f/2.8 IS USM",
+        "u": "https://www.canon-europe.com/lenses/ef-s-17-55mm-f-2-8-is-usm-lens/specifications/"
+      },
+      {
+        "t": "B&H: Canon EF-S 17-55mm f/2.8 IS USM",
+        "u": "https://www.bhphotovideo.com/c/product/539951-USA/Canon_EF_S_17_55mm_f_2_8_IS.html"
+      },
+      {
+        "t": "Wikipedia: Canon EF-S 17-85mm lens (comparação com o 17-55)",
+        "u": "https://en.wikipedia.org/wiki/Canon_EF-S_17%E2%80%9385mm_lens"
+      }
+    ],
+    "confianca": "media",
+    "wiki": "Canon EF-S 17–55mm lens"
   }
 ]
