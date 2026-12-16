@@ -109,5 +109,115 @@
       { "t": "Kamerastore: Pentax 55mm f/1.8 Super-Takumar (M42)", "u": "https://kamerastore.com/en-gb/products/pentax-55mm-f1-8-super-takumar-m42-t139581" }
     ],
     "confianca": "media"
+  },
+  {
+    "id": "pentax-super-takumar-135-f35-m42-1966",
+    "nome": "Asahi Pentax Super-Takumar 135mm f/3.5 (M42), versão 1966–1971",
+    "marca": "Pentax (Asahi)",
+    "encaixe": "M42 (rosca)",
+    "tipo": "fixa",
+    "focal_min": 135, "focal_max": 135,
+    "ab_max": 3.5, "ab_max_tele": 3.5, "ab_min": 22,
+    "cobertura": "full frame",
+    "ano": 1966, "ano_fim": 1971,
+    "peso_g": 343, "filtro_mm": 49, "dist_min_foco_m": 1.5,
+    "foco": "manual", "motor": null, "estabilizacao": null,
+    "lamelas": 6,
+    "construcao": "4 elementos em 4 grupos",
+    "vedada": null,
+    "uso": ["retrato", "uso-geral"],
+    "resumo": "Teleobjetiva de 135 mm f/3.5 para M42 da Asahi Pentax, com quatro elementos em quatro grupos e foco mínimo de 1,5 m. A ficha da versão de 1966 a 1971 traz 343 g e abertura mínima de f/22. A versão de 1962 a 1966 pesa 350 g e tem a mesma abertura mínima. A Kamerastore lista 352 g para um anúncio sem versão indicada.",
+    "pontos_fortes": ["Focal de 135 mm para retrato com planos mais comprimidos", "Abertura f/3.5 em uma focal longa", "Rosca de filtro de 49 mm, padrão comum"],
+    "pontos_fracos": ["Foco mínimo de 1,5 m limita o uso em close", "Peso varia de 343 a 352 g conforme a fonte e a versão"],
+    "dica_usada": "Confira a versão: a de 1962 a 1966 pesa 350 g e a de 1966 a 1971 pesa 343 g, segundo a ficha da digilander. As fontes lidas não citam defeitos específicos; confira fungo e o estado do vidro antes de comprar.",
+    "preco": { "usd": [40, 90], "ref": "estimativa; a Kamerastore listou a EUR 89 (sem data), sem preço visto em US$", "data": "2026-12", "vistos": [] },
+    "fontes": [
+      { "t": "Digilander (AOHC): Telephoto Takumar M42, tabela da 135mm", "u": "https://digilander.libero.it/aohc/tak04e.htm" },
+      { "t": "Kamerastore: Pentax 135mm f/3.5 Super-Takumar (M42)", "u": "https://kamerastore.com/products/pentax-135mm-f3-5-super-takumar-m42-8" }
+    ],
+    "confianca": "media"
+  },
+  {
+    "id": "kmz-industar-22-50-f35-m39",
+    "nome": "Industar-22 50mm f/3.5 (M39)",
+    "marca": "KMZ",
+    "encaixe": "M39 (rosca)",
+    "tipo": "fixa",
+    "focal_min": 50, "focal_max": 50,
+    "ab_max": 3.5, "ab_max_tele": 3.5, "ab_min": 16,
+    "cobertura": "full frame",
+    "ano": 1948, "ano_fim": null,
+    "peso_g": 80, "filtro_mm": null, "dist_min_foco_m": 1.25,
+    "foco": "manual", "motor": null, "estabilizacao": null,
+    "lamelas": 8,
+    "construcao": "4 elementos em 3 grupos (tessar)",
+    "vedada": null,
+    "uso": ["uso-geral"],
+    "resumo": "Objetiva de 50 mm f/3.5 para câmeras de 35 mm com rosca M39, da KMZ, com desenho tessar de quatro elementos em três grupos e oito lâminas. A AllPhotoLenses dá 1948 como primeiro ano de produção e abertura mínima de f/16. As fontes divergem no peso (72 a 80 g) e no foco mínimo (1 a 1,25 m); os valores usados são os da AllPhotoLenses.",
+    "pontos_fortes": ["Peso muito baixo, de 72 a 80 g", "Desenho tessar de quatro elementos"],
+    "pontos_fracos": ["Abertura máxima de f/3.5, pouca luz em ambientes escuros", "Fontes divergem sobre peso e foco mínimo"],
+    "dica_usada": "As fontes lidas não informam a rosca do filtro nem defeitos típicos. Confira fungo, poeira e a folga do anel de foco antes de comprar.",
+    "preco": { "usd": [25, 50], "ref": "estimativa; sem preço visto em US$", "data": "2026-12", "vistos": [] },
+    "fontes": [
+      { "t": "AllPhotoLenses: Industar-22 50 mm f/3.5", "u": "https://allphotolenses.com/lenses/item/c_823.html" },
+      { "t": "Kamerastore: Industar 50mm f/3.5 Industar-22 (M39)", "u": "https://kamerastore.com/en-ie/products/industar-50mm-f3-5-industar-22-m39-slr" }
+    ],
+    "confianca": "media"
+  },
+  {
+    "id": "kmz-jupiter-8-50-f2-m39",
+    "nome": "Jupiter-8 50mm f/2 (M39)",
+    "marca": "KMZ",
+    "encaixe": "M39 (rosca)",
+    "tipo": "fixa",
+    "focal_min": 50, "focal_max": 50,
+    "ab_max": 2, "ab_max_tele": 2, "ab_min": 22,
+    "cobertura": "full frame",
+    "ano": 1948, "ano_fim": null,
+    "peso_g": 130, "filtro_mm": null, "dist_min_foco_m": 1,
+    "foco": "manual", "motor": null, "estabilizacao": null,
+    "lamelas": 9,
+    "construcao": "6 elementos em 3 grupos",
+    "vedada": null,
+    "uso": ["retrato", "uso-geral"],
+    "resumo": "Objetiva de 50 mm f/2 para M39 (câmeras Leica de rosca e Contax I–III), da KMZ, com seis elementos em três grupos e foco mínimo de 1 m. A AllPhotoLenses dá 1948 como primeiro ano de produção e abertura mínima de f/22. Essa ficha traz 130 g e nove lâminas; a Kamerastore lista 124 g e dez lâminas, então as fontes divergem.",
+    "pontos_fortes": ["Abertura f/2 para retrato", "Peso baixo, de 124 a 130 g"],
+    "pontos_fracos": ["Rosca de filtro de 40,5 mm, que exige anel de redução para filtros comuns", "Fontes divergem em peso e número de lâminas"],
+    "dica_usada": "A rosca de filtro é de 40,5 mm, segundo a AllPhotoLenses. As fontes lidas não trazem defeitos típicos; confira fungo e o funcionamento do foco e do diafragma antes de comprar.",
+    "preco": { "usd": [50, 80], "ref": "estimativa a partir de ¥8.500 a ¥10.600 vistos na Kamerastore Japão (listagens em estoque)", "data": "2026-12", "vistos": [
+      { "m": "jp", "min": 8500, "max": 10600, "fonte": "Kamerastore (Japão)", "url": "https://kamerastore.com/en-jp/products/kmz-50mm-f2-jupiter-8", "data": "2026-11-22", "obs": "listagens em estoque, condição não detalhada" }
+    ] },
+    "fontes": [
+      { "t": "AllPhotoLenses: The Jupiter-8 50 mm f/2", "u": "https://allphotolenses.com/lenses/item/c_806.html" },
+      { "t": "Kamerastore: Jupiter 50mm f/2 Jupiter-8 (Japão)", "u": "https://kamerastore.com/en-jp/products/kmz-50mm-f2-jupiter-8" }
+    ],
+    "confianca": "media"
+  },
+  {
+    "id": "kmz-jupiter-9-85-f2-m39",
+    "nome": "Jupiter-9 85mm f/2 (M39)",
+    "marca": "KMZ",
+    "encaixe": "M39 (rosca)",
+    "tipo": "fixa",
+    "focal_min": 85, "focal_max": 85,
+    "ab_max": 2, "ab_max_tele": 2, "ab_min": 16,
+    "cobertura": "full frame",
+    "ano": 1951, "ano_fim": null,
+    "peso_g": 360, "filtro_mm": 49, "dist_min_foco_m": 0.8,
+    "foco": "manual", "motor": null, "estabilizacao": null,
+    "lamelas": 15,
+    "construcao": "7 elementos em 3 grupos",
+    "vedada": null,
+    "uso": ["retrato"],
+    "resumo": "Teleobjetiva de 85 mm f/2 para M39, da KMZ, com sete elementos em três grupos e 15 lâminas no diafragma. A AllPhotoLenses dá 1951 como primeiro ano de produção, abertura mínima de f/16 e foco mínimo de 0,8 m. Uma revisão de uma unidade de 1958 dá 318 g e 1,1 m, então peso e foco mínimo divergem entre as fontes.",
+    "pontos_fortes": ["Abertura f/2 em focal de retrato", "Diafragma de 15 lâminas, segundo a ficha"],
+    "pontos_fracos": ["Anel de foco duro, segundo a revisão", "Anel de abertura sem cliques", "Corpo de alumínio que risca com facilidade", "Abertura máxima suave e pouco contrastada"],
+    "dica_usada": "A revisão de Phillip Reeve aponta anel de foco muito duro, anel de abertura sem cliques e corpo que risca com facilidade, além de grande variação entre unidades. Teste o foco e procure riscos antes de comprar.",
+    "preco": { "usd": [70, 150], "ref": "estimativa; sem preço visto em US$", "data": "2026-12", "vistos": [] },
+    "fontes": [
+      { "t": "AllPhotoLenses: Jupiter-9 85 mm f/2.0", "u": "https://allphotolenses.com/lenses/item/c_51.html" },
+      { "t": "Phillip Reeve: review do Jupiter-9 85mm f/2.0", "u": "https://phillipreeve.net/blog/review-jupiter-9-85mm-2-0/" }
+    ],
+    "confianca": "media"
   }
 ]
