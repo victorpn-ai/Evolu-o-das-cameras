@@ -65,7 +65,7 @@ html[data-theme=dark] :is(#lens,#mc){--ln-body:#5a6473;--ln-metal:#cbd1d9;--ln-o
 #lens .ln-chip[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 #lens .ln-chip[aria-pressed=true] i{color:inherit;opacity:.75}
 #lens .ln-chip.z{opacity:.4;cursor:default}
-@media(pointer:coarse){#lens .ln-chip{min-height:44px;padding:6px 14px}}
+@media(pointer:coarse){#lens .ln-chip{min-height:44px;padding:6px 14px}#lens .ln-open{display:flex;align-items:center;width:100%;min-height:44px}}
 #lens .ln-fa{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;padding-top:12px;border-top:1px solid var(--bd)}
 #lens .ln-fa .btn{min-height:44px}
 

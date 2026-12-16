@@ -212,7 +212,7 @@ const defSub=()=>L.length?"cat":"enc";
 const PAGE=48;
 const F0=()=>({q:"",enc:[],marca:[],tipo:"",cat:[],ab:0,uso:[],cob:[],est:0,foco:"",preco:-1,ano:[],min:0,cam:"",cad:0});
 const ST={sub:null,f:F0(),ord:"focal",dir:1,mk:"br",l:null,n:PAGE,cnt:0};
-const ORD={focal:"Distância focal",ab:"Abertura máxima",preco:"Preço",ano:"Ano de lançamento",peso:"Peso",nome:"Nome"};
+const ORD={focal:"Focal (mm)",ab:"Abertura máxima",preco:"Preço",ano:"Ano de lançamento",peso:"Peso",nome:"Nome"};
 const FD={
  enc:{t:"Encaixe",m:1,val:l=>[l.encaixe],lab:v=>v},
  marca:{t:"Marca",m:1,val:l=>[l.marca],lab:v=>v},
@@ -273,9 +273,9 @@ function lnParse(q){
  const p=g("lpreco");f.preco=/^[0-3]$/.test(p)?Number(p):-1;f.min=g("lmin")==="1"?1:0;const cm=g("lcam");f.cam=B[cm]?cm:"";f.cad=f.cam&&g("lcad")==="1"?1:0;
  const o=g("lord");const mk=g("lmk");
  return{f,ord:ORD[o]?o:"focal",dir:g("ldir")==="d"?-1:1,mk:BANDS[mk]?mk:"br",sub:SUBS.includes(g("sub"))?g("sub"):null,l:/^[a-z0-9][a-z0-9-]{1,60}$/.test(g("l"))?g("l"):null}}
-let LAST="";
+let LAST="",ENT=false;   /* ENT: a aba está abrindo; o endereço só é ajustado depois que tab() empurra a entrada do histórico */
 function lnSync(push){
- if(window.__ct!=="lens")return;
+ if(window.__ct!=="lens"||ENT)return;
  const h="#"+window.enc();LAST=h;if(h===location.hash||(h==="#"&&!location.hash))return;
  try{history[push?"pushState":"replaceState"](null,"",h)}catch(e){}}
 const encOld=window.enc;
@@ -341,7 +341,7 @@ function renderList(){
 function syncCtl(){
  const o=qs("#ln-ord");if(!o)return;o.value=ST.ord;qs("#ln-mk").value=ST.mk;const q=qs("#ln-q");if(q&&q!==document.activeElement&&q.value!==ST.f.q)q.value=ST.f.q;
  const d=qs("#ln-dir");d.innerHTML=(ico(ST.dir>0?"sortu":"sortd")||(ST.dir>0?"↑":"↓"))+`<span class="ln-sr">${ST.dir>0?"Ordem crescente. Tocar para inverter":"Ordem decrescente. Tocar para inverter"}</span>`;d.title=ST.dir>0?"Ordem crescente (tocar para inverter)":"Ordem decrescente (tocar para inverter)"}
-function refresh(){syncFacets();renderList();syncCtl();lnSync(false)}
+function refresh(push){syncFacets();renderList();syncCtl();lnSync(!!push)}
 function toggleF(k,vs){
  const fd=FD[k],f=ST.f,v=fd.num?Number(vs):vs;
  if(fd.m){const i=f[k].indexOf(v);if(i<0)f[k].push(v);else f[k].splice(i,1)}else f[k]=f[k]===v?OFFV(k):v;
@@ -607,13 +607,13 @@ function showSub(k,push){
  qa(".ln-pn").forEach(p=>{p.hidden=p.id!=="ln-p-"+k});
  const p=qs("#ln-p-"+k);if(!p.dataset.done){p.dataset.done="1";RENDER[k](p)}
  qs("#ln-sub").textContent=L.length?L.length+" "+(L.length===1?"lente catalogada":"lentes catalogadas")+", com fichas, preços de usada, guia de escolha e calculadoras.":"Catálogo em preparação. A ferramenta de encaixes e adaptadores já funciona.";
- if(k==="cat")refresh();else lnSync(!!push)}
+ if(k==="cat")refresh(push);else lnSync(!!push)}
 function lnTab(){
- boot(true);
+ ENT=true;boot(true);
  const host=qs("#lens");if(!built){built=true;host.setAttribute("aria-label","Lentes");host.innerHTML=shellHtml()}
  showSub(ST.sub||defSub());
  if(ST.l){if(LI[ST.l]&&HOOK.open)HOOK.open(ST.l,null,true);else{ST.l=null}}
- queueMicrotask(()=>lnSync(false))}
+ queueMicrotask(()=>{ENT=false;lnSync(false)})}
 function resetPanels(){qa(".ln-pn").forEach(p=>{delete p.dataset.done;p.innerHTML=""})}
 function lnFor(c){
  boot(false);if(!c||!L.length)return false;
