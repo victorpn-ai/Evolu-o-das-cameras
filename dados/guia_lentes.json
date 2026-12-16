@@ -160,7 +160,7 @@
     "Alternativas à lente macro dedicada: tubos de extensão (afastam a lente do sensor, aumentam a ampliação e tiram o foco do infinito), lentes de aproximação, que se rosqueiam como filtros, e anéis inversores, que montam a lente ao contrário. Cada uma tem limites de qualidade ou de praticidade."
    ],
    "formula": "ampliação m = tamanho da imagem no sensor ÷ tamanho real do assunto; abertura efetiva ≈ N × (1 + m); profundidade de campo total ≈ 2 × N × c × (1 + m) ÷ m².",
-   "dica": "Em lentes de foco interno a focal efetiva pode diminuir no foco curto: a Lensrentals relata que um 70-200 mm f/2.8 ajustado em 200 mm pode ficar com cerca de 147 mm em foco curto (respiração de foco), e o enquadramento fica mais aberto que o esperado.",
+   "dica": "Em lentes de foco interno a focal efetiva pode diminuir ao focar perto (respiração de foco): em alguns 70-200 mm f/2.8, os 200 mm caem para perto de 150 mm, e o enquadramento fica mais aberto que o esperado.",
    "ver_tambem": [
     "profundidade",
     "abertura",
@@ -192,7 +192,7 @@
    "resumo": "A estabilização reduz o borrão causado pela tremida da câmera, e não o movimento do assunto.",
    "corpo": [
     "Cada fabricante tem um nome para a estabilização óptica da lente: IS (Canon), VR (Nikon), OSS (Sony), OIS (Panasonic, Fujifilm), OS (Sigma) e VC (Tamron). Algumas câmeras estabilizam deslocando o sensor (estabilização no corpo, ou IBIS), e muitos sistemas combinam as duas.",
-    "O número de stops anunciado segue um método padronizado (CIPA): a câmera é presa a uma mesa vibratória e mede-se quanto o tempo de exposição pode ser mais lento, com o estabilizador ligado, para ter o mesmo borrão. O resultado é arredondado para baixo, em passos de meio stop. A própria norma avisa que, na mão, o ganho pode ser bem menor que o do folheto; num exemplo da Canon, uma lente de 105 mm com 5 stops de estabilização permitiria 1/4 s onde, sem estabilizador, seriam necessários cerca de 1/100 a 1/125 s.",
+    "O número de stops anunciado costuma seguir um método padronizado (CIPA): a câmera é presa a uma mesa vibratória e mede-se quanto o tempo de exposição pode ser mais lento, com o estabilizador ligado, para ter o mesmo borrão. O resultado é arredondado para baixo, em passos de meio stop. A própria norma avisa que, na mão, o ganho pode ser bem menor que o do folheto. Em teoria, uma lente de 105 mm com 5 stops de estabilização permitiria cerca de 1/4 s onde, sem estabilizador, seriam necessários cerca de 1/100 a 1/125 s.",
     "Sem estabilizador, a regra prática é usar um tempo igual ou mais rápido que 1 ÷ focal: 1/100 s para 100 mm. Em APS-C, o mais seguro é usar a focal equivalente em full frame. Com 4 stops de ganho o tempo pode ser 16 vezes mais lento, como de 1/100 s para cerca de 1/6 s. É só um ponto de partida: técnica, peso da câmera e resolução do sensor mudam o resultado.",
     "O estabilizador não congela o movimento do assunto: para esporte ou crianças correndo, o tempo de exposição precisa ser curto de qualquer modo. Em tripé, muitas lentes recentes detectam o apoio sozinhas, mas em modelos antigos pode ser melhor desligar; consulte o manual. Em alguns modos, pensados para acompanhar um assunto em panorâmica, a estabilização corrige só o eixo perpendicular ao movimento da câmera.",
     "A estabilização no corpo funciona com qualquer lente, inclusive adaptadas e manuais, desde que a câmera saiba a focal (você a informa no menu). A estabilização na lente é ajustada ao projeto dela e, em teleobjetivas longas, costuma ser considerada mais eficaz; muitas câmeras somam as duas."
@@ -231,7 +231,7 @@
     "O encaixe (mount) é a ligação mecânica e elétrica entre lente e câmera. A distância de flange é a distância da face de encaixe até o sensor ou filme. Alguns valores: Canon EF 44 mm, Nikon F 46,5 mm, Canon RF 20 mm, Micro 4/3 19,25 mm, Sony E 18 mm e Nikon Z 16 mm.",
     "Uma lente de flange longo pode ser usada em um corpo de flange curto com um anel adaptador sem vidro, cuja espessura é a diferença entre as duas distâncias; o infinito continua focando, sem perda de luz ou de nitidez. Por isso as câmeras sem espelho, de flange curto, aceitam, com adaptador, lentes de muitos sistemas de flange longo.",
     "O caminho inverso não funciona sem vidro, porque o adaptador teria espessura negativa. Sem ótica, a lente fica longe demais do sensor e perde o foco no infinito. Adaptadores com lente corretora devolvem o infinito, mas o vidro extra pode reduzir a nitidez e a luz e, em muitos casos, aumentar a focal como um teleconversor.",
-    "Ao adaptar, pode-se perder o autofoco (adaptadores simples não têm eletrônica), o controle de abertura (lentes sem anel de abertura, como as Nikon G, pedem adaptadores especiais), a estabilização da lente e os dados de EXIF. No adaptador FTZ da Nikon, por exemplo, lentes AF-S e AF-P focam, as AF-D não, e a estabilização do corpo funciona com qualquer lente se você informar a focal.",
+    "Ao adaptar, pode-se perder o autofoco (adaptadores simples não têm eletrônica), o controle de abertura (lentes sem anel de abertura, como as Nikon G, pedem adaptadores especiais), a estabilização da lente e os dados de EXIF. No adaptador FTZ da Nikon, por exemplo, lentes AF-S e AF-P focam, as AF-D não, e a estabilização do corpo funciona também com lentes sem eletrônica, se você informar a focal.",
     "Há também adaptadores com ótica de propósito, os redutores de focal (focal reducers): eles concentram a imagem da lente em um sensor menor e multiplicam a focal e o número f pelo mesmo fator. Com 0,71, a abertura efetiva ganha cerca de 1 stop e o campo de visão se aproxima do que a lente daria em um sensor maior."
    ],
    "formula": "espessura do adaptador sem vidro = flange da lente − flange da câmera (só funciona se o resultado for positivo).",
@@ -266,7 +266,7 @@
    "resumo": "Comece pelo que você fotografa e só depois pense em abertura e orçamento.",
    "corpo": [
     "Comece pelo assunto, e não pela lente: veja na lista de usos deste guia a focal indicada e converta para o seu sensor (divida por 1,5 ou 1,6 em APS-C). Fotografar um tempo com o zoom do kit e olhar no EXIF quais focais você mais usa evita compras erradas.",
-    "Opções comuns e baratas: uma fixa de 50 mm f/1.8 em full frame, ou de 35 mm f/1.8 em APS-C (que enquadra como cerca de 52 mm), que costuma render bem com pouca luz e dar fundo desfocado por pouco dinheiro; para tele, um zoom 70-300 mm de abertura variável; para paisagem, um zoom grande-angular como 10-18 mm em APS-C ou 16-35 mm em full frame.",
+    "Duas escolhas comuns e baratas são uma fixa de 50 mm f/1.8 em full frame e uma de 35 mm f/1.8 em APS-C, que enquadra como cerca de 52 mm (56 mm na Canon). Costumam render bem com pouca luz e dar fundo desfocado por pouco dinheiro. Para tele, há os zooms 70-300 mm de abertura variável; para paisagem, um grande-angular como 10-18 mm em APS-C ou 16-35 mm em full frame.",
     "Em orçamento, as fixas f/1.8 costumam estar entre as lentes mais baratas pela qualidade óptica, enquanto zooms f/2.8 de abertura constante e teleobjetivas longas custam várias vezes mais. Comprar usado amplia o que cabe no bolso, e vale usar a lista de verificação deste guia. Compre uma lente por vez e use por algumas semanas antes da próxima.",
     "Confira a compatibilidade antes de tudo: encaixe do seu corpo, cobertura (APS-C ou full frame) e, se a câmera não tem motor de foco, se a lente tem motor próprio. Lentes de terceiros (Sigma, Tamron, Tokina, Samyang) são vendidas para vários encaixes, e cada versão serve a um encaixe."
    ],
@@ -588,7 +588,312 @@
    "gravidade": "alta"
   }
  ],
- "usos": [],
- "sensores": [],
- "fontes": []
+ "usos": [
+  {
+   "uso": "retrato",
+   "focais_ff": "85–135 mm (equivalente em full frame)",
+   "abertura": "f/1.4–f/2.8",
+   "dica": "Focais médias a longas permitem enquadrar o rosto a uma distância confortável e com proporções naturais. Em APS-C, o mesmo enquadramento pede cerca de 57–90 mm (53–84 mm na Canon). Abrir a lente isola o fundo, mas em f/1.4 e bem perto pode sobrar nitidez só para um olho; teste f/2 a f/2.8 para o rosto inteiro."
+  },
+  {
+   "uso": "paisagem",
+   "focais_ff": "14–35 mm (equivalente em full frame)",
+   "abertura": "f/8–f/11",
+   "dica": "Grande-angulares dão amplitude e permitem incluir um primeiro plano. Use tripé e f/8 a f/11 para ter profundidade de campo sem muita difração, com o foco perto da hiperfocal. Em APS-C, o equivalente é de cerca de 9–23 mm (9–22 mm na Canon). Uma tele de 70 a 200 mm serve para recortar detalhes distantes."
+  },
+  {
+   "uso": "rua",
+   "focais_ff": "28–50 mm (equivalente em full frame)",
+   "abertura": "f/2.8–f/8",
+   "dica": "Focais moderadas permitem fotografar de perto e ainda incluir o ambiente. Em APS-C, 28–50 mm corresponde a cerca de 19–33 mm (18–31 mm na Canon). Pré-ajustar o foco e fechar até f/8 ajuda a ter profundidade de campo suficiente para disparar rápido, sem esperar o autofoco."
+  },
+  {
+   "uso": "esporte",
+   "focais_ff": "70–400 mm (equivalente em full frame)",
+   "abertura": "f/2.8–f/5.6",
+   "dica": "Ação costuma pedir tempos de 1/500 s ou mais rápidos e autofoco contínuo, e abertura grande ajuda a manter o tempo curto com pouca luz. Em APS-C, o mesmo enquadramento pede cerca de 47–267 mm (44–250 mm na Canon). O estabilizador não congela o movimento do assunto."
+  },
+  {
+   "uso": "vida selvagem",
+   "focais_ff": "300–600 mm (equivalente em full frame)",
+   "abertura": "f/4–f/6.3",
+   "dica": "Teleobjetivas longas aproximam animais sem assustá-los, e apoio firme (tripé, monopé ou apoio de janela) ajuda tanto quanto o estabilizador. Em APS-C, o mesmo enquadramento pede cerca de 200–400 mm (188–375 mm na Canon). Em abertura pequena e tempo curto, o ISO sobe: aceite algum ruído para não perder a foto."
+  },
+  {
+   "uso": "macro",
+   "focais_ff": "60–105 mm (equivalente em full frame)",
+   "abertura": "f/2.8–f/11",
+   "dica": "Em 1:1 a profundidade de campo é de cerca de 1 mm a f/8 em full frame, então use tripé e fechamento moderado, e lembre que a luz efetiva cai com a ampliação. Em APS-C, os equivalentes são cerca de 40–70 mm (38–66 mm na Canon); a ampliação de 1:1 é a mesma em qualquer sensor, mas o APS-C enquadra uma área menor do assunto."
+  },
+  {
+   "uso": "astrofotografia",
+   "focais_ff": "14–24 mm (equivalente em full frame)",
+   "abertura": "f/1.4–f/2.8",
+   "dica": "Grande-angulares muito luminosas captam mais luz das estrelas em menos tempo. Use tripé e foco manual no infinito, e limite o tempo de exposição, que depende da focal e da resolução do sensor, para as estrelas não virarem riscos. Em APS-C, o equivalente é de cerca de 9–16 mm (9–15 mm na Canon). Confira o coma nos cantos."
+  },
+  {
+   "uso": "arquitetura",
+   "focais_ff": "14–35 mm (equivalente em full frame)",
+   "abertura": "f/8–f/11",
+   "dica": "Linhas verticais convergem quando a câmera é inclinada para cima: mantenha a câmera nivelada e corte depois, ou use uma lente tilt-shift, cujo shift corrige a convergência. Em APS-C, o equivalente é de cerca de 9–23 mm (9–22 mm na Canon). A distorção nas bordas das grande-angulares pode ser corrigida por software."
+  },
+  {
+   "uso": "viagem",
+   "focais_ff": "24–120 mm (equivalente em full frame)",
+   "abertura": "f/2.8–f/5.6",
+   "dica": "Um zoom de uso geral cobre paisagem, rua e retrato com uma só lente e poupa peso. Em APS-C, 24–120 mm corresponde a cerca de 16–80 mm (15–75 mm na Canon). Zooms de faixa longa cobram em abertura máxima e em distorção; para pouca luz, leve também uma fixa luminosa."
+  },
+  {
+   "uso": "vídeo e vlog",
+   "focais_ff": "16–35 mm (equivalente em full frame)",
+   "abertura": "f/1.8–f/4",
+   "dica": "Para câmera na mão ou em vara de selfie, grande-angulares enquadram quem filma e o ambiente. Estabilização (na lente ou no corpo) e foco silencioso, como os motores STM ou de passo, ajudam. Em APS-C, 16–35 mm corresponde a cerca de 11–23 mm (10–22 mm na Canon)."
+  }
+ ],
+ "sensores": [
+  {
+   "id": "ff",
+   "nome": "Full frame (36 × 24 mm)",
+   "w": 36,
+   "h": 24,
+   "crop": 1.0
+  },
+  {
+   "id": "aps-h",
+   "nome": "APS-H (Canon, linha EOS-1D)",
+   "w": 28.7,
+   "h": 19,
+   "crop": 1.26
+  },
+  {
+   "id": "aps-c-canon",
+   "nome": "APS-C (Canon)",
+   "w": 22.3,
+   "h": 14.9,
+   "crop": 1.61
+  },
+  {
+   "id": "aps-c",
+   "nome": "APS-C (Nikon, Sony, Fujifilm, Pentax)",
+   "w": 23.5,
+   "h": 15.6,
+   "crop": 1.53
+  },
+  {
+   "id": "m43",
+   "nome": "Micro 4/3 e Four Thirds",
+   "w": 17.3,
+   "h": 13,
+   "crop": 2.0
+  },
+  {
+   "id": "1pol",
+   "nome": "1 polegada",
+   "w": 13.2,
+   "h": 8.8,
+   "crop": 2.73
+  },
+  {
+   "id": "2-3pol",
+   "nome": "2/3 de polegada",
+   "w": 8.8,
+   "h": 6.6,
+   "crop": 3.93
+  },
+  {
+   "id": "1-1-7pol",
+   "nome": "1/1,7 de polegada",
+   "w": 7.6,
+   "h": 5.7,
+   "crop": 4.55
+  },
+  {
+   "id": "1-2-3pol",
+   "nome": "1/2,3 de polegada",
+   "w": 6.17,
+   "h": 4.55,
+   "crop": 5.64
+  },
+  {
+   "id": "mf-44x33",
+   "nome": "Médio formato 44 × 33 (Fujifilm GFX, Hasselblad X)",
+   "w": 43.8,
+   "h": 32.9,
+   "crop": 0.79
+  },
+  {
+   "id": "mf-645",
+   "nome": "Médio formato 645 (filme, 56 × 41,5 mm)",
+   "w": 56,
+   "h": 41.5,
+   "crop": 0.62
+  },
+  {
+   "id": "mf-6x6",
+   "nome": "Médio formato 6x6 (filme, 56 × 56 mm)",
+   "w": 56,
+   "h": 56,
+   "crop": 0.55
+  },
+  {
+   "id": "mf-6x7",
+   "nome": "Médio formato 6x7 (filme, quadro nominal de 70 × 56 mm)",
+   "w": 70,
+   "h": 56,
+   "crop": 0.48
+  },
+  {
+   "id": "filme-35",
+   "nome": "Filme 35 mm (quadro de 36 × 24 mm)",
+   "w": 36,
+   "h": 24,
+   "crop": 1.0
+  }
+ ],
+ "fontes": [
+  {
+   "t": "Wikipedia (inglês): Angle of view (photography)",
+   "u": "https://en.wikipedia.org/wiki/Angle_of_view_(photography)"
+  },
+  {
+   "t": "Wikipedia (inglês): Normal lens",
+   "u": "https://en.wikipedia.org/wiki/Normal_lens"
+  },
+  {
+   "t": "Wikipedia (inglês): Wide-angle lens",
+   "u": "https://en.wikipedia.org/wiki/Wide-angle_lens"
+  },
+  {
+   "t": "Wikipedia (inglês): Crop factor",
+   "u": "https://en.wikipedia.org/wiki/Crop_factor"
+  },
+  {
+   "t": "Wikipedia (inglês): Image sensor format",
+   "u": "https://en.wikipedia.org/wiki/Image_sensor_format"
+  },
+  {
+   "t": "Wikipedia (inglês): 35 mm equivalent focal length",
+   "u": "https://en.wikipedia.org/wiki/35_mm_equivalent_focal_length"
+  },
+  {
+   "t": "Wikipedia (inglês): F-number",
+   "u": "https://en.wikipedia.org/wiki/F-number"
+  },
+  {
+   "t": "Wikipedia (inglês): Aperture",
+   "u": "https://en.wikipedia.org/wiki/Aperture"
+  },
+  {
+   "t": "Wikipedia (inglês): Exposure value",
+   "u": "https://en.wikipedia.org/wiki/Exposure_value"
+  },
+  {
+   "t": "Wikipedia (inglês): Depth of field",
+   "u": "https://en.wikipedia.org/wiki/Depth_of_field"
+  },
+  {
+   "t": "Wikipedia (inglês): Hyperfocal distance",
+   "u": "https://en.wikipedia.org/wiki/Hyperfocal_distance"
+  },
+  {
+   "t": "Wikipedia (inglês): Bokeh",
+   "u": "https://en.wikipedia.org/wiki/Bokeh"
+  },
+  {
+   "t": "Wikipedia (inglês): Stopping down",
+   "u": "https://en.wikipedia.org/wiki/Stopping_down"
+  },
+  {
+   "t": "Wikipedia (inglês): Flange focal distance",
+   "u": "https://en.wikipedia.org/wiki/Flange_focal_distance"
+  },
+  {
+   "t": "Wikipedia (inglês): Micro Four Thirds system",
+   "u": "https://en.wikipedia.org/wiki/Micro_Four_Thirds_system"
+  },
+  {
+   "t": "Wikipedia (inglês): Zeiss Planar",
+   "u": "https://en.wikipedia.org/wiki/Zeiss_Planar"
+  },
+  {
+   "t": "Wikipedia (inglês): Zeiss Sonnar",
+   "u": "https://en.wikipedia.org/wiki/Zeiss_Sonnar"
+  },
+  {
+   "t": "Wikipedia (inglês): Zeiss Biogon",
+   "u": "https://en.wikipedia.org/wiki/Zeiss_Biogon"
+  },
+  {
+   "t": "Wikipedia (inglês): Thoriated glass",
+   "u": "https://en.wikipedia.org/wiki/Thoriated_glass"
+  },
+  {
+   "t": "Cambridge in Colour: Understanding Camera Lenses",
+   "u": "https://www.cambridgeincolour.com/tutorials/camera-lenses.htm"
+  },
+  {
+   "t": "Cambridge in Colour: Depth of Field",
+   "u": "https://www.cambridgeincolour.com/tutorials/depth-of-field.htm"
+  },
+  {
+   "t": "Cambridge in Colour: Diffraction and Photography",
+   "u": "https://www.cambridgeincolour.com/tutorials/diffraction-photography.htm"
+  },
+  {
+   "t": "CIPA DC-X011-2014: método de medição do efeito da estabilização de imagem (PDF, em inglês)",
+   "u": "https://corp.dxomark.com/wp-content/uploads/2025/11/CIPA-DC-X011-2014_E.pdf"
+  },
+  {
+   "t": "Photography Life: Equivalence Also Includes Aperture and ISO",
+   "u": "https://photographylife.com/equivalence-also-includes-aperture-and-iso"
+  },
+  {
+   "t": "Photography Life: Canon Lens Abbreviations",
+   "u": "https://photographylife.com/canon-lens-abbreviations"
+  },
+  {
+   "t": "Photography Life: Sigma Lens Abbreviations",
+   "u": "https://photographylife.com/sigma-lens-abbreviations"
+  },
+  {
+   "t": "Photography Life: Nikon FTZ Adapter Lens Compatibility",
+   "u": "https://photographylife.com/nikon-ftz-adapter-lens-compatibility"
+  },
+  {
+   "t": "B&H Explora: Understanding Bokeh",
+   "u": "https://www.bhphotovideo.com/explora/photography/tips-and-solutions/understanding-bokeh/bi/4271"
+  },
+  {
+   "t": "B&H Explora: Canon DSLR Lens Buying Guide",
+   "u": "https://www.bhphotovideo.com/explora/photography/buying-guide/the-canon-lens-experience-everything-you-need-to-know-about-canon-lenses"
+  },
+  {
+   "t": "Lensrentals: Removing a Fly from ‘Weather Sealed’ Canon 70-200mm f/2.8L IS II",
+   "u": "https://www.lensrentals.com/blog/2019/04/removing-fly-from-weather-sealed-canon-70-200mm/"
+  },
+  {
+   "t": "Sigma Blog: What Do All the Numbers and Letters in a Lens Name Mean?",
+   "u": "https://blog.sigmaphoto.com/2019/what-do-all-the-numbers-in-a-lens-name-mean/"
+  },
+  {
+   "t": "Tamron Europa: Glossário de termos fotográficos (em inglês)",
+   "u": "https://www.tamron.eu/en/help-center/glossary"
+  },
+  {
+   "t": "Nikon USA: How to Read Your NIKKOR Lens Barrel",
+   "u": "https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/how-to-read-your-nikkor-lens-barrel"
+  },
+  {
+   "t": "KEH: Nikon Lenses: Non-AI, AI, AI-S, and AI’d",
+   "u": "https://www.keh.com/expert-advice/photography/education/nikon-lenses-non-ai-ai-ai-s-and-aid/"
+  },
+  {
+   "t": "ZEISS Lenspire: Distagon, Biogon, Hologon (PDF, em inglês)",
+   "u": "https://lenspire.zeiss.com/photo/app/uploads/2018/02/en_CLB41_Nasse_LensNames_Distagon.pdf"
+  },
+  {
+   "t": "ZEISS: Camera and cine lenses, how it all began",
+   "u": "https://www.zeiss.com/corporate/en/about-zeiss/past/history/technological-milestones/camera-and-cine-lenses.html"
+  }
+ ]
 }
