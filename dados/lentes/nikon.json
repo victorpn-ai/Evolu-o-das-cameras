@@ -1200,5 +1200,410 @@
   "kit_com": [],
   "substitui": "AF Nikkor 85mm f/1.8",
   "substituida_por": "AF-S Nikkor 85mm f/1.8G"
+ },
+ {
+  "id": "nikon-series-e-50-f18",
+  "nome": "Nikon Lens Series E 50mm f/1.8 (versão de 1981)",
+  "marca": "Nikon",
+  "encaixe": "Nikon F",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 1.8,
+  "ab_max_tele": 1.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1981,
+  "ano_fim": null,
+  "peso_g": 155,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 0.6,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "rua",
+   "uso-geral"
+  ],
+  "resumo": "Normal f/1.8 manual da linha Series E, criada pela Nikon para câmeras compactas e econômicas como a EM; segundo a Nikon, a óptica é compartilhada com a Ai Nikkor 50mm f/1.8S de perfil baixo. Existiram duas versões: a preta de 1979 (135 g) e esta prateada de 1981 (155 g). Tem seis elementos em cinco grupos, 7 lâminas e filtro de 52 mm.",
+  "pontos_fortes": [
+   "Muito leve e compacta (cerca de 155 g)",
+   "f/1,8 com preço baixo no mercado de usadas",
+   "Encaixe Nikon F: serve em câmeras de filme Nikon e, com adaptador, em mirrorless"
+  ],
+  "pontos_fracos": [
+   "Foco e abertura totalmente manuais, sem eletrônica",
+   "Linha econômica da Nikon: Ken Rockwell relata revestimento simples (single coating)",
+   "Foco mínimo de 60 cm"
+  ],
+  "dica_usada": "Há duas versões (preta, de 1979, 135 g; e prateada, de 1981, 155 g), então confirme qual está sendo vendida. Procure fungo, névoa interna e graxa seca no anel de foco, e confirme que o anel de abertura clica de forma limpa.",
+  "preco": {
+   "usd": [
+    130,
+    210
+   ],
+   "ref": "KEH (16/12/2026): Excellent US$ 193 (US$ 206 com tampas) e Bargain US$ 137; exemplares em estado Ugly custam de US$ 42 a US$ 60 e ficaram fora da faixa.",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 42,
+     "max": 206,
+     "fonte": "KEH",
+     "url": "https://www.keh.com/shop/50-f1-8-ser-e-ais-52-lens.html",
+     "data": "2026-12-16",
+     "obs": "Excellent US$ 193 (US$ 206 com tampas); Bargain US$ 137 (US$ 104 com anel do filtro danificado); Ugly US$ 60 (US$ 42 com dano)."
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Nikon Imaging (história das Nikkor): No. 60, linha Series E",
+    "u": "https://imaging.nikon.com/history/story/0060/index.htm"
+   },
+   {
+    "t": "Ken Rockwell: Nikon 50mm f/1.8 Series E",
+    "u": "https://www.kenrockwell.com/nikon/50f18E.htm"
+   },
+   {
+    "t": "KEH: Nikon 50mm f/1.8 Series E Ai-S (usadas)",
+    "u": "https://www.keh.com/shop/50-f1-8-ser-e-ais-52-lens.html"
+   }
+  ],
+  "confianca": "media",
+  "wiki": null,
+  "kit_com": []
+ },
+ {
+  "id": "nikkor-ai-s-85-f14",
+  "nome": "Ai-S Nikkor 85mm f/1.4S",
+  "marca": "Nikon",
+  "encaixe": "Nikon F",
+  "tipo": "fixa",
+  "focal_min": 85,
+  "focal_max": 85,
+  "ab_max": 1.4,
+  "ab_max_tele": 1.4,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1981,
+  "ano_fim": null,
+  "peso_g": 620,
+  "filtro_mm": 72,
+  "dist_min_foco_m": 0.85,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": "7 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "casamento",
+   "baixa-luz"
+  ],
+  "resumo": "85 mm f/1.4 manual lançado em setembro de 1981; segundo a história da Nikon, só existiu a versão Ai-S dessa lente manual, e a sucessora AF (AF Nikkor 85mm f/1.4D IF) chegou em dezembro de 1995. Tem sete elementos em cinco grupos, 9 lâminas, rosca de 72 mm e cerca de 620 g. Ken Rockwell relata que a produção terminou em dezembro de 2005.",
+  "pontos_fortes": [
+   "f/1,4 em 85 mm, com diafragma de 9 lâminas",
+   "Construção mecânica, com anel de abertura próprio",
+   "Encaixe Nikon F: serve em câmeras de filme Nikon e, com adaptador, em mirrorless"
+  ],
+  "pontos_fracos": [
+   "Foco totalmente manual e distância mínima de 85 cm",
+   "Pesada para uma 85 mm manual (cerca de 620 g), com filtro de 72 mm"
+  ],
+  "dica_usada": "Procure fungo, névoa e óleo nas lâminas do diafragma, folga no anel de foco e verifique se o anel de abertura clica com firmeza. Compare com os preços de unidades gastas: a Adorama listava exemplares Well Used por US$ 325 e Heavy Use por US$ 226.",
+  "preco": {
+   "usd": [
+    330,
+    550
+   ],
+   "ref": "Adorama (16/12/2026): US$ 325 (Well Used) e US$ 226 (Heavy Use); Ken Rockwell cita de US$ 375 a US$ 550 para usadas (típico US$ 450, em 2024).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 226,
+     "max": 325,
+     "fonte": "Adorama (usadas)",
+     "url": "https://www.adorama.com/used-nikon-85mm-f-14-nikkor-ai-s-telephoto-manual-focus-lens/p/nkl8514",
+     "data": "2026-12-16",
+     "obs": "Well Used US$ 325; Heavy Use US$ 226."
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Nikon Imaging (história das Nikkor): No. 89, Ai-S Nikkor 85mm f/1.4S",
+    "u": "https://imaging.nikon.com/history/story/0089/index.htm"
+   },
+   {
+    "t": "Ken Rockwell: Nikon 85mm f/1.4",
+    "u": "https://kenrockwell.com/nikon/85mm-f14.htm"
+   },
+   {
+    "t": "Photography Life: Nikon NIKKOR 85mm f/1.4",
+    "u": "https://photographylife.com/lenses/nikon-nikkor-85mm-f1-4"
+   },
+   {
+    "t": "CineLensWiki: Nikon Nikkor Ai-S 85mm f/1.4",
+    "u": "https://www.cinelenswiki.com/lens:nikonnikkorai-s85mmf_1.4"
+   },
+   {
+    "t": "Adorama: Nikon 85mm f/1.4 Nikkor Ai-S (usada)",
+    "u": "https://www.adorama.com/used-nikon-85mm-f-14-nikkor-ai-s-telephoto-manual-focus-lens/p/nkl8514"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": null,
+  "kit_com": [],
+  "substituida_por": "AF Nikkor 85mm f/1.4D IF"
+ },
+ {
+  "id": "nikkor-ai-s-105-f25",
+  "nome": "Ai-S Nikkor 105mm f/2.5S",
+  "marca": "Nikon",
+  "encaixe": "Nikon F",
+  "tipo": "fixa",
+  "focal_min": 105,
+  "focal_max": 105,
+  "ab_max": 2.5,
+  "ab_max_tele": 2.5,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1981,
+  "ano_fim": null,
+  "peso_g": 435,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 1.0,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": "5 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "rua",
+   "documental"
+  ],
+  "resumo": "Tele curto de 105 mm f/2.5 manual, cujo projeto óptico remonta a 1971 segundo a Nikon; a versão Ai-S é de 1981 e recebeu o tratamento multicamada NSIC. Tem cinco elementos em quatro grupos, 7 lâminas, rosca de 52 mm, foco mínimo de 1 m e cerca de 435 g.",
+  "pontos_fortes": [
+   "Compacta para um 105 mm: cerca de 435 g e filtro de 52 mm",
+   "Projeto óptico simples, de cinco elementos",
+   "Rosca de 52 mm, a mesma de outras Nikkor manuais da época"
+  ],
+  "pontos_fracos": [
+   "Foco totalmente manual, com mínimo de 1 m",
+   "Sem eletrônica: não informa abertura nem distância à câmera"
+  ],
+  "dica_usada": "Procure fungo, névoa interna e graxa dura no foco (o giro deve ser uniforme). Confirme que o anel de abertura clica com firmeza e que o diafragma fecha por inteiro. A Adorama listava exemplares Well Used por cerca de US$ 136.",
+  "preco": {
+   "usd": [
+    110,
+    250
+   ],
+   "ref": "Adorama (16/12/2026): US$ 136 (Well Used); Ken Rockwell cita de US$ 50 a US$ 250 para usadas.",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 136,
+     "max": 136,
+     "fonte": "Adorama (usadas)",
+     "url": "https://www.adorama.com/used-nikon-105mm-f-25-ais-telephoto-nikkor-manual-focus-lens/p/nkl10525s",
+     "data": "2026-12-16",
+     "obs": "Exemplar Well Used (bem usado)."
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "lens-db: Nikon Ai-S Nikkor 105mm f/2.5 (1981)",
+    "u": "https://lens-db.com/nikon-ai-s-nikkor-105mm-f25-1981"
+   },
+   {
+    "t": "Photography Life: Nikon Nikkor 105mm f/2.5",
+    "u": "https://photographylife.com/lenses/nikon-nikkor-105mm-f2-5"
+   },
+   {
+    "t": "Ken Rockwell: Nikon 105mm f/2.5",
+    "u": "https://kenrockwell.com/nikon/105f25.htm"
+   },
+   {
+    "t": "Nikon Imaging (história das Nikkor): No. 5, 105mm f/2.5",
+    "u": "https://imaging.nikon.com/imaging/information/story/0005/"
+   },
+   {
+    "t": "Adorama: Nikon 105mm f/2.5 Ai-S (usada)",
+    "u": "https://www.adorama.com/used-nikon-105mm-f-25-ais-telephoto-nikkor-manual-focus-lens/p/nkl10525s"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": null,
+  "kit_com": []
+ },
+ {
+  "id": "nikkor-ai-s-28-f28",
+  "nome": "Ai-S Nikkor 28mm f/2.8S",
+  "marca": "Nikon",
+  "encaixe": "Nikon F",
+  "tipo": "fixa",
+  "focal_min": 28,
+  "focal_max": 28,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1981,
+  "ano_fim": null,
+  "peso_g": 250,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 0.2,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": "8 elementos em 8 grupos",
+  "vedada": null,
+  "uso": [
+   "rua",
+   "paisagem",
+   "documental",
+   "viagem"
+  ],
+  "resumo": "Grande-angular de 28 mm f/2.8 manual, versão Ai-S de 1981, com sistema de correção para curtas distâncias. Tem oito elementos em oito grupos, 7 lâminas, rosca de 52 mm e cerca de 250 g. Foca a partir de 20 cm e, segundo a Nikon, apresenta distorção em barril de cerca de 1%.",
+  "pontos_fortes": [
+   "Compacta e leve: cerca de 250 g e filtro de 52 mm",
+   "Foco mínimo de 20 cm, que permite aproximações",
+   "Distorção em barril de cerca de 1%, segundo a Nikon"
+  ],
+  "pontos_fracos": [
+   "Foco e abertura totalmente manuais, sem eletrônica"
+  ],
+  "dica_usada": "Procure fungo e névoa interna, óleo nas lâminas do diafragma e folga no anel de foco, que deve girar de modo uniforme até os 20 cm de distância mínima.",
+  "preco": {
+   "usd": [
+    160,
+    280
+   ],
+   "ref": "KEH (16/12/2026): a lente aparece a partir de US$ 176; o teto da faixa é estimativa editorial, sem anúncio visto.",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 176,
+     "max": 176,
+     "fonte": "KEH",
+     "url": "https://www.keh.com/shop/nikon-nikkor-28mm-f-2-8-ai-s-wide-angle-lens.html",
+     "data": "2026-12-16",
+     "obs": "Preço a partir de, exibido pela loja."
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Nikon Imaging (história das Nikkor): No. 57, Ai-S Nikkor 28mm f/2.8S",
+    "u": "https://imaging.nikon.com/history/story/0057/index.htm"
+   },
+   {
+    "t": "Photography Life: Nikon Nikkor 28mm f/2.8 Ai-S",
+    "u": "https://photographylife.com/lenses/nikon-nikkor-28mm-f2-8-ai-s"
+   },
+   {
+    "t": "Ken Rockwell: Nikon 28mm f/2.8 Ai-S",
+    "u": "https://kenrockwell.com/nikon/28f28ais.htm"
+   },
+   {
+    "t": "Imaging Resource: especificações do Ai-S Nikkor 28mm f/2.8",
+    "u": "https://imaging-resource.com/lenses/nikon/28mm-f2.8-ais-nikkor/specifications"
+   },
+   {
+    "t": "KEH: Nikon Nikkor 28mm f/2.8 Ai-S (usadas)",
+    "u": "https://www.keh.com/shop/nikon-nikkor-28mm-f-2-8-ai-s-wide-angle-lens.html"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": null,
+  "kit_com": []
+ },
+ {
+  "id": "af-zoom-nikkor-80-200-f28d-ed",
+  "nome": "AF Zoom-Nikkor 80-200mm f/2.8D ED (dois anéis)",
+  "marca": "Nikon",
+  "encaixe": "Nikon F",
+  "tipo": "zoom",
+  "focal_min": 80,
+  "focal_max": 200,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1997,
+  "ano_fim": null,
+  "peso_g": 1300,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 1.5,
+  "foco": "motor no corpo",
+  "motor": "parafuso de foco do corpo (AF-D, sem motor na lente)",
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": "16 elementos em 11 grupos",
+  "vedada": null,
+  "uso": [
+   "esporte",
+   "casamento",
+   "vida-selvagem",
+   "retrato"
+  ],
+  "resumo": "Zoom tele f/2.8 constante de dois anéis (zoom e foco separados), de 1997, que substituiu a versão de puxa-e-empurra de 1992 e antecedeu o AF-S de 1998. Tem 16 elementos em 11 grupos, 9 lâminas, rosca de 77 mm e cerca de 1,3 kg. O foco automático depende do motor no corpo; Ken Rockwell indica produção até 2020.",
+  "pontos_fortes": [
+   "Abertura constante f/2,8 em toda a faixa de 80 a 200 mm",
+   "Anéis de zoom e de foco separados, ao contrário da versão de puxa-e-empurra",
+   "Preço de usada bem abaixo do dos 70-200 f/2.8 com VR"
+  ],
+  "pontos_fracos": [
+   "Sem estabilização de imagem e sem motor na lente: o foco automático depende do corpo",
+   "Pesada: cerca de 1,3 kg e filtro de 77 mm"
+  ],
+  "dica_usada": "Confirme que a câmera tem motor de foco no corpo (D90 e D7000, por exemplo); em corpos de entrada o foco é só manual. Confira folga no anel de zoom e no colar de tripé, fungo e poeira interna. Não confunda com a versão puxa-e-empurra de 1992 nem com o 80-200 f/2.8D AF-S, que tem motor na lente.",
+  "preco": {
+   "usd": [
+    350,
+    500
+   ],
+   "ref": "Ken Rockwell (2020-21) cita cerca de US$ 350 a US$ 450 para usadas; nenhum anúncio visto agora, então a faixa é estimativa editorial.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Nikon USA: AF Zoom-Nikkor 80-200mm f/2.8D ED (página do produto)",
+    "u": "https://www.nikonusa.com/p/af-zoom-nikkor-80-200mm-f28d-ed/1986/overview"
+   },
+   {
+    "t": "Ken Rockwell: Nikon 80-200mm f/2.8 AF",
+    "u": "https://kenrockwell.com/nikon/80-200mm-f28-af.htm"
+   },
+   {
+    "t": "Ken Rockwell: histórico dos Nikon 80-200 e 70-200 f/2.8",
+    "u": "https://kenrockwell.com/nikon/80-200mm-history.htm"
+   },
+   {
+    "t": "Photography Life: Nikon AF Nikkor 80-200mm f/2.8D ED",
+    "u": "https://photographylife.com/lenses/nikon-af-nikkor-80-200mm-f2-8d-ed"
+   },
+   {
+    "t": "Wikipédia: Nikon F 80-200mm lens",
+    "u": "https://en.wikipedia.org/wiki/Nikon_F_80-200mm_lens"
+   }
+  ],
+  "confianca": "alta",
+  "wiki": null,
+  "kit_com": []
  }
 ]
