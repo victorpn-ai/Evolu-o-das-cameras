@@ -1047,5 +1047,335 @@
       }
     ],
     "confianca": "alta"
+  },
+  {
+    "id": "olympus-mzuiko-45-f18",
+    "nome": "Olympus M.Zuiko Digital 45mm f/1.8",
+    "marca": "Olympus",
+    "encaixe": "Micro Four Thirds",
+    "tipo": "fixa",
+    "focal_min": 45,
+    "focal_max": 45,
+    "ab_max": 1.8,
+    "ab_max_tele": 1.8,
+    "ab_min": 22,
+    "cobertura": "Micro 4/3",
+    "ano": 2011,
+    "ano_fim": null,
+    "peso_g": 116,
+    "filtro_mm": 37,
+    "dist_min_foco_m": 0.5,
+    "foco": "motor na lente",
+    "motor": "MSC (Movie & Still Compatible)",
+    "estabilizacao": null,
+    "lamelas": 7,
+    "construcao": "9 elementos em 8 grupos (2 E-HR)",
+    "vedada": null,
+    "uso": [
+      "retrato",
+      "baixa-luz",
+      "rua",
+      "casamento"
+    ],
+    "resumo": "Tele curto de 45 mm f/1.8 para Micro 4/3, equivalente a cerca de 90 mm em formato 35 mm. Lançada em 2011, pesa 116 g, usa filtros de 37 mm e tem diafragma de 7 lâminas. O foco automático é feito por motor MSC e a distância mínima é de 0,5 m. Serve para retratos e fotos em pouca luz.",
+    "pontos_fortes": [
+      "Leve (116 g) e compacta, com rosca de 37 mm",
+      "f/1,8 em 90 mm equivalentes dá fundo desfocado e boa captação de luz",
+      "Diafragma de 7 lâminas",
+      "Foco automático por motor MSC, pensado para foto e vídeo"
+    ],
+    "pontos_fracos": [
+      "Sem estabilização na lente (depende do sensor do corpo)",
+      "Distância mínima de foco de 0,5 m",
+      "Em profundidade de campo, o f/1,8 equivale a cerca de f/3,6 no formato 35 mm"
+    ],
+    "dica_usada": "Teste o foco automático em distâncias curta e longa (deve acertar sem 'caçar') e o anel de foco manual. Contra uma luz forte, procure poeira, fungo e riscos na lente frontal e confira se a rosca de 37 mm não está amassada.",
+    "preco": {
+      "usd": [
+        175,
+        245
+      ],
+      "ref": "MPB (EUA): 32 unidades de US$ 125 a 244; Good US$ 179, Excellent US$ 209, Like new US$ 244. Map Camera (Japão) lista um exemplar usado a ¥ 18.100.",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 125,
+          "max": 244,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/olympus-m-zuiko-digital-ed-45mm-f-1-8",
+          "data": "2026-12-16",
+          "obs": "32 unidades; Good US$ 179, Excellent US$ 209, Like new US$ 244"
+        },
+        {
+          "m": "jp",
+          "min": 18100,
+          "max": 18100,
+          "fonte": "Map Camera",
+          "url": "https://www.mapcamera.com/item/3717031110406",
+          "data": "2026-12-16",
+          "obs": "um exemplar usado prateado, descrito com riscos no tubo"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Wikipédia: Olympus M.Zuiko Digital 45mm f/1.8",
+        "u": "https://en.wikipedia.org/wiki/Olympus_M.Zuiko_Digital_45mm_f/1.8"
+      },
+      {
+        "t": "Imaging Resource: Olympus M.Zuiko Digital ED 45mm f/1.8",
+        "u": "https://imaging-resource.com/lenses/olympus/45mm-f1.8-ed-m.zuiko-digital/specifications"
+      },
+      {
+        "t": "OM System: M.Zuiko 45mm f/1.8",
+        "u": "https://explore.omsystem.com/us/en/m-zuiko-45mm-f1-8"
+      },
+      {
+        "t": "MPB: Olympus M.Zuiko 45mm f/1.8 usada",
+        "u": "https://www.mpb.com/en-us/product/olympus-m-zuiko-digital-ed-45mm-f-1-8"
+      },
+      {
+        "t": "Map Camera: M.Zuiko Digital 45mm F1.8 usada",
+        "u": "https://www.mapcamera.com/item/3717031110406"
+      }
+    ],
+    "confianca": "alta",
+    "wiki": "Olympus M.Zuiko Digital 45mm f/1.8"
+  },
+  {
+    "id": "olympus-mzuiko-17-f18",
+    "nome": "Olympus M.Zuiko Digital 17mm f/1.8",
+    "marca": "Olympus",
+    "encaixe": "Micro Four Thirds",
+    "tipo": "fixa",
+    "focal_min": 17,
+    "focal_max": 17,
+    "ab_max": 1.8,
+    "ab_max_tele": 1.8,
+    "ab_min": 22,
+    "cobertura": "Micro 4/3",
+    "ano": 2012,
+    "ano_fim": null,
+    "peso_g": 120,
+    "filtro_mm": 46,
+    "dist_min_foco_m": 0.25,
+    "foco": "motor na lente",
+    "motor": "MSC (Movie & Still Compatible)",
+    "estabilizacao": null,
+    "lamelas": 7,
+    "construcao": "9 elementos em 6 grupos (3 asféricos)",
+    "vedada": null,
+    "uso": [
+      "rua",
+      "viagem",
+      "documental",
+      "baixa-luz"
+    ],
+    "resumo": "Grande-angular de 17 mm f/1.8 para Micro 4/3, equivalente a cerca de 34 mm em formato 35 mm. Lançada em 2012, pesa 120 g, usa filtros de 46 mm e tem diafragma de 7 lâminas. Foca a partir de 25 cm e o anel de foco tem embreagem para alternar para o foco manual. Serve para rua e viagem.",
+    "pontos_fortes": [
+      "Leve (120 g) e compacta",
+      "f/1,8 em 34 mm equivalentes, útil para rua e pouca luz",
+      "Foca a partir de 25 cm",
+      "Anel de foco com embreagem para alternar para o foco manual"
+    ],
+    "pontos_fracos": [
+      "Sem estabilização na lente (depende do sensor do corpo)",
+      "Foi substituída pela versão II da OM System",
+      "Em profundidade de campo, o f/1,8 equivale a cerca de f/3,6 no formato 35 mm"
+    ],
+    "dica_usada": "Teste a embreagem do anel de foco: ela deve alternar com firmeza entre foco automático e manual. Teste o foco automático em distâncias curta e longa e procure poeira, fungo e riscos contra uma luz forte. Há uma versão II mais nova; confirme no anúncio qual é a oferecida.",
+    "preco": {
+      "usd": [
+        285,
+        390
+      ],
+      "ref": "MPB (EUA): 13 unidades de US$ 284 a 389",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 284,
+          "max": 389,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/olympus-m-zuiko-digital-17mm-f-1-8",
+          "data": "2026-12-11",
+          "obs": "13 unidades"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Imaging Resource: Olympus M.Zuiko Digital 17mm f/1.8",
+        "u": "https://imaging-resource.com/lenses/olympus/17mm-f1.8-m.zuiko-digital/specifications/"
+      },
+      {
+        "t": "Photography Blog: Olympus M.Zuiko Digital 17mm f/1.8 (especificações)",
+        "u": "https://www.photographyblog.com/reviews/olympus_m_zuiko_digital_17mm_f_18_review/specifications"
+      },
+      {
+        "t": "MPB: Olympus M.Zuiko 17mm f/1.8 usada",
+        "u": "https://www.mpb.com/en-us/product/olympus-m-zuiko-digital-17mm-f-1-8"
+      }
+    ],
+    "confianca": "alta",
+    "wiki": "Olympus M.Zuiko Digital 17mm f/1.8",
+    "substituida_por": "OM System M.Zuiko Digital 17mm f/1.8 II"
+  },
+  {
+    "id": "olympus-mzuiko-12-40-f28-pro",
+    "nome": "Olympus M.Zuiko Digital ED 12-40mm f/2.8 PRO",
+    "marca": "Olympus",
+    "encaixe": "Micro Four Thirds",
+    "tipo": "zoom",
+    "focal_min": 12,
+    "focal_max": 40,
+    "ab_max": 2.8,
+    "ab_max_tele": 2.8,
+    "ab_min": 22,
+    "cobertura": "Micro 4/3",
+    "ano": 2013,
+    "ano_fim": null,
+    "peso_g": 382,
+    "filtro_mm": 62,
+    "dist_min_foco_m": 0.2,
+    "foco": "motor na lente",
+    "motor": "MSC (motor linear)",
+    "estabilizacao": null,
+    "lamelas": 7,
+    "construcao": "14 elementos em 9 grupos",
+    "vedada": true,
+    "uso": [
+      "viagem",
+      "casamento",
+      "documental",
+      "video",
+      "uso-geral"
+    ],
+    "resumo": "Zoom padrão f/2.8 constante para Micro 4/3, equivalente a 24-80 mm em formato 35 mm. Lançado em 2013 na linha PRO da Olympus, pesa 382 g, usa filtros de 62 mm e tem vedação contra respingos, poeira e baixas temperaturas. O foco automático usa motor MSC e o anel de foco tem embreagem para o foco manual.",
+    "pontos_fortes": [
+      "f/2,8 constante em todo o zoom, com 382 g",
+      "Vedado contra respingos, poeira e baixas temperaturas",
+      "Foca a partir de 20 cm",
+      "Anel de foco com embreagem para alternar para o foco manual"
+    ],
+    "pontos_fracos": [
+      "Sem estabilização na lente (depende do sensor do corpo)",
+      "Alcance tele curto: 40 mm equivale a 80 mm",
+      "Foi sucedido pelo 12-40mm f/2.8 PRO II"
+    ],
+    "dica_usada": "Gire o zoom e o anel de foco em toda a faixa: não deve haver folga lateral, travas ou ruído. Teste a embreagem do anel de foco e o foco automático. Como a lente é vedada, sinal de umidade ou fungo interno é motivo para desistir. Confirme no anúncio se é o modelo original ou o PRO II.",
+    "preco": {
+      "usd": [
+        470,
+        575
+      ],
+      "ref": "MPB (EUA): 37 unidades de US$ 434 a 584; Good US$ 469, Excellent US$ 574",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 434,
+          "max": 584,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/used-equipment/used-photo-and-video/used-lenses/used-olympus-lenses/olympus-m-zuiko-ed-12-40mm-f-2-8-pro/",
+          "data": "2026-12-16",
+          "obs": "37 unidades; Good US$ 469, Excellent US$ 574"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Imaging Resource: Olympus M.Zuiko Digital ED 12-40mm f/2.8 PRO",
+        "u": "https://imaging-resource.com/lenses/olympus/12-40mm-f2.8-pro-m.zuiko-digital-ed/specifications"
+      },
+      {
+        "t": "Photography Blog: Olympus M.Zuiko Digital ED 12-40mm f/2.8 PRO (especificações)",
+        "u": "https://www.photographyblog.com/reviews/olympus_m_zuiko_digital_12_40mm_f_28_pro_review/specifications"
+      },
+      {
+        "t": "MPB: Olympus M.Zuiko ED 12-40mm f/2.8 PRO usada",
+        "u": "https://www.mpb.com/en-us/used-equipment/used-photo-and-video/used-lenses/used-olympus-lenses/olympus-m-zuiko-ed-12-40mm-f-2-8-pro/"
+      }
+    ],
+    "confianca": "alta",
+    "substituida_por": "Olympus M.Zuiko Digital ED 12-40mm f/2.8 PRO II"
+  },
+  {
+    "id": "panasonic-lumix-g-20-f17-ii",
+    "nome": "Panasonic Lumix G 20mm F1.7 II ASPH (H-H020A)",
+    "marca": "Panasonic",
+    "encaixe": "Micro Four Thirds",
+    "tipo": "fixa",
+    "focal_min": 20,
+    "focal_max": 20,
+    "ab_max": 1.7,
+    "ab_max_tele": 1.7,
+    "ab_min": 16,
+    "cobertura": "Micro 4/3",
+    "ano": 2013,
+    "ano_fim": null,
+    "peso_g": 87,
+    "filtro_mm": 46,
+    "dist_min_foco_m": 0.2,
+    "foco": "motor na lente",
+    "motor": null,
+    "estabilizacao": null,
+    "lamelas": 7,
+    "construcao": "7 elementos em 5 grupos (2 asféricos)",
+    "vedada": null,
+    "uso": [
+      "rua",
+      "baixa-luz",
+      "viagem",
+      "documental"
+    ],
+    "resumo": "Normal compacta de 20 mm f/1.7 para Micro 4/3, equivalente a 40 mm em formato 35 mm. Esta é a versão II (H-H020A), com 7 elementos em 5 grupos, 7 lâminas, rosca de 46 mm e 87 g. Foca a partir de 20 cm e usa foco automático por contraste. Serve como lente de rua e viagem.",
+    "pontos_fortes": [
+      "Muito leve (87 g) e compacta",
+      "f/1,7 em 40 mm equivalentes, útil em pouca luz",
+      "Foca a partir de 20 cm",
+      "Diafragma de 7 lâminas"
+    ],
+    "pontos_fracos": [
+      "Sem estabilização na lente (depende do sensor do corpo)",
+      "Em profundidade de campo, o f/1,7 equivale a cerca de f/3,4 no formato 35 mm"
+    ],
+    "dica_usada": "Teste o foco automático em pouca luz e em distâncias curtas e o anel de foco manual. Confirme no anúncio que é a versão II (H-H020A), pois existe uma versão anterior da mesma lente. Contra a luz, procure poeira, fungo e riscos na lente frontal.",
+    "preco": {
+      "usd": [
+        315,
+        380
+      ],
+      "ref": "MPB (EUA): 15 unidades de US$ 214 a 379; Good US$ 314, Excellent US$ 349, Like new US$ 379",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 214,
+          "max": 379,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/panasonic-lumix-g-20mm-f-1-7-asph-ii",
+          "data": "2026-12-09",
+          "obs": "15 unidades; Good US$ 314, Excellent US$ 349, Like new US$ 379"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Panasonic Índia: Lumix G 20mm F1.7 II ASPH (H-H020A), especificações",
+        "u": "https://panasonic.com/in/consumer/cameras-camcorders/lenses/h-h020a.specs.html"
+      },
+      {
+        "t": "Imaging Resource: Panasonic Lumix G 20mm f/1.7 II ASPH",
+        "u": "https://imaging-resource.com/lenses/panasonic/20mm-f1.7-ii-asph-lumix-g/specifications/"
+      },
+      {
+        "t": "MPB: Panasonic Lumix G 20mm f/1.7 II ASPH usada",
+        "u": "https://www.mpb.com/en-us/product/panasonic-lumix-g-20mm-f-1-7-asph-ii"
+      }
+    ],
+    "confianca": "media",
+    "substitui": "Panasonic Lumix G 20mm F1.7 ASPH (versão I)"
   }
 ]
