@@ -1645,5 +1645,577 @@
     ],
     "confianca": "media",
     "wiki": "Canon EF-S 17–55mm lens"
+  },
+  {
+    "id": "efs-60-f28-macro-usm",
+    "nome": "Canon EF-S 60mm f/2.8 Macro USM",
+    "marca": "Canon",
+    "encaixe": "Canon EF-S",
+    "tipo": "fixa",
+    "focal_min": 60,
+    "focal_max": 60,
+    "ab_max": 2.8,
+    "ab_max_tele": 2.8,
+    "ab_min": 32,
+    "cobertura": "APS-C",
+    "ano": 2005,
+    "ano_fim": null,
+    "peso_g": 335,
+    "filtro_mm": 52,
+    "dist_min_foco_m": 0.2,
+    "foco": "motor na lente",
+    "motor": "USM",
+    "estabilizacao": null,
+    "lamelas": 7,
+    "construcao": "12 elementos em 8 grupos",
+    "vedada": null,
+    "uso": [
+      "macro",
+      "retrato",
+      "produto"
+    ],
+    "resumo": "Primeira macro e primeira lente fixa EF-S da Canon, lançada em 2005: 60 mm f/2,8 com ampliação 1:1, foco USM, 335 g e filtros de 52 mm. A lente frontal não gira nem se projeta ao focar (Wikipedia). Só funciona em câmeras APS-C (equivale a cerca de 96 mm em full frame) e, segundo a Wikipedia, saiu de linha em 2021.",
+    "pontos_fortes": [
+      "Macro 1:1 com foco mínimo de 0,20 m",
+      "A lente frontal não gira nem se projeta ao focar (Wikipedia)",
+      "Leve (335 g), com filtro pequeno de 52 mm"
+    ],
+    "pontos_fracos": [
+      "Só monta em câmeras EF-S (APS-C): não serve em full frame",
+      "Sem estabilizador de imagem"
+    ],
+    "dica_usada": "Não encontrei, nas fontes consultadas, um defeito crônico específico deste modelo. Teste o foco USM em todo o curso, inclusive na faixa macro, e procure poeira ou fungo no interior com a lente contra a luz.",
+    "preco": {
+      "usd": [
+        240,
+        340
+      ],
+      "ref": "Estimativa editorial para usada em bom estado; nenhum anúncio desta lente foi visto nesta pesquisa (confira em KEH, MPB, Mercado Livre ou em lojas do Japão).",
+      "data": "2026-12",
+      "vistos": []
+    },
+    "fontes": [
+      {
+        "t": "Canon Museum: EF-S 60mm f/2.8 Macro USM",
+        "u": "https://global.canon/en/c-museum/product/ef386.html"
+      },
+      {
+        "t": "Canon Europe: especificações do EF-S 60mm f/2.8 Macro USM",
+        "u": "https://www.canon-europe.com/lenses/ef-s-60mm-f-2-8-macro-usm-lens/specification.html"
+      },
+      {
+        "t": "Wikipedia: Canon EF-S 60mm f/2.8 Macro USM lens",
+        "u": "https://en.wikipedia.org/wiki/Canon_EF-S_60mm_f/2.8_Macro_USM_lens"
+      }
+    ],
+    "confianca": "media",
+    "especial": "macro",
+    "wiki": "Canon EF-S 60mm f/2.8 Macro USM lens"
+  },
+  {
+    "id": "efs-24-f28-stm",
+    "nome": "Canon EF-S 24mm f/2.8 STM",
+    "marca": "Canon",
+    "encaixe": "Canon EF-S",
+    "tipo": "fixa",
+    "focal_min": 24,
+    "focal_max": 24,
+    "ab_max": 2.8,
+    "ab_max_tele": 2.8,
+    "ab_min": 22,
+    "cobertura": "APS-C",
+    "ano": 2014,
+    "ano_fim": null,
+    "peso_g": 125,
+    "filtro_mm": 52,
+    "dist_min_foco_m": 0.16,
+    "foco": "motor na lente",
+    "motor": "STM",
+    "estabilizacao": null,
+    "lamelas": 7,
+    "construcao": "6 elementos em 5 grupos",
+    "vedada": null,
+    "uso": [
+      "rua",
+      "viagem",
+      "uso-geral"
+    ],
+    "resumo": "Pancake EF-S lançada em 2014, com apenas 125 g, f/2,8, foco STM e filtros de 52 mm. Equivale a cerca de 38 mm em full frame e só monta em câmeras APS-C (não monta em full frame nem em APS-H), segundo a Wikipedia. Pequena, discreta e barata, combina com corpos compactos.",
+    "pontos_fortes": [
+      "Muito leve e fina (125 g)",
+      "Foco STM",
+      "Foco mínimo de 0,16 m (0,27x)"
+    ],
+    "pontos_fracos": [
+      "Só monta em câmeras EF-S (APS-C)",
+      "Sem estabilizador de imagem"
+    ],
+    "dica_usada": "Não encontrei, nas fontes consultadas, um defeito crônico específico deste modelo. Confira o foco automático e o anel de foco, e procure poeira ou riscos na lente frontal (a lente é tão fina que o elemento frontal fica exposto).",
+    "preco": {
+      "usd": [
+        90,
+        140
+      ],
+      "ref": "Estimativa editorial para usada em bom estado; nenhum anúncio desta lente foi visto nesta pesquisa (confira em KEH, MPB, Mercado Livre ou em lojas do Japão).",
+      "data": "2026-12",
+      "vistos": []
+    },
+    "fontes": [
+      {
+        "t": "Canon Museum: EF-S 24mm f/2.8 STM",
+        "u": "https://global.canon/en/c-museum/product/ef434.html"
+      },
+      {
+        "t": "Canon Europe: especificações do EF-S 24mm f/2.8 STM",
+        "u": "https://canon-europe.com/lenses/ef-s-24mm-f-2-8-stm-lens/specification.html"
+      },
+      {
+        "t": "Wikipedia: Canon EF 24mm lens (inclui o EF-S 24mm f/2.8 STM)",
+        "u": "https://en.wikipedia.org/wiki/Canon_EF_24mm_lens"
+      }
+    ],
+    "confianca": "media",
+    "especial": "panqueca",
+    "wiki": "Canon EF 24mm lens"
+  },
+  {
+    "id": "rf-50-f18-stm",
+    "nome": "Canon RF 50mm f/1.8 STM",
+    "marca": "Canon",
+    "encaixe": "Canon RF",
+    "tipo": "fixa",
+    "focal_min": 50,
+    "focal_max": 50,
+    "ab_max": 1.8,
+    "ab_max_tele": 1.8,
+    "ab_min": 22,
+    "cobertura": "full frame",
+    "ano": 2020,
+    "ano_fim": null,
+    "peso_g": 160,
+    "filtro_mm": 43,
+    "dist_min_foco_m": 0.3,
+    "foco": "motor na lente",
+    "motor": "STM",
+    "estabilizacao": null,
+    "lamelas": 7,
+    "construcao": "6 elementos em 5 grupos",
+    "vedada": null,
+    "uso": [
+      "retrato",
+      "rua",
+      "baixa-luz",
+      "uso-geral"
+    ],
+    "resumo": "A 'nifty fifty' do sistema RF, lançada em dezembro de 2020: 160 g, foco STM e filtros de apenas 43 mm. Tem f/1,8, 7 lâminas e foco mínimo de 0,30 m (0,25x). Sem estabilizador, é uma das portas de entrada mais baratas para uma lente f/1,8 nas câmeras RF.",
+    "pontos_fortes": [
+      "Muito leve (160 g) e compacta",
+      "Foco STM",
+      "Foco mínimo de 0,30 m (0,25x)"
+    ],
+    "pontos_fracos": [
+      "Sem estabilizador de imagem (conta com o da câmera, nos corpos que o têm)"
+    ],
+    "dica_usada": "Lente recente (2020): não há, nas fontes consultadas, defeito crônico documentado. Prefira exemplares com garantia ou nota fiscal, e confira o foco automático e o anel de controle.",
+    "preco": {
+      "usd": [
+        110,
+        160
+      ],
+      "ref": "Estimativa editorial para usada em bom estado; nenhum anúncio desta lente foi visto nesta pesquisa (confira em KEH, MPB, Mercado Livre ou em lojas do Japão).",
+      "data": "2026-12",
+      "vistos": []
+    },
+    "fontes": [
+      {
+        "t": "Canon Museum: RF 50mm f/1.8 STM",
+        "u": "https://global.canon/en/c-museum/product/rf498.html"
+      },
+      {
+        "t": "Canon Reino Unido: especificações do RF 50mm f/1.8 STM",
+        "u": "https://www.canon.co.uk/lenses/rf-50mm-f1-8-stm/specifications/index.html"
+      }
+    ],
+    "confianca": "media"
+  },
+  {
+    "id": "rf-35-f18-macro-is-stm",
+    "nome": "Canon RF 35mm f/1.8 Macro IS STM",
+    "marca": "Canon",
+    "encaixe": "Canon RF",
+    "tipo": "fixa",
+    "focal_min": 35,
+    "focal_max": 35,
+    "ab_max": 1.8,
+    "ab_max_tele": 1.8,
+    "ab_min": 22,
+    "cobertura": "full frame",
+    "ano": 2018,
+    "ano_fim": null,
+    "peso_g": 305,
+    "filtro_mm": 52,
+    "dist_min_foco_m": 0.17,
+    "foco": "motor na lente",
+    "motor": "STM",
+    "estabilizacao": "IS óptico, 5 stops (CIPA, na EOS R)",
+    "lamelas": 9,
+    "construcao": "11 elementos em 9 grupos",
+    "vedada": null,
+    "uso": [
+      "rua",
+      "viagem",
+      "macro",
+      "uso-geral"
+    ],
+    "resumo": "Grande-angular moderada do sistema RF, lançada em 2018, com f/1,8, estabilizador de 5 stops (CIPA, na EOS R) e foco STM. Pesa 305 g, usa filtros de 52 mm, tem 9 lâminas e foca a partir de 0,17 m com ampliação de 0,5x. Boa para rua e uso geral, e também para fotos de aproximação, embora a ampliação máxima fique em meia vida.",
+    "pontos_fortes": [
+      "Foco mínimo de 0,17 m com ampliação de 0,5x",
+      "Estabilizador de 5 stops (CIPA, na EOS R)",
+      "f/1,8 com 9 lâminas, em corpo compacto (305 g)"
+    ],
+    "pontos_fracos": [
+      "Ampliação máxima de 0,5x: não é um macro 1:1"
+    ],
+    "dica_usada": "Lente de 2018: não há, nas fontes consultadas, defeito crônico documentado. Teste o estabilizador, o foco automático e o anel de controle, e procure poeira ou riscos na lente frontal.",
+    "preco": {
+      "usd": [
+        300,
+        420
+      ],
+      "ref": "Estimativa editorial para usada em bom estado; nenhum anúncio desta lente foi visto nesta pesquisa (confira em KEH, MPB, Mercado Livre ou em lojas do Japão).",
+      "data": "2026-12",
+      "vistos": []
+    },
+    "fontes": [
+      {
+        "t": "Canon Museum: RF 35mm f/1.8 Macro IS STM",
+        "u": "https://global.canon/en/c-museum/product/rf473.html"
+      },
+      {
+        "t": "Canon Europe: especificações do RF 35mm f/1.8 Macro IS STM",
+        "u": "https://www.canon-europe.com/lenses/rf-35mm-f-1-8-macro-is-stm-lens/specifications/"
+      }
+    ],
+    "confianca": "media",
+    "especial": "macro"
+  },
+  {
+    "id": "rf-24-105-f4l-is-usm",
+    "nome": "Canon RF 24-105mm f/4L IS USM",
+    "marca": "Canon",
+    "encaixe": "Canon RF",
+    "tipo": "zoom",
+    "focal_min": 24,
+    "focal_max": 105,
+    "ab_max": 4,
+    "ab_max_tele": 4,
+    "ab_min": 22,
+    "cobertura": "full frame",
+    "ano": 2018,
+    "ano_fim": null,
+    "peso_g": 700,
+    "filtro_mm": 77,
+    "dist_min_foco_m": 0.45,
+    "foco": "motor na lente",
+    "motor": "Nano USM",
+    "estabilizacao": "IS óptico, 5 stops (Canon)",
+    "lamelas": 9,
+    "construcao": "18 elementos em 14 grupos",
+    "vedada": true,
+    "uso": [
+      "viagem",
+      "paisagem",
+      "casamento",
+      "uso-geral"
+    ],
+    "resumo": "Zoom padrão f/4L do sistema RF, lançado em 2018, de 24 a 105 mm, com estabilizador de 5 stops, foco Nano USM e construção resistente a poeira e água. Pesa 700 g, usa filtros de 77 mm e foca a partir de 0,45 m (0,24x). É o zoom L de viagem e uso geral das câmeras RF full frame.",
+    "pontos_fortes": [
+      "Estabilizador de 5 stops (Canon)",
+      "Construção resistente a poeira e água (Canon)",
+      "Alcance prático de 24 a 105 mm com f/4 constante"
+    ],
+    "pontos_fracos": [
+      "f/4 é menos luminosa que um zoom f/2,8"
+    ],
+    "dica_usada": "Lente de 2018: não há, nas fontes consultadas, defeito crônico documentado. Teste o estabilizador, o foco e o zoom em todo o curso, e confira se a vedação do encaixe e os anéis estão íntegros.",
+    "preco": {
+      "usd": [
+        700,
+        900
+      ],
+      "ref": "Estimativa editorial para usada em bom estado; nenhum anúncio desta lente foi visto nesta pesquisa (confira em KEH, MPB, Mercado Livre ou em lojas do Japão).",
+      "data": "2026-12",
+      "vistos": []
+    },
+    "fontes": [
+      {
+        "t": "Canon Museum: RF 24-105mm f/4L IS USM",
+        "u": "https://global.canon/en/c-museum/product/rf471.html"
+      },
+      {
+        "t": "Canon Reino Unido: especificações do RF 24-105mm f/4L IS USM",
+        "u": "https://www.canon.co.uk/lenses/canon-rf-24-105mm-f-4l-is-usm-lens/specifications/"
+      },
+      {
+        "t": "PetaPixel Pixelmeter: Canon RF 24-105mm f/4L IS USM",
+        "u": "https://petapixel.com/pixelmeter/canon-rf-24-105mm-f4l-is-usm/"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "rf-70-200-f28l-is-usm",
+    "nome": "Canon RF 70-200mm f/2.8L IS USM",
+    "marca": "Canon",
+    "encaixe": "Canon RF",
+    "tipo": "zoom",
+    "focal_min": 70,
+    "focal_max": 200,
+    "ab_max": 2.8,
+    "ab_max_tele": 2.8,
+    "ab_min": 32,
+    "cobertura": "full frame",
+    "ano": 2019,
+    "ano_fim": null,
+    "peso_g": 1070,
+    "filtro_mm": 77,
+    "dist_min_foco_m": 0.7,
+    "foco": "motor na lente",
+    "motor": "Dual Nano USM",
+    "estabilizacao": "IS óptico, 5 stops (Canon)",
+    "lamelas": 9,
+    "construcao": "17 elementos em 13 grupos",
+    "vedada": true,
+    "uso": [
+      "esporte",
+      "casamento",
+      "retrato",
+      "vida-selvagem"
+    ],
+    "resumo": "Tele zoom f/2,8L do sistema RF, lançado em 2019, com 1.070 g (contra 1.490 g do EF 70-200 f/2.8L IS II), estabilizador de 5 stops, foco por dois Nano USM e vedação contra poeira e umidade. Foca a partir de 0,70 m (0,23x) e usa filtros de 77 mm. Para esportes, casamentos e eventos em câmeras RF.",
+    "pontos_fortes": [
+      "Bem mais leve que a versão EF IS II (1.070 g contra 1.490 g)",
+      "Estabilizador de 5 stops (Canon)",
+      "Vedação contra poeira e umidade (Canon)",
+      "Foco mínimo de 0,70 m, bem menor que o da versão EF (1,2 m)"
+    ],
+    "pontos_fracos": [
+      "Preço alto, mesmo usada",
+      "Só monta em câmeras RF"
+    ],
+    "dica_usada": "Lente de 2019: não há, nas fontes consultadas, defeito crônico documentado. Teste o estabilizador, o foco em todo o curso e a folga do colar de tripé, e confira o estado do parasol e da vedação do encaixe.",
+    "preco": {
+      "usd": [
+        1500,
+        2100
+      ],
+      "ref": "Estimativa editorial para usada em bom estado; nenhum anúncio desta lente foi visto nesta pesquisa (confira em KEH, MPB, Mercado Livre ou em lojas do Japão).",
+      "data": "2026-12",
+      "vistos": []
+    },
+    "fontes": [
+      {
+        "t": "Canon Museum: RF 70-200mm f/2.8L IS USM",
+        "u": "https://global.canon/en/c-museum/product/rf486.html"
+      },
+      {
+        "t": "Canon Europe: especificações do RF 70-200mm f/2.8L IS USM",
+        "u": "https://canon-europe.com/lenses/rf-70-200mm-f2-8l-is-usm-lens/specifications"
+      }
+    ],
+    "confianca": "media"
+  },
+  {
+    "id": "ef-m-22-f2-stm",
+    "nome": "Canon EF-M 22mm f/2 STM",
+    "marca": "Canon",
+    "encaixe": "Canon EF-M",
+    "tipo": "fixa",
+    "focal_min": 22,
+    "focal_max": 22,
+    "ab_max": 2,
+    "ab_max_tele": 2,
+    "ab_min": 22,
+    "cobertura": "APS-C",
+    "ano": 2012,
+    "ano_fim": null,
+    "peso_g": 105,
+    "filtro_mm": 43,
+    "dist_min_foco_m": 0.15,
+    "foco": "motor na lente",
+    "motor": "STM",
+    "estabilizacao": null,
+    "lamelas": 7,
+    "construcao": "7 elementos em 6 grupos",
+    "vedada": null,
+    "uso": [
+      "rua",
+      "viagem",
+      "baixa-luz"
+    ],
+    "resumo": "Pancake do sistema EF-M (câmeras Canon EOS M), lançada em 2012: 22 mm f/2 (cerca de 35 mm em full frame), 105 g, foco STM e filtros de 43 mm. Foca a partir de 0,15 m (0,21x). É luminosa e minúscula, boa para rua e pouca luz; só monta em câmeras da linha EOS M.",
+    "pontos_fortes": [
+      "Luminosa (f/2) e minúscula (105 g)",
+      "Foco STM",
+      "Foco mínimo de 0,15 m"
+    ],
+    "pontos_fracos": [
+      "Só monta em câmeras EOS M (encaixe EF-M)",
+      "Sem estabilizador de imagem"
+    ],
+    "dica_usada": "Não encontrei, nas fontes consultadas, um defeito crônico específico deste modelo. Confira o foco automático, o anel de foco e se a lente frontal tem riscos.",
+    "preco": {
+      "usd": [
+        100,
+        170
+      ],
+      "ref": "Estimativa editorial para usada em bom estado; nenhum anúncio desta lente foi visto nesta pesquisa (confira em KEH, MPB, Mercado Livre ou em lojas do Japão).",
+      "data": "2026-12",
+      "vistos": []
+    },
+    "fontes": [
+      {
+        "t": "Canon Museum: EF-M 22mm f/2 STM",
+        "u": "https://global.canon/en/c-museum/product/ef423.html"
+      },
+      {
+        "t": "Canon Europe: especificações do EF-M 22mm f/2 STM",
+        "u": "https://www.canon-europe.com/lenses/ef-m-22mm-f-2-stm-lens/specification.html"
+      }
+    ],
+    "confianca": "media",
+    "especial": "panqueca",
+    "wiki": "Canon EF-M 22mm lens"
+  },
+  {
+    "id": "fl-50-f14-ii",
+    "nome": "Canon FL 50mm f/1.4 II",
+    "marca": "Canon",
+    "encaixe": "Canon FL",
+    "tipo": "fixa",
+    "focal_min": 50,
+    "focal_max": 50,
+    "ab_max": 1.4,
+    "ab_max_tele": 1.4,
+    "ab_min": 16,
+    "cobertura": "full frame",
+    "ano": 1968,
+    "ano_fim": null,
+    "peso_g": 340,
+    "filtro_mm": 58,
+    "dist_min_foco_m": 0.6,
+    "foco": "manual",
+    "motor": null,
+    "estabilizacao": null,
+    "lamelas": 8,
+    "construcao": "7 elementos em 6 grupos",
+    "vedada": null,
+    "uso": [
+      "retrato",
+      "rua",
+      "baixa-luz"
+    ],
+    "resumo": "Segunda versão da 50 mm f/1,4 da era FL da Canon, de 1968: 7 elementos em 6 grupos, 8 lâminas, 340 g e filtros de 58 mm. Substituiu a FL 50 mm f/1,4 de 1965. Em câmeras EOS atuais só funciona com adaptador e com foco manual; é uma lente de coleção e de caráter vintage.",
+    "pontos_fortes": [
+      "f/1,4 em uma óptica de 7 elementos em 6 grupos e apenas 340 g",
+      "8 lâminas, com pontos de luz desfocados arredondados"
+    ],
+    "pontos_fracos": [
+      "Foco manual; em câmeras EOS só com adaptador",
+      "Mais pesada que a normal f/1,8 da mesma época (340 g contra 228 g da FL 50 mm f/1,8 I)"
+    ],
+    "dica_usada": "Dica geral para lentes dessa idade (não é defeito documentado deste modelo): confira se há fungo, névoa ou poeira no interior com a lente contra a luz, se o anel de foco gira com suavidade (graxa ressecada deixa o foco duro) e se o anel de diafragma move as lâminas sem óleo.",
+    "preco": {
+      "usd": [
+        60,
+        140
+      ],
+      "ref": "Estimativa editorial para usada em bom estado; nenhum anúncio desta lente foi visto nesta pesquisa (lentes vintage variam muito conforme o estado da óptica; confira em eBay, Yahoo Auctions ou Mercado Livre).",
+      "data": "2026-12",
+      "vistos": []
+    },
+    "fontes": [
+      {
+        "t": "Canon Museum: FL 50mm f/1.4 II",
+        "u": "https://global.canon/en/c-museum/product/fl101.html"
+      },
+      {
+        "t": "Canon Classics: Canon FL 50mm f/1.4 MkII",
+        "u": "https://www.canonclassics.com/canon-fl-50mm-f1.4-mkii/10-347/"
+      },
+      {
+        "t": "Wikipedia: Canon FL lens mount",
+        "u": "https://en.wikipedia.org/wiki/Canon_FL_lens_mount"
+      }
+    ],
+    "confianca": "alta",
+    "substitui": "Canon FL 50mm f/1.4 (1965)",
+    "notas_adaptacao": "O encaixe FL é anterior ao FD, e a Wikipedia afirma que lentes FL podem ser usadas em câmeras de encaixe FD. Em câmeras EOS com encaixe EF, a distância do flange do EF (44 mm) é maior que a do FD/FL (42 mm): só um adaptador com lente corretora mantém o foco no infinito, o que costuma piorar a imagem. Nas EOS R (RF, flange de 20 mm) um adaptador simples, sem vidro, resolve; o foco é sempre manual."
+  },
+  {
+    "id": "fl-50-f18-i",
+    "nome": "Canon FL 50mm f/1.8 (versão I)",
+    "marca": "Canon",
+    "encaixe": "Canon FL",
+    "tipo": "fixa",
+    "focal_min": 50,
+    "focal_max": 50,
+    "ab_max": 1.8,
+    "ab_max_tele": 1.8,
+    "ab_min": 16,
+    "cobertura": "full frame",
+    "ano": 1964,
+    "ano_fim": 1968,
+    "peso_g": 228,
+    "filtro_mm": 48,
+    "dist_min_foco_m": 0.6,
+    "foco": "manual",
+    "motor": null,
+    "estabilizacao": null,
+    "lamelas": 6,
+    "construcao": "6 elementos em 4 grupos",
+    "vedada": null,
+    "uso": [
+      "retrato",
+      "rua",
+      "uso-geral"
+    ],
+    "resumo": "A normal do início da era FL, lançada em março de 1964: 50 mm f/1,8 de esquema Gauss (6 elementos em 4 grupos), 228 g, filtros de 48 mm e foco mínimo de 0,6 m. Foi substituída em 1968 pela FL 50 mm f/1,8 II. É uma lente vintage de foco manual, que só se usa em câmeras EOS com adaptador.",
+    "pontos_fortes": [
+      "Muito leve (228 g) e pequena",
+      "Esquema Gauss clássico de 6 elementos em 4 grupos",
+      "Diafragma automático acionado pelo corpo nas câmeras FL (Canon Museum)"
+    ],
+    "pontos_fracos": [
+      "Foco manual; em câmeras EOS só com adaptador",
+      "Abertura mínima de apenas f/16"
+    ],
+    "dica_usada": "Dica geral para lentes dessa idade (não é defeito documentado deste modelo): confira se há fungo, névoa ou poeira no interior com a lente contra a luz, se o anel de foco gira com suavidade e se o diafragma abre e fecha sem óleo nas lâminas. A versão I (228 g) é diferente da II, de 1968 (280 g).",
+    "preco": {
+      "usd": [
+        30,
+        70
+      ],
+      "ref": "Estimativa editorial para usada em bom estado; nenhum anúncio desta lente foi visto nesta pesquisa (lentes vintage variam muito conforme o estado da óptica; confira em eBay, Yahoo Auctions ou Mercado Livre).",
+      "data": "2026-12",
+      "vistos": []
+    },
+    "fontes": [
+      {
+        "t": "Canon Museum: FL 50mm f/1.8 I",
+        "u": "https://global.canon/en/c-museum/product/fl102.html"
+      },
+      {
+        "t": "Wikipedia: Canon FL lens mount",
+        "u": "https://en.wikipedia.org/wiki/Canon_FL_lens_mount"
+      },
+      {
+        "t": "Pacific Rim Camera: Canon FL 50mm f/1.8",
+        "u": "https://pacificrimcamera.com/pp/canfl50f18.htm"
+      }
+    ],
+    "confianca": "alta",
+    "substituida_por": "Canon FL 50mm f/1.8 II (1968)",
+    "notas_adaptacao": "O encaixe FL é anterior ao FD, e a Wikipedia afirma que lentes FL podem ser usadas em câmeras de encaixe FD. Em câmeras EOS com encaixe EF, a distância do flange do EF (44 mm) é maior que a do FD/FL (42 mm): só um adaptador com lente corretora mantém o foco no infinito, o que costuma piorar a imagem. Nas EOS R (RF, flange de 20 mm) um adaptador simples, sem vidro, resolve; o foco é sempre manual."
   }
 ]
