@@ -1,0 +1,921 @@
+[
+  {
+    "id": "ef-50-f18-ii",
+    "nome": "Canon EF 50mm f/1.8 II",
+    "marca": "Canon",
+    "encaixe": "Canon EF",
+    "tipo": "fixa",
+    "focal_min": 50,
+    "focal_max": 50,
+    "ab_max": 1.8,
+    "ab_max_tele": 1.8,
+    "ab_min": 22,
+    "cobertura": "full frame",
+    "ano": 1990,
+    "ano_fim": 2015,
+    "peso_g": 130,
+    "filtro_mm": 52,
+    "dist_min_foco_m": 0.45,
+    "foco": "motor na lente",
+    "motor": "micromotor (sem USM)",
+    "estabilizacao": null,
+    "lamelas": 5,
+    "construcao": "6 elementos em 5 grupos",
+    "vedada": false,
+    "uso": [
+      "retrato",
+      "baixa-luz",
+      "uso-geral"
+    ],
+    "resumo": "A 'nifty fifty' da Canon nos anos 1990 e 2000: uma normal f/1,8 minúscula (130 g) e baratíssima, a porta de entrada mais comum para fundo desfocado em câmeras EF e EF-S. O preço baixo vem de um corpo todo de plástico, inclusive o encaixe, e de um foco automático barulhento. Foi substituída pela versão STM em 2015.",
+    "pontos_fortes": [
+      "Muito leve (130 g) e compacta",
+      "Abertura f/1,8 por um preço de usada muito baixo",
+      "A lente frontal não gira ao focar, o que facilita o uso de filtro polarizador"
+    ],
+    "pontos_fracos": [
+      "Corpo e encaixe de plástico (daí o apelido 'plastic fantastic')",
+      "Foco automático barulhento e pouco confiável (LensTip)",
+      "Anel de foco estreito, com folga e sem escala de distâncias",
+      "Vinheta forte em f/1,8 no full frame",
+      "Só 5 lâminas: com o diafragma fechado, os pontos de luz desfocados ficam pentagonais"
+    ],
+    "dica_usada": "O LensTip registra relatos de donos de elementos que se soltaram depois de alguns meses de uso, causando aberração nas bordas: teste a nitidez nos cantos. Verifique a folga do anel de foco e o ruído do motor, e procure poeira ou fungo entre os elementos com a lente contra a luz.",
+    "preco": {
+      "usd": [
+        60,
+        90
+      ],
+      "ref": "Faixa de usada em bom estado, a partir do que foi visto em dez/2026: KEH (EX, US$ 87) e MPB (95 unidades de US$ 31 a 84; Bom US$ 75, Excelente US$ 84). No Japão, de ¥ 6.900 a ¥ 9.600 em loja e leilão.",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 87,
+          "max": 87,
+          "fonte": "KEH (condição EX)",
+          "url": "https://www.keh.com/shop/canon-ef-50mm-f-1-8-ii-standard-medium-telephoto-lens.html",
+          "data": "2026-12-16"
+        },
+        {
+          "m": "us",
+          "min": 31,
+          "max": 84,
+          "fonte": "MPB (95 unidades, todas as condições)",
+          "url": "https://www.mpb.com/en-us/product/canon-ef-50mm-f-1-8-ii",
+          "data": "2026-12-16"
+        },
+        {
+          "m": "jp",
+          "min": 9599,
+          "max": 9599,
+          "fonte": "Minna no Camera (usada, estado muito bom)",
+          "url": "https://www.minnacamera.com/listings/49Ic5ru9EqYE",
+          "data": "2026-12-16"
+        },
+        {
+          "m": "jp",
+          "min": 8500,
+          "max": 8500,
+          "fonte": "Kakaku.com (menor preço de usada)",
+          "url": "https://kakaku.com/item/10501010010/",
+          "data": "2026-12-16"
+        },
+        {
+          "m": "jp",
+          "min": 6897,
+          "max": 6897,
+          "fonte": "Yahoo Auctions Japão (leilão encerrado)",
+          "url": "https://auctions.yahoo.co.jp/jp/auction/s1237789586",
+          "data": "2026-12-16",
+          "obs": "arrematada em 11/08/2026; vista em 16/12/2026"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Canon Europe: especificações do EF 50mm f/1.8 II",
+        "u": "https://www.canon-europe.com/for_home/product_finder/cameras/ef_lenses/standard_and_medium_telephoto/ef_50mm_f1.8_ii/specification.html"
+      },
+      {
+        "t": "Canon Ásia: especificações do EF 50mm f/1.8 II",
+        "u": "https://asia.canon/en/consumer/ef50mm-f-1-8-ii/specification"
+      },
+      {
+        "t": "LensTip: construção do EF 50mm f/1.8 II",
+        "u": "https://www.lenstip.com/424.3-Lens_review-Canon_EF_50_mm_f_1.8_II_Build_quality.html"
+      },
+      {
+        "t": "LensTip: resumo do teste do EF 50mm f/1.8 II",
+        "u": "https://www.lenstip.com/424.11-Lens_review-Canon_EF_50_mm_f_1.8_II_Summary.html"
+      },
+      {
+        "t": "Photography Life: Canon EF 50mm f/1.8 II",
+        "u": "https://photographylife.com/lenses/canon-ef-50mm-f1-8-ii"
+      },
+      {
+        "t": "Wikipedia: Canon EF 50mm lens",
+        "u": "https://en.wikipedia.org/wiki/Canon_EF_50mm_lens"
+      }
+    ],
+    "confianca": "alta",
+    "wiki": "Canon EF 50mm lens",
+    "substituida_por": "Canon EF 50mm f/1.8 STM",
+    "curiosidade": "Os fotógrafos a apelidaram de 'plastic fantastic' por causa do corpo e do encaixe de plástico."
+  },
+  {
+    "id": "ef-50-f14-usm",
+    "nome": "Canon EF 50mm f/1.4 USM",
+    "marca": "Canon",
+    "encaixe": "Canon EF",
+    "tipo": "fixa",
+    "focal_min": 50,
+    "focal_max": 50,
+    "ab_max": 1.4,
+    "ab_max_tele": 1.4,
+    "ab_min": 22,
+    "cobertura": "full frame",
+    "ano": 1993,
+    "ano_fim": null,
+    "peso_g": 290,
+    "filtro_mm": 58,
+    "dist_min_foco_m": 0.45,
+    "foco": "motor na lente",
+    "motor": "Micro USM",
+    "estabilizacao": null,
+    "lamelas": 8,
+    "construcao": "7 elementos em 6 grupos",
+    "vedada": false,
+    "uso": [
+      "retrato",
+      "baixa-luz",
+      "rua",
+      "uso-geral"
+    ],
+    "resumo": "Normal luminosa f/1,4 de 1993 com foco USM, mais refinada que a f/1,8 e ainda acessível no mercado de usadas. Pesa 290 g, usa filtros de 58 mm e tem 8 lâminas. O motor micro-USM é considerado frágil a impactos, e a Canon emitiu em 2017 um aviso de serviço para uma faixa de números de série.",
+    "pontos_fortes": [
+      "Abertura f/1,4 por preço de usada moderado (cerca de US$ 110 a 175)",
+      "Foco USM, mais silencioso que o micromotor da f/1,8 II",
+      "Leve (290 g) e compacta, com 8 lâminas no diafragma"
+    ],
+    "pontos_fracos": [
+      "O micro-USM é descrito pela Wikipedia como muito sujeito a danos por impacto",
+      "Foco USM bom, porém menos rápido que o USM anelar das lentes L (Wikipedia)",
+      "Sem vedação contra poeira e umidade (Canon Ásia)"
+    ],
+    "dica_usada": "Aviso de serviço oficial da Canon (2017): em exemplares cujo número de série começa por 4918, 5018, 5118, 5119, 5218, 5219, 5318, 5319, 5418 ou 5419, o foco pode parar no meio do curso ao ir do infinito para perto, em AF ou MF. A Canon ofereceu inspeção e reparo gratuitos (o aviso dos EUA vale para residentes nos EUA e territórios; confirme a situação atual com a Canon do seu país). Confira os quatro primeiros dígitos do número de série e teste o curso todo do foco.",
+    "preco": {
+      "usd": [
+        110,
+        175
+      ],
+      "ref": "Faixa de usada em bom estado, a partir de KEH (EX de US$ 148 a 177, com ou sem parasol) e MPB (36 unidades de US$ 80 a 114; Bom US$ 114), vistos em dez/2026.",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 148,
+          "max": 177,
+          "fonte": "KEH (EX e EX+, com tampas e/ou parasol)",
+          "url": "https://www.keh.com/shop/canon-ef-50mm-f-1-4-usm-standard-medium-telephoto-lens.html",
+          "data": "2026-12-16"
+        },
+        {
+          "m": "us",
+          "min": 80,
+          "max": 114,
+          "fonte": "MPB (36 unidades, todas as condições)",
+          "url": "https://www.mpb.com/en-us/used-equipment/used-photo-and-video/used-lenses/used-canon-fit-lenses/canon-ef-50mm-f-1-4-usm/",
+          "data": "2026-12-16"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Canon Europe: especificações do EF 50mm f/1.4 USM",
+        "u": "https://www.canon-europe.com/lenses/ef-50mm-f-1-4-usm-lens/specification.html"
+      },
+      {
+        "t": "Canon Ásia: especificações do EF 50mm f/1.4 USM",
+        "u": "https://asia.canon/en/consumer/ef50mm-f-1-4-usm/specification"
+      },
+      {
+        "t": "Canon Museum: EF 50mm f/1.4 USM",
+        "u": "https://global.canon/en/c-museum/product/ef318.html"
+      },
+      {
+        "t": "Photography Life: Canon EF 50mm f/1.4 USM",
+        "u": "https://photographylife.com/lenses/canon-ef-50mm-f1-4-usm"
+      },
+      {
+        "t": "Wikipedia: Canon EF 50mm lens",
+        "u": "https://en.wikipedia.org/wiki/Canon_EF_50mm_lens"
+      },
+      {
+        "t": "Canon USA: aviso de serviço do EF 50mm f/1.4 USM",
+        "u": "https://www.usa.canon.com/support/canon-product-advisories/service-notice_ef-50mm-f14-usm"
+      },
+      {
+        "t": "Canon Austrália: aviso de serviço (29/08/2017)",
+        "u": "https://www.canon.com.au/support/support-news/service-notices/ef50mm-f1-4-usm-focus-malfunction"
+      }
+    ],
+    "confianca": "alta",
+    "wiki": "Canon EF 50mm lens"
+  },
+  {
+    "id": "ef-85-f18-usm",
+    "nome": "Canon EF 85mm f/1.8 USM",
+    "marca": "Canon",
+    "encaixe": "Canon EF",
+    "tipo": "fixa",
+    "focal_min": 85,
+    "focal_max": 85,
+    "ab_max": 1.8,
+    "ab_max_tele": 1.8,
+    "ab_min": 22,
+    "cobertura": "full frame",
+    "ano": 1992,
+    "ano_fim": null,
+    "peso_g": 425,
+    "filtro_mm": 58,
+    "dist_min_foco_m": 0.85,
+    "foco": "motor na lente",
+    "motor": "USM anelar",
+    "estabilizacao": null,
+    "lamelas": 8,
+    "construcao": "9 elementos em 7 grupos",
+    "vedada": null,
+    "uso": [
+      "retrato",
+      "casamento",
+      "baixa-luz"
+    ],
+    "resumo": "Tele curta de retrato f/1,8 lançada em 1992, com foco USM anelar muito rápido e preço de usada bem abaixo das L equivalentes. No full frame mostra vinheta com a abertura máxima e franjas roxas em alto contraste, mas segue como opção de ótimo custo-benefício para retrato e eventos.",
+    "pontos_fortes": [
+      "Foco automático USM anelar muito rápido (Wikipedia)",
+      "85 mm f/1,8: bom isolamento de fundo para retratos",
+      "Preço de usada baixo para uma tele de retrato (cerca de US$ 150 a 245)",
+      "Compacta para a categoria (425 g)"
+    ],
+    "pontos_fracos": [
+      "Vinheta com a abertura máxima no full frame (Wikipedia)",
+      "Franjas roxas em cenas de alto contraste (Wikipedia)",
+      "Sem estabilização e sem vedação contra poeira e umidade (PetaPixel)"
+    ],
+    "dica_usada": "Não encontrei, nas fontes consultadas, um defeito crônico específico deste modelo. Teste o foco automático em todo o curso (do infinito à distância mínima), a folga do anel de foco e procure poeira ou fungo no interior com a lente contra a luz.",
+    "preco": {
+      "usd": [
+        150,
+        245
+      ],
+      "ref": "Faixa de usada em bom estado: MPB (88 unidades de US$ 108 a 239; Bom US$ 204, Excelente US$ 239) e KEH (EX US$ 246), vistos em dez/2026.",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 206,
+          "max": 246,
+          "fonte": "KEH (de US$ 206 na condição mais barata a US$ 246 em EX)",
+          "url": "https://www.keh.com/shop/canon-ef-85mm-f-1-8-usm-standard-medium-telephoto-lens-119097.html",
+          "data": "2026-12-16",
+          "obs": "página vista em cópia (cache) cuja data de captura não foi informada"
+        },
+        {
+          "m": "us",
+          "min": 108,
+          "max": 239,
+          "fonte": "MPB (88 unidades; muito usada US$ 108, Bom US$ 204, Excelente US$ 239)",
+          "url": "https://www.mpb.com/en-us/product/canon-ef-85mm-f-1-8-usm?page=2",
+          "data": "2026-12-03",
+          "obs": "página vista em cópia (cache) de 03/12/2026"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Canon Museum: EF 85mm f/1.8 USM",
+        "u": "https://global.canon/en/c-museum/product/ef313.html"
+      },
+      {
+        "t": "Wikipedia: Canon EF 85mm lens",
+        "u": "https://en.wikipedia.org/wiki/Canon_EF_85mm_lens"
+      },
+      {
+        "t": "PetaPixel Pixelmeter: Canon EF 85mm f/1.8 USM",
+        "u": "https://petapixel.com/pixelmeter/canon-ef-85mm-f1-8-usm/"
+      }
+    ],
+    "confianca": "alta",
+    "wiki": "Canon EF 85mm lens"
+  },
+  {
+    "id": "ef-135-f2l-usm",
+    "nome": "Canon EF 135mm f/2L USM",
+    "marca": "Canon",
+    "encaixe": "Canon EF",
+    "tipo": "fixa",
+    "focal_min": 135,
+    "focal_max": 135,
+    "ab_max": 2,
+    "ab_max_tele": 2,
+    "ab_min": 32,
+    "cobertura": "full frame",
+    "ano": 1996,
+    "ano_fim": null,
+    "peso_g": 750,
+    "filtro_mm": 72,
+    "dist_min_foco_m": 0.9,
+    "foco": "motor na lente",
+    "motor": "USM anelar",
+    "estabilizacao": null,
+    "lamelas": 8,
+    "construcao": "10 elementos em 8 grupos",
+    "vedada": false,
+    "uso": [
+      "retrato",
+      "esporte",
+      "casamento",
+      "baixa-luz"
+    ],
+    "resumo": "Tele curta da linha L lançada em 1996, de f/2 e foco USM anelar. Pesa 750 g, usa filtros de 72 mm e foca a partir de 0,9 m. Serve a retrato e esportes em ambientes com pouca luz; não tem estabilizador nem vedação, e as usadas ficam na faixa de US$ 430 a 600.",
+    "pontos_fortes": [
+      "f/2 em 135 mm: muita luz e fundo bem desfocado",
+      "Foco USM anelar",
+      "Construção da linha L, com 8 lâminas no diafragma"
+    ],
+    "pontos_fracos": [
+      "Sem estabilização de imagem",
+      "Sem vedação contra poeira e umidade (Canon Ásia)",
+      "Distância mínima de foco de 0,9 m"
+    ],
+    "dica_usada": "Não encontrei, nas fontes consultadas, um defeito crônico específico deste modelo. Teste o foco automático em todo o curso, a folga do anel de foco e procure poeira, fungo ou riscos nos elementos com a lente contra a luz.",
+    "preco": {
+      "usd": [
+        430,
+        600
+      ],
+      "ref": "Faixa de usada em bom estado: MPB (13 unidades de US$ 389 a 569; Bom US$ 484, Excelente US$ 569) e KEH (de US$ 470 a US$ 593), vistos em dez/2026.",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 470,
+          "max": 593,
+          "fonte": "KEH (de US$ 470 na condição mais barata a US$ 593 em EX+)",
+          "url": "https://www.keh.com/shop/canon-ef-135mm-f-2-l-usm-telephoto-lens.html",
+          "data": "2026-12-16",
+          "obs": "página vista em cópia (cache) cuja data de captura não foi informada"
+        },
+        {
+          "m": "us",
+          "min": 389,
+          "max": 569,
+          "fonte": "MPB (13 unidades; Bom US$ 484, Excelente US$ 569)",
+          "url": "https://www.mpb.com/en-us/product/canon-ef-135mm-f-2-l-usm",
+          "data": "2026-12-08",
+          "obs": "página vista em cópia (cache) de 08/12/2026"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Canon Museum: EF 135mm f/2L USM",
+        "u": "https://global.canon/en/c-museum/product/ef335.html"
+      },
+      {
+        "t": "Canon Reino Unido: especificações do EF 135mm f/2L USM",
+        "u": "https://www.canon.co.uk/lenses/ef-135mm-f-2l-usm-lens/specification.html"
+      },
+      {
+        "t": "Canon Ásia: especificações do EF 135mm f/2L USM",
+        "u": "https://asia.canon/en/business/ef135mm-f-2l-usm/specification"
+      },
+      {
+        "t": "PetaPixel Pixelmeter: Canon EF 135mm f/2L USM",
+        "u": "https://petapixel.com/pixelmeter/canon-ef-135mm-f2l-usm/"
+      }
+    ],
+    "confianca": "alta",
+    "wiki": "Canon EF 135mm lens"
+  },
+  {
+    "id": "efs-17-85-is-usm",
+    "nome": "Canon EF-S 17-85mm f/4-5.6 IS USM",
+    "marca": "Canon",
+    "encaixe": "Canon EF-S",
+    "tipo": "zoom",
+    "focal_min": 17,
+    "focal_max": 85,
+    "ab_max": 4,
+    "ab_max_tele": 5.6,
+    "ab_min": 32,
+    "cobertura": "APS-C",
+    "ano": 2004,
+    "ano_fim": null,
+    "peso_g": 475,
+    "filtro_mm": 67,
+    "dist_min_foco_m": 0.35,
+    "foco": "motor na lente",
+    "motor": "USM anelar",
+    "estabilizacao": "IS óptico, cerca de 3 stops (Canon)",
+    "lamelas": 6,
+    "construcao": "17 elementos em 12 grupos",
+    "vedada": null,
+    "uso": [
+      "viagem",
+      "uso-geral",
+      "rua"
+    ],
+    "resumo": "Zoom padrão EF-S de 2004, criado como companheiro da EOS 20D e vendido em kit com a EOS 40D no Japão (2007). Cobre de grande-angular a tele curta (cerca de 27 a 136 mm em full frame), com estabilizador de cerca de 3 stops e foco USM. Hoje vale pouco, mas há relatos de falha do cabo do diafragma.",
+    "pontos_fortes": [
+      "Alcance de 17 a 85 mm numa só lente",
+      "Estabilizador de imagem de cerca de 3 stops (Canon)",
+      "Foco USM",
+      "Muito barata usada (cerca de US$ 40 a 80)"
+    ],
+    "pontos_fracos": [
+      "Abertura variável modesta (f/4-5,6), pede ISO alto em ambientes escuros",
+      "Qualidade de imagem e construção inferiores às do EF-S 17-55 f/2.8 (Wikipedia)",
+      "Relatos de falha do cabo flat do diafragma (erros 01 e 99)"
+    ],
+    "dica_usada": "Relatos de usuários (blog martybugs.net, 2010, e fórum da Canon USA) apontam falha do cabo flat do diafragma: erro 99 numa EOS 350D e erro 01 numa 50D, principalmente entre 17 e 24 mm com o diafragma fechado além de f/4. O autor do blog chamou o problema de 'bastante comum' e disse que o cabo de reposição custa menos de US$ 20, mas um usuário do fórum diz que a lente não consta na lista de reparo da Canon. Teste todas as aberturas em toda a faixa do zoom antes de comprar.",
+    "preco": {
+      "usd": [
+        40,
+        80
+      ],
+      "ref": "Faixa de usada em bom estado, a partir de KEH (de US$ 75 a 80 nas melhores condições listadas; US$ 32 na pior) e MPB (18 unidades de US$ 37 a 70), vistos em dez/2026.",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 32,
+          "max": 80,
+          "fonte": "KEH (de US$ 32 na pior condição a US$ 80 com parasol)",
+          "url": "https://www.keh.com/shop/canon-ef-s-17-85mm-f-4-5-6-is-usm-standard-zoom-lens.html",
+          "data": "2026-12-16"
+        },
+        {
+          "m": "us",
+          "min": 37,
+          "max": 70,
+          "fonte": "MPB (18 unidades; Bom de US$ 62 a 70, muito usada US$ 37)",
+          "url": "https://www.mpb.com/en-us/product/canon-ef-s-17-85mm-f-4-5-6-is-usm?page=2",
+          "data": "2026-12-16"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Canon Museum: EF-S 17-85mm f/4-5.6 IS USM",
+        "u": "https://global.canon/en/c-museum/product/ef379.html"
+      },
+      {
+        "t": "Canon Ásia: especificações do EF-S 17-85mm f/4-5.6 IS USM",
+        "u": "https://asia.canon/en/business/ef-s17-85mm-f-4-5-6-is-usm/specification"
+      },
+      {
+        "t": "Wikipedia: Canon EF-S 17-85mm lens",
+        "u": "https://en.wikipedia.org/wiki/Canon_EF-S_17%E2%80%9385mm_lens"
+      },
+      {
+        "t": "DXOMark: especificações do EF-S 17-85mm f/4-5.6 IS USM",
+        "u": "https://dxomark.com/Lenses/Canon/EF-S-17-85mm-f-4-5.6-IS-USM---Specifications"
+      },
+      {
+        "t": "Canon Japão: lançamento da EOS 40D e seus kits (20/08/2007)",
+        "u": "https://canon.jp/corporate/newsrelease/2007/2007-08/pr-eos40d"
+      },
+      {
+        "t": "martybugs.net: problemas da Canon 17-85mm (2010)",
+        "u": "https://martybugs.net/blog/blog.cgi/gear/lenses/Canon-17-85mm-Lens-Issues.html"
+      },
+      {
+        "t": "Fórum da Canon USA: reparo da EF-S 17-85mm",
+        "u": "https://community.usa.canon.com/t5/EF-RF-Lenses/EF-S-17-85mm-repair-possible-and-possible-cost/m-p/367533"
+      }
+    ],
+    "confianca": "alta",
+    "wiki": "Canon EF-S 17–85mm lens",
+    "kit_com": [
+      "40d"
+    ],
+    "curiosidade": "A palavra 'macro' no nome comercial engana: a ampliação máxima é de apenas 0,2x, longe de um macro verdadeiro (Wikipedia)."
+  },
+  {
+    "id": "ef-24-70-f28l-usm",
+    "nome": "Canon EF 24-70mm f/2.8L USM",
+    "marca": "Canon",
+    "encaixe": "Canon EF",
+    "tipo": "zoom",
+    "focal_min": 24,
+    "focal_max": 70,
+    "ab_max": 2.8,
+    "ab_max_tele": 2.8,
+    "ab_min": 22,
+    "cobertura": "full frame",
+    "ano": 2002,
+    "ano_fim": null,
+    "peso_g": 950,
+    "filtro_mm": 77,
+    "dist_min_foco_m": 0.38,
+    "foco": "motor na lente",
+    "motor": "USM anelar",
+    "estabilizacao": null,
+    "lamelas": 8,
+    "construcao": "16 elementos em 13 grupos",
+    "vedada": true,
+    "uso": [
+      "casamento",
+      "documental",
+      "retrato",
+      "viagem"
+    ],
+    "resumo": "Zoom padrão f/2,8 profissional da Canon, lançado em 2002, de 24 a 70 mm. É grande e pesado (950 g, filtro de 77 mm), com foco USM anelar e vedação parcial. Pensado para casamentos, eventos e reportagem, não tem estabilizador; ganhou uma versão II depois.",
+    "pontos_fortes": [
+      "f/2,8 constante em toda a faixa de zoom",
+      "Foco USM anelar, rápido",
+      "Construção da linha L com vedação parcial (PetaPixel)"
+    ],
+    "pontos_fracos": [
+      "Pesada e volumosa (950 g)",
+      "Sem estabilização de imagem",
+      "Foi substituída por uma versão II, mais cara e mais nova"
+    ],
+    "dica_usada": "Tópicos no fórum da Canon USA relatam, para esta lente, escorregamento do anel de foco e erro 01 (vi apenas os títulos dos tópicos; não verifiquei o conteúdo, então trate como relatos isolados, não como defeito confirmado). Teste o anel de zoom, o foco e todas as aberturas antes de comprar.",
+    "preco": {
+      "usd": [
+        520,
+        900
+      ],
+      "ref": "Faixa de usada em bom estado: MPB (51 unidades de US$ 294 a 919; Excelente US$ 894, Bom US$ 689, muito usada US$ 539) e Adorama (US$ 665 em condição 'Well Used'), vistos em dez/2026.",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 294,
+          "max": 919,
+          "fonte": "MPB (51 unidades; Excelente US$ 894, Bom US$ 689, muito usada US$ 539)",
+          "url": "https://www.mpb.com/en-us/product/canon-ef-24-70mm-f-2-8-l-usm/sku-3798852",
+          "data": "2026-12-16"
+        },
+        {
+          "m": "us",
+          "min": 665,
+          "max": 665,
+          "fonte": "Adorama (usada, condição 'Well Used'; antes US$ 839)",
+          "url": "https://www.adorama.com/us1955072.html",
+          "data": "2026-12-16",
+          "obs": "página vista em cópia (cache) cuja data de captura não foi informada"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Canon Museum: EF 24-70mm f/2.8L USM",
+        "u": "https://global.canon/en/c-museum/product/ef372.html"
+      },
+      {
+        "t": "Canon Ásia: especificações do EF 24-70mm f/2.8L USM",
+        "u": "https://asia.canon/en/consumer/ef24-70mm-f-2-8l-usm/specification"
+      },
+      {
+        "t": "PetaPixel Pixelmeter: Canon EF 24-70mm f/2.8L USM",
+        "u": "https://petapixel.com/pixelmeter/canon-ef-24-70mm-f2-8l-usm/"
+      },
+      {
+        "t": "Fórum da Canon USA: anel de foco do EF 24-70mm f/2.8",
+        "u": "https://community.usa.canon.com/t5/EF-RF-Lenses/EF-24-70-F2-8-focus-ring-slippage-DIY-fix/td-p/165429"
+      },
+      {
+        "t": "Fórum da Canon USA: erro 01 com o EF 24-70mm f/2.8L",
+        "u": "https://community.usa.canon.com/t5/EF-RF-Lenses/EF-24-70mm-f-2-8L-USM-Causing-quot-Error-01-quot-Message/m-p/535263"
+      }
+    ],
+    "confianca": "alta",
+    "wiki": "Canon EF 24–70mm lens",
+    "substituida_por": "Canon EF 24-70mm f/2.8L II USM"
+  },
+  {
+    "id": "ef-70-200-f28l-is-ii-usm",
+    "nome": "Canon EF 70-200mm f/2.8L IS II USM",
+    "marca": "Canon",
+    "encaixe": "Canon EF",
+    "tipo": "zoom",
+    "focal_min": 70,
+    "focal_max": 200,
+    "ab_max": 2.8,
+    "ab_max_tele": 2.8,
+    "ab_min": 32,
+    "cobertura": "full frame",
+    "ano": 2010,
+    "ano_fim": null,
+    "peso_g": 1490,
+    "filtro_mm": 77,
+    "dist_min_foco_m": 1.2,
+    "foco": "motor na lente",
+    "motor": "USM anelar",
+    "estabilizacao": "IS óptico, 4 stops (Canon)",
+    "lamelas": 8,
+    "construcao": "23 elementos em 19 grupos",
+    "vedada": true,
+    "uso": [
+      "esporte",
+      "casamento",
+      "retrato",
+      "vida-selvagem"
+    ],
+    "resumo": "Tele zoom f/2,8 topo de linha da Canon à época (2010): estabilizador de 4 stops, foco USM anelar, vedação contra poeira e umidade e 23 elementos em 19 grupos. Pesa 1,49 kg e usa filtros de 77 mm. É a escolha clássica para esportes, casamentos e eventos, e é encontrada usada por cerca de US$ 950 a 1.500.",
+    "pontos_fortes": [
+      "f/2,8 constante com estabilizador de 4 stops (Canon)",
+      "Vedada contra poeira e umidade",
+      "Foco USM anelar rápido",
+      "Chaves de controle redesenhadas em relação à versão anterior (Wikipedia)"
+    ],
+    "pontos_fracos": [
+      "Pesada: 1.490 g",
+      "Preço alto mesmo usada",
+      "Distância mínima de foco de 1,2 m"
+    ],
+    "dica_usada": "Não encontrei, nas fontes consultadas, um defeito crônico específico deste modelo. Teste o estabilizador (liga e desliga sem ruído estranho), o foco automático em todo o curso, a folga dos anéis de zoom e foco e o estado do colar de tripé e do parasol.",
+    "preco": {
+      "usd": [
+        950,
+        1500
+      ],
+      "ref": "Faixa de usada em bom estado, a partir da listagem da MPB em dez/2026 (de US$ 769 a 1.709, todas as condições).",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 769,
+          "max": 1709,
+          "fonte": "MPB (listagem da categoria Canon EF, todas as condições)",
+          "url": "https://www.mpb.com/en-us/category/used-photo-and-video-lenses/dslr-lenses/dslr-canon-fit-lenses",
+          "data": "2026-12-16",
+          "obs": "faixa de preços na listagem da categoria de lentes Canon EF da MPB (todas as condições); não é uma página só deste modelo"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Canon Museum: EF 70-200mm f/2.8L IS II USM",
+        "u": "https://global.canon/en/c-museum/product/ef406.html"
+      },
+      {
+        "t": "Canon Europe: especificações do EF 70-200mm f/2.8L IS II USM",
+        "u": "https://canon-europe.com/lenses/ef-70-200mm-f-2-8l-is-ii-usm-lens/specification.html"
+      },
+      {
+        "t": "Canon Ásia: especificações do EF 70-200mm f/2.8L IS II USM",
+        "u": "https://asia.canon/en/business/ef70-200mm-f-2-8l-is-ii-usm/specification"
+      },
+      {
+        "t": "B&H: Canon EF 70-200mm f/2.8L IS II USM",
+        "u": "https://www.bhphotovideo.com/c/product/979361-GREY/canon_ef_70_200mm_f_2_8l_is.html/overview"
+      },
+      {
+        "t": "Wikipedia: Canon EF 70-200mm lens",
+        "u": "https://en.wikipedia.org/wiki/Canon_EF_70-200mm_lens"
+      }
+    ],
+    "confianca": "alta",
+    "wiki": "Canon EF 70–200mm lens",
+    "substitui": "Canon EF 70-200mm f/2.8L IS USM"
+  },
+  {
+    "id": "ef-100-400-f45-56l-is-ii-usm",
+    "nome": "Canon EF 100-400mm f/4.5-5.6L IS II USM",
+    "marca": "Canon",
+    "encaixe": "Canon EF",
+    "tipo": "zoom",
+    "focal_min": 100,
+    "focal_max": 400,
+    "ab_max": 4.5,
+    "ab_max_tele": 5.6,
+    "ab_min": 40,
+    "cobertura": "full frame",
+    "ano": 2014,
+    "ano_fim": null,
+    "peso_g": 1570,
+    "filtro_mm": 77,
+    "dist_min_foco_m": 0.98,
+    "foco": "motor na lente",
+    "motor": "USM anelar",
+    "estabilizacao": "IS óptico, 4 stops (CIPA)",
+    "lamelas": 9,
+    "construcao": "21 elementos em 16 grupos",
+    "vedada": true,
+    "uso": [
+      "vida-selvagem",
+      "esporte",
+      "viagem"
+    ],
+    "resumo": "Super tele zoom da linha L, lançado em 2014, com estabilizador de 4 stops (CIPA), foco USM anelar, vedação contra poeira e umidade e 9 lâminas. Pesa cerca de 1,57 kg sem o colar de tripé e foca a partir de 0,98 m (0,31x). Cobre de 100 a 400 mm para vida selvagem, aviação e esportes.",
+    "pontos_fortes": [
+      "Alcance de 100 a 400 mm com estabilizador de 4 stops",
+      "Vedada contra poeira e umidade (Canon)",
+      "Foco próximo de 0,98 m (0,31x), bom para detalhes",
+      "9 lâminas no diafragma"
+    ],
+    "pontos_fracos": [
+      "Pesada: cerca de 1.570 g sem o colar de tripé",
+      "Abertura máxima de f/5,6 na ponta longa limita o uso com pouca luz",
+      "Preço alto mesmo usada"
+    ],
+    "dica_usada": "A Canon informa 1.570 g sem o colar de tripé e 1.640 g com ele (Canon Europe e DXOMark): confirme se o colar e o parasol acompanham a lente. Não encontrei defeito crônico documentado; teste o estabilizador, o foco em todo o curso e a folga do anel de zoom.",
+    "preco": {
+      "usd": [
+        1100,
+        1650
+      ],
+      "ref": "Faixa de usada em bom estado, a partir da listagem da MPB em dez/2026 (de US$ 994 a 1.769, todas as condições).",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 994,
+          "max": 1769,
+          "fonte": "MPB (listagem da categoria Canon EF, todas as condições)",
+          "url": "https://www.mpb.com/en-us/category/used-photo-and-video-lenses/dslr-lenses/dslr-canon-fit-lenses",
+          "data": "2026-12-16",
+          "obs": "faixa de preços na listagem da categoria de lentes Canon EF da MPB (todas as condições); não é uma página só deste modelo"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Canon Museum: EF 100-400mm f/4.5-5.6L IS II USM",
+        "u": "https://global.canon/en/c-museum/product/ef437.html"
+      },
+      {
+        "t": "Canon Europe: especificações do EF 100-400mm f/4.5-5.6L IS II USM",
+        "u": "https://www.canon-europe.com/lenses/ef-100-400mm-f-4-5-5-6l-is-ii-usm-lens/specification.html"
+      },
+      {
+        "t": "Canon Índia: especificações do EF 100-400mm f/4.5-5.6L IS II USM",
+        "u": "https://in.canon/en/consumer/ef100-400mm-f45-56l-is-ii-usm/specification"
+      },
+      {
+        "t": "DXOMark: especificações do EF 100-400mm f/4.5-5.6L IS II USM",
+        "u": "https://www.dxomark.com/Lenses/Canon/Canon-EF-100-400mm-F45-56L-IS-II-USM-mounted-on-Canon-EOS-700D---Specifications__870"
+      }
+    ],
+    "confianca": "alta",
+    "wiki": "Canon EF 100-400mm lens",
+    "substitui": "Canon EF 100-400mm f/4.5-5.6L IS USM (primeira versão)"
+  },
+  {
+    "id": "ts-e-24-f35l-ii",
+    "nome": "Canon TS-E 24mm f/3.5L II",
+    "marca": "Canon",
+    "encaixe": "Canon EF",
+    "tipo": "fixa",
+    "focal_min": 24,
+    "focal_max": 24,
+    "ab_max": 3.5,
+    "ab_max_tele": 3.5,
+    "ab_min": 22,
+    "cobertura": "full frame",
+    "ano": 2009,
+    "ano_fim": null,
+    "peso_g": 780,
+    "filtro_mm": 82,
+    "dist_min_foco_m": 0.21,
+    "foco": "manual",
+    "motor": null,
+    "estabilizacao": null,
+    "lamelas": 8,
+    "construcao": "16 elementos em 11 grupos",
+    "vedada": null,
+    "uso": [
+      "arquitetura",
+      "paisagem",
+      "produto"
+    ],
+    "resumo": "Grande-angular tilt-shift da linha L, lançada em 2009, de foco totalmente manual. O deslocamento (shift) corrige a perspectiva em arquitetura e o basculamento (tilt) controla o plano de foco em produtos e paisagens; a Canon ampliou as faixas de tilt e shift em relação aos modelos anteriores. Pesa 780 g e usa filtros de 82 mm.",
+    "pontos_fortes": [
+      "Correção de perspectiva (shift) e controle do plano de foco (tilt)",
+      "Faixas de tilt e shift maiores que as dos modelos anteriores (Canon Museum)",
+      "Foco mínimo de 0,21 m (0,34x)"
+    ],
+    "pontos_fracos": [
+      "Foco manual e operação mais lenta que a de uma lente comum",
+      "Cara e especializada: só compensa para arquitetura, produto e paisagem",
+      "Pesada para uma 24 mm (780 g)"
+    ],
+    "dica_usada": "Mova o tilt e o shift por todo o curso, nos dois eixos, e gire o mecanismo para as duas orientações: procure folga, travas que não seguram e arranhões nas escalas. Teste o foco manual em todo o curso e confira a lente frontal contra a luz.",
+    "preco": {
+      "usd": [
+        850,
+        1200
+      ],
+      "ref": "Faixa de usada em bom estado, a partir da listagem da MPB em dez/2026 (de US$ 814 a 1.209, todas as condições).",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 814,
+          "max": 1209,
+          "fonte": "MPB (listagem da categoria Canon EF, todas as condições)",
+          "url": "https://www.mpb.com/en-us/category/used-photo-and-video-lenses/dslr-lenses/dslr-canon-fit-lenses",
+          "data": "2026-12-16",
+          "obs": "faixa de preços na listagem da categoria de lentes Canon EF da MPB (todas as condições); não é uma página só deste modelo"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Canon Museum: TS-E 24mm f/3.5L II",
+        "u": "https://global.canon/en/c-museum/product/ef402.html"
+      },
+      {
+        "t": "Canon Europe: especificações do TS-E 24mm f/3.5L II",
+        "u": "https://www.canon-europe.com/lenses/ts-e-24mm-f-3-5l-ii-lens/specifications/"
+      },
+      {
+        "t": "Canon Ásia: especificações do TS-E 24mm f/3.5L II",
+        "u": "https://asia.canon/en/consumer/ts-e24mm-f3-5l-ii/specification"
+      }
+    ],
+    "confianca": "media",
+    "especial": "tilt-shift",
+    "wiki": "Canon TS-E 24mm lens"
+  },
+  {
+    "id": "ef-24-105-f4l-is-usm",
+    "nome": "Canon EF 24-105mm f/4L IS USM",
+    "marca": "Canon",
+    "encaixe": "Canon EF",
+    "tipo": "zoom",
+    "focal_min": 24,
+    "focal_max": 105,
+    "ab_max": 4,
+    "ab_max_tele": 4,
+    "ab_min": 22,
+    "cobertura": "full frame",
+    "ano": 2005,
+    "ano_fim": null,
+    "peso_g": 670,
+    "filtro_mm": 77,
+    "dist_min_foco_m": 0.45,
+    "foco": "motor na lente",
+    "motor": "USM anelar",
+    "estabilizacao": "IS óptico, 3 stops (Canon)",
+    "lamelas": 8,
+    "construcao": "18 elementos em 13 grupos",
+    "vedada": true,
+    "uso": [
+      "viagem",
+      "paisagem",
+      "uso-geral",
+      "casamento"
+    ],
+    "resumo": "Zoom padrão f/4 da linha L lançado em 2005, de 24 a 105 mm, com estabilizador de 3 stops, foco USM anelar e construção resistente a poeira e umidade. Hoje é uma das formas mais baratas de ter um zoom L estabilizado para viagem e uso geral, mas há relatos de falha do cabo do diafragma (erro 01) que valem checagem antes de comprar.",
+    "pontos_fortes": [
+      "Alcance prático de 24 a 105 mm com f/4 constante",
+      "Estabilizador de 3 stops (Canon)",
+      "Construção resistente a poeira e umidade (Canon)",
+      "Mais leve (670 g) que um zoom f/2,8 equivalente"
+    ],
+    "pontos_fracos": [
+      "f/4 é menos luminosa que as zooms f/2,8",
+      "Relatos de falha do cabo flat do diafragma, com erro 01"
+    ],
+    "dica_usada": "Relatos em fóruns (photo.net e fórum da Canon USA) apontam falha do cabo flat do diafragma, com erro 01; usuários chamam de problema conhecido, citam reparos de US$ 250 a 400 e dizem que a Canon pode não consertar a primeira versão. Peça para testar todas as aberturas e a faixa inteira do zoom antes de comprar.",
+    "preco": {
+      "usd": [
+        330,
+        480
+      ],
+      "ref": "Estimativa editorial para usada em bom estado; nenhum anúncio desta lente foi visto nesta pesquisa (confira em KEH, MPB ou Mercado Livre).",
+      "data": "2026-12",
+      "vistos": []
+    },
+    "fontes": [
+      {
+        "t": "Canon Museum: EF 24-105mm f/4L IS USM",
+        "u": "https://global.canon/en/c-museum/product/ef387.html"
+      },
+      {
+        "t": "Canon Ásia: especificações do EF 24-105mm f/4L IS USM",
+        "u": "https://asia.canon/en/business/ef24-105mm-f-4l-is-usm/specification"
+      },
+      {
+        "t": "PetaPixel Pixelmeter: Canon EF 24-105mm f/4L IS USM",
+        "u": "https://petapixel.com/pixelmeter/canon-ef-24-105mm-f4l-is-usm/"
+      },
+      {
+        "t": "photo.net: problema de erro 01 na EF 24-105mm f/4L",
+        "u": "https://www.photo.net/discuss/threads/ef-24-105-f4l-lens-problem.460314/"
+      },
+      {
+        "t": "Fórum da Canon USA: comprar a EF 24-105mm f/4L usada (falha de abertura)",
+        "u": "https://community.usa.canon.com/t5/EF-RF-Lenses/Advice-on-buying-used-EF-24-105mm-f-4L-IS-USM-due-to-aperture/m-p/421203"
+      }
+    ],
+    "confianca": "alta",
+    "wiki": "Canon EF 24-105mm lens"
+  }
+]
