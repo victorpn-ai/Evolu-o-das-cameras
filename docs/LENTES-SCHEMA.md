@@ -73,6 +73,8 @@ Canon EF · Canon EF-S · Canon RF · Canon RF-S · Canon EF-M · Canon FD · Ca
                 "dica": "opcional", "ver_tambem": ["id de outra seção"] } ],
   "glossario": [ { "termo": "USM", "def": "..." } ],
   "checklist_usada": [ { "item": "Fungo", "como": "como verificar", "gravidade": "alta|media|baixa" } ],
+  "usos": [ { "uso": "retrato", "focais_ff": "85–135 mm (equivalente em full frame)", "abertura": "f/1.4–f/2.8", "dica": "..." } ],
+  "sensores": [ { "id": "ff", "nome": "Full frame", "w": 36, "h": 24, "crop": 1.0 } ],   // tamanhos reais em mm e fator de corte (APS-C Canon 1,6 e demais 1,5; Micro 4/3 2,0; 1″ 2,7; médio formato 44×33 0,79; 645 0,62; 6×6 0,55 …)
   "fontes": [ { "t": "...", "u": "https://..." } ] }
 ```
-Texto simples (sem HTML); parágrafos curtos.
+Texto simples (sem HTML); parágrafos curtos. `sensores` serve às calculadoras (campo de visão, equivalência, profundidade de campo).
