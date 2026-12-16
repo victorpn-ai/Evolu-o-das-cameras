@@ -512,6 +512,82 @@ document.addEventListener("click",e=>{
 document.addEventListener("change",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.lnCk!==undefined&&t.closest("#ln-p-guia")){const i=Number(t.dataset.lnCk);if(t.checked)GS.ck.add(i);else GS.ck.delete(i);ckProg()}});
 document.addEventListener("input",e=>{const t=e.target;if(t&&t.id==="ln-gq"){GS.gq=t.value.slice(0,60);glFilter()}});
 
+/* ---------- 12. calculadoras (as contas estão na seção 2; aqui só a tela) ---------- */
+const LIM={f:[1,2000],n:[.7,64],d:[.05,10000],st:[0,8]};
+const fmtD=m=>!isFinite(m)?"infinito":m<1?nx(m*100,m<.1?1:0)+" cm":m<10?nx(m,2)+" m":m<100?nx(m,1)+" m":nx(m,0)+" m";
+function numIn(id,lab,val,hint,unit){return`<div class="ln-fld"><label for="${id}">${lab}</label><span class="ln-inw"><input id="${id}" class="in" type="text" inputmode="decimal" autocomplete="off" value="${H(val)}" aria-describedby="${id}-h"><i>${unit}</i></span><small id="${id}-h">${hint}</small></div>`}
+function readN(id,lim,nome,un){
+ const e=qs("#"+id),v=e?parseNum(e.value):NaN,bad=!isFinite(v)||v<lim[0]||v>lim[1];
+ if(e)e.setAttribute("aria-invalid",bad?"true":"false");
+ return{v,err:bad?`${nome}: digite um número entre ${nx(lim[0],lim[0]<1?1:0)} e ${nx(lim[1],0)} ${un}.`:null}}
+const eout=(id,h)=>{const o=qs("#"+id);if(o)o.innerHTML=h};
+const errs=a=>`<ul class="ln-err" role="alert">${a.map(x=>`<li>${H(x)}</li>`).join("")}</ul>`;
+const camOpts=(selKey,extra)=>{const mine=myCams();return(mine.length?`<optgroup label="★ Minhas câmeras">${mine.map(c=>`<option value="c:${H(c.id)}"${"c:"+c.id===selKey?" selected":""}>${H(camName(c))}</option>`).join("")}</optgroup>`:"")+(extra||"")};
+function camPick(sel,inp,dl){
+ const v=qs("#"+inp).value.trim();if(!v)return null;
+ const c=C.find(x=>(camName(x)+" ("+x.y+")")===v)||C.find(x=>qNorm(camName(x))===qNorm(v));return c||null}
+function csSensor(){const s=qs("#ln-cs");return s?srcResolve(s.value):null}
+function calcHtml(){
+ const key0=(()=>{const m=myCams().find(c=>camSensor(c));return m?"c:"+m.id:"f:ff"})(),mine0=myCams()[0],mounts=FL.map(x=>x[0]).sort((a,b)=>a.localeCompare(b,"pt-BR")),covs=Object.keys(COB);
+ return`<div class="ln-calc"><div class="ln-cbox ln-cs"><h3>Sensor</h3><p class="sub">Vale para os três primeiros cálculos. Escolha uma das suas câmeras (★), um formato de sensor ou outra câmera do site.</p>
+<div class="ln-fctl"><label class="ln-sel"><span>Câmera ou formato</span><select id="ln-cs" class="sl">${fovOpts(key0)}</select></label><label class="ln-sel"><span>Outra câmera do site</span><input id="ln-cs-c" class="in" list="ln-dl-c" placeholder="Digite o nome da câmera" autocomplete="off"></label></div><p class="sub" id="ln-cs-i"></p></div>
+<div class="ln-cgrid">
+<article class="ln-cbox" id="ln-ca"><h3>Campo de visão e equivalência</h3><p class="sub">Quanto da cena cabe na foto, e a que distância focal e abertura isso equivale no full frame.</p><div class="ln-fr2">${numIn("ln-a-f","Distância focal","50","1 a 2.000","mm")}${numIn("ln-a-n","Abertura","1,8","0,7 a 64","f/")}</div><div class="ln-co" id="ln-ca-o" role="status" aria-live="polite" aria-atomic="true"></div></article>
+<article class="ln-cbox" id="ln-cb"><h3>Profundidade de campo e hiperfocal</h3><p class="sub">Até onde a foto parece nítida em torno do ponto de foco.</p><div class="ln-fr2">${numIn("ln-b-f","Distância focal","50","1 a 2.000","mm")}${numIn("ln-b-n","Abertura","1,8","0,7 a 64","f/")}${numIn("ln-b-d","Distância de foco","3","0,05 a 10.000","m")}</div><p><button type="button" class="btn" data-ln-hyp>Focar na hiperfocal</button></p><div class="ln-co" id="ln-cb-o" role="status" aria-live="polite" aria-atomic="true"></div></article>
+<article class="ln-cbox" id="ln-cc"><h3>Velocidade segura sem tripé</h3><p class="sub">Regra de 1 dividido pela distância focal equivalente, com o ganho da estabilização.</p><div class="ln-fr2">${numIn("ln-c-f","Distância focal real","50","1 a 2.000","mm")}${numIn("ln-c-s","Estabilização","0","0 a 8 stops","stops")}</div><label class="ln-ckb"><input type="checkbox" id="ln-c-h"> Sensor de alta resolução (40 MP ou mais): regra mais exigente</label><div class="ln-co" id="ln-cc-o" role="status" aria-live="polite" aria-atomic="true"></div></article>
+<article class="ln-cbox" id="ln-cd"><h3>A lente serve na câmera?</h3><p class="sub">Diz se entra direto, se precisa de adaptador (e o que se perde) ou se não serve.</p>
+${L.length?`<div class="ln-fld"><label for="ln-d-l">Lente do catálogo (opcional)</label><input id="ln-d-l" class="in" list="ln-dl-l" placeholder="Digite o nome da lente" autocomplete="off"></div><datalist id="ln-dl-l">${L.map(l=>`<option value="${H(lnome(l))}">`).join("")}</datalist>`:""}
+<div class="ln-fctl"><label class="ln-sel"><span>Encaixe da lente</span><select id="ln-d-m" class="sl">${mounts.map(m=>`<option${m==="Canon EF"?" selected":""}>${H(m)}</option>`).join("")}</select></label><label class="ln-sel"><span>Cobertura da lente</span><select id="ln-d-v" class="sl">${covs.map(c=>`<option value="${H(c)}"${c==="full frame"?" selected":""}>${H(cobN(c))}</option>`).join("")}</select></label>
+<label class="ln-sel"><span>Câmera</span><select id="ln-d-c" class="sl">${camOpts(mine0?"c:"+mine0.id:"")}<option value=""${mine0?"":" selected"}>Escolha uma câmera abaixo</option></select></label><label class="ln-sel"><span>Outra câmera do site</span><input id="ln-d-cc" class="in" list="ln-dl-c" placeholder="Digite o nome da câmera" autocomplete="off"></label></div>
+<div class="ln-co" id="ln-cd-o" role="status" aria-live="polite" aria-atomic="true"></div></article></div>
+<datalist id="ln-dl-c">${C.map(c=>`<option value="${H(camName(c))} (${c.y})">`).join("")}</datalist></div>`}
+function calcA(){
+ const s=csSensor(),f=readN("ln-a-f",LIM.f,"Distância focal","mm"),n=readN("ln-a-n",LIM.n,"Abertura","(f/)");
+ if(!s)return eout("ln-ca-o",errs(["Escolha um sensor acima."]));
+ const e=[f.err,n.err].filter(Boolean);if(e.length)return eout("ln-ca-o",errs(e));
+ const v=fovOf(s.s,f.v),q=equivOf(s.s,f.v,n.v),cat=CATF[catPt(q.f35)].n.toLowerCase();
+ eout("ln-ca-o",`<div class="ln-fovrow">${fovWedge(v.h,fovDeg(36,50))}<div><p class="ln-fnum"><b>${nx(v.h,1)}°</b> horizontal <span>·</span> <b>${nx(v.v,1)}°</b> vertical <span>·</span> <b>${nx(v.d,1)}°</b> diagonal</p><p>Equivale a <b>${nx(q.f35,0)} mm</b> no full frame (${cat}) e a abertura <b>f/${nx(q.n35,1)}</b> em profundidade de campo. Fator de corte ${nx(q.crop,2)}×.</p><p class="sub">Sensor: ${H(sensTxt({...s.s,nome:s.t}))}. Tracejado: 50 mm no full frame (39,6°).</p></div></div>`)}
+function dofBar(r,d){
+ const fin=isFinite(r.far),R=fin?Math.max(d*1.5,r.far*1.18):Math.max(d*2.4,r.near*3),x=m=>r1(Math.min(m,R)/R*296+2),n=x(r.near),fr=fin?x(r.far):298;
+ return`<svg class="ln-dof" viewBox="0 0 300 44" role="img" aria-label="Barra de distâncias: nítido de ${fmtD(r.near)} até ${fmtD(r.far)}, foco em ${fmtD(d)}"><rect class="ln-d0" x="2" y="14" width="296" height="14" rx="3"/><rect class="ln-d1" x="${n}" y="14" width="${r1(Math.max(2,fr-n))}" height="14" rx="3"/><path class="ln-d2" d="M${x(d)} 8V34"/><circle class="ln-fc" cx="2" cy="21" r="3.5"/>${fin?"":`<path class="ln-d3" d="M290 21h-8m4-4 4 4-4 4"/>`}</svg>`}
+function calcB(){
+ const s=csSensor(),f=readN("ln-b-f",LIM.f,"Distância focal","mm"),n=readN("ln-b-n",LIM.n,"Abertura","(f/)"),d=readN("ln-b-d",LIM.d,"Distância de foco","m");
+ if(!s)return eout("ln-cb-o",errs(["Escolha um sensor acima."]));
+ const e=[f.err,n.err,d.err].filter(Boolean);if(e.length)return eout("ln-cb-o",errs(e));
+ if(d.v*1000<=f.v)return eout("ln-cb-o",errs(["A distância de foco precisa ser maior que a distância focal."]));
+ const r=dofOf(s.s,f.v,n.v,d.v);
+ eout("ln-cb-o",`${dofBar(r,d.v)}<dl class="ln-dd"><div><dt>Mais perto nítido</dt><dd>${fmtD(r.near)}</dd></div><div><dt>Mais longe nítido</dt><dd>${fmtD(r.far)}</dd></div><div><dt>Profundidade total</dt><dd>${fmtD(r.total)}</dd></div><div><dt>Hiperfocal</dt><dd>${fmtD(r.hyper)}</dd></div></dl><p class="sub">Círculo de confusão de ${nx(r.coc,4)} mm (diagonal do sensor ÷ 1.500). ${r.inf?"Com o foco na hiperfocal ou além, tudo dali até o infinito fica nítido.":"Focando na hiperfocal, nítido de "+fmtD(r.hyper/2)+" ao infinito."}</p>`)}
+function calcC(){
+ const s=csSensor(),f=readN("ln-c-f",LIM.f,"Distância focal","mm"),st=readN("ln-c-s",LIM.st,"Estabilização","stops"),hi=qs("#ln-c-h")&&qs("#ln-c-h").checked;
+ if(!s)return eout("ln-cc-o",errs(["Escolha um sensor acima."]));
+ const e=[f.err,st.err].filter(Boolean);if(e.length)return eout("ln-cc-o",errs(e));
+ const q=equivOf(s.s,f.v,0),t=safeShutter(q.f35,st.v,hi);
+ eout("ln-cc-o",`<p class="ln-big"><b>${fmtShutter(t)}</b> <span>ou mais rápida</span></p><p>Velocidade padrão da câmera: <b>${stdShutter(t)}</b> ou mais rápida.</p><p class="sub">Conta: ${nx(f.v,0)} mm × ${nx(q.crop,2)} (fator de corte) = ${nx(q.f35,0)} mm equivalentes${hi?"; regra dobrada para sensor de alta resolução":""}${st.v>0?"; "+nx(st.v,1)+" stops de estabilização multiplicam o tempo por "+nx(Math.pow(2,st.v),1):""}. É um guia: mãos firmes e boa postura ganham mais um stop.</p>`)}
+function calcD(){
+ const m=qs("#ln-d-m").value,cv=qs("#ln-d-v").value;let key=qs("#ln-d-c").value;const c=key&&key[0]==="c"?B[key.slice(2)]:null;
+ if(!c)return eout("ln-cd-o","<p class=\"sub\">Escolha uma câmera para ver o resultado.</p>");
+ const ln=CAL.dl&&CAL.dl.encaixe===m&&CAL.dl.cobertura===cv?CAL.dl:{id:"calc",encaixe:m,cobertura:cv},fit=fitCalc(ln,c);
+ const eq=CAL.dl&&ln===CAL.dl&&CAL.dl.$&&CAL.dl.$.f0!=null&&camSensor(c)?`<p class="sub">Nesta câmera, ${H(lnome(CAL.dl))} dá o enquadramento de ${nx(CAL.dl.$.f0*cropOf(camSensor(c)),0)}${CAL.dl.$.f1!==CAL.dl.$.f0?" a "+nx(CAL.dl.$.f1*cropOf(camSensor(c)),0):""} mm no full frame.</p>`:"";
+ eout("ln-cd-o",`<div class="vd ${fit.c}"><b class="t">${H(fit.t)}</b><span class="sub">${H(m)} (lente, cobre ${H(cobN(cv))}) → ${H(camName(c))} (${H((c.mts||[]).join(" + "))})</span><ul>${fit.l.map(t=>`<li>${H(t)}</li>`).join("")}</ul></div>${eq}`)}
+function calcAll(){if(!qs("#ln-ca"))return;const s=csSensor();const i=qs("#ln-cs-i");if(i)i.textContent=s?"Sensor escolhido: "+sensTxt({...s.s,nome:s.t})+" · fator de corte "+nx(cropOf(s.s),2)+"×.":"";calcA();calcB();calcC();calcD()}
+RENDER.calc=p=>{p.innerHTML=calcHtml();CAL.dl=null;calcAll()};
+const CAL={dl:null};
+function pickCam(inp,sel,tag,id){
+ const t=qs("#"+inp),c=camPick(0,inp),s=qs("#"+sel);if(!t.value.trim())return;
+ if(!c){t.setCustomValidity("Câmera não encontrada");t.reportValidity();t.setCustomValidity("");return}
+ let o=qs("#"+id);if(!o){o=document.createElement("option");o.id=id;s.prepend(o)}o.value="c:"+c.id;o.textContent="Câmera escolhida: "+camName(c);s.value=o.value;calcAll()}
+document.addEventListener("input",e=>{const t=e.target;if(t&&t.closest&&t.closest("#ln-p-calc")&&(t.type==="text"||t.type==="checkbox"||t.type==="search")&&!/^ln-(cs-c|d-cc|d-l)$/.test(t.id))calcAll()});
+document.addEventListener("change",e=>{const t=e.target;if(!t||!t.id||!t.closest("#ln-p-calc"))return;
+ if(t.id==="ln-cs-c"){const c=camPick(0,"ln-cs-c"),s=c&&camSensor(c);if(!t.value.trim())return;if(!s){t.setCustomValidity("Câmera não encontrada ou sem tamanho de sensor");t.reportValidity();t.setCustomValidity("");return}
+  const sel=qs("#ln-cs");let o=qs("#ln-cs-o");if(!o){o=document.createElement("option");o.id="ln-cs-o";sel.prepend(o)}o.value="c:"+c.id;o.textContent="Câmera escolhida: "+camName(c)+" · "+sensTxt(s);sel.value=o.value;calcAll()}
+ else if(t.id==="ln-d-cc")pickCam("ln-d-cc","ln-d-c","c","ln-d-co");
+ else if(t.id==="ln-d-l"){const l=L.find(x=>lnome(x)===t.value.trim());if(l){CAL.dl=l;const m=qs("#ln-d-m"),v=qs("#ln-d-v");if([...m.options].some(o=>o.value===l.encaixe))m.value=l.encaixe;if([...v.options].some(o=>o.value===l.cobertura))v.value=l.cobertura;calcAll()}}
+ else if(t.id==="ln-d-m"||t.id==="ln-d-v"){if(CAL.dl&&(CAL.dl.encaixe!==qs("#ln-d-m").value||CAL.dl.cobertura!==qs("#ln-d-v").value)){CAL.dl=null;const i=qs("#ln-d-l");if(i)i.value=""}calcAll()}
+ else calcAll()});
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-ln-hyp]");if(!b)return;
+ const s=csSensor(),f=readN("ln-b-f",LIM.f,"","mm"),n=readN("ln-b-n",LIM.n,"","");if(!s||f.err||n.err)return;
+ const h=hyperOf(s.s,f.v,n.v)/1000,k=h<10?100:10;qs("#ln-b-d").value=nx(Math.min(Math.ceil(h*k)/k,LIM.d[1]),h<10?2:1);calcAll()});   /* arredonda para cima: foco na hiperfocal ou um pouco além */
+
 /* ---------- 9. casca da aba (subabas), eventos e inicialização ---------- */
 const LN0=new URLSearchParams(location.hash.slice(1));      /* o link como chegou: o mapa limpa o endereço ao abrir, então guardamos antes */
 let built=false,booted=false;
