@@ -270,5 +270,162 @@
       }
     ],
     "confianca": "alta"
+  },
+  {
+    "id": "mamiya-645-sekor-c-80-f19",
+    "nome": "Mamiya Sekor C 80mm f/1.9",
+    "marca": "Mamiya",
+    "encaixe": "Mamiya 645",
+    "tipo": "fixa",
+    "focal_min": 80,
+    "focal_max": 80,
+    "ab_max": 1.9,
+    "ab_max_tele": 1.9,
+    "ab_min": 22,
+    "cobertura": "médio formato 645",
+    "ano": 1976,
+    "ano_fim": null,
+    "peso_g": 420,
+    "filtro_mm": 67,
+    "dist_min_foco_m": 0.7,
+    "foco": "manual",
+    "motor": null,
+    "estabilizacao": null,
+    "lamelas": 6,
+    "construcao": "7 elementos em 6 grupos",
+    "vedada": null,
+    "uso": ["retrato", "baixa-luz", "uso-geral"],
+    "resumo": "Normal de 80 mm para o sistema Mamiya 645, com abertura máxima f/1.9 e foco totalmente manual. Pesa 420 g, tem rosca de filtro de 67 mm e foco mínimo de 0,70 m. Segundo o Lens-db, o modelo é de 1976; um anúncio da Adorama informa abertura mínima de f/22.",
+    "pontos_fortes": [
+      "Abertura f/1.9 em uma normal para o formato 645",
+      "Rosca de filtro de 67 mm"
+    ],
+    "pontos_fracos": [
+      "Foco somente manual",
+      "Distância mínima de foco de 0,70 m"
+    ],
+    "dica_usada": "Um anúncio usado da Adorama alertava para névoa no interior da lente, que pode afetar a qualidade da imagem; verifique isso contra a luz. Como o foco é manual, teste o anel de foco e o diafragma de f/1,9 a f/22.",
+    "preco": {
+      "usd": [250, 450],
+      "ref": "estimativa; sem preço visto em US$ (os anúncios da Adorama consultados não mostram preço e um deles já não está disponível)",
+      "data": "2026-12",
+      "vistos": []
+    },
+    "fontes": [
+      {
+        "t": "Lens-db: Mamiya-Sekor C 80mm f/1.9 (1976)",
+        "u": "https://lens-db.com/mamiya-sekor-c-80mm-f19-1976"
+      },
+      {
+        "t": "Adorama: Mamiya 80mm f/1.9 Manual Focus Lens for 645",
+        "u": "https://www.adorama.com/my8019.html"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "pentax-67-takumar-6x7-105-f24",
+    "nome": "SMC Takumar 6x7 105mm f/2.4",
+    "marca": "Pentax",
+    "encaixe": "Pentax 67",
+    "tipo": "fixa",
+    "focal_min": 105,
+    "focal_max": 105,
+    "ab_max": 2.4,
+    "ab_max_tele": 2.4,
+    "ab_min": 22,
+    "cobertura": "médio formato 6x7",
+    "ano": 1969,
+    "ano_fim": 1989,
+    "peso_g": 628,
+    "filtro_mm": 67,
+    "dist_min_foco_m": 1.0,
+    "foco": "manual",
+    "motor": null,
+    "estabilizacao": null,
+    "lamelas": 9,
+    "construcao": "6 elementos em 5 grupos",
+    "vedada": null,
+    "uso": ["retrato", "uso-geral"],
+    "resumo": "Teleobjetiva de 105 mm para o sistema Pentax 6x7, na versão inicial de cerca de 628 g. Tem abertura máxima f/2.4, foco manual e distância mínima de 1 m. Segundo o Pentax Forums, a versão de 1989 mantém a mesma ótica e pesa 38 g a menos.",
+    "pontos_fortes": [
+      "Seis elementos em projeto Double Gauss, mantidos entre as versões",
+      "Abertura f/2.4 em uma teleobjetiva para o formato 6x7"
+    ],
+    "pontos_fracos": [
+      "Foco pesado com a abertura toda aberta",
+      "Exemplares antigos podem ter o elemento traseiro amarelado"
+    ],
+    "dica_usada": "Exemplares mais antigos podem ter o elemento traseiro amarelado; um usuário relatou ter clareado o elemento deixando-o sob luz fluorescente por cerca de duas semanas. Teste o foco com a abertura toda aberta. O conversor traseiro 1,4x da Pentax não encaixa nesta lente.",
+    "preco": {
+      "usd": [150, 400],
+      "ref": "faixa citada no Pentax Forums para preços de uso em avaliações antigas (cerca de US$ 99 a 400); sem preço visto",
+      "data": "2026-12",
+      "vistos": []
+    },
+    "fontes": [
+      {
+        "t": "Lens info: Pentax 67 (MIT)",
+        "u": "https://web.mit.edu/dennis/www/pentax67/lens-info.html"
+      },
+      {
+        "t": "Pentax Forums: SMC Pentax 67 105mm f/2.4",
+        "u": "https://www.pentaxforums.com/lensreviews/SMC-Pentax-67-105mm-F2.4-Lens.html?page=2"
+      }
+    ],
+    "confianca": "media"
+  },
+  {
+    "id": "pentax-645-fa-macro-120-f4",
+    "nome": "smc PENTAX-FA 645 Macro 120mm F4",
+    "marca": "Pentax",
+    "encaixe": "Pentax 645",
+    "tipo": "fixa",
+    "focal_min": 120,
+    "focal_max": 120,
+    "ab_max": 4,
+    "ab_max_tele": 4,
+    "ab_min": 32,
+    "cobertura": "médio formato 645",
+    "ano": 1999,
+    "ano_fim": null,
+    "peso_g": 735,
+    "filtro_mm": 67,
+    "dist_min_foco_m": 0.395,
+    "foco": "motor no corpo",
+    "motor": "autofocus pelo motor do corpo (segundo Lens-db)",
+    "estabilizacao": null,
+    "lamelas": 8,
+    "construcao": "9 elementos em 7 grupos",
+    "vedada": null,
+    "uso": ["macro", "produto", "retrato"],
+    "especial": "macro",
+    "resumo": "Macro de 120 mm para o sistema Pentax 645, com reprodução de 1:1 e foco mínimo de 0,395 m. Tem abertura de f/4 a f/32, oito lâminas, 735 g e rosca de filtro de 67 mm. Fontes oficiais e o Lens-db concordam nesses dados, e o Lens-db data a lente de 1999.",
+    "pontos_fortes": [
+      "Reprodução de 1:1 com foco mínimo de 0,395 m",
+      "Foco automático e manual na mesma lente"
+    ],
+    "pontos_fracos": [
+      "Pesa 735 g",
+      "Abertura máxima de f/4"
+    ],
+    "dica_usada": "Como o foco automático vem do motor do corpo, teste o AF no corpo em uso antes de comprar. Confira também o anel de foco manual e o diafragma de f/4 a f/32.",
+    "preco": {
+      "usd": [600, 900],
+      "ref": "estimativa; sem preço visto em US$",
+      "data": "2026-12",
+      "vistos": []
+    },
+    "fontes": [
+      {
+        "t": "Ricoh Imaging: smc PENTAX-FA 645 Macro 120mm F4",
+        "u": "https://www.ricoh-imaging.co.jp/english/products/lens/645/macro/smcpentax-fa645-macro-120/"
+      },
+      {
+        "t": "Lens-db: smc Pentax-FA 645 120mm f/4 Macro (1999)",
+        "u": "https://lens-db.com/smc-pentax-fa-645-120mm-f4-macro-1999"
+      }
+    ],
+    "confianca": "alta"
   }
 ]
