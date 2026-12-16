@@ -21,7 +21,7 @@ const mid=(r)=>(r.lo+r.hi)/2,rbrl=v=>v<1000?Math.round(v/10)*10:Math.round(v/50)
 function pbrl(c,k){const r=pm(c,k);return r?toBRL(mid(r),k):null}                // R$ equivalente (para ordenar e filtrar)
 function pfmt(v,k){const m=MKB[k];return m.s+" "+Math.round(v).toLocaleString("pt-BR")}
 function prange(c,k){const r=pm(c,k);if(!r)return"—";return r.lo==r.hi?pfmt(r.lo,k):pfmt(r.lo,k)+" a "+Math.round(r.hi).toLocaleString("pt-BR")}
-function pbadge(r,short){if(!r)return"";return r.conf=="v"?`<span class="vb ok" title="Preço visto em anúncios ou lojas">✓${short?"":" visto"}</span>`:`<span class="vb es" title="Preço estimado, sem anúncio conferido para este modelo">≈${short?"":" estimado"}</span>`}
+function pbadge(r,short){if(!r)return"";return r.conf=="v"?`<span class="vb ok" title="Preço visto em anúncios ou lojas">${short?"":"✓ "}visto</span>`:`<span class="vb es" title="Preço estimado, sem anúncio conferido para este modelo">${short?"":"≈ "}estimado</span>`}
 function psrc(r){if(!r||r.conf!="v")return"";const a=r.a[0];const lk=a.url&&/^https:\/\//.test(a.url)?`<a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.fonte)}</a>`:esc(a.fonte);return` <small class="sub">${lk}, ${esc(a.data)}${a.obs?" · "+esc(a.obs):""}</small>`}
 /* bloco da ficha */
 function pxBlock(c){const rows=MKT.map(m=>{const r=pm(c,m.k);if(!r)return`<div class="pr"><b>${m.n}</b><span>sem estimativa</span></div>`;

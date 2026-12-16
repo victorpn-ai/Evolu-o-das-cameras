@@ -248,7 +248,7 @@ const at=el=>{const r=el.getBoundingClientRect();H.style.setProperty("--x",r.lef
 $("#open").onclick=e=>{at(e.currentTarget);$("#app").classList.remove("hide");$("#tree").classList.add("pre");loadUrl();layout();build();upd();if(sel){info();setTimeout(()=>center(sel,true),450)}cu($("#tot"),C.length);document.body.classList.remove("lk");H.classList.add("out");setTimeout(()=>H.classList.add("gone"),1250);setTimeout(()=>$("#tree").classList.remove("pre"),850)};
 $("#home").onclick=e=>{at(e.currentTarget);document.body.classList.add("lk");H.classList.remove("gone");scrollTo(0,0);requestAnimationFrame(()=>requestAnimationFrame(()=>H.classList.remove("out")))};
 H.addEventListener("pointermove",e=>{H.style.setProperty("--mx",(e.clientX/innerWidth-.5)*2);H.style.setProperty("--my",(e.clientY/innerHeight-.5)*2)});
-cu($("#hn"),C.length);cu($("#hbr"),Object.keys(BR).length);cu($("#hct"),CAT.length);
+/* contadores da tela inicial: ver 12-visual.js (heroCounters) */
 $("#ncat").textContent=CAT.length;{const t=$("#tot"),n=C.length,s=performance.now();t.textContent=n;requestAnimationFrame(function f(now){const p=Math.min(1,Math.max(0,(now-s)/1100));t.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})}
 {const t=$("#tree");let d=null,mv=false;t.addEventListener("pointerdown",e=>{if(e.pointerType=="mouse"&&e.button==0)d={x:e.clientX,y:e.clientY,l:t.scrollLeft,t:t.scrollTop}});
 addEventListener("pointermove",e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!mv&&Math.hypot(dx,dy)>4){mv=true;t.classList.add("dg")}if(mv){t.scrollLeft=d.l-dx;t.scrollTop=d.t-dy}});

@@ -42,7 +42,7 @@ $("#lst").innerHTML=`<div class="gw lw"><h2>Lista de câmeras</h2><p class="sub"
 <div class="grp"><span class="lb">Mostrar só</span><div class="grp"><button class="qc" type="button" style="--c:#f59e0b" data-ltf="mn" aria-pressed="${LT.mn}">★ Minhas</button><button class="qc" type="button" style="--c:#16a34a" data-ltf="va" aria-pressed="${LT.va}">✓ Ano conferido</button><button class="qc" type="button" style="--c:#16a34a" data-ltf="vp" aria-pressed="${LT.vp}">✓ Preço visto (no mercado escolhido)</button></div></div>
 <div><button class="btn" data-ltclr type="button">Limpar filtros</button></div></div>
 <p class="sub" id="lt-c" role="status"></p><div id="lt-t"></div>
-<p class="sub">O selo ✓ no preço quer dizer que há anúncio ou preço de loja conferido para aquele modelo naquele mercado. O ≈ é estimativa. <button class="lk" data-px type="button">Como calculamos os preços</button></p></div>`;ltR()}
+<p class="sub">“Visto” quer dizer que há anúncio ou preço de loja conferido para aquele modelo naquele mercado; “estimado” é calculado. <button class="lk" data-px type="button">Como calculamos os preços</button></p></div>`;ltR()}
 function ltClear(){Object.assign(LT,{q:"",mt:"",a:YMIN,z:YMAX,mn:false,va:false,vp:false});["b","c","f","r"].forEach(k=>LT[k].clear());ltCtl()}
 function ltFocus(sel){const e=document.querySelector(sel);if(e)e.focus()}
 document.addEventListener("input",e=>{if(e.target.id=="lt-q"){LT.q=e.target.value;ltR()}else if(e.target.id=="lt-a"||e.target.id=="lt-z"){const v=parseInt(e.target.value,10);if(isNaN(v))return;if(e.target.id=="lt-a")LT.a=Math.max(YMIN,Math.min(v,YMAX));else LT.z=Math.max(YMIN,Math.min(v,YMAX));ltR()}});
