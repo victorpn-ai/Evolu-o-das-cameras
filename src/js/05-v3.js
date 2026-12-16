@@ -12,8 +12,8 @@ window.toast=function(msg,act){const t=$("#toast");t.textContent="";const s=docu
  t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),act?6500:3200)};
 
 /* ---------- abas: aria-current, título, histórico (voltar funciona), marco principal ---------- */
-const TT={tree:"Mapa",lst:"Lista",tl:"Linha do tempo",lens:"Lentes",buy:"Busca ideal",col:"Minha coleção",guide:"Guia"};
-const MAIN={tree:".wrap",lst:"#lst",tl:"#tl",lens:"#lens",buy:"#buy",col:"#col",guide:"#guide"};
+const TT={tree:"Mapa",lst:"Lista",tl:"Linha do tempo",lens:"Lentes",buy:"Busca ideal",col:"Minha coleção",wsh:"Desejos",guide:"Guia"};
+const MAIN={tree:".wrap",lst:"#lst",tl:"#tl",lens:"#lens",buy:"#buy",col:"#col",wsh:"#wsh",guide:"#guide"};
 const _tab=window.tab;
 window.tab=function(k,np){
  const ch=k!==window.__ct;window.__ct=k;_tab(k);
@@ -148,7 +148,7 @@ rove();
 
 /* ---------- link direto: abre na aba/câmera pedida, sem a tela inicial ---------- */
 (function(){
- const q=new URLSearchParams(location.hash.slice(1)),t=q.get("t");
+ const q=new URLSearchParams(location.hash.slice(1)),t=q.has("w")?"wsh":q.get("t");   /* #w=… é uma lista de desejos compartilhada (10-desejos.js) */
  const deep=(t&&TABS[t]&&t!="tree")||q.get("s");
  if(deep){$("#hero").classList.add("gone");Promise.resolve().then(()=>{$("#open").click();if(t&&TABS[t]&&t!="tree")window.tab(t,true)})}   /* depois que todos os módulos carregaram (preços, lista, fotos) */
  else setTimeout(()=>{try{$("#open").focus({preventScroll:true})}catch(e){}},900);

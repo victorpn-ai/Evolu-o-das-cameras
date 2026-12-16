@@ -1,6 +1,6 @@
 # A Evolução da Câmeras
 
-Mapa interativo da genealogia de **498 câmeras de 24 marcas**, de 1901 a 2025: árvore por família, lista ordenável, linha do tempo, lentes e adaptadores, preços de usado no Brasil, Japão e EUA, busca da câmera ideal, coleção pessoal e exportação para Excel.
+Mapa interativo da genealogia de **498 câmeras de 24 marcas**, de 1901 a 2025: árvore por família, lista ordenável, linha do tempo, lentes e adaptadores, preços de usado no Brasil, Japão e EUA, busca da câmera ideal, coleção pessoal, lista de desejos que dá para compartilhar por link e exportação para Excel.
 
 Site no ar: https://victorpn-ai.github.io/Evolu-o-das-cameras/
 
@@ -38,6 +38,18 @@ Quem tem pouca experiência com programação **não precisa mexer em nada disso
 ## Como os preços funcionam
 
 Cada câmera tem três preços de usado (Brasil, Japão, EUA). O selo **✓ visto** quer dizer que há anúncio ou preço de loja daquele modelo, com fonte e data. O selo **≈ estimado** quer dizer que o valor foi calculado: preço de referência dos EUA × câmbio × fator do tipo de câmera. O passo a passo completo aparece no site, no botão "Como calculamos os preços".
+
+## Lista de desejos
+
+A aba **Desejos** (ícone de coração) guarda as câmeras que a pessoa quer comprar. É diferente da **Minha coleção**, que guarda as que ela já tem.
+
+- **Como marcar:** botão de coração ("Desejo") na ficha da câmera, na aba Lista e nas sugestões da Busca ideal.
+- **O que mostra:** preço de usado no mercado escolhido (Brasil, Japão ou EUA) com o selo visto ou estimado, total estimado em faixa (mínimo a máximo), prioridade (alta, média, baixa), uma nota curta por câmera e os links para procurar anúncios. O botão **Já comprei** tira a câmera dos desejos e põe em Minha coleção.
+- **Onde ficam os dados:** só no navegador de quem usa, na chave `evcam_wish` do `localStorage`. Não há servidor nem conta. Se o navegador não deixar salvar (por exemplo, dentro de um aplicativo que bloqueia o armazenamento), a lista vale só até fechar a página, e a aba avisa.
+- **Compartilhar por link:** o botão "Copiar link da lista" gera um endereço com `#w=` e os códigos das câmeras (por exemplo `#w=ae1,f1,40d`). A prioridade vai junto (`&wp=`). As notas só vão se a pessoa marcar a opção, em `&wn=`. Quem abre o link vê a lista numa tela marcada como **Lista compartilhada**, que não mexe na lista dela, com os botões "Adicionar todas à minha lista" e "Fechar". A lista inteira está dentro do próprio link, nada é enviado a um servidor. Códigos que não existem no mapa são ignorados.
+- **Backup:** "Salvar backup" baixa o arquivo `desejos-camera.json`. "Restaurar backup" lê esse arquivo e junta com a lista atual, sem apagar nada. Também dá para copiar a lista como texto ou baixar um CSV (para abrir no Excel).
+
+Código em `src/js/10-desejos.js` e `src/css/desejos.css`.
 
 ## Dados conferidos
 

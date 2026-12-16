@@ -1,0 +1,71 @@
+/* ===== Aba Desejos (lista de desejos) ===== */
+#wsh{flex:1;min-height:0;overflow:auto}
+#wsh .gw{padding-bottom:40px;animation:none}
+#wsh .rc{animation:none}
+/* botão de coração: ficha, Lista e Busca ideal */
+.wbt{display:inline-flex;align-items:center;justify-content:center;gap:6px;vertical-align:top}
+.wbt svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wbt.on svg{fill:currentColor}
+.btn.wbt.on{color:var(--ac);border-color:var(--ac)}
+.ib.wbt{padding:0}.ib.wbt svg{width:17px;height:17px}
+@media(prefers-reduced-motion:no-preference){.wbt svg{transition:transform .18s}.wbt.on svg{transform:scale(1.1)}}
+/* contador na aba */
+.wbg{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;margin-left:6px;border-radius:99px;background:var(--acb);color:#fff;font:700 11px/1 "DM Sans",sans-serif;vertical-align:middle}
+.wbg[hidden]{display:none}
+/* corpo da aba */
+.wint{max-width:760px}
+.wsum{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end;justify-content:space-between;background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;margin:12px 0}
+.wsum .wn{font:700 18px "Space Grotesk",sans-serif}
+.wtot{font-size:15px;margin:2px 0}
+.wsum small.sub{display:block;max-width:560px}
+.wctl{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:flex-end}
+.wctl .grp{gap:6px}
+.wact{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.wlkd{margin:8px 0 4px}
+.wlkd summary{cursor:pointer;color:var(--ac);min-height:32px;display:flex;align-items:center;font-size:13px}
+.wlkd .in{margin:6px 0 2px;font-size:13px}
+.wlkd .ck{margin-top:6px}
+.wmem{background:color-mix(in srgb,#f59e0b 16%,var(--cd));border:1px solid color-mix(in srgb,#f59e0b 55%,var(--bd));border-radius:12px;padding:10px 14px;margin:10px 0;font-size:13px}
+.wbn{border:2px solid var(--ac);background:color-mix(in srgb,var(--ac) 7%,var(--cd));border-radius:14px;padding:14px 16px;margin:12px 0}
+.wbn>b{font:700 17px "Space Grotesk",sans-serif}.wbn p{margin:4px 0 12px}
+.wem{margin-top:18px;gap:12px;justify-items:center}
+.wem>svg{width:46px;height:46px;fill:none;stroke:var(--ac);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wem p{max-width:520px;margin:0}.wem .tch{justify-content:center;margin-top:8px}
+.wh.wi0{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.17em;fill:none;stroke:var(--ac);stroke-width:2;stroke-linejoin:round}
+/* cartão */
+.wl{align-items:start;grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+.wi .ac .btn{padding:8px 11px}
+.wi .wpr{margin:2px 0;font-size:13px}.wi .wpr small a{color:inherit}
+.wmine{align-self:flex-start;font-size:11.5px;font-weight:700;border:1px solid var(--bd);border-radius:99px;padding:2px 10px}
+.wpri{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.wpri>span{font-size:11.5px;color:var(--mu);margin-right:2px}
+.wi .wpri .qc{font-size:12.5px;padding:3px 12px}
+.wnl{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--mu)}
+.wpv{margin:0;font-size:13px}
+.wnv{margin:0;font-size:13px;border-left:3px solid var(--bd);padding-left:10px;overflow-wrap:anywhere}
+.wi .ac{margin-top:4px}
+.wi .srd{margin-top:2px}
+/* foco bem visível nos campos da aba (os campos do site só trocam a cor da borda) */
+#wsh input.in:focus-visible,#wsh select.sl:focus-visible{outline:2px solid var(--ring);outline-offset:1px}
+@media(pointer:coarse){.wlkd summary,.wi .srd summary{min-height:44px}.wi .wpri .qc{min-height:44px;padding:6px 16px}.wsum .lk{display:inline-flex;align-items:center;min-height:44px}#wsh .ck input{width:24px;height:24px;flex:none}}
+/* celular: 8 abas na barra de baixo, contador sobre o ícone */
+@media(max-width:600px){
+#app header .tabs{grid-template-columns:repeat(8,1fr)}
+#app .tab[data-tab=wsh]{position:relative}
+.wbg{position:absolute;top:2px;left:calc(50% + 3px);margin:0;min-width:16px;height:16px;padding:0 4px;font-size:10px}
+.wsum{padding:12px}
+.wctl{width:100%}
+.wl{grid-template-columns:1fr}
+.wact{display:grid;grid-template-columns:1fr 1fr}
+.wact .btn{width:100%;padding-left:8px;padding-right:8px}
+.wact1 .btn.p{grid-column:1/-1}
+}
+/* com 8 abas o cabeçalho ficou mais largo: o contador de câmeras some um pouco antes e as abas apertam em telas médias */
+@media(max-width:1470px){#app .stat{display:none}}
+/* tablet: com 8 abas, os nomes curtos da barra do celular cabem em uma linha */
+@media(min-width:601px) and (max-width:860px){
+#app header .tabs{flex-wrap:nowrap}
+#app header .tabs .tab,#app header .tabs .home{white-space:nowrap;flex:none;padding:6px 8px}
+#app header .tabs .tx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#app header .tabs .sx{display:inline}
+}
+@media(min-width:601px) and (max-width:660px){#app header .tabs .tab,#app header .tabs .home{padding:6px 4px}}
