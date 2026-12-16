@@ -1,0 +1,2112 @@
+[
+  {
+    "id": "sony-fe-50-f18",
+    "nome": "Sony FE 50mm F1.8 (SEL50F18F)",
+    "marca": "Sony",
+    "encaixe": "Sony E",
+    "tipo": "fixa",
+    "focal_min": 50,
+    "focal_max": 50,
+    "ab_max": 1.8,
+    "ab_max_tele": 1.8,
+    "ab_min": 22,
+    "cobertura": "full frame",
+    "ano": 2016,
+    "ano_fim": null,
+    "peso_g": 186,
+    "filtro_mm": 49,
+    "dist_min_foco_m": 0.45,
+    "foco": "motor na lente",
+    "motor": "motor DC (foco por unidade)",
+    "estabilizacao": null,
+    "lamelas": 7,
+    "construcao": "6 elementos em 5 grupos (1 asférico)",
+    "vedada": null,
+    "uso": [
+      "retrato",
+      "rua",
+      "baixa-luz",
+      "viagem",
+      "uso-geral"
+    ],
+    "resumo": "Normal de 50 mm f/1.8 para câmeras Sony E de formato completo. Pesa 186 g, tem diafragma de 7 lâminas circulares e foco por motor DC. Em corpos APS-C equivale a cerca de 75 mm. Atende retrato, rua e pouca luz sem peso extra na mochila.",
+    "pontos_fortes": [
+      "Leve (186 g) e compacta, com rosca de 49 mm",
+      "f/1,8 permite fundo desfocado e fotos em ambientes escuros",
+      "Diafragma de 7 lâminas circulares",
+      "Preço de usada baixo em comparação com outras FE"
+    ],
+    "pontos_fracos": [
+      "Sem estabilização na lente (depende do sensor do corpo)",
+      "Usa motor DC; lentes G/GM da Sony usam atuadores lineares ou SSM",
+      "A Sony não anuncia vedação contra poeira e umidade"
+    ],
+    "dica_usada": "Confira se o foco automático não fica 'caçando', se o anel de foco manual gira sem folga e se não há poeira, fungo ou riscos contra a luz. Como a lente não tem estabilizador, em corpos sem estabilização no sensor teste fotos com mão livre antes de fechar a compra.",
+    "preco": {
+      "usd": [
+        85,
+        115
+      ],
+      "ref": "MPB (EUA): unidades Well used e Good a US$ 83–100 na consulta; teto arredondado para cima para estado melhor",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 83,
+          "max": 100,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/sony-fe-50mm-f-1-8/well-used",
+          "data": "2026-12-16",
+          "obs": "Well used US$ 83; Good US$ 95–100 (3 anúncios exibidos)"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Sony: especificações do FE 50mm F1.8",
+        "u": "https://www.sony.co.uk/electronics/camera-lenses/sel50f18f/specifications"
+      },
+      {
+        "t": "Imaging Resource: Sony FE 50mm f/1.8 SEL50F18F",
+        "u": "https://www.imaging-resource.com/lenses/sony/fe-50mm-f1.8-sel50f18f/specifications/"
+      },
+      {
+        "t": "DXOMark: Sony FE 50mm F1.8 (especificações)",
+        "u": "https://www.dxomark.com/Lenses/Sony/Sony-FE-50mm-F18---Specifications"
+      },
+      {
+        "t": "MPB: Sony FE 50mm f/1.8 usada",
+        "u": "https://www.mpb.com/en-us/product/sony-fe-50mm-f-1-8/well-used"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "sony-fe-85-f18",
+    "nome": "Sony FE 85mm F1.8 (SEL85F18)",
+    "marca": "Sony",
+    "encaixe": "Sony E",
+    "tipo": "fixa",
+    "focal_min": 85,
+    "focal_max": 85,
+    "ab_max": 1.8,
+    "ab_max_tele": 1.8,
+    "ab_min": 22,
+    "cobertura": "full frame",
+    "ano": 2017,
+    "ano_fim": null,
+    "peso_g": 371,
+    "filtro_mm": 67,
+    "dist_min_foco_m": 0.8,
+    "foco": "motor na lente",
+    "motor": "duplo atuador linear (Double Linear Motor)",
+    "estabilizacao": null,
+    "lamelas": 9,
+    "construcao": "9 elementos em 8 grupos (1 ED)",
+    "vedada": true,
+    "uso": [
+      "retrato",
+      "casamento",
+      "baixa-luz",
+      "rua"
+    ],
+    "resumo": "Tele curto de 85 mm f/1.8 para câmeras Sony E de formato completo. Tem 9 lâminas circulares, foco por duplo atuador linear e construção resistente a poeira e umidade. Pesa 371 g e usa filtros de 67 mm. É a escolha comum para retratos e fotos em pouca luz no sistema FE.",
+    "pontos_fortes": [
+      "Foco por duplo atuador linear",
+      "9 lâminas arredondadas dão fundo desfocado suave",
+      "Vedada contra poeira e umidade",
+      "Peso moderado (371 g) para um 85 mm f/1.8"
+    ],
+    "pontos_fracos": [
+      "Sem estabilização na lente (depende do corpo)",
+      "Distância mínima de foco de 0,8 m (ampliação 0,13x), não serve para fotos de detalhe"
+    ],
+    "dica_usada": "Teste o foco automático em distâncias curta e longa e o anel de foco manual (deve girar sem falhas). Procure poeira ou fungo entre os elementos contra uma luz forte; como a lente é vedada, qualquer sinal de umidade interna é motivo para desistir.",
+    "preco": {
+      "usd": [
+        330,
+        420
+      ],
+      "ref": "MPB (EUA): 70 unidades de US$ 129 a 419; Good US$ 334, Excellent US$ 369, Like new US$ 419",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 129,
+          "max": 419,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/sony-fe-85mm-f-1-8",
+          "data": "2026-12-14",
+          "obs": "70 unidades; Good a partir de US$ 334, Like new US$ 419"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Sony: especificações do FE 85mm F1.8",
+        "u": "https://www.sony.co.uk/electronics/camera-lenses/sel85f18/specifications"
+      },
+      {
+        "t": "Imaging Resource: Sony FE 85mm f/1.8 SEL85F18",
+        "u": "https://imaging-resource.com/lenses/sony/fe-85mm-f1.8-sel85f18/specifications"
+      },
+      {
+        "t": "MPB: Sony FE 85mm f/1.8 usada",
+        "u": "https://www.mpb.com/en-us/product/sony-fe-85mm-f-1-8"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "sony-e-18-55-oss",
+    "nome": "Sony E 18-55mm F3.5-5.6 OSS (SEL1855)",
+    "marca": "Sony",
+    "encaixe": "Sony E",
+    "tipo": "zoom",
+    "focal_min": 18,
+    "focal_max": 55,
+    "ab_max": 3.5,
+    "ab_max_tele": 5.6,
+    "ab_min": 32,
+    "cobertura": "APS-C",
+    "ano": 2010,
+    "ano_fim": null,
+    "peso_g": 194,
+    "filtro_mm": 49,
+    "dist_min_foco_m": 0.25,
+    "foco": "motor na lente",
+    "motor": "motor de passo",
+    "estabilizacao": "OSS (estabilização óptica)",
+    "lamelas": 7,
+    "construcao": "11 elementos em 9 grupos (4 asféricos)",
+    "vedada": false,
+    "uso": [
+      "viagem",
+      "uso-geral",
+      "rua"
+    ],
+    "resumo": "Zoom de kit 18-55 mm f/3.5-5.6 para câmeras Sony E de sensor APS-C (27-82,5 mm em equivalência), com estabilização óptica OSS. Foi lançado em 2010 com as primeiras NEX e acompanhou kits como os da NEX-5 e NEX-7. Pesa 194 g e usa filtros de 49 mm.",
+    "pontos_fortes": [
+      "Leve (194 g) e compacto",
+      "Estabilização óptica OSS na própria lente",
+      "Foca a partir de 25 cm",
+      "Preço de usado muito baixo"
+    ],
+    "pontos_fracos": [
+      "Abertura variável: fecha para f/5.6 na ponta de 55 mm",
+      "Sem vedação contra poeira e umidade",
+      "Construção de lente de kit, com tubo que se estende ao dar zoom"
+    ],
+    "dica_usada": "Gire o zoom em toda a faixa (sem travas ou folga lateral), teste o foco automático e ligue e desligue o OSS no menu da câmera. Contra a luz, procure poeira e fungo entre os elementos.",
+    "preco": {
+      "usd": [
+        60,
+        100
+      ],
+      "ref": "MPB (EUA): 50 unidades de US$ 43 a 99; Good ≈ US$ 80, Excellent US$ 99",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 43,
+          "max": 99,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/sony-e-18-55mm-f-3-5-5-6-oss",
+          "data": "2026-10-28",
+          "obs": "50 unidades; Good ≈ US$ 80, Excellent US$ 99"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Sony: página do E 18-55mm F3.5-5.6 OSS",
+        "u": "https://www.sony.co.uk/electronics/camera-lenses/sel1855"
+      },
+      {
+        "t": "Imaging Resource: Sony E 18-55mm f/3.5-5.6 OSS",
+        "u": "https://imaging-resource.com/lenses/sony/e-18-55mm-f3.5-5.6-oss-sel1855/specifications"
+      },
+      {
+        "t": "Photography Life: Sony E 18-55mm f/3.5-5.6 OSS",
+        "u": "https://photographylife.com/lenses/sony-e-18-55mm-f3-5-5-6-oss"
+      },
+      {
+        "t": "Michael Hohner: dados técnicos Sony E 18-55/3.5-5.6 OSS",
+        "u": "https://mhohner.de/sony-minolta/onelens/e18-55f35?lg=e"
+      },
+      {
+        "t": "MPB: Sony E 18-55mm usada",
+        "u": "https://www.mpb.com/en-us/product/sony-e-18-55mm-f-3-5-5-6-oss"
+      }
+    ],
+    "confianca": "alta",
+    "wiki": "Sony E 18-55mm F3.5-5.6 OSS",
+    "kit_com": [
+      "nex5",
+      "nex7"
+    ]
+  },
+  {
+    "id": "sony-fe-28-70-oss",
+    "nome": "Sony FE 28-70mm F3.5-5.6 OSS (SEL2870)",
+    "marca": "Sony",
+    "encaixe": "Sony E",
+    "tipo": "zoom",
+    "focal_min": 28,
+    "focal_max": 70,
+    "ab_max": 3.5,
+    "ab_max_tele": 5.6,
+    "ab_min": 36,
+    "cobertura": "full frame",
+    "ano": 2013,
+    "ano_fim": null,
+    "peso_g": 295,
+    "filtro_mm": 55,
+    "dist_min_foco_m": 0.3,
+    "foco": "motor na lente",
+    "motor": "motor linear",
+    "estabilizacao": "OSS (estabilização óptica)",
+    "lamelas": 7,
+    "construcao": "9 elementos em 8 grupos",
+    "vedada": null,
+    "uso": [
+      "viagem",
+      "uso-geral",
+      "paisagem",
+      "rua"
+    ],
+    "resumo": "Zoom de kit 28-70 mm f/3.5-5.6 para câmeras Sony E de formato completo, lançado em 2013 com as primeiras A7. Tem estabilização OSS, 7 lâminas circulares e pesa 295 g. Foi vendido em kits de várias A7 e hoje é comum no mercado de usados por ser barato. A Sony também lista uma versão II.",
+    "pontos_fortes": [
+      "Cobre de grande angular a tele curto em 295 g",
+      "Estabilização óptica OSS",
+      "Preço de usado baixo, pois é muito vendido em kits"
+    ],
+    "pontos_fracos": [
+      "Abertura variável (f/5.6 em 70 mm), fraca em pouca luz",
+      "Foco a 0,3 m na ponta larga (0,45 m na tele), sem recurso de macro",
+      "Sem vedação declarada pela Sony"
+    ],
+    "dica_usada": "Teste o zoom do início ao fim (sem raspar ou travar), o foco automático e o OSS. Em lente de kit usada, confira se vem com tampas e sombrinha e procure poeira interna. Existe a versão II (SEL28702): confira qual está sendo vendida.",
+    "preco": {
+      "usd": [
+        90,
+        135
+      ],
+      "ref": "MPB (EUA): 171 unidades de US$ 50 a 134; Good US$ 120, Excellent US$ 134",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 50,
+          "max": 134,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/used-equipment/used-photo-and-video/used-lenses/used-sony-lenses/sony-fe-28-70mm-f-3-5-5-6-oss/",
+          "data": "2026-12-13",
+          "obs": "171 unidades; Good US$ 120, Excellent US$ 134"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Sony: especificações do FE 28-70mm F3.5-5.6 OSS",
+        "u": "https://www.sony.co.uk/electronics/camera-lenses/sel2870/specifications"
+      },
+      {
+        "t": "Michael Hohner: dados técnicos Sony FE 28-70/3.5-5.6 OSS",
+        "u": "https://mhohner.de/sony-minolta/onelens/e28-70f35"
+      },
+      {
+        "t": "MPB: Sony FE 28-70mm usada",
+        "u": "https://www.mpb.com/en-us/used-equipment/used-photo-and-video/used-lenses/used-sony-lenses/sony-fe-28-70mm-f-3-5-5-6-oss/"
+      }
+    ],
+    "confianca": "alta",
+    "wiki": "Sony FE 28-70mm F3.5-5.6 OSS",
+    "kit_com": [
+      "a7",
+      "a7ii",
+      "a7iii",
+      "a7iv"
+    ],
+    "substituida_por": "Sony FE 28-70mm F3.5-5.6 OSS II (SEL28702)"
+  },
+  {
+    "id": "sony-fe-24-70-f28-gm",
+    "nome": "Sony FE 24-70mm F2.8 GM (SEL2470GM)",
+    "marca": "Sony",
+    "encaixe": "Sony E",
+    "tipo": "zoom",
+    "focal_min": 24,
+    "focal_max": 70,
+    "ab_max": 2.8,
+    "ab_max_tele": 2.8,
+    "ab_min": 22,
+    "cobertura": "full frame",
+    "ano": 2016,
+    "ano_fim": null,
+    "peso_g": 886,
+    "filtro_mm": 82,
+    "dist_min_foco_m": 0.38,
+    "foco": "motor na lente",
+    "motor": "Direct Drive SSM (DDSSM)",
+    "estabilizacao": null,
+    "lamelas": 9,
+    "construcao": "18 elementos em 13 grupos",
+    "vedada": true,
+    "uso": [
+      "casamento",
+      "documental",
+      "viagem",
+      "video",
+      "uso-geral"
+    ],
+    "resumo": "Zoom padrão profissional f/2.8 constante para Sony E de formato completo (linha G Master), lançado em 2016. Tem 9 lâminas circulares, motor Direct Drive SSM, rosca de 82 mm e pesa 886 g. Foi sucedido pelo FE 24-70mm F2.8 GM II, bem mais leve.",
+    "pontos_fortes": [
+      "Abertura constante f/2.8 em toda a faixa",
+      "Motor DDSSM para foco rápido",
+      "Vedação contra poeira e umidade",
+      "Linha G Master com 9 lâminas circulares"
+    ],
+    "pontos_fracos": [
+      "Pesada (886 g) e grande (rosca de 82 mm)",
+      "Sem estabilização na lente",
+      "Substituída pela versão II, mais leve e com foco mais próximo"
+    ],
+    "dica_usada": "Teste o foco automático em toda a faixa de zoom e o anel de foco (sem ruídos ou pontos duros), confira o anel de zoom e procure poeira entre os elementos. Em lente pesada de 886 g, verifique se não há folga no encaixe da câmera e se a sombrinha original veio junto.",
+    "preco": {
+      "usd": [
+        900,
+        1100
+      ],
+      "ref": "MPB (EUA): 60 unidades de US$ 789 a 1.199; Well used US$ 794, Good US$ 959, Excellent US$ 1.089",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 789,
+          "max": 1199,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/sony-fe-24-70mm-f-2-8-gm/well-used",
+          "data": "2026-12-15",
+          "obs": "60 unidades; Good US$ 959, Excellent US$ 1.089"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Sony: especificações do FE 24-70mm F2.8 GM",
+        "u": "https://www.sony.co.uk/electronics/camera-lenses/sel2470gm/specifications"
+      },
+      {
+        "t": "DXOMark: Sony FE 24-70mm F2.8 GM (especificações)",
+        "u": "https://dxomark.com/Lenses/Sony/Sony-FE-24-70mm-F28-GM---Specifications"
+      },
+      {
+        "t": "Sony: especificações do FE 24-70mm F2.8 GM II (sucessora)",
+        "u": "https://www.sony.co.in/lenses/products/sel2470gm2/spec?view=plaintext"
+      },
+      {
+        "t": "MPB: Sony FE 24-70mm f/2.8 GM usada",
+        "u": "https://www.mpb.com/en-us/product/sony-fe-24-70mm-f-2-8-gm/well-used"
+      }
+    ],
+    "confianca": "alta",
+    "wiki": "Sony FE 24-70mm F2.8 GM",
+    "substituida_por": "Sony FE 24-70mm F2.8 GM II (SEL2470GM2)"
+  },
+  {
+    "id": "sigma-30-f14-dc-dn-e",
+    "nome": "Sigma 30mm F1.4 DC DN | Contemporary (Sony E)",
+    "marca": "Sigma",
+    "encaixe": "Sony E",
+    "tipo": "fixa",
+    "focal_min": 30,
+    "focal_max": 30,
+    "ab_max": 1.4,
+    "ab_max_tele": 1.4,
+    "ab_min": 16,
+    "cobertura": "APS-C",
+    "ano": 2016,
+    "ano_fim": null,
+    "peso_g": 265,
+    "filtro_mm": 52,
+    "dist_min_foco_m": 0.3,
+    "foco": "motor na lente",
+    "motor": "motor de passo (stepping)",
+    "estabilizacao": null,
+    "lamelas": 9,
+    "construcao": "9 elementos em 7 grupos",
+    "vedada": false,
+    "uso": [
+      "rua",
+      "retrato",
+      "baixa-luz",
+      "video",
+      "uso-geral"
+    ],
+    "resumo": "Lente fixa de 30 mm f/1.4 da Sigma para câmeras Sony E de sensor APS-C (cerca de 45 mm em equivalência), da linha Contemporary. Tem 9 lâminas arredondadas, foco por motor de passo e pesa 265 g. A Sigma vende a mesma lente em outros encaixes.",
+    "pontos_fortes": [
+      "Abertura f/1,4 por preço baixo no sistema APS-C",
+      "Leve (265 g) para a abertura",
+      "9 lâminas arredondadas",
+      "Foco a partir de 30 cm"
+    ],
+    "pontos_fracos": [
+      "Corpo de plástico, sem vedação",
+      "Projetada para APS-C (DC); em câmeras full frame a imagem sai recortada",
+      "Distorção em barril moderada e leve vinheta em f/1.4 (Wikipedia)"
+    ],
+    "dica_usada": "Teste o foco automático (com as câmeras Sony usa o Fast Hybrid AF), o anel de foco manual e a limpeza da lente frontal. Confira se o encaixe é E: a Sigma vende a mesma lente para outros sistemas, e o adaptador de encaixe errado não resolve.",
+    "preco": {
+      "usd": [
+        235,
+        300
+      ],
+      "ref": "MPB (EUA): 54 unidades de US$ 209 a 304",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 209,
+          "max": 304,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/sigma-30mm-f-1-4-dc-dn-contemporary-sony-e-fit",
+          "data": "2026-12-15",
+          "obs": "54 unidades; Well used US$ 244, Excellent US$ 294"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Sigma: especificações da 30mm F1.4 DC DN | Contemporary",
+        "u": "https://www.sigma-global.com/en/lenses/c016_30_14/specification.html"
+      },
+      {
+        "t": "Wikipedia: Sigma 30mm F1.4 DC DN",
+        "u": "https://en.wikipedia.org/wiki/Sigma_30mm_F1.4_DC_DN"
+      },
+      {
+        "t": "MPB: Sigma 30mm f/1.4 DC DN para Sony E, usada",
+        "u": "https://www.mpb.com/en-us/product/sigma-30mm-f-1-4-dc-dn-contemporary-sony-e-fit"
+      }
+    ],
+    "confianca": "alta",
+    "wiki": "Sigma 30mm F1.4 DC DN"
+  },
+  {
+    "id": "tamron-28-75-f28-rxd-e",
+    "nome": "Tamron 28-75mm F/2.8 Di III RXD (A036)",
+    "marca": "Tamron",
+    "encaixe": "Sony E",
+    "tipo": "zoom",
+    "focal_min": 28,
+    "focal_max": 75,
+    "ab_max": 2.8,
+    "ab_max_tele": 2.8,
+    "ab_min": 22,
+    "cobertura": "full frame",
+    "ano": 2018,
+    "ano_fim": null,
+    "peso_g": 550,
+    "filtro_mm": 67,
+    "dist_min_foco_m": 0.19,
+    "foco": "motor na lente",
+    "motor": "RXD (motor de passo)",
+    "estabilizacao": null,
+    "lamelas": 9,
+    "construcao": "15 elementos em 12 grupos",
+    "vedada": true,
+    "uso": [
+      "viagem",
+      "casamento",
+      "documental",
+      "video",
+      "uso-geral"
+    ],
+    "resumo": "Zoom padrão f/2.8 constante da Tamron para Sony E de formato completo, lançado em 2018. Pesa 550 g, tem rosca de 67 mm, 9 lâminas circulares e foco por motor de passo RXD. Chega a 0,19 m de foco no lado grande-angular e tem construção resistente à umidade. A Tamron lançou depois a versão G2 (A063).",
+    "pontos_fortes": [
+      "f/2.8 constante em 550 g, bem mais leve que o 24-70 GM",
+      "Foco próximo de 19 cm em 28 mm",
+      "Construção resistente à umidade e revestimento de flúor",
+      "9 lâminas circulares"
+    ],
+    "pontos_fracos": [
+      "Sem estabilização na lente",
+      "Zoom de 28 mm (não chega a 24 mm)",
+      "Substituída pela versão G2 (A063)"
+    ],
+    "dica_usada": "Teste o foco automático em todo o zoom e o anel de foco (o motor RXD é silencioso, então ruído estranho indica problema). Procure poeira entre os elementos e confira o encaixe de metal e a vedação de borracha do mount.",
+    "preco": {
+      "usd": [
+        560,
+        650
+      ],
+      "ref": "MPB (EUA): 22 unidades de US$ 559 a 649; Good US$ 584, Excellent US$ 614",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 559,
+          "max": 649,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/tamron-28-75mm-f-2-8-di-iii-rxd-sony-fe-fit",
+          "data": "2026-12-16",
+          "obs": "22 unidades; Good US$ 584, Excellent US$ 614"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Tamron: página da 28-75mm F/2.8 Di III RXD (A036)",
+        "u": "https://www.tamron.com/global/consumer/lenses/a036/index.html"
+      },
+      {
+        "t": "Imaging Resource: Tamron 28-75mm f/2.8 Di III RXD",
+        "u": "https://imaging-resource.com/lenses/tamron/28-75mm-f2.8-di-iii-rxd/specifications"
+      },
+      {
+        "t": "MPB: Tamron 28-75mm f/2.8 Di III RXD usada",
+        "u": "https://www.mpb.com/en-us/product/tamron-28-75mm-f-2-8-di-iii-rxd-sony-fe-fit"
+      }
+    ],
+    "confianca": "alta",
+    "substituida_por": "Tamron 28-75mm F/2.8 Di III VXD G2 (A063)"
+  },
+  {
+    "id": "minolta-af-50-f17",
+    "nome": "Minolta AF 50mm f/1.7",
+    "marca": "Minolta",
+    "encaixe": "Sony A (Minolta)",
+    "tipo": "fixa",
+    "focal_min": 50,
+    "focal_max": 50,
+    "ab_max": 1.7,
+    "ab_max_tele": 1.7,
+    "ab_min": 22,
+    "cobertura": "full frame",
+    "ano": 1985,
+    "ano_fim": null,
+    "peso_g": 182,
+    "filtro_mm": 49,
+    "dist_min_foco_m": 0.45,
+    "foco": "motor no corpo",
+    "motor": "parafuso no corpo (motor do corpo)",
+    "estabilizacao": null,
+    "lamelas": 7,
+    "construcao": "6 elementos em 5 grupos",
+    "vedada": null,
+    "uso": [
+      "retrato",
+      "baixa-luz",
+      "rua",
+      "uso-geral"
+    ],
+    "resumo": "Normal clássica da Minolta para o encaixe A (Maxxum/Dynax e Sony Alpha com motor no corpo), lançada em 1985. Tem 6 elementos em 5 grupos, 7 lâminas e foco por parafuso movido pelo motor do corpo. Existe uma versão posterior com interior alterado (cerca de 174 g). Serve em Sony E com adaptador A→E.",
+    "pontos_fortes": [
+      "Leve, pequena e barata",
+      "f/1,7 dá boa luz e bokeh agradável (Photozone)",
+      "Resiste bem a flare (Photozone)"
+    ],
+    "pontos_fracos": [
+      "Bordas moles em f/1.7 e só boas a partir de cerca de f/5.6 (Photozone)",
+      "Foco ruidoso, pois depende do motor do corpo",
+      "Anel de foco emborrachado que pode ficar pegajoso (Photozone)"
+    ],
+    "dica_usada": "Como o foco depende do motor do corpo, em Sony E só há AF com adaptadores que tenham motor próprio; confira isso antes de comprar. Teste o anel de foco (borracha que pode ficar pegajosa), a sombrinha embutida (pode estar frouxa) e névoa interna. O peso nominal da Minolta é 170 g, mas pesagens independentes dão 182–186 g.",
+    "preco": {
+      "usd": [
+        60,
+        120
+      ],
+      "ref": "Photozone cita ~US$ 100 (teste antigo); Kamerastore (loja de usados na Europa) lista exemplar certificado a € 72 (referência € 99). Sem anúncio em US$ visto.",
+      "data": "2026-12",
+      "vistos": []
+    },
+    "fontes": [
+      {
+        "t": "Michael Hohner: dados técnicos Minolta AF 50/1.7",
+        "u": "https://www.mhohner.de/sony-minolta/onelens.php?id=af50f17"
+      },
+      {
+        "t": "Photozone: Minolta AF 50mm f/1.7 (teste legado)",
+        "u": "https://photozone.de/sony-alpha-aps-c-lens-tests/383-minolta_50_17"
+      },
+      {
+        "t": "LensTip: Konica Minolta AF 50mm f/1.7",
+        "u": "https://lenstip.com/208-Konica_Minolta_AF_50_mm_f_1.7-lens_specifications.html"
+      },
+      {
+        "t": "Kamerastore: Minolta 50mm f/1.7 Maxxum AF",
+        "u": "https://kamerastore.com/products/minolta-50mm-f1-7-maxxum-af"
+      }
+    ],
+    "confianca": "media",
+    "wiki": "Minolta AF 50mm f/1.7",
+    "notas_adaptacao": "Em Sony E exige adaptador A→E; sem motor no adaptador o foco é manual."
+  },
+  {
+    "id": "fuji-xf-35-f14-r",
+    "nome": "Fujifilm XF 35mm f/1.4 R",
+    "marca": "Fujifilm",
+    "encaixe": "Fujifilm X",
+    "tipo": "fixa",
+    "focal_min": 35,
+    "focal_max": 35,
+    "ab_max": 1.4,
+    "ab_max_tele": 1.4,
+    "ab_min": 16,
+    "cobertura": "APS-C",
+    "ano": 2012,
+    "ano_fim": null,
+    "peso_g": 187,
+    "filtro_mm": 52,
+    "dist_min_foco_m": 0.28,
+    "foco": "motor na lente",
+    "motor": null,
+    "estabilizacao": null,
+    "lamelas": 7,
+    "construcao": "8 elementos em 6 grupos (1 asférico)",
+    "vedada": null,
+    "uso": [
+      "rua",
+      "retrato",
+      "baixa-luz",
+      "documental",
+      "uso-geral"
+    ],
+    "resumo": "Lente fixa de 35 mm f/1.4 para câmeras Fujifilm X de sensor APS-C (cerca de 53 mm em equivalência), uma das primeiras do sistema, lançada em 2012. Tem anel de abertura, 7 lâminas arredondadas e pesa 187 g. Foca a 28 cm no modo macro e a 80 cm no modo normal.",
+    "pontos_fortes": [
+      "Compacta e leve (187 g) com f/1.4",
+      "Anel de abertura com cliques de 1/3 de stop",
+      "Boa construção em metal",
+      "Equivalente a um 50 mm, focal versátil"
+    ],
+    "pontos_fracos": [
+      "Ruído do diafragma e anel de abertura solto (Photography Life)",
+      "Foco automático um pouco barulhento (Digital Camera World)",
+      "Nitidez a f/1.4 é divergente entre testes: Photography Life elogia; Digital Camera World achou fraca abaixo de f/2.8"
+    ],
+    "dica_usada": "Teste o anel de abertura (folga e ruído do diafragma, um problema conhecido do modelo), o foco automático e o anel de foco (um teste achou-o duro e irregular). A tampa de borracha original some fácil; procure poeira e fungo contra a luz.",
+    "preco": {
+      "usd": [
+        400,
+        520
+      ],
+      "ref": "MPB (EUA): 51 unidades de US$ 344 a 579; Good US$ 449, Excellent US$ 504",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 344,
+          "max": 579,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/fujifilm-xf-35mm-f-1-4-r",
+          "data": "2026-12-11",
+          "obs": "51 unidades; Well used US$ 399, Good US$ 449, Excellent US$ 504"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Fujifilm: especificações do XF35mmF1.4 R",
+        "u": "https://www.fujifilm-x.com/en-gb/products/lenses/xf35mmf14-r/specifications/"
+      },
+      {
+        "t": "Photography Life: análise do Fuji XF 35mm f/1.4",
+        "u": "https://photographylife.com/reviews/fuji-xf-35mm-f1-4/5"
+      },
+      {
+        "t": "Digital Camera World: Fujinon XF35mm f/1.4 R",
+        "u": "https://www.digitalcameraworld.com/uk/reviews/fujifilm-fujinon-xf35mm-f14-r-review"
+      },
+      {
+        "t": "MPB: Fujifilm XF 35mm f/1.4 R usada",
+        "u": "https://www.mpb.com/en-us/product/fujifilm-xf-35mm-f-1-4-r"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "fuji-xf-18-55-f28-4-r",
+    "nome": "Fujifilm XF 18-55mm f/2.8-4 R LM OIS",
+    "marca": "Fujifilm",
+    "encaixe": "Fujifilm X",
+    "tipo": "zoom",
+    "focal_min": 18,
+    "focal_max": 55,
+    "ab_max": 2.8,
+    "ab_max_tele": 4,
+    "ab_min": 22,
+    "cobertura": "APS-C",
+    "ano": 2012,
+    "ano_fim": null,
+    "peso_g": 310,
+    "filtro_mm": 58,
+    "dist_min_foco_m": 0.3,
+    "foco": "motor na lente",
+    "motor": "motor linear (LM)",
+    "estabilizacao": "OIS, 4 stops (segundo Imaging Resource)",
+    "lamelas": 7,
+    "construcao": "14 elementos em 10 grupos (3 asféricos, 1 de dispersão anômala)",
+    "vedada": false,
+    "uso": [
+      "viagem",
+      "uso-geral",
+      "rua",
+      "documental"
+    ],
+    "resumo": "Zoom padrão 18-55 mm de abertura variável f/2.8-4 para câmeras Fujifilm X de sensor APS-C, lançado em setembro de 2012. Tem estabilização óptica, motor linear, 7 lâminas arredondadas e anel de abertura. A Fujifilm indica 310 g (outras fontes citam 330 g).",
+    "pontos_fortes": [
+      "Mais luminosa que um zoom de kit comum (f/2.8 na ponta larga)",
+      "Estabilização óptica (OIS)",
+      "Anel de abertura e construção em metal",
+      "Foco macro a partir de 30 cm"
+    ],
+    "pontos_fracos": [
+      "Sem vedação contra poeira e umidade (Photography Life)",
+      "Abertura variável: f/4 em 55 mm",
+      "Cantos moles em aberturas grandes e franjas arroxeadas relatadas (Photography Life)"
+    ],
+    "dica_usada": "Teste o estabilizador OIS, o zoom e o anel de abertura (sem folga), e veja o foco automático em toda a faixa. A Fujifilm cita 310 g e outras fontes 330 g: não use o peso para identificar a lente. Procure poeira entre os elementos, pois não há vedação.",
+    "preco": {
+      "usd": [
+        290,
+        350
+      ],
+      "ref": "MPB (EUA): 126 unidades de US$ 224 a 354; Good US$ 319, Excellent US$ 329",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 224,
+          "max": 354,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/fujifilm-xf-18-55mm-f-2-8-4-r-lm-ois/sku-4016865",
+          "data": "2026-12-16",
+          "obs": "126 unidades; Well used US$ 224, Good US$ 319, Excellent US$ 329"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Fujifilm: especificações do XF18-55mmF2.8-4 R LM OIS",
+        "u": "https://fujifilm-x.com/global/products/lenses/xf18-55mmf28-4-r-lm-ois/specifications/"
+      },
+      {
+        "t": "Imaging Resource: Fujinon XF 18-55mm f/2.8-4 R LM OIS",
+        "u": "https://www.imaging-resource.com/lenses/fujinon-xf-18-55mm-f-2-8-4-r-lm-ois/specifications/"
+      },
+      {
+        "t": "Photography Life: Fujifilm XF 18-55mm f/2.8-4 R LM OIS",
+        "u": "https://photographylife.com/lenses/fujifilm-xf-18-55mm-f2-8-4-r-lm-ois"
+      },
+      {
+        "t": "MPB: Fujifilm XF 18-55mm usada",
+        "u": "https://www.mpb.com/en-us/product/fujifilm-xf-18-55mm-f-2-8-4-r-lm-ois/sku-4016865"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "fuji-xf-56-f12-r",
+    "nome": "Fujifilm XF 56mm f/1.2 R",
+    "marca": "Fujifilm",
+    "encaixe": "Fujifilm X",
+    "tipo": "fixa",
+    "focal_min": 56,
+    "focal_max": 56,
+    "ab_max": 1.2,
+    "ab_max_tele": 1.2,
+    "ab_min": 16,
+    "cobertura": "APS-C",
+    "ano": 2014,
+    "ano_fim": null,
+    "peso_g": 405,
+    "filtro_mm": 62,
+    "dist_min_foco_m": 0.7,
+    "foco": "motor na lente",
+    "motor": null,
+    "estabilizacao": null,
+    "lamelas": 7,
+    "construcao": "11 elementos em 8 grupos (1 asférico, 2 ED)",
+    "vedada": false,
+    "uso": [
+      "retrato",
+      "casamento",
+      "baixa-luz",
+      "rua"
+    ],
+    "resumo": "Teleobjetiva de retrato 56 mm f/1.2 para câmeras Fujifilm X de sensor APS-C (cerca de 85 mm em equivalência), anunciada em 2014. Tem 7 lâminas arredondadas, rosca de 62 mm e pesa 405 g. A página da Fujifilm a marca como descontinuada; existem a versão XF 56mm f/1.2 R WR e a variante APD.",
+    "pontos_fortes": [
+      "Nitidez muito boa já em f/1.2 (Photography Life e Cameralabs)",
+      "Desfoque de fundo muito apreciado (Photography Life)",
+      "Boa construção e anel de abertura",
+      "Bem mais leve que equivalentes de DSLR"
+    ],
+    "pontos_fracos": [
+      "Sem vedação contra poeira e umidade",
+      "Sem estabilização na lente",
+      "Distância mínima de foco de 0,7 m",
+      "Pontos de luz ficam heptagonais ao fechar o diafragma (Cameralabs)"
+    ],
+    "dica_usada": "Teste o foco automático (era mais lento em foco único que o do zoom de kit, segundo o Cameralabs), o anel de abertura e o diafragma. Procure poeira interna: não há vedação. Não confunda com o XF 56mm f/1.2 R WR (versão nova) nem com a variante APD (filtro de apodização).",
+    "preco": {
+      "usd": [
+        340,
+        430
+      ],
+      "ref": "MPB (EUA): 34 unidades de US$ 259 a 429; Good US$ 344, Excellent US$ 384",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 259,
+          "max": 429,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/fujifilm-xf-56mm-f-1-2-r",
+          "data": "2026-12-16",
+          "obs": "34 unidades; Well used US$ 259, Good US$ 344, Excellent US$ 384"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Fujifilm: especificações do XF56mmF1.2 R",
+        "u": "https://fujifilm-x.com/global/products/lenses/xf56mmf12-r/specifications"
+      },
+      {
+        "t": "Photography Life: Fujifilm XF 56mm f/1.2 R",
+        "u": "https://photographylife.com/lenses/fujifilm-xf-56mm-f1-2-r"
+      },
+      {
+        "t": "Cameralabs: Fujinon XF 56mm f/1.2 R",
+        "u": "https://www.cameralabs.com/fujifilm_fujinon_xf_56mm_f1-2_r/3/"
+      },
+      {
+        "t": "MPB: Fujifilm XF 56mm f/1.2 R usada",
+        "u": "https://www.mpb.com/en-us/product/fujifilm-xf-56mm-f-1-2-r"
+      }
+    ],
+    "confianca": "alta",
+    "substituida_por": "Fujifilm XF 56mm f/1.2 R WR",
+    "carater": {
+      "nitidez_aberta": 5,
+      "bokeh": 4,
+      "fontes": "Photography Life e Cameralabs concordam em nitidez muito boa em f/1.2 e desfoque agradável (o Cameralabs o acha menos cremoso que o do Leica Nocticron)."
+    }
+  },
+  {
+    "id": "fuji-xf-23-f2-r-wr",
+    "nome": "Fujifilm XF 23mm f/2 R WR",
+    "marca": "Fujifilm",
+    "encaixe": "Fujifilm X",
+    "tipo": "fixa",
+    "focal_min": 23,
+    "focal_max": 23,
+    "ab_max": 2,
+    "ab_max_tele": 2,
+    "ab_min": 16,
+    "cobertura": "APS-C",
+    "ano": 2016,
+    "ano_fim": null,
+    "peso_g": 180,
+    "filtro_mm": 43,
+    "dist_min_foco_m": 0.22,
+    "foco": "motor na lente",
+    "motor": "motor de passo (stepping)",
+    "estabilizacao": null,
+    "lamelas": 9,
+    "construcao": "10 elementos em 6 grupos (2 asféricos)",
+    "vedada": true,
+    "uso": [
+      "rua",
+      "viagem",
+      "documental",
+      "paisagem"
+    ],
+    "resumo": "Lente fixa de 23 mm f/2 para câmeras Fujifilm X de sensor APS-C (cerca de 35 mm em equivalência), lançada em 2016. É vedada contra poeira e umidade e opera até -10 °C, tem 9 lâminas arredondadas, rosca de 43 mm e pesa 180 g. Foca a partir de 22 cm.",
+    "pontos_fortes": [
+      "Vedada contra poeira, respingos e frio de até -10 °C",
+      "Leve (180 g) e compacta",
+      "Foco por motor de passo (Imaging Resource)",
+      "Foco próximo de 22 cm"
+    ],
+    "pontos_fracos": [
+      "f/2 é menos luminosa que lentes f/1.4 de focal parecida",
+      "Sem estabilização na lente"
+    ],
+    "dica_usada": "Teste o anel de abertura (cliques firmes) e o foco automático; como é vedada, procure sinais de umidade entre os elementos e a limpeza da borracha de vedação do encaixe. Existe também o XF 23mm f/1.4 R, que é uma lente diferente: confira o nome gravado no anel.",
+    "preco": {
+      "usd": [
+        270,
+        340
+      ],
+      "ref": "MPB (EUA): 85 unidades de US$ 119 a 354; Good US$ 279, Excellent US$ 329, Like new US$ 349",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 119,
+          "max": 354,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/fujifilm-xf-23mm-f-2-r-wr/sku-4048552",
+          "data": "2026-12-16",
+          "obs": "85 unidades; Good US$ 279, Excellent US$ 329"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Fujifilm: especificações do XF23mmF2 R WR",
+        "u": "https://fujifilm-x.com/global/products/lenses/xf23mmf2-r-wr/specifications/"
+      },
+      {
+        "t": "Imaging Resource: Fujinon XF 23mm f/2 R WR",
+        "u": "https://imaging-resource.com/lenses/fujinon/xf-23mm-f2-r-wr/specifications"
+      },
+      {
+        "t": "MPB: Fujifilm XF 23mm f/2 R WR usada",
+        "u": "https://www.mpb.com/en-us/product/fujifilm-xf-23mm-f-2-r-wr/sku-4048552"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "fuji-gf-63-f28-r-wr",
+    "nome": "Fujifilm GF 63mm f/2.8 R WR",
+    "marca": "Fujifilm",
+    "encaixe": "Fujifilm GF",
+    "tipo": "fixa",
+    "focal_min": 63,
+    "focal_max": 63,
+    "ab_max": 2.8,
+    "ab_max_tele": 2.8,
+    "ab_min": 32,
+    "cobertura": "médio formato 44x33",
+    "ano": 2017,
+    "ano_fim": null,
+    "peso_g": 405,
+    "filtro_mm": 62,
+    "dist_min_foco_m": 0.5,
+    "foco": "motor na lente",
+    "motor": null,
+    "estabilizacao": null,
+    "lamelas": 9,
+    "construcao": "10 elementos em 8 grupos (1 ED)",
+    "vedada": true,
+    "uso": [
+      "rua",
+      "paisagem",
+      "documental",
+      "produto",
+      "uso-geral"
+    ],
+    "resumo": "Lente normal de 63 mm f/2.8 para o médio formato 44x33 da Fujifilm GFX (equivale a cerca de 50 mm), lançada em janeiro de 2017. É vedada contra poeira e umidade, tem 9 lâminas arredondadas, rosca de 62 mm e pesa 405 g.",
+    "pontos_fortes": [
+      "Normal leve e compacta para médio formato",
+      "Vedada contra poeira, respingos e frio de até -10 °C",
+      "Projetada para sensores de até 100 MP (descrição citada pelo Photography Life)"
+    ],
+    "pontos_fracos": [
+      "Preço de usada alto em relação a lentes de formato menor",
+      "f/2.8 gera menos desfoque que uma normal f/1.4 de full frame",
+      "Sem estabilização na lente"
+    ],
+    "dica_usada": "Confira o anel de abertura (posições A e C travam), o foco automático e a limpeza da lente frontal. Em médio formato qualquer marca de uso se nota mais: teste a nitidez nos cantos num arquivo real, em f/2.8 e f/5.6.",
+    "preco": {
+      "usd": [
+        670,
+        800
+      ],
+      "ref": "MPB (EUA): 12 unidades de US$ 394 a 834; Good US$ 674, Excellent US$ 784",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 394,
+          "max": 834,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/fujifilm-gf-63mm-f-2-8-r-wr",
+          "data": "2026-12-13",
+          "obs": "12 unidades; Good US$ 674, Excellent US$ 784–834"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Fujifilm: especificações do GF63mmF2.8 R WR",
+        "u": "https://www.fujifilm-x.com/en-gb/products/lenses/gf63mmf28-r-wr/specifications/"
+      },
+      {
+        "t": "Photography Life: Fujifilm GF 63mm f/2.8 R WR",
+        "u": "https://photographylife.com/lenses/fujifilm-gf-63mm-f2-8-r-wr"
+      },
+      {
+        "t": "MPB: Fujifilm GF 63mm f/2.8 R WR usada",
+        "u": "https://www.mpb.com/en-us/product/fujifilm-gf-63mm-f-2-8-r-wr"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "olympus-mzuiko-45-f18",
+    "nome": "Olympus M.Zuiko Digital 45mm f/1.8",
+    "marca": "Olympus",
+    "encaixe": "Micro Four Thirds",
+    "tipo": "fixa",
+    "focal_min": 45,
+    "focal_max": 45,
+    "ab_max": 1.8,
+    "ab_max_tele": 1.8,
+    "ab_min": 22,
+    "cobertura": "Micro 4/3",
+    "ano": 2011,
+    "ano_fim": null,
+    "peso_g": 116,
+    "filtro_mm": 37,
+    "dist_min_foco_m": 0.5,
+    "foco": "motor na lente",
+    "motor": "MSC (Movie & Still Compatible)",
+    "estabilizacao": null,
+    "lamelas": 7,
+    "construcao": "9 elementos em 8 grupos (2 E-HR)",
+    "vedada": null,
+    "uso": [
+      "retrato",
+      "baixa-luz",
+      "rua",
+      "casamento"
+    ],
+    "resumo": "Tele curto de 45 mm f/1.8 para Micro 4/3, equivalente a cerca de 90 mm em formato 35 mm. Lançada em 2011, pesa 116 g, usa filtros de 37 mm e tem diafragma de 7 lâminas. O foco automático é feito por motor MSC e a distância mínima é de 0,5 m. Serve para retratos e fotos em pouca luz.",
+    "pontos_fortes": [
+      "Leve (116 g) e compacta, com rosca de 37 mm",
+      "f/1,8 em 90 mm equivalentes dá fundo desfocado e boa captação de luz",
+      "Diafragma de 7 lâminas",
+      "Foco automático por motor MSC, pensado para foto e vídeo"
+    ],
+    "pontos_fracos": [
+      "Sem estabilização na lente (depende do sensor do corpo)",
+      "Distância mínima de foco de 0,5 m",
+      "Em profundidade de campo, o f/1,8 equivale a cerca de f/3,6 no formato 35 mm"
+    ],
+    "dica_usada": "Teste o foco automático em distâncias curta e longa (deve acertar sem 'caçar') e o anel de foco manual. Contra uma luz forte, procure poeira, fungo e riscos na lente frontal e confira se a rosca de 37 mm não está amassada.",
+    "preco": {
+      "usd": [
+        175,
+        245
+      ],
+      "ref": "MPB (EUA): 32 unidades de US$ 125 a 244; Good US$ 179, Excellent US$ 209, Like new US$ 244. Map Camera (Japão) lista um exemplar usado a ¥ 18.100.",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 125,
+          "max": 244,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/olympus-m-zuiko-digital-ed-45mm-f-1-8",
+          "data": "2026-12-16",
+          "obs": "32 unidades; Good US$ 179, Excellent US$ 209, Like new US$ 244"
+        },
+        {
+          "m": "jp",
+          "min": 18100,
+          "max": 18100,
+          "fonte": "Map Camera",
+          "url": "https://www.mapcamera.com/item/3717031110406",
+          "data": "2026-12-16",
+          "obs": "um exemplar usado prateado, descrito com riscos no tubo"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Wikipédia: Olympus M.Zuiko Digital 45mm f/1.8",
+        "u": "https://en.wikipedia.org/wiki/Olympus_M.Zuiko_Digital_45mm_f/1.8"
+      },
+      {
+        "t": "Imaging Resource: Olympus M.Zuiko Digital ED 45mm f/1.8",
+        "u": "https://imaging-resource.com/lenses/olympus/45mm-f1.8-ed-m.zuiko-digital/specifications"
+      },
+      {
+        "t": "OM System: M.Zuiko 45mm f/1.8",
+        "u": "https://explore.omsystem.com/us/en/m-zuiko-45mm-f1-8"
+      },
+      {
+        "t": "MPB: Olympus M.Zuiko 45mm f/1.8 usada",
+        "u": "https://www.mpb.com/en-us/product/olympus-m-zuiko-digital-ed-45mm-f-1-8"
+      },
+      {
+        "t": "Map Camera: M.Zuiko Digital 45mm F1.8 usada",
+        "u": "https://www.mapcamera.com/item/3717031110406"
+      }
+    ],
+    "confianca": "alta",
+    "wiki": "Olympus M.Zuiko Digital 45mm f/1.8"
+  },
+  {
+    "id": "olympus-mzuiko-17-f18",
+    "nome": "Olympus M.Zuiko Digital 17mm f/1.8",
+    "marca": "Olympus",
+    "encaixe": "Micro Four Thirds",
+    "tipo": "fixa",
+    "focal_min": 17,
+    "focal_max": 17,
+    "ab_max": 1.8,
+    "ab_max_tele": 1.8,
+    "ab_min": 22,
+    "cobertura": "Micro 4/3",
+    "ano": 2012,
+    "ano_fim": null,
+    "peso_g": 120,
+    "filtro_mm": 46,
+    "dist_min_foco_m": 0.25,
+    "foco": "motor na lente",
+    "motor": "MSC (Movie & Still Compatible)",
+    "estabilizacao": null,
+    "lamelas": 7,
+    "construcao": "9 elementos em 6 grupos (3 asféricos)",
+    "vedada": null,
+    "uso": [
+      "rua",
+      "viagem",
+      "documental",
+      "baixa-luz"
+    ],
+    "resumo": "Grande-angular de 17 mm f/1.8 para Micro 4/3, equivalente a cerca de 34 mm em formato 35 mm. Lançada em 2012, pesa 120 g, usa filtros de 46 mm e tem diafragma de 7 lâminas. Foca a partir de 25 cm e o anel de foco tem embreagem para alternar para o foco manual. Serve para rua e viagem.",
+    "pontos_fortes": [
+      "Leve (120 g) e compacta",
+      "f/1,8 em 34 mm equivalentes, útil para rua e pouca luz",
+      "Foca a partir de 25 cm",
+      "Anel de foco com embreagem para alternar para o foco manual"
+    ],
+    "pontos_fracos": [
+      "Sem estabilização na lente (depende do sensor do corpo)",
+      "Foi substituída pela versão II da OM System",
+      "Em profundidade de campo, o f/1,8 equivale a cerca de f/3,6 no formato 35 mm"
+    ],
+    "dica_usada": "Teste a embreagem do anel de foco: ela deve alternar com firmeza entre foco automático e manual. Teste o foco automático em distâncias curta e longa e procure poeira, fungo e riscos contra uma luz forte. Há uma versão II mais nova; confirme no anúncio qual é a oferecida.",
+    "preco": {
+      "usd": [
+        285,
+        390
+      ],
+      "ref": "MPB (EUA): 13 unidades de US$ 284 a 389",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 284,
+          "max": 389,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/olympus-m-zuiko-digital-17mm-f-1-8",
+          "data": "2026-12-11",
+          "obs": "13 unidades"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Imaging Resource: Olympus M.Zuiko Digital 17mm f/1.8",
+        "u": "https://imaging-resource.com/lenses/olympus/17mm-f1.8-m.zuiko-digital/specifications/"
+      },
+      {
+        "t": "Photography Blog: Olympus M.Zuiko Digital 17mm f/1.8 (especificações)",
+        "u": "https://www.photographyblog.com/reviews/olympus_m_zuiko_digital_17mm_f_18_review/specifications"
+      },
+      {
+        "t": "MPB: Olympus M.Zuiko 17mm f/1.8 usada",
+        "u": "https://www.mpb.com/en-us/product/olympus-m-zuiko-digital-17mm-f-1-8"
+      }
+    ],
+    "confianca": "alta",
+    "wiki": "Olympus M.Zuiko Digital 17mm f/1.8",
+    "substituida_por": "OM System M.Zuiko Digital 17mm f/1.8 II"
+  },
+  {
+    "id": "olympus-mzuiko-12-40-f28-pro",
+    "nome": "Olympus M.Zuiko Digital ED 12-40mm f/2.8 PRO",
+    "marca": "Olympus",
+    "encaixe": "Micro Four Thirds",
+    "tipo": "zoom",
+    "focal_min": 12,
+    "focal_max": 40,
+    "ab_max": 2.8,
+    "ab_max_tele": 2.8,
+    "ab_min": 22,
+    "cobertura": "Micro 4/3",
+    "ano": 2013,
+    "ano_fim": null,
+    "peso_g": 382,
+    "filtro_mm": 62,
+    "dist_min_foco_m": 0.2,
+    "foco": "motor na lente",
+    "motor": "MSC (motor linear)",
+    "estabilizacao": null,
+    "lamelas": 7,
+    "construcao": "14 elementos em 9 grupos",
+    "vedada": true,
+    "uso": [
+      "viagem",
+      "casamento",
+      "documental",
+      "video",
+      "uso-geral"
+    ],
+    "resumo": "Zoom padrão f/2.8 constante para Micro 4/3, equivalente a 24-80 mm em formato 35 mm. Lançado em 2013 na linha PRO da Olympus, pesa 382 g, usa filtros de 62 mm e tem vedação contra respingos, poeira e baixas temperaturas. O foco automático usa motor MSC e o anel de foco tem embreagem para o foco manual.",
+    "pontos_fortes": [
+      "f/2,8 constante em todo o zoom, com 382 g",
+      "Vedado contra respingos, poeira e baixas temperaturas",
+      "Foca a partir de 20 cm",
+      "Anel de foco com embreagem para alternar para o foco manual"
+    ],
+    "pontos_fracos": [
+      "Sem estabilização na lente (depende do sensor do corpo)",
+      "Alcance tele curto: 40 mm equivale a 80 mm",
+      "Foi sucedido pelo 12-40mm f/2.8 PRO II"
+    ],
+    "dica_usada": "Gire o zoom e o anel de foco em toda a faixa: não deve haver folga lateral, travas ou ruído. Teste a embreagem do anel de foco e o foco automático. Como a lente é vedada, sinal de umidade ou fungo interno é motivo para desistir. Confirme no anúncio se é o modelo original ou o PRO II.",
+    "preco": {
+      "usd": [
+        470,
+        575
+      ],
+      "ref": "MPB (EUA): 37 unidades de US$ 434 a 584; Good US$ 469, Excellent US$ 574",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 434,
+          "max": 584,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/used-equipment/used-photo-and-video/used-lenses/used-olympus-lenses/olympus-m-zuiko-ed-12-40mm-f-2-8-pro/",
+          "data": "2026-12-16",
+          "obs": "37 unidades; Good US$ 469, Excellent US$ 574"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Imaging Resource: Olympus M.Zuiko Digital ED 12-40mm f/2.8 PRO",
+        "u": "https://imaging-resource.com/lenses/olympus/12-40mm-f2.8-pro-m.zuiko-digital-ed/specifications"
+      },
+      {
+        "t": "Photography Blog: Olympus M.Zuiko Digital ED 12-40mm f/2.8 PRO (especificações)",
+        "u": "https://www.photographyblog.com/reviews/olympus_m_zuiko_digital_12_40mm_f_28_pro_review/specifications"
+      },
+      {
+        "t": "MPB: Olympus M.Zuiko ED 12-40mm f/2.8 PRO usada",
+        "u": "https://www.mpb.com/en-us/used-equipment/used-photo-and-video/used-lenses/used-olympus-lenses/olympus-m-zuiko-ed-12-40mm-f-2-8-pro/"
+      }
+    ],
+    "confianca": "alta",
+    "substituida_por": "Olympus M.Zuiko Digital ED 12-40mm f/2.8 PRO II"
+  },
+  {
+    "id": "panasonic-lumix-g-20-f17-ii",
+    "nome": "Panasonic Lumix G 20mm F1.7 II ASPH (H-H020A)",
+    "marca": "Panasonic",
+    "encaixe": "Micro Four Thirds",
+    "tipo": "fixa",
+    "focal_min": 20,
+    "focal_max": 20,
+    "ab_max": 1.7,
+    "ab_max_tele": 1.7,
+    "ab_min": 16,
+    "cobertura": "Micro 4/3",
+    "ano": 2013,
+    "ano_fim": null,
+    "peso_g": 87,
+    "filtro_mm": 46,
+    "dist_min_foco_m": 0.2,
+    "foco": "motor na lente",
+    "motor": null,
+    "estabilizacao": null,
+    "lamelas": 7,
+    "construcao": "7 elementos em 5 grupos (2 asféricos)",
+    "vedada": null,
+    "uso": [
+      "rua",
+      "baixa-luz",
+      "viagem",
+      "documental"
+    ],
+    "resumo": "Normal compacta de 20 mm f/1.7 para Micro 4/3, equivalente a 40 mm em formato 35 mm. Esta é a versão II (H-H020A), com 7 elementos em 5 grupos, 7 lâminas, rosca de 46 mm e 87 g. Foca a partir de 20 cm e usa foco automático por contraste. Serve como lente de rua e viagem.",
+    "pontos_fortes": [
+      "Muito leve (87 g) e compacta",
+      "f/1,7 em 40 mm equivalentes, útil em pouca luz",
+      "Foca a partir de 20 cm",
+      "Diafragma de 7 lâminas"
+    ],
+    "pontos_fracos": [
+      "Sem estabilização na lente (depende do sensor do corpo)",
+      "Em profundidade de campo, o f/1,7 equivale a cerca de f/3,4 no formato 35 mm"
+    ],
+    "dica_usada": "Teste o foco automático em pouca luz e em distâncias curtas e o anel de foco manual. Confirme no anúncio que é a versão II (H-H020A), pois existe uma versão anterior da mesma lente. Contra a luz, procure poeira, fungo e riscos na lente frontal.",
+    "preco": {
+      "usd": [
+        315,
+        380
+      ],
+      "ref": "MPB (EUA): 15 unidades de US$ 214 a 379; Good US$ 314, Excellent US$ 349, Like new US$ 379",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 214,
+          "max": 379,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/panasonic-lumix-g-20mm-f-1-7-asph-ii",
+          "data": "2026-12-09",
+          "obs": "15 unidades; Good US$ 314, Excellent US$ 349, Like new US$ 379"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Panasonic Índia: Lumix G 20mm F1.7 II ASPH (H-H020A), especificações",
+        "u": "https://panasonic.com/in/consumer/cameras-camcorders/lenses/h-h020a.specs.html"
+      },
+      {
+        "t": "Imaging Resource: Panasonic Lumix G 20mm f/1.7 II ASPH",
+        "u": "https://imaging-resource.com/lenses/panasonic/20mm-f1.7-ii-asph-lumix-g/specifications/"
+      },
+      {
+        "t": "MPB: Panasonic Lumix G 20mm f/1.7 II ASPH usada",
+        "u": "https://www.mpb.com/en-us/product/panasonic-lumix-g-20mm-f-1-7-asph-ii"
+      }
+    ],
+    "confianca": "media",
+    "substitui": "Panasonic Lumix G 20mm F1.7 ASPH (versão I)"
+  },
+  {
+    "id": "pentax-da-18-55-f35-56-al-wr",
+    "nome": "smc Pentax-DA 18-55mm F3.5-5.6 AL WR",
+    "marca": "Pentax",
+    "encaixe": "Pentax K",
+    "tipo": "zoom",
+    "focal_min": 18,
+    "focal_max": 55,
+    "ab_max": 3.5,
+    "ab_max_tele": 5.6,
+    "ab_min": 38,
+    "cobertura": "APS-C",
+    "ano": 2009,
+    "ano_fim": null,
+    "peso_g": 235,
+    "filtro_mm": 52,
+    "dist_min_foco_m": 0.25,
+    "foco": "motor no corpo",
+    "motor": "parafuso no corpo (motor do corpo)",
+    "estabilizacao": null,
+    "lamelas": 6,
+    "construcao": "11 elementos em 8 grupos",
+    "vedada": true,
+    "uso": [
+      "viagem",
+      "uso-geral",
+      "paisagem",
+      "rua"
+    ],
+    "resumo": "Zoom de kit 18-55 mm f/3.5-5.6 para câmeras Pentax K de sensor APS-C (equivale a cerca de 27-83 mm), com construção WR, resistente a poeira e respingos. Foi anunciado em maio de 2009, pesa cerca de 235 g, usa filtros de 52 mm e tem 11 elementos em 8 grupos e 6 lâminas. O foco automático depende do motor do corpo.",
+    "pontos_fortes": [
+      "Construção WR (resistente a poeira e respingos) em um zoom de kit",
+      "Leve (cerca de 235 g) e compacto",
+      "Foca a partir de 25 cm",
+      "Preço de usado muito baixo"
+    ],
+    "pontos_fracos": [
+      "Sem estabilização na lente (depende do sensor do corpo)",
+      "O foco automático depende do motor do corpo",
+      "Abertura variável: fecha para f/5.6 na ponta de 55 mm"
+    ],
+    "dica_usada": "Gire o zoom em toda a faixa e confira se o tubo não balança e se o anel gira sem folga; teste o foco automático, que depende do motor do corpo. Contra uma luz forte, procure poeira, fungo e riscos. Confirme no anúncio que é a DA 18-55 AL WR: o MPB lista à parte a DA L 18-55 AL WR e a DA 18-55 AL (sem WR). A Ricoh cita 235 g na página do produto e 230 g no comunicado de 2009.",
+    "preco": {
+      "usd": [
+        35,
+        45
+      ],
+      "ref": "MPB (EUA): 2 unidades em estado Good, US$ 35 e US$ 42 (poucos anúncios; faixa aproximada)",
+      "data": "2026-10",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 35,
+          "max": 42,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/pentax-smc-pentax-da-18-55mm-f-3-5-5-6-al-wr",
+          "data": "2026-10-23",
+          "obs": "2 unidades, ambas em estado Good"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Ricoh Imaging: smc PENTAX-DA 18-55mm F3.5-5.6 AL WR",
+        "u": "https://www.ricoh-imaging.co.jp/english/products/lens/k/standard/smcpentax-da18-55/"
+      },
+      {
+        "t": "Ricoh Imaging: comunicado do lançamento (maio de 2009)",
+        "u": "https://www.ricoh-imaging.co.jp/english/news/2009/200907.html"
+      },
+      {
+        "t": "Wikipédia: Pentax DA 18-55mm lens",
+        "u": "https://en.wikipedia.org/wiki/Pentax_DA_18-55mm_lens"
+      },
+      {
+        "t": "MPB: Pentax DA 18-55mm f/3.5-5.6 AL WR usada",
+        "u": "https://www.mpb.com/en-us/product/pentax-smc-pentax-da-18-55mm-f-3-5-5-6-al-wr"
+      }
+    ],
+    "confianca": "alta",
+    "wiki": "Pentax DA 18-55mm lens"
+  },
+  {
+    "id": "pentax-da-35-f24-al",
+    "nome": "smc Pentax-DA 35mm F2.4 AL",
+    "marca": "Pentax",
+    "encaixe": "Pentax K",
+    "tipo": "fixa",
+    "focal_min": 35,
+    "focal_max": 35,
+    "ab_max": 2.4,
+    "ab_max_tele": 2.4,
+    "ab_min": 22,
+    "cobertura": "APS-C",
+    "ano": 2010,
+    "ano_fim": null,
+    "peso_g": 124,
+    "filtro_mm": 49,
+    "dist_min_foco_m": 0.3,
+    "foco": "motor no corpo",
+    "motor": "parafuso no corpo (motor do corpo)",
+    "estabilizacao": null,
+    "lamelas": 6,
+    "construcao": "6 elementos em 5 grupos (1 asférico)",
+    "vedada": false,
+    "uso": [
+      "rua",
+      "viagem",
+      "documental",
+      "uso-geral"
+    ],
+    "resumo": "Normal de 35 mm f/2.4 para câmeras Pentax K de sensor APS-C (equivale a cerca de 52 mm), anunciada em setembro de 2010. Pesa cerca de 124 g, usa filtros de 49 mm, tem 6 elementos em 5 grupos com 1 asférico e 6 lâminas. Foca a partir de 30 cm com o motor de parafuso do corpo e não tem vedação contra poeira e umidade.",
+    "pontos_fortes": [
+      "Leve (124 g) e pequena",
+      "f/2.4 em cerca de 52 mm equivalentes",
+      "Foca a partir de 30 cm (ampliação de 0,17x)",
+      "Preço de usada baixo"
+    ],
+    "pontos_fracos": [
+      "Sem vedação contra poeira e umidade",
+      "Foco por parafuso: depende do motor do corpo",
+      "f/2.4 é menos luminosa que normais f/1.8"
+    ],
+    "dica_usada": "Teste o foco automático (depende do motor do corpo) e o anel de foco manual, que deve girar sem falhas. Procure poeira e fungo contra uma luz forte. O MPB grafa o modelo como 'Pentax 35mm DA L f/2.4 AL'; confirme no anúncio que é a mesma 35 mm f/2.4 AL. A Ricoh cita 124 g e a PentaxForums 125 g.",
+    "preco": {
+      "usd": [
+        85,
+        95
+      ],
+      "ref": "MPB (EUA): 4 unidades de US$ 86 a 92 (Excellent US$ 87-92, Good US$ 86); o MPB grafa o modelo como 'DA L 35mm f/2.4 AL'",
+      "data": "2026-10",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 86,
+          "max": 92,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/pentax-35mm-da-l-f-2-4-al",
+          "data": "2026-10-31",
+          "obs": "4 unidades: Excellent US$ 87-92, Good US$ 86; o MPB grafa 'Pentax 35mm DA L f/2.4 AL'"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Ricoh Imaging: smc PENTAX-DA 35mm F2.4 AL",
+        "u": "https://www.ricoh-imaging.co.jp/english/products/lens/k/standard/smcpentax-da35/"
+      },
+      {
+        "t": "PentaxForums: smc Pentax-DA 35mm F2.4 AL (especificações)",
+        "u": "https://www.pentaxforums.com/reviews/pentax-da-35mm-f24-al/specifications.html"
+      },
+      {
+        "t": "DPReview: Pentax anuncia a DA 35mm F2.4 AL (setembro de 2010)",
+        "u": "https://www.dpreview.com/articles/7500392334/pentax35mm"
+      },
+      {
+        "t": "MPB: Pentax 35mm DA f/2.4 AL usada",
+        "u": "https://www.mpb.com/en-us/product/pentax-35mm-da-l-f-2-4-al"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "pentax-fa-43-f19-limited",
+    "nome": "smc Pentax-FA 43mm F1.9 Limited",
+    "marca": "Pentax",
+    "encaixe": "Pentax K",
+    "tipo": "fixa",
+    "focal_min": 43,
+    "focal_max": 43,
+    "ab_max": 1.9,
+    "ab_max_tele": 1.9,
+    "ab_min": 22,
+    "cobertura": "full frame",
+    "ano": 1997,
+    "ano_fim": null,
+    "peso_g": 155,
+    "filtro_mm": 49,
+    "dist_min_foco_m": 0.45,
+    "foco": "motor no corpo",
+    "motor": "parafuso no corpo (motor do corpo)",
+    "estabilizacao": null,
+    "lamelas": 8,
+    "construcao": "7 elementos em 6 grupos",
+    "vedada": false,
+    "uso": [
+      "retrato",
+      "rua",
+      "viagem",
+      "documental",
+      "uso-geral"
+    ],
+    "resumo": "Normal compacta de 43 mm f/1.9 da linha Limited da Pentax, que cobre o formato completo e funciona em câmeras Pentax K de filme e digitais (equivale a cerca de 65 mm em APS-C). Anunciada em outubro de 1997, pesa 155 g, usa filtros de 49 mm e tem 7 elementos em 6 grupos e 8 lâminas. Foca a partir de 45 cm.",
+    "pontos_fortes": [
+      "Compacta e leve (155 g; 64 x 27 mm)",
+      "Cobre o formato completo",
+      "Corpo e para-sol de metal, com posição A no anel de abertura",
+      "Diafragma de 8 lâminas"
+    ],
+    "pontos_fracos": [
+      "Sem vedação contra poeira e umidade",
+      "O foco automático depende do motor do corpo",
+      "O anel de foco gira durante o foco automático",
+      "Preço de usada elevado (US$ 384-409 no MPB, em poucos anúncios)"
+    ],
+    "dica_usada": "Não segure o anel de foco durante o foco automático, pois ele gira junto. Confira o anel de abertura (posição A) e o para-sol de metal. Existe a versão HD Pentax-FA 43mm F1.9 Limited, listada à parte pela Ricoh e pelo MPB; confirme no anúncio se é a smc original. Procure poeira, fungo e riscos contra uma luz forte.",
+    "preco": {
+      "usd": [
+        385,
+        410
+      ],
+      "ref": "MPB (EUA): 3 unidades, Good US$ 384 e Excellent US$ 409 (poucos anúncios)",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 384,
+          "max": 409,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/20180",
+          "data": "2026-12-16",
+          "obs": "3 unidades: Good US$ 384, Excellent US$ 409"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Ricoh Imaging: smc PENTAX-FA 43mmF1.9 Limited",
+        "u": "https://www.ricoh-imaging.co.jp/english/products/lens/k/standard/smcpentax-fa43/"
+      },
+      {
+        "t": "Lens-db: smc Pentax-FA 43mm f/1.9 Limited (1997)",
+        "u": "https://lens-db.com/smc-pentax-fa-43mm-f19-limited-1997"
+      },
+      {
+        "t": "Imaging Resource: Pentax smc FA 43mm f/1.9 Limited",
+        "u": "https://imaging-resource.com/lenses/pentax/43mm-f1.9-limited-smc-p-fa/specifications"
+      },
+      {
+        "t": "Wikipédia: Pentax FA 43mm Limited lens",
+        "u": "https://en.wikipedia.org/wiki/Pentax_FA_43mm_Limited_lens"
+      },
+      {
+        "t": "PentaxForums: construção e manuseio da FA 43mm F1.9 Limited",
+        "u": "https://www.pentaxforums.com/reviews/smc-pentax-fa-43mm-f19-limited/construction-and-handling.html"
+      },
+      {
+        "t": "MPB: Pentax FA 43mm f/1.9 Limited usada",
+        "u": "https://www.mpb.com/en-us/product/20180"
+      }
+    ],
+    "confianca": "alta",
+    "wiki": "Pentax FA 43mm Limited lens"
+  },
+  {
+    "id": "pentax-da-star-16-50-f28-sdm",
+    "nome": "smc Pentax-DA* 16-50mm F2.8 ED AL [IF] SDM",
+    "marca": "Pentax",
+    "encaixe": "Pentax K",
+    "tipo": "zoom",
+    "focal_min": 16,
+    "focal_max": 50,
+    "ab_max": 2.8,
+    "ab_max_tele": 2.8,
+    "ab_min": 22,
+    "cobertura": "APS-C",
+    "ano": 2007,
+    "ano_fim": null,
+    "peso_g": 565,
+    "filtro_mm": 77,
+    "dist_min_foco_m": 0.3,
+    "foco": "motor na lente",
+    "motor": "SDM (motor ultrassônico na lente)",
+    "estabilizacao": null,
+    "lamelas": 9,
+    "construcao": "15 elementos em 12 grupos (3 asféricos, 2 ED)",
+    "vedada": true,
+    "uso": [
+      "viagem",
+      "casamento",
+      "paisagem",
+      "documental",
+      "uso-geral"
+    ],
+    "resumo": "Zoom padrão f/2.8 constante da linha DA* da Pentax para APS-C (equivale a cerca de 24-75 mm), lançado em 2007. Pesa 565 g, usa filtros de 77 mm, tem 9 lâminas e foco por motor ultrassônico SDM na lente. A construção é vedada contra poeira e água. A Ricoh o lista entre os produtos descontinuados.",
+    "pontos_fortes": [
+      "f/2.8 constante em todo o zoom",
+      "Vedado contra poeira e água",
+      "Foca a partir de 30 cm (ampliação de 0,21x)",
+      "Diafragma de 9 lâminas"
+    ],
+    "pontos_fracos": [
+      "Pesado (565 g) e com rosca grande (77 mm) para um zoom APS-C",
+      "Sem estabilização na lente (depende do sensor do corpo)",
+      "Descontinuado: existe um modelo mais novo na mesma faixa (HD Pentax-DA* 16-50mm f/2.8 ED PLM AW)"
+    ],
+    "dica_usada": "Teste o foco automático SDM em toda a faixa do zoom e em várias distâncias, além do anel de zoom e do anel de foco (sem folga). Procure poeira e fungo; como a lente é vedada, sinal de umidade interna é motivo para desistir. Não confunda com o HD Pentax-DA* 16-50mm f/2.8 ED PLM AW, modelo mais novo e diferente.",
+    "preco": {
+      "usd": [
+        160,
+        175
+      ],
+      "ref": "MPB (EUA): 3 unidades em estado Good, US$ 159, 164 e 174 (poucos anúncios)",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 159,
+          "max": 174,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/pentax-smc-da-16-50mm-f-2-8-ed-al-if",
+          "data": "2026-12-16",
+          "obs": "3 unidades, todas em estado Good"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Ricoh Imaging: smc PENTAX-DA* 16-50mmF2.8 ED AL [IF] SDM",
+        "u": "https://www.ricoh-imaging.co.jp/english/products/lens/k/standard/smcpentax-das16-50/"
+      },
+      {
+        "t": "Photography Life: Pentax smc DA 16-50mm f/2.8 ED AL SDM",
+        "u": "https://photographylife.com/lenses/pentax-smc-da-16-50mm-f2-8-ed-al-sdm"
+      },
+      {
+        "t": "MPB: Pentax SMC DA 16-50mm f/2.8 ED AL [IF] usada",
+        "u": "https://www.mpb.com/en-us/product/pentax-smc-da-16-50mm-f-2-8-ed-al-if"
+      }
+    ],
+    "confianca": "alta"
+  },
+  {
+    "id": "olympus-zd-50-f2-macro",
+    "nome": "Olympus Zuiko Digital ED 50mm f/2 Macro",
+    "marca": "Olympus",
+    "encaixe": "Four Thirds",
+    "tipo": "fixa",
+    "focal_min": 50,
+    "focal_max": 50,
+    "ab_max": 2.0,
+    "ab_max_tele": 2.0,
+    "ab_min": 22,
+    "cobertura": "Four Thirds",
+    "ano": 2003,
+    "ano_fim": null,
+    "peso_g": 300,
+    "filtro_mm": 52,
+    "dist_min_foco_m": 0.24,
+    "foco": "motor na lente",
+    "motor": null,
+    "estabilizacao": null,
+    "lamelas": 7,
+    "construcao": "11 elementos em 10 grupos (1 ED)",
+    "vedada": true,
+    "uso": [
+      "macro",
+      "retrato",
+      "produto",
+      "documental"
+    ],
+    "resumo": "Macro de 50 mm f/2 do sistema Four Thirds, o das DSLRs Olympus da linha E, que equivale a cerca de 100 mm em formato 35 mm. Chega à ampliação de 1:2 (0,5x) e foca a partir de 24 cm do sensor. Anunciada em 2003, pesa 300 g, usa filtros de 52 mm e é resistente a poeira e respingos.",
+    "pontos_fortes": [
+      "Ampliação de 1:2, equivalente a cerca de 1:1 em formato 35 mm",
+      "Resistente a poeira e respingos",
+      "f/2 de abertura máxima, luminosa para uma macro",
+      "Diafragma de 7 lâminas"
+    ],
+    "pontos_fracos": [
+      "Pertence ao Four Thirds, sistema de DSLR anterior ao Micro 4/3: em câmeras Micro 4/3 exige adaptador",
+      "Sem estabilização na lente (depende do corpo)",
+      "Pesa 300 g"
+    ],
+    "dica_usada": "Confirme no anúncio que é a versão Four Thirds, sem adaptador. Teste o foco automático em várias distâncias e o anel de foco manual, importante em macro. Procure poeira, fungo e riscos contra uma luz forte; como a lente é vedada, sinal de umidade interna é motivo para desistir.",
+    "preco": {
+      "usd": [
+        175,
+        220
+      ],
+      "ref": "Um único preço visto: Unique Photo (EUA) listou um exemplar em estado Excellent a US$ 184,95 (esgotado). A faixa é aproximada em torno desse valor; não encontrei outros anúncios.",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 184.95,
+          "max": 184.95,
+          "fonte": "Unique Photo",
+          "url": "https://www.uniquephoto.com/product/usedexcellentconditionolympusdigitalzuiko50mmf20macrousedexcellentoll50f2macro",
+          "data": "2026-12-16",
+          "obs": "um exemplar em estado Excellent, esgotado na consulta"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Imaging Resource: Olympus Zuiko Digital ED 50mm f/2 Macro",
+        "u": "https://imaging-resource.com/lenses/olympus/50mm-f2-zuiko-digital-macro/specifications"
+      },
+      {
+        "t": "Wikipédia: Olympus Zuiko Digital ED 50mm f/2.0 Macro",
+        "u": "https://en.wikipedia.org/wiki/Olympus_Zuiko_Digital_ED_50mm_f/2.0_Macro"
+      },
+      {
+        "t": "Unique Photo: Olympus Digital Zuiko 50mm F2.0 Macro usada",
+        "u": "https://www.uniquephoto.com/product/usedexcellentconditionolympusdigitalzuiko50mmf20macrousedexcellentoll50f2macro"
+      }
+    ],
+    "confianca": "alta",
+    "especial": "macro",
+    "wiki": "Olympus Zuiko Digital ED 50mm f/2.0 Macro",
+    "notas_adaptacao": "Em câmeras Micro 4/3 exige o adaptador Four Thirds para Micro 4/3; confirme se a combinação mantém o foco automático."
+  },
+  {
+    "id": "sony-fe-35-f18",
+    "nome": "Sony FE 35mm F1.8 (SEL35F18F)",
+    "marca": "Sony",
+    "encaixe": "Sony E",
+    "tipo": "fixa",
+    "focal_min": 35,
+    "focal_max": 35,
+    "ab_max": 1.8,
+    "ab_max_tele": 1.8,
+    "ab_min": 22,
+    "cobertura": "full frame",
+    "ano": 2019,
+    "ano_fim": null,
+    "peso_g": 280,
+    "filtro_mm": 55,
+    "dist_min_foco_m": 0.22,
+    "foco": "motor na lente",
+    "motor": "motor linear (Linear Motor AF)",
+    "estabilizacao": null,
+    "lamelas": 9,
+    "construcao": "11 elementos em 9 grupos (com elemento asférico)",
+    "vedada": true,
+    "uso": [
+      "rua",
+      "viagem",
+      "documental",
+      "baixa-luz",
+      "uso-geral"
+    ],
+    "resumo": "Grande-angular normal de 35 mm f/1.8 para câmeras Sony E de formato completo (equivale a cerca de 52 mm em APS-C). Pesa 280 g, usa filtros de 55 mm, tem 9 lâminas circulares e foco por motor linear. Foca a partir de 22 cm (ampliação de 0,24x) e a Sony a descreve como resistente a poeira e umidade.",
+    "pontos_fortes": [
+      "Foca a partir de 22 cm, com ampliação de 0,24x",
+      "9 lâminas circulares",
+      "Foco por motor linear",
+      "Projeto resistente a poeira e umidade, segundo a Sony"
+    ],
+    "pontos_fracos": [
+      "Sem estabilização na lente (depende do sensor do corpo)",
+      "f/1.8 é menos luminosa que 35 mm f/1.4"
+    ],
+    "dica_usada": "Teste o foco automático em distâncias curta e longa e o anel de foco manual. Procure poeira e fungo contra uma luz forte. Como a Sony descreve a lente como resistente a poeira e umidade, sinal de umidade interna é motivo para desistir.",
+    "preco": {
+      "usd": [
+        375,
+        480
+      ],
+      "ref": "MPB (EUA): 44 unidades de US$ 374 a 504; Good US$ 374, Excellent US$ 444, Like new US$ 479",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 374,
+          "max": 504,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/sony-fe-35mm-f-1-8",
+          "data": "2026-12-16",
+          "obs": "44 unidades; Good US$ 374, Excellent US$ 444, Like new US$ 479"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Sony: especificações do FE 35mm F1.8 (SEL35F18F)",
+        "u": "https://www.sony.com.tw/en/electronics/camera-lenses/sel35f18f/specifications"
+      },
+      {
+        "t": "Wikipédia: List of Sony E-mount lenses",
+        "u": "https://en.wikipedia.org/wiki/List_of_Sony_E-mount_lenses"
+      },
+      {
+        "t": "MPB: Sony FE 35mm f/1.8 usada",
+        "u": "https://www.mpb.com/en-us/product/sony-fe-35mm-f-1-8"
+      }
+    ],
+    "confianca": "media"
+  },
+  {
+    "id": "sony-fe-70-200-f4-g-oss",
+    "nome": "Sony FE 70-200mm F4 G OSS (SEL70200G)",
+    "marca": "Sony",
+    "encaixe": "Sony E",
+    "tipo": "zoom",
+    "focal_min": 70,
+    "focal_max": 200,
+    "ab_max": 4.0,
+    "ab_max_tele": 4.0,
+    "ab_min": 22,
+    "cobertura": "full frame",
+    "ano": 2014,
+    "ano_fim": null,
+    "peso_g": 840,
+    "filtro_mm": 72,
+    "dist_min_foco_m": 1.0,
+    "foco": "motor na lente",
+    "motor": "duplo motor linear (Dual Linear Motor)",
+    "estabilizacao": "OSS (Optical SteadyShot)",
+    "lamelas": 9,
+    "construcao": "21 elementos em 15 grupos",
+    "vedada": true,
+    "uso": [
+      "esporte",
+      "vida-selvagem",
+      "casamento",
+      "paisagem",
+      "viagem"
+    ],
+    "resumo": "Zoom tele f/4 constante para câmeras Sony E de formato completo (equivale a cerca de 105-300 mm em APS-C), com estabilização óptica OSS e zoom interno. Pesa 840 g sem o colar de tripé, usa filtros de 72 mm, tem 9 lâminas e foco por duplo motor linear. Foca a partir de 1 m (ampliação de 0,13x) e a Sony a descreve como resistente a poeira e umidade.",
+    "pontos_fortes": [
+      "f/4 constante em todo o zoom",
+      "Estabilização óptica OSS na lente",
+      "Zoom interno: o tubo não se estende",
+      "Projeto resistente a poeira e umidade, segundo a Sony"
+    ],
+    "pontos_fracos": [
+      "Pesa 840 g sem o colar de tripé e mede 175 mm de comprimento",
+      "Distância mínima de foco de 1 m (ampliação de 0,13x)",
+      "Foi sucedida pela FE 70-200mm F4 Macro G OSS II (2023)"
+    ],
+    "dica_usada": "Teste o foco automático em todo o zoom e em várias distâncias, o estabilizador OSS e o zoom interno (sem folga nem ruído). Confira se acompanha o colar de tripé: o peso de 840 g da Sony é sem ele. Procure poeira e fungo contra uma luz forte; como a lente é descrita como resistente a poeira e umidade, sinal de umidade interna é motivo para desistir.",
+    "preco": {
+      "usd": [
+        650,
+        800
+      ],
+      "ref": "MPB (EUA): 3 anúncios exibidos: Well used US$ 644, Good US$ 749 e US$ 799",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 644,
+          "max": 799,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/sony-fe-70-200mm-f-4-g-oss/well-used",
+          "data": "2026-12-16",
+          "obs": "3 anúncios exibidos: Well used US$ 644; Good US$ 749 e US$ 799"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Sony: especificações do FE 70-200mm F4 G OSS (SEL70200G)",
+        "u": "https://www.sony-asia.com/electronics/camera-lenses/sel70200g/specifications"
+      },
+      {
+        "t": "B&H: Sony FE 70-200mm f/4 G OSS",
+        "u": "https://www.bhphotovideo.com/c/product/803473216-USE/sony_sel70200g_fe_70_200mm_f_4_g.html"
+      },
+      {
+        "t": "Wikipédia: List of Sony E-mount lenses",
+        "u": "https://en.wikipedia.org/wiki/List_of_Sony_E-mount_lenses"
+      },
+      {
+        "t": "MPB: Sony FE 70-200mm f/4 G OSS usada",
+        "u": "https://www.mpb.com/en-us/product/sony-fe-70-200mm-f-4-g-oss/well-used"
+      }
+    ],
+    "confianca": "alta",
+    "substituida_por": "Sony FE 70-200mm F4 Macro G OSS II (SEL70200G2)"
+  },
+  {
+    "id": "samyang-af-35-f28-fe",
+    "nome": "Samyang AF 35mm F2.8 FE",
+    "marca": "Samyang",
+    "encaixe": "Sony E",
+    "tipo": "fixa",
+    "focal_min": 35,
+    "focal_max": 35,
+    "ab_max": 2.8,
+    "ab_max_tele": 2.8,
+    "ab_min": 22,
+    "cobertura": "full frame",
+    "ano": 2017,
+    "ano_fim": null,
+    "peso_g": 86,
+    "filtro_mm": 49,
+    "dist_min_foco_m": 0.35,
+    "foco": "motor na lente",
+    "motor": null,
+    "estabilizacao": null,
+    "lamelas": 7,
+    "construcao": "7 elementos em 6 grupos (2 asféricos, 1 de alto índice)",
+    "vedada": null,
+    "uso": [
+      "rua",
+      "viagem",
+      "documental",
+      "uso-geral"
+    ],
+    "resumo": "Lente compacta de 35 mm f/2.8 com foco automático para câmeras Sony E de formato completo, anunciada pela Samyang em junho de 2017. Pesa cerca de 86 g, mede 33 mm de comprimento, usa filtros de 49 mm e tem 7 elementos em 6 grupos e 7 lâminas. Foca a partir de 35 cm (ampliação de 0,12x).",
+    "pontos_fortes": [
+      "Pesa cerca de 86 g e mede 33 mm de comprimento",
+      "Foco automático e cobertura de formato completo em tamanho de pancake",
+      "7 lâminas arredondadas",
+      "Foca a partir de 35 cm"
+    ],
+    "pontos_fracos": [
+      "f/2.8 é menos luminosa que as 35 mm f/1.8 do sistema, como a Sony FE 35mm f/1.8",
+      "Sem estabilização na lente (depende do sensor do corpo)",
+      "Ampliação máxima de apenas 0,12x"
+    ],
+    "dica_usada": "Teste o foco automático em pouca luz e em distâncias curta e longa, além do anel de foco manual. Procure poeira e fungo contra uma luz forte. Confira no anúncio se o para-sol acompanha a lente e se o preço inclui garantia, pois a oferta de usadas é pequena.",
+    "preco": {
+      "usd": [
+        140,
+        165
+      ],
+      "ref": "MPB (EUA): um único anúncio em estado Excellent, US$ 147 (faixa aproximada em torno desse valor)",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 147,
+          "max": 147,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/samyang-af-35mm-f-2-8-sony-fe-fit",
+          "data": "2026-12-07",
+          "obs": "um anúncio em estado Excellent"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Samyang: AF 35mm F2.8 FE",
+        "u": "https://samyanglens.com/en/product/product-view.php?seq=151"
+      },
+      {
+        "t": "LensTip: Samyang AF 35 mm f/2.8 FE (especificações)",
+        "u": "https://www.lenstip.com/1469-Samyang_AF_35_mm_f_2.8_FE-lens_specifications.html"
+      },
+      {
+        "t": "The Digital Picture: Samyang anuncia a AF 35mm F2.8 FE",
+        "u": "https://www.the-digital-picture.com/News/Samyang-Announces-AF-35mm-F2-8-FE-A-Pancake-Lens-for-Sony-E"
+      },
+      {
+        "t": "MPB: Samyang AF 35mm f/2.8 FE usada",
+        "u": "https://www.mpb.com/en-us/product/samyang-af-35mm-f-2-8-sony-fe-fit"
+      }
+    ],
+    "confianca": "alta",
+    "especial": "panqueca"
+  },
+  {
+    "id": "fuji-xc-15-45-f35-56-ois-pz",
+    "nome": "Fujifilm XC 15-45mm F3.5-5.6 OIS PZ",
+    "marca": "Fujifilm",
+    "encaixe": "Fujifilm X",
+    "tipo": "zoom",
+    "focal_min": 15,
+    "focal_max": 45,
+    "ab_max": 3.5,
+    "ab_max_tele": 5.6,
+    "ab_min": 22,
+    "cobertura": "APS-C",
+    "ano": 2018,
+    "ano_fim": null,
+    "peso_g": 135,
+    "filtro_mm": 52,
+    "dist_min_foco_m": 0.13,
+    "foco": "motor na lente",
+    "motor": null,
+    "estabilizacao": "OIS, 3 stops (CIPA, segundo a PetaPixel)",
+    "lamelas": 7,
+    "construcao": "10 elementos em 9 grupos (3 asféricos, 2 ED)",
+    "vedada": false,
+    "uso": [
+      "viagem",
+      "uso-geral",
+      "rua",
+      "video"
+    ],
+    "resumo": "Zoom de kit 15-45 mm f/3.5-5.6 para câmeras Fujifilm X de sensor APS-C (equivale a cerca de 22-68 mm), com estabilização óptica e zoom motorizado (o PZ do nome). Anunciado em janeiro de 2018, pesa cerca de 135 g, usa filtros de 52 mm e tem 10 elementos em 9 grupos. Foca a partir de 13 cm no lado grande-angular.",
+    "pontos_fortes": [
+      "Muito leve (cerca de 135 g) e compacto, com tubo que recolhe",
+      "Estabilização óptica na lente",
+      "Foca a partir de 13 cm (ampliação de 0,24x)",
+      "Preço de usado baixo"
+    ],
+    "pontos_fracos": [
+      "Sem vedação contra poeira e umidade",
+      "Abertura variável: fecha para f/5.6 na ponta de 45 mm"
+    ],
+    "dica_usada": "Teste o zoom motorizado em toda a faixa (o movimento deve ser suave, sem travar), confirme que o tubo estende e recolhe normalmente e verifique o estabilizador OIS. Confira o foco automático e procure poeira ou fungo contra uma luz forte.",
+    "preco": {
+      "usd": [
+        130,
+        165
+      ],
+      "ref": "MPB (EUA): 31 unidades; Well used US$ 132, Good US$ 149, Excellent US$ 159, Like new US$ 164",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 132,
+          "max": 164,
+          "fonte": "MPB",
+          "url": "https://www.mpb.com/en-us/product/fujifilm-xc-15-45mm-f-3-5-5-6-ois-pz",
+          "data": "2026-12-16",
+          "obs": "31 unidades; anúncios de destaque: Well used US$ 132, Good US$ 149, Excellent US$ 159, Like new US$ 164"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Fujifilm: especificações da XC15-45mmF3.5-5.6 OIS PZ",
+        "u": "https://fujifilm-x.com/global/products/lenses/xc15-45mmf35-56-ois-pz/specifications/"
+      },
+      {
+        "t": "PetaPixel: Fujifilm XC 15-45mm f/3.5-5.6 OIS PZ",
+        "u": "https://petapixel.com/pixelmeter/fujifilm-xc-15-45mm-f3-5-5-6-ois-pz/"
+      },
+      {
+        "t": "MPB: Fujifilm XC 15-45mm f/3.5-5.6 OIS PZ usada",
+        "u": "https://www.mpb.com/en-us/product/fujifilm-xc-15-45mm-f-3-5-5-6-ois-pz"
+      }
+    ],
+    "confianca": "alta"
+  }
+]
