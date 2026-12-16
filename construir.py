@@ -17,6 +17,20 @@ for a in precos["ancoras"]:
 if (R / "dados/ajustes.json").exists():
     precos["ajustes"] = json.loads(rd("dados/ajustes.json"))
 dados["precos"] = precos
+# Lentes (dados/lentes/*.json, arquivos que começam com "_" são ignorados) e guia de lentes. Veja docs/LENTES-SCHEMA.md.
+# LENTES_DIR e GUIA_LENTES permitem apontar para outros arquivos (testes).
+import os, sys, importlib.util
+_sp = importlib.util.spec_from_file_location("validar_lentes", R / "ferramentas/validar_lentes.py")
+_vl = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(_vl)
+_ld = pathlib.Path(os.environ.get("LENTES_DIR", "dados/lentes")); _ld = _ld if _ld.is_absolute() else R / _ld
+_arq = sorted(p for p in _ld.glob("*.json") if not p.name.startswith("_")) if _ld.exists() else []
+_lentes, _erros, _avisos = _vl.validar_todos([str(p) for p in _arq])
+if _erros:
+    print("\n".join("ERRO " + e for e in _erros[:40])); sys.exit("dados de lentes inválidos (python3 ferramentas/validar_lentes.py mostra tudo)")
+dados["lentes"] = _lentes
+_gl = pathlib.Path(os.environ.get("GUIA_LENTES", "dados/guia_lentes.json")); _gl = _gl if _gl.is_absolute() else R / _gl
+if _gl.exists():
+    dados["guia_lentes"] = json.loads(_gl.read_text(encoding="utf-8"))
 blob = json.dumps(dados, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 html = rd("src/base.html")
@@ -32,4 +46,4 @@ for marca, texto in (("<!--@@DADOS@@-->", "<script>const DADOS=" + blob + ";</sc
 if head:
     html = html.replace("</head>", head + "</head>", 1)
 (R / "index.html").write_text(html, encoding="utf-8")
-print("index.html:", len(html.encode("utf-8")), "bytes;", len(dados["cameras"]), "câmeras")
+print("index.html:", len(html.encode("utf-8")), "bytes;", len(dados["cameras"]), "câmeras;", len(dados["lentes"]), "lentes")

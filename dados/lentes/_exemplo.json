@@ -1,0 +1,31 @@
+[
+  {
+    "id": "exemplo-ef-50-f18-ii",
+    "nome": "Canon EF 50mm f/1.8 II",
+    "marca": "Canon",
+    "encaixe": "Canon EF",
+    "tipo": "fixa",
+    "focal_min": 50, "focal_max": 50,
+    "ab_max": 1.8, "ab_max_tele": 1.8, "ab_min": 22,
+    "cobertura": "full frame",
+    "ano": 1990, "ano_fim": 2015,
+    "peso_g": 130, "filtro_mm": 52, "dist_min_foco_m": 0.45,
+    "foco": "motor na lente", "motor": "micromotor (sem USM)",
+    "estabilizacao": null, "lamelas": 5,
+    "construcao": "6 elementos em 5 grupos",
+    "vedada": false,
+    "uso": ["retrato", "baixa-luz", "uso-geral"],
+    "resumo": "EXEMPLO DE FORMATO (confira todos os dados antes de reaproveitar). A 'nifty fifty' da Canon: leve, barata e com abertura grande para o preço, a porta de entrada para fundo desfocado em câmeras EF.",
+    "pontos_fortes": ["Muito leve e barata", "f/1,8 dá fundo desfocado e boa luz em ambientes escuros"],
+    "pontos_fracos": ["Acabamento todo de plástico, inclusive o encaixe", "Foco automático barulhento e lento", "Diafragma de 5 lâminas deixa os pontos de luz pentagonais"],
+    "dica_usada": "EXEMPLO: teste o foco automático e o anel de foco manual (folga ou ruído) e procure poeira ou fungo entre os elementos contra a luz.",
+    "preco": { "usd": [45, 90], "ref": "EXEMPLO: faixa típica de usada no mercado internacional", "data": "2026-12", "vistos": [] },
+    "fontes": [
+      { "t": "EXEMPLO: página oficial da Canon", "u": "https://www.canon.com.br/" },
+      { "t": "EXEMPLO: outra fonte", "u": "https://www.example.com/" }
+    ],
+    "confianca": "media",
+    "wiki": "Canon EF 50mm lens",
+    "kit_com": []
+  }
+]
