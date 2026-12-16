@@ -1,0 +1,899 @@
+{
+ "secoes": [
+  {
+   "id": "focal",
+   "titulo": "Distância focal e ângulo de visão",
+   "resumo": "A distância focal, em milímetros, define quanto da cena a lente enquadra e com que ampliação.",
+   "corpo": [
+    "Distância focal é a distância, em milímetros, entre o centro óptico da lente (de forma simplificada, o ponto nodal posterior) e o plano do sensor quando ela está focada no infinito. Não é o comprimento da lente: duas lentes de tamanhos diferentes podem ter a mesma focal. Junto com o tamanho do sensor, ela define o ângulo de visão: quanto maior a focal, mais estreito o ângulo e maior a ampliação do assunto.",
+    "Em full frame (36 × 24 mm), o ângulo de visão na diagonal é de cerca de 114° em 14 mm, 84° em 24 mm, 63° em 35 mm, 47° em 50 mm, 29° em 85 mm, 18° em 135 mm, 12° em 200 mm e 6° em 400 mm. Os valores valem para lentes retilíneas (não olho de peixe) focadas no infinito; em foco curto o ângulo muda um pouco, conforme o projeto de foco da lente.",
+    "Em full frame, 14 mm é ultra grande-angular: enquadra paisagens amplas, interiores e arquitetura, e exagera objetos próximos. 24 mm e 35 mm são grande-angulares moderadas, comuns em paisagem, rua e reportagem. 50 mm é a focal normal, porque fica perto da diagonal do quadro de 35 mm (43 mm), e serve para uso geral.",
+    "85 mm e 135 mm são teles curtas, muito usadas em retrato porque permitem enquadrar o rosto a uma distância em que as proporções ficam naturais. 200 mm e 400 mm são teles longas, para esporte, aves e fauna. Essas faixas são convenções, e cada autor traça os limites em pontos um pouco diferentes.",
+    "A perspectiva, isto é, a relação de tamanho entre objetos próximos e distantes, depende da posição da câmera e não da focal. A focal só define o recorte. Quando você troca de lente e anda para manter o assunto do mesmo tamanho, a perspectiva muda: por isso se diz que a tele “comprime” os planos e a grande-angular os “estica”."
+   ],
+   "formula": "Ângulo de visão = 2 · atan(d ÷ (2 · f)), com d = dimensão do sensor (36 mm de largura, 24 mm de altura ou 43,27 mm na diagonal, em full frame) e f = focal real, com foco no infinito.",
+   "dica": "Para comparar lentes entre câmeras de sensores diferentes, converta a focal para o equivalente em full frame (veja a seção sobre fator de corte).",
+   "ver_tambem": [
+    "corte",
+    "profundidade",
+    "primeira-lente"
+   ]
+  },
+  {
+   "id": "corte",
+   "titulo": "Fator de corte e equivalência",
+   "resumo": "O fator de corte compara o tamanho de um sensor com o quadro de 35 mm e permite estimar o enquadramento e a profundidade de campo equivalentes.",
+   "corpo": [
+    "O fator de corte (crop factor) é a razão entre a diagonal do quadro de 35 mm (43,27 mm) e a diagonal do sensor. Câmeras APS-C da Nikon, Sony, Fujifilm e Pentax ficam perto de 1,5, as da Canon em 1,6, o Micro 4/3 em 2,0 e os sensores de 1 polegada em 2,7. Sensores de médio formato, como o de 44 × 33 mm, têm fator abaixo de 1 (0,79).",
+    "A focal equivalente é a focal real multiplicada pelo fator de corte: uma lente de 50 mm em APS-C 1,5× enquadra como uma de 75 mm em full frame. Isso descreve só o campo de visão. A lente continua sendo uma 50 mm; o sensor menor apenas aproveita a parte central da imagem que ela projeta.",
+    "Para comparar também a profundidade de campo e a luz total captada, multiplique o número f pelo mesmo fator. Uma lente de 50 mm f/2 em Micro 4/3 equivale, em campo de visão, profundidade de campo e luz total, a uma de 100 mm f/4 em full frame. Para comparar ruído, o ISO também entra na conta, multiplicado pelo fator ao quadrado.",
+    "A exposição, porém, não muda: f/2, 1/100 s e ISO 100 dão a mesma luminosidade em qualquer formato. A equivalência serve para comparar sistemas e não é regra de compra: sensores menores costumam trazer câmeras e lentes menores e mais baratas, e sensores maiores captam mais luz total. Os tamanhos de sensor, de filme e de médio formato listados neste guia são valores nominais de referência, e o quadro real varia de câmera para câmera."
+   ],
+   "formula": "focal equivalente = focal real × fator de corte; abertura equivalente = número f × fator de corte; ISO equivalente = ISO × fator de corte²; fator de corte = 43,27 mm ÷ diagonal do sensor.",
+   "dica": "Nas Canon APS-C o fator é 1,6, e não 1,5: uma lente de 50 mm enquadra como uma de 80 mm em full frame.",
+   "ver_tambem": [
+    "focal",
+    "abertura",
+    "profundidade",
+    "cobertura"
+   ]
+  },
+  {
+   "id": "abertura",
+   "titulo": "Abertura, número f e stops",
+   "resumo": "O número f mede quanta luz a lente deixa passar, e cada passo da escala muda essa luz por um fator de dois.",
+   "corpo": [
+    "O número f é a focal dividida pelo diâmetro da pupila de entrada (a abertura do diafragma vista pela frente da lente). Uma lente de 100 mm com pupila de 50 mm de diâmetro é f/2. Quanto menor o número, maior a abertura e mais luz chega ao sensor. Lentes com abertura máxima de f/2.8 ou mais aberta costumam ser chamadas de rápidas.",
+    "A luz que chega ao sensor diminui com o quadrado do número f. Por isso a escala de stops inteiros avança por √2 (cerca de 1,41): f/1, f/1.4, f/2, f/2.8, f/4, f/5.6, f/8, f/11, f/16, f/22, f/32. Cada passo dobra ou divide por dois a luz, e esse fator de dois é o que se chama de stop (uma variação de 1 EV).",
+    "Entre esses valores existem terços de stop, como f/1.8, f/2.2 e f/3.2. O f/1.8 é cerca de 1/3 de stop mais aberto que o f/2. De f/2.8 a f/1.8 são 1⅓ stop, ou cerca de 2,5 vezes a luz, e não o dobro. Já de f/2.8 a f/1.4 são 2 stops, ou 4 vezes a luz.",
+    "A abertura também controla a profundidade de campo e influencia a nitidez nos cantos. Em lentes de cinema usa-se o T-stop, que desconta a luz perdida no vidro: uma lente f/2.0 que transmite 75% da luz equivale a T2.3."
+   ],
+   "formula": "N = f ÷ D (focal ÷ diâmetro da pupila de entrada); luz relativa proporcional a 1 ÷ N²; diferença em stops = 2 × log2(N maior ÷ N menor).",
+   "dica": "A diferença entre f/1.4 e f/1.8 é de apenas 2/3 de stop; entre f/1.8 e f/2.8, de 1⅓ stop.",
+   "ver_tambem": [
+    "exposicao",
+    "profundidade",
+    "nitidez",
+    "mitos"
+   ]
+  },
+  {
+   "id": "exposicao",
+   "titulo": "ISO, abertura e tempo: o triângulo da exposição",
+   "resumo": "Abertura, tempo de exposição e ISO se compensam: cada stop a mais em um deles pede um stop a menos em outro.",
+   "corpo": [
+    "A exposição depende de três ajustes. A abertura controla quanta luz entra e a profundidade de campo; o tempo de exposição controla o borrão de movimento; o ISO controla a amplificação do sinal da câmera, e valores altos costumam trazer mais ruído. Dobrar a luz em um deles (um stop) exige reduzir à metade em outro para manter a mesma luminosidade.",
+    "Combinações equivalentes: f/2.8 a 1/125 s com ISO 100 dá a mesma luminosidade que f/4 a 1/60 s com ISO 100, ou f/4 a 1/125 s com ISO 200. A regra é que o valor de tempo × ISO ÷ N² fique constante. A escala de valor de exposição (EV) resume isso: f/16 a 1/125 s com ISO 100 corresponde a cerca de EV 15, valor típico de uma cena sob sol forte.",
+    "Na hora de escolher a lente, a abertura máxima define quanta liberdade você tem: uma lente mais luminosa permite ISO mais baixo ou tempo mais curto, mas abrir demais muda a profundidade de campo e a nitidez. Se há movimento, comece pelo tempo; se importa a profundidade de campo, comece pela abertura; o ISO completa o que falta. O site tem uma aba de jogo para praticar."
+   ],
+   "formula": "(tempo × ISO) ÷ N² = constante para a mesma exposição; EV = log2(N² ÷ t), com ISO 100.",
+   "dica": "Na dúvida, comece em f/5.6 a f/8, 1/125 s e ISO automático com limite máximo, e ajuste a partir daí.",
+   "ver_tambem": [
+    "abertura",
+    "profundidade",
+    "estabilizacao"
+   ]
+  },
+  {
+   "id": "profundidade",
+   "titulo": "Profundidade de campo e distância hiperfocal",
+   "resumo": "Profundidade de campo é a faixa de distâncias que aparece aceitavelmente nítida, e depende de abertura, distância, focal e sensor.",
+   "corpo": [
+    "Só uma distância fica exatamente em foco. A zona à frente e atrás parece nítida porque o borrão ali ainda é menor que um limite aceitável, o círculo de confusão. Esse limite depende da ampliação da foto e da distância de observação, então a profundidade de campo é uma convenção, e não uma fronteira exata. Ela também não é simétrica: normalmente a parte atrás do ponto de foco é maior que a da frente.",
+    "Quatro fatores a controlam. Abertura e distância atuam de forma direta: números f maiores e assuntos mais distantes dão mais profundidade. Com a mesma distância, focais maiores dão menos profundidade, mas se o assunto for mantido do mesmo tamanho no quadro (você se afasta ao usar a tele) ela fica praticamente igual. O sensor também conta: com o mesmo enquadramento, a mesma distância e o mesmo número f, um sensor menor tem mais profundidade, na proporção do fator de corte.",
+    "A distância hiperfocal é a distância de foco que deixa o infinito aceitavelmente nítido. Focando nela, a nitidez vai da metade da hiperfocal até o infinito. Em full frame, com círculo de confusão de 0,03 mm, uma lente de 24 mm a f/8 tem hiperfocal de cerca de 2,4 m e fica nítida de 1,2 m ao infinito. Em APS-C usa-se um círculo menor, perto de 0,02 mm.",
+    "A profundidade importa em três casos. Em paisagem com primeiro plano, a hiperfocal ajuda a manter tudo nítido. Em retrato, abrir a lente isola o rosto, mas em f/1.4 e perto o bastante pode sobrar nitidez só para um olho. Em macro ela cai para milímetros: em 1:1 e f/8, cerca de 1 mm em full frame.",
+    "Tabelas e aplicativos de hiperfocal são aproximações. Para impressões grandes ou sensores de alta resolução, use um círculo de confusão menor que o padrão, o que aumenta a distância de foco."
+   ],
+   "formula": "Hiperfocal H = f² ÷ (N × c) + f; profundidade de campo total ≈ 2 × N × c × u² ÷ f² (quando u é bem menor que H), com f = focal, N = número f, c = círculo de confusão e u = distância ao assunto.",
+   "dica": "Em paisagem, f/8 a f/11 costuma equilibrar profundidade de campo e difração; evite fechar além de f/16 (em APS-C, o limite prático cai para cerca de f/11).",
+   "ver_tambem": [
+    "abertura",
+    "bokeh",
+    "macro",
+    "corte"
+   ]
+  },
+  {
+   "id": "bokeh",
+   "titulo": "Bokeh e desfoque de fundo",
+   "resumo": "Bokeh é a qualidade do desfoque fora da zona de foco, e não a quantidade de desfoque.",
+   "corpo": [
+    "A palavra vem do japonês boke, que significa borrão ou névoa. Bokeh é o aspecto estético do desfoque nas partes da imagem que estão fora de foco. A profundidade de campo diz onde há nitidez, e o bokeh descreve como fica o que está fora dela.",
+    "A quantidade de desfoque do fundo cresce com abertura grande, assunto próximo da lente, fundo distante, focal longa e sensor grande. O aspecto desse desfoque, ao contrário, depende do projeto óptico da lente.",
+    "Pontos de luz desfocados assumem a forma do diafragma. Com poucas lâminas, ou com lâminas retas e a lente fechada, os discos viram polígonos, como pentágonos em diafragmas de cinco lâminas. Lâminas curvas e abertura grande deixam os discos mais redondos.",
+    "Outros fatores mudam o desenho dos discos. A aberração esférica residual deixa os discos mais claros no centro (desfoque suave) ou com bordas claras (aspecto de “bolha de sabão”). Elementos asféricos podem deixar anéis, o “bokeh de cebola”, e a vinheta óptica achata os discos perto dos cantos em forma de olho de gato. Lentes catadióptricas (de espelho) produzem discos em forma de rosca.",
+    "Bokeh é subjetivo: não existe um padrão único de “bom”. Por isso vale comparar fotos reais, e não só números de lâminas."
+   ],
+   "dica": "Para ver o bokeh de uma lente, fotografe pontos de luz ao fundo (luzes de rua, pisca-pisca) na abertura máxima e em duas ou três aberturas mais fechadas.",
+   "ver_tambem": [
+    "profundidade",
+    "abertura",
+    "nitidez"
+   ]
+  },
+  {
+   "id": "fixa-zoom",
+   "titulo": "Lente fixa × zoom",
+   "resumo": "Lentes fixas têm uma só focal e costumam ser mais luminosas e leves; zooms trocam isso por versatilidade.",
+   "corpo": [
+    "Uma lente fixa (prime) tem uma só distância focal; o zoom cobre uma faixa. As fixas costumam ser mais leves, mais luminosas e mais baratas que um zoom de qualidade comparável, e em muitos casos uma fixa simples iguala em nitidez um zoom bem mais caro. O zoom facilita recompor a cena sem andar, mas não dispensa se mover para mudar a perspectiva.",
+    "Num zoom, a abertura máxima pode ser constante ou variável. Constante, como em um 24-70 mm f/2.8, mantém f/2.8 em toda a faixa e deixa a exposição previsível. Variável, como em um 18-55 mm f/3.5-5.6, vale f/3.5 na focal mais curta (18 mm) e f/5.6 na mais longa (55 mm), com valores intermediários no meio.",
+    "A razão de zoom é a focal mais longa dividida pela mais curta: 55 ÷ 18 dá cerca de 3×. Quanto maior a faixa (como em um 18-200 mm), maior tende a ser a distorção, e a abertura máxima costuma ser pequena. Zooms de abertura constante costumam ser maiores, mais pesados e mais caros.",
+    "Fixa quando a luminosidade e o peso importam; zoom quando a variedade de enquadramentos importa mais, como em viagens e eventos. Muitos fotógrafos combinam um zoom de uso geral com uma ou duas fixas para pouca luz."
+   ],
+   "dica": "Para comparar lentes, confira a abertura máxima na focal que você mais usa, e não só a do início da faixa.",
+   "ver_tambem": [
+    "abertura",
+    "nitidez",
+    "primeira-lente",
+    "mitos"
+   ]
+  },
+  {
+   "id": "nitidez",
+   "titulo": "Nitidez e defeitos ópticos",
+   "resumo": "Toda lente tem limites: nitidez que varia entre centro e cantos e com a abertura, e defeitos como aberração cromática, vinheta, distorção, flare e coma.",
+   "corpo": [
+    "A nitidez varia no quadro e com a abertura. A maioria das lentes é mais macia na abertura máxima e nos cantos. Ao fechar o diafragma, muitas aberrações diminuem, porque a luz deixa de passar pelas bordas dos elementos, onde o projeto é mais difícil.",
+    "Por isso existe o ponto ideal (sweet spot): em muitas lentes a melhor nitidez aparece cerca de 2 a 3 stops abaixo da abertura máxima, em geral entre f/4 e f/8, como f/8 numa lente f/2.8. Há exceções: algumas lentes são projetadas para render bem já na abertura máxima.",
+    "Fechar demais causa difração: a luz se espalha ao passar por uma abertura muito pequena e a imagem perde detalhe. O efeito depende só do número f, mas aparece antes em sensores menores e de alta resolução. Em full frame ele começa de leve perto de f/8, costuma ser aceito em f/11 e f/16 quando se precisa de profundidade de campo, e é evitado em f/22 ou mais fechado; em APS-C divida esses números por 1,5, e em Micro 4/3, por 2.",
+    "Outros defeitos comuns: aberração cromática, franjas coloridas em bordas de alto contraste, porque a lente não leva todas as cores exatamente ao mesmo ponto; vinheta, cantos mais escuros, mais evidente em aberturas grandes; e distorção em barril (nas pontas largas dos zooms) ou em almofada (nas pontas longas), que o software corrige com facilidade.",
+    "Flare e reflexos internos reduzem o contraste e criam fantasmas quando há luz forte no quadro ou perto dele; o para-sol e os revestimentos ajudam. Coma faz pontos de luz nos cantos parecerem caudas de cometa, o que importa para fotografar estrelas."
+   ],
+   "dica": "Ao testar uma lente, compare centro e cantos na abertura máxima, em f/5.6 e em f/8, com a foto ampliada a 100% na tela. Cada exemplar de um modelo varia um pouco.",
+   "ver_tambem": [
+    "abertura",
+    "profundidade",
+    "comprar-usada",
+    "mitos"
+   ]
+  },
+  {
+   "id": "macro",
+   "titulo": "Distância mínima de foco, ampliação e macro",
+   "resumo": "A distância mínima de foco e a ampliação máxima dizem quão perto a lente consegue chegar do assunto.",
+   "corpo": [
+    "A distância mínima de foco é medida do plano do sensor (a marca em forma de círculo cortado por uma linha, no corpo da câmera) até o assunto, e não da frente da lente. A distância livre entre a frente da lente e o assunto, chamada distância de trabalho, é menor e diminui ainda mais em lentes curtas e em ampliações altas.",
+    "Ampliação, ou razão de reprodução, é o tamanho da imagem do assunto no sensor dividido pelo tamanho real. Em 1:1, um objeto de 36 mm de largura ocupa toda a largura de um sensor full frame. Macro verdadeiro é 1:1 ou mais, mas alguns fabricantes chamam de macro lentes de 1:2 ou 1:4; confira o número, e não a palavra.",
+    "A razão de reprodução não depende do sensor, mas a área enquadrada sim: em 1:1, um sensor APS-C cobre cerca de 23 × 15 mm do assunto e um full frame, 36 × 24 mm. A profundidade de campo em 1:1 é muito pequena, em torno de 1 mm a f/8 em full frame. Além disso a luz cai: em lentes simétricas a abertura efetiva é aproximadamente o número f × (1 + ampliação), e em 1:1 f/2.8 vira cerca de f/5.6, dois stops a menos.",
+    "Alternativas à lente macro dedicada: tubos de extensão (afastam a lente do sensor, aumentam a ampliação e tiram o foco do infinito), lentes de aproximação, que se rosqueiam como filtros, e anéis inversores, que montam a lente ao contrário. Cada uma tem limites de qualidade ou de praticidade."
+   ],
+   "formula": "ampliação m = tamanho da imagem no sensor ÷ tamanho real do assunto; abertura efetiva ≈ N × (1 + m); profundidade de campo total ≈ 2 × N × c × (1 + m) ÷ m².",
+   "dica": "Em lentes de foco interno a focal efetiva pode diminuir ao focar perto (respiração de foco): em alguns 70-200 mm f/2.8, os 200 mm caem para perto de 150 mm, e o enquadramento fica mais aberto que o esperado.",
+   "ver_tambem": [
+    "profundidade",
+    "abertura",
+    "construcao",
+    "encaixes"
+   ]
+  },
+  {
+   "id": "foco-automatico",
+   "titulo": "Tipos de foco automático",
+   "resumo": "O motor de foco pode estar no corpo da câmera ou na lente, e a tecnologia dele muda ruído, velocidade e compatibilidade.",
+   "corpo": [
+    "Há dois arranjos. Nas lentes de autofoco mais antigas, o motor fica no corpo da câmera e gira um eixo no encaixe (o “parafuso”) que move os elementos de foco. Hoje, as lentes novas costumam trazer o motor dentro delas. Alguns corpos de entrada não têm motor, e lentes que dependem dele não focam automaticamente neles.",
+    "Entre os motores da lente, o micromotor (motor comum com engrenagens) costuma ser o mais simples, o mais barulhento e o mais lento. Os ultrassônicos (USM da Canon, SWM das Nikon AF-S, HSM da Sigma, USD da Tamron) são rápidos e silenciosos. As versões em anel (como o ring USM da Canon) permitem ajustar o foco à mão a qualquer momento, sem trocar a chave AF/MF, enquanto as mais simples, como o micro USM da Canon, em geral não permitem.",
+    "Os motores de passo (STM da Canon, AF-P da Nikon, RXD da Tamron) são silenciosos e suaves, o que ajuda em vídeo. Em lentes STM, o anel de foco manual costuma ser eletrônico (foco por fio, ou focus by wire), sem ligação mecânica com os elementos. Os motores lineares, de bobina (voice coil), como o VXD da Tamron, movem os elementos em linha reta e são descritos como silenciosos e muito rápidos.",
+    "A compatibilidade pesa mais que o nome. Nas Nikon, AF-S, AF-P e AF-I têm motor na lente; lentes AF e AF-D dependem do motor do corpo e não focam em corpos sem motor (como as D40, D60 e as séries D3xxx e D5xxx) nem nas Z com o adaptador FTZ. As AF-P exigem corpos compatíveis. Lentes de terceiros para Nikon sem motor próprio, como as Sigma antigas sem HSM, têm a mesma limitação."
+   ],
+   "dica": "Ao comprar uma lente de autofoco usada, confirme o tipo de motor, veja se o seu corpo tem motor próprio e teste o autofoco e o anel de foco manual na sua câmera. A velocidade depende também do corpo, e não só da lente.",
+   "ver_tambem": [
+    "encaixes",
+    "comprar-usada",
+    "construcao",
+    "estabilizacao"
+   ]
+  },
+  {
+   "id": "estabilizacao",
+   "titulo": "Estabilização de imagem",
+   "resumo": "A estabilização reduz o borrão causado pela tremida da câmera, e não o movimento do assunto.",
+   "corpo": [
+    "Cada fabricante tem um nome para a estabilização óptica da lente: IS (Canon), VR (Nikon), OSS (Sony), OIS (Panasonic, Fujifilm), OS (Sigma) e VC (Tamron). Algumas câmeras estabilizam deslocando o sensor (estabilização no corpo, ou IBIS), e muitos sistemas combinam as duas.",
+    "O número de stops anunciado costuma seguir um método padronizado (CIPA): a câmera é presa a uma mesa vibratória e mede-se quanto o tempo de exposição pode ser mais lento, com o estabilizador ligado, para ter o mesmo borrão. O resultado é arredondado para baixo, em passos de meio stop. A própria norma avisa que, na mão, o ganho pode ser bem menor que o do folheto. Em teoria, uma lente de 105 mm com 5 stops de estabilização permitiria cerca de 1/4 s onde, sem estabilizador, seriam necessários cerca de 1/100 a 1/125 s.",
+    "Sem estabilizador, a regra prática é usar um tempo igual ou mais rápido que 1 ÷ focal: 1/100 s para 100 mm. Em APS-C, o mais seguro é usar a focal equivalente em full frame. Com 4 stops de ganho o tempo pode ser 16 vezes mais lento, como de 1/100 s para cerca de 1/6 s. É só um ponto de partida: técnica, peso da câmera e resolução do sensor mudam o resultado.",
+    "O estabilizador não congela o movimento do assunto: para esporte ou crianças correndo, o tempo de exposição precisa ser curto de qualquer modo. Em tripé, muitas lentes recentes detectam o apoio sozinhas, mas em modelos antigos pode ser melhor desligar; consulte o manual. Em alguns modos, pensados para acompanhar um assunto em panorâmica, a estabilização corrige só o eixo perpendicular ao movimento da câmera.",
+    "A estabilização no corpo funciona com qualquer lente, inclusive adaptadas e manuais, desde que a câmera saiba a focal (você a informa no menu). A estabilização na lente é ajustada ao projeto dela e, em teleobjetivas longas, costuma ser considerada mais eficaz; muitas câmeras somam as duas."
+   ],
+   "dica": "A estabilização ajuda com a tremida, e não com assunto em movimento: para ação, abra a lente ou suba o ISO.",
+   "ver_tambem": [
+    "exposicao",
+    "foco-automatico",
+    "encaixes",
+    "mitos"
+   ]
+  },
+  {
+   "id": "construcao",
+   "titulo": "Construção e durabilidade",
+   "resumo": "Vedação, materiais, rosca de filtro, para-sol e tipo de foco pesam no uso diário mais do que parece na ficha técnica.",
+   "corpo": [
+    "Vedação (weather sealing) usa borrachas nos anéis e no encaixe para reduzir a entrada de poeira e umidade. Não significa à prova d’água, e o conjunto só é tão vedado quanto o corpo da câmera; em alguns modelos, a vedação só se completa com o filtro frontal que o fabricante indica. Mesmo lentes vedadas acumulam poeira com o tempo: a Lensrentals encontrou uma mosca dentro de uma Canon 70-200 mm f/2.8 vedada.",
+    "Materiais: o metal dá rigidez e costuma resistir melhor ao uso intenso, e o plástico de engenharia reduz peso e custo; nenhum dos dois garante qualidade óptica. Um encaixe de metal tende a suportar melhor trocas frequentes e o peso de lentes grandes. Lentes grandes e pesadas trazem colar de tripé, para que o tripé apoie a lente, e não a câmera.",
+    "A rosca de filtro (em mm) define o tamanho dos filtros: é comum comprar um filtro do maior diâmetro e usar anéis adaptadores (step-up) nas demais lentes. O para-sol reduz flare e protege a frente da lente. Em lentes sem foco interno, a frente pode girar ou se mover ao focar, o que atrapalha polarizadores e filtros graduados.",
+    "Foco interno (IF) significa que só um grupo de elementos interno se move ao focar, então o comprimento da lente não muda e o foco costuma ser mais rápido; no foco traseiro (RF), o grupo que se move é o de trás. Em zooms, os de zoom interno mantêm o comprimento e os extensíveis crescem ao ampliar e, com o desgaste, podem escorregar sozinhos (zoom creep).",
+    "O peso e o balanço também pesam na escolha: uma lente pesada na frente cansa e desequilibra câmeras pequenas. Se possível, segure a lente montada na sua câmera antes de comprar."
+   ],
+   "dica": "“Vedada” não é “à prova d’água”: seque a lente e o corpo depois da chuva e evite trocar de lente em ambientes úmidos, com areia ou poeira.",
+   "ver_tambem": [
+    "foco-automatico",
+    "comprar-usada",
+    "encaixes"
+   ]
+  },
+  {
+   "id": "encaixes",
+   "titulo": "Encaixes e adaptação",
+   "resumo": "A distância de flange decide quais lentes podem ser adaptadas a qual câmera, e o que se perde no caminho.",
+   "corpo": [
+    "O encaixe (mount) é a ligação mecânica e elétrica entre lente e câmera. A distância de flange é a distância da face de encaixe até o sensor ou filme. Alguns valores: Canon EF 44 mm, Nikon F 46,5 mm, Canon RF 20 mm, Micro 4/3 19,25 mm, Sony E 18 mm e Nikon Z 16 mm.",
+    "Uma lente de flange longo pode ser usada em um corpo de flange curto com um anel adaptador sem vidro, cuja espessura é a diferença entre as duas distâncias; o infinito continua focando, sem perda de luz ou de nitidez. Por isso as câmeras sem espelho, de flange curto, aceitam, com adaptador, lentes de muitos sistemas de flange longo.",
+    "O caminho inverso não funciona sem vidro, porque o adaptador teria espessura negativa. Sem ótica, a lente fica longe demais do sensor e perde o foco no infinito. Adaptadores com lente corretora devolvem o infinito, mas o vidro extra pode reduzir a nitidez e a luz e, em muitos casos, aumentar a focal como um teleconversor.",
+    "Ao adaptar, pode-se perder o autofoco (adaptadores simples não têm eletrônica), o controle de abertura (lentes sem anel de abertura, como as Nikon G, pedem adaptadores especiais), a estabilização da lente e os dados de EXIF. No adaptador FTZ da Nikon, por exemplo, lentes AF-S e AF-P focam, as AF-D não, e a estabilização do corpo funciona também com lentes sem eletrônica, se você informar a focal.",
+    "Há também adaptadores com ótica de propósito, os redutores de focal (focal reducers): eles concentram a imagem da lente em um sensor menor e multiplicam a focal e o número f pelo mesmo fator. Com 0,71, a abertura efetiva ganha cerca de 1 stop e o campo de visão se aproxima do que a lente daria em um sensor maior."
+   ],
+   "formula": "espessura do adaptador sem vidro = flange da lente − flange da câmera (só funciona se o resultado for positivo).",
+   "dica": "Exemplo: uma lente Nikon F (46,5 mm) em uma câmera Sony E (18 mm) usa um adaptador de 28,5 mm, sem vidro. O contrário, uma lente de flange curto em um corpo de flange longo, não tem adaptador simples, porque a espessura daria negativa.",
+   "ver_tambem": [
+    "cobertura",
+    "foco-automatico",
+    "estabilizacao",
+    "vintage"
+   ]
+  },
+  {
+   "id": "cobertura",
+   "titulo": "Full frame × APS-C: usar a lente do outro lado",
+   "resumo": "Lentes de APS-C e de full frame projetam círculos de imagem diferentes, o que define o que funciona em cada corpo.",
+   "corpo": [
+    "Cada lente projeta um círculo de imagem. Lentes feitas para APS-C (Canon EF-S, Nikon DX, Sigma DC, Tamron Di II) cobrem um sensor menor, e lentes de full frame (Canon EF, Nikon FX, Sigma DG) cobrem um sensor maior. Uma lente de full frame do mesmo encaixe funciona em corpo APS-C, com o fator de corte; o inverso depende do sistema.",
+    "Na Canon, lentes EF-S não encaixam nos corpos EOS full frame: o desenho do encaixe impede a montagem, e o círculo de imagem delas seria pequeno demais. Nas Canon R full frame, as EF-S funcionam com o adaptador EF-EOS R, com a câmera trabalhando como APS-C (corte de 1,6×), e as RF-S são cortadas automaticamente.",
+    "Na Nikon, lentes DX montam em corpos FX e a câmera recorta a área DX, com menos megapixels; o mesmo vale para as Z DX nas Z full frame. Sem o recorte, uma lente APS-C em câmera full frame mostra cantos escuros (vinheta forte). Em Sony E e Pentax K, as câmeras full frame também têm modo de recorte para lentes APS-C; confira no manual.",
+    "Já uma lente de full frame em APS-C usa só o centro da imagem, onde a lente costuma ser mais nítida e ter menos vinheta. Em compensação, ela tende a ser maior, mais pesada e mais cara que uma equivalente de APS-C. O enquadramento fica mais fechado pelo fator de corte, mas a abertura e a exposição não mudam."
+   ],
+   "dica": "Antes de comprar, confira na ficha da lente o encaixe e a cobertura (APS-C ou full frame).",
+   "ver_tambem": [
+    "corte",
+    "encaixes",
+    "primeira-lente"
+   ]
+  },
+  {
+   "id": "primeira-lente",
+   "titulo": "Como escolher a primeira lente",
+   "resumo": "Comece pelo que você fotografa e só depois pense em abertura e orçamento.",
+   "corpo": [
+    "Comece pelo assunto, e não pela lente: veja na lista de usos deste guia a focal indicada e converta para o seu sensor (divida por 1,5 ou 1,6 em APS-C). Fotografar um tempo com o zoom do kit e olhar no EXIF quais focais você mais usa evita compras erradas.",
+    "Duas escolhas comuns e baratas são uma fixa de 50 mm f/1.8 em full frame e uma de 35 mm f/1.8 em APS-C, que enquadra como cerca de 52 mm (56 mm na Canon). Costumam render bem com pouca luz e dar fundo desfocado por pouco dinheiro. Para tele, há os zooms 70-300 mm de abertura variável; para paisagem, um grande-angular como 10-18 mm em APS-C ou 16-35 mm em full frame.",
+    "Em orçamento, as fixas f/1.8 costumam estar entre as lentes mais baratas pela qualidade óptica, enquanto zooms f/2.8 de abertura constante e teleobjetivas longas custam várias vezes mais. Comprar usado amplia o que cabe no bolso, e vale usar a lista de verificação deste guia. Compre uma lente por vez e use por algumas semanas antes da próxima.",
+    "Confira a compatibilidade antes de tudo: encaixe do seu corpo, cobertura (APS-C ou full frame) e, se a câmera não tem motor de foco, se a lente tem motor próprio. Lentes de terceiros (Sigma, Tamron, Tokina, Samyang) são vendidas para vários encaixes, e cada versão serve a um encaixe."
+   ],
+   "dica": "Em dúvida entre duas lentes, escolha a que cobre as focais que você já usa; abertura grande só compensa se você fotografa com pouca luz ou quer fundo bem desfocado.",
+   "ver_tambem": [
+    "fixa-zoom",
+    "cobertura",
+    "comprar-usada",
+    "corte"
+   ]
+  },
+  {
+   "id": "comprar-usada",
+   "titulo": "Comprar lente usada",
+   "resumo": "Lentes usadas costumam valer a pena, desde que você confira a versão exata e teste o exemplar.",
+   "corpo": [
+    "Uma lente usada em bom estado entrega o desempenho óptico do modelo por menos dinheiro. O risco está no exemplar, e não no modelo: uso intenso, queda, umidade e reparos mal feitos variam muito entre unidades da mesma versão.",
+    "Antes de pagar, confirme a versão exata (II, III, USM, STM, AF-S, D, G, E e assim por diante), porque lentes com nomes parecidos podem ter motor, construção e desempenho diferentes. Confirme também se encaixe, cobertura e tipo de motor servem ao seu corpo.",
+    "Prefira vendedores que aceitam devolução e deixam testar na sua câmera. Peça fotos nítidas da frente, da traseira e do encaixe, e uma foto da lente contra a luz de uma lanterna. Se comprar do exterior, some frete e impostos de importação ao preço.",
+    "Use a lista de verificação deste guia. Os defeitos mais graves são fungo, descolamento de elementos, descentramento e diafragma oleoso; marcas leves na frente, pouca poeira interna e desgaste de pintura costumam ser aceitáveis."
+   ],
+   "dica": "Compare vários anúncios da mesma versão antes de negociar e desconfie de preço muito abaixo do normal.",
+   "ver_tambem": [
+    "vintage",
+    "nitidez",
+    "encaixes",
+    "foco-automatico"
+   ]
+  },
+  {
+   "id": "vintage",
+   "titulo": "Lentes vintage manuais: encantos e riscos",
+   "resumo": "Lentes manuais antigas são baratas e têm personalidade, mas exigem atenção a tório, fungo, óleo no diafragma e adaptação.",
+   "corpo": [
+    "Lentes manuais antigas atraem pelo preço, pelo acabamento metálico, pelo anel de foco macio e porque muitas têm um desenho de imagem diferente dos projetos modernos, às vezes mais suave e com flare característico. Em câmeras sem espelho, muitas se adaptam com anéis simples. O foco manual fica mais fácil com a ampliação da imagem e o realce de contornos (focus peaking), recursos comuns nessas câmeras.",
+    "Algumas lentes feitas principalmente entre as décadas de 1940 e 1970 usam vidro com óxido de tório, que dá alto índice de refração. Esse vidro é levemente radioativo e, com o tempo, escurece para amarelo ou marrom, o que muda a cor das fotos. Há casos conhecidos entre as Takumar de 50 mm f/1.4. Para quem apenas fotografa, o risco é considerado baixo; evite desmontar, lixar ou quebrar o vidro e não deixe a lente encostada no corpo por horas.",
+    "Relatos indicam que o amarelamento pode diminuir com exposição prolongada à luz ultravioleta, mas isso não elimina a radioatividade e não é garantido. Se a cor da foto importa, vale conferir o resultado em fotos de teste.",
+    "Outros riscos de lentes antigas são fungo (filamentos entre os elementos, comum em lentes guardadas no úmido), névoa interna, bolhas ou descolamento nos elementos colados e óleo nas lâminas do diafragma, que deixa a abertura lenta e irregular. Veja a lista de verificação deste guia.",
+    "Diafragma: em lentes automáticas, o diafragma só fecha no disparo (a câmera aciona um pino ou alavanca) e o visor mostra a lente aberta. Em lentes pré-ajustadas (preset), há dois anéis: um escolhe a abertura e o outro a fecha até esse valor. Em lentes de diafragma manual, você fecha o anel à mão antes de fotografar, e o visor escurece. Em câmeras sem espelho, em geral basta girar o anel de abertura e ver o efeito na tela."
+   ],
+   "dica": "Antes de comprar, gire o anel de abertura por todos os valores com a lente voltada para uma luz e veja se as lâminas se movem rápido, sem brilho de óleo.",
+   "ver_tambem": [
+    "comprar-usada",
+    "encaixes",
+    "construcao"
+   ]
+  },
+  {
+   "id": "mitos",
+   "titulo": "Mitos comuns",
+   "resumo": "Algumas ideias populares sobre lentes são simplificações que levam a compras ruins.",
+   "corpo": [
+    "“Mais zoom é melhor.” Uma faixa grande, como 18-200 mm, é cômoda, mas costuma trazer mais distorção e abertura máxima menor do que um zoom de faixa curta. A conveniência costuma ter um custo.",
+    "“Mais megapixels deixam a lente mais nítida.” Não deixam: a nitidez vem da lente e do foco, e um sensor de mais megapixels só registra mais detalhe e mostra melhor os defeitos da lente. O resultado final é limitado pelo elo mais fraco entre lente, sensor e técnica.",
+    "“Lente cara é sempre melhor.” O preço costuma subir com abertura, tamanho, vedação, motor e acabamento mais do que com a nitidez, e uma fixa barata pode igualar ou superar um zoom caro em qualidade de imagem. “f/1.4 é sempre melhor que f/1.8”: a diferença é de cerca de 2/3 de stop, e as f/1.4 costumam ser maiores, mais pesadas e mais caras.",
+    "“O sensor menor multiplica a lente”: a focal não muda, o sensor só recorta a imagem. “A tele comprime a perspectiva”: quem muda a perspectiva é a distância entre a câmera e o assunto. “O estabilizador congela o movimento”: ele corrige só a tremida da câmera.",
+    "“Filtro UV é obrigatório.” Em câmeras digitais ele perdeu a função original e hoje serve sobretudo para proteger a frente da lente, e filtros baratos podem reduzir a nitidez. Usar ou não é uma escolha."
+   ],
+   "dica": "Desconfie de regras com “sempre” e “nunca”: teste a lente que você vai usar, na abertura que você vai usar.",
+   "ver_tambem": [
+    "corte",
+    "focal",
+    "nitidez",
+    "estabilizacao"
+   ]
+  }
+ ],
+ "glossario": [
+  {
+   "termo": "L",
+   "def": "Canon: série profissional das linhas EF e RF, identificada por um anel vermelho na frente da lente. A letra vem de “Luxury” (luxo). Costuma indicar abertura grande, construção robusta e vidros especiais, e muitos modelos têm vedação."
+  },
+  {
+   "termo": "USM",
+   "def": "Canon: Ultrasonic Motor, motor de foco ultrassônico, rápido e silencioso. A versão em anel (ring USM) permite ajustar o foco à mão a qualquer momento; o micro USM, mais simples, em geral não permite."
+  },
+  {
+   "termo": "STM",
+   "def": "Canon: Stepping Motor, motor de passo silencioso e suave, adequado a vídeo. Em geral o anel de foco manual é eletrônico (foco por fio), sem ligação mecânica com os elementos de foco."
+  },
+  {
+   "termo": "IS",
+   "def": "Canon: Image Stabilizer, estabilização óptica na lente, que reduz o borrão causado pela tremida da câmera. Não corrige o movimento do assunto. O ganho divulgado, em stops, segue em geral o método CIPA."
+  },
+  {
+   "termo": "VR",
+   "def": "Nikon: Vibration Reduction, estabilização óptica de imagem na lente. A sigla VR II indica a segunda geração do estabilizador daquele modelo de lente."
+  },
+  {
+   "termo": "OSS",
+   "def": "Sony: Optical SteadyShot, nome da estabilização óptica nas lentes da marca. O efeito somado à estabilização no corpo da câmera depende do modelo."
+  },
+  {
+   "termo": "OIS",
+   "def": "Panasonic e Fujifilm: Optical Image Stabilization, estabilização óptica de imagem feita por elementos móveis na lente. É o nome usado nas lentes dessas marcas para o mesmo recurso que a Canon chama de IS."
+  },
+  {
+   "termo": "OS e VC",
+   "def": "Sigma (OS, Optical Stabilizer) e Tamron (VC, Vibration Compensation): nomes da estabilização óptica nas lentes dessas duas marcas, equivalentes ao IS da Canon e ao VR da Nikon."
+  },
+  {
+   "termo": "HSM",
+   "def": "Sigma: Hyper Sonic Motor, motor de foco ultrassônico das lentes da marca, equivalente em ideia ao USM da Canon. Em encaixes Nikon, versões antigas sem HSM dependem do motor do corpo da câmera."
+  },
+  {
+   "termo": "SWM",
+   "def": "Nikon: Silent Wave Motor, motor de foco ultrassônico dentro das lentes AF-S, rápido e silencioso."
+  },
+  {
+   "termo": "AF-S",
+   "def": "Nikon: lente de autofoco com motor SWM na própria lente. Foca em corpos Nikon F de autofoco, com ou sem motor no corpo, e, com o adaptador FTZ, também nas Nikon Z."
+  },
+  {
+   "termo": "AF-D",
+   "def": "Nikon: lente de autofoco movida pelo motor do corpo da câmera, por um parafuso no encaixe, que também informa a distância do assunto (D). Não foca em corpos sem motor, como as D40 e D60 e as séries D3xxx e D5xxx, nem nas Z com o adaptador FTZ."
+  },
+  {
+   "termo": "AF-P",
+   "def": "Nikon: lente de autofoco com motor de passo (stepping), silencioso e adequado a vídeo. Exige corpo compatível, às vezes com atualização de firmware, e funciona nas Z com o adaptador FTZ."
+  },
+  {
+   "termo": "DX",
+   "def": "Nikon: formato APS-C da marca (cerca de 23,5 × 15,6 mm, fator de corte de 1,5×) e as lentes desenhadas para ele. Em corpos FX, a câmera recorta automaticamente a área DX."
+  },
+  {
+   "termo": "FX",
+   "def": "Nikon: formato full frame da marca (cerca de 36 × 24 mm). Lentes FX funcionam também em corpos DX, com fator de corte de 1,5×."
+  },
+  {
+   "termo": "DG",
+   "def": "Sigma: lente com círculo de imagem para full frame (e filme de 35 mm). Funciona também em câmeras APS-C do mesmo encaixe, com o fator de corte."
+  },
+  {
+   "termo": "DC",
+   "def": "Sigma: lente com círculo de imagem dimensionado para sensores APS-C. Em corpos full frame, o quadro é recortado ou fica com cantos escuros, conforme a câmera."
+  },
+  {
+   "termo": "DN",
+   "def": "Sigma: sufixo das lentes projetadas para câmeras sem espelho, com desenho óptico ajustado à distância de flange curta desses sistemas."
+  },
+  {
+   "termo": "Di, Di II, Di III",
+   "def": "Tamron: Di (Digitally Integrated Design) indica lentes com projeto e tratamento voltados a câmeras digitais. Di II é para sensores APS-C e Di III, para câmeras sem espelho."
+  },
+  {
+   "termo": "XR",
+   "def": "Tamron: Extra Refractive Index, vidro de alto índice de refração que permite lentes mais curtas e compactas para a mesma focal e abertura."
+  },
+  {
+   "termo": "ED",
+   "def": "Nikon: Extra-low Dispersion, vidro de baixa dispersão que reduz a aberração cromática. Outras marcas têm siglas parecidas, como SLD e ELD (Sigma) e LD e XLD (Tamron)."
+  },
+  {
+   "termo": "UD",
+   "def": "Canon: Ultra-low Dispersion, vidro de baixa dispersão usado para reduzir a aberração cromática, com a mesma finalidade do ED da Nikon."
+  },
+  {
+   "termo": "Fluorita",
+   "def": "Cristal de fluoreto de cálcio, de dispersão muito baixa, usado em elementos de lentes de alto desempenho, como várias lentes L da Canon, para reduzir a aberração cromática. É mais caro que o vidro comum."
+  },
+  {
+   "termo": "Asférica (ASP, ASPH)",
+   "def": "Elemento de superfície não esférica, que corrige a aberração esférica e a distorção com menos elementos. Aparece nas fichas como ASP, ASPH ou Aspherical. Imperfeições na superfície podem deixar anéis no desfoque (bokeh de cebola)."
+  },
+  {
+   "termo": "APO",
+   "def": "Apocromática: projeto que corrige a aberração cromática para três comprimentos de onda, em vez de dois como nas lentes acromáticas. A Sigma e outras marcas usam a sigla em lentes com vidros de baixa dispersão."
+  },
+  {
+   "termo": "IF",
+   "def": "Internal Focusing, foco interno: só um grupo de elementos no meio da lente se move ao focar. O comprimento da lente não muda e o foco costuma ser mais rápido (termo usado, por exemplo, pela Nikon)."
+  },
+  {
+   "termo": "RF (foco traseiro)",
+   "def": "Nikon: Rear Focusing, foco traseiro, em que o grupo de elementos que se move ao focar fica na parte de trás da lente. Não tem relação com o encaixe RF da Canon."
+  },
+  {
+   "termo": "G",
+   "def": "Nikon: lente sem anel de abertura; a câmera define o diafragma. Em corpos antigos o diafragma não pode ser ajustado, e em outros sistemas, como o Micro 4/3, são necessários adaptadores especiais, com anel de abertura."
+  },
+  {
+   "termo": "E",
+   "def": "Nikon: lente com diafragma eletromagnético, controlado por eletrônica e não por uma alavanca mecânica. Exige um corpo compatível."
+  },
+  {
+   "termo": "D",
+   "def": "Nikon: lente que informa à câmera a distância do assunto, usada na medição de exposição e de flash. As lentes D têm anel de abertura, que deve ficar travado no menor valor (marca laranja) em câmeras que controlam o diafragma."
+  },
+  {
+   "termo": "AI",
+   "def": "Nikon: Auto Indexing, sistema de 1977 em que o anel de abertura da lente se acopla mecanicamente ao medidor da câmera e informa a abertura ajustada. Lentes mais antigas (não AI) podem danificar corpos de filme mais novos; confira antes de montar."
+  },
+  {
+   "termo": "AI-S",
+   "def": "Nikon: evolução do AI, do início dos anos 1980, com controle de abertura padronizado e um ressalto que informa a focal à câmera. Foi pensada para corpos com exposição automática por prioridade de tempo e programa; câmeras posteriores aceitam AI e AI-S."
+  },
+  {
+   "termo": "FD",
+   "def": "Canon: encaixe e família de lentes manuais das câmeras de filme Canon anteriores a 1987, com distância de flange de 42 mm. Adapta-se bem a câmeras sem espelho; em corpos EF só com ótica corretora."
+  },
+  {
+   "termo": "EF",
+   "def": "Canon: encaixe das câmeras EOS de autofoco, de 1987, totalmente eletrônico, com distância de flange de 44 mm. Aceita lentes EF e, em corpos APS-C, também EF-S."
+  },
+  {
+   "termo": "EF-S",
+   "def": "Canon: lentes do encaixe EF desenhadas só para sensores APS-C da marca (fator de corte de 1,6×). Não podem ser montadas em corpos EOS de espelho full frame; nas EOS R funcionam com o adaptador EF-EOS R, com recorte APS-C."
+  },
+  {
+   "termo": "RF (Canon)",
+   "def": "Canon: encaixe das câmeras EOS R sem espelho, com distância de flange de 20 mm. As lentes RF-S são para APS-C; lentes EF e EF-S funcionam com o adaptador EF-EOS R."
+  },
+  {
+   "termo": "FE",
+   "def": "Sony: designação das lentes do encaixe E feitas para full frame (Full-frame E-mount). As lentes E sem o F são para sensores APS-C."
+  },
+  {
+   "termo": "T*",
+   "def": "Zeiss: símbolo (T-star) do tratamento antirreflexo multicamadas aplicado às lentes da marca, para reduzir reflexos internos, flare e fantasmas. O primeiro tratamento antirreflexo da Zeiss, o T, foi desenvolvido por Smakula em 1935."
+  },
+  {
+   "termo": "Art, Contemporary, Sports",
+   "def": "Sigma: as três linhas da marca, adotadas em 2013. Art prioriza qualidade de imagem e abertura grande; Contemporary busca equilíbrio entre desempenho e tamanho; Sports é voltada a ação, com construção mais robusta."
+  },
+  {
+   "termo": "Planar",
+   "def": "Zeiss: projeto óptico simétrico criado por Paul Rudolph em 1896, derivado do duplo-gauss de seis elementos. É a base de muitas lentes normais luminosas, de várias marcas."
+  },
+  {
+   "termo": "Sonnar",
+   "def": "Zeiss: projeto óptico de Ludwig Bertele, de 1929, desenvolvido para lentes luminosas e compactas, com poucos elementos. É a base de muitas lentes normais e teles curtas da Zeiss e de outras marcas."
+  },
+  {
+   "termo": "Biogon",
+   "def": "Zeiss: projeto de grande-angular quase simétrico, de Ludwig Bertele, com distorção muito baixa. Usado em câmeras de telêmetro e câmeras técnicas, que não têm espelho."
+  },
+  {
+   "termo": "Distagon",
+   "def": "Zeiss: projeto de grande-angular retrofoco para câmeras reflex, em que o elemento traseiro fica mais longe do plano do filme que a focal, para liberar espaço ao espelho. O primeiro foi um 60 mm f/5.6 para a Hasselblad 1000F, em 1952."
+  },
+  {
+   "termo": "Macro",
+   "def": "Lente capaz de reproduzir o assunto em tamanho próximo ao real no sensor; 1:1 (tamanho natural) é a referência de macro verdadeiro. A Nikon chama essas lentes de “Micro”. Algumas lentes vendidas como macro chegam só a 1:2 ou 1:4."
+  },
+  {
+   "termo": "Tilt-shift (TS-E, PC-E)",
+   "def": "Lente que desloca (shift) e inclina (tilt) o plano da imagem em relação ao sensor. O shift corrige linhas verticais convergentes na arquitetura e o tilt muda o plano de foco. Canon: TS-E; Nikon: PC-E (Perspective Control, com diafragma elétrico)."
+  }
+ ],
+ "checklist_usada": [
+  {
+   "item": "Fungo",
+   "como": "Segure a lente contra uma luz forte, como uma lanterna, e olhe pela frente e por trás, girando-a devagar. Fungo aparece como fios ramificados ou manchas com aspecto de teia, em geral perto do diafragma ou entre os elementos. Se houver, evite: ele tende a se espalhar e a limpeza exige desmontar a lente.",
+   "gravidade": "alta"
+  },
+  {
+   "item": "Névoa interna",
+   "como": "Ilumine a lente com uma lanterna de um lado e olhe por outro ângulo. Névoa interna aparece como um brilho leitoso e difuso dentro do conjunto, que não sai ao limpar a frente e a traseira. Nas fotos ela reduz o contraste e fica mais evidente em contraluz.",
+   "gravidade": "alta"
+  },
+  {
+   "item": "Poeira interna",
+   "como": "Olhe contra a luz: alguns pontos de poeira dentro da lente são comuns em lentes usadas e, em pequena quantidade, em geral não aparecem nas fotos. Desconfie se houver muita poeira, fiapos grandes ou sinais de umidade, que indicam que a lente foi mal guardada.",
+   "gravidade": "baixa"
+  },
+  {
+   "item": "Riscos e marcas na lente frontal",
+   "como": "Incline a lente sob uma luz e procure riscos finos, marcas de limpeza em forma de teia e falhas no tratamento antirreflexo. Riscos leves na frente costumam ter pouco efeito na imagem, mas aumentam o flare com luz forte; riscos profundos e marcas no centro pesam mais no preço.",
+   "gravidade": "media"
+  },
+  {
+   "item": "Riscos e marcas na lente traseira",
+   "como": "Repita a inspeção na lente de trás. Por estar perto do sensor, ela tende a mostrar mais nas fotos as marcas, os riscos e as manchas de óleo. Desconfie de qualquer risco, mancha que não sai com limpeza suave ou falha do tratamento antirreflexo.",
+   "gravidade": "alta"
+  },
+  {
+   "item": "Bolhas ou descolamento de elementos",
+   "como": "Contra a luz, procure manchas irregulares, bordas com aspecto de rachadura ou regiões com reflexos coloridos, como arco-íris, entre elementos que deveriam estar colados. Isso indica descolamento do cimento óptico, que pode piorar com o tempo e reduzir a nitidez e o contraste.",
+   "gravidade": "alta"
+  },
+  {
+   "item": "Diafragma oleoso ou lento",
+   "como": "Olhe pela traseira com a lente aberta e feche o diafragma em várias aberturas, repetidas vezes; as lâminas devem se mover rápido, sem brilho de óleo. Na câmera, fotografe uma parede lisa várias vezes na mesma abertura (por exemplo f/8): o brilho do quadro deve ser igual em todas as fotos.",
+   "gravidade": "alta"
+  },
+  {
+   "item": "Folga no encaixe e no corpo da lente",
+   "como": "Monte a lente, segure o corpo da câmera com firmeza e mova a lente para os lados e para a frente e para trás. Folga na baioneta, na rosca ou entre as partes do tubo indica desgaste ou queda anterior. Verifique também parafusos faltando ou com marcas de ferramenta.",
+   "gravidade": "media"
+  },
+  {
+   "item": "Anéis de foco e de zoom",
+   "como": "Gire todos os anéis por todo o curso, devagar. O movimento deve ser suave e uniforme, sem pontos duros, ruído de areia ou folga. Em um zoom extensível, aponte a lente para baixo e observe se o tubo escorrega sozinho (zoom creep).",
+   "gravidade": "media"
+  },
+  {
+   "item": "Autofoco",
+   "como": "Teste na sua câmera, com boa luz, em distâncias curtas, médias e longas, repetindo várias vezes sem mudar o assunto. Ouça ruídos incomuns e confira se o foco acerta sempre e não demora a se decidir. Teste também o ajuste manual do foco, inclusive com o anel eletrônico.",
+   "gravidade": "alta"
+  },
+  {
+   "item": "Estabilizador",
+   "como": "Faça uma série de fotos a mão em tempo lento (por exemplo 1/15 s a 50 mm), com e sem o estabilizador, e compare a nitidez. Com ele ligado, a imagem no visor ou na tela deve ficar mais calma, sem saltos nem zumbido alto.",
+   "gravidade": "alta"
+  },
+  {
+   "item": "Contatos elétricos",
+   "como": "Olhe os contatos dourados na traseira da lente: devem estar limpos, sem oxidação, sem marcas de queimado e todos no lugar. Na câmera, confirme que ela reconhece a lente, mostra a abertura e ajusta o diafragma; mensagens de erro de comunicação indicam problema.",
+   "gravidade": "media"
+  },
+  {
+   "item": "Rosca do filtro amassada e sinais de queda",
+   "como": "Examine a rosca da frente e o aro: amassados, rosca deformada ou aro torto indicam queda. Rosqueie um filtro ou a tampa para ver se entra sem esforço. Procure também marcas de impacto no corpo, tinta lascada e partes desalinhadas, pois uma queda pode ter desalinhado elementos mesmo sem dano visível.",
+   "gravidade": "media"
+  },
+  {
+   "item": "Teste de nitidez e centragem",
+   "como": "Com a câmera em um tripé, paralela a uma parede plana e bem iluminada com uma folha de texto impresso, fotografe na abertura máxima e em f/5.6. Amplie a 100% e compare os dois lados e os cantos. Um lado nitidamente mais borrado que o oposto indica descentragem; pequenas diferenças entre cantos são normais.",
+   "gravidade": "alta"
+  }
+ ],
+ "usos": [
+  {
+   "uso": "retrato",
+   "focais_ff": "85–135 mm (equivalente em full frame)",
+   "abertura": "f/1.4–f/2.8",
+   "dica": "Focais médias a longas permitem enquadrar o rosto a uma distância confortável e com proporções naturais. Em APS-C, o mesmo enquadramento pede cerca de 57–90 mm (53–84 mm na Canon). Abrir a lente isola o fundo, mas em f/1.4 e bem perto pode sobrar nitidez só para um olho; teste f/2 a f/2.8 para o rosto inteiro."
+  },
+  {
+   "uso": "paisagem",
+   "focais_ff": "14–35 mm (equivalente em full frame)",
+   "abertura": "f/8–f/11",
+   "dica": "Grande-angulares dão amplitude e permitem incluir um primeiro plano. Use tripé e f/8 a f/11 para ter profundidade de campo sem muita difração, com o foco perto da hiperfocal. Em APS-C, o equivalente é de cerca de 9–23 mm (9–22 mm na Canon). Uma tele de 70 a 200 mm serve para recortar detalhes distantes."
+  },
+  {
+   "uso": "rua",
+   "focais_ff": "28–50 mm (equivalente em full frame)",
+   "abertura": "f/2.8–f/8",
+   "dica": "Focais moderadas permitem fotografar de perto e ainda incluir o ambiente. Em APS-C, 28–50 mm corresponde a cerca de 19–33 mm (18–31 mm na Canon). Pré-ajustar o foco e fechar até f/8 ajuda a ter profundidade de campo suficiente para disparar rápido, sem esperar o autofoco."
+  },
+  {
+   "uso": "esporte",
+   "focais_ff": "70–400 mm (equivalente em full frame)",
+   "abertura": "f/2.8–f/5.6",
+   "dica": "Ação costuma pedir tempos de 1/500 s ou mais rápidos e autofoco contínuo, e abertura grande ajuda a manter o tempo curto com pouca luz. Em APS-C, o mesmo enquadramento pede cerca de 47–267 mm (44–250 mm na Canon). O estabilizador não congela o movimento do assunto."
+  },
+  {
+   "uso": "vida selvagem",
+   "focais_ff": "300–600 mm (equivalente em full frame)",
+   "abertura": "f/4–f/6.3",
+   "dica": "Teleobjetivas longas aproximam animais sem assustá-los, e apoio firme (tripé, monopé ou apoio de janela) ajuda tanto quanto o estabilizador. Em APS-C, o mesmo enquadramento pede cerca de 200–400 mm (188–375 mm na Canon). Em abertura pequena e tempo curto, o ISO sobe: aceite algum ruído para não perder a foto."
+  },
+  {
+   "uso": "macro",
+   "focais_ff": "60–105 mm (equivalente em full frame)",
+   "abertura": "f/2.8–f/11",
+   "dica": "Em 1:1 a profundidade de campo é de cerca de 1 mm a f/8 em full frame, então use tripé e fechamento moderado, e lembre que a luz efetiva cai com a ampliação. Em APS-C, os equivalentes são cerca de 40–70 mm (38–66 mm na Canon); a ampliação de 1:1 é a mesma em qualquer sensor, mas o APS-C enquadra uma área menor do assunto."
+  },
+  {
+   "uso": "astrofotografia",
+   "focais_ff": "14–24 mm (equivalente em full frame)",
+   "abertura": "f/1.4–f/2.8",
+   "dica": "Grande-angulares muito luminosas captam mais luz das estrelas em menos tempo. Use tripé e foco manual no infinito, e limite o tempo de exposição, que depende da focal e da resolução do sensor, para as estrelas não virarem riscos. Em APS-C, o equivalente é de cerca de 9–16 mm (9–15 mm na Canon). Confira o coma nos cantos."
+  },
+  {
+   "uso": "arquitetura",
+   "focais_ff": "14–35 mm (equivalente em full frame)",
+   "abertura": "f/8–f/11",
+   "dica": "Linhas verticais convergem quando a câmera é inclinada para cima: mantenha a câmera nivelada e corte depois, ou use uma lente tilt-shift, cujo shift corrige a convergência. Em APS-C, o equivalente é de cerca de 9–23 mm (9–22 mm na Canon). A distorção nas bordas das grande-angulares pode ser corrigida por software."
+  },
+  {
+   "uso": "viagem",
+   "focais_ff": "24–120 mm (equivalente em full frame)",
+   "abertura": "f/2.8–f/5.6",
+   "dica": "Um zoom de uso geral cobre paisagem, rua e retrato com uma só lente e poupa peso. Em APS-C, 24–120 mm corresponde a cerca de 16–80 mm (15–75 mm na Canon). Zooms de faixa longa cobram em abertura máxima e em distorção; para pouca luz, leve também uma fixa luminosa."
+  },
+  {
+   "uso": "vídeo e vlog",
+   "focais_ff": "16–35 mm (equivalente em full frame)",
+   "abertura": "f/1.8–f/4",
+   "dica": "Para câmera na mão ou em vara de selfie, grande-angulares enquadram quem filma e o ambiente. Estabilização (na lente ou no corpo) e foco silencioso, como os motores STM ou de passo, ajudam. Em APS-C, 16–35 mm corresponde a cerca de 11–23 mm (10–22 mm na Canon)."
+  }
+ ],
+ "sensores": [
+  {
+   "id": "ff",
+   "nome": "Full frame (36 × 24 mm)",
+   "w": 36,
+   "h": 24,
+   "crop": 1.0
+  },
+  {
+   "id": "aps-h",
+   "nome": "APS-H (Canon, linha EOS-1D)",
+   "w": 28.7,
+   "h": 19,
+   "crop": 1.26
+  },
+  {
+   "id": "aps-c-canon",
+   "nome": "APS-C (Canon)",
+   "w": 22.3,
+   "h": 14.9,
+   "crop": 1.61
+  },
+  {
+   "id": "aps-c",
+   "nome": "APS-C (Nikon, Sony, Fujifilm, Pentax)",
+   "w": 23.5,
+   "h": 15.6,
+   "crop": 1.53
+  },
+  {
+   "id": "m43",
+   "nome": "Micro 4/3 e Four Thirds",
+   "w": 17.3,
+   "h": 13,
+   "crop": 2.0
+  },
+  {
+   "id": "1pol",
+   "nome": "1 polegada",
+   "w": 13.2,
+   "h": 8.8,
+   "crop": 2.73
+  },
+  {
+   "id": "2-3pol",
+   "nome": "2/3 de polegada",
+   "w": 8.8,
+   "h": 6.6,
+   "crop": 3.93
+  },
+  {
+   "id": "1-1-7pol",
+   "nome": "1/1,7 de polegada",
+   "w": 7.6,
+   "h": 5.7,
+   "crop": 4.55
+  },
+  {
+   "id": "1-2-3pol",
+   "nome": "1/2,3 de polegada",
+   "w": 6.17,
+   "h": 4.55,
+   "crop": 5.64
+  },
+  {
+   "id": "mf-44x33",
+   "nome": "Médio formato 44 × 33 (Fujifilm GFX, Hasselblad X)",
+   "w": 43.8,
+   "h": 32.9,
+   "crop": 0.79
+  },
+  {
+   "id": "mf-645",
+   "nome": "Médio formato 645 (filme, 56 × 41,5 mm)",
+   "w": 56,
+   "h": 41.5,
+   "crop": 0.62
+  },
+  {
+   "id": "mf-6x6",
+   "nome": "Médio formato 6x6 (filme, 56 × 56 mm)",
+   "w": 56,
+   "h": 56,
+   "crop": 0.55
+  },
+  {
+   "id": "mf-6x7",
+   "nome": "Médio formato 6x7 (filme, quadro nominal de 70 × 56 mm)",
+   "w": 70,
+   "h": 56,
+   "crop": 0.48
+  },
+  {
+   "id": "filme-35",
+   "nome": "Filme 35 mm (quadro de 36 × 24 mm)",
+   "w": 36,
+   "h": 24,
+   "crop": 1.0
+  }
+ ],
+ "fontes": [
+  {
+   "t": "Wikipedia (inglês): Angle of view (photography)",
+   "u": "https://en.wikipedia.org/wiki/Angle_of_view_(photography)"
+  },
+  {
+   "t": "Wikipedia (inglês): Normal lens",
+   "u": "https://en.wikipedia.org/wiki/Normal_lens"
+  },
+  {
+   "t": "Wikipedia (inglês): Wide-angle lens",
+   "u": "https://en.wikipedia.org/wiki/Wide-angle_lens"
+  },
+  {
+   "t": "Wikipedia (inglês): Crop factor",
+   "u": "https://en.wikipedia.org/wiki/Crop_factor"
+  },
+  {
+   "t": "Wikipedia (inglês): Image sensor format",
+   "u": "https://en.wikipedia.org/wiki/Image_sensor_format"
+  },
+  {
+   "t": "Wikipedia (inglês): 35 mm equivalent focal length",
+   "u": "https://en.wikipedia.org/wiki/35_mm_equivalent_focal_length"
+  },
+  {
+   "t": "Wikipedia (inglês): F-number",
+   "u": "https://en.wikipedia.org/wiki/F-number"
+  },
+  {
+   "t": "Wikipedia (inglês): Aperture",
+   "u": "https://en.wikipedia.org/wiki/Aperture"
+  },
+  {
+   "t": "Wikipedia (inglês): Exposure value",
+   "u": "https://en.wikipedia.org/wiki/Exposure_value"
+  },
+  {
+   "t": "Wikipedia (inglês): Depth of field",
+   "u": "https://en.wikipedia.org/wiki/Depth_of_field"
+  },
+  {
+   "t": "Wikipedia (inglês): Hyperfocal distance",
+   "u": "https://en.wikipedia.org/wiki/Hyperfocal_distance"
+  },
+  {
+   "t": "Wikipedia (inglês): Bokeh",
+   "u": "https://en.wikipedia.org/wiki/Bokeh"
+  },
+  {
+   "t": "Wikipedia (inglês): Stopping down",
+   "u": "https://en.wikipedia.org/wiki/Stopping_down"
+  },
+  {
+   "t": "Wikipedia (inglês): Flange focal distance",
+   "u": "https://en.wikipedia.org/wiki/Flange_focal_distance"
+  },
+  {
+   "t": "Wikipedia (inglês): Micro Four Thirds system",
+   "u": "https://en.wikipedia.org/wiki/Micro_Four_Thirds_system"
+  },
+  {
+   "t": "Wikipedia (inglês): Zeiss Planar",
+   "u": "https://en.wikipedia.org/wiki/Zeiss_Planar"
+  },
+  {
+   "t": "Wikipedia (inglês): Zeiss Sonnar",
+   "u": "https://en.wikipedia.org/wiki/Zeiss_Sonnar"
+  },
+  {
+   "t": "Wikipedia (inglês): Zeiss Biogon",
+   "u": "https://en.wikipedia.org/wiki/Zeiss_Biogon"
+  },
+  {
+   "t": "Wikipedia (inglês): Thoriated glass",
+   "u": "https://en.wikipedia.org/wiki/Thoriated_glass"
+  },
+  {
+   "t": "Cambridge in Colour: Understanding Camera Lenses",
+   "u": "https://www.cambridgeincolour.com/tutorials/camera-lenses.htm"
+  },
+  {
+   "t": "Cambridge in Colour: Depth of Field",
+   "u": "https://www.cambridgeincolour.com/tutorials/depth-of-field.htm"
+  },
+  {
+   "t": "Cambridge in Colour: Diffraction and Photography",
+   "u": "https://www.cambridgeincolour.com/tutorials/diffraction-photography.htm"
+  },
+  {
+   "t": "CIPA DC-X011-2014: método de medição do efeito da estabilização de imagem (PDF, em inglês)",
+   "u": "https://corp.dxomark.com/wp-content/uploads/2025/11/CIPA-DC-X011-2014_E.pdf"
+  },
+  {
+   "t": "Photography Life: Equivalence Also Includes Aperture and ISO",
+   "u": "https://photographylife.com/equivalence-also-includes-aperture-and-iso"
+  },
+  {
+   "t": "Photography Life: Canon Lens Abbreviations",
+   "u": "https://photographylife.com/canon-lens-abbreviations"
+  },
+  {
+   "t": "Photography Life: Sigma Lens Abbreviations",
+   "u": "https://photographylife.com/sigma-lens-abbreviations"
+  },
+  {
+   "t": "Photography Life: Nikon FTZ Adapter Lens Compatibility",
+   "u": "https://photographylife.com/nikon-ftz-adapter-lens-compatibility"
+  },
+  {
+   "t": "B&H Explora: Understanding Bokeh",
+   "u": "https://www.bhphotovideo.com/explora/photography/tips-and-solutions/understanding-bokeh/bi/4271"
+  },
+  {
+   "t": "B&H Explora: Canon DSLR Lens Buying Guide",
+   "u": "https://www.bhphotovideo.com/explora/photography/buying-guide/the-canon-lens-experience-everything-you-need-to-know-about-canon-lenses"
+  },
+  {
+   "t": "Lensrentals: Removing a Fly from ‘Weather Sealed’ Canon 70-200mm f/2.8L IS II",
+   "u": "https://www.lensrentals.com/blog/2019/04/removing-fly-from-weather-sealed-canon-70-200mm/"
+  },
+  {
+   "t": "Sigma Blog: What Do All the Numbers and Letters in a Lens Name Mean?",
+   "u": "https://blog.sigmaphoto.com/2019/what-do-all-the-numbers-in-a-lens-name-mean/"
+  },
+  {
+   "t": "Tamron Europa: Glossário de termos fotográficos (em inglês)",
+   "u": "https://www.tamron.eu/en/help-center/glossary"
+  },
+  {
+   "t": "Nikon USA: How to Read Your NIKKOR Lens Barrel",
+   "u": "https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/how-to-read-your-nikkor-lens-barrel"
+  },
+  {
+   "t": "KEH: Nikon Lenses: Non-AI, AI, AI-S, and AI’d",
+   "u": "https://www.keh.com/expert-advice/photography/education/nikon-lenses-non-ai-ai-ai-s-and-aid/"
+  },
+  {
+   "t": "ZEISS Lenspire: Distagon, Biogon, Hologon (PDF, em inglês)",
+   "u": "https://lenspire.zeiss.com/photo/app/uploads/2018/02/en_CLB41_Nasse_LensNames_Distagon.pdf"
+  },
+  {
+   "t": "ZEISS: Camera and cine lenses, how it all began",
+   "u": "https://www.zeiss.com/corporate/en/about-zeiss/past/history/technological-milestones/camera-and-cine-lenses.html"
+  }
+ ]
+}
