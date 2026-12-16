@@ -2217,5 +2217,158 @@
     "confianca": "alta",
     "substituida_por": "Canon FL 50mm f/1.8 II (1968)",
     "notas_adaptacao": "O encaixe FL é anterior ao FD, e a Wikipedia afirma que lentes FL podem ser usadas em câmeras de encaixe FD. Em câmeras EOS com encaixe EF, a distância do flange do EF (44 mm) é maior que a do FD/FL (42 mm): só um adaptador com lente corretora mantém o foco no infinito, o que costuma piorar a imagem. Nas EOS R (RF, flange de 20 mm) um adaptador simples, sem vidro, resolve; o foco é sempre manual."
+  },
+  {
+    "id": "fd-50-f14-ssc",
+    "nome": "Canon FD 50mm f/1.4 S.S.C.",
+    "marca": "Canon",
+    "encaixe": "Canon FD",
+    "tipo": "fixa",
+    "focal_min": 50,
+    "focal_max": 50,
+    "ab_max": 1.4,
+    "ab_max_tele": 1.4,
+    "ab_min": 16,
+    "cobertura": "full frame",
+    "ano": 1973,
+    "ano_fim": null,
+    "peso_g": 305,
+    "filtro_mm": 55,
+    "dist_min_foco_m": 0.45,
+    "foco": "manual",
+    "motor": null,
+    "estabilizacao": null,
+    "lamelas": 8,
+    "construcao": "7 elementos em 6 grupos",
+    "vedada": null,
+    "uso": [
+      "retrato",
+      "rua",
+      "baixa-luz"
+    ],
+    "resumo": "A normal luminosa da fase FD 'S.S.C.' da Canon, de 1973: 50 mm f/1,4 com 7 elementos em 6 grupos, 8 lâminas, 305 g e filtros de 55 mm. Construção toda de metal, foco manual e diafragma por anel. Em câmeras EOS atuais só com adaptador. A New FD 50 mm f/1,4 (1979) é a versão posterior, mais leve (235 g) e com filtro de 52 mm.",
+    "pontos_fortes": [
+      "Construção toda de metal, descrita como sólida pelos revisores (Canon Classics)",
+      "f/1,4 com 8 lâminas e 0,45 m de foco mínimo",
+      "Peça clássica do sistema FD, com preço de usada acessível"
+    ],
+    "pontos_fracos": [
+      "Vinheta forte em f/1,4 e bokeh às vezes duro, segundo um revisor (Canon Classics)",
+      "Anel de foco duro e foco manual lento (revisores no Canon Classics)",
+      "Só fecha até f/16, o que pode exigir filtro ND ou polarizador sob sol forte",
+      "Só funciona em câmeras EOS com adaptador"
+    ],
+    "dica_usada": "Dica geral para lentes dessa idade (não é defeito documentado deste modelo): confira se há fungo, névoa ou poeira no interior com a lente contra a luz, se o anel de foco gira com suavidade e se o anel de diafragma move as lâminas sem óleo. A Kamerastore (loja japonesa) vende exemplares na grade 'Rescue' (a de pior estado) por US$ 60 a 91: espere desgaste.",
+    "preco": {
+      "usd": [
+        80,
+        150
+      ],
+      "ref": "Estimativa editorial para usada em bom estado, a partir de exemplares vistos na Kamerastore (loja do Japão, preços em US$): US$ 60 a 91 na grade 'Rescue', e uma referência de US$ 224 em condição certificada.",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 60,
+          "max": 91,
+          "fonte": "Kamerastore (loja do Japão, preços em US$; grade 'Rescue')",
+          "url": "https://kamerastore.com/en-us/products/canon-50mm-f1-4-s-s-c-canon-fd-50",
+          "data": "2026-12-16",
+          "obs": "há outra referência de US$ 224 na mesma página, em condição certificada"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Canon Classics: Canon FD 50mm f/1.4 S.S.C.",
+        "u": "https://www.canonclassics.com/canon-fd-50mm-f1.4-ssc/10-21/"
+      },
+      {
+        "t": "Photography Life: Canon FD 50mm f/1.4 SSC",
+        "u": "https://photographylife.com/lenses/canon-fd-50mm-f1-4-ssc"
+      },
+      {
+        "t": "Kamerastore: Canon 50mm f/1.4 S.S.C. (FD)",
+        "u": "https://kamerastore.com/en-us/products/canon-50mm-f1-4-s-s-c-canon-fd-50"
+      }
+    ],
+    "confianca": "media",
+    "notas_adaptacao": "Em câmeras EOS com encaixe EF (filme e DSLR), a distância do flange do EF (44 mm) é maior que a do FD (42 mm): só um adaptador com lente corretora mantém o foco no infinito, o que costuma piorar a imagem. Nas EOS R (RF, flange de 20 mm) um adaptador simples, sem vidro, resolve. O foco é sempre manual, e o diafragma é ajustado pelo anel da própria lente."
+  },
+  {
+    "id": "sigma-35-f14-dg-hsm-art-ef",
+    "nome": "Sigma 35mm f/1.4 DG HSM Art (Canon EF)",
+    "marca": "Sigma",
+    "encaixe": "Canon EF",
+    "tipo": "fixa",
+    "focal_min": 35,
+    "focal_max": 35,
+    "ab_max": 1.4,
+    "ab_max_tele": 1.4,
+    "ab_min": 16,
+    "cobertura": "full frame",
+    "ano": 2013,
+    "ano_fim": null,
+    "peso_g": 665,
+    "filtro_mm": 67,
+    "dist_min_foco_m": 0.3,
+    "foco": "motor na lente",
+    "motor": "HSM (motor ultrassônico), com foco manual a qualquer momento",
+    "estabilizacao": null,
+    "lamelas": 9,
+    "construcao": "13 elementos em 11 grupos",
+    "vedada": null,
+    "uso": [
+      "rua",
+      "baixa-luz",
+      "casamento",
+      "documental"
+    ],
+    "resumo": "Grande-angular f/1,4 da linha Art da Sigma, anunciada na Photokina de 2012 (a Wikipedia lista 2013 como ano de introdução), com 13 elementos em 11 grupos (inclui elementos FLD e SLD), foco HSM, 665 g e filtros de 67 mm. Resenhas citadas pela Wikipedia apontam nitidez excelente e desempenho no nível das lentes Canon e Nikon, por um preço bem menor.",
+    "pontos_fortes": [
+      "Nitidez excelente e desempenho no nível das lentes de marca, segundo resenhas citadas pela Wikipedia",
+      "f/1,4 com 9 lâminas e foco mínimo de 0,30 m",
+      "Foco HSM com ajuste manual a qualquer momento"
+    ],
+    "pontos_fracos": [
+      "Grande e pesada para uma 35 mm (665 g; 94 mm de comprimento)",
+      "Sem vedação contra poeira e umidade (Imaging Resource)"
+    ],
+    "dica_usada": "A Sigma oferece o USB Dock, que atualiza o firmware e permite ajuste fino do foco em quatro distâncias (Wikipedia): pergunte se o exemplar já foi calibrado e teste o foco automático em f/1,4. Confira também o anel frontal: a KEH chegou a listar um exemplar com 'Front Ring Damage' por US$ 307, bem abaixo dos demais. Não há, nas fontes consultadas, defeito crônico documentado.",
+    "preco": {
+      "usd": [
+        380,
+        460
+      ],
+      "ref": "Faixa de usada em bom estado, a partir da KEH em dez/2026: de US$ 360 (Bargain) a US$ 465 (LN-), com EX entre US$ 409 e 453.",
+      "data": "2026-12",
+      "vistos": [
+        {
+          "m": "us",
+          "min": 360,
+          "max": 465,
+          "fonte": "KEH (de Bargain US$ 360 a LN- US$ 465)",
+          "url": "https://www.keh.com/shop/sigma-35-mm-f-1-4-wide-angle-lens-for-canon-ef-ef-s.html",
+          "data": "2026-12-16",
+          "obs": "não inclui um exemplar com dano no anel frontal listado por US$ 307"
+        }
+      ]
+    },
+    "fontes": [
+      {
+        "t": "Imaging Resource: especificações do Sigma 35mm f/1.4 DG HSM Art",
+        "u": "https://imaging-resource.com/lenses/sigma/35mm-f1.4-dg-hsm-a/specifications"
+      },
+      {
+        "t": "Wikipedia (via Wikiwand): Sigma 35mm f/1.4 DG HSM lens",
+        "u": "https://mobileapps.wikiwand.com/en/Sigma_35mm_f/1.4_DG_HSM_lens"
+      },
+      {
+        "t": "KEH: Sigma 35mm f/1.4 DG HSM Art para Canon EF",
+        "u": "https://www.keh.com/shop/sigma-35-mm-f-1-4-wide-angle-lens-for-canon-ef-ef-s.html"
+      }
+    ],
+    "confianca": "alta",
+    "wiki": "Sigma 35mm f/1.4 DG HSM lens"
   }
 ]
