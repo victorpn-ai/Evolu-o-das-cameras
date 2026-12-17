@@ -1,9 +1,10 @@
 /* ===== Parte 3: abas Lentes e Minha coleção ===== */
 const LS={a:"Canon FD",b:"Canon RF"};
 function mountsFor(){return FL.map(x=>x[0]).sort((a,b)=>(MC[b]||0)-(MC[a]||0)||a.localeCompare(b))}
-function lensR(){const ms=mountsFor(),opt=v=>ms.map(m=>`<option value="${esc(m)}"${m==v?" selected":""}>${esc(m)} (${(MC[m]||0)} câm.)</option>`).join("");
+let LSH=null;   /* onde a ferramenta desenha: a aba inteira (padrão) ou a subaba "Encaixes e adaptadores" (15-lentes.js) */
+function lensR(h){if(h)LSH=h;const ms=mountsFor(),opt=v=>ms.map(m=>`<option value="${esc(m)}"${m==v?" selected":""}>${esc(m)} (${(MC[m]||0)} câm.)</option>`).join("");
 const v=verdict(LS.a,LS.b),mx=Math.max(...FL.map(x=>x[1])),rows=[...FL].sort((a,b)=>a[1]-b[1]).map(x=>`<button class="lk" data-mt="${esc(x[0])}" title="Ver no mapa as câmeras com este encaixe">${esc(x[0])}</button><div class="bt${x[0]==LS.a||x[0]==LS.b?" mk":""}"><div class="bar" style="width:${x[1]/mx*100}%;--b:${mcol(x[0])}"></div></div><span class="mm">${String(x[1]).replace(".",",")} mm</span>`).join("");
-$("#lens").innerHTML=`<div class="gw"><h2>Lentes e adaptadores</h2><p class="sub">Escolha de qual encaixe é a lente e qual é a câmera. A regra é uma só: o <b>flange</b> (distância do encaixe ao sensor) da câmera precisa ser menor que o da lente. Aí sobra espaço para um adaptador simples, sem vidro.</p>
+(LSH||$("#lens")).innerHTML=`<div class="gw"><h2>${LSH?"Encaixes e adaptadores":"Lentes e adaptadores"}</h2><p class="sub">Escolha de qual encaixe é a lente e qual é a câmera. A regra é uma só: o <b>flange</b> (distância do encaixe ao sensor) da câmera precisa ser menor que o da lente. Aí sobra espaço para um adaptador simples, sem vidro.</p>
 <div class="fm2"><div class="fl"><b>A lente é do encaixe</b><select class="sl" id="ls-a" aria-label="Encaixe da lente">${opt(LS.a)}</select></div><div class="fl"><b>A câmera é do encaixe</b><select class="sl" id="ls-b" aria-label="Encaixe da câmera">${opt(LS.b)}</select></div></div>
 <div class="vd ${v.k}"><b class="t">${esc(v.t)}</b><span class="sub">${esc(LS.a)} (flange ${String(FLM[LS.a][1]).replace(".",",")} mm) → ${esc(LS.b)} (flange ${String(FLM[LS.b][1]).replace(".",",")} mm)</span><ul>${v.l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
 <h2>Flange de cada encaixe</h2><p class="sub">Quanto menor o flange, mais lentes antigas a câmera aceita por adaptador. Toque num encaixe para ver, no mapa, as câmeras que o usam. Valores aproximados, de referência: confira a medida exata antes de comprar um adaptador.</p><div class="fb">${rows}</div>
@@ -43,8 +44,8 @@ document.addEventListener("click",e=>{const t=e.target;if(t.id=="col-ok"){const 
 const r=t.closest("[data-rm]");if(r){const id=r.dataset.rm;MY.delete(id);svMy();if(built){build();upd()}colR();toast("Removida da coleção: "+B[id].n,["Desfazer",()=>{MY.add(id);svMy();colSave();if(built){build();upd()}colR()}])}});
 
 /* ===== abas ===== */
-function tabHook(k){if(k=="lens")lensR();else if(k=="buy")buyForm();else if(k=="col")colR();else if(k=="lst")ltCtl()}
-document.addEventListener("click",e=>{const m=e.target.closest("[data-mt]");if(m){goMount(m.dataset.mt);return}const l=e.target.closest("[data-lensfor]");if(l){const c=B[l.dataset.lensfor];if(c&&FLM[c.mts[0]])LS.b=c.mts[0];tab("lens");return}
+function tabHook(k){if(k=="lens")(window.lnTab||lensR)();else if(k=="buy")buyForm();else if(k=="col")colR();else if(k=="lst")ltCtl()}
+document.addEventListener("click",e=>{const m=e.target.closest("[data-mt]");if(m){goMount(m.dataset.mt);return}const l=e.target.closest("[data-lensfor]");if(l){const c=B[l.dataset.lensfor];if(c&&FLM[c.mts[0]])LS.b=c.mts[0];if(window.lnFor&&window.lnFor(c))return;tab("lens");return}
 const t=e.target.closest("[data-tg]");if(t&&!$("#modal").hidden)$("#modal").hidden=true});
 
 /* ===== Fundação das marcas ===== */

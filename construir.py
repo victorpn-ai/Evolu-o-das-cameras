@@ -9,7 +9,10 @@ dados = json.loads(rd("dados/cameras.json"))          # valida o JSON
 precos = json.loads(rd("dados/precos_base.json"))
 precos["ancoras"] = json.loads(rd("dados/ancoras.json"))
 if (R / "dados/fatores.json").exists():
-    precos["fatores"] = json.loads(rd("dados/fatores.json"))["fatores"]
+    _fj = json.loads(rd("dados/fatores.json"))
+    precos["fatores"] = _fj["fatores"]
+    if "prior" in _fj:  # fatores gerais (digital/filme), usados nos preços estimados das lentes
+        precos["fatores"]["prior"] = _fj["prior"]
 ids = {c["id"] for c in dados["cameras"]}
 for a in precos["ancoras"]:
     assert a["id"] in ids, "âncora com id inexistente: " + a["id"]

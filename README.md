@@ -14,6 +14,10 @@ Site no ar: https://victorpn-ai.github.io/Evolu-o-das-cameras/
 | `dados/precos_base.json` | Cotação do dólar em reais e do dólar em ienes. |
 | `dados/ajustes.json` | Ajustes manuais raros nos fatores de preço, sempre com o motivo. |
 | `dados/fatores.json` | Fatores de preço por tipo de câmera. **Gerado**, não edite. |
+| `dados/lentes/` | As lentes da aba **Lentes**, um arquivo `.json` por grupo (Canon, Nikon, outras). Arquivos que começam com `_` são ignorados. Formato em `docs/LENTES-SCHEMA.md`. |
+| `dados/guia_lentes.json` | Textos do **Guia de escolha** (seções, glossário, checklist de lente usada, usos e tamanhos de sensor). |
+| `ferramentas/validar_lentes.py` | Confere os arquivos de lentes. O `construir.py` roda esse conferidor e **não gera o site se houver erro**. |
+| `ferramentas/amostra/` | Lentes e guia **fictícios** (nomes com "[AMOSTRA]"), só para testar a aba. Não entram no site publicado. |
 | `src/` | Código do site (partes em `src/js`, estilos em `src/css`). |
 | `construir.py` | Junta tudo e gera o `index.html`. |
 | `ferramentas/calibrar.js` | Recalcula `dados/fatores.json` a partir das âncoras. |
@@ -50,6 +54,31 @@ A aba **Desejos** (ícone de coração) guarda as câmeras que a pessoa quer com
 - **Backup:** "Salvar backup" baixa o arquivo `desejos-camera.json`. "Restaurar backup" lê esse arquivo e junta com a lista atual, sem apagar nada. Também dá para copiar a lista como texto ou baixar um CSV (para abrir no Excel).
 
 Código em `src/js/10-desejos.js` e `src/css/desejos.css`.
+
+## Lentes
+
+A aba **Lentes** é uma pequena enciclopédia, com quatro partes:
+
+- **Catálogo:** as lentes em cartões, com distância focal, abertura, peso, preço de usada no mercado escolhido (Brasil, Japão ou EUA) e um desenho da lente feito pelo próprio site. Se a lente tiver um artigo na Wikipédia, a foto aparece no lugar do desenho. Dá para buscar, filtrar (encaixe, marca, tipo, distância focal, abertura, uso, cobertura, estabilização, foco, preço e ano) e ordenar. O botão **"Só as que servem nas minhas câmeras"** usa as câmeras marcadas com ★ e separa o que entra direto do que precisa de adaptador. Ao clicar numa lente abre a ficha: especificações, pontos fortes e fracos, dica para comprar usada, preços, campo de visão em cada sensor, câmeras do site com o mesmo encaixe e lentes parecidas. Cada lente tem link direto (`#t=lens&l=` e o código da lente).
+- **Guia de escolha:** textos explicando distância focal, abertura e sensores, glossário com busca, checklist para comprar lente usada e tabela de qual lente serve para cada uso.
+- **Calculadoras:** campo de visão e equivalência, profundidade de campo e hiperfocal, velocidade segura sem tripé e "a lente serve na câmera?".
+- **Encaixes e adaptadores:** a ferramenta que já existia (flange e adaptadores).
+
+Na ficha da câmera, o botão "Calcular →" leva ao catálogo já filtrado pelo encaixe dela.
+
+**Preços das lentes.** Cada lente traz uma faixa de usada em dólar. O selo **✓ visto** só aparece onde há preço visto naquele mercado, com fonte e data. No resto é **≈ estimado**: faixa em dólar × câmbio × um fator geral (um para lentes com foco automático, outro para lentes manuais). Para lentes não há calibração própria, então a estimativa é mais grosseira que a das câmeras.
+
+**Onde ficam os dados e como o Claude atualiza.** Peça ao Claude, por exemplo, "inclua a lente tal". Ele edita o arquivo certo em `dados/lentes/`, confere com `python3 ferramentas/validar_lentes.py dados/lentes/nome-do-arquivo.json`, gera o site com `python3 construir.py` e publica. Os textos do guia ficam em `dados/guia_lentes.json`. A aba funciona com qualquer quantidade de lentes; sem nenhuma, mostra um aviso e abre direto em "Encaixes e adaptadores".
+
+**Ver a aba com dados de amostra** (fictícios, só para testar o visual):
+
+```
+LENTES_DIR=ferramentas/amostra/lentes GUIA_LENTES=ferramentas/amostra/guia_lentes.json python3 construir.py
+```
+
+Sem essas duas variáveis, a amostra não entra no site. Depois de testar, rode `python3 construir.py` de novo para voltar ao site de verdade. Conferência das contas (ângulos, hiperfocal, velocidade): `node ferramentas/testar_lentes.js` (precisa de Node e Playwright, e do site gerado com a amostra).
+
+Código em `src/js/15-lentes.js` e `src/css/lentes.css`.
 
 ## Dados conferidos
 

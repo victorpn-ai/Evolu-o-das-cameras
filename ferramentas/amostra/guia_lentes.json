@@ -1,0 +1,98 @@
+{
+ "secoes": [
+  {
+   "id": "focal",
+   "titulo": "[AMOSTRA] Distância focal e ângulo de visão",
+   "resumo": "A distância focal, em milímetros, define o quanto da cena cabe na foto.",
+   "corpo": [
+    "Texto de amostra, escrito só para testar a interface. A distância focal é a distância entre o centro óptico da lente e o sensor quando o foco está no infinito. Quanto menor o número, mais ampla é a cena; quanto maior, mais a lente aproxima o assunto e menos cabe na foto.",
+    "O que importa de verdade é o ângulo de visão, que depende da distância focal e do tamanho do sensor. A mesma lente de 50 mm enxerga uma cena mais estreita num sensor pequeno do que num full frame, porque o sensor pequeno aproveita só a parte central da imagem que a lente forma.",
+    "Por isso se usa a focal equivalente: o valor que uma lente teria num full frame para dar o mesmo enquadramento. Na aba Calculadoras você escolhe o sensor e a focal e vê os ângulos horizontal, vertical e diagonal."
+   ],
+   "formula": "ângulo de visão = 2 · atan( largura do sensor / (2 · distância focal) )",
+   "dica": "Para comparar lentes entre câmeras diferentes, converta sempre para a focal equivalente em full frame.",
+   "ver_tambem": ["sensor", "abertura"]
+  },
+  {
+   "id": "abertura",
+   "titulo": "[AMOSTRA] Abertura e profundidade de campo",
+   "resumo": "Abertura grande (número f pequeno) deixa entrar mais luz e desfoca mais o fundo.",
+   "corpo": [
+    "A abertura é o tamanho do furo do diafragma, expressa como f/1.8, f/4, f/8. Número pequeno quer dizer furo grande: entra mais luz, dá para usar tempos mais curtos e o fundo fica mais desfocado.",
+    "A profundidade de campo é a faixa de distâncias que aparece nítida. Ela diminui com abertura maior, com focal maior e com distância de foco menor. A distância hiperfocal é a distância de foco que deixa nítido tudo, da metade dela até o infinito."
+   ],
+   "formula": "hiperfocal ≈ focal² / (número f · círculo de confusão) + focal",
+   "dica": "Em paisagem, focar na hiperfocal e fechar até f/8 ou f/11 costuma dar nitidez de perto até o horizonte.",
+   "ver_tambem": ["focal"]
+  },
+  {
+   "id": "sensor",
+   "titulo": "[AMOSTRA] Sensor, fator de corte e equivalência",
+   "resumo": "Sensor menor enxerga uma área menor da imagem: o fator de corte diz quanto.",
+   "corpo": [
+    "O fator de corte compara a diagonal do sensor com a do full frame (43,3 mm). Num sensor APS-C Canon, o fator é cerca de 1,6; nos demais APS-C, 1,5; no Micro 4/3, 2,0.",
+    "Multiplicando a focal pelo fator de corte, você obtém a focal equivalente em full frame. A abertura também tem equivalente para fins de profundidade de campo: f/1.8 num APS-C de 1,6× rende um desfoque parecido com f/2.9 num full frame, embora a exposição continue a de f/1.8."
+   ],
+   "formula": "focal equivalente = focal × fator de corte",
+   "dica": "O equivalente de abertura serve para comparar desfoque. Para exposição (tempo e ISO), continue usando o número f da lente.",
+   "ver_tambem": ["focal", "encaixe"]
+  },
+  {
+   "id": "encaixe",
+   "titulo": "[AMOSTRA] Encaixes e adaptadores",
+   "resumo": "O flange decide se uma lente pode ser adaptada a outra câmera.",
+   "corpo": [
+    "O flange é a distância do encaixe ao sensor. Uma lente só pode ser adaptada se a câmera tiver um flange menor do que o dela, porque sobra espaço para um adaptador simples, sem vidro.",
+    "Mirrorless têm flange curto e aceitam lentes de muitos sistemas. O contrário não funciona sem um adaptador com vidro extra, que perde luz e nitidez."
+   ],
+   "dica": "Adaptadores de terceiros costumam ser mecânicos: sem foco automático e sem estabilização.",
+   "ver_tambem": ["usada"]
+  },
+  {
+   "id": "usada",
+   "titulo": "[AMOSTRA] Comprando uma lente usada sem susto",
+   "resumo": "A inspeção em mãos evita a maioria dos problemas: fungo, folga e foco.",
+   "corpo": [
+    "Peça sempre para ver a lente montada na câmera, ou para receber fotos de teste. Verifique o anel de zoom e o de foco, o motor de foco e o diafragma. Olhe dentro da lente contra a luz: fungo parece fios finos, e poeira, pontos soltos.",
+    "A lista de verificação mais abaixo ajuda a não esquecer nada. Anote o que encontrar e use isso na negociação do preço."
+   ],
+   "dica": "Desconfie de lente muito barata com fotos só de fora e sem teste de foco.",
+   "ver_tambem": ["abertura"]
+  }
+ ],
+ "glossario": [
+  {"termo": "USM", "def": "Ultrasonic Motor: motor de foco automático da Canon, rápido e silencioso. Existe em versão de anel e em versão micro."},
+  {"termo": "STM", "def": "Stepping Motor: motor de passo da Canon, silencioso, pensado para vídeo."},
+  {"termo": "IS / VR / OSS", "def": "Estabilização óptica de imagem na lente, com nomes diferentes por marca (Canon IS, Nikon VR, Sony OSS)."},
+  {"termo": "Aberração cromática", "def": "Franjas coloridas, em geral roxas ou verdes, em bordas de alto contraste. Aparece mais com a lente aberta."},
+  {"termo": "Vinheta", "def": "Escurecimento nos cantos da imagem. É mais forte com a lente aberta e em lentes feitas para sensores menores."},
+  {"termo": "Bokeh", "def": "O aspecto do fundo desfocado: pontos de luz, transição e suavidade. Depende do desenho óptico e das lâminas do diafragma."},
+  {"termo": "Flange", "def": "Distância entre o encaixe da lente e o plano do sensor, em milímetros."},
+  {"termo": "Fator de corte", "def": "Razão entre a diagonal do full frame e a do sensor. Multiplica a focal para dar o equivalente em full frame."}
+ ],
+ "checklist_usada": [
+  {"item": "Fungo", "como": "Olhe contra uma luz forte, com a lente aberta no máximo: fungo parece fios ou teias finas dentro do vidro.", "gravidade": "alta"},
+  {"item": "Foco automático", "como": "Teste o foco em várias distâncias, de perto até o infinito. Barulho de raspagem ou “caça” constante é mau sinal.", "gravidade": "alta"},
+  {"item": "Folga no zoom e no foco", "como": "Gire os anéis de ponta a ponta e balance o tubo: qualquer folga lateral indica desgaste.", "gravidade": "media"},
+  {"item": "Lâminas do diafragma", "como": "Abra e feche o diafragma e veja se as lâminas estão secas, sem óleo, e se fecham sem travar.", "gravidade": "media"},
+  {"item": "Poeira interna", "como": "Poucos pontos de poeira não aparecem nas fotos; muita poeira perto da lente traseira pode reduzir o contraste.", "gravidade": "baixa"}
+ ],
+ "usos": [
+  {"uso": "retrato", "focais_ff": "85–135 mm (equivalente em full frame)", "abertura": "f/1.4–f/2.8", "dica": "Focais longas achatam o rosto e permitem manter distância confortável do modelo."},
+  {"uso": "paisagem", "focais_ff": "14–35 mm (equivalente em full frame)", "abertura": "f/8–f/11", "dica": "Feche o diafragma e foque na hiperfocal para ter nitidez de perto ao horizonte."},
+  {"uso": "esporte", "focais_ff": "200–400 mm (equivalente em full frame)", "abertura": "f/2.8–f/5.6", "dica": "Foco rápido e tempo curto importam mais que o fundo desfocado."},
+  {"uso": "macro", "focais_ff": "90–105 mm (equivalente em full frame)", "abertura": "f/5.6–f/11", "dica": "A profundidade de campo é de milímetros: use tripé e fechamento maior."}
+ ],
+ "sensores": [
+  {"id": "ff", "nome": "Full frame", "w": 36, "h": 24, "crop": 1.0},
+  {"id": "apsc-canon", "nome": "APS-C Canon", "w": 22.3, "h": 14.9, "crop": 1.6},
+  {"id": "apsc", "nome": "APS-C (Nikon, Sony, Fujifilm, Pentax)", "w": 23.5, "h": 15.6, "crop": 1.5},
+  {"id": "m43", "nome": "Micro 4/3", "w": 17.3, "h": 13, "crop": 2.0},
+  {"id": "1pol", "nome": "1 polegada", "w": 13.2, "h": 8.8, "crop": 2.7},
+  {"id": "mf44x33", "nome": "Médio formato 44×33", "w": 43.8, "h": 32.9, "crop": 0.79}
+ ],
+ "fontes": [
+  {"t": "Amostra fictícia: manual de óptica", "u": "https://example.com/amostra/optica"},
+  {"t": "Amostra fictícia: guia de compra", "u": "https://example.org/amostra/compra"}
+ ]
+}
