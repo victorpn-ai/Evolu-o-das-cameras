@@ -60,7 +60,7 @@ K.texto=function(k,L,txt,f,t,e,y,h,c){
 K.loja=function(k,f,ta,tb,o){
  var C=k.C,J=k.J,w=tb-ta,tc=(ta+tb)/2,n=k.noite,aw=o.aw||"#b3322a";
  lquad(k,C,f,tc,.02,.25,w-.9,2.5,o.vidro||(n?"#12151f":"#2b3a46"));
- if(n)lquad(k,J,f,tc,.05,.3,w-1.4,2.0,cor(o.vit||"#ffb35a",o.vitI||1.3));
+ if(n)lquad(k,J,f,tc,.05,.3,w-1.4,2.0,cor(o.vit||"#ff9d45",o.vitI||1.0));
  else lquad(k,C,f,tc,.05,.3,w-1.4,2.0,o.vit||"#e9cf9a");
  [ta+.35,tb-.35].forEach(function(t){lbox(k,C,f,t,.1,0,.4,2.9,.22,"#3a3a46",{vari:0,face:.01})});
  lbox(k,C,f,tc,.1,2.55,w-.1,.3,.22,"#3a3a46",{vari:0,face:.01});

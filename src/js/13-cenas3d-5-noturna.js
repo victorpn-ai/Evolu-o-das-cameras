@@ -26,7 +26,7 @@ function construir(ctx){
  for(var x=-1.5-10,i=0;x>-46;i++){var o=topo(x,-1,NOMES.slice(i%5));x-=o.sx}
  for(x=8.5,i=0;x<46;i++){o=topo(x,1,NOMES.slice((i+2)%6));x+=o.sx}
  var bar={cx:3.5,cz:ZF-7,sx:10,sz:14,h:10.6,cor:"#6f6a88",f:["F"],H0:4.2},fB=K.frame(bar,"F");
- K.predio(k,bar);K.loja(k,fB,-1.2,7.2,{nome:"",aw:"#8a2a3a",vit:"#ffbf70",vitI:1.35});
+ K.predio(k,bar);K.loja(k,fB,-1.2,7.2,{nome:"",aw:"#8a2a3a",vit:"#ffb060",vitI:1.1});
  K.lbox(k,C,fB,3,.2,2.85,4.8,1.95,.35,"#1a1020",{vari:0,face:0});
  var rosa="#ff4fa5",ciano="#4dd2ff",menta="#30ffc0";
  K.texto(k,J,"BAR",fB,2.0,.42,3.4,1.0,cor(rosa,3.4));K.texto(k,J,"24H",fB,4.45,.42,3.4,.62,cor(menta,3.2));
@@ -40,7 +40,7 @@ function construir(ctx){
  K.semaforo(k,5.6,-12.2,1,[1.4,3.0],0);K.semaforo(k,-5.6,-22.8,-1,[1.4,3.0],2);
  [[-6,-3],[6,-6.5],[-6,-9],[6,-13]].forEach(function(p){K.arvore(k,p[0],p[1],4.4+r()*1.2,VERDES)});
  /* carros: faróis, lanternas e luzes de freio */
- [[1.35,-5.2,0,"#2c3a52"],[-1.35,-13.7,PI,"#6a2a30"],[-3.65,-26,0],[3.65,-12.5,0,"#3a3a46",0],[-2,-18.8,PI/2,"#d8d4cc"],[5.5,-16.5,-PI/2,"#a8402f"]].forEach(function(c){if(c[1]<-22)return;K.carro(k,{x:c[0],z:c[1],a:c[2],cor:c[3],lig:c[4]!==0})});
+ [[1.35,-7.4,0,"#4a6a84"],[-1.35,-13.7,PI,"#6a2a30"],[-3.65,-26,0],[3.65,-12.5,0,"#3a3a46",0],[-2,-18.8,PI/2,"#d8d4cc"],[5.5,-16.5,-PI/2,"#a8402f"]].forEach(function(c){if(c[1]<-22)return;K.carro(k,{x:c[0],z:c[1],a:c[2],cor:c[3],lig:c[4]!==0})});
  K.pessoa(k,{x:5.8,z:-7.2,ry:.3,casaco:"#2a2f45",calca:"#25252c",pele:"#c88a60",cabelo:"#2a1a10",passo:.25});
  K.pessoa(k,{x:-5.9,z:-10.5,ry:PI-.3,casaco:"#4a2a3a",calca:"#25252c",pele:"#e0b48c",cabelo:"#5a3a22",passo:.25});
  /* varais de lâmpadas atravessando a rua */

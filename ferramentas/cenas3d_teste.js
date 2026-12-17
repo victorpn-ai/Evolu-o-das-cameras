@@ -28,10 +28,10 @@ let falhas=0;const ok=(c,m)=>{console.log((c?'ok   ':'FALHA ')+m);if(!c)falhas++
  const r=await pg.evaluate(()=>{const FF=CENAS.sensor('Full frame'),out=[],perf=[];
   const t_=(N,ev,iso)=>N*N*100/(iso*Math.pow(2,ev));
   const casos=[['paisagem','dia',35,1.8,15,3,'paisagem f/1.8'],['paisagem','dia',35,11,15,3,'paisagem f/11'],['paisagem','pordosol',50,5.6,11,3,'pôr do sol f/5,6'],
-   ['retrato','',85,1.8,12,2.5,'retrato f/1.8 85 mm'],['retrato','',35,11,12,3,'retrato f/11 35 mm'],['urbana','',35,1.8,13,9.5,'urbana f/1.8 35 mm'],['urbana','',35,11,13,9.5,'urbana f/11 35 mm'],['noturna','',35,1.8,4,24,'noturna f/1.8 35 mm',1600],['noturna','',35,8,4,24,'noturna f/8 35 mm',1600],['exemplo','',85,16,14,8,'pan (cena exemplo)']];
+   ['retrato','',85,1.8,12,2.5,'retrato f/1.8 85 mm'],['retrato','',35,11,12,3,'retrato f/11 35 mm'],['urbana','',85,1.8,13,9.5,'urbana f/1.8 85 mm'],['urbana','',35,11,13,9.5,'urbana f/11 35 mm'],['noturna','',85,1.8,4,24,'noturna f/1.8 85 mm',1600],['noturna','',35,8,4,24,'noturna f/8 35 mm',1600],['exemplo','',85,16,14,8,'pan (cena exemplo)']];
   const sh=document.createElement('canvas');sh.width=1920;sh.height=Math.ceil(casos.length/3)*450;const x=sh.getContext('2d');x.fillStyle='#111';x.fillRect(0,0,1920,sh.height);x.font='20px sans-serif';
   casos.forEach((c,i)=>{const cv=document.createElement('canvas');cv.width=640;cv.height=427;const tg=CENAS.posicaoAlvo(c[0],c[0]==='exemplo'?3:0,c[1]||undefined);
-   const o={cena:c[0],variante:c[1]||undefined,sensor:FF,focal:c[2],f:c[3],t:c[0]==='exemplo'?1/30:t_(c[3],c[4],c[7]||100),iso:c[7]||100,foco:c[5],tremor:0,qualidade:'foto',semente:11,tempo:c[0]==='exemplo'?3:0,pan:c[0]==='exemplo'?1:0,mira:{x:c[0]==='exemplo'?tg.x:0,y:c[0]==='exemplo'?tg.y:0}};
+   const o={cena:c[0],variante:c[1]||undefined,sensor:FF,focal:c[2],f:c[3],t:c[0]==='exemplo'?1/30:t_(c[3],c[4],c[7]||100),iso:c[7]||100,foco:c[5],tremor:0,qualidade:'foto',semente:11,tempo:c[0]==='exemplo'?3:0,pan:c[0]==='exemplo'?1:0,mira:{x:['exemplo','urbana','noturna'].includes(c[0])?tg.x:0,y:['exemplo','urbana','noturna'].includes(c[0])?tg.y:0}};
    if(c[0]==='exemplo')o.f=Math.sqrt(Math.pow(2,14)*o.t);
    CENAS.render(cv,o);const ts=[];let m;for(let k=0;k<3;k++){const t0=performance.now();m=CENAS.render(cv,o);ts.push(performance.now()-t0)}ts.sort((a,b)=>a-b);
    x.drawImage(cv,(i%3)*640,Math.floor(i/3)*450+23);x.fillStyle='#fff';x.fillText(c[6]+'  expo '+m.expo.toFixed(2)+'  '+Math.round(ts[1])+' ms  motor '+m.motor,(i%3)*640+8,Math.floor(i/3)*450+18);

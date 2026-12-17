@@ -104,7 +104,7 @@ CENAS.registrar({
 ## 7. Cenas 3D (WebGL2, low-poly) — `window.CENAS3D`
 Estética atual das cenas: **dioramas low-poly 3D** (flat shading, paleta suave, luz de fim de tarde, sombras suaves, névoa atmosférica), renderizados por **three.js empacotado** (`src/vendor/three-mini.js` → `window.T3`, ≈ 535 KB, gerado por `ferramentas/construir_three.sh`; **sem CDN**). As cenas 2D (`13-cenas-*.js`) continuam no código e entram sozinhas **quando não há WebGL2 ou se algo der erro** (o motor 3D chama `falha()` e `CENAS.lista` volta às versões 2D). O contrato público (`CENAS.render/metricas/posicaoAlvo/lista/cena`, §4) **não mudou**; o jogo não sabe qual motor está desenhando (a métrica extra `m.motor` vale `"3d"`).
 
-Arquivos (ordem de carregamento por nome): `13-cenas3d-1-nucleo.js` (núcleo + pós) → `13-cenas3d-2-paisagem.js`, `13-cenas3d-3-retrato.js`, … (uma cena por arquivo, `13-cenas3d-<n>-<nome>.js`). Cenas 3D prontas: `paisagem` (dia, pôr do sol) e `retrato`. Faltam em 3D (seguem em 2D): `urbana`, `movimento`, `noturna`.
+Arquivos (ordem de carregamento por nome): `13-cenas3d-1-nucleo.js` (núcleo + pós) → `13-cenas3d-2-paisagem.js`, `13-cenas3d-3-retrato.js`, … (uma cena por arquivo, `13-cenas3d-<n>-<nome>.js`). Cenas 3D prontas: `paisagem` (dia, pôr do sol), `retrato`, `urbana` e `noturna` (as duas últimas dividem o gerador de cidade `13-cenas3d-4a-cidade.js` → `window.CIDADE3D`). Falta em 3D (segue em 2D): `movimento`.
 
 ### 7.1 Princípios (valem para toda cena nova)
 - **A câmera é fixa**; `mira {x,y}∈[-1,1]` **gira a câmera** (yaw = `mira.x·25°`, pitch = `mira.y·18°`) em torno da posição `camera.pos`. **O cenário nunca se move** por causa da mira (nada de paralaxe por camadas). O alvo é um objeto 3D real no mundo.
