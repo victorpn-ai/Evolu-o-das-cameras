@@ -2,7 +2,7 @@
    Este arquivo só ENVOLVE funções que já existem (info, build, upd, mini, ltR, tab) e mexe no DOM depois que elas rodam.
    Assim ele quase não conflita com os outros módulos. Estilos: src/css/hero.css e src/css/visual.css.
 
-   COMO REGISTRAR UMA ABA NOVA (hoje são 7; a "Desejos" será a 8ª). Cinco lugares:
+   COMO REGISTRAR UMA ABA NOVA (hoje são 9; a "Fotografar", id "jogo", é a 9ª). Cinco lugares:
      1. src/base.html: botão em <nav class="tabs"> (copie um existente: data-tab="x", svg.ti, span.tx e span.sx)
         e a <section id="x" class="hide"> no fim do #app.
      2. src/js/01-base1.js: TABS (a chave da aba -> lista de seletores que aparecem junto).
