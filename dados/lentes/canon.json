@@ -724,7 +724,7 @@
       "Abertura máxima de f/5,6 na ponta longa limita o uso com pouca luz",
       "Preço alto mesmo usada"
     ],
-    "dica_usada": "A Canon informa 1.570 g sem o colar de tripé e 1.640 g com ele (Canon Europe e DXOMark): confirme se o colar e o parasol acompanham a lente. Não encontrei defeito crônico documentado; teste o estabilizador, o foco em todo o curso e a folga do anel de zoom.",
+    "dica_usada": "A Canon Europe lista só 1.640 g, com o colar de tripé; o Canon Museum lista 1.570 g, valor adotado aqui como peso sem o colar (diferença de 70 g). Confirme se o colar e o parasol acompanham a lente. Não encontrei defeito crônico documentado; teste o estabilizador, o foco em todo o curso e a folga do anel de zoom.",
     "preco": {
       "usd": [
         1100,
@@ -788,7 +788,7 @@
     "estabilizacao": null,
     "lamelas": 8,
     "construcao": "16 elementos em 11 grupos",
-    "vedada": null,
+    "vedada": false,
     "uso": [
       "arquitetura",
       "paisagem",
@@ -837,6 +837,10 @@
       {
         "t": "Canon Ásia: especificações do TS-E 24mm f/3.5L II",
         "u": "https://asia.canon/en/consumer/ts-e24mm-f3-5l-ii/specification"
+      },
+      {
+        "t": "The Digital Picture: especificações do Canon TS-E 24mm f/3.5L II",
+        "u": "https://the-digital-picture.com/Reviews/Lens-Specifications.aspx?Lens=486"
       }
     ],
     "confianca": "media",
@@ -1099,7 +1103,7 @@
       "O barril se estende ao dar zoom (Wikipedia)",
       "Sem vedação contra poeira e umidade (Canon Ásia)"
     ],
-    "dica_usada": "Não encontrei, nas fontes consultadas, um defeito crônico específico deste modelo. Teste o zoom em todo o curso (procure folga no barril), o foco USM e o estabilizador. As fontes divergem no peso (549 g no Canon Museum, 540 g na Canon Ásia e na Wikipedia): adotei 540 g.",
+    "dica_usada": "Não encontrei, nas fontes consultadas, um defeito crônico específico deste modelo. Teste o zoom em todo o curso (procure folga no barril), o foco USM e o estabilizador. As fontes divergem no peso (549 g no Canon Museum; 540 g na Canon EUA, na Canon Ásia e na Wikipedia): adotei 540 g.",
     "preco": {
       "usd": [
         80,
@@ -1125,6 +1129,10 @@
       {
         "t": "Wikipedia: Canon EF 28-135mm lens",
         "u": "https://en.wikipedia.org/wiki/Canon_EF_28-135mm_lens"
+      },
+      {
+        "t": "Canon EUA: especificações do EF 28-135mm f/3.5-5.6 IS USM",
+        "u": "https://www.usa.canon.com/support/p/ef-28-135mm-f-3-5-5-6-is-usm"
       }
     ],
     "confianca": "alta",
