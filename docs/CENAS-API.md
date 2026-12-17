@@ -73,4 +73,30 @@ Métricas devolvidas (números em passos, mm, m, px; **px = pixels da foto com 1
 - Sem estado global escondido: o resultado depende só de `o` (+ cena registrada).
 
 ## 6. Como criar uma cena nova
-*(O Agente Cenas documenta aqui o formato da definição de cena e um exemplo mínimo, para que o Claude ou o Victor acrescentem cenas depois.)*
+Cada cena é um arquivo `src/js/13-cena-<nome>.js` (carrega depois de `13-cenas-1-nucleo.js`, por ordem de nome) que chama `CENAS.registrar(def)`. Tudo é desenhado por código no canvas, sem imagens.
+
+**Ideia:** a cena é uma pilha de **camadas planas** em profundidade `z` (metros). Cada camada é desenhada em **metros no plano dela**, com a origem no eixo da câmera e o **eixo y para cima** (a câmera fica a y = 0; para uma câmera a 1,6 m do chão, o chão fica em y = -1,6). O motor aplica o enquadramento (focal, sensor, `mira`) e **desfoca cada camada** conforme o disco de confusão da distância `z`; por isso, ponha cada coisa na camada da distância certa e com detalhe fino. Para desenhar em perspectiva 3D, projete: `x = z * X / Z`, `y = z * (Y - alturaCamera) / Z` (veja `13-cena-urbana.js`).
+
+```js
+CENAS.registrar({
+  id:'minha', nome:'Minha cena', desc:'Texto curto', dica:'Dica de uso',
+  ev:13,                                   // EV100 padrão
+  variantes:[{id:'dia',nome:'Dia',ev:13}],  // opcional; leia v.variante dentro das camadas
+  duracao:8,                               // s; tempo cíclico (0 = parada)
+  alvo:{nome:'Árvore', dist:6, altura:3, largura:2},   // alvo principal
+  fundo:{dist:100}, velocidadeAlvo:0,      // m/s transversal (0 = parado)
+  alvoPos:function(t,variante){ return {x:0, y:0, z:6}; },   // centro do alvo (m) em z; muda com t se ele se move
+  camadas:[                                // qualquer ordem; o motor ordena do mais longe ao mais perto
+    {id:'ceu', z:1e5, desenhar:function(g,v){ g.fillStyle='#8cc'; g.fillRect(v.x0,v.y0,v.x1-v.x0,v.y1-v.y0); }},
+    {id:'arv', z:6,   desenhar:function(g,v){ g.fillStyle='#363'; g.beginPath(); g.arc(0,1,1.2,0,6.3); g.fill();
+                                              v.luz(2,2,0.05,'#ffe9a8',20); }}   // luz pontual: vira disco de bokeh fora de foco
+  ]
+});
+```
+- `desenhar(g, v)`: `g` é o contexto 2D já transformado (metros, y para cima). `v`: `x0,x1,y0,y1` (janela visível em metros, com margem), `mpx` (metros por pixel: use para pular detalhe menor que 1 px e para larguras de linha), `tempo`, `dt` (tempo de exposição), `variante`, `vis` (true no visor: desenhe menos detalhe), `luz(x,y,raioM,cor,intensidade)`, `texto(str,x,y,tamanhoM,cor,fonte)` (texto legível, o contexto tem y invertido), `rng(semente)` (gerador determinístico), `util` (`rng, fbm, ruido, mix, hex`).
+- Opções da camada: `movel:true` (tem movimento: o motor acumula vários instantes da exposição e aplica `pan`), `anim:true` (depende de `tempo`), `y:[min,max]` (faixa vertical, para descartar a camada), `zFoco` (distância usada no desfoque, se diferente de `z`).
+- Mantenha tudo determinístico (nada de `Math.random`; use `v.rng(semente)`), e agrupe muitas formas iguais em um só `beginPath()/fill()` para ficar rápido. O mundo deve passar de 120° x 90°: desenhe sempre a janela `x0..x1`, `y0..y1`, não só o quadro central.
+- Para testar: abra `ferramentas/cenas_demo.html?cena=minha` (acrescente o `<script>` do seu arquivo na página) ou rode `NODE_PATH=$(npm root -g) node ferramentas/cenas_folha.js`.
+
+### Extensões ao contrato (compatíveis)
+`alvo.altura/largura` na definição da cena e em `CENAS.cena(id).alvo`; métricas `alvo.borraoPx` (borrão total do alvo: desfoque + movimento + tremor + difração + lente; `alvo.nitido` usa esse total) e `alvo.pos` = posição do alvo **no quadro** (-1..1, y para cima); `posicaoAlvo` devolve o valor de `mira` que centraliza o alvo (x: ±25°, y: ±18° = ±1); `CENAS.util`, `CENAS.fisica.limite/difracao/equivalente`. `metricas()` estima `clipAlto/clipBaixo` por um modelo; `render()` devolve os valores medidos na imagem. Critério de nitidez do contrato (diagonal/1500): 50 mm f/1,8 em full frame focado a 3 m dá DoF 2,83–3,20 m (0,37 m).
