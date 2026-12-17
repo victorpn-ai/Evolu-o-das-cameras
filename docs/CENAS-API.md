@@ -73,9 +73,9 @@ Métricas devolvidas (números em passos, mm, m, px; **px = pixels da foto com 1
 - Sem estado global escondido: o resultado depende só de `o` (+ cena registrada).
 
 ## 6. Como criar uma cena nova
-Cada cena é um arquivo `src/js/13-cena-<nome>.js` (carrega depois de `13-cenas-1-nucleo.js`, por ordem de nome) que chama `CENAS.registrar(def)`. Tudo é desenhado por código no canvas, sem imagens.
+Cada cena é um arquivo `src/js/13-cenas-<n>-<nome>.js` (o número garante que carrega depois de `13-cenas-1-nucleo.js`, pois os arquivos entram por ordem de nome) que chama `CENAS.registrar(def)`. Tudo é desenhado por código no canvas, sem imagens.
 
-**Ideia:** a cena é uma pilha de **camadas planas** em profundidade `z` (metros). Cada camada é desenhada em **metros no plano dela**, com a origem no eixo da câmera e o **eixo y para cima** (a câmera fica a y = 0; para uma câmera a 1,6 m do chão, o chão fica em y = -1,6). O motor aplica o enquadramento (focal, sensor, `mira`) e **desfoca cada camada** conforme o disco de confusão da distância `z`; por isso, ponha cada coisa na camada da distância certa e com detalhe fino. Para desenhar em perspectiva 3D, projete: `x = z * X / Z`, `y = z * (Y - alturaCamera) / Z` (veja `13-cena-urbana.js`).
+**Ideia:** a cena é uma pilha de **camadas planas** em profundidade `z` (metros). Cada camada é desenhada em **metros no plano dela**, com a origem no eixo da câmera e o **eixo y para cima** (a câmera fica a y = 0; para uma câmera a 1,6 m do chão, o chão fica em y = -1,6). O motor aplica o enquadramento (focal, sensor, `mira`) e **desfoca cada camada** conforme o disco de confusão da distância `z`; por isso, ponha cada coisa na camada da distância certa e com detalhe fino. Para desenhar em perspectiva 3D, projete: `x = z * X / Z`, `y = z * (Y - alturaCamera) / Z` (veja `13-cenas-3-urbana.js`).
 
 ```js
 CENAS.registrar({

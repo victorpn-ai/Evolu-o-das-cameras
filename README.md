@@ -61,6 +61,6 @@ As fotos vêm da Wikipédia e do Wikimedia Commons (com autor e licença quando 
 
 ## Cenas do jogo de fotografia
 
-As cenas (paisagem, urbana, retrato, movimento e noturna) são desenhadas por código em `src/js/13-cena-*.js`, sobre o motor `src/js/13-cenas-1-nucleo.js`, sem imagens.
+As cenas (paisagem, urbana, retrato, movimento e noturna) são desenhadas por código em `src/js/13-cenas-<n>-*.js`, sobre o motor `src/js/13-cenas-1-nucleo.js`, sem imagens.
 Para acrescentar uma cena nova, copie um desses arquivos e siga a seção "Como criar uma cena nova" de `docs/CENAS-API.md` (peça ao Claude, se preferir).
 Para ver as cenas: `NODE_PATH=$(npm root -g) node ferramentas/cenas_folha.js` gera uma folha de contato; `ferramentas/cenas_demo.html` abre uma cena com parâmetros pela URL.
