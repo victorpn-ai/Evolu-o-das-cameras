@@ -150,8 +150,8 @@ var SRGB=new Float32Array(256);for(var i=0;i<256;i++){var x=i/255;SRGB[i]=x<=.04
 var ENC=new Uint8Array(4097);for(i=0;i<=4096;i++){var y=i/4096;ENC[i]=Math.round(255*(y<=.0031308?12.92*y:1.055*Math.pow(y,1/2.4)-.055))}
 
 /* média de várias cópias deslocadas (desfoque/rastro) */
-function taps(src,dst,offs,w,h){var g=dst.getContext("2d");g.clearRect(0,0,w,h);g.globalCompositeOperation="lighter";g.globalAlpha=1/offs.length;
- for(var i=0;i<offs.length;i++)g.drawImage(src,offs[i][0],offs[i][1]);g.globalAlpha=1;g.globalCompositeOperation="source-over";return dst}
+function taps(src,dst,offs,w,h){var g=dst.getContext("2d");g.clearRect(0,0,w,h);g.globalCompositeOperation="source-over";
+ for(var i=0;i<offs.length;i++){g.globalAlpha=1/(i+1);g.drawImage(src,offs[i][0],offs[i][1])}g.globalAlpha=1;return dst}
 function discOffs(r){if(r<.3)return[[0,0]];var o=[[0,0]],n=r<1?4:8;for(var i=0;i<n;i++)o.push([Math.cos(i*6.2832/n)*r*.8,Math.sin(i*6.2832/n)*r*.8]);if(r>=1.6)for(i=0;i<n;i++)o.push([Math.cos((i+.5)*6.2832/n)*r*.4,Math.sin((i+.5)*6.2832/n)*r*.4]);return o}
 function lineOffs(dx,dy,n){var o=[];for(var i=0;i<n;i++){var u=n>1?i/(n-1)-.5:0;o.push([dx*u,dy*u])}return o}
 
@@ -162,7 +162,7 @@ function render(cv,o){
  var camadas=(p.def.camadas||[]).slice().sort(function(a,b){return b.z-a.z});
  var ap0=C._alvoPos(p,p.tempo-p.t/2),ap1=C._alvoPos(p,p.tempo+p.t/2),dTotal=(ap1.x/ap1.z-ap0.x/ap0.z)*F*k;
  var feq=F*sn.crop,lente=sn.diag*0.00018*Math.pow(4/p.f,2)*(2-p.nitidez),dif=fis.difracao(p.f);
- var luzesTodas=[],t0=Date.now();
+ var t00=performance.now();
  camadas.forEach(function(L){
   var z=L.z,S=F*k/z;
   var rMm=Math.sqrt(Math.pow(fis.cdc(F,p.f,p.foco,L.zFoco||z),2)+lente*lente+dif*dif),r=rMm*k/2;
@@ -201,29 +201,33 @@ function render(cv,o){
  /* tremor: rastro do quadro todo */
  var trem=m.borraTremorPx*W/1000;
  if(trem>.6){var rr=rng(p.semente*31+7),ang=rr()*6.2832,t3=canvas(W,H,"t3");taps(comp,t3,lineOffs(Math.cos(ang)*trem,Math.sin(ang)*trem,Math.min(vis?6:20,Math.ceil(trem)+1)),W,H);comp=t3}
- post(cv,comp,p,m,W,H,vis);return m}
+ var tp=performance.now();post(cv,comp,p,m,W,H,vis);m._ms={camadas:tp-t00,post:performance.now()-tp};return m}
 
 function post(cv,comp,p,m,W,H,vis){
  var im=comp.getContext("2d").getImageData(0,0,W,H),d=im.data,sn=p.sensor,film=sn.tipo==="filme",gain=Math.pow(2,m.expo),r=rng(p.semente*977+13);
- var sg=C._sigmaMedio(p)*(film?1.25:1),floor=Math.pow(2,-sn.dr+1),shoulder=film?.55:.8,sh2=1;
- var cx=W/2,cy=H/2,rmax=cx*cx+cy*cy,vg=p.vinheta*cl((5.6-p.f)/4.2,0,1)+.12*(1-cl(F2(p)/(sn.w*.7),0,1));
+ var sg=C._sigmaMedio(p)*(film?1.25:1),floor=Math.pow(2,-sn.dr+1),x0=film?.5:.8;
+ var TN=new Uint8Array(4097),SD=new Float32Array(1025),j;
+ for(j=0;j<=4096;j++)TN[j]=ENC[(tone(j/512,x0,floor)*4096)|0];
+ for(j=0;j<=1024;j++){var lm=j/512;SD[j]=Math.sqrt(sg*sg/0.18*lm+sg*sg*.02+floor*floor*.05)}
+ var cx=W/2,cy=H/2,rmax=cx*cx+cy*cy,vg=p.vinheta*cl((5.6-p.f)/4.2,0,1)+.12*(1-cl(sn.w/(sn.w*.7),0,1))*0+.1;
  var clipA=0,clipB=0,N=W*H,bw=!p.filme.cor&&film,gs=film?Math.max(1,Math.round(p.filme.grao*(p.iso/400)*1.2)):1;
- var gn=function(){return(r()+r()+r()-1.5)*2};
- var nrow=new Float32Array(Math.ceil(W/gs)+1),y,x,i;
+ var nr=new Float32Array(Math.ceil(W/gs)+1),nc1=new Float32Array(W/2+2),nc2=new Float32Array(W/2+2),y,x,i;
+ var gn=function(){return(r()+r()-1)*3.4};
  for(y=0;y<H;y++){
-  if(y%gs===0)for(x=0;x<nrow.length;x++)nrow[x]=gn();
-  for(x=0;x<W;x++){i=(y*W+x)*4;var dx=x-cx,dy=y-cy,vv=1-vg*(dx*dx+dy*dy)/rmax;
-   var R=SRGB[d[i]],Gc=SRGB[d[i+1]],B=SRGB[d[i+2]];
-   if(bw){R=Gc=B=.2126*R+.7152*Gc+.0722*B}
-   R*=gain*vv;Gc*=gain*vv;B*=gain*vv;
-   var lum=.2126*R+.7152*Gc+.0722*B,sd=Math.sqrt(sg*sg/0.18*Math.max(lum,0)*1.0+sg*sg*.02+floor*floor*.05),n0=nrow[(x/gs)|0]*sd;
-   if(film){var env=Math.sqrt(Math.max(lum*(1.2-lum),0))*.6+.15;n0=nrow[(x/gs)|0]*sg*.9*env;R+=n0;Gc+=n0;B+=n0}
-   else{R+=n0+gn()*sd*.25;Gc+=n0+gn()*sd*.25;B+=n0+gn()*sd*.25}
-   d[i]=ENC[(tone(R,shoulder,sh2,floor)*4096)|0];d[i+1]=ENC[(tone(Gc,shoulder,sh2,floor)*4096)|0];d[i+2]=ENC[(tone(B,shoulder,sh2,floor)*4096)|0];d[i+3]=255;
+  if(y%gs===0)for(x=0;x<nr.length;x++)nr[x]=gn();
+  if((y&1)===0)for(x=0;x<nc1.length;x++){nc1[x]=gn()*.3;nc2[x]=gn()*.3}
+  var dy=y-cy,dy2=dy*dy;
+  for(x=0;x<W;x++){i=(y*W+x)*4;var dx=x-cx,vv=gain*(1-vg*(dx*dx+dy2)/rmax);
+   var R=SRGB[d[i]]*vv,Gc=SRGB[d[i+1]]*vv,B=SRGB[d[i+2]]*vv;
+   if(bw)R=Gc=B=.2126*R+.7152*Gc+.0722*B;
+   var lum=.2126*R+.7152*Gc+.0722*B,li=lum*512,sd=SD[li>1024?1024:li|0],n0=nr[(x/gs)|0]*sd;
+   if(film){var env=Math.sqrt(lum>1?0:lum*(1.2-lum))*.6+.15;n0=nr[(x/gs)|0]*sg*.9*env*1.25;R+=n0;Gc+=n0;B+=n0}
+   else{R+=n0+nc1[x>>1]*sd;Gc+=n0;B+=n0+nc2[x>>1]*sd}
+   var a1=(R*512)|0,a2=(Gc*512)|0,a3=(B*512)|0;
+   d[i]=TN[a1<0?0:a1>4096?4096:a1];d[i+1]=TN[a2<0?0:a2>4096?4096:a2];d[i+2]=TN[a3<0?0:a3>4096?4096:a3];d[i+3]=255;
    var Lm=d[i+1];if(Lm>=250)clipA++;else if(Lm<=4)clipB++}}
  cv.getContext("2d").putImageData(im,0,0);
  m.clipAlto=clipA/N;m.clipBaixo=clipB/N}
-function F2(p){return p.sensor.w}
-function tone(x,x0,w,floor){if(x<=floor*.5)return 0;if(x<x0)return x<floor?x*x/floor*.5:x;var t=(x-x0)/(w*(1-x0));return x0+(1-x0)*(t/(1+t))*(1+0)}
+function tone(x,x0,floor){if(x<=floor*.5)return 0;if(x<x0)return x<floor?x*x/floor*.5:x;var t=(x-x0)/(1-x0);return x0+(1-x0)*(t/(1+t))}
 C.render=function(cv,o){return render(cv,o)};
 })();
