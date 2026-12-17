@@ -169,6 +169,7 @@ function render(cv,o){
   var smearL=0,mov=!!L.movel,K=1;
   if(!mov&&p.pan>0&&dTotal)smearL=Math.abs(dTotal)*p.pan;
   if(mov){var rel=Math.abs(dTotal)*(1-p.pan);K=cl(Math.ceil(rel/(vis?6:3)),1,vis?4:12);if(L.anim)K=Math.max(K,vis?2:6)}
+  var dtExp=p.t;
   var s=1;if(r>=1.2){s=Math.pow(2,Math.floor(Math.log(r/1.2)/Math.LN2));s=Math.min(s,16)}
   var mg=Math.ceil(r*2.2+smearL/2+2),rw=Math.ceil((W+2*mg)/s),rh=Math.ceil((H+2*mg)/s);
   var x0=z*(tx0-(W/2+mg)/(F*k)),x1=z*(tx0+(W/2+mg)/(F*k)),y1=z*(ty0+(H/2+mg)/(F*k)),y0=z*(ty0-(H/2+mg)/(F*k));
@@ -178,7 +179,7 @@ function render(cv,o){
    var tq=p.tempo+(K>1?(q/(K-1)-.5)*p.t:0),shiftPx=mov&&K>1?-p.pan*(q/(K-1)-.5)*dTotal:0;
    var g=raw._x;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,rw,rh);g.save();
    g.setTransform(S/s,0,0,-S/s,(W/2-F*tx0*k+mg+shiftPx)/s,(H/2+F*ty0*k+mg)/s);
-   var v={x0:x0,x1:x1,y0:y0,y1:y1,S:S/s,mpx:1/(S/s),z:z,tempo:tq,variante:p.variante,W:W,H:H,qual:p.qualidade,vis:vis,rng:rng,util:C.util,
+   var v={x0:x0,x1:x1,y0:y0,y1:y1,S:S/s,mpx:1/(S/s),z:z,tempo:tq,dt:dtExp,variante:p.variante,W:W,H:H,qual:p.qualidade,vis:vis,rng:rng,util:C.util,
     luz:function(x,y,rm,cor,inten){lights.push({x:x,y:y,r:rm,c:hex(cor||"#ffffff"),i:(inten==null?10:inten)/K})},
     texto:function(t,x,y,tam,cor,fonte){g.save();g.scale(1,-1);g.font=tam+"px "+(fonte||"sans-serif");g.fillStyle=cor;g.textAlign="center";g.textBaseline="middle";g.fillText(t,x,-y);g.restore()}};
    L.desenhar(g,v);g.restore();

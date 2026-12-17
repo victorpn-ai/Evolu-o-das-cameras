@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8"><title>Demo das cenas</title>
 <body style="font:14px sans-serif;background:#222;color:#eee"><div id="b"></div><canvas id="cv" width="960" height="640"></canvas><pre id="m"></pre>
-<script src="../src/js/13-cenas-1-nucleo.js"></script><script src="../src/js/13-cena-paisagem.js"></script><script src="../src/js/13-cena-urbana.js"></script><script src="../src/js/13-cena-retrato.js"></script>
+<script src="../src/js/13-cenas-1-nucleo.js"></script><script src="../src/js/13-cena-paisagem.js"></script><script src="../src/js/13-cena-urbana.js"></script><script src="../src/js/13-cena-retrato.js"></script><script src="../src/js/13-cena-movimento.js"></script>
 <script>
 var P=new URLSearchParams(location.search),b=document.getElementById("b");
 function o(){return{cena:P.get("cena")||CENAS.lista[0].id,variante:P.get("v")||undefined,sensor:CENAS.sensor(P.get("s")||"Full frame"),focal:+(P.get("F")||50),f:+(P.get("f")||5.6),t:1/(+(P.get("t")||250)),iso:+(P.get("iso")||100),foco:P.get("foco")?+P.get("foco"):undefined,tempo:+(P.get("T")||0),tremor:+(P.get("tr")||0),pan:+(P.get("pan")||0),qualidade:P.get("q")||"foto"}}
