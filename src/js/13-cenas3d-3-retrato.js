@@ -62,7 +62,7 @@ function construir(ctx){
   P.add(cil,{p:[X+s*.224,1.12,Z],r:[PI-.5,0,0],s:[.043,.28,.043]},SW2,{vari:0,face:.025});
   P.add(cil,{p:[X+s*.224,.89,Z+.125],r:[PI-.5,0,0],s:[.047,.035,.047]},"#f3e3c3",{vari:0});
   P.add(ico1,{p:[X+s*.224,.855,Z+.15],s:[.04,.045,.045]},pele,{vari:0,face:.02});
-  P.add(ico1,{p:[X+s*.198,1.392,Z],s:[.07,.065,.065]},SW,{vari:0,face:.02})});
+  P.add(ico1,{p:[X+s*.198,1.392,Z],s:[.06,.052,.058]},SW,{vari:0,face:.02})});
  P.add(ctx.prim("tronco",8,1.3),{p:[X,.96,Z],s:[.15,.46,.095]},SW,{vari:0,face:.02,ao:.25});
  P.add(cil,{p:[X,.93,Z],s:[.172,.035,.106]},"#f3e3c3",{vari:0,face:.01});
  P.add(ico2,{p:[X,1.395,Z],s:[.195,.068,.11]},SW,{vari:0,face:.02});
@@ -83,7 +83,7 @@ function construir(ctx){
  P.add(ico2,{p:[X,1.585,Z-.068],r:[0,.2,0],s:[.116,.13,.1]},cab[0],{jit:.012,face:.05,ao:.1});
  P.add(ico2,{p:[X,1.66,Z-.012],r:[0,.2,0],s:[.1,.07,.1]},cab[3],{jit:.012,face:.05});
  for(i=0;i<7;i++){var fx2=-.075+i*.025;P.add(ico0,{p:[X+fx2,1.684-Math.abs(fx2)*.2,Z+.05-Math.abs(fx2)*.2],r:[r()*.5,r()*6,r()*.5],s:[.03,.018,.03]},pick(cab),{vari:0,face:.03})}
- [-1,1].forEach(function(s){P.add(cone,{p:[X+s*.093,1.665,Z+.004],r:[PI,0,s*.06],s:[.026,.15,.03]},cab[1],{vari:0,face:.04})});
+ [-1,1].forEach(function(s){P.add(cone,{p:[X+s*.093,1.665,Z+.004],r:[PI,0,s*.06],s:[.024,.1,.028]},cab[1],{vari:0,face:.04})});
  sc.add(P.malha());
  return{}}
 

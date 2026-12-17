@@ -288,7 +288,7 @@ function render3d(cv,o){
  /* realces/sombras medidos (só na foto) */
  if(!prev){try{var d=cv.getContext("2d").getImageData(0,0,W,H).data,cA=0,cB=0,n=0;for(var i=1;i<d.length;i+=16){n++;if(d[i]>=250)cA++;else if(d[i]<=4)cB++}m.clipAlto=cA/n;m.clipBaixo=cB/n}catch(x){}}
  m.motor="3d";m._ms={total:performance.now()-t00,sub:K};if(PF){var ks=['entrada','cena','coc','tiles','final','draw'],pv=t00,o2={};ks.forEach(function(k){o2[k]=Math.round(PF[k]-pv);pv=PF[k]});m._ms.etapas=o2}return m}
-CE._entradas=function(){return ENT};
+CE._entradas=function(){return ENT};CE._camera=function(){return CAMERA};
 CE.limpa=function(){ORDEM.slice().forEach(function(k){delete ENT[k]});ORDEM.length=0};
 CE.Lote=Lote;CE.prim=prim;CE.util=U3;
 })();

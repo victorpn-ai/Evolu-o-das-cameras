@@ -4,10 +4,10 @@
    Mundo: câmera fixa em (0, 0,7, 0) olhando para -Z; água em y = -0,6. */
 var E=window.CENAS3D;if(!E)return;
 var YW=-0.6,CAM=[0,.7,0];
-var SOL={dia:{dir:[-.2825,.6157,-.7357],cor:"#ffe0a8",inten:1.15},pordosol:{dir:[-.36,.17,-.92],cor:"#ff9a58",inten:1.15}};
+var SOL={dia:{dir:[-.2825,.6157,-.7357],cor:"#ffe0a8",inten:1.15},pordosol:{dir:[-.36,.17,-.92],cor:"#ff9a58",inten:1.3}};
 function ambiente(v){var d=v!=="pordosol";return{
  sol:SOL[d?"dia":"pordosol"],
- hemi:d?{ceu:"#b4cdf0",chao:"#9d8a68",inten:.82}:{ceu:"#b496b8",chao:"#a07a66",inten:.85},
+ hemi:d?{ceu:"#b4cdf0",chao:"#9d8a68",inten:.8}:{ceu:"#c4a0c0",chao:"#b08a70",inten:1},
  ceu:d?{topo:"#4a86cf",meio:"#8fbbe4",horizonte:"#f6e6cc",solRaio:1.5,brilho:.9,chao:"#d9cdb8",espelho:true,espelhoCor:"#bcd4e2"}
       :{topo:"#34377a",meio:"#c4668a",horizonte:"#ffb06a",solRaio:2,brilho:1.1,chao:"#c98a6a",espelho:true,espelhoCor:"#d9b6c0"},
  nevoa:d?{cor:"#ecdcc2",dens:.00023}:{cor:"#e6a279",dens:.0003},
@@ -15,10 +15,10 @@ function ambiente(v){var d=v!=="pordosol";return{
 var P={
  dia:{capim:["#9cbc6c","#8db061","#acc77a","#80a45e"],seco:"#c9b87a",terra:"#b99c76",pedra:["#b9ae9f","#a39687","#c9bdab","#8f867b"],pedraM:["#9a9187","#7d756e","#aaa196"],
   flor:["#ffd44a","#fff4e0","#ff8fa3","#b79cff","#ffb35a"],pinho:["#3f6b4a","#4f7d52","#2f5a45","#5a8a55"],outono:["#e9903a","#f2b347","#d6602f","#f0c05a"],tronco:"#6b4a33",
-  baixo:"#6c8a6e",medio:"#62788f",alto:"#8c93ad",neve:"#f4f0f4",rocha:"#8089a6",nuvem:"#fff8ee",parede:"#e0bd92",teto:"#b24d3c",madeira:"#8a6040"},
+  baixo:"#5f8068",medio:"#56738c",alto:"#7a86a8",neve:"#eef0f6",rocha:"#66749a",nuvem:"#fff8ee",parede:"#e0bd92",teto:"#b24d3c",madeira:"#8a6040"},
  pordosol:{capim:["#9aa55a","#86964f","#aeb363","#74883f"],seco:"#c19a62",terra:"#a88466",pedra:["#b39c92","#9a8579","#c4ab9c","#85766f"],pedraM:["#8d7a77","#6f6264","#9d8b86"],
   flor:["#ffb23c","#ffe2b0","#ff7f8f","#c590d8","#ff9a4a"],pinho:["#34574a","#3f6850","#284a42","#4a7452"],outono:["#e87f36","#f0a23f","#cc5030","#eeb050"],tronco:"#5e4033",
-  baixo:"#5d7358",medio:"#58607a",alto:"#8a7a92",neve:"#f7c9bf",rocha:"#7d6f86",nuvem:"#ffd9c0",parede:"#e6b88a",teto:"#a8402f",madeira:"#7e5538"}};
+  baixo:"#5d7358",medio:"#58607a",alto:"#9a7f98",neve:"#f9cfc0",rocha:"#8a6f88",nuvem:"#ffd9c0",parede:"#e6b88a",teto:"#a8402f",madeira:"#7e5538"}};
 function zs(U,x){return -10.5-2.6*U.fbm(x*.045+3,5.5,3,3)}
 function hPerto(U,x,z){var d=z-zs(U,x);return -.66+.66*U.suave(-.4,3.2,d)+(U.fbm(x*.09,z*.09,4,3)-.5)*.5*U.suave(2,9,d)+Math.min(.5,Math.max(0,(d-12)*.04))}
 function zs2(U,x){return -430+.00004*x*x+70*(U.fbm(x*.0021,2.2,6,3)-.5)}
@@ -96,9 +96,9 @@ function construir(ctx){
  var arvM=fl2.malha({sombra:false,recebe:false});sc.add(arvM);
  /* --- montanhas em camadas --- */
  var mont=[];
- [[-2350,560,1],[-3350,820,2],[-4400,1080,3]].forEach(function(L,k){[[-16000,-6500],[6500,16000]].forEach(function(b){var mg=ctx.lote(60+k);mg.grade(b[0],L[0]+570,b[1],L[0]-570,24,6,function(x,z){return crista(U,x,z,L[2],L[0],L[1])},function(x,y,z,ny){var t=y/L[1];if(t>.5)return Q.neve;return t>.3?Q.alto:Q.rocha},{jit:.5,face:.06});var mm=mg.malha({sombra:false,recebe:false});mont.push(mm);sc.add(mm)})});
+ [[-2350,560,1],[-3350,820,2],[-4400,1080,3]].forEach(function(L,k){[[-16000,-6500],[6500,16000]].forEach(function(b){var mg=ctx.lote(60+k);mg.grade(b[0],L[0]+570,b[1],L[0]-570,24,6,function(x,z){return crista(U,x,z,L[2],L[0],L[1])},function(x,y,z,ny){var t=y/L[1];if(t>.62)return Q.neve;return t>.34?Q.alto:Q.rocha},{jit:.5,face:.06});var mm=mg.malha({sombra:false,recebe:false});mont.push(mm);sc.add(mm)})});
  [[-2350,560,1],[-3350,820,2],[-4400,1080,3]].forEach(function(L,k){var mg=ctx.lote(40+k);
-  mg.grade(-6500,L[0]+570,6500,L[0]-570,200,10,function(x,z){return crista(U,x,z,L[2],L[0],L[1])},function(x,y,z,ny){var t=y/L[1];if(y<60)return Q.baixo;if(t>.5+.12*U.ruido(x*.004,z*.004,7))return Q.neve;if(t>.3)return ny>.62?Q.rocha:Q.alto;return ny>.7?Q.medio:Q.rocha},{jit:.5,face:.075});
+  mg.grade(-6500,L[0]+570,6500,L[0]-570,200,10,function(x,z){return crista(U,x,z,L[2],L[0],L[1])},function(x,y,z,ny){var t=y/L[1];if(y<60)return Q.baixo;if(t>.62+.1*U.ruido(x*.004,z*.004,7))return Q.neve;if(t>.34)return ny>.62?Q.rocha:Q.alto;return ny>.7?Q.medio:Q.rocha},{jit:.5,face:.075});
   var mm=mg.malha({sombra:false,recebe:false});mont.push(mm);sc.add(mm)});
  /* --- nuvens --- */
  var nu=ctx.lote(50),nb=ctx.prim("ico",1);
