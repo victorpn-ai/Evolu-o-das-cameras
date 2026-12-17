@@ -6,7 +6,7 @@ var G=(typeof window!=="undefined")?window:globalThis,C=G.CENAS,T=G.T3;
 if(!C||!T||typeof document==="undefined")return;
 var PI=Math.PI,D2R=PI/180,R2D=180/PI;
 function cl(x,a,b){return x<a?a:x>b?b:x}
-var cfg={ss:1.5,ssPrev:1,nFoto:40,nPrev:16,subFoto:8,subPrev:3,mapaSombra:2048,cocMax:.1,previewPx:230000};
+var cfg={ss:1.25,ssPrev:1,nFoto:28,nPrev:14,subFoto:8,subPrev:3,mapaSombra:2048,cocMax:.1,previewPx:230000};
 var CE=G.CENAS3D={cfg:cfg,defs:{},estado:{disponivel:null,erro:null}};
 var C2={render:C.render,metricas:C.metricas,posicaoAlvo:C.posicaoAlvo};   // as versões 2D (intactas)
 var PUB2={},PUB3={},ENT={},ORDEM=[];
@@ -19,7 +19,8 @@ function disponivel(){
 CE.disponivel=disponivel;
 function falha(e){CE.estado.disponivel=false;CE.estado.erro=e;try{console.warn("CENAS3D indisponível, usando 2D:",e&&e.message||e)}catch(x){}sinc()}
 function usa3d(id){return !!PUB3[id]&&disponivel()}
-function sinc(){for(var i=0;i<C.lista.length;i++){var id=C.lista[i].id;if(PUB3[id])C.lista[i]=usa3d(id)?PUB3[id]:PUB2[id]||C.lista[i]}}
+function sinc(){for(var i=C.lista.length-1;i>=0;i--){var id=C.lista[i].id;if(!PUB3[id])continue;if(usa3d(id))C.lista[i]=PUB3[id];else if(PUB2[id])C.lista[i]=PUB2[id];else C.lista.splice(i,1)}
+ for(var k in PUB3)if(!PUB2[k]&&usa3d(k)&&!C.lista.some(function(x){return x.id===k}))C.lista.push(PUB3[k])}
 
 /* ---------- utilidades para as cenas ---------- */
 function mulberry(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
@@ -167,8 +168,8 @@ var FF="precision highp float;uniform sampler2D tAcc,tTile;uniform vec2 uSize;un
 "void main(){const vec3 LW=vec3(.2126,.7152,.0722);vec2 px=vUv*uSize;vec4 c0=textureLod(tAcc,vUv,0.);float cc=c0.a;float R=min(max(abs(cc),texture2D(tTile,vUv).r),uCmax);vec3 col;"+
 "float ign=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));"+
 "if(R<.6&&uTremLen<.6){vec2 e=.3/uSize;col=(textureLod(tAcc,vUv+vec2(e.x,e.y*.4),0.).rgb+textureLod(tAcc,vUv+vec2(-e.x,-e.y*.4),0.).rgb+textureLod(tAcc,vUv+vec2(-e.x*.4,e.y),0.).rgb+textureLod(tAcc,vUv+vec2(e.x*.4,-e.y),0.).rgb)*.25;}"+
-"else{float hw0=1.+.2*min(dot(c0.rgb,LW),24.);vec3 bgC=c0.rgb*hw0,fgC=vec3(0.);float bgW=hw0,fgW=0.,fgA=0.;float rc=max(abs(cc),.6);float fn=float(uN);float sp=R*sqrt(3.14159/fn);float lod=max(0.,log2(max(sp*uSs,1.))-.35);float rot=ign*6.2831853;"+
-" for(int i=0;i<64;i++){if(i>=uN)break;float fi=float(i)+.5;float r=R*sqrt(fi/fn);float a=fi*2.39996323+rot;if(uBlades>2.5){float sg=6.2831853/uBlades;float an=mod(a,sg)-sg*.5;r*=cos(3.14159265/uBlades)/cos(an);}"+
+"else{float hw0=1.+.2*min(dot(c0.rgb,LW),24.);vec3 bgC=c0.rgb*hw0,fgC=vec3(0.);float bgW=hw0,fgW=0.,fgA=0.;float rc=max(abs(cc),.6);int nn=min(uN,8+int(R*1.5));float fn=float(nn);float sp=R*sqrt(3.14159/fn);float lod=max(0.,log2(max(sp*uSs,1.))-.35);float rot=ign*6.2831853;"+
+" for(int i=0;i<64;i++){if(i>=nn)break;float fi=float(i)+.5;float r=R*sqrt(fi/fn);float a=fi*2.39996323+rot;if(uBlades>2.5){float sg=6.2831853/uBlades;float an=mod(a,sg)-sg*.5;r*=cos(3.14159265/uBlades)/cos(an);}"+
 "  vec2 d=vec2(cos(a),sin(a))*r;vec2 off=d+uTremDir*uTremLen*(fract(fi*.61803399+ign)-.5);vec4 s=textureLod(tAcc,vUv+off/uSize,lod);float cs=s.a;float hw=1.+.2*min(dot(s.rgb,LW),24.);float dist=length(d);"+
 "  if(cs<cc-1.&&cs<-.75){float rho=-cs;float cv=clamp(rho-dist+.5,0.,1.);fgC+=s.rgb*cv*hw;fgW+=cv*hw;fgA+=cv*R*R/(fn*max(rho*rho,.36));}"+
 "  else{float rad=cs>cc?min(abs(cs),rc):abs(cs);float cv=clamp(rad-dist+.5,0.,1.);bgC+=s.rgb*cv*hw;bgW+=cv*hw;}}"+
@@ -241,9 +242,9 @@ C.render=function(cv,o){
 var _tmpv=new T.Vector3();
 function render3d(cv,o){
  iniciaR();
- var t00=performance.now(),id=o.cena,def=CE.defs[id],W=cv.width|0,H=cv.height|0,m=metricas3d(o),pn=C._norm(Object.assign({},o,{cena:"3d:"+id})),sn=pn.sensor,F=pn.focal;
+ var gl=R.getContext(),PF=CE.perfil?{}:null,mk=function(n){if(PF){gl.finish();PF[n]=performance.now()}},t00=performance.now(),id=o.cena,def=CE.defs[id],W=cv.width|0,H=cv.height|0,m=metricas3d(o),pn=C._norm(Object.assign({},o,{cena:"3d:"+id})),sn=pn.sensor,F=pn.focal;
  var prev=(o.preview!=null?!!o.preview:pn.qualidade==="visor")||W*H<cfg.previewPx*.5;
- var e=entrada(id,pn.variante),res=e.res;
+ var e=entrada(id,pn.variante),res=e.res;mk('entrada');
  var ss=prev?cfg.ssPrev:cfg.ss,rw=Math.max(8,Math.round(W*ss)),rh=Math.max(8,Math.round(H*ss)),rt=alocaRTs(rw,rh,W,H);
  if(SZ.w!==W||SZ.h!==H){R.setSize(W,H,false);SZ.w=W;SZ.h=H}
  if(!CAMERA)CAMERA=new T.PerspectiveCamera(50,1,.3,6000);
@@ -265,28 +266,30 @@ function render3d(cv,o){
   if(pn.pan>0&&K>1){var ta=angAlvo(pn,def,tq);yaw+=pn.pan*(ta.yaw-tc.yaw);pit+=pn.pan*(ta.pit-tc.pit)}
   if(res.atualizar)res.atualizar(tq,pn.variante);
   camAjusta(CAMERA,e,pn,W,H,yaw,pit);
-  R.setRenderTarget(rt.cena);R.clear(true,true,false);R.render(e.scene,CAMERA);
+  R.setRenderTarget(rt.cena);R.clear(true,true,false);R.render(e.scene,CAMERA);mk('cena');
   if(!e.sombraOk){e.sombraOk=true;R.shadowMap.needsUpdate=false}
   mc.tColor.value=rt.cena.texture;mc.tDepth.value=rt.cena.depthTexture;passe(MAT_.coc,alvoAcc,false)}
  R.shadowMap.needsUpdate=false;
- if(K>1){MAT_.cp.uniforms.tSrc.value=rt.acc.texture;passe(MAT_.cp,rt.mip,false)}
+ if(K>1){MAT_.cp.uniforms.tSrc.value=rt.acc.texture;passe(MAT_.cp,rt.mip,false)}mk('coc');
  /* tiles do desfoque do primeiro plano */
  MAT_.t1.uniforms.tSrc.value=rt.mip.texture;MAT_.t1.uniforms.uTile.value.set(8/W,8/H);passe(MAT_.t1,rt.t1,false);
  MAT_.t2.uniforms.tTile.value=rt.t1.texture;MAT_.t2.uniforms.uTexel.value.set(1/rt.tw,1/rt.th);MAT_.t2.uniforms.uK.value=Math.min(10,Math.ceil(cmax/8)+1);passe(MAT_.t2,rt.t2,false);
+ mk('tiles');
  /* passe final: desfoque + exposição + tom + ruído + vinheta + tremor */
  var film=sn.tipo==="filme",gain=Math.pow(2,m.expo),sg=C._sigmaMedio(pn)*(film?1.25:1),floor=Math.pow(2,-sn.dr+1),vg=pn.vinheta*cl((5.6-pn.f)/4.2,0,1)+.1,gs=film?Math.max(1,Math.round(pn.filme.grao*(pn.iso/400)*1.2)):1;
  var trem=m.borraTremorPx*W/1000,rr=C.util.rng(pn.semente*31+7),ang=rr()*6.2832,mf=MAT_.fin.uniforms;
  mf.tAcc.value=rt.mip.texture;mf.tTile.value=rt.t2.texture;mf.uSize.value.set(W,H);mf.uGain.value=gain;mf.uVg.value=vg;mf.uSg.value=sg;mf.uFloor.value=floor;mf.uX0.value=film?.5:.8;mf.uSh.value=film?1.02:1.15;
  mf.uSeed.value=(pn.semente%9973)+1;mf.uGs.value=gs;mf.uFilm.value=film?1:0;mf.uBw.value=(!pn.filme.cor&&film)?1:0;mf.uBlades.value=pn.lamelas>=3?pn.lamelas:0;
  mf.uTremLen.value=trem>.4?trem:0;mf.uTremDir.value.set(Math.cos(ang),-Math.sin(ang));mf.uCmax.value=cmax;mf.uSs.value=ss;mf.uN.value=prev?cfg.nPrev:cfg.nFoto;
- passe(MAT_.fin,null,false);
- cv.getContext("2d").drawImage(R.domElement,0,0,W,H);
+ passe(MAT_.fin,null,false);mk('final');
+ cv.getContext("2d").drawImage(R.domElement,0,0,W,H);mk('draw');
  /* posição do alvo no quadro (projeção exata) */
  camAjusta(CAMERA,e,pn,W,H,yaw0,pit0);var a=def.alvoPos(pn.tempo,pn.variante);_tmpv.set(e.cam[0]+a.x,e.cam[1]+a.y,e.cam[2]-a.z).project(CAMERA);
  m.alvo.pos={x:_tmpv.x,y:_tmpv.y};m.alvo.noQuadro=Math.abs(_tmpv.x)<=1&&Math.abs(_tmpv.y)<=1&&_tmpv.z<1;
  /* realces/sombras medidos (só na foto) */
  if(!prev){try{var d=cv.getContext("2d").getImageData(0,0,W,H).data,cA=0,cB=0,n=0;for(var i=1;i<d.length;i+=16){n++;if(d[i]>=250)cA++;else if(d[i]<=4)cB++}m.clipAlto=cA/n;m.clipBaixo=cB/n}catch(x){}}
- m.motor="3d";m._ms={total:performance.now()-t00,sub:K};return m}
+ m.motor="3d";m._ms={total:performance.now()-t00,sub:K};if(PF){var ks=['entrada','cena','coc','tiles','final','draw'],pv=t00,o2={};ks.forEach(function(k){o2[k]=Math.round(PF[k]-pv);pv=PF[k]});m._ms.etapas=o2}return m}
+CE._entradas=function(){return ENT};
 CE.limpa=function(){ORDEM.slice().forEach(function(k){delete ENT[k]});ORDEM.length=0};
 CE.Lote=Lote;CE.prim=prim;CE.util=U3;
 })();
