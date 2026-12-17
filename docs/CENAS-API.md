@@ -104,7 +104,7 @@ CENAS.registrar({
 ## 7. Cenas 3D (WebGL2, low-poly) — `window.CENAS3D`
 Estética atual das cenas: **dioramas low-poly 3D** (flat shading, paleta suave, luz de fim de tarde, sombras suaves, névoa atmosférica), renderizados por **three.js empacotado** (`src/vendor/three-mini.js` → `window.T3`, ≈ 535 KB, gerado por `ferramentas/construir_three.sh`; **sem CDN**). As cenas 2D (`13-cenas-*.js`) continuam no código e entram sozinhas **quando não há WebGL2 ou se algo der erro** (o motor 3D chama `falha()` e `CENAS.lista` volta às versões 2D). O contrato público (`CENAS.render/metricas/posicaoAlvo/lista/cena`, §4) **não mudou**; o jogo não sabe qual motor está desenhando (a métrica extra `m.motor` vale `"3d"`).
 
-Arquivos (ordem de carregamento por nome): `13-cenas3d-1-nucleo.js` (núcleo + pós) → `13-cenas3d-2-paisagem.js`, `13-cenas3d-3-retrato.js`, … (uma cena por arquivo, `13-cenas3d-<n>-<nome>.js`). Cenas 3D prontas: `paisagem` (dia, pôr do sol) e `retrato`. Faltam em 3D (seguem em 2D): `urbana`, `movimento`, `noturna`.
+Arquivos (ordem de carregamento por nome): `13-cenas3d-1-nucleo.js` (núcleo + pós) → `13-cenas3d-2-paisagem.js`, `13-cenas3d-3-retrato.js`, … (uma cena por arquivo, `13-cenas3d-<n>-<nome>.js`). Cenas 3D prontas: `paisagem` (dia, pôr do sol), `retrato` e `movimento` (ciclista). Faltam em 3D (seguem em 2D): `urbana`, `noturna`.
 
 ### 7.1 Princípios (valem para toda cena nova)
 - **A câmera é fixa**; `mira {x,y}∈[-1,1]` **gira a câmera** (yaw = `mira.x·25°`, pitch = `mira.y·18°`) em torno da posição `camera.pos`. **O cenário nunca se move** por causa da mira (nada de paralaxe por camadas). O alvo é um objeto 3D real no mundo.
@@ -127,7 +127,7 @@ CENAS3D.registrar3d(id, {
 })
 ```
 - `construir(ctx)` roda só ao entrar na cena/variante (há cache de 3 cenas construídas); **não** reconstrua nada a cada quadro. Deve adicionar seus objetos a `ctx.cena` (um `THREE.Scene`; luzes, céu e névoa são criados pelo motor a partir de `ambiente`). Pode devolver `{atualizar:function(t,variante){…}, sombraDinamica:true}`: `atualizar` posiciona os objetos que se movem no tempo `t` (o motor chama uma vez por subquadro do borrão de movimento); `sombraDinamica` refaz o mapa de sombras a cada foto (use só se algo que projeta sombra se move).
-- Cenas com alvo em movimento: `velocidadeAlvo>0` **e** `atualizar`. O motor renderiza até 8 subquadros ao longo do tempo de exposição e acumula; com `pan` a câmera acompanha o alvo (fundo riscado, alvo nítido).
+- Cenas com alvo em movimento: `velocidadeAlvo>0` **e** `atualizar`. O motor renderiza até 5 subquadros na foto (`cfg.subFoto`, passo alvo `cfg.passoSub` px) e suaviza o degrau entre eles no passe de acúmulo (espalha cada subquadro na horizontal só na camada que se move: a do alvo, |profundidade − do alvo| < largura/2, ou o resto sob pan) ao longo do tempo de exposição e acumula; com `pan` a câmera acompanha o alvo (fundo riscado, alvo nítido).
 
 ### 7.3 `ambiente`
 ```js

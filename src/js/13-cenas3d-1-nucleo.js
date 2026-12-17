@@ -6,7 +6,7 @@ var G=(typeof window!=="undefined")?window:globalThis,C=G.CENAS,T=G.T3;
 if(!C||!T||typeof document==="undefined")return;
 var PI=Math.PI,D2R=PI/180,R2D=180/PI;
 function cl(x,a,b){return x<a?a:x>b?b:x}
-var cfg={ss:1.25,ssPrev:1,nFoto:28,nPrev:14,subFoto:8,subPrev:3,mapaSombra:2048,cocMax:.1,previewPx:230000};
+var cfg={ss:1.25,ssPrev:1,nFoto:28,nPrev:14,subFoto:5,subPrev:3,passoSub:7,mapaSombra:2048,cocMax:.1,previewPx:230000};
 var CE=G.CENAS3D={cfg:cfg,defs:{},estado:{disponivel:null,erro:null}};
 var C2={render:C.render,metricas:C.metricas,posicaoAlvo:C.posicaoAlvo};   // as versões 2D (intactas)
 var PUB2={},PUB3={},ENT={},ORDEM=[];
@@ -153,8 +153,16 @@ function entrada(id,vari){
 /* ---------- renderizador compartilhado e passes de pós ---------- */
 var R=null,HDR=true,QUAD=null,QCAM=null,MAT_={},RTS=null,SZ={w:0,h:0};
 var PV="varying vec2 vUv;void main(){vUv=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}";
-var FA="precision highp float;uniform sampler2D tColor,tDepth;uniform float uNear,uFar,uF,uN,uS,uK,uRho0,uCmax,uW;varying vec2 vUv;"+
-"void main(){vec3 c=texture2D(tColor,vUv).rgb;float z=texture2D(tDepth,vUv).x;float nd=z*2.-1.;float zl=2.*uNear*uFar/(uFar+uNear-nd*(uFar-uNear));float D=zl*1000.;"+
+var FA="precision highp float;uniform sampler2D tColor,tDepth;uniform float uNear,uFar,uF,uN,uS,uK,uRho0,uCmax,uW,uDs,uDt,uSa,uSb,uTx;varying vec2 vUv;"+
+"float lin(float z){float nd=z*2.-1.;return 2.*uNear*uFar/(uFar+uNear-nd*(uFar-uNear))*1000.;}"+
+"void main(){vec3 c=texture2D(tColor,vUv).rgb;float D=lin(texture2D(tDepth,vUv).x);"+
+/* suavização do degrau entre subquadros: o subquadro é espalhado na horizontal por uSa px (camada do alvo: |prof-uDs|<uDt) ou uSb px (resto), pegando só amostras da camada que se move; vence a mais próxima */
+"if(uSa+uSb>2.5){float n=clamp(ceil(max(uSa,uSb)/4.5),2.,4.);vec3 ac=vec3(0.);bool inA=abs(D-uDs)<uDt;"+
+" for(int i=0;i<4;i++){if(float(i)>=n)break;float f=(float(i)+.5)/n-.5;vec3 cc=c;float dd=D;"+
+"  if(uSa>.5){vec2 ua=vUv+vec2(f*uSa*uTx,0.);float da=lin(texture2D(tDepth,ua).x);if(abs(da-uDs)<uDt&&(da<dd||inA)){cc=texture2D(tColor,ua).rgb;dd=da;}}"+
+"  if(uSb>.5){vec2 ub=vUv+vec2(f*uSb*uTx,0.);float db=lin(texture2D(tDepth,ub).x);if(abs(db-uDs)>=uDt&&(db<dd||!inA)){cc=texture2D(tColor,ub).rgb;dd=db;}}"+
+"  ac+=cc;}c=ac/n;}"+
+"float zl=D*.001;"+
 "float coc=uF*uF*(D-uS)/(uN*D*(uS-uF));float rho=.5*coc*uK;float rr=(rho<0.?-1.:1.)*sqrt(rho*rho+uRho0*uRho0);rr=clamp(rr,-uCmax,uCmax);gl_FragColor=vec4(min(c,vec3(64.)),rr)*uW;}";
 var FCP="precision highp float;uniform sampler2D tSrc;varying vec2 vUv;void main(){gl_FragColor=texture2D(tSrc,vUv);}";
 var FT1="precision highp float;uniform sampler2D tSrc;uniform vec2 uTile;varying vec2 vUv;void main(){float m=0.;for(int j=0;j<4;j++)for(int i=0;i<4;i++){vec2 o=(vec2(float(i),float(j))-1.5)/4.*uTile;m=max(m,-textureLod(tSrc,vUv+o,1.).a);}gl_FragColor=vec4(m,0.,0.,1.);}";
@@ -190,7 +198,7 @@ function iniciaR(){
  HDR=R.extensions.has("EXT_color_buffer_float")||R.extensions.has("EXT_color_buffer_half_float");
  var g=new T.BufferGeometry();g.setAttribute("position",new T.BufferAttribute(new Float32Array([-1,-1,0,3,-1,0,-1,3,0]),3));
  QUAD=new T.Mesh(g,new T.MeshBasicMaterial());QUAD.frustumCulled=false;QCAM=new T.OrthographicCamera(-1,1,1,-1,0,1);
- MAT_.coc=mkMat(FA,{tColor:U(null),tDepth:U(null),uNear:U(.3),uFar:U(6000),uF:U(50),uN:U(2.8),uS:U(3000),uK:U(1),uRho0:U(0),uCmax:U(50),uW:U(1)},{blending:T.CustomBlending,blendEquation:T.AddEquation,blendSrc:T.OneFactor,blendDst:T.OneFactor,blendSrcAlpha:T.OneFactor,blendDstAlpha:T.OneFactor,blendEquationAlpha:T.AddEquation});
+ MAT_.coc=mkMat(FA,{tColor:U(null),tDepth:U(null),uNear:U(.3),uFar:U(6000),uF:U(50),uN:U(2.8),uS:U(3000),uK:U(1),uRho0:U(0),uCmax:U(50),uW:U(1),uDs:U(0),uDt:U(1),uSa:U(0),uSb:U(0),uTx:U(1)},{blending:T.CustomBlending,blendEquation:T.AddEquation,blendSrc:T.OneFactor,blendDst:T.OneFactor,blendSrcAlpha:T.OneFactor,blendDstAlpha:T.OneFactor,blendEquationAlpha:T.AddEquation});
  MAT_.cp=mkMat(FCP,{tSrc:U(null)});
  MAT_.t1=mkMat(FT1,{tSrc:U(null),uTile:U(new T.Vector2(.1,.1))});
  MAT_.t2=mkMat(FT2,{tTile:U(null),uTexel:U(new T.Vector2(.1,.1)),uK:U(1)});
@@ -249,7 +257,7 @@ function render3d(cv,o){
  /* movimento: deslocamento do alvo durante a exposição (px) */
  var a0=def.alvoPos(pn.tempo-pn.t/2,pn.variante),a1=def.alvoPos(pn.tempo+pn.t/2,pn.variante);
  var dTot=Math.abs((a1.x/a1.z-a0.x/a0.z)*F*k),din=!!res.atualizar&&(PUB3[id].velocidadeAlvo>0||def.dinamica);
- var K=1;if(din&&dTot>1)K=cl(Math.ceil(Math.max(dTot*(1-pn.pan),dTot*pn.pan)/(prev?6:4)),1,prev?cfg.subPrev:cfg.subFoto);
+ var K=1;if(din&&dTot>1)K=cl(Math.ceil(Math.max(dTot*(1-pn.pan),dTot*pn.pan)/(prev?9:cfg.passoSub)),1,prev?cfg.subPrev:cfg.subFoto);
  var ss=(prev||K>1)?cfg.ssPrev:cfg.ss,rw=Math.max(8,Math.round(W*ss)),rh=Math.max(8,Math.round(H*ss)),rt=alocaRTs(rw,rh,W,H);
  if(SZ.w!==W||SZ.h!==H){R.setSize(W,H,false);SZ.w=W;SZ.h=H}
  if(!CAMERA)CAMERA=new T.PerspectiveCamera(50,1,.3,6000);
@@ -257,7 +265,7 @@ function render3d(cv,o){
  /* parâmetros do pós */
  var lente=sn.diag*.00018*Math.pow(4/pn.f,2)*(2-pn.nitidez),dif=C.fisica.difracao(pn.f),rho0=.5*Math.sqrt(lente*lente+dif*dif)*k,cmax=Math.max(8,cfg.cocMax*W);
  var foco=isFinite(pn.foco)?Math.min(pn.foco*1000,1e9):1e9;
- var mc=MAT_.coc.uniforms;mc.uNear.value=.3;mc.uFar.value=6000;mc.uF.value=F;mc.uN.value=pn.f;mc.uS.value=Math.max(foco,F*1.01);mc.uK.value=k;mc.uRho0.value=rho0;mc.uCmax.value=cmax;mc.uW.value=1/K;
+ var mc=MAT_.coc.uniforms;mc.uNear.value=.3;mc.uFar.value=6000;mc.uF.value=F;mc.uN.value=pn.f;mc.uS.value=Math.max(foco,F*1.01);mc.uK.value=k;mc.uRho0.value=rho0;mc.uCmax.value=cmax;mc.uW.value=1/K;var spA=K>1?dTot*(1-pn.pan)*ss/(K-1):0,spB=K>1?dTot*pn.pan*ss/(K-1):0,tolS=Math.max(.6,.5*((PUB3[id].alvo&&PUB3[id].alvo.largura)||1))*1000;mc.uSa.value=spA;mc.uSb.value=spB;mc.uDt.value=tolS;mc.uTx.value=1/rw;
  var alvoAcc=K>1?rt.acc:rt.mip;
  R.setRenderTarget(alvoAcc);R.setClearColor(0x000000,0);R.clear(true,false,false);R.setClearColor(0x000000,1);
  for(var q=0;q<K;q++){
@@ -265,6 +273,7 @@ function render3d(cv,o){
   if(pn.pan>0&&K>1){var ta=angAlvo(pn,def,tq);yaw+=pn.pan*(ta.yaw-tc.yaw);pit+=pn.pan*(ta.pit-tc.pit)}
   if(res.atualizar)res.atualizar(tq,pn.variante);
   camAjusta(CAMERA,e,pn,W,H,yaw,pit);
+  if(K>1){var as_=def.alvoPos(tq,pn.variante);_tmpv.set(e.cam[0]+as_.x,e.cam[1]+as_.y,e.cam[2]-as_.z).applyMatrix4(CAMERA.matrixWorldInverse);mc.uDs.value=-_tmpv.z*1000}
   if(q===0&&(!e.sombraOk||res.sombraDinamica))R.shadowMap.needsUpdate=true;   // sombras: uma vez por foto (só atualiza se algo se move)
   R.setRenderTarget(rt.cena);R.clear(true,true,false);R.render(e.scene,CAMERA);mk('cena');R.shadowMap.needsUpdate=false;e.sombraOk=true;
   mc.tColor.value=rt.cena.texture;mc.tDepth.value=rt.cena.depthTexture;passe(MAT_.coc,alvoAcc,false)}
