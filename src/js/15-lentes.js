@@ -380,7 +380,7 @@ function pricesHtml(l){
   const how=r.conf==="e"?`<small class="sub">US$ ${nx(r.usd[0],0)} a ${nx(r.usd[1],0)} × câmbio × fator geral ${nx(r.f,2)} (${r.g==="fil"?"lente manual":"lente automática"})</small>`:psrc(r);
   return`<div class="ln-p3"><b>${m.n}</b><span class="ln-pv">${H(priceTxt(r,m.k))}${eq}</span>${pbadge(r)}<div class="ln-ph">${how}</div></div>`}).join("");
  const p=l.preco||{},u=Array.isArray(p.usd)?p.usd:null;
- return`<div class="ln-sc"><h3>Preço de usada</h3><div class="ln-p3s">${rows}</div>${u&&isN(u[0])&&isN(u[1])?`<p class="sub">Faixa de partida: US$ ${nx(u[0],0)} a ${nx(u[1],0)}, usada em bom estado, mercado internacional${p.ref?" ("+H(p.ref)+(p.data?", "+H(p.data):"")+")":""}. Para lentes o fator é geral, sem calibração própria: a estimativa é mais grosseira que a das câmeras. <button type="button" class="lk" data-px>Como calculamos os preços</button></p>`:""}</div>`}
+ return`<div class="ln-sc"><h3>Preço de usada</h3><div class="ln-p3s">${rows}</div>${u&&isN(u[0])&&isN(u[1])?`<p class="sub">Faixa de partida: US$ ${nx(u[0],0)} a ${nx(u[1],0)}, usada em bom estado, mercado internacional${p.ref?" ("+H(String(p.ref).replace(/[.\s]+$/,""))+(p.data?", "+H(p.data):"")+")":""}. Para lentes o fator é geral, sem calibração própria: a estimativa é mais grosseira que a das câmeras. <button type="button" class="lk" data-px>Como calculamos os preços</button></p>`:""}</div>`}
 function fovSrc(){
  const o=[];const mine=myCams().map(c=>({k:"c:"+c.id,t:"★ "+camName(c)+" · "+sensTxt(camSensor(c)),s:camSensor(c)})).filter(x=>x.s);
  if(mine.length)o.push({g:"★ Minhas câmeras",o:mine});
