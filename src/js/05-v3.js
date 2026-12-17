@@ -12,8 +12,8 @@ window.toast=function(msg,act){const t=$("#toast");t.textContent="";const s=docu
  t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),act?6500:3200)};
 
 /* ---------- abas: aria-current, título, histórico (voltar funciona), marco principal ---------- */
-const TT={tree:"Mapa",lst:"Lista",tl:"Linha do tempo",lens:"Lentes",buy:"Busca ideal",col:"Minha coleção",wsh:"Desejos",guide:"Guia"};
-const MAIN={tree:".wrap",lst:"#lst",tl:"#tl",lens:"#lens",buy:"#buy",col:"#col",wsh:"#wsh",guide:"#guide"};
+const TT={tree:"Mapa",lst:"Lista",tl:"Linha do tempo",lens:"Lentes",buy:"Busca ideal",col:"Minha coleção",wsh:"Desejos",jogo:"Fotografar",guide:"Guia"};
+const MAIN={tree:".wrap",lst:"#lst",tl:"#tl",lens:"#lens",buy:"#buy",col:"#col",wsh:"#wsh",jogo:"#jogo",guide:"#guide"};
 const _tab=window.tab;
 window.tab=function(k,np){
  const ch=k!==window.__ct;window.__ct=k;_tab(k);
