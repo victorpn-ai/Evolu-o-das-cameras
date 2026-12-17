@@ -1,6 +1,6 @@
 // Teste das cenas 3D. Uso: NODE_PATH=$(npm root -g) node ferramentas/cenas3d_teste.js [folha.jpg]
 // Confere: ausência de pageerror, scrollWidth<=innerWidth (375/768/1440), arrastar o visor só gira a câmera (objetos do cenário imóveis),
-// desempenho (foto 640x427, visor 480x320) e gera uma folha de contato (2 cenas x f/1.8 e f/11 + pôr do sol + foto com pan).
+// desempenho (foto 640x427, visor 480x320) e gera uma folha de contato (paisagem, retrato, urbana, noturna em duas aberturas + pôr do sol + foto com pan).
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');const R=path.resolve(__dirname,'..');
 const ARGS=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'];
 let falhas=0;const ok=(c,m)=>{console.log((c?'ok   ':'FALHA ')+m);if(!c)falhas++};
@@ -11,7 +11,7 @@ let falhas=0;const ok=(c,m)=>{console.log((c?'ok   ':'FALHA ')+m);if(!c)falhas++
  for(const w of [375,768,1440]){const pg=await nova(w,900);const r=await pg.evaluate(()=>({sw:document.documentElement.scrollWidth,iw:innerWidth,motor:(CENAS.cena('paisagem')||{}).motor}));ok(r.sw<=r.iw,'scrollWidth '+r.sw+' <= innerWidth '+r.iw+' ('+w+' px)');ok(r.motor==='3d','CENAS.cena("paisagem") usa o motor 3d');await pg.close()}
  /* 2) arrastar o visor no jogo: o cenário não se move, a câmera gira */
  const pg=await nova(1440,900);
- for(const cena of ['paisagem','retrato']){
+ for(const cena of ['paisagem','retrato','urbana','noturna']){
   await pg.selectOption('#jg-cena',cena);await pg.waitForTimeout(700);
   const sig=()=>pg.evaluate(()=>{const E=CENAS3D._entradas();let s=0,n=0;for(const k in E){E[k].scene.traverse(o=>{if(o.isLight||o.isMesh){o.updateMatrixWorld();const e=o.matrixWorld.elements;for(let i=0;i<16;i++)s+=e[i]*(i+1)*(1+n%7);n++}})}const c=CENAS3D._camera();return {s:+s.toFixed(5),n,cam:[c.position.x,c.position.y,c.position.z].map(v=>+v.toFixed(5)),rot:[c.rotation.x,c.rotation.y].map(v=>+v.toFixed(4))}});
   const img=()=>pg.evaluate(()=>{const cv=document.querySelector('#jg-cv'),x=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;let h=0;for(let i=0;i<x.length;i+=97)h=(h*31+x[i])>>>0;return h});
@@ -28,10 +28,10 @@ let falhas=0;const ok=(c,m)=>{console.log((c?'ok   ':'FALHA ')+m);if(!c)falhas++
  const r=await pg.evaluate(()=>{const FF=CENAS.sensor('Full frame'),out=[],perf=[];
   const t_=(N,ev,iso)=>N*N*100/(iso*Math.pow(2,ev));
   const casos=[['paisagem','dia',35,1.8,15,3,'paisagem f/1.8'],['paisagem','dia',35,11,15,3,'paisagem f/11'],['paisagem','pordosol',50,5.6,11,3,'pôr do sol f/5,6'],
-   ['retrato','',85,1.8,12,2.5,'retrato f/1.8 85 mm'],['retrato','',35,11,12,3,'retrato f/11 35 mm'],['exemplo','',85,16,14,8,'pan (cena exemplo)']];
-  const sh=document.createElement('canvas');sh.width=1920;sh.height=900;const x=sh.getContext('2d');x.fillStyle='#111';x.fillRect(0,0,1920,900);x.font='20px sans-serif';
+   ['retrato','',85,1.8,12,2.5,'retrato f/1.8 85 mm'],['retrato','',35,11,12,3,'retrato f/11 35 mm'],['urbana','',35,1.8,13,9.5,'urbana f/1.8 35 mm'],['urbana','',35,11,13,9.5,'urbana f/11 35 mm'],['noturna','',35,1.8,4,24,'noturna f/1.8 35 mm',1600],['noturna','',35,8,4,24,'noturna f/8 35 mm',1600],['exemplo','',85,16,14,8,'pan (cena exemplo)']];
+  const sh=document.createElement('canvas');sh.width=1920;sh.height=Math.ceil(casos.length/3)*450;const x=sh.getContext('2d');x.fillStyle='#111';x.fillRect(0,0,1920,sh.height);x.font='20px sans-serif';
   casos.forEach((c,i)=>{const cv=document.createElement('canvas');cv.width=640;cv.height=427;const tg=CENAS.posicaoAlvo(c[0],c[0]==='exemplo'?3:0,c[1]||undefined);
-   const o={cena:c[0],variante:c[1]||undefined,sensor:FF,focal:c[2],f:c[3],t:c[0]==='exemplo'?1/30:t_(c[3],c[4],100),iso:c[0]==='exemplo'?100:100,foco:c[5],tremor:0,qualidade:'foto',semente:11,tempo:c[0]==='exemplo'?3:0,pan:c[0]==='exemplo'?1:0,mira:{x:c[0]==='exemplo'?tg.x:0,y:c[0]==='exemplo'?tg.y:0}};
+   const o={cena:c[0],variante:c[1]||undefined,sensor:FF,focal:c[2],f:c[3],t:c[0]==='exemplo'?1/30:t_(c[3],c[4],c[7]||100),iso:c[7]||100,foco:c[5],tremor:0,qualidade:'foto',semente:11,tempo:c[0]==='exemplo'?3:0,pan:c[0]==='exemplo'?1:0,mira:{x:c[0]==='exemplo'?tg.x:0,y:c[0]==='exemplo'?tg.y:0}};
    if(c[0]==='exemplo')o.f=Math.sqrt(Math.pow(2,14)*o.t);
    CENAS.render(cv,o);const ts=[];let m;for(let k=0;k<3;k++){const t0=performance.now();m=CENAS.render(cv,o);ts.push(performance.now()-t0)}ts.sort((a,b)=>a-b);
    x.drawImage(cv,(i%3)*640,Math.floor(i/3)*450+23);x.fillStyle='#fff';x.fillText(c[6]+'  expo '+m.expo.toFixed(2)+'  '+Math.round(ts[1])+' ms  motor '+m.motor,(i%3)*640+8,Math.floor(i/3)*450+18);

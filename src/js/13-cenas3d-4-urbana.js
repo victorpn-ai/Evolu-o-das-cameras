@@ -8,8 +8,8 @@ var PI=Math.PI,PI2=Math.PI/2,CAM=[0,1.6,0],ZP=-9.5,ZC0=-13.5,ZC1=-20.5;
 var FAC=["#e9c9a0","#d98f7a","#c8d4b0","#a9bfca","#e6b866","#bba7c8","#f0dcbc","#c98f6a","#d9a69a","#9fb9a8"];
 var NOMES=["PADARIA","LIVROS","FLORES","HOTEL","BAR","DISCOS","PIZZA","CINEMA"],VERDES=["#7fae5a","#9cc26a","#5e9a55","#b0cf6c","#6fa860"];
 function ambiente(){return{
- sol:{dir:[.4,.38,.83],cor:"#ffcd8e",inten:1.4},
- hemi:{ceu:"#aac8f0",chao:"#a38c6a",inten:.72},
+ sol:{dir:[.4,.38,.83],cor:"#ffc784",inten:1.4},
+ hemi:{ceu:"#aac8f0",chao:"#b0936a",inten:.72},
  ceu:{topo:"#5a8fd0",meio:"#b6cde0",horizonte:"#f6dfb9",solRaio:2,brilho:1,chao:"#e8d6b4"},
  nevoa:{cor:"#f1dcbc",dens:.0032},
  sombra:{centro:[0,0,-20],raio:50,normalBias:.03}}}
@@ -41,7 +41,7 @@ function construir(ctx){
  /* carros: estacionados e na avenida */
  [[-3.65,-5.8,PI,"#3b6ea5"],[-3.65,-27,PI,"#e0b13a"],[-3.65,-33.5,PI,"#d8d4cc"],[-3.65,-50,PI,"#a8402f"],[3.65,-30,0,"#6d7f5a"],[3.65,-45,0,"#2c3a52"],
   [1.35,-25,0,"#c63a32"],[1.35,-40,0,"#e8e2d4"],[1.35,-57,0,"#3b6ea5"],[-1.35,-30,PI,"#d8d4cc"],[-1.35,-47,PI,"#e0b13a"],[-1.35,-66,PI,"#2c3a52"]].forEach(function(c){K.carro(k,{x:c[0],z:c[1],a:c[2],cor:c[3]})});
- K.carro(k,{x:3.65,z:-4.6,a:0,cor:"#f1eee6",van:true});
+ K.carro(k,{x:3.65,z:-4.6,a:0,cor:"#a9d0c0",van:true});
  /* pedestres */
  K.pessoa(k,{x:1.1,z:ZP,ry:.95,casaco:"#d0312b",calca:"#2d3140",pele:"#e0b48c",cabelo:"#3a2418",passo:.3,bolsa:"#6b4a2a",cache:"#f1e6c8"});
  K.pessoa(k,{x:-2.3,z:ZP+.4,ry:-1.2,casaco:"#3b6aa0",calca:"#3a3a40",pele:"#8a5a3a",cabelo:"#1a1410",passo:.3});
