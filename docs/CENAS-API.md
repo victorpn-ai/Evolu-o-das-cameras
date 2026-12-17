@@ -127,7 +127,7 @@ CENAS3D.registrar3d(id, {
 })
 ```
 - `construir(ctx)` roda só ao entrar na cena/variante (há cache de 3 cenas construídas); **não** reconstrua nada a cada quadro. Deve adicionar seus objetos a `ctx.cena` (um `THREE.Scene`; luzes, céu e névoa são criados pelo motor a partir de `ambiente`). Pode devolver `{atualizar:function(t,variante){…}, sombraDinamica:true}`: `atualizar` posiciona os objetos que se movem no tempo `t` (o motor chama uma vez por subquadro do borrão de movimento); `sombraDinamica` refaz o mapa de sombras a cada foto (use só se algo que projeta sombra se move).
-- Cenas com alvo em movimento: `velocidadeAlvo>0` **e** `atualizar`. O motor renderiza até 8 subquadros ao longo do tempo de exposição e acumula; com `pan` a câmera acompanha o alvo (fundo riscado, alvo nítido).
+- Cenas com alvo em movimento: `velocidadeAlvo>0` **e** `atualizar`. O motor renderiza até 5 subquadros na foto (`cfg.subFoto`, passo alvo `cfg.passoSub` px) e suaviza o degrau entre eles no passe de acúmulo (espalha cada subquadro na horizontal só na camada que se move: a do alvo, |profundidade − do alvo| < largura/2, ou o resto sob pan) ao longo do tempo de exposição e acumula; com `pan` a câmera acompanha o alvo (fundo riscado, alvo nítido).
 
 ### 7.3 `ambiente`
 ```js
