@@ -94,8 +94,15 @@ const snap=(arr,v)=>arr[U.maisPerto(arr,v)];
 function autoExp(){const P=S.P;
  if(P.modo==="manual")return;
  if(P.modo==="fixo"){S.f=Math.round(S.L.abMax*10)/10;S.t=P.tRapido;return}
- const r=JG.cam.ae(P,S.L,S.focal,evCena(),S.filmIso||S.iso,P.modo==="av"?{pref:"av",f:S.f,ec:S.ec}:{pref:"prog",ec:S.ec});
+ const r=JG.cam.ae(P,S.L,S.focal,evCena(),(P.filme?S.filmIso:S.iso),P.modo==="av"?{pref:"av",f:S.f,ec:S.ec}:{pref:"prog",ec:S.ec});
  S.f=r.f;S.t=r.t}
+/* ponto de partida razoável no modo manual: usa o medidor (como se fosse o programa automático), uma vez só */
+function expInicial(){const P=S.P;if(!P||P.modo!=="manual")return;
+ try{const noite=S.cena==="noturna";
+  if(!P.filme&&!noite)S.iso=snap(S.ladders.iso,100);
+  const f0=snap(S.ladders.ab,noite?S.L.abAt(S.focal):Math.max(S.L.abAt(S.focal),5.6));
+  const r=JG.cam.ae(P,S.L,S.focal,evCena(),P.filme?S.filmIso:S.iso,{pref:"av",f:f0,ec:0});
+  if(r&&r.f>0&&r.t>0){S.f=snap(S.ladders.ab,r.f);S.t=snap(S.ladders.t,r.t)}}catch(e){}}
 function setCam(id,keepScene){
  const c=B[id];if(!c)return;const P=JG.cam.perfil(c);if(!P){return}
  S.camId=id;S.P=P;const l=JG.cam.lentesDe(P);
@@ -106,7 +113,7 @@ function setCam(id,keepScene){
  S.iso=P.filme?S.filmIso:snap(P.isoDig,400);
  S.tripe=0;S.f=S.L.abAt(S.focal);S.t=1/125;escadas();
  S.f=snap(S.ladders.ab,Math.max(S.f,4));S.t=snap(S.ladders.t,1/125);
- S.foco=P.focoFixo||3;autoExp();S.dirty=true}
+ S.foco=P.focoFixo||3;expInicial();autoExp();S.dirty=true}
 function mudaLente(L,focal){S.L=L;S.focal=focal!=null?focal:(L.pontos?L.pontos[0]:clamp(S.focal,L.fmin,L.fmax));escadas();S.f=snap(S.ladders.ab,S.f);autoExp();S.dirty=true}
 
 /* ---------- parâmetros para o motor ---------- */
@@ -219,7 +226,7 @@ function toggleTri(){if(S.tripeBusy)return;if(S.tripe){S.tripe=0;ui();return}
  S.tripeBusy=1;const b=$$("#jg-tri");b.textContent="Montando…";$$("#jg-shut").disabled=true;
  setTimeout(()=>{S.tripe=1;S.tripeBusy=0;b.textContent="Tripé";$$("#jg-shut").disabled=false;ui()},RM.matches?600:2000)}
 function enquadra(){const m=S.m;if(!m)return;const p=m.alvo.pos;S.mira.x=clamp(S.mira.x+(p.x-.5)*m.fovH/25,-1,1);S.mira.y=clamp(S.mira.y-(p.y-.5)*m.fovV/25,-1,1);S.dirty=true}
-function setCena(id){S.cena=id;S.varId="";S.mira={x:0,y:0};S.pan=0;const c=cenaObj();S.foco=S.P.focoFixo||c.alvo.dist;fecha();ui()}
+function setCena(id){S.cena=id;S.varId="";S.mira={x:0,y:0};S.pan=0;const c=cenaObj();S.foco=S.P.focoFixo||c.alvo.dist;expInicial();fecha();ui()}
 
 /* som: clique sintetizado, só depois de um gesto */
 let AC=null;
