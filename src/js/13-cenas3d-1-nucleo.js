@@ -98,8 +98,8 @@ function espelhar(ctx,malha,yAgua,fator){
 
 /* ---------- sky dome e água ---------- */
 var SKYV="varying vec3 vDir;void main(){vDir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}";
-var SKYF="precision highp float;uniform vec3 uTop,uHor,uSunCol,uSunDir,uGround,uTint;uniform float uSunCos,uGlow,uEsp,uMid;varying vec3 vDir;"+
-"vec3 sky(vec3 d){float t=clamp(d.y,0.,1.);vec3 c=mix(uHor,uMid,smoothstep(0.,.3,t));c=mix(c,uTop,smoothstep(.12,1.,t));"+
+var SKYF="precision highp float;uniform vec3 uTop,uHor,uMid,uSunCol,uSunDir,uGround,uTint;uniform float uSunCos,uGlow,uEsp;varying vec3 vDir;"+
+"vec3 sky(vec3 d){float t=clamp(d.y,0.,1.);vec3 c=mix(uHor,uMid,smoothstep(0.,.14,t));c=mix(c,uTop,smoothstep(.1,.75,t));"+
 "float s=max(dot(d,uSunDir),0.);c+=uSunCol*(uGlow*pow(s,6.)*.35+uGlow*pow(s,48.)*.9);"+
 "float disc=smoothstep(uSunCos-.00035,uSunCos+.00035,dot(d,uSunDir));c=mix(c,uSunCol*40.,disc);return c;}"+
 "void main(){vec3 d=normalize(vDir);vec3 c;if(d.y>=0.||uEsp<.5){c=sky(vec3(d.x,max(d.y,0.),d.z));if(d.y<0.)c=mix(c,uGround,smoothstep(0.,-.12,d.y));}else{c=sky(vec3(d.x,-d.y,d.z))*uTint;}gl_FragColor=vec4(c,1.);}";
@@ -137,6 +137,7 @@ function constroi(id,vari){
  sun.castShadow=true;var sc=sun.shadow.camera,rd=sb.raio;sc.left=-rd;sc.right=rd;sc.top=rd;sc.bottom=-rd;sc.near=.5;sc.far=rd*5;sun.shadow.mapSize.set(cfg.mapaSombra,cfg.mapaSombra);
  sun.shadow.bias=sb.bias==null?-.0006:sb.bias;sun.shadow.normalBias=sb.normalBias==null?.04:sb.normalBias;sun.shadow.radius=3;
  scene.add(sun,sun.target);
+ if(A.fill){var fd=A.fill.dir,fl=new T.DirectionalLight(new T.Color(A.fill.cor),A.fill.inten*PI);fl.position.set(cam[0]+fd[0]*50,cam[1]+fd[1]*50,cam[2]+fd[2]*50);fl.target.position.set(cam[0],cam[1],cam[2]);scene.add(fl,fl.target)}
  scene.add(new T.HemisphereLight(new T.Color(hm.ceu),new T.Color(hm.chao),hm.inten*PI));
  var ceu=montaCeu(A,cam);scene.add(ceu);
  var e={id:id,vari:vari,scene:scene,sun:sun,ceu:ceu,res:res,A:A,cam:cam,geos:geos,sombraOk:false,fog:scene.fog};
@@ -184,7 +185,7 @@ function iniciaR(){
  var cv=document.createElement("canvas");cv.width=64;cv.height=64;
  R=new T.WebGLRenderer({canvas:cv,antialias:false,alpha:false,depth:true,stencil:false,powerPreference:"high-performance",preserveDrawingBuffer:false});
  R.autoClear=false;R.setPixelRatio(1);R.outputColorSpace=T.LinearSRGBColorSpace;R.toneMapping=T.NoToneMapping;R.setClearColor(0x000000,1);
- R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
+ R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.shadowMap.autoUpdate=false;
  HDR=R.extensions.has("EXT_color_buffer_float")||R.extensions.has("EXT_color_buffer_half_float");
  var g=new T.BufferGeometry();g.setAttribute("position",new T.BufferAttribute(new Float32Array([-1,-1,0,3,-1,0,-1,3,0]),3));
  QUAD=new T.Mesh(g,new T.MeshBasicMaterial());QUAD.frustumCulled=false;QCAM=new T.OrthographicCamera(-1,1,1,-1,0,1);
