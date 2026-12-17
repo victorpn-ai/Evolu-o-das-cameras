@@ -39,11 +39,12 @@ blob = json.dumps(dados, ensure_ascii=False, separators=(",", ":")).replace("</"
 html = rd("src/base.html")
 js1 = rd("src/js/01-base1.js")
 js2 = "".join(rd("src/js/" + f.name) for f in sorted((R / "src/js").glob("*.js")) if f.name != "01-base1.js")
+vendor = "".join(rd("src/vendor/" + f.name).replace("</script", "<\\/script") for f in sorted((R / "src/vendor").glob("*.js"))) if (R / "src/vendor").exists() else ""
 css = "".join(rd("src/css/" + f.name) for f in sorted((R / "src/css").glob("*.css")))
 head = rd("src/head.html") if (R / "src/head.html").exists() else ""
 
 for marca, texto in (("<!--@@DADOS@@-->", "<script>const DADOS=" + blob + ";</script>"),
-                     ("/*@@JS1@@*/", js1), ("/*@@JS2@@*/", js2), ("/*@@CSS@@*/", css)):
+                     ("/*@@JS1@@*/", js1), ("/*@@VENDOR@@*/", vendor), ("/*@@JS2@@*/", js2), ("/*@@CSS@@*/", css)):
     assert html.count(marca) == 1, marca
     html = html.replace(marca, texto)
 if head:
