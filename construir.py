@@ -20,6 +20,11 @@ for a in precos["ancoras"]:
 if (R / "dados/ajustes.json").exists():
     precos["ajustes"] = json.loads(rd("dados/ajustes.json"))
 dados["precos"] = precos
+# Ficha técnica estruturada (megapixels, foco, ISO, vídeo, estabilização, peso, preço de lançamento). Veja docs/FICHAS.md.
+if (R / "dados/fichas.json").exists():
+    dados["fichas"] = json.loads(rd("dados/fichas.json"))
+    for _i in dados["fichas"]["fichas"]:
+        assert _i in ids, "ficha com id inexistente: " + _i
 # Lentes (dados/lentes/*.json, arquivos que começam com "_" são ignorados) e guia de lentes. Veja docs/LENTES-SCHEMA.md.
 # LENTES_DIR e GUIA_LENTES permitem apontar para outros arquivos (testes).
 import os, sys, importlib.util
@@ -49,5 +54,11 @@ for marca, texto in (("<!--@@DADOS@@-->", "<script>const DADOS=" + blob + ";</sc
     html = html.replace(marca, texto)
 if head:
     html = html.replace("</head>", head + "</head>", 1)
+# App instalável (PWA): manifesto, ícones e service worker. Veja docs/PWA.md.
+if (R / "src/pwa-head.html").exists():
+    html = html.replace("</head>", rd("src/pwa-head.html").strip() + "</head>", 1)
 (R / "index.html").write_text(html, encoding="utf-8")
+if (R / "src/sw.js").exists():
+    import hashlib
+    (R / "sw.js").write_text(rd("src/sw.js").replace("@@VERSAO@@", hashlib.sha256(html.encode("utf-8")).hexdigest()[:12]), encoding="utf-8")
 print("index.html:", len(html.encode("utf-8")), "bytes;", len(dados["cameras"]), "câmeras;", len(dados["lentes"]), "lentes")
