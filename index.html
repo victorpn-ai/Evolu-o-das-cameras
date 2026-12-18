@@ -289,6 +289,16 @@ input[type=range]{min-height:44px}.tch,.grp{gap:8px}.pi2{min-height:44px}
 html[data-theme=dark] :is(.cmpt td.bst,.cmpk.bst){background:#0f2e1f;color:#9ff0c0}
 @media(pointer:coarse){.cmpt .cpx{min-width:44px;min-height:44px}}
 @media(max-width:600px){.cmpt td,.cmpt thead th:not(:first-child){min-width:132px}.cmpt th[scope=row],.cmpt thead th:first-child{min-width:96px;max-width:110px;font-size:12px}}
+/* busca guiada (17-guiada.js) */
+.gd{margin:14px 0 18px;padding:14px 16px;border:1px solid var(--bd);border-radius:16px;background:color-mix(in srgb,var(--cd) 90%,var(--ac) 10%)}
+.gd-hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.gd h3{margin:0;font:700 17px "Space Grotesk",sans-serif}
+.gd-st{margin:10px 0 6px;padding-left:22px;display:grid;gap:12px}
+.gd-st li>b{display:inline-block;margin-bottom:6px}
+.gd-st .grp+.grp{margin-top:6px}
+.gd .qc{min-height:40px}
+.gd .tch{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(pointer:coarse){.gd .qc{min-height:44px}}
 /* Fotos maiores, galeria e ampliação */
 #info .ph.on{display:block;min-height:0;background:#fff}
 #info .ph .phm{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in}
@@ -1169,7 +1179,7 @@ button .ic,button .zl,button .pip,button .ti,button .sx,button .tx{pointer-event
  #info dd .lk{margin-right:2px}
 }
 </style><meta name="description" content="Mapa interativo com a genealogia de 498 câmeras de 24 marcas, de 1901 a 2025: famílias, concorrentes, lentes, preços de usado no Brasil, Japão e EUA e busca da câmera ideal."><meta name="theme-color" content="#07090d"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="A Evolução da Câmeras"><meta property="og:title" content="A Evolução da Câmeras"><meta property="og:description" content="Genealogia de 498 câmeras de 24 marcas, de 1901 a 2025. Compare modelos, veja concorrentes, lentes e preços de usado no Brasil, Japão e EUA."><meta property="og:url" content="https://victorpn-ai.github.io/Evolu-o-das-cameras/"><meta property="og:image" content="https://victorpn-ai.github.io/Evolu-o-das-cameras/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="A Evolução da Câmeras: genealogia fotográfica com 498 câmeras e 24 marcas"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="A Evolução da Câmeras"><meta name="twitter:description" content="Genealogia de 498 câmeras de 24 marcas, de 1901 a 2025, com preços de usado no Brasil, Japão e EUA."><meta name="twitter:image" content="https://victorpn-ai.github.io/Evolu-o-das-cameras/preview.jpg">
-</head><body class="lk">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png"><link rel="apple-touch-icon" href="icones/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Câmeras"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body class="lk">
 <div id="hero" aria-label="Apresentação">
 <svg class="hr-sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
 <symbol id="cm-box" viewBox="0 0 96 64"><rect x="15" y="14" width="66" height="44" rx="5"/><path d="M35 14V8h26v6"/><circle cx="48" cy="37" r="13"/><circle cx="48" cy="37" r="7" class="cg"/><circle cx="48" cy="37" r="2" class="cf"/><circle cx="25" cy="23" r="3.2"/><path d="M15 50h66" class="cs"/><circle cx="86" cy="24" r="2.6"/><path d="M81 24h2.4"/></symbol>
@@ -9596,6 +9606,7 @@ const isoMax=f=>{const m=String(f.iso||"").replace(/\./g,"").match(/[–-]\s*(\d
 const fpsMax=f=>{const m=String(f.fps||"").match(/^(\d+(?:,\d+)?)/);return m?+m[1].replace(",","."):null};
 const vidRank=f=>{const v=String(f.vid||"");const k=v.match(/(\d+(?:,\d+)?)K/g);if(!k)return /Full HD/.test(v)?2:/HD/.test(v)?1:0;return Math.max(...k.map(x=>+x.replace("K","").replace(",",".")))};
 const FMR={"Médio formato":9,"Full frame":8,"35mm":8,"APS-H":7,"APS-C":6,"Micro 4/3":5,"1,5″":4.5,"1″":4,"2/3″":3,"1/1,7″":2.5,"1/1,8″":2.4,"1/2,3″":2,"≤1/2,7″":1};
+const fpsTxt=f=>f.fps=="—"?"—":esc(String(f.fps).replace(/^([\d,]+)/,"$1 fps"));
 const ibisTxt=f=>f.ibis>0?`Sim, até ${n1(f.ibis,1)} stops`:"Não (só na lente)";
 const vedTxt=f=>f.ved===true?"Sim":f.ved===false?"Não":"—";
 const srcTxt=f=>f.src?`Conferido em <a href="${esc(f.src)}" target="_blank" rel="noopener noreferrer">${esc(new URL(f.src).hostname.replace(/^www\./,""))} ↗</a>.`:f.ac?"⚠ Câmera recente: dados ainda a conferir.":"Especificação do fabricante no lançamento.";
@@ -9608,7 +9619,7 @@ window.fichaHtml=function(c){const f=FT[c.id];if(!f)return"";const nv=novaBR(f);
  `<dt>ISO nativo</dt><dd>${esc(f.iso)}</dd>`+
  `<dt>Vídeo</dt><dd>${esc(f.vid)}</dd>`+
  `<dt>Estabilização no corpo</dt><dd>${ibisTxt(f)}</dd>`+
- `<dt>Rajada</dt><dd>${esc(f.fps)}${f.fps!="—"?" fps":""}</dd>`+
+ `<dt>Rajada</dt><dd>${fpsTxt(f)}</dd>`+
  `<dt>Peso</dt><dd>${n1(f.g)} g (com bateria)</dd>`+
  `<dt>Vedação</dt><dd>${vedTxt(f)}</dd>`+
  `<dt>Lançamento</dt><dd>US$ ${n1(f.msrp)} (corpo, EUA)</dd>`+
@@ -9637,7 +9648,7 @@ const ROWS=()=>[
  ["ISO nativo",c=>FT[c.id]?esc(FT[c.id].iso):"—",c=>FT[c.id]&&isoMax(FT[c.id]),"max"],
  ["Vídeo",c=>FT[c.id]?esc(FT[c.id].vid):"—",c=>FT[c.id]&&vidRank(FT[c.id]),"max"],
  ["Estabilização no corpo",c=>FT[c.id]?ibisTxt(FT[c.id]):"—",c=>FT[c.id]&&FT[c.id].ibis,"max"],
- ["Rajada",c=>FT[c.id]?esc(FT[c.id].fps)+(FT[c.id].fps!="—"?" fps":""):esc(c.f),c=>FT[c.id]&&fpsMax(FT[c.id]),"max"],
+ ["Rajada",c=>FT[c.id]?fpsTxt(FT[c.id]):esc(c.f),c=>FT[c.id]&&fpsMax(FT[c.id]),"max"],
  ["Peso",c=>FT[c.id]?n1(FT[c.id].g)+" g":"—",c=>FT[c.id]&&FT[c.id].g,"min"],
  ["Vedação",c=>FT[c.id]?vedTxt(FT[c.id]):"—"],
  ["Sensor / filme (texto)",c=>esc(c.s)],
@@ -9678,6 +9689,73 @@ document.addEventListener("click",e=>{if(e.target.id!="cmp-lk")return;
  $("#hero").classList.add("gone");
  Promise.resolve().then(()=>{$("#open").click();cmp.length=0;ids.forEach(i=>cmp.push(i));bar();if(cmp.length>=2)table()})})();
 bar();
+})();
+/* ===== Busca guiada em 3 passos (orçamento, uso, marca) no topo da aba Busca ideal =====
+   - Preenche o mesmo estado Q da Busca ideal (08-busca.js) e mostra as sugestões logo abaixo.
+   - Modo "nova": usa o preço de nova estimado da ficha técnica (16-ficha.js) e só considera câmeras com ficha.
+   - Com ficha técnica, a nota usa números de verdade: vídeo (resolução máxima), rajada, peso e resolução. */
+(function(){
+const FT=window.FICHA||{};
+Q.novo=false;
+const GB=[[3000,"Até R$ 3 mil"],[6000,"Até R$ 6 mil"],[12000,"Até R$ 12 mil"],[25000,"Até R$ 25 mil"],[1e9,"Sem limite"]];
+const GM=["Canon","Nikon","Sony","Fujifilm","Panasonic","Olympus","Leica","Pentax","Hasselblad"].filter(b=>BR[b]);
+const G={bud:6000,novo:true,use:new Set(["viagem"]),marcas:new Set(),open:true};
+const chips=(k,list,on)=>list.map(([v,t])=>`<button class="qc" type="button" data-gd="${k}" data-v="${esc(String(v))}" aria-pressed="${on(v)}">${esc(t)}</button>`).join("");
+function gdHtml(){return`<section class="gd" aria-labelledby="gd-h"><div class="gd-hd"><h3 id="gd-h">Busca guiada em 3 passos</h3><button class="btn" type="button" id="gd-tg" aria-expanded="${G.open}" aria-controls="gd-cp">${G.open?"Esconder":"Mostrar"}</button></div>
+<div id="gd-cp"${G.open?"":" hidden"}><ol class="gd-st">
+<li><b>Quanto quer gastar?</b><div class="grp" role="group" aria-label="Nova ou usada">${chips("novo",[["1","Câmera nova"],["0","Câmera usada"]],v=>String(+G.novo)==v)}</div><div class="grp" role="group" aria-label="Orçamento">${chips("bud",GB,v=>G.bud==v)}</div></li>
+<li><b>Para que vai usar?</b> <span class="sub">Pode marcar mais de um.</span><div class="grp" role="group" aria-label="Uso">${chips("use",QUSE.map(u=>[u[0],u[1]]),v=>G.use.has(v))}</div></li>
+<li><b>Tem marca preferida?</b> <span class="sub">Nenhuma marcada = todas.</span><div class="grp" role="group" aria-label="Marcas">${chips("marca",GM.map(b=>[b,b]),v=>G.marcas.has(v))}</div></li>
+</ol><div class="tch"><button class="btn p" type="button" id="gd-go">Ver sugestões</button><span class="sub" id="gd-st" role="status"></span></div>
+<p class="sub">${G.novo?"Câmera nova: preço estimado a partir do preço de lançamento (só modelos com ficha técnica, quase todos de 2014 em diante). Promoções e modelos antigos costumam sair mais baratos.":"Câmera usada: preço de usado no Brasil, visto em anúncios ou estimado."} Os filtros detalhados abaixo continuam valendo.</p></div></section>`}
+function gdPaint(){const s=$("#gd");if(s)s.innerHTML=gdHtml()}
+function gdApply(){Object.assign(Q,{mk:"br",novo:G.novo,bud:G.bud>=1e8?(G.novo?1e7:1e9):G.bud,wm:false,w:{}});
+ Q.use=new Set(G.use);Q.marcas=new Set(G.marcas);Q.tipo.clear();if(G.novo){Q.tipo.add("dig")}
+ qFill();buyRes();const n=$("#q-n");$("#gd-st").textContent=n?n.textContent:"";
+ const t=$("#q-t");if(t){t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});t.setAttribute("tabindex","-1");t.focus({preventScroll:true})}}
+
+/* preço: nova (estimado pela ficha) ou o de sempre */
+const qp0=qPrice;
+window.qPrice=function(c){if(!Q.novo)return qp0(c);const v=window.ftNovaBR?ftNovaBR(c):null;if(!v)return null;
+ return{r:{lo:v*.9,hi:v*1.1,conf:"e",nova:1},lo:v*.9,hi:v*1.1,mid:v,f:1}};
+/* nota: usa a ficha técnica quando existe */
+const qs0=qSub;
+window.qSub=function(c,p){const s=qs0(c,p),f=FT[c.id];
+ if(!f){if(s.video>0)s.video=Math.min(s.video,c.y>=2016?.6:c.y>=2012?.4:.25);return s}   /* sem ficha: sem 4K comprovado */
+ const k=String(f.vid||"").match(/(\d+(?:,\d+)?)K/g),vr=k?Math.max(...k.map(x=>+x.replace("K","").replace(",","."))):/Full HD/.test(f.vid)?2:0;
+ s.video=Math.min(1,vr/6+(/RAW|ProRes/.test(f.vid)?.1:0));
+ const fp=parseFloat(String(f.fps).replace(",","."));if(fp>0)s.vel=Math.min(1,.25+fp/30);
+ if(f.g>0)s.port=Math.max(.05,Math.min(1,1-(f.g-250)/1100));
+ if(f.mp>0)s.img=Math.min(1,s.img*.85+Math.min(.15,f.mp/400)+(f.ibis>0?.03:0));
+ return s};
+const qr0=qReset;window.qReset=function(){Q.novo=false;G.novo=false;gdPaint();qr0()};
+/* nos cartões de resultado, troca o preço de usado pelo de nova quando o modo é "nova" */
+const br0=buyRes;
+window.buyRes=function(){br0();if(!Q.novo)return;
+ document.querySelectorAll("#q-res .rc").forEach(a=>{const id=(a.querySelector("[data-rph]")||{}).dataset;const c=id&&B[id.rph],pr=a.querySelector(".pr1");if(!c)return;
+  const v=window.ftNovaBR&&ftNovaBR(c);const h=v?`<b>Nova no Brasil:</b> ≈ R$ ${Math.round(v).toLocaleString("pt-BR")} <span class="vb es" title="Preço de lançamento nos EUA × câmbio × 1,45">≈ estimado</span>`:"";
+  if(pr)pr.innerHTML=h;else if(h){const d=document.createElement("div");d.className="pr1";d.innerHTML=h;a.querySelector("h3").nextElementSibling.after(d)}})};
+const bf0=buyForm;
+window.buyForm=function(){bf0();const g=$("#buy .gw");if(!g||$("#gd"))return;const s=document.createElement("div");s.id="gd";g.querySelector(".sub").after(s);gdPaint()};
+
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest||!t.closest("#gd"))return;
+ if(t.id=="gd-tg"){G.open=!G.open;gdPaint();$("#gd-tg").focus();return}
+ if(t.id=="gd-go"){gdApply();return}
+ const b=t.closest("[data-gd]");if(!b)return;const k=b.dataset.gd,v=b.dataset.v;
+ if(k=="bud")G.bud=+v;else if(k=="novo")G.novo=v=="1";else if(k=="use"){G.use.has(v)?G.use.delete(v):G.use.add(v)}else if(k=="marca"){G.marcas.has(v)?G.marcas.delete(v):G.marcas.add(v)}
+ gdPaint();const x=$(`#gd [data-gd="${k}"][data-v="${CSS.escape(v)}"]`);if(x)x.focus()});
+})();
+/* ===== App instalável (PWA): registra o service worker (sw.js) e oferece "Instalar app" =====
+   Só roda no site publicado (https, fora de iframe). No arquivo local ou dentro do Artifact não faz nada. */
+(function(){
+let topo=true;try{topo=window.top===window}catch(e){topo=false}
+if(!("serviceWorker" in navigator)||location.protocol!="https:"||!topo)return;
+addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+let ev=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;
+ let visto=false;try{visto=sessionStorage.getItem("evcam_inst")=="1";sessionStorage.setItem("evcam_inst","1")}catch(x){}
+ if(!visto)setTimeout(()=>toast("Quer usar como app no celular ou no computador?",["Instalar",()=>{if(ev){ev.prompt();ev=null}}]),4000)});
+addEventListener("appinstalled",()=>{ev=null;toast("App instalado. Ele abre direto da tela inicial, mesmo sem internet.")});
 })();
 
 </script></body></html>

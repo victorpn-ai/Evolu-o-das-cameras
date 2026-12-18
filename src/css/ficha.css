@@ -29,3 +29,13 @@
 html[data-theme=dark] :is(.cmpt td.bst,.cmpk.bst){background:#0f2e1f;color:#9ff0c0}
 @media(pointer:coarse){.cmpt .cpx{min-width:44px;min-height:44px}}
 @media(max-width:600px){.cmpt td,.cmpt thead th:not(:first-child){min-width:132px}.cmpt th[scope=row],.cmpt thead th:first-child{min-width:96px;max-width:110px;font-size:12px}}
+/* busca guiada (17-guiada.js) */
+.gd{margin:14px 0 18px;padding:14px 16px;border:1px solid var(--bd);border-radius:16px;background:color-mix(in srgb,var(--cd) 90%,var(--ac) 10%)}
+.gd-hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.gd h3{margin:0;font:700 17px "Space Grotesk",sans-serif}
+.gd-st{margin:10px 0 6px;padding-left:22px;display:grid;gap:12px}
+.gd-st li>b{display:inline-block;margin-bottom:6px}
+.gd-st .grp+.grp{margin-top:6px}
+.gd .qc{min-height:40px}
+.gd .tch{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(pointer:coarse){.gd .qc{min-height:44px}}

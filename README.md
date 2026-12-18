@@ -10,6 +10,7 @@ Site no ar: https://victorpn-ai.github.io/Evolu-o-das-cameras/
 |---|---|
 | `index.html` | **O site pronto.** É só esse arquivo que o GitHub Pages publica. Não edite à mão. |
 | `dados/cameras.json` | Todas as câmeras (nome, ano, família, preço de referência, concorrentes…). |
+| `dados/fichas.json` | Ficha técnica (megapixels, foco, ISO, vídeo, estabilização, peso, rajada, vedação, preço de lançamento). Formato em `docs/FICHAS.md`. |
 | `dados/ancoras.json` | Preços reais vistos em anúncios e lojas, com fonte, link e data. |
 | `dados/precos_base.json` | Cotação do dólar em reais e do dólar em ienes. |
 | `dados/ajustes.json` | Ajustes manuais raros nos fatores de preço, sempre com o motivo. |
@@ -22,6 +23,7 @@ Site no ar: https://victorpn-ai.github.io/Evolu-o-das-cameras/
 | `construir.py` | Junta tudo e gera o `index.html`. |
 | `ferramentas/construir_three.sh` | Regera `src/vendor/three-mini.js` (three.js empacotado com esbuild, sem CDN) das cenas 3D do jogo. Só precisa rodar se mudar `ferramentas/three-entrada.js`. Teste das cenas 3D: `NODE_PATH=$(npm root -g) node ferramentas/cenas3d_teste.js`. Contrato: `docs/CENAS-API.md`, seção 7. |
 | `ferramentas/calibrar.js` | Recalcula `dados/fatores.json` a partir das âncoras. |
+| `manifest.webmanifest`, `sw.js`, `icones/` | App instalável (PWA). O `sw.js` é **gerado** pelo `construir.py`. Veja `docs/PWA.md`. |
 | `preview.jpg` | Imagem que aparece quando alguém compartilha o link no WhatsApp ou no Instagram. |
 
 ## Quem atualiza o quê
