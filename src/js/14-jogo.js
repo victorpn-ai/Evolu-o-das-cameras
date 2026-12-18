@@ -253,8 +253,8 @@ function cartao(o,x,cv,m,extraHtml){
  const met='<ul class="jg-met"><li>Exposição <b>'+U.fEv(m.expo)+'</b></li><li>Alvo <b>'+Math.round(m.alvo.nitido*100)+'%</b> nítido</li><li>Fundo <b>'+U.n1(m.fundo.desfoquePx)+' px</b> de desfoque</li><li>Movimento <b>'+U.n1(m.borraMovPx)+' px</b></li><li>Ruído <b>'+Math.round(m.ruido*100)+'%</b></li></ul>';
  const rev=$$("#jg-rev");
  rev.innerHTML='<div class="jg-ph"></div>'+stars+(mi?'<p class="sub"><b>'+ES(mi.t)+'</b></p>':'')+met+chk+'<ul class="jg-why">'+why.map(w=>'<li>'+ES(w)+'</li>').join("")+'</ul>'+
- '<div class="tch"><button type="button" class="btn p" data-a="outra">Tirar outra</button><button type="button" class="btn" data-a="salvar">Salvar no rolo</button><button type="button" class="btn" data-a="baixar">Baixar PNG</button>'+(S.prev?'<button type="button" class="btn" data-a="comp">Comparar com a anterior</button>':'')+'</div><div id="jg-cmp"></div>';
- rev.querySelector(".jg-ph").append(cv);cv.setAttribute("role","img");cv.setAttribute("aria-label","Foto tirada: exposição "+U.fEv(m.expo));
+ '<div class="tch"><button type="button" class="btn p" data-a="outra">Tirar outra</button><button type="button" class="btn" data-a="ver">Ver em tela cheia</button><button type="button" class="btn" data-a="salvar">Salvar no rolo</button><button type="button" class="btn" data-a="baixar">Baixar PNG</button>'+(S.prev?'<button type="button" class="btn" data-a="comp">Comparar com a anterior</button>':'')+'</div><div id="jg-cmp"></div>';
+ rev.querySelector(".jg-ph").append(cv);cv.classList.add("jg-zoomable");cv.title="Toque para ver em tela cheia";cv.onclick=()=>verAtual();cv.setAttribute("role","img");cv.setAttribute("aria-label","Foto tirada: exposição "+U.fEv(m.expo));
  rev.hidden=false;$$("#jg-cam").hidden=true;
  S.last={o,x,m,cv,av};$$("#jg-live").textContent=av?"Resultado: "+av.est+" de 3 estrelas.":"Foto revelada. Exposição "+U.fEv(m.expo)+".";
  salvaPR();checaSelos();renderMis();
@@ -266,10 +266,25 @@ function legenda(c,r){const P=JG.cam.perfil(B[r.cam]);return[(B[r.cam]?qn(B[r.ca
 function baixa(cv,linhas,nome){
  const w=cv.width,h=cv.height,fs=Math.max(14,Math.round(w/44)),pad=fs,out=document.createElement("canvas");out.width=w;out.height=h+pad*4+fs*linhas.length*1.4;
  const g=out.getContext("2d");g.fillStyle="#f4f1ea";g.fillRect(0,0,out.width,out.height);g.drawImage(cv,0,0);
- g.fillStyle="#7d5f25";g.fillRect(0,h,w,3);g.fillStyle="#16130f";g.font="600 "+fs*1.15+"px Fraunces,Georgia,serif";g.fillText("A Evolução da Câmeras · Fotografar",pad,h+pad*2);
+ g.fillStyle="#7d5f25";g.fillRect(0,h,w,3);g.fillStyle="#16130f";g.font="600 "+fs*1.15+"px Fraunces,Georgia,serif";g.fillText("A Evolução das Câmeras · Fotografar",pad,h+pad*2);
  g.font="400 "+fs+"px 'DM Sans',system-ui,sans-serif";linhas.forEach((l,i)=>g.fillText(l,pad,h+pad*3.2+i*fs*1.4));
  out.toBlob(async b=>{if(!b)return;try{const r=await saveFile(nome,b);say(r==="declined"?"Download cancelado":"Foto baixada")}catch(e){say("Não consegui baixar a foto")}},"image/png")}
 function baixarAtual(){const l=S.last;if(!l)return;const{cv}=fotoCanvas(l.o,1200);baixa(cv,legenda(null,{cam:l.x.cam,lente:l.x.lente,o:l.o,cena:l.x.cena,ts:Date.now()}),"fotografar-"+Date.now()+".png")}
+
+/* ---------- ver a foto em tela cheia (sem baixar) ---------- */
+function ampliar(cv,linhas){let d=$$("#jg-tela");
+ if(!d){d=document.createElement("dialog");d.id="jg-tela";d.className="jg-tela";d.setAttribute("aria-label","Foto em tela cheia");
+  d.innerHTML='<div class="jg-zb"><button type="button" class="btn" data-z="baixar">Baixar PNG</button><button type="button" class="btn p" data-z="x">Fechar</button></div><img alt=""><p class="jg-zc"></p>';
+  d.addEventListener("click",e=>{const b=e.target.closest("[data-z]");if(b){if(b.dataset.z==="x")d.close();else if(d._baixar)d._baixar();return}if(e.target===d)d.close()});
+  d.addEventListener("close",()=>{const r=d._volta;d._volta=null;if(r&&r.focus)try{r.focus()}catch(e){}});
+  document.body.append(d)}
+ const img=d.querySelector("img");img.src=cv.toDataURL("image/jpeg",.92);img.alt="Foto tirada"+(linhas&&linhas.length?": "+linhas.join(" · "):"");
+ d.querySelector(".jg-zc").textContent=(linhas||[]).join(" · ");d._baixar=()=>baixa(cv,linhas||[],"fotografar-"+Date.now()+".png");
+ d._volta=document.activeElement;
+ if(typeof d.showModal==="function"){try{d.showModal()}catch(e){d.setAttribute("open","")}}else d.setAttribute("open","");
+ d.querySelector('[data-z="x"]').focus()}
+function legAtual(l){return legenda(null,{cam:l.x.cam,lente:l.x.lente,o:l.o,cena:l.x.cena,ts:Date.now()})}
+function verAtual(l){l=l||S.last;if(!l)return;const{cv}=fotoCanvas(l.o,1600);ampliar(cv,legAtual(l))}
 
 /* ---------- revelar rolo ---------- */
 async function revelar(){
@@ -279,6 +294,8 @@ async function revelar(){
  for(let i=0;i<lst.length;i++){await new Promise(r=>setTimeout(r,30));const{o,x}=lst[i];const{cv,m}=fotoCanvas(o,640);
   const mi=x.mis?miss(x.mis):null,av=mi?avalia(mi,m,o,x):null;if(av&&av.est>(PR.m[mi.id]||0))PR.m[mi.id]=av.est;
   S.last={o,x,m,cv,av};const f=document.createElement("figure");f.className="jg-fr";f.append(cv);const cap=document.createElement("figcaption");cap.textContent="Pose "+(i+1)+" · exposição "+U.fEv(m.expo)+(av?" · "+av.est+"★":"");f.append(cap);
+  const z={o,x,m,cv,av};cv.classList.add("jg-zoomable");cv.title="Toque para ver em tela cheia";cv.onclick=()=>verAtual(z);
+  const bv=document.createElement("button");bv.type="button";bv.className="btn";bv.textContent="Ver";bv.onclick=()=>verAtual(z);f.append(bv);
   const bt=document.createElement("button");bt.type="button";bt.className="btn";bt.textContent="Salvar";bt.onclick=()=>{S.last={o,x,m,cv,av};salvar();bt.disabled=true};f.append(bt);$$("#jg-tira").append(f);$$("#jg-rp").textContent=i+1}
  salvaPR();checaSelos("rolo");renderMis();$$("#jg-live").textContent="Rolo revelado.";say("Rolo revelado")}
 
@@ -292,12 +309,13 @@ function renderMis(){const el=$$("#jg-miss");if(!el)return;
 function iniciaMis(id){const m=miss(id);if(!m||!CENAS.cena(m.c))return;S.mis=id;S.cena=m.c;S.varId=m.v||"";S.mira={x:0,y:0};S.pan=0;S.foco=S.P.focoFixo||cenaObj().alvo.dist;
  modo("livre");const pa=$$("#jg-pauta");pa.hidden=false;pa.innerHTML='<b>'+ES(m.t)+'</b> <button type="button" class="btn" data-a="sair">Sair da missão</button><p>'+ES(m.p)+'</p><ol class="jg-metas">'+m.s.map((cs,i)=>'<li>'+(i+1)+'★ '+cs.map(c=>ES(c.r)).join(" + ")+'</li>').join("")+'</ol><p class="sub">Dica: '+ES(m.d)+(m.e?" Equipamento: "+ES(m.e):"")+'</p>';ui()}
 function renderGal(){const el=$$("#jg-galeria");if(!el)return;
- el.innerHTML=ALB.length?'<p class="sub">'+U.plural(ALB.length,"foto","fotos")+' no rolo (máx. 30). Marque duas para comparar.</p><div class="jg-gal">'+ALB.map((r,i)=>'<figure class="jg-it"><img src="'+r.th+'" alt="Foto '+(i+1)+': '+ES(r.lente)+'"><figcaption><small>'+ES(legenda(null,r)[0])+'<br>'+ES(legenda(null,r)[1])+(r.s!=null?' · '+r.s+'★':'')+'</small></figcaption><label class="ck"><input type="checkbox" data-sel="'+r.id+'"'+(S.sel.includes(r.id)?" checked":"")+'> Comparar</label><div class="tch"><button type="button" class="btn" data-gb="'+r.id+'">Baixar</button><button type="button" class="btn" data-gx="'+r.id+'">Apagar</button></div></figure>').join("")+'</div><div id="jg-cmp2"></div>':'<p class="sub">O rolo está vazio. Tire fotos e use "Salvar no rolo".</p>'}
+ el.innerHTML=ALB.length?'<p class="sub">'+U.plural(ALB.length,"foto","fotos")+' no rolo (máx. 30). Marque duas para comparar.</p><div class="jg-gal">'+ALB.map((r,i)=>'<figure class="jg-it"><img src="'+r.th+'" alt="Foto '+(i+1)+': '+ES(r.lente)+'"><figcaption><small>'+ES(legenda(null,r)[0])+'<br>'+ES(legenda(null,r)[1])+(r.s!=null?' · '+r.s+'★':'')+'</small></figcaption><label class="ck"><input type="checkbox" data-sel="'+r.id+'"'+(S.sel.includes(r.id)?" checked":"")+'> Comparar</label><div class="tch"><button type="button" class="btn" data-gv="'+r.id+'">Ver</button><button type="button" class="btn" data-gb="'+r.id+'">Baixar</button><button type="button" class="btn" data-gx="'+r.id+'">Apagar</button></div></figure>').join("")+'</div><div id="jg-cmp2"></div>':'<p class="sub">O rolo está vazio. Tire fotos e use "Salvar no rolo".</p>'}
 function comparaGal(){const a=S.sel.map(id=>ALB.find(r=>r.id===id)).filter(Boolean),el=$$("#jg-cmp2");if(!el)return;if(a.length<2){el.innerHTML="";return}
  const d=(r)=>legenda(null,r).join("<br>")+"<br>Estrelas: "+(r.s==null?"—":r.s);
  el.innerHTML='<h3 class="jg-h">Lado a lado</h3><div class="jg-cp">'+a.map(r=>'<figure><img src="'+r.th+'" alt="Foto para comparar"><figcaption><small>'+ES(legenda(null,r)[0])+'<br>'+ES(legenda(null,r)[1])+'<br>Foco '+(r.o.foco?U.fD(r.o.foco):"∞")+'</small></figcaption></figure>').join("")+'</div>'}
-async function baixarReg(id){const r=ALB.find(x=>x.id===id);if(!r||!B[r.cam])return;const P=JG.cam.perfil(B[r.cam]);const o=Object.assign({cena:r.cena,sensor:P.sn,semente:semente(),filme:r.o.filme||undefined},r.o,{foco:r.o.foco==null?Infinity:r.o.foco,variante:r.o.variante||undefined,sensor:P.sn});
- const{cv}=fotoCanvas(o,1200);baixa(cv,legenda(null,r),"fotografar-"+r.id+".png")}
+function regO(r){const P=JG.cam.perfil(B[r.cam]);return Object.assign({cena:r.cena,sensor:P.sn,semente:semente(),filme:r.o.filme||undefined},r.o,{foco:r.o.foco==null?Infinity:r.o.foco,variante:r.o.variante||undefined,sensor:P.sn})}
+async function baixarReg(id){const r=ALB.find(x=>x.id===id);if(!r||!B[r.cam])return;const{cv}=fotoCanvas(regO(r),1200);baixa(cv,legenda(null,r),"fotografar-"+r.id+".png")}
+function verReg(id){const r=ALB.find(x=>x.id===id);if(!r||!B[r.cam])return;const{cv}=fotoCanvas(regO(r),1600);ampliar(cv,legenda(null,r))}
 function modo(m){S.modo=m;qa("#jogo [data-modo]").forEach(b=>{const on=b.dataset.modo===m||(m==="livre"&&b.dataset.modo==="livre");b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
  const est=m==="livre"||m==="estudio";$$("#jg-estudio").hidden=!est;$$("#jg-miss").hidden=m!=="missoes";$$("#jg-galeria").hidden=m!=="rolo";
  if(m==="missoes")renderMis();if(m==="rolo")renderGal();if(est){if(!S.mis){const p=$$("#jg-pauta");p.hidden=true}S.dirty=true}}
@@ -314,9 +332,10 @@ function ligar(){
   if(b=t.closest("[data-fp]")){const m=S.m;if(!m)return;foca(b.dataset.fp==="a"?m.alvo.dist:b.dataset.fp==="b"?m.fundo.dist:Infinity);return}
   if(b=t.closest("[data-mis]")){iniciaMis(b.dataset.mis);return}
   if(b=t.closest("[data-gb]")){baixarReg(b.dataset.gb);return}
+  if(b=t.closest("[data-gv]")){verReg(b.dataset.gv);return}
   if(b=t.closest("[data-gx]")){const i=ALB.findIndex(r=>r.id===b.dataset.gx);if(i>=0){ALB.splice(i,1);S.sel=S.sel.filter(x=>x!==b.dataset.gx);salvaAlb();renderGal()}return}
   if(b=t.closest("[data-a]")){const a=b.dataset.a;if(a==="outra"){$$("#jg-rev").hidden=true;$$("#jg-cam").hidden=false;S.prev=S.last;S.dirty=true;$$("#jg-shut").focus()}
-   else if(a==="salvar")salvar();else if(a==="baixar")baixarAtual();
+   else if(a==="salvar")salvar();else if(a==="baixar")baixarAtual();else if(a==="ver")verAtual();
    else if(a==="comp"){const c=$$("#jg-cmp"),p=S.prev,l=S.last;if(!p||!c)return;c.innerHTML='<div class="jg-cp"></div>';const cp=c.firstChild;[p,l].forEach((z,i)=>{const f=document.createElement("figure"),cc=document.createElement("canvas");cc.width=480;cc.height=Math.round(480*z.cv.height/z.cv.width);cc.getContext("2d").drawImage(z.cv,0,0,cc.width,cc.height);f.append(cc);const cap=document.createElement("figcaption");cap.innerHTML="<small>"+(i?"Esta":"Anterior")+": "+ES(U.fN(z.o.f)+" · "+U.fT(z.o.t)+" s · ISO "+z.o.iso+" · "+U.fMm(z.o.focal))+"</small>";f.append(cap);cp.append(f)})}
    else if(a==="sair"){S.mis=null;$$("#jg-pauta").hidden=true;ui()}return}
   if(t.id==="jg-shut"){disparar();return}if(t.id==="jg-tri"){toggleTri();return}

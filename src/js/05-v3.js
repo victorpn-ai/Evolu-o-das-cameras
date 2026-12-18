@@ -19,7 +19,7 @@ window.tab=function(k,np){
  const ch=k!==window.__ct;window.__ct=k;_tab(k);
  qa(".tab").forEach(b=>b.dataset.tab==k?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
  qa("[role=main]").forEach(e=>e.removeAttribute("role"));const m=$(MAIN[k]);if(m)m.setAttribute("role","main");
- document.title=(k=="tree"?"":TT[k]+" · ")+"A Evolução da Câmeras";
+ document.title=(k=="tree"?"":TT[k]+" · ")+"A Evolução das Câmeras";
  if(!np&&ch){try{history.pushState(null,"","#"+enc())}catch(e){}}
 };
 addEventListener("popstate",()=>{if(app.classList.contains("hide"))return;const q=new URLSearchParams(location.hash.slice(1)),t=q.get("t")||"tree";if(TABS[t]&&t!=window.__ct)window.tab(t,true)});
