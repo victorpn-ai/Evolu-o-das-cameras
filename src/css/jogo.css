@@ -73,3 +73,14 @@
 @media(max-width:600px){.jg-dial{grid-template-columns:70px 48px 1fr 48px}.jg-main{gap:12px}.jg-cam{padding:6px;border-width:2px}}
 @media(prefers-reduced-motion:reduce){.jg-stars .on{animation:none}.jg-meter i,.jg-black{transition:none}}
 #jogo [hidden]{display:none!important}
+
+/* foto em tela cheia (ver sem baixar) */
+.jg-zoomable{cursor:zoom-in}
+.jg-tela{width:min(96vw,1400px);max-width:none;max-height:96vh;max-height:96dvh;padding:12px;border:3px solid #b89548;border-radius:14px;background:#14110e;color:#f2ede3;overflow:auto;box-sizing:border-box}
+.jg-tela::backdrop{background:rgba(10,8,6,.82)}
+.jg-tela[open]{display:flex;flex-direction:column;gap:8px}
+.jg-zb{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.jg-zb .btn{min-height:44px}
+.jg-tela img{display:block;width:100%;height:auto;max-height:calc(96dvh - 130px);object-fit:contain;border-radius:6px;background:#000}
+.jg-zc{margin:0;font-size:13px;color:#cfc7b6;overflow-wrap:anywhere}
+.jg-tela .btn:focus-visible{outline:2px solid #f3cc72;outline-offset:2px}

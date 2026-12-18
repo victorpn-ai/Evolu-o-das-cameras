@@ -128,7 +128,7 @@ function showLinkBox(){const d=qs("#wsh-ld");if(d){d.open=true;linkOpen=true}con
 async function copyLink(){if(!WL.items.length)return;const L=linkFor(WL.items);
  if(await copyText(L.url))toast(L.cut?"Link copiado. "+plural(L.cut,"nota ficou","notas ficaram")+" de fora para o link não ficar longo.":"Link da lista copiado");else showLinkBox()}
 async function shareLink(){if(!WL.items.length)return;const L=linkFor(WL.items);
- try{await navigator.share({title:"Minha lista de desejos de câmeras",text:"Minha lista de desejos ("+plural(WL.items.length,"câmera","câmeras")+") em A Evolução da Câmeras",url:L.url})}
+ try{await navigator.share({title:"Minha lista de desejos de câmeras",text:"Minha lista de desejos ("+plural(WL.items.length,"câmera","câmeras")+") em A Evolução das Câmeras",url:L.url})}
  catch(e){if(e&&e.name=="AbortError")return;if(await copyText(L.url))toast("Link da lista copiado");else showLinkBox()}}
 function updateLinkBox(){const i=qs("#wsh-lk");if(!i||SH)return;const L=linkFor(WL.items);i.value=L.url;
  const s=qs("#wsh-ln");if(s)s.textContent=L.url.length+" caracteres"+(L.cut?" · "+plural(L.cut,"nota fora","notas fora")+", para o link não ficar longo":"")}
@@ -154,7 +154,7 @@ async function restore(file){
  }catch(e){toast("Esse arquivo não parece um backup da lista de desejos. Escolha o desejos-camera.json.")}}
 function asText(items){const m=MKB[WL.mk],t=totals(items);
  const L=items.map((x,i)=>{const c=B[x.id],r=pm(c,WL.mk);return(i+1)+". "+qn(c)+" ("+c.y+")"+(x.p?" · prioridade "+PN[x.p].toLowerCase():"")+(r?" · "+m.n+": "+prange(c,WL.mk)+(r.conf=="v"?" (visto)":" (estimado)"):"")+(x.n?" · "+x.n:"")});
- return"Minha lista de desejos · A Evolução da Câmeras\n\n"+L.join("\n")+(t.n?"\n\nTotal estimado ("+m.n+"): "+rangeTxt(t):"")+"\n\nAbrir a lista: "+linkFor(WL.items).url}
+ return"Minha lista de desejos · A Evolução das Câmeras\n\n"+L.join("\n")+(t.n?"\n\nTotal estimado ("+m.n+"): "+rangeTxt(t):"")+"\n\nAbrir a lista: "+linkFor(WL.items).url}
 async function copyAsText(){if(!WL.items.length)return;if(await copyText(asText(sortedList(WL.items))))toast("Lista copiada como texto");else toast("Não consegui copiar. Tente o backup ou o link.")}
 async function saveCsv(){if(!WL.items.length)return;
  const q=s=>{s=String(s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'},m=MKB[WL.mk];

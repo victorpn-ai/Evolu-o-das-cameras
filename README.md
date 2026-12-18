@@ -1,4 +1,4 @@
-# A Evolução da Câmeras
+# A Evolução das Câmeras
 
 Mapa interativo da genealogia de **498 câmeras de 24 marcas**, de 1901 a 2025: árvore por família, lista ordenável, linha do tempo, lentes e adaptadores, preços de usado no Brasil, Japão e EUA, busca da câmera ideal, coleção pessoal, lista de desejos que dá para compartilhar por link e exportação para Excel.
 
