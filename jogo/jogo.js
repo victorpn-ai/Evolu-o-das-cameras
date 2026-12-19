@@ -269,7 +269,7 @@ function solidoGirado(cx, cz, w, d, giro) {
 
 // ---------- caixote plástico com junk dentro ----------
 function caixote(base, w = .5, h = .3, d = .36, cheio = true, lugar = "junk") {
-  peca("caixote", base, 0, h / 2, 0, w, h, d, sorteia(CORES_CAIXOTE));
+  peca("caixote", base, 0, h / 2 + .003, 0, w, h, d, sorteia(CORES_CAIXOTE));
   if (!cheio) return;
   const n = Math.round(w * d * 70);
   for (let i = 0; i < n; i++) {
@@ -303,12 +303,12 @@ function armario(cx, cz, giro, larg, { alt = 1.95, prof = .45, prat = 8, topo = 
   const g = new THREE.Group(); g.position.set(cx, 0, cz); g.rotation.y = giro; cena.add(g);
   const base = mat(cx, 0, cz, giro);
   const zf = prof / 2, zt = -prof / 2;
-  caixa(larg, .1, prof, 0, .05, 0, M.cinza, true, g);                          // rodapé
-  caixa(larg, .03, prof, 0, alt, 0, M.aluminio, true, g);                      // tampo
-  caixa(larg, alt - .1, .02, 0, .05 + (alt - .1) / 2, zt + .01, M.fundoArmario, false, g);
+  caixa(larg - .01, .1, prof - .03, 0, .05, -.015, M.cinza, true, g);           // rodapé (recuado do trilho)
+  caixa(larg + .006, .03, prof + .006, 0, alt, 0, M.aluminio, true, g);         // tampo (um pouco maior que os montantes)
+  caixa(larg - .02, alt - .1, .02, 0, .05 + (alt - .1) / 2, zt + .025, M.fundoArmario, false, g);
   for (const sx of [-1, 1]) {
     caixa(.035, alt, .035, sx * (larg / 2 - .018), alt / 2, zf - .018, M.aluminio, false, g);
-    caixa(.02, alt - .1, prof, sx * (larg / 2 - .01), .05 + (alt - .1) / 2, 0, M.vidro, false, g);
+    caixa(.016, alt - .14, prof - .05, sx * (larg / 2 - .012), .07 + (alt - .14) / 2, -.005, M.vidro, false, g);
     caixa(.012, alt - .2, .012, sx * (larg / 2 - .04), .1 + (alt - .2) / 2, zf - .03, M.ledArmario, false, g); // fita de LED vertical
   }
   // portas de correr de vidro, com o perfil de alumínio no meio
@@ -386,9 +386,19 @@ armario(-.35, -1.6, 0, .9, { alt: 1.85, prof: .35, prat: 7, topo: false }); // p
 // vagas de GLB na altura dos olhos (prateleira 6 de 8), três por vitrine
 function vagasDe(a, lugar, prat = 5) {
   const fila = a.ids[prat]; if (!fila) return;
-  [1, Math.floor(fila.length / 2), fila.length - 2].forEach(i => { const it = fila[i]; if (it) vaga(lugar, a.mundo(it.x, it.y), a.giro, [it.id]); });
+  // quatro vagas espalhadas; cada uma tira o item do lugar e o vizinho, para caber uma câmera de verdade
+  const n = fila.length;
+  [1, Math.round(n * .32), Math.round(n * .6), n - 3].forEach(i => {
+    const it = fila[i], viz = fila[i + 1], ant = fila[i - 1]; if (!it || !viz) return;
+    vaga(lugar, a.mundo((it.x + viz.x) / 2, it.y), a.giro, [it.id, viz.id, ...(n > 12 && ant ? [ant.id] : [])]);
+  });
 }
-vagasDe(ILHA_D, "vitrine-1"); vagasDe(A_DIR, "vitrine-2"); vagasDe(A_ESQ1, "vitrine-3");
+vagasDe(ILHA_D, "vitrine-1", 6);
+{ // plaquinha de destaque no vidro, acima da prateleira das câmeras de verdade
+  const y = .11 + 6 * (1.85 - .2) / 8 + .2;
+  const pl = quadro(placa(["店長おすすめ", ["DESTAQUES DO DONO", .45]], { w: 512, h: 128, fundo: "#c3261c" }), .42, .1, 0, 0, 0, Math.PI / 2);
+  pl.position.set(-.125 + .225 + .006, y, -3.3);
+} vagasDe(A_DIR, "vitrine-2"); vagasDe(A_ESQ1, "vitrine-3");
 
 // Placas grandes: faixa amarela de liquidação e a placa oval da loja, como nas fotos.
 quadro(placa(["Kamera Mori SALE", ["中古カメラ · レンズ · 特価", .4, .02]], { w: 1024, h: 200, fundo: "#f5d21a", cor: "#111", faixas: [[.8, .06, "#2a5fb0"], [.9, .05, "#2a5fb0"]] }), 2.3, .4, XE + .46, ALT - .2, -2.2, Math.PI / 2);
@@ -413,7 +423,7 @@ quadro(placa(["ジャンク", ["現状品 · ¥1,000", .5]], { w: 256, h: 160, f
     while (y < ALT - .45) {
       const h = rnd(.22, .4), transp = Math.random() < .35 && y < 1;
       const b = mat(x0 + .22 + rnd(-.03, .03), y, z - .2, rnd(-.05, .05));
-      if (transp) { peca("caixote", b, 0, h / 2, 0, .44, h, .42, C(0xdfe8ee)); for (let i = 0; i < 4; i++) peca("saco", b, rnd(-.15, .15), h * .5, rnd(-.12, .12), .06, .04, .06, C(0xffffff)); }
+      if (transp) { peca("caixote", b, 0, h / 2 + .003, 0, .44, h, .42, C(0xdfe8ee)); for (let i = 0; i < 4; i++) peca("saco", b, rnd(-.15, .15), h * .5, rnd(-.12, .12), .06, .04, .06, C(0xffffff)); }
       else peca("papelao", b, 0, h / 2, 0, rnd(.38, .46), h, rnd(.34, .42), C(0xffffff));
       y += h + .005;
     }
@@ -437,7 +447,7 @@ quadro(placa(["ジャンク", ["現状品 · ¥1,000", .5]], { w: 256, h: 160, f
   for (let x = x0 + .1; x < XD - .1; x += .12) lenteSolta(mat(x, .61, zc, rnd(-.3, .3)));
   caixa(.45, .004, .32, 1.35, .982, zc + .04, M.tapeteVerde, false);
   caixa(.3, .13, .26, 2.05, 1.045, zc - .05, M.fundoArmario);
-  for (let i = 0; i < 7; i++) { const p = quadro(papel("aviso"), .16, .21, rnd(1.1, 2.2), .983 + i * .0005, zc + rnd(-.12, .12)); p.rotation.set(-Math.PI / 2, 0, rnd(6.28)); }
+  for (let i = 0; i < 7; i++) { const p = quadro(papel("aviso"), .16, .21, rnd(1.1, 2.2), .988 + i * .0015, zc + rnd(-.12, .12)); p.rotation.set(-Math.PI / 2, 0, rnd(6.28)); }
   for (let i = 0; i < 4; i++) vaga("balcao", new THREE.Vector3(1.15 + i * .15, .98, zc + .14), Math.PI + rnd(-.3, .3));
   solido(x0, XD, -FUNDO, z0);
   // parede atrás do balcão: calendário, fotos, avisos e prateleira com tralha
@@ -500,8 +510,53 @@ function etiqueta(nome, preco) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(.07, .026), new THREE.MeshStandardMaterial({ map: tex, roughness: .9 }));
   m.rotation.x = -Math.PI / 2 + .35; return m;
 }
+// Câmeras de verdade que dá para pegar na mão.
+const pegaveis = [];
+
+// Textura simplificada: o Meshy "pinta" brilhos e reflexos da foto na cor do modelo, e isso não combina
+// com a luz da loja. Aqui a cor é amaciada (brilhos achatados, sem mapa de relevo) e o material passa a
+// reagir às lâmpadas e ao ambiente. A tecla T alterna entre a textura original e a simplificada.
+let texturaSimples = true;
+function corSimplificada(mapa) {
+  const img = mapa.image, lado = 1024;
+  const c = document.createElement("canvas"); c.width = c.height = lado;
+  const g = c.getContext("2d");
+  g.filter = "blur(1.2px)"; g.drawImage(img, 0, 0, lado, lado); g.filter = "none";
+  const d = g.getImageData(0, 0, lado, lado), px = d.data;
+  for (let i = 0; i < px.length; i += 4) {
+    const r = px[i] / 255, gg = px[i + 1] / 255, b = px[i + 2] / 255;
+    const max = Math.max(r, gg, b), min = Math.min(r, gg, b), sat = max ? (max - min) / max : 0;
+    // brilho branco "pintado" (reflexo) vira cinza; cores de verdade (logos, vermelho do 40D) quase não mudam
+    let k = 1;
+    if (max > .5 && sat < .35) k = (.5 + (max - .5) * .45) / max;
+    px[i] = r * k * 255; px[i + 1] = gg * k * 255; px[i + 2] = b * k * 255;
+  }
+  g.putImageData(d, 0, 0);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.flipY = mapa.flipY; t.wrapS = mapa.wrapS; t.wrapT = mapa.wrapT;
+  t.channel = mapa.channel; t.anisotropy = 8;
+  return t;
+}
+function prepararMateriais(obj) {
+  obj.traverse(o => {
+    if (!o.isMesh || !o.material) return;
+    const orig = o.material;
+    const simples = new THREE.MeshStandardMaterial({
+      map: orig.map ? corSimplificada(orig.map) : null, color: orig.color?.clone() ?? new THREE.Color(0xffffff),
+      roughness: .5, metalness: .25, envMapIntensity: 1.2,
+    });
+    o.userData.materiais = { orig, simples };
+    o.material = texturaSimples ? simples : orig;
+  });
+}
+function trocarTexturas() {
+  texturaSimples = !texturaSimples;
+  for (const p of pegaveis) p.traverse(o => { if (o.userData.materiais) o.material = texturaSimples ? o.userData.materiais.simples : o.userData.materiais.orig; });
+  avisar(texturaSimples ? "Textura simplificada (T para trocar)" : "Textura original do Meshy (T para trocar)");
+}
 // Ajusta o modelo para o tamanho pedido, apoia no chão da vaga e coloca na cena.
-function colocarModelo(obj, { lugar = "balcao", tamanho = .14, giro = 0, nome, preco } = {}) {
+// Estrutura: pivo (fica na vaga, origem embaixo) > miolo (centro do modelo, é o que gira na mão) > obj.
+function colocarModelo(obj, { lugar = "balcao", tamanho = .14, giro = 0, nome, preco, ficha } = {}) {
   const lista = VAGAS[lugar] || VAGAS.balcao;
   const v = lista.find(v => v.livre) || lista[0];
   if (!v) return;
@@ -511,15 +566,18 @@ function colocarModelo(obj, { lugar = "balcao", tamanho = .14, giro = 0, nome, p
   const esc = tamanho / Math.max(dim.x, dim.y, dim.z, 1e-6);
   obj.scale.multiplyScalar(esc);
   caixaB.setFromObject(obj);
-  const centro = caixaB.getCenter(new THREE.Vector3());
-  const pivo = new THREE.Group();
-  obj.position.sub(new THREE.Vector3(centro.x, caixaB.min.y, centro.z));
-  pivo.add(obj);
+  const centro = caixaB.getCenter(new THREE.Vector3()), alt = caixaB.max.y - caixaB.min.y;
+  obj.position.sub(centro);
+  const miolo = new THREE.Group(); miolo.position.y = alt / 2; miolo.add(obj);
+  miolo.rotation.y = THREE.MathUtils.degToRad(giro);
+  const pivo = new THREE.Group(); pivo.add(miolo);
   pivo.position.set(v.x, v.y + .002, v.z);
-  pivo.rotation.y = v.giro + THREE.MathUtils.degToRad(giro);
+  pivo.rotation.y = v.giro;
   obj.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } });
-  if (nome || preco) { const e = etiqueta(nome, preco); e.position.set(0, .001, tamanho * .55); pivo.add(e); }
-  cena.add(pivo);
+  try { prepararMateriais(obj); } catch (e) { console.warn("textura simplificada falhou", e); }
+  if (nome || preco) { const e = etiqueta(nome, preco); e.position.set(0, .001, tamanho * .55).applyEuler(pivo.rotation).add(pivo.position); e.rotation.y = pivo.rotation.y; e.rotation.order = "YXZ"; cena.add(e); }
+  pivo.userData = { nome, preco, ficha, tamanho, alt, miolo, giroBase: miolo.quaternion.clone() };
+  cena.add(pivo); pegaveis.push(pivo);
   return pivo;
 }
 for (const item of MODELOS) {
@@ -538,35 +596,127 @@ addEventListener("drop", e => {
   }, err => avisar("Esse arquivo não abriu: " + (err?.message || "formato inválido"), 6000)));
 });
 
+// ---------- fichas: os mesmos dados do site (dados/cameras.json) ----------
+const FICHAS = {};
+(async () => {
+  for (const url of ["../dados/cameras.json", "dados/cameras.json"]) {
+    try { const r = await fetch(url); if (!r.ok) continue; const d = await r.json(); for (const c of d.cameras || []) FICHAS[c.id] = c; return; } catch { }
+  }
+})();
+const painel = document.getElementById("ficha"), dica = document.getElementById("dica");
+function linha(rotulo, valor) {
+  if (!valor || valor === "—") return;
+  const dt = document.createElement("dt"); dt.textContent = rotulo;
+  const dd = document.createElement("dd"); dd.textContent = valor;
+  painel.querySelector("dl").append(dt, dd);
+}
+function mostrarFicha(u) {
+  const c = FICHAS[u.ficha] || {};
+  painel.querySelector("h2").textContent = c.n ? `${c.b || ""} ${c.n}`.trim() : (u.nome || "Câmera");
+  painel.querySelector(".preco").textContent = u.preco ? `Preço na loja: ${u.preco}` : "";
+  painel.querySelector("dl").replaceChildren();
+  linha("Ano", c.y && String(c.y)); linha("Tipo", c.t); linha("Montagem / lente", c.m); linha("Filme / sensor", c.s);
+  linha("Velocidade", c.f); linha("Outros nomes", c.o); linha("Usada hoje (estimativa)", c.usd && `US$ ${c.usd}`);
+  painel.querySelector("p").textContent = c.d || (u.ficha ? "Ficha ainda carregando…" : "Sem ficha no site para este modelo.");
+  const a = painel.querySelector("a"); a.hidden = !c.id; if (c.id) a.href = `../#c=${encodeURIComponent(c.id)}`;
+  painel.classList.add("ver");
+  painel.querySelector(".atalho").hidden = !c.id;
+}
+
+// ---------- pegar e girar ----------
+cena.add(camera);
+const luzMao = new THREE.PointLight(0xffffff, 0, 1.5, 2); luzMao.position.set(.25, .2, .1); camera.add(luzMao);
+const mirar = new THREE.Raycaster(); mirar.far = 1.8;
+const CENTRO = new THREE.Vector2(0, 0);
+let mirando = null, segurando = null, distMao = .35;
+function atualizarMira() {
+  mirando = null;
+  if (!segurando && pegaveis.length) {
+    mirar.setFromCamera(CENTRO, camera);
+    const hit = mirar.intersectObjects(pegaveis, true)[0];
+    if (hit) { let o = hit.object; while (o && !pegaveis.includes(o)) o = o.parent; mirando = o; }
+  }
+  mira.classList.toggle("alvo", !!mirando);
+  if (segurando) dica.textContent = "Arraste para girar · roda aproxima · F abre no site · clique ou E devolve";
+  else if (mirando) dica.textContent = `Clique ou E para pegar · ${mirando.userData.nome || "câmera"}`;
+  dica.classList.toggle("ver", !!(segurando || mirando));
+}
+function pegar(p) {
+  const u = p.userData;
+  segurando = { p, pos: p.position.clone(), quat: p.quaternion.clone() };
+  camera.add(p);
+  distMao = u.tamanho * 2;
+  p.position.set(0, -u.alt / 2, -distMao); p.quaternion.identity();
+  u.miolo.quaternion.copy(u.giroBase).premultiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(.3, -.5, 0)));
+  controles.enabled = false; luzMao.intensity = 1.6;
+  mostrarFicha(u);
+}
+function devolver() {
+  if (!segurando) return;
+  const { p, pos, quat } = segurando;
+  cena.add(p); p.position.copy(pos); p.quaternion.copy(quat);
+  p.userData.miolo.quaternion.copy(p.userData.giroBase);
+  segurando = null; controles.enabled = true; luzMao.intensity = 0;
+  painel.classList.remove("ver");
+}
+function abrirNoSite() {
+  const id = (segurando?.p || ultimaFicha)?.userData?.ficha; if (!id) return;
+  const url = new URL(`../#c=${encodeURIComponent(id)}`, location.href).href;
+  if (!window.open(url, "_blank", "noopener")) avisar("O navegador bloqueou a nova aba. Aperte Esc e clique em \"Ver no site\".", 5000);
+}
+let ultimaFicha = null;
+function acao() { if (segurando) devolver(); else if (mirando) pegar(mirando); }
+const _qa = new THREE.Quaternion(), EIXO_Y = new THREE.Vector3(0, 1, 0), EIXO_X = new THREE.Vector3(1, 0, 0);
+function girarNaMao(dx, dy) {
+  const m = segurando.p.userData.miolo;
+  m.quaternion.premultiply(_qa.setFromAxisAngle(EIXO_Y, dx * .008)).premultiply(_qa.setFromAxisAngle(EIXO_X, dy * .008));
+}
+addEventListener("wheel", e => {
+  if (!segurando) return;
+  const t = segurando.p.userData.tamanho;
+  distMao = Math.max(t * 1.4, Math.min(t * 4.5, distMao + e.deltaY * .0004));
+  segurando.p.position.z = -distMao;
+}, { passive: true });
+
 // ---------- andar em primeira pessoa ----------
+let arrasto = false, arrastando = false, moveu = 0;
 const controles = new PointerLockControls(camera, document.body);
 const entrada = document.getElementById("entrada"), mira = document.getElementById("mira");
 // Se o navegador recusar travar o mouse (por exemplo dentro de uma prévia), o jogo passa a olhar arrastando o mouse.
 function modoArrasto() {
   if (arrasto) return;
   arrasto = true; entrada.style.display = "none"; mira.style.display = "block";
-  avisar("Segure o botão do mouse e arraste para olhar. WASD para andar.", 6000);
+  avisar("Segure o botão do mouse e arraste para olhar. WASD para andar. Clique numa câmera para pegar.", 6000);
 }
 entrada.addEventListener("click", () => {
-  try { const p = renderer.domElement.ownerDocument.body.requestPointerLock?.(); p?.catch?.(modoArrasto); if (!document.body.requestPointerLock) modoArrasto(); }
+  try { const p = document.body.requestPointerLock?.(); p?.catch?.(modoArrasto); if (!document.body.requestPointerLock) modoArrasto(); }
   catch { modoArrasto(); }
 });
 document.addEventListener("pointerlockerror", modoArrasto);
-controles.addEventListener("lock", () => { arrasto = false; entrada.style.display = "none"; mira.style.display = "block"; });
-controles.addEventListener("unlock", () => { if (!arrasto) { entrada.style.display = "flex"; mira.style.display = "none"; } });
+controles.addEventListener("lock", () => { arrasto = false; if (!segurando) painel.classList.remove("ver"); entrada.style.display = "none"; mira.style.display = "block"; });
+controles.addEventListener("unlock", () => { const u = segurando?.p.userData; devolver(); if (u) { ultimaFicha = { userData: u }; mostrarFicha(u); } if (!arrasto) { entrada.style.display = "flex"; mira.style.display = "none"; dica.classList.remove("ver"); } });
 const olhar = new THREE.Euler(0, 0, 0, "YXZ");
-renderer.domElement.addEventListener("pointerdown", () => { if (arrasto) arrastando = true; });
+renderer.domElement.addEventListener("pointerdown", () => { moveu = 0; if (arrasto) arrastando = true; });
+// clique: com o mouse travado, pega ou devolve; no modo arrastar, só conta se o mouse quase não andou
+renderer.domElement.addEventListener("pointerup", () => { if ((controles.isLocked || (arrasto && moveu < 6))) acao(); });
 addEventListener("pointerup", () => { arrastando = false; });
 addEventListener("pointermove", (e) => {
+  if (segurando && (controles.isLocked || arrastando)) { girarNaMao(e.movementX, e.movementY); moveu += Math.abs(e.movementX) + Math.abs(e.movementY); return; }
   if (!arrasto || !arrastando) return;
+  moveu += Math.abs(e.movementX) + Math.abs(e.movementY);
   olhar.setFromQuaternion(camera.quaternion);
   olhar.y -= e.movementX * .004; olhar.x = Math.max(-1.4, Math.min(1.4, olhar.x - e.movementY * .004));
   camera.quaternion.setFromEuler(olhar);
 });
 
-let arrasto = false, arrastando = false;
 const teclas = {};
-addEventListener("keydown", e => { teclas[e.code] = true; });
+addEventListener("keydown", e => {
+  teclas[e.code] = true;
+  if (e.repeat) return;
+  if (e.code === "KeyE" && (controles.isLocked || arrasto)) acao();
+  if (e.code === "KeyF" && segurando) abrirNoSite();
+  if (e.code === "KeyT") trocarTexturas();
+});
 addEventListener("keyup", e => { teclas[e.code] = false; });
 addEventListener("blur", () => { for (const k in teclas) teclas[k] = false; });
 
@@ -579,7 +729,7 @@ const frente = new THREE.Vector3(), lado = new THREE.Vector3();
 let passo = 0, antes = performance.now();
 function frame() {
   const agora = performance.now(), dt = Math.min((agora - antes) / 1000, .05); antes = agora;
-  if (controles.isLocked || arrasto) {
+  if ((controles.isLocked || arrasto) && !segurando) {
     camera.getWorldDirection(frente); frente.y = 0; frente.normalize();
     lado.crossVectors(frente, camera.up);
     const f = (teclas.KeyW || teclas.ArrowUp ? 1 : 0) - (teclas.KeyS || teclas.ArrowDown ? 1 : 0);
@@ -594,10 +744,11 @@ function frame() {
     }
     camera.position.y = OLHO + Math.sin(passo) * .01;
   }
+  if (controles.isLocked || arrasto) atualizarMira();
   renderer.render(cena, camera);
 }
 renderer.setAnimationLoop(frame);
 addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
-// Para testes: window.loja expõe a cena e a função de colocar modelos.
-window.loja = { cena, camera, renderer, colocarModelo, VAGAS };
+// Para testes: window.loja expõe a cena e as funções principais.
+window.loja = { cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS };

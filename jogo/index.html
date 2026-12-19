@@ -17,6 +17,20 @@
   #entrada kbd { display: inline-block; min-width: 18px; padding: 1px 6px; border: 1px solid #6b6153; border-bottom-width: 2px; border-radius: 4px; background: #2a251f; font: 13px ui-monospace, monospace; color: #f3ece0; }
   #entrada .botao { display: inline-block; margin-top: 16px; padding: 10px 22px; border-radius: 999px; background: #e9b44c; color: #1b1610; font-weight: 600; }
   #entrada .dica { margin-top: 18px; font-size: 13px; color: #9d9283; }
+  #mira.alvo { width: 14px; height: 14px; margin: -7px 0 0 -7px; background: transparent; border: 2px solid #f5d21a; }
+  #dica { position: fixed; left: 50%; bottom: 64px; transform: translateX(-50%); padding: 5px 12px; border-radius: 6px; background: rgba(0,0,0,.55); font-size: 14px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
+  #dica.ver { opacity: 1; }
+  #ficha { position: fixed; right: 20px; top: 50%; transform: translate(16px, -50%); width: min(340px, 40vw); max-height: 86vh; overflow: auto; padding: 20px 22px; border-radius: 12px; background: rgba(18,16,14,.9); border: 1px solid rgba(255,220,160,.22); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+  #ficha.ver { opacity: 1; transform: translate(0, -50%); pointer-events: auto; }
+  #ficha h2 { margin: 0 0 4px; font-size: 24px; line-height: 1.1; }
+  #ficha .preco { margin: 0 0 12px; color: #f5d21a; font-weight: 600; }
+  #ficha dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 12px; font-size: 14px; }
+  #ficha dt { color: #9d9283; }
+  #ficha dd { margin: 0; }
+  #ficha p { margin: 0 0 12px; line-height: 1.45; color: #d8cfc0; font-size: 14px; }
+  #ficha a { color: #e9b44c; font-size: 14px; }
+  #ficha .atalho { margin-top: 8px; font-size: 12px; color: #9d9283; }
+  #ficha kbd { padding: 0 5px; border: 1px solid #6b6153; border-radius: 3px; font: 11px ui-monospace, monospace; }
   #aviso { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 8px 16px; border-radius: 8px; background: rgba(0,0,0,.6); font-size: 14px; opacity: 0; transition: opacity .3s; pointer-events: none; }
   #aviso.ver { opacity: 1; }
   #voltar { position: fixed; top: 12px; left: 12px; color: #9d9283; font-size: 13px; text-decoration: none; }
@@ -33,11 +47,13 @@
     <h1>Kamera Mori</h1>
     <div class="jp">カメラ森 · 中古カメラ</div>
     <p>Uma loja apertada de câmeras usadas. Explore as vitrines e as caixas de junk.</p>
-    <p><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> andar · mouse olhar · <kbd>Shift</kbd> correr · <kbd>Esc</kbd> pausar</p>
+    <p><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> andar · mouse olhar · <kbd>Shift</kbd> correr · <kbd>E</kbd> ou clique pega a câmera · <kbd>T</kbd> troca a textura · <kbd>Esc</kbd> pausar</p>
     <div class="botao">Clique para entrar</div>
     <div class="dica">Tem um modelo .glb? Arraste o arquivo para esta janela e ele aparece em cima do balcão.</div>
   </div>
 </div>
+<div id="dica"></div>
+<aside id="ficha"><h2></h2><div class="preco"></div><dl></dl><p></p><a href="../" target="_blank" rel="noopener">Ver no site →</a><div class="atalho">Aperte <kbd>F</kbd> para abrir no site, ou <kbd>Esc</kbd> e clique no link.</div></aside>
 <div id="aviso"></div>
 <a id="voltar" href="../">← voltar ao site</a>
 <script type="module" src="./jogo.js"></script>
