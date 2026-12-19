@@ -8,10 +8,10 @@ algum item ou foi feito com uma foto só) ou **reprovado** (não vai para o jogo
 
 | Câmera | Arquivo | Fotos usadas | Modo no Meshy | Tarefa no Meshy | Créditos | Tamanho | Situação |
 |---|---|---|---|---|---|---|---|
-| Canon A-1 | `a1.glb` | frente: Canon Camera Museum ([página](https://global.canon/en/c-museum/product/film100.html)) | imagem para 3D, 1 foto | 01a28f18-7322-7799-bf15-9541dada4deb | 30 | 6,4 MB | provisório |
-| Canon EOS 3000N | `eos3000n.glb` | frente: Canon Camera Museum ([página](https://global.canon/en/c-museum/product/film230.html), versão DATE) | imagem para 3D, 1 foto | 01a28f18-79a4-7428-b78b-4829df2c39a6 | 30 | 5,1 MB | provisório |
-| Canon EOS 40D | `eos40d.glb` | frente: Canon Camera Museum ([página](https://global.canon/en/c-museum/product/dslr795.html)) | imagem para 3D, 1 foto | 01a28f18-8182-770e-8786-afb9a21b8f74 | 30 | 5,9 MB | provisório |
-| Canon Sure Shot 80 Tele | `sureshot80.glb` | frente: Canon Camera Museum ([página](https://global.canon/en/c-museum/product/film184.html), versão japonesa Autoboy BF80) | imagem para 3D, 1 foto | 01a28f18-8890-755c-8e3d-748412db6071 | 30 | 2,5 MB | provisório |
+| Canon A-1 | `a1.glb` | frente, trás e cima da mesma unidade: [Kamerastore](https://kamerastore.com/en-gb/products/canon-a-1-canon-fd-t162523) | multi-imagem, 3 fotos | 01a28f2e-aad9-76da-861b-e4b091814789 | 30 | 6,6 MB | aprovado |
+| Canon EOS 3000N | `eos3000n.glb` | frente: Canon Camera Museum ([página](https://global.canon/en/c-museum/product/film230.html), versão DATE) | imagem para 3D, 1 foto | 01a28f18-79a4-7428-b78b-4829df2c39a6 | 30 | 5,1 MB | provisório (aguardando fotos do Victor) |
+| Canon EOS 40D | `eos40d.glb` | frente, trás e cima, corpo sem alça: [Kamerastore](https://kamerastore.com/en-gb/products/canon-eos-40d-canon-ef-s-t163415) | multi-imagem, 3 fotos | 01a28f4a-ad0f-744c-9c08-c253fa64c4e4 | 30 | 6,8 MB | aprovado (só corpo, com tampa) |
+| Canon Sure Shot 80 Tele | `sureshot80.glb` | frente e trás: [Retrospekt](https://retrospekt.com) (RC-VR-1051) | multi-imagem, 2 fotos | 01a28f48-120c-737f-b1a5-8eb50fb034f0 | 30 | 2,9 MB | aprovado |
 
 ## Avaliação da primeira leva (19/12/2026)
 
@@ -23,3 +23,14 @@ Feita com uma foto de frente só, então o Meshy teve que inventar a traseira e 
 - **Sure Shot 80 Tele:** a foto é da versão japonesa (Autoboy BF80), com o nome diferente na frente.
 
 Próximo passo: refazer as quatro no modo multi-imagem com fotos de frente, trás e lado da mesma unidade.
+
+## Segunda leva (19/12/2026), multi-imagem
+
+- **A-1 e Sure Shot 80 Tele:** prisma e formato corretos, marcações legíveis. Entraram no jogo.
+- **EOS 40D:** a primeira tentativa (unidade com alça, tarefa 01a28f2e-c8cd-70bd-969c-a5365b639e92) saiu
+  deformada porque o Meshy modelou a alça. Refeita com outra unidade sem alça: ficou boa.
+- **EOS 3000N:** a tentativa multi-imagem (tarefa 01a28f2e-bc51-7131-a70e-b15741f54c3e) também modelou a alça
+  e foi **reprovada**. Todas as fotos achadas na internet têm alça; o Victor vai fotografar a dele.
+- **Lição:** foto com alça, lente com tampa solta ou mão segurando estraga o modelo. Use corpo sem alça.
+
+Total gasto até aqui: 270 créditos (4 de foto única + 5 multi-imagem).

@@ -10,7 +10,8 @@ marcados como **obrigatório**.
       junte também uma de **lado** e uma de **cima** (o Meshy aceita até 4 fotos no modo multi-imagem).
 - [ ] Todas as fotos são da **mesma unidade**, com a **mesma lente**, e com a mesma luz.
 - [ ] Fundo liso e claro (papel branco ou cinza), sem outros objetos no quadro.
-- [ ] A câmera inteira aparece, sem cortar a lente, a alça ou o topo.
+- [ ] A câmera inteira aparece, sem cortar a lente ou o topo.
+- [ ] **Sem alça** (o Meshy modela a alça junto e deforma o corpo), sem mão segurando e sem objetos em volta.
 - [ ] Foto reta, na altura do meio da câmera (nem de cima nem de baixo), de longe e com zoom, para não
       deformar a perspectiva.
 - [ ] Luz difusa (perto de uma janela, sem sol direto e sem flash), para não "pintar" reflexos no modelo.

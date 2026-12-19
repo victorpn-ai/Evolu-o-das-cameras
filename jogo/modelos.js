@@ -8,8 +8,8 @@
 //   nome e preco: texto da etiqueta
 //   ficha:   id da câmera em dados/cameras.json (a ficha que aparece quando você pega a câmera)
 //
-// Os quatro modelos abaixo foram gerados no Meshy (imagem para 3D) a partir das fotos de produto do
-// Canon Camera Museum, e depois reduzidos com gltf-transform (malha simplificada, texturas WebP 2048).
+// Os modelos foram gerados no Meshy a partir de fotos de frente e de trás (veja modelos/CATALOGO.md)
+// e depois reduzidos com gltf-transform (malha simplificada, texturas WebP 2048).
 
 export const MODELOS = [
   { arquivo: "modelos/a1.glb", lugar: "vitrine-1", tamanho: 0.15, nome: "Canon A-1", preco: "¥22,000", ficha: "a1" },
