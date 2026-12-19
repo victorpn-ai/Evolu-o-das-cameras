@@ -9,7 +9,7 @@ algum item ou foi feito com uma foto só) ou **reprovado** (não vai para o jogo
 | Câmera | Arquivo | Fotos usadas | Modo no Meshy | Tarefa no Meshy | Créditos | Tamanho | Situação |
 |---|---|---|---|---|---|---|---|
 | Canon A-1 | `a1.glb` | frente, trás e cima da mesma unidade: [Kamerastore](https://kamerastore.com/en-gb/products/canon-a-1-canon-fd-t162523) | multi-imagem, 3 fotos | 01a28f2e-aad9-76da-861b-e4b091814789 | 30 | 6,6 MB | aprovado |
-| Canon EOS 3000N | `eos3000n.glb` | frente: Canon Camera Museum ([página](https://global.canon/en/c-museum/product/film230.html), versão DATE) | imagem para 3D, 1 foto | 01a28f18-79a4-7428-b78b-4829df2c39a6 | 30 | 5,1 MB | provisório (aguardando fotos do Victor) |
+| Canon EOS 3000N | `eos3000n.glb` | frente, trás e cima, corpo sem alça: fotos da câmera do Victor (19/12) | multi-imagem, 3 fotos | 01a28f52-3c3f-75a0-9fcf-91b3e14b5864 | 30 | 3,4 MB | aprovado (só corpo, com tampa) |
 | Canon EOS 40D | `eos40d.glb` | frente, trás e cima, corpo sem alça: [Kamerastore](https://kamerastore.com/en-gb/products/canon-eos-40d-canon-ef-s-t163415) | multi-imagem, 3 fotos | 01a28f4a-ad0f-744c-9c08-c253fa64c4e4 | 30 | 6,8 MB | aprovado (só corpo, com tampa) |
 | Canon Sure Shot 80 Tele | `sureshot80.glb` | frente e trás: [Retrospekt](https://retrospekt.com) (RC-VR-1051) | multi-imagem, 2 fotos | 01a28f48-120c-737f-b1a5-8eb50fb034f0 | 30 | 2,9 MB | aprovado |
 
@@ -30,7 +30,8 @@ Próximo passo: refazer as quatro no modo multi-imagem com fotos de frente, trá
 - **EOS 40D:** a primeira tentativa (unidade com alça, tarefa 01a28f2e-c8cd-70bd-969c-a5365b639e92) saiu
   deformada porque o Meshy modelou a alça. Refeita com outra unidade sem alça: ficou boa.
 - **EOS 3000N:** a tentativa multi-imagem (tarefa 01a28f2e-bc51-7131-a70e-b15741f54c3e) também modelou a alça
-  e foi **reprovada**. Todas as fotos achadas na internet têm alça; o Victor vai fotografar a dele.
+  e foi **reprovada**. Todas as fotos achadas na internet têm alça. Refeita com fotos que o Victor tirou da
+  câmera dele (fundo branco, sem alça): ficou boa.
 - **Lição:** foto com alça, lente com tampa solta ou mão segurando estraga o modelo. Use corpo sem alça.
 
-Total gasto até aqui: 270 créditos (4 de foto única + 5 multi-imagem).
+Total gasto até aqui: 300 créditos (4 de foto única + 6 multi-imagem). Saldo: 345.
