@@ -17,6 +17,12 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 2. Em `modelos.js`, adicione uma linha como os exemplos. Lugares: `balcao` (canto do fundo à direita), `vitrine-1` (ilha, lado direito), `vitrine-2` (parede direita), `vitrine-3` (parede esquerda), `junk` (caixotes).
 3. O jogo ajusta o tamanho e apoia o modelo no lugar; a câmera provisória que estava ali some.
 
+Quando você mira numa câmera de verdade aparece a dica; clique ou aperte E para pegar. Arrastar o mouse gira, a roda aproxima, clique ou E devolve. A ficha vem de `dados/cameras.json` (o mesmo arquivo do site), pelo id em `ficha`.
+
+Os modelos atuais vieram do Meshy (imagem para 3D, ~30 créditos cada) e foram reduzidos com
+`npx @gltf-transform/cli optimize entrada.glb saida.glb --simplify-ratio 0.07 --simplify-error 0.0004 --texture-compress webp --texture-size 2048 --compress quantize --instance false --flatten false`
+(de ~100 MB para ~5 MB cada).
+
 Para só testar um arquivo, arraste o .glb para a janela do jogo: ele aparece em cima do balcão (não fica salvo).
 Prefira modelos com até uns 5 MB cada.
 
