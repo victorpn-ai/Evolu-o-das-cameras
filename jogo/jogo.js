@@ -5,6 +5,7 @@
 import * as THREE from "three";
 import { PointerLockControls } from "./vendor/addons/controls/PointerLockControls.js";
 import { GLTFLoader } from "./vendor/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "./vendor/addons/libs/meshopt_decoder.module.js";
 import { RoomEnvironment } from "./vendor/addons/environments/RoomEnvironment.js";
 import { MODELOS } from "./modelos.js";
 import { criarEstoque } from "./estoque.js";
@@ -568,7 +569,7 @@ quadro(placa(["ジャンク", ["現状品 · ¥1,000", .5]], { w: 256, h: 160, f
 montarInstancias();
 
 // ---------- carregar modelos GLB ----------
-const loader = new GLTFLoader();
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder); // os .glb vêm compactados com meshopt
 const aviso = document.getElementById("aviso");
 function avisar(txt, ms = 3500) { aviso.textContent = txt; aviso.classList.add("ver"); clearTimeout(avisar.t); avisar.t = setTimeout(() => aviso.classList.remove("ver"), ms); }
 

@@ -61,12 +61,17 @@ F abre a lente na aba Lentes do site.
 
 Quando você mira numa câmera ou lente aparece a dica; clique ou aperte E para pegar. Arrastar o mouse gira, I inspeciona, a roda aproxima, F abre a câmera no site, clique ou E devolve. Esc com a câmera na mão deixa a ficha aberta para clicar no link. T alterna entre a textura original do Meshy e a simplificada. A ficha vem de `dados/cameras.json` (o mesmo arquivo do site), pelo id em `ficha`.
 
-Veja o [checklist de qualidade](CHECKLIST-MESHY.md) e o [catálogo de modelos](modelos/CATALOGO.md). Os modelos atuais vieram do Meshy (imagem para 3D, ~30 créditos cada) e foram reduzidos com
-`npx @gltf-transform/cli optimize entrada.glb saida.glb --simplify-ratio 0.07 --simplify-error 0.0004 --texture-compress webp --texture-size 2048 --compress quantize --instance false --flatten false`
-(de ~100 MB para ~5 MB cada).
+Veja o [checklist de qualidade](CHECKLIST-MESHY.md) e o [catálogo de modelos](modelos/CATALOGO.md). Os modelos atuais vieram do Meshy (imagem para 3D, ~30 créditos cada) e foram compactados **sem perder geometria** com
+`npx @gltf-transform/cli optimize entrada.glb saida.glb --simplify false --compress meshopt --texture-compress webp --texture-size 4096 --instance false --flatten false`
+(de 50–120 MB para 8–20 MB cada). **Não use `--simplify`**: em 19/12 vimos que reduzir a malha (sobrava 7%)
+era o que derretia bordas, botões e a frente da lente. O jogo abre esses arquivos com o decodificador meshopt
+(`vendor/addons/libs/meshopt_decoder.module.js`, do Three.js r187).
+
+O Meshy é a ferramenta principal dos modelos. Um modelo montado em código, com medidas reais (o "nível 2" da
+comparação de 19/12), fica como recurso secundário, para quando o Meshy não der conta.
 
 Para só testar um arquivo, arraste o .glb para a janela do jogo: ele aparece em cima do balcão (não fica salvo).
-Prefira modelos com até uns 5 MB cada.
+Modelos compactados como acima ficam entre 8 e 20 MB cada.
 
 ## Testar no computador
 Na pasta do repositório: `python3 -m http.server`, depois abra http://localhost:8000/jogo/
