@@ -1,19 +1,20 @@
-// Lista de modelos 3D (.glb) que aparecem na loja.
-// Para adicionar uma câmera: coloque o arquivo .glb na pasta jogo/modelos/ e copie uma linha abaixo.
+// Modelos 3D (.glb) das câmeras. A loja sorteia as câmeras do site (dados/cameras.json) a cada visita;
+// toda câmera sorteada que tem uma linha aqui aparece com o modelo 3D no lugar do modelo provisório.
+// As que têm modelo também vão para a prateleira "destaques do dono" (com a plaquinha vermelha).
+//
+// Para adicionar uma câmera: coloque o .glb em jogo/modelos/, avalie com CHECKLIST-MESHY.md,
+// anote em modelos/CATALOGO.md e copie uma linha abaixo.
 //
 //   arquivo: caminho do .glb (dentro de jogo/)
-//   lugar:   onde ela fica. Opções: "balcao", "vitrine-1" (ilha, lado direito, 4 vagas), "vitrine-2", "vitrine-3", "junk"
+//   ficha:   id da câmera em dados/cameras.json (é por ele que a loja acha o modelo)
 //   tamanho: maior medida da câmera em metros (uma SLR com lente tem uns 0.15; uma compacta, uns 0.12)
 //   giro:    quanto girar em graus, se ela aparecer de lado (opcional)
-//   nome e preco: texto da etiqueta
-//   ficha:   id da câmera em dados/cameras.json (a ficha que aparece quando você pega a câmera)
 //
-// Os modelos foram gerados no Meshy a partir de fotos de frente e de trás (veja modelos/CATALOGO.md)
-// e depois reduzidos com gltf-transform (malha simplificada, texturas WebP 2048).
+// Nome e preço vêm do sorteio do estoque (estoque.js), não daqui.
 
 export const MODELOS = [
-  { arquivo: "modelos/a1.glb", lugar: "vitrine-1", tamanho: 0.15, nome: "Canon A-1", preco: "¥22,000", ficha: "a1" },
-  { arquivo: "modelos/eos3000n.glb", lugar: "vitrine-1", tamanho: 0.15, nome: "Canon EOS 3000N", preco: "¥6,800", ficha: "e3000n" },
-  { arquivo: "modelos/eos40d.glb", lugar: "vitrine-1", tamanho: 0.16, nome: "Canon EOS 40D", preco: "¥14,800", ficha: "40d" },
-  { arquivo: "modelos/sureshot80.glb", lugar: "vitrine-1", tamanho: 0.12, nome: "Canon Sure Shot 80 Tele", preco: "¥4,980", ficha: "ss80" },
+  { arquivo: "modelos/a1.glb", tamanho: 0.15, ficha: "a1" },
+  { arquivo: "modelos/eos3000n.glb", tamanho: 0.15, ficha: "e3000n" },
+  { arquivo: "modelos/eos40d.glb", tamanho: 0.16, ficha: "40d" },
+  { arquivo: "modelos/sureshot80.glb", tamanho: 0.12, ficha: "ss80" },
 ];
