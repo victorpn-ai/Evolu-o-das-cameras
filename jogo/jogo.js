@@ -8,6 +8,7 @@ import { GLTFLoader } from "./vendor/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "./vendor/addons/environments/RoomEnvironment.js";
 import { MODELOS } from "./modelos.js";
 import { criarEstoque } from "./estoque.js";
+import { NOTAS, veredito, serve, lenteFixa } from "./achados.js";
 
 const LARG = 4.8, FUNDO = 7, ALT = 2.3, XE = -LARG / 2, XD = LARG / 2;
 const OLHO = 1.6, RAIO = 0.2;
@@ -20,13 +21,22 @@ for (const url of ["../dados/cameras.json", "dados/cameras.json"]) {
   try { const r = await fetch(url); if (!r.ok) continue; CATALOGO = (await r.json()).cameras || []; break; } catch { }
 }
 for (const c of CATALOGO) FICHAS[c.id] = c;
+// lentes do site: um arquivo por grupo em dados/lentes/ (os que começam com "_" são exemplos)
+const ARQ_LENTES = ["canon", "nikon", "leica-zeiss", "medio-formato", "outras", "vintage"];
+const LENTES = {};
+for (const pasta of ["../dados/lentes/", "dados/lentes/"]) {
+  const lotes = await Promise.all(ARQ_LENTES.map(a => fetch(pasta + a + ".json").then(r => r.ok ? r.json() : []).catch(() => [])));
+  for (const l of lotes.flat()) if (l?.id) LENTES[l.id] = l;
+  if (Object.keys(LENTES).length) break;
+}
 const sementeUrl = parseInt(new URLSearchParams(location.search).get("semente"));
-const ESTOQUE = CATALOGO.length ? criarEstoque(CATALOGO, Number.isFinite(sementeUrl) ? sementeUrl : undefined) : null;
+const ESTOQUE = CATALOGO.length ? criarEstoque(CATALOGO, Number.isFinite(sementeUrl) ? sementeUrl : undefined, Object.values(LENTES)) : null;
 // câmeras que já têm modelo 3D (modelos.js), pelo id da ficha
 const COM_MODELO = new Map(MODELOS.filter(m => m.ficha).map(m => [m.ficha, m]));
 // Os destaques do dono (prateleira com plaquinha vermelha) mostram câmeras que já têm modelo 3D.
 const DESTAQUES = ESTOQUE ? ESTOQUE.embaralha([...COM_MODELO.keys()]).slice(0, 4).map(id => ESTOQUE.reservar(id)).filter(Boolean) : [];
 const nomeCamera = (c) => !c ? "" : (c.n || "").startsWith(c.b || "\u0000") ? c.n : `${c.b || ""} ${c.n || ""}`.trim();
+const nomeItem = (it) => it?.lente ? it.lente.nome : nomeCamera(it?.camera);
 
 // ---------- motor ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
@@ -271,9 +281,12 @@ function cameraDoEstoque(base, lugar, formas = ["slr", "rf", "compacta"]) {
   return camera35(base, est?.forma || sorteia(formas), est);
 }
 // Lente deitada com a frente para +z local, ou em pé.
-function lenteSolta(base, emPe = false) {
+// est: uma lente do estoque (dá para pegar e inspecionar); sem est, é só enfeite.
+function lenteSolta(base, emPe = false, est = null) {
   const id = nItem++;
-  const r = rnd(.026, .042), c = rnd(.035, .13), cor = Math.random() < .15 ? CROMO : PRETO;
+  if (est) ITENS[id] = { ...est, base };
+  const r = est?.tam.r ?? rnd(.026, .042), c = est?.tam.c ?? rnd(.035, .13);
+  const cor = (est ? (est.lente.ano || 2000) < 1975 && Math.random() < .5 : Math.random() < .15) ? CROMO : PRETO;
   if (emPe) {
     peca("lente", base, 0, c / 2, 0, r, r, c, cor, id, [-Math.PI / 2, 0, 0]);
     peca("vidroLente", base, 0, c + .001, 0, r * .8, r * .8, 1, CINZA_ESC, id, [-Math.PI / 2, 0, 0]);
@@ -327,7 +340,7 @@ function caixote(base, w = .5, h = .3, d = .36, cheio = true, lugar = "junk") {
     if (Math.random() < .55) {
       // lente ou câmera dentro de saquinho plástico
       peca("saco", base, lx, y, lz, rnd(.05, .075), rnd(.035, .05), rnd(.05, .07), C(0xffffff), -1, [rnd(-.4, .4), rnd(6.28), rnd(-.4, .4)]);
-      lenteSolta(base.clone().multiply(mat(lx, y - .03, lz, rnd(6.28), rnd(-.5, .5), rnd(-.5, .5))));
+      lenteSolta(base.clone().multiply(mat(lx, y - .03, lz, rnd(6.28), rnd(-.5, .5), rnd(-.5, .5))), false, Math.random() < .5 ? ESTOQUE?.tirar("lentesJunk") : null);
     } else {
       const id = cameraDoEstoque(base.clone().multiply(mat(lx, y - .04, lz, rnd(6.28), rnd(-.6, .6), rnd(-.6, .6))), "junk", ["slr", "rf", "compacta", "compacta"]);
       if (i > n - 3) vaga(lugar, _v.set(lx, h, lz).applyMatrix4(base).clone(), rnd(6.28), [id]);
@@ -377,10 +390,11 @@ function armario(cx, cz, giro, larg, { alt = 1.95, prof = .45, prat = 8, topo = 
     const fila = [];
     for (let x = -larg / 2 + .09; x < larg / 2 - .07;) {
       const est = Math.random() < cameras ? (ESTOQUE?.tirar(estoque) || { forma: sorteia(["slr", "slr", "rf", "compacta"]) }) : null;
-      const w = est ? LARGURA[est.forma] : .075;
+      const estL = est ? null : ESTOQUE?.tirar("lentes");
+      const w = est ? LARGURA[est.forma] : estL ? Math.max(.06, estL.tam.r * 2 + .012) : .075;
       const cx2 = x + w / 2 - .04;
       const b = base.clone().multiply(mat(cx2, y + .006, .03, rnd(-.12, .12)));
-      const id = est ? camera35(b, est.forma, est.camera ? est : null) : lenteSolta(b);
+      const id = est ? camera35(b, est.forma, est.camera ? est : null) : lenteSolta(b, false, estL);
       etiquetaPreco(base, cx2 + rnd(-.02, .02), y + rnd(.03, .05), .14);
       fila.push({ id, x: cx2, y: y + .006 });
       x += w + rnd(.01, .03);
@@ -427,12 +441,12 @@ plano(LARG, ALT, M.parede, 0, ALT / 2, -FUNDO);
 
 // Armários: frente esquerda (de costas para a rua), parede esquerda, fundo, parede direita e a ilha do meio.
 // Cada armário vende uma seção do estoque (as câmeras do site sorteadas a cada visita).
-armario(-1.45, -.24, Math.PI, 1.9, { nome: ["一眼レフ", "SLR"], estoque: "slr" });
+armario(-1.45, -.24, Math.PI, 1.9, { nome: ["ミラーレス", "MIRRORLESS"], estoque: "mirrorless", cameras: .35 });
 const A_ESQ1 = armario(XE + .225, -2.0, Math.PI / 2, 2.7, { nome: ["レンズ", "LENSES"], cameras: 0 });
-armario(XE + .225, -4.75, Math.PI / 2, 2.7, { nome: ["デジタル一眼", "DSLR"], estoque: "dslr" });
+armario(XE + .225, -4.75, Math.PI / 2, 2.7, { nome: ["デジタル一眼", "DSLR"], estoque: "dslr", cameras: .35 });
 armario(-.55, -FUNDO + .225, 0, 2.8, { nome: ["レンジファインダー · 中判", "RANGEFINDER · MÉDIO FORMATO"], estoque: "rf" });
 const A_DIR = armario(XD - .225, -3.65, -Math.PI / 2, 2.4, { nome: ["コンパクト", "COMPACT"], estoque: "compacta" });
-armario(-.575, -3.3, -Math.PI / 2, 3.0, { alt: 1.85, nome: ["ミラーレス", "MIRRORLESS"], estoque: "mirrorless" });
+armario(-.575, -3.3, -Math.PI / 2, 3.0, { alt: 1.85, nome: ["一眼レフ", "SLR"], estoque: "slr" });
 const ILHA_D = armario(-.125, -3.3, Math.PI / 2, 3.0, { alt: 1.85, nome: ["動作確認済", "TESTED OK"] });
 armario(-.35, -1.6, 0, .9, { alt: 1.85, prof: .35, prat: 7, topo: false }); // ponta da ilha, de frente para a porta
 // vagas de GLB dos destaques do dono, na altura dos olhos (prateleira 6 de 8)
@@ -497,7 +511,7 @@ quadro(placa(["ジャンク", ["現状品 · ¥1,000", .5]], { w: 256, h: 160, f
   const b = mat(0, 0, 0);
   // vitrine baixa do balcão: as raridades (as mais caras do estoque)
   for (let x = x0 + .1; x < XD - .1; x += .16) { cameraDoEstoque(mat(x, .36, zc + .05, rnd(-.2, .2)), "raras"); etiquetaPreco(b, x, .4, z0 - .05); }
-  for (let x = x0 + .1; x < XD - .1; x += .12) lenteSolta(mat(x, .61, zc, rnd(-.3, .3)));
+  for (let x = x0 + .1; x < XD - .1; x += .12) lenteSolta(mat(x, .61, zc, rnd(-.3, .3)), false, ESTOQUE?.tirar("lentesRaras"));
   caixa(.45, .004, .32, 1.35, .982, zc + .04, M.tapeteVerde, false);
   caixa(.3, .13, .26, 2.05, 1.045, zc - .05, M.fundoArmario);
   for (let i = 0; i < 7; i++) { const p = quadro(papel("aviso"), .16, .21, rnd(1.1, 2.2), .988 + i * .0015, zc + rnd(-.12, .12)); p.rotation.set(-Math.PI / 2, 0, rnd(6.28)); }
@@ -614,7 +628,7 @@ function trocarTexturas() {
 }
 // Ajusta o modelo para o tamanho pedido, apoia no chão da vaga e coloca na cena.
 // Estrutura: pivo (fica na vaga, origem embaixo) > miolo (centro do modelo, é o que gira na mão) > obj.
-function colocarModelo(obj, { lugar = "balcao", vaga: vagaDada = null, tamanho = .14, giro = 0, nome, preco, ficha, junk = false } = {}) {
+function colocarModelo(obj, { lugar = "balcao", vaga: vagaDada = null, tamanho = .14, giro = 0, nome, preco, ficha, junk = false, est = null } = {}) {
   const lista = VAGAS[lugar] || VAGAS.balcao;
   const v = vagaDada || lista.find(v => v.livre) || lista[0];
   if (!v) return;
@@ -634,7 +648,7 @@ function colocarModelo(obj, { lugar = "balcao", vaga: vagaDada = null, tamanho =
   obj.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } });
   try { prepararMateriais(obj); } catch (e) { console.warn("textura simplificada falhou", e); }
   if (nome || preco) { const e = etiqueta(nome, preco); e.position.set(0, .001, tamanho * .55).applyEuler(pivo.rotation).add(pivo.position); e.rotation.y = pivo.rotation.y; e.rotation.order = "YXZ"; cena.add(e); }
-  pivo.userData = { nome, preco, ficha, junk, tamanho, alt, miolo, giroBase: miolo.quaternion.clone() };
+  pivo.userData = { nome, preco, ficha, junk, est, tamanho, alt, miolo, giroBase: miolo.quaternion.clone() };
   cena.add(pivo); pegaveis.push(pivo);
   return pivo;
 }
@@ -645,13 +659,13 @@ function abrirGlb(item) {
   return glbs.get(item.arquivo).then(cena => cena.clone(true)).catch(() => { avisar(`Não consegui abrir ${item.arquivo}. Confira o nome do arquivo em modelos.js.`, 6000); return null; });
 }
 function porModelo(est, item, vaga) {
-  abrirGlb(item).then(obj => obj && colocarModelo(obj, { ...item, vaga, nome: nomeCamera(est.camera), preco: est.preco, ficha: est.camera.id, junk: est.junk }));
+  abrirGlb(item).then(obj => obj && colocarModelo(obj, { ...item, vaga, nome: nomeCamera(est.camera), preco: est.preco, ficha: est.camera.id, junk: est.junk, est }));
 }
 // destaques do dono: as câmeras com modelo 3D, nas vagas da prateleira com a plaquinha
 DESTAQUES.forEach((est, i) => { const v = VAGAS.destaques[i]; if (v) porModelo(est, COM_MODELO.get(est.camera.id), v); });
 // no resto da loja, toda câmera sorteada que já tem modelo 3D aparece com ele no lugar do provisório
 for (const [id, it] of Object.entries(ITENS)) {
-  const item = COM_MODELO.get(it.camera.id); if (!item) continue;
+  const item = it.camera && COM_MODELO.get(it.camera.id); if (!item) continue;
   const pos = new THREE.Vector3(), q = new THREE.Quaternion(); it.base.decompose(pos, q, new THREE.Vector3());
   porModelo(it, item, { x: pos.x, y: pos.y, z: pos.z, giro: new THREE.Euler().setFromQuaternion(q, "YXZ").y, ids: [+id] });
 }
@@ -672,6 +686,7 @@ function pegavelDeItem(id) {
   for (const [k, lista] of Object.entries(inst)) for (const e of lista) {
     if (e.id !== +id) continue;
     const m = new THREE.Mesh(PECAS[k].geo, materialSolto(k, e.cor));
+    if (k === "vidroLente") m.userData.vidro = true;
     m4.multiplyMatrices(inv, e.m).decompose(m.position, m.quaternion, m.scale);
     m.castShadow = m.receiveShadow = true; obj.add(m);
   }
@@ -680,7 +695,7 @@ function pegavelDeItem(id) {
   obj.position.sub(centro);
   const miolo = new THREE.Group(); miolo.position.copy(centro); miolo.add(obj);
   const pivo = new THREE.Group(); pivo.add(miolo); it.base.decompose(pivo.position, pivo.quaternion, new THREE.Vector3());
-  pivo.userData = { nome: nomeCamera(it.camera), preco: it.preco, ficha: it.camera.id, junk: it.junk, tamanho: Math.max(dim.x, dim.y, dim.z), alt: dim.y, miolo, giroBase: miolo.quaternion.clone(), provisorio: true };
+  pivo.userData = { nome: nomeItem(it), preco: it.preco, ficha: it.camera?.id, lente: it.lente?.id, est: it, junk: it.junk, tamanho: Math.max(dim.x, dim.y, dim.z), alt: dim.y, miolo, giroBase: miolo.quaternion.clone(), provisorio: true };
   cena.add(pivo); pegaveis.push(pivo); it.pivo = pivo;
   return pivo;
 }
@@ -696,25 +711,121 @@ addEventListener("drop", e => {
   }, err => avisar("Esse arquivo não abriu: " + (err?.message || "formato inválido"), 6000)));
 });
 
-// ---------- ficha: os mesmos dados do site (dados/cameras.json, carregados lá em cima) ----------
+// ---------- ficha: os mesmos dados do site (dados/cameras.json e dados/lentes/, carregados lá em cima) ----------
 const painel = document.getElementById("ficha"), dica = document.getElementById("dica");
+const q = (sel) => painel.querySelector(sel);
 function linha(rotulo, valor) {
   if (!valor || valor === "—") return;
   const dt = document.createElement("dt"); dt.textContent = rotulo;
   const dd = document.createElement("dd"); dd.textContent = valor;
-  painel.querySelector("dl").append(dt, dd);
+  q("dl").append(dt, dd);
 }
+function el(tag, txt, classe) { const e = document.createElement(tag); if (txt) e.textContent = txt; if (classe) e.className = classe; return e; }
+const ieneTxt = (v) => "¥" + Math.round(v).toLocaleString("en-US");
+const num = (v) => String(v).replace(".", ",");
+// Última câmera que você pegou: as lentes dizem se servem nela.
+let ultimaCamera = null;
+// Peças à venda agora (câmeras e lentes provisórias e as com modelo 3D).
+const naLoja = () => [...Object.values(ITENS), ...pegaveis.map(p => p.userData.est).filter(Boolean)];
 function mostrarFicha(u) {
-  const c = FICHAS[u.ficha] || {};
-  painel.querySelector("h2").textContent = c.n ? nomeCamera(c) : (u.nome || "Câmera");
-  painel.querySelector(".preco").textContent = !u.preco ? "" : u.junk ? `Junk, no estado: ${u.preco}` : `Preço na loja: ${u.preco}`;
-  painel.querySelector("dl").replaceChildren();
-  linha("Ano", c.y && String(c.y)); linha("Tipo", c.t); linha("Montagem / lente", c.m); linha("Filme / sensor", c.s);
-  linha("Velocidade", c.f); linha("Outros nomes", c.o); linha("Usada hoje (estimativa)", c.usd && `US$ ${c.usd}`);
-  painel.querySelector("p").textContent = c.d || (u.ficha ? "Ficha ainda carregando…" : "Sem ficha no site para este modelo.");
-  const a = painel.querySelector("a"); a.hidden = !c.id; if (c.id) a.href = `../#c=${encodeURIComponent(c.id)}`;
+  const est = u.est, l = u.lente ? LENTES[u.lente] : null, c = l ? {} : (FICHAS[u.ficha] || {});
+  q("h2").textContent = l ? l.nome : c.n ? nomeCamera(c) : (u.nome || "Câmera");
+  q(".preco").textContent = !u.preco ? "" : u.junk ? `Junk, no estado: ${u.preco}` : `Preço na loja: ${u.preco}`;
+  // nota da etiqueta
+  const e = est?.estado, nota = e && NOTAS[e.nota];
+  q(".estado").replaceChildren(...(nota ? [el("span", nota.jp, "nota n" + e.nota), el("span", " " + nota.pt)] : []));
+  q("dl").replaceChildren();
+  if (l) {
+    const foc = l.focal_min === l.focal_max ? `${l.focal_min} mm` : `${l.focal_min}–${l.focal_max} mm`;
+    const ab = l.ab_max === l.ab_max_tele || !l.ab_max_tele ? `f/${num(l.ab_max)}` : `f/${num(l.ab_max)}–${num(l.ab_max_tele)}`;
+    linha("Encaixe", l.encaixe); linha("Focal", foc); linha("Abertura", ab); linha("Ano", l.ano && String(l.ano));
+    linha("Cobertura", l.cobertura); linha("Foco", l.foco); linha("Peso", l.peso_g && `${l.peso_g} g`);
+    linha("Usada hoje (estimativa)", l.preco?.usd && `US$ ${l.preco.usd[0]}–${l.preco.usd[1]}`);
+    q("p").textContent = l.resumo || "";
+  } else {
+    linha("Ano", c.y && String(c.y)); linha("Tipo", c.t); linha("Montagem / lente", c.m); linha("Filme / sensor", c.s);
+    linha("Velocidade", c.f); linha("Outros nomes", c.o); linha("Usada hoje (estimativa)", c.usd && `US$ ${c.usd}`);
+    q("p").textContent = c.d || (u.ficha ? "Ficha ainda carregando…" : "Sem ficha no site para este modelo.");
+  }
+  // inspeção
+  const box = q(".inspecao"); box.replaceChildren();
+  if (e) {
+    if (!e.inspecionado) box.append(el("div", segurando?.p.userData === u ? "Aperte I para inspecionar: os defeitos só aparecem de perto." : "Ainda não inspecionada.", "fraco"));
+    else {
+      box.append(el("h3", "Inspeção"));
+      if (!e.defeitos.length) box.append(el("div", l ? "Vidro limpo, diafragma seco, foco macio. Nada de errado." : "Tudo funciona: obturador, fotômetro e visor em ordem.", "ok"));
+      for (const d of e.defeitos) { const li = el("div", "", "defeito"); li.append(el("b", d.txt + ". "), d.achado); box.append(li); }
+      const v = veredito(est.precoNum, est.valor);
+      box.append(el("div", `Valor de verdade: ${ieneTxt(est.valor)}`, "valor"));
+      box.append(el("div", (est.surpresa && v.k === "achado" ? "Raridade perdida no junk! " : "") + v.txt, "veredito " + v.k));
+    }
+  }
+  // compatibilidade de montagem
+  const cp = q(".compat"); cp.replaceChildren();
+  if (l) {
+    cp.append(el("h3", "Compatibilidade"));
+    if (ultimaCamera) { const f = serve(l, ultimaCamera); cp.append(el("div", f.txt, "fit " + f.k)); }
+    else cp.append(el("div", "Pegue uma câmera e depois esta lente para ver se servem juntas.", "fraco"));
+    const cams = [...new Map(naLoja().filter(x => x.camera).map(x => [x.camera.id, x.camera])).values()];
+    const dir = cams.filter(x => serve(l, x).k === "direto"), ad = cams.filter(x => serve(l, x).k === "adaptador");
+    cp.append(el("div", `Na loja agora: encaixa direto em ${dir.length} ${dir.length === 1 ? "câmera" : "câmeras"}` + (ad.length ? ` e em mais ${ad.length} com adaptador.` : ".") + (dir.length ? ` Ex.: ${dir.slice(0, 3).map(nomeCamera).join(", ")}.` : "")));
+    if (l.dica_usada) cp.append(el("div", "Ao comprar usada: " + l.dica_usada, "fraco"));
+  } else if (c.id) {
+    if (lenteFixa(c)) cp.append(el("div", `Lente embutida: ${c.m}.`, "fraco"));
+    else {
+      const ls = [...new Map(naLoja().filter(x => x.lente).map(x => [x.lente.id, x.lente])).values()];
+      const dir = ls.filter(x => serve(x, c).k === "direto"), ad = ls.filter(x => ["adaptador", "recorte"].includes(serve(x, c).k));
+      cp.append(el("h3", "Lentes na loja"));
+      cp.append(el("div", dir.length || ad.length ? `${dir.length} ${dir.length === 1 ? "lente encaixa" : "lentes encaixam"} direto` + (ad.length ? ` e ${ad.length} com adaptador.` : ".") + (dir.length ? ` Ex.: ${dir.slice(0, 3).map(x => x.nome).join(", ")}.` : "") : "Nenhuma lente da loja serve nesta câmera hoje."));
+    }
+  }
+  const a = q("a"), link = l ? `../#t=lens&l=${encodeURIComponent(l.id)}` : c.id ? `../#c=${encodeURIComponent(c.id)}` : null;
+  a.hidden = !link; if (link) a.href = link;
   painel.classList.add("ver");
-  painel.querySelector(".atalho").hidden = !c.id;
+  q(".atalho").hidden = !link;
+}
+
+// ---------- inspeção: segurar contra a luz e procurar defeitos ----------
+const texDefeito = {};
+function marcaVidro(tipo) {
+  if (texDefeito[tipo]) return texDefeito[tipo];
+  const t = telaCanvas(256, 256, (g, w, h) => {
+    g.fillStyle = "#22272b"; g.fillRect(0, 0, w, h);
+    if (tipo === "nevoa") { const gr = g.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, w / 2); gr.addColorStop(0, "rgba(235,235,230,.85)"); gr.addColorStop(1, "rgba(200,200,195,.55)"); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
+    if (tipo === "fungo") {
+      g.strokeStyle = "rgba(240,240,225,.9)"; g.lineWidth = 1.6;
+      for (let k = 0; k < 5; k++) {
+        const cx = rnd(60, 196), cy = rnd(60, 196);
+        for (let i = 0; i < 14; i++) { let x = cx, y = cy, a = rnd(6.28); g.beginPath(); g.moveTo(x, y); for (let j = 0; j < 9; j++) { a += rnd(-.7, .7); x += Math.cos(a) * 6; y += Math.sin(a) * 6; g.lineTo(x, y); } g.stroke(); }
+      }
+    }
+    if (tipo === "risco") { g.strokeStyle = "rgba(255,255,255,.9)"; g.lineWidth = 2.5; g.beginPath(); g.moveTo(50, 70); g.quadraticCurveTo(130, 120, 210, 170); g.stroke(); g.lineWidth = 1; g.beginPath(); g.moveTo(90, 190); g.lineTo(160, 150); g.stroke(); }
+  });
+  return (texDefeito[tipo] = new THREE.MeshStandardMaterial({ map: t, roughness: .2, metalness: .3, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: .35 }));
+}
+let inspecao = null; // { t0, p }
+function inspecionar() {
+  const p = segurando?.p, e = p?.userData.est?.estado; if (!e || inspecao) return;
+  if (e.inspecionado) { avisar("Você já inspecionou esta peça."); return; }
+  inspecao = { t0: performance.now(), p };
+  luzMao.intensity = 4;
+  p.userData.miolo.quaternion.copy(p.userData.giroBase); // a frente (o vidro) virada para você, contra a luz
+  dica.textContent = "Inspecionando…";
+}
+function andarInspecao(agora) {
+  if (!inspecao) return;
+  const { p, t0 } = inspecao, k = (agora - t0) / 1400;
+  if (segurando?.p !== p) { inspecao = null; return; }
+  p.userData.miolo.rotation.z = Math.sin(k * 9) * .05;
+  if (k < 1) return;
+  inspecao = null; luzMao.intensity = 1.6; p.userData.miolo.rotation.z = 0;
+  const u = p.userData, e = u.est.estado; e.inspecionado = true;
+  const vis = e.defeitos.find(d => d.vis);
+  if (vis) p.traverse(o => { if (o.userData.vidro) o.material = marcaVidro(vis.vis); });
+  const v = veredito(u.est.precoNum, u.est.valor);
+  avisar(e.defeitos.length ? `Encontrou: ${e.defeitos.map(d => d.txt.toLowerCase()).join(", ")}.` : "Nenhum defeito.", 4000);
+  if (v.k === "achado") setTimeout(() => avisar("Achado! Vale " + ieneTxt(u.est.valor) + " e custa " + u.preco + ".", 4500), 1800);
+  mostrarFicha(u);
 }
 
 // ---------- pegar e girar ----------
@@ -731,13 +842,14 @@ function atualizarMira() {
     const alvos = [...pegaveis, ...["corpo", "topo", "lente"].map(k => malhasInst[k]).filter(Boolean)];
     for (const hit of mirar.intersectObjects(alvos, true)) {
       const k = Object.keys(malhasInst).find(k => malhasInst[k] === hit.object);
-      if (k) { const id = inst[k][hit.instanceId]?.id; if (ITENS[id] && !ITENS[id].pivo) { mirando = { item: id, userData: { nome: nomeCamera(ITENS[id].camera) } }; break; } continue; }
+      if (k) { const id = inst[k][hit.instanceId]?.id; if (ITENS[id] && !ITENS[id].pivo) { mirando = { item: id, userData: { nome: nomeItem(ITENS[id]), lente: ITENS[id].lente } }; break; } continue; }
       let o = hit.object; while (o && !pegaveis.includes(o)) o = o.parent;
       if (o) { mirando = o; break; }
     }
   }
   mira.classList.toggle("alvo", !!mirando);
-  if (segurando) dica.textContent = "Arraste para girar · roda aproxima · F abre no site · clique ou E devolve";
+  if (inspecao) dica.textContent = "Inspecionando…";
+  else if (segurando) dica.textContent = "Arraste para girar · I inspeciona · roda aproxima · F abre no site · clique ou E devolve";
   else if (mirando) dica.textContent = `Clique ou E para pegar · ${mirando.userData.nome || "câmera"}`;
   dica.classList.toggle("ver", !!(segurando || mirando));
 }
@@ -749,6 +861,7 @@ function pegar(p) {
   p.position.set(0, -u.alt / 2, -distMao); p.quaternion.identity();
   u.miolo.quaternion.copy(u.giroBase).premultiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(.3, -.5, 0)));
   controles.enabled = false; luzMao.intensity = 1.6;
+  if (u.ficha && FICHAS[u.ficha]) ultimaCamera = FICHAS[u.ficha];
   mostrarFicha(u);
 }
 function devolver() {
@@ -760,8 +873,8 @@ function devolver() {
   painel.classList.remove("ver");
 }
 function abrirNoSite() {
-  const id = (segurando?.p || ultimaFicha)?.userData?.ficha; if (!id) return;
-  const url = new URL(`../#c=${encodeURIComponent(id)}`, location.href).href;
+  const u = (segurando?.p || ultimaFicha)?.userData; if (!u?.ficha && !u?.lente) return;
+  const url = new URL(u.lente ? `../#t=lens&l=${encodeURIComponent(u.lente)}` : `../#c=${encodeURIComponent(u.ficha)}`, location.href).href;
   if (!window.open(url, "_blank", "noopener")) avisar("O navegador bloqueou a nova aba. Aperte Esc e clique em \"Ver no site\".", 5000);
 }
 let ultimaFicha = null;
@@ -804,6 +917,7 @@ renderer.domElement.addEventListener("pointerdown", () => { moveu = 0; if (arras
 renderer.domElement.addEventListener("pointerup", () => { if ((controles.isLocked || (arrasto && moveu < 6))) acao(); });
 addEventListener("pointerup", () => { arrastando = false; });
 addEventListener("pointermove", (e) => {
+  if (segurando && inspecao) return;
   if (segurando && (controles.isLocked || arrastando)) { girarNaMao(e.movementX, e.movementY); moveu += Math.abs(e.movementX) + Math.abs(e.movementY); return; }
   if (!arrasto || !arrastando) return;
   moveu += Math.abs(e.movementX) + Math.abs(e.movementY);
@@ -818,6 +932,7 @@ addEventListener("keydown", e => {
   if (e.repeat) return;
   if (e.code === "KeyE" && (controles.isLocked || arrasto)) acao();
   if (e.code === "KeyF" && segurando) abrirNoSite();
+  if (e.code === "KeyI" && segurando) inspecionar();
   if (e.code === "KeyT") trocarTexturas();
 });
 addEventListener("keyup", e => { teclas[e.code] = false; });
@@ -847,6 +962,7 @@ function frame() {
     }
     camera.position.y = OLHO + Math.sin(passo) * .01;
   }
+  andarInspecao(agora);
   if (controles.isLocked || arrasto) atualizarMira();
   renderer.render(cena, camera);
 }
@@ -854,4 +970,4 @@ renderer.setAnimationLoop(frame);
 addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
 // Para testes: window.loja expõe a cena e as funções principais.
-window.loja = { cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, ESTOQUE, ITENS, pegavelDeItem };
+window.loja = { cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, pegavelDeItem, inspecionar };
