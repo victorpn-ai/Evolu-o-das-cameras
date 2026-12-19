@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamera Mori · loja de câmeras usadas</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0a09; overflow: hidden; font-family: system-ui, "Segoe UI", sans-serif; color: #f3ece0; }
+  canvas { display: block; }
+  #mira { position: fixed; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: rgba(255,255,255,.75); box-shadow: 0 0 0 1px rgba(0,0,0,.4); pointer-events: none; display: none; }
+  #entrada { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(8,7,6,.72); cursor: pointer; }
+  #entrada .caixa { max-width: 440px; padding: 28px 32px; border: 1px solid rgba(255,220,160,.25); border-radius: 14px; background: rgba(20,17,14,.9); text-align: center; }
+  #entrada h1 { margin: 0 0 4px; font-size: 30px; letter-spacing: .04em; }
+  #entrada .jp { margin: 0 0 18px; color: #e9b44c; font-size: 15px; letter-spacing: .3em; }
+  #entrada p { margin: 8px 0; line-height: 1.5; color: #d8cfc0; }
+  #entrada kbd { display: inline-block; min-width: 18px; padding: 1px 6px; border: 1px solid #6b6153; border-bottom-width: 2px; border-radius: 4px; background: #2a251f; font: 13px ui-monospace, monospace; color: #f3ece0; }
+  #entrada .botao { display: inline-block; margin-top: 16px; padding: 10px 22px; border-radius: 999px; background: #e9b44c; color: #1b1610; font-weight: 600; }
+  #entrada .dica { margin-top: 18px; font-size: 13px; color: #9d9283; }
+  #aviso { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 8px 16px; border-radius: 8px; background: rgba(0,0,0,.6); font-size: 14px; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  #aviso.ver { opacity: 1; }
+  #voltar { position: fixed; top: 12px; left: 12px; color: #9d9283; font-size: 13px; text-decoration: none; }
+  #voltar:hover { color: #f3ece0; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+<div id="mira"></div>
+<div id="entrada">
+  <div class="caixa">
+    <h1>Kamera Mori</h1>
+    <div class="jp">カメラ森 · 中古カメラ</div>
+    <p>Uma loja apertada de câmeras usadas. Explore as vitrines e as caixas de junk.</p>
+    <p><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> andar · mouse olhar · <kbd>Shift</kbd> correr · <kbd>Esc</kbd> pausar</p>
+    <div class="botao">Clique para entrar</div>
+    <div class="dica">Tem um modelo .glb? Arraste o arquivo para esta janela e ele aparece em cima do balcão.</div>
+  </div>
+</div>
+<div id="aviso"></div>
+<a id="voltar" href="../">← voltar ao site</a>
+<script type="module" src="./jogo.js"></script>
+</body>
+</html>
