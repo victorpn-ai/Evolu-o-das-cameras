@@ -1,33 +1,36 @@
-// Kamera Mori: loja de câmeras usadas em 3D (etapa 1: a loja e o andar em primeira pessoa).
-// Medidas em metros. A loja vai de z = 0 (porta) até z = -12 (fundo); de x = -1.5 (parede esquerda) a 1.5 (direita).
+// Kamera Mori: loja de câmeras usadas em 3D.
+// Etapa 1b: layout e clima das fotos de referência (pé direito baixo, armários de vidro até o teto,
+// ilha no meio, caixotes amarelos de junk, bandeirinhas, papéis por todo lado).
+// Medidas em metros. Porta em z = 0, fundo em z = -FUNDO; x vai de XE (esquerda) a XD (direita).
 import * as THREE from "three";
 import { PointerLockControls } from "./vendor/addons/controls/PointerLockControls.js";
 import { GLTFLoader } from "./vendor/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "./vendor/addons/environments/RoomEnvironment.js";
 import { MODELOS } from "./modelos.js";
 
-const LARG = 3.0, FUNDO = 12, ALT = 2.7, XE = -LARG / 2, XD = LARG / 2;
-const OLHO = 1.6, RAIO = 0.25;
+const LARG = 4.8, FUNDO = 7, ALT = 2.3, XE = -LARG / 2, XD = LARG / 2;
+const OLHO = 1.6, RAIO = 0.2;
+const rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a);
+const sorteia = (lista) => lista[Math.random() * lista.length | 0];
 
 // ---------- motor ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = .95;
+renderer.toneMappingExposure = 1.0;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
 document.body.prepend(renderer.domElement);
 
 const cena = new THREE.Scene();
-cena.background = new THREE.Color(0x14110e);
-cena.fog = new THREE.Fog(0x14110e, 9, 22);
+cena.background = new THREE.Color(0x101214);
 const pmrem = new THREE.PMREMGenerator(renderer);
 cena.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-cena.environmentIntensity = 0.35;
+cena.environmentIntensity = 0.45;
 
-const camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.03, 60);
-camera.position.set(0, OLHO, -0.7);
+const camera = new THREE.PerspectiveCamera(72, innerWidth / innerHeight, 0.03, 40);
+camera.position.set(0.05, OLHO, -0.55);
 
 // ---------- texturas desenhadas no código ----------
 function telaCanvas(w, h, desenha) {
@@ -36,318 +39,453 @@ function telaCanvas(w, h, desenha) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   return t;
 }
-function ruido(g, w, h, n, a) {
-  for (let i = 0; i < n; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? "0,0,0" : "255,255,255"},${Math.random() * a})`; g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 2, 1 + Math.random() * 2); }
+function ruido(g, w, h, n, a, claro = .5) {
+  for (let i = 0; i < n; i++) { g.fillStyle = `rgba(${Math.random() < claro ? "255,255,255" : "0,0,0"},${Math.random() * a})`; g.fillRect(rnd(w), rnd(h), 1 + rnd(2), 1 + rnd(2)); }
 }
-const texPiso = telaCanvas(512, 512, (g, w, h) => {
-  const n = 4, s = w / n;
-  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
-    const v = 168 + Math.random() * 18 | 0; g.fillStyle = `rgb(${v},${v - 6},${v - 16})`; g.fillRect(i * s, j * s, s, s);
-  }
-  ruido(g, w, h, 9000, .08);
-  g.strokeStyle = "rgba(60,50,40,.5)"; g.lineWidth = 3;
-  for (let i = 0; i <= n; i++) { g.beginPath(); g.moveTo(i * s, 0); g.lineTo(i * s, h); g.stroke(); g.beginPath(); g.moveTo(0, i * s); g.lineTo(w, i * s); g.stroke(); }
-});
-texPiso.wrapS = texPiso.wrapT = THREE.RepeatWrapping; texPiso.repeat.set(LARG / 1.2, FUNDO / 1.2);
-const texParede = telaCanvas(256, 256, (g, w, h) => { g.fillStyle = "#d9d1c2"; g.fillRect(0, 0, w, h); ruido(g, w, h, 4000, .05); });
-texParede.wrapS = texParede.wrapT = THREE.RepeatWrapping; texParede.repeat.set(4, 2);
-const texForro = telaCanvas(256, 256, (g, w, h) => {
-  g.fillStyle = "#cfc9bd"; g.fillRect(0, 0, w, h); ruido(g, w, h, 5000, .06);
-  g.strokeStyle = "#9d978b"; g.lineWidth = 4; g.strokeRect(0, 0, w, h);
-});
-texForro.wrapS = texForro.wrapT = THREE.RepeatWrapping; texForro.repeat.set(LARG / 0.6, FUNDO / 0.6);
+function repete(t, x, y) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(x, y); return t; }
+const FONTE = `"Hiragino Sans","Yu Gothic","Noto Sans JP","Segoe UI",sans-serif`;
 
-function placa(linhas, { w = 512, h = 128, fundo = "#b8241c", cor = "#fff6e6", borda = null, fonte = "bold", inclina = 0 } = {}) {
+const texCarpete = repete(telaCanvas(256, 256, (g, w, h) => { g.fillStyle = "#56595c"; g.fillRect(0, 0, w, h); ruido(g, w, h, 14000, .12); }), LARG / 1.5, FUNDO / 1.5);
+const texParede = repete(telaCanvas(256, 256, (g, w, h) => { g.fillStyle = "#e6e2d8"; g.fillRect(0, 0, w, h); ruido(g, w, h, 3000, .04); }), 3, 1.5);
+// forro de placas com furinhos, como nas fotos
+const texForro = repete(telaCanvas(256, 256, (g, w, h) => {
+  g.fillStyle = "#e9e7e1"; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(70,70,70,${rnd(.15, .45)})`; g.beginPath(); g.arc(rnd(w), rnd(h), rnd(.6, 1.6), 0, 7); g.fill(); }
+  g.strokeStyle = "#b9b6ae"; g.lineWidth = 3; g.strokeRect(0, 0, w, h);
+}), LARG / 0.6, FUNDO / 0.6);
+// caixote plástico vazado (branco: a cor vem de cada instância)
+function texCaixote(cor) {
+  return telaCanvas(128, 96, (g, w, h) => {
+    g.fillStyle = cor; g.fillRect(0, 0, w, h);
+    g.fillStyle = "rgba(0,0,0,.55)";
+    for (let y = 14; y < h - 10; y += 14) for (let x = 8; x < w - 8; x += 16) g.fillRect(x, y, 10, 8);
+    g.fillStyle = "rgba(255,255,255,.18)"; g.fillRect(0, 0, w, 6);
+  });
+}
+const texPapelao = telaCanvas(128, 128, (g, w, h) => {
+  g.fillStyle = "#b48a57"; g.fillRect(0, 0, w, h); ruido(g, w, h, 1500, .08);
+  g.fillStyle = "rgba(220,200,160,.65)"; g.fillRect(w * .42, 0, w * .16, h);
+  g.fillStyle = "#2a2a2a"; g.font = `bold 13px ${FONTE}`; g.fillText("取扱注意", 8, h - 12);
+});
+// etiquetas de preço escritas à mão (a cor do papel vem de cada instância)
+const texEtiqueta = telaCanvas(64, 48, (g, w, h) => {
+  g.fillStyle = "#ffffff"; g.fillRect(0, 0, w, h);
+  g.strokeStyle = "#222"; g.lineWidth = 2;
+  for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(6, 12 + i * 12); for (let x = 6; x < w - 6; x += 5) g.lineTo(x, 12 + i * 12 + rnd(-2, 2)); g.stroke(); }
+});
+const texGrade = telaCanvas(128, 128, (g, w, h) => {
+  g.fillStyle = "#f1efe8"; g.fillRect(0, 0, w, h);
+  g.fillStyle = "#9a978f"; for (let y = 24; y < h - 20; y += 8) g.fillRect(22, y, w - 44, 3);
+  g.strokeStyle = "#cfccc4"; g.lineWidth = 6; g.strokeRect(10, 10, w - 20, h - 20);
+});
+
+function placa(linhas, { w = 512, h = 128, fundo = "#b8241c", cor = "#fff6e6", borda = null, fonte = "bold", inclina = 0, faixas = null, oval = false } = {}) {
   return telaCanvas(w, h, (g) => {
-    g.fillStyle = fundo; g.fillRect(0, 0, w, h);
+    if (oval) {
+      g.clearRect(0, 0, w, h);
+      g.fillStyle = "#111"; g.beginPath(); g.ellipse(w / 2, h / 2, w / 2 - 2, h / 2 - 2, 0, 0, 7); g.fill();
+      g.fillStyle = fundo; g.beginPath(); g.ellipse(w / 2, h / 2, w / 2 - 12, h / 2 - 12, 0, 0, 7); g.fill();
+    } else { g.fillStyle = fundo; g.fillRect(0, 0, w, h); }
+    if (faixas) faixas.forEach(([y, hh, c]) => { g.fillStyle = c; g.fillRect(0, y * h, w, hh * h); });
     if (borda) { g.strokeStyle = borda; g.lineWidth = 8; g.strokeRect(6, 6, w - 12, h - 12); }
     g.fillStyle = cor; g.textAlign = "center"; g.textBaseline = "middle";
     g.save(); g.translate(w / 2, h / 2); g.rotate(inclina);
     const tam = h / (linhas.length + 0.6);
     linhas.forEach((l, i) => {
-      const [txt, esc = 1] = Array.isArray(l) ? l : [l];
-      g.font = `${fonte} ${tam * esc | 0}px "Hiragino Sans","Yu Gothic","Noto Sans JP","Segoe UI",sans-serif`;
-      g.fillText(txt, 0, (i - (linhas.length - 1) / 2) * tam * 1.05, w * .92);
+      const [txt, esc = 1, dy = 0] = Array.isArray(l) ? l : [l];
+      g.font = `${fonte} ${tam * esc | 0}px ${FONTE}`;
+      g.fillText(txt, 0, (i - (linhas.length - 1) / 2) * tam * 1.05 + dy * h, w * .92);
     });
     g.restore();
+  });
+}
+// papel colado na parede: aviso, calendário ou foto
+function papel(tipo) {
+  if (tipo === "calendario") return telaCanvas(256, 300, (g, w, h) => {
+    g.fillStyle = "#fbfaf6"; g.fillRect(0, 0, w, h);
+    g.fillStyle = "#222"; g.font = `bold 34px ${FONTE}`; g.fillText("12", 16, 46); g.font = `14px ${FONTE}`; g.fillText("DECEMBER 2026", 70, 40);
+    for (let i = 0; i < 35; i++) { const d = i - 1; if (d < 1 || d > 31) continue; g.fillStyle = i % 7 === 0 ? "#c22" : i % 7 === 6 ? "#24a" : "#222"; g.font = `bold 22px ${FONTE}`; g.fillText(d, 18 + (i % 7) * 34, 100 + (i / 7 | 0) * 38); }
+  });
+  if (tipo === "foto") return telaCanvas(200, 150, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h); const hue = rnd(360);
+    gr.addColorStop(0, `hsl(${hue},45%,70%)`); gr.addColorStop(.55, `hsl(${(hue + 40) % 360},35%,45%)`); gr.addColorStop(1, `hsl(${(hue + 80) % 360},30%,22%)`);
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.fillStyle = "rgba(0,0,0,.35)"; g.beginPath(); g.moveTo(0, h * .7); for (let x = 0; x <= w; x += 20) g.lineTo(x, h * rnd(.45, .7)); g.lineTo(w, h); g.lineTo(0, h); g.fill();
+    g.strokeStyle = "#fff"; g.lineWidth = 8; g.strokeRect(0, 0, w, h);
+  });
+  // aviso: título e linhas
+  const titulo = sorteia(["高価買取", "営業時間", "お知らせ", "SALE", "免税 TAX FREE", "ジャンク品", "WELCOME", "CARD OK", "動作保証", "現金特価"]);
+  const fundo = sorteia(["#fbfaf6", "#fbfaf6", "#fff3a8", "#ffd7e1", "#d9f0ff"]);
+  return telaCanvas(200, 260, (g, w, h) => {
+    g.fillStyle = fundo; g.fillRect(0, 0, w, h);
+    g.fillStyle = sorteia(["#c3261c", "#1b3f8f", "#222"]); g.font = `bold 30px ${FONTE}`; g.textAlign = "center"; g.fillText(titulo, w / 2, 44, w - 16);
+    g.fillStyle = "#333";
+    for (let y = 70; y < h - 16; y += 16) g.fillRect(14, y, rnd(80, w - 28), 6);
+  });
+}
+// bandeiras desenhadas (formas simples)
+function bandeira(p) {
+  return telaCanvas(96, 64, (g, w, h) => {
+    const v = (cs) => cs.forEach((c, i) => { g.fillStyle = c; g.fillRect(i * w / cs.length, 0, w / cs.length + 1, h); });
+    const hz = (cs) => cs.forEach((c, i) => { g.fillStyle = c; g.fillRect(0, i * h / cs.length, w, h / cs.length + 1); });
+    switch (p) {
+      case "fr": v(["#1f3f9a", "#fff", "#d42a2a"]); break;
+      case "it": v(["#1d8a3c", "#fff", "#d42a2a"]); break;
+      case "de": hz(["#111", "#d42a2a", "#f5c518"]); break;
+      case "jp": g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.fillStyle = "#c8102e"; g.beginPath(); g.arc(w / 2, h / 2, 18, 0, 7); g.fill(); break;
+      case "ch": g.fillStyle = "#d52b1e"; g.fillRect(0, 0, w, h); g.fillStyle = "#fff"; g.fillRect(w / 2 - 6, h / 2 - 20, 12, 40); g.fillRect(w / 2 - 20, h / 2 - 6, 40, 12); break;
+      case "se": g.fillStyle = "#1b5aa6"; g.fillRect(0, 0, w, h); g.fillStyle = "#f5c518"; g.fillRect(29, 0, 14, h); g.fillRect(0, h / 2 - 7, w, 14); break;
+      case "br": g.fillStyle = "#1d9b3c"; g.fillRect(0, 0, w, h); g.fillStyle = "#f5d218"; g.beginPath(); g.moveTo(8, h / 2); g.lineTo(w / 2, 6); g.lineTo(w - 8, h / 2); g.lineTo(w / 2, h - 6); g.fill(); g.fillStyle = "#1f3f8a"; g.beginPath(); g.arc(w / 2, h / 2, 14, 0, 7); g.fill(); break;
+      case "uk":
+        g.fillStyle = "#1f2f7a"; g.fillRect(0, 0, w, h); g.strokeStyle = "#fff"; g.lineWidth = 12; g.beginPath(); g.moveTo(0, 0); g.lineTo(w, h); g.moveTo(w, 0); g.lineTo(0, h); g.stroke();
+        g.strokeStyle = "#c8102e"; g.lineWidth = 4; g.stroke();
+        g.fillStyle = "#fff"; g.fillRect(w / 2 - 9, 0, 18, h); g.fillRect(0, h / 2 - 9, w, 18); g.fillStyle = "#c8102e"; g.fillRect(w / 2 - 5, 0, 10, h); g.fillRect(0, h / 2 - 5, w, 10); break;
+      case "us": hz(["#b22234", "#fff", "#b22234", "#fff", "#b22234", "#fff", "#b22234"]); g.fillStyle = "#3c3b6e"; g.fillRect(0, 0, w * .42, h * .54); break;
+      case "ca": v(["#d52b1e", "#fff", "#d52b1e"]); g.fillStyle = "#d52b1e"; g.beginPath(); g.moveTo(w / 2, 14); g.lineTo(w / 2 + 12, h / 2 + 4); g.lineTo(w / 2, h - 14); g.lineTo(w / 2 - 12, h / 2 + 4); g.fill(); break;
+      default: hz(["#ddd"]);
+    }
   });
 }
 
 // ---------- materiais ----------
 const M = {
-  piso: new THREE.MeshStandardMaterial({ map: texPiso, roughness: .55 }),
+  carpete: new THREE.MeshStandardMaterial({ map: texCarpete, roughness: .95 }),
   parede: new THREE.MeshStandardMaterial({ map: texParede, roughness: .9 }),
   forro: new THREE.MeshStandardMaterial({ map: texForro, roughness: .95 }),
-  madeira: new THREE.MeshStandardMaterial({ color: 0x5a3b22, roughness: .6 }),
-  madeiraClara: new THREE.MeshStandardMaterial({ color: 0x8a6a48, roughness: .65 }),
-  movel: new THREE.MeshStandardMaterial({ color: 0x2b2824, roughness: .5 }),
-  aluminio: new THREE.MeshStandardMaterial({ color: 0xb9bcc0, metalness: .9, roughness: .3 }),
-  vidro: new THREE.MeshPhysicalMaterial({ color: 0xdfeee8, metalness: 0, roughness: .03, transparent: true, opacity: .14, depthWrite: false, side: THREE.DoubleSide, envMapIntensity: 2 }),
-  feltro: new THREE.MeshStandardMaterial({ color: 0x3c1f1c, roughness: 1 }),
-  papelao: new THREE.MeshStandardMaterial({ color: 0xa47a4a, roughness: .95 }),
-  luz: new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff3dc, emissiveIntensity: 2.2 }),
-  luzVitrine: new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffe2b0, emissiveIntensity: 1.6 }),
-  rua: new THREE.MeshStandardMaterial({ color: 0x1d2630, emissive: 0x18222e, emissiveIntensity: .6 }),
+  aluminio: new THREE.MeshStandardMaterial({ color: 0xc3c6ca, metalness: .85, roughness: .32 }),
+  cinza: new THREE.MeshStandardMaterial({ color: 0x8b8e92, roughness: .6, metalness: .3 }),
+  branco: new THREE.MeshStandardMaterial({ color: 0xf1efe9, roughness: .7 }),
+  madeira: new THREE.MeshStandardMaterial({ color: 0xc9a46a, roughness: .55 }),
+  vidro: new THREE.MeshPhysicalMaterial({ color: 0xe6f2f0, roughness: .03, transparent: true, opacity: .1, depthWrite: false, side: THREE.DoubleSide, envMapIntensity: 2.2 }),
+  fundoArmario: new THREE.MeshStandardMaterial({ color: 0x2a2b2d, roughness: .8 }),
+  luz: new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xf4f8ff, emissiveIntensity: 2.6 }),
+  ledArmario: new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xf8fbff, emissiveIntensity: 2.2 }),
+  tapeteVerde: new THREE.MeshStandardMaterial({ color: 0x2f6b4a, roughness: .8 }),
+  rua: new THREE.MeshStandardMaterial({ color: 0x252b33, emissive: 0x1e2630, emissiveIntensity: .7 }),
 };
 
 const geoCaixa = new THREE.BoxGeometry(1, 1, 1);
-function caixa(sx, sy, sz, x, y, z, mat, sombra = true) {
+const raiz = cena;
+function caixa(sx, sy, sz, x, y, z, mat, sombra = true, pai = raiz) {
   const m = new THREE.Mesh(geoCaixa, mat); m.scale.set(sx, sy, sz); m.position.set(x, y, z);
-  m.castShadow = sombra; m.receiveShadow = true; cena.add(m); return m;
+  m.castShadow = sombra; m.receiveShadow = true; pai.add(m); return m;
 }
-function plano(w, h, mat, x, y, z, ry = 0, rx = 0) {
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set(x, y, z); m.rotation.set(rx, ry, 0); m.receiveShadow = true; cena.add(m); return m;
+function plano(w, h, mat, x, y, z, ry = 0, rx = 0, pai = raiz) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set(x, y, z); m.rotation.set(rx, ry, 0); m.receiveShadow = true; pai.add(m); return m;
 }
-function placaMesh(tex, w, h, x, y, z, ry = 0) {
-  return plano(w, h, new THREE.MeshStandardMaterial({ map: tex, roughness: .7, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: .18 }), x, y, z, ry);
-}
+function matTex(tex, brilho = .12, transp = false) { return new THREE.MeshStandardMaterial({ map: tex, roughness: .75, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: brilho, transparent: transp, alphaTest: transp ? .5 : 0, side: THREE.DoubleSide }); }
+function quadro(tex, w, h, x, y, z, ry = 0, pai = raiz, rz = 0) { const m = plano(w, h, matTex(tex), x, y, z, ry, 0, pai); m.rotation.z = rz; return m; }
 
-// ---------- câmeras provisórias (instanciadas, ficam no lugar até chegarem os modelos GLB) ----------
-// Cada câmera vira 4 peças: corpo, chapa de cima, lente e o "capô" do prisma. Tudo em poucas chamadas de desenho.
+// ---------- peças instanciadas: câmeras, lentes, etiquetas, sacos, caixotes, caixas ----------
 const PECAS = {
   corpo: { geo: new THREE.BoxGeometry(1, 1, 1), mat: new THREE.MeshStandardMaterial({ roughness: .55, metalness: .1 }) },
   topo: { geo: new THREE.BoxGeometry(1, 1, 1), mat: new THREE.MeshStandardMaterial({ roughness: .3, metalness: .85 }) },
-  lente: { geo: new THREE.CylinderGeometry(1, 1, 1, 20).rotateX(Math.PI / 2), mat: new THREE.MeshStandardMaterial({ roughness: .35, metalness: .6 }) },
-  etiqueta: { geo: new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), mat: new THREE.MeshStandardMaterial({ roughness: .9 }) },
+  lente: { geo: new THREE.CylinderGeometry(1, 1, 1, 18).rotateX(Math.PI / 2), mat: new THREE.MeshStandardMaterial({ roughness: .35, metalness: .55 }) },
+  vidroLente: { geo: new THREE.CircleGeometry(1, 18), mat: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .05, metalness: .9, envMapIntensity: 1.5 }), sombra: false },
+  etiqueta: { geo: new THREE.PlaneGeometry(1, 1), mat: new THREE.MeshStandardMaterial({ map: texEtiqueta, roughness: .9, side: THREE.DoubleSide, emissive: 0xffffff, emissiveMap: texEtiqueta, emissiveIntensity: .08 }), sombra: false },
+  saco: { geo: new THREE.SphereGeometry(1, 10, 8), mat: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .25, metalness: 0, transparent: true, opacity: .55 }), sombra: false },
+  caixote: { geo: new THREE.BoxGeometry(1, 1, 1), mat: [0, 1, 2, 3, 4, 5].map(i => i === 2 ? new THREE.MeshBasicMaterial({ visible: false }) : new THREE.MeshStandardMaterial({ map: texCaixote("#ffffff"), roughness: .6, side: THREE.DoubleSide })) },
+  papelao: { geo: new THREE.BoxGeometry(1, 1, 1), mat: new THREE.MeshStandardMaterial({ map: texPapelao, roughness: .95 }) },
 };
 const inst = Object.fromEntries(Object.keys(PECAS).map(k => [k, []]));
-const PRETO = new THREE.Color(0x141414), PRATA = new THREE.Color(0xc9c9c4), CHAMPANHE = new THREE.Color(0xb9a888), CROMO = new THREE.Color(0xdadada), BRANCO = new THREE.Color(0xf4f1e8);
-const _m = new THREE.Matrix4(), _p = new THREE.Matrix4(), _q = new THREE.Quaternion(), _v = new THREE.Vector3(), _s = new THREE.Vector3(), _e = new THREE.Euler();
-let nCam = 0;
-function peca(tipo, base, px, py, pz, sx, sy, sz, cor, id) {
-  _p.compose(_v.set(px, py, pz), _q.identity(), _s.set(sx, sy, sz));
+const C = (h) => new THREE.Color(h);
+const PRETO = C(0x141414), PRATA = C(0xcfcfcb), CHAMPANHE = C(0xbba98a), CROMO = C(0xe0e0e0), CINZA_ESC = C(0x2a2a2a);
+const PAPEIS = [C(0xffffff), C(0xffffff), C(0xffffff), C(0xffc9d6), C(0xfff1a0), C(0xcff0c8), C(0xd0e4ff)];
+const CORES_CAIXOTE = [C(0xf2d21b), C(0xf2d21b), C(0xf2d21b), C(0xf2d21b), C(0x2fa84f), C(0xf08a24), C(0x3d7bd9)];
+const _p = new THREE.Matrix4(), _q = new THREE.Quaternion(), _v = new THREE.Vector3(), _s = new THREE.Vector3(), _e = new THREE.Euler();
+let nItem = 0;
+function mat(x, y, z, ry = 0, rx = 0, rz = 0, esc = 1) { return new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new THREE.Vector3(esc, esc, esc)); }
+function peca(tipo, base, px, py, pz, sx, sy, sz, cor, id = -1, rot = null) {
+  _q.identity(); if (rot) _q.setFromEuler(_e.set(rot[0], rot[1], rot[2]));
+  _p.compose(_v.set(px, py, pz), _q, _s.set(sx, sy, sz));
   inst[tipo].push({ m: base.clone().multiply(_p), cor, id });
 }
-function cameraProvisoria(x, y, z, giro = 0, opc = {}) {
-  const r = Math.random(), tipo = opc.tipo || (r < .55 ? "slr" : r < .75 ? "rf" : "compacta");
-  const id = nCam++;
-  _e.set(opc.tombo || 0, giro, opc.rolo || 0);
-  const base = new THREE.Matrix4().compose(_v.set(x, y, z), _q.setFromEuler(_e), _s.setScalar(opc.esc || 1));
+// Câmera provisória: corpo, chapa de cima, capô do prisma e lente. A frente (lente) aponta para +z local.
+function camera35(base, tipo) {
+  const id = nItem++;
   const cromada = Math.random() < .5;
   if (tipo === "compacta") {
-    const cor = [PRETO, PRATA, CHAMPANHE][Math.random() * 3 | 0];
+    const cor = sorteia([PRETO, PRATA, CHAMPANHE]);
     peca("corpo", base, 0, .033, 0, .112, .066, .036, cor, id);
     peca("lente", base, .015, .036, .022, .019, .019, .012, PRETO, id);
+    peca("vidroLente", base, .015, .036, .0285, .012, .012, 1, CINZA_ESC, id);
   } else {
     const w = tipo === "slr" ? .142 : .136;
     peca("corpo", base, 0, .03, 0, w, .058, .05, PRETO, id);
     peca("topo", base, 0, .07, 0, w, .022, .048, cromada ? CROMO : PRETO, id);
     if (tipo === "slr") peca("topo", base, 0, .093, .002, .05, .026, .042, cromada ? CROMO : PRETO, id);
-    const rl = tipo === "slr" ? .03 : .022, cl = tipo === "slr" ? .05 + Math.random() * .03 : .028;
-    peca("lente", base, 0, .038, .025 + cl / 2, rl, rl, cl, Math.random() < .25 ? CROMO : PRETO, id);
+    const rl = tipo === "slr" ? .03 : .022, cl = tipo === "slr" ? rnd(.045, .075) : .028;
+    peca("lente", base, 0, .038, .025 + cl / 2, rl, rl, cl, Math.random() < .2 ? CROMO : PRETO, id);
+    peca("vidroLente", base, 0, .038, .0255 + cl, rl * .75, rl * .75, 1, CINZA_ESC, id);
   }
-  if (opc.etiqueta !== false) peca("etiqueta", base, .04, .001, .055, .035, 1, .02, BRANCO, id);
   return id;
 }
-const camsOcultas = new Set();
+// Lente deitada com a frente para +z local, ou em pé.
+function lenteSolta(base, emPe = false) {
+  const id = nItem++;
+  const r = rnd(.026, .042), c = rnd(.035, .13), cor = Math.random() < .15 ? CROMO : PRETO;
+  if (emPe) {
+    peca("lente", base, 0, c / 2, 0, r, r, c, cor, id, [-Math.PI / 2, 0, 0]);
+    peca("vidroLente", base, 0, c + .001, 0, r * .8, r * .8, 1, CINZA_ESC, id, [-Math.PI / 2, 0, 0]);
+  } else {
+    peca("lente", base, 0, r, 0, r, r, c, cor, id);
+    peca("vidroLente", base, 0, r, c / 2 + .001, r * .8, r * .8, 1, CINZA_ESC, id);
+  }
+  return id;
+}
+function etiquetaPreco(base, x, y, z, larg = .032) {
+  peca("etiqueta", base, x, y, z, larg, larg * .7, 1, sorteia(PAPEIS), -1, [rnd(-.25, .1), rnd(-.3, .3), rnd(-.2, .2)]);
+}
 const malhasInst = {};
 function montarInstancias() {
   for (const [k, lista] of Object.entries(inst)) {
+    if (!lista.length) continue;
     const im = new THREE.InstancedMesh(PECAS[k].geo, PECAS[k].mat, lista.length);
     lista.forEach((it, i) => { im.setMatrixAt(i, it.m); im.setColorAt(i, it.cor); });
-    im.castShadow = k !== "etiqueta"; im.receiveShadow = true;
+    im.castShadow = PECAS[k].sombra !== false; im.receiveShadow = true;
     cena.add(im); malhasInst[k] = im;
   }
 }
-function esconderCameras(ids) {
+function esconderItens(ids) {
   const zero = new THREE.Matrix4().makeScale(0, 0, 0);
   for (const [k, lista] of Object.entries(inst)) {
+    if (!malhasInst[k]) continue;
     lista.forEach((it, i) => { if (ids.includes(it.id)) malhasInst[k].setMatrixAt(i, zero); });
     malhasInst[k].instanceMatrix.needsUpdate = true;
   }
-  ids.forEach(i => camsOcultas.add(i));
 }
 
-// ---------- vagas onde os modelos GLB entram ----------
-// Cada vaga guarda a posição e as câmeras provisórias que somem quando um modelo ocupa o lugar.
+// ---------- vagas para modelos GLB e colisão ----------
 const VAGAS = { balcao: [], "vitrine-1": [], "vitrine-2": [], "vitrine-3": [], junk: [] };
-function vaga(lugar, x, y, z, giro, ids = []) { VAGAS[lugar]?.push({ x, y, z, giro, ids, livre: true }); }
-
-// ---------- colisão ----------
+function vaga(lugar, pos, giro, ids = []) { VAGAS[lugar]?.push({ x: pos.x, y: pos.y, z: pos.z, giro, ids, livre: true }); }
 const solidos = []; // retângulos no chão: [xmin, xmax, zmin, zmax]
 function solido(x0, x1, z0, z1) { solidos.push([Math.min(x0, x1), Math.max(x0, x1), Math.min(z0, z1), Math.max(z0, z1)]); }
+// retângulo de colisão de algo centrado em (cx, cz), com largura w (eixo x local) e fundo d, girado de 'giro' (múltiplos de 90°)
+function solidoGirado(cx, cz, w, d, giro) {
+  const vira = Math.abs(Math.sin(giro)) > .5;
+  const hx = (vira ? d : w) / 2, hz = (vira ? w : d) / 2;
+  solido(cx - hx, cx + hx, cz - hz, cz + hz);
+}
+
+// ---------- caixote plástico com junk dentro ----------
+function caixote(base, w = .5, h = .3, d = .36, cheio = true, lugar = "junk") {
+  peca("caixote", base, 0, h / 2, 0, w, h, d, sorteia(CORES_CAIXOTE));
+  if (!cheio) return;
+  const n = Math.round(w * d * 70);
+  for (let i = 0; i < n; i++) {
+    const lx = rnd(-.5, .5) * (w - .1), lz = rnd(-.5, .5) * (d - .1), y = h * rnd(.55, .9);
+    if (Math.random() < .55) {
+      // lente ou câmera dentro de saquinho plástico
+      peca("saco", base, lx, y, lz, rnd(.05, .075), rnd(.035, .05), rnd(.05, .07), C(0xffffff), -1, [rnd(-.4, .4), rnd(6.28), rnd(-.4, .4)]);
+      lenteSolta(base.clone().multiply(mat(lx, y - .03, lz, rnd(6.28), rnd(-.5, .5), rnd(-.5, .5))));
+    } else {
+      const id = camera35(base.clone().multiply(mat(lx, y - .04, lz, rnd(6.28), rnd(-.6, .6), rnd(-.6, .6))), sorteia(["slr", "rf", "compacta", "compacta"]));
+      if (i > n - 3) vaga(lugar, _v.set(lx, h, lz).applyMatrix4(base).clone(), rnd(6.28), [id]);
+    }
+  }
+}
+// fileira de caixotes no chão ao longo de um segmento (giro: para onde a "frente" aponta)
+function filaCaixotes(cx, cz, comp, giro, empilha = .35) {
+  const base = mat(cx, 0, cz, giro);
+  const n = Math.max(1, Math.round(comp / .52));
+  for (let i = 0; i < n; i++) {
+    const x = -comp / 2 + (i + .5) * comp / n;
+    const dois = Math.random() < empilha;
+    if (dois) caixote(base.clone().multiply(mat(x, 0, 0)), .5, .3, .36, false);
+    caixote(base.clone().multiply(mat(x + rnd(-.02, .02), dois ? .3 : 0, rnd(-.02, .02), rnd(-.05, .05))), .5, .3, .36, true);
+  }
+  solidoGirado(cx, cz, comp, .36, giro);
+}
+
+// ---------- armário de vidro alto, lotado ----------
+// (cx, cz): centro no chão; giro: para onde a frente de vidro aponta (0 = +z); larg: largura da frente.
+function armario(cx, cz, giro, larg, { alt = 1.95, prof = .45, prat = 8, topo = true, nome = null } = {}) {
+  const g = new THREE.Group(); g.position.set(cx, 0, cz); g.rotation.y = giro; cena.add(g);
+  const base = mat(cx, 0, cz, giro);
+  const zf = prof / 2, zt = -prof / 2;
+  caixa(larg, .1, prof, 0, .05, 0, M.cinza, true, g);                          // rodapé
+  caixa(larg, .03, prof, 0, alt, 0, M.aluminio, true, g);                      // tampo
+  caixa(larg, alt - .1, .02, 0, .05 + (alt - .1) / 2, zt + .01, M.fundoArmario, false, g);
+  for (const sx of [-1, 1]) {
+    caixa(.035, alt, .035, sx * (larg / 2 - .018), alt / 2, zf - .018, M.aluminio, false, g);
+    caixa(.02, alt - .1, prof, sx * (larg / 2 - .01), .05 + (alt - .1) / 2, 0, M.vidro, false, g);
+    caixa(.012, alt - .2, .012, sx * (larg / 2 - .04), .1 + (alt - .2) / 2, zf - .03, M.ledArmario, false, g); // fita de LED vertical
+  }
+  // portas de correr de vidro, com o perfil de alumínio no meio
+  plano(larg - .04, alt - .12, M.vidro, 0, .1 + (alt - .12) / 2, zf, 0, 0, g);
+  caixa(.025, alt - .12, .02, rnd(-.1, .1) * larg, .1 + (alt - .12) / 2, zf - .005, M.aluminio, false, g);
+  caixa(larg, .03, .03, 0, .1, zf - .015, M.aluminio, false, g);
+  // prateleiras de vidro e mercadoria
+  const ys = Array.from({ length: prat }, (_, i) => .11 + i * (alt - .2) / prat);
+  const ids = [];
+  ys.forEach((y, k) => {
+    if (k > 0) caixa(larg - .05, .01, prof - .05, 0, y, -.005, M.vidro, false, g);
+    // fileira de trás: lentes em pé, mais apertadas
+    for (let x = -larg / 2 + .07; x < larg / 2 - .05; x += rnd(.075, .095)) lenteSolta(base.clone().multiply(mat(x, y + .006, -prof / 2 + .09)), true);
+    // fileira da frente: câmeras e lentes deitadas, cada uma com etiqueta
+    const fila = [];
+    for (let x = -larg / 2 + .09; x < larg / 2 - .07;) {
+      const ehCam = Math.random() < .5, tipo = sorteia(["slr", "slr", "rf", "compacta"]);
+      const w = ehCam ? (tipo === "compacta" ? .115 : .145) : .075;
+      const cx2 = x + w / 2 - .04;
+      const b = base.clone().multiply(mat(cx2, y + .006, .03, rnd(-.12, .12)));
+      const id = ehCam ? camera35(b, tipo) : lenteSolta(b);
+      etiquetaPreco(base, cx2 + rnd(-.02, .02), y + rnd(.03, .05), .14);
+      fila.push({ id, x: cx2, y: y + .006 });
+      x += w + rnd(.01, .03);
+    }
+    ids.push(fila);
+  });
+  // em cima do armário: caixotes vazios e caixas de papelão, até perto do teto
+  if (topo) {
+    for (let x = -larg / 2 + .27; x < larg / 2 - .25; x += rnd(.5, .62)) {
+      const b = base.clone().multiply(mat(x, alt + .015, rnd(-.03, .03), rnd(-.06, .06)));
+      if (Math.random() < .6) caixote(b, .5, Math.min(.26, ALT - alt - .06), .38, false);
+      else { const h = Math.min(rnd(.15, .3), ALT - alt - .04); peca("papelao", b, 0, h / 2, 0, rnd(.3, .46), h, rnd(.25, .38), C(0xffffff)); }
+    }
+  }
+  if (nome) quadro(placa([nome[0], [nome[1], .5]], { w: 256, h: 64, fundo: "#1e3c8c" }), Math.min(.6, larg * .5), .15, 0, alt - .09, zf + .012, 0, g);
+  // papeizinhos colados no vidro
+  for (let i = 0; i < Math.round(larg * 1.2); i++) quadro(papel(Math.random() < .3 ? "foto" : "aviso"), .09, .12, rnd(-.45, .45) * larg, rnd(.3, 1.6), zf + .004, 0, g, rnd(-.04, .04));
+  solidoGirado(cx, cz, larg, prof, giro);
+  // posição de mundo de um item da fileira da frente, para virar vaga de GLB
+  return { ids, mundo: (x, y) => new THREE.Vector3(x, y, .03).applyMatrix4(base), giro };
+}
 
 // ---------- a sala ----------
-plano(LARG, FUNDO, M.piso, 0, 0, -FUNDO / 2, 0, -Math.PI / 2);
+plano(LARG, FUNDO, M.carpete, 0, 0, -FUNDO / 2, 0, -Math.PI / 2);
 plano(LARG, FUNDO, M.forro, 0, ALT, -FUNDO / 2, 0, Math.PI / 2);
 plano(FUNDO, ALT, M.parede, XE, ALT / 2, -FUNDO / 2, Math.PI / 2);
 plano(FUNDO, ALT, M.parede, XD, ALT / 2, -FUNDO / 2, -Math.PI / 2);
 plano(LARG, ALT, M.parede, 0, ALT / 2, -FUNDO);
-caixa(.02, .12, FUNDO, XE + .01, .06, -FUNDO / 2, M.madeira, false);
-caixa(.02, .12, FUNDO, XD - .01, .06, -FUNDO / 2, M.madeira, false);
 
-// Frente: porta de vidro no meio e vitrines para a rua nos lados.
+// Frente: porta de vidro, rua de noite lá fora e a parede da entrada cheia de papéis.
 {
-  const z = 0;
-  caixa(LARG, .5, .08, 0, ALT - .25, z, M.movel, false);           // testeira
-  caixa(.5, .55, .5, XE + .25, .275, z - .25, M.movel);             // base das vitrines da rua
-  caixa(.5, .55, .5, XD - .25, .275, z - .25, M.movel);
-  for (const sx of [-1, 1]) {
-    const cx = sx * (LARG / 2 - .5);
-    plano(1.0, ALT - 1.05, M.vidro, cx, .55 + (ALT - 1.05) / 2, z - .02);
-    caixa(.03, ALT - .5, .05, sx * .5, (ALT - .5) / 2, z, M.aluminio, false);
-  }
-  plano(1.0, ALT - .5, M.vidro, 0, (ALT - .5) / 2, z - .02);         // porta
-  caixa(.02, .3, .03, .4, 1.05, z - .05, M.aluminio, false);         // puxador
-  plano(LARG + 8, ALT + 3, M.rua, 0, ALT / 2, z + 2.5);              // rua de noite lá fora
-  // câmeras viradas para a rua nas vitrines da frente
-  for (const sx of [-1, 1]) for (let i = 0; i < 4; i++) cameraProvisoria(sx * (LARG / 2 - .12 - i * .1), .55, -.2 - (i % 2) * .15, Math.PI + (Math.random() - .5) * .4);
+  const xp0 = -.4, xp1 = .55;
+  plano(xp1 - xp0, ALT - .25, M.vidro, (xp0 + xp1) / 2, (ALT - .25) / 2, -.01);
+  caixa(LARG, .25, .1, 0, ALT - .125, 0, M.branco, false);
+  caixa(.05, ALT, .1, xp0, ALT / 2, 0, M.aluminio, false); caixa(.05, ALT, .1, xp1, ALT / 2, 0, M.aluminio, false);
+  plano(XD - xp1, ALT - .25, M.parede, (XD + xp1) / 2, (ALT - .25) / 2, -.02, Math.PI);
+  plano(LARG + 6, ALT + 3, M.rua, 0, ALT / 2, 3, Math.PI);
+  quadro(placa(["営業時間", ["AM10:30~PM7:30", .7], ["中古カメラ", .6]], { w: 256, h: 256, fundo: "#fbfaf6", cor: "#222" }), .3, .3, 1.0, 1.65, -.03, Math.PI);
+  quadro(placa(["CARD OK", ["カード使えます", .6]], { w: 256, h: 128, fundo: "#1f4fa8" }), .26, .13, 1.35, 1.45, -.03, Math.PI);
+  quadro(placa(["TAX FREE", ["免税", .8]], { w: 256, h: 128, fundo: "#c3261c" }), .26, .13, 1.62, 1.45, -.03, Math.PI);
+  for (let i = 0; i < 6; i++) quadro(papel(i % 2 ? "foto" : "aviso"), .2, .25, .8 + (i % 3) * .3, .95 + (i / 3 | 0) * .32, -.03, Math.PI, raiz, rnd(-.05, .05));
   solido(XE, XD, -.05, .5);
 }
 
-// Lado esquerdo: armários altos com portas de vidro, cheios de câmeras.
-const ESQ_PROF = .45, Z_INI = -1.2, Z_FIM = -9.2;
+// Armários: frente esquerda (de costas para a rua), parede esquerda, fundo, parede direita e a ilha do meio.
+armario(-1.45, -.24, Math.PI, 1.9, { nome: ["一眼レフ", "SLR"] });
+const A_ESQ1 = armario(XE + .225, -2.0, Math.PI / 2, 2.7, { nome: ["レンズ", "LENSES"] });
+armario(XE + .225, -4.75, Math.PI / 2, 2.7);
+armario(-.55, -FUNDO + .225, 0, 2.8, { nome: ["レンジファインダー", "RANGEFINDER"] });
+const A_DIR = armario(XD - .225, -3.65, -Math.PI / 2, 2.4, { nome: ["コンパクト", "COMPACT"] });
+armario(-.575, -3.3, -Math.PI / 2, 3.0, { alt: 1.85, nome: ["動作確認済", "TESTED OK"] });
+const ILHA_D = armario(-.125, -3.3, Math.PI / 2, 3.0, { alt: 1.85 });
+armario(-.35, -1.6, 0, .9, { alt: 1.85, prof: .35, prat: 7, topo: false }); // ponta da ilha, de frente para a porta
+// vagas de GLB na altura dos olhos (prateleira 6 de 8), três por vitrine
+function vagasDe(a, lugar, prat = 5) {
+  const fila = a.ids[prat]; if (!fila) return;
+  [1, Math.floor(fila.length / 2), fila.length - 2].forEach(i => { const it = fila[i]; if (it) vaga(lugar, a.mundo(it.x, it.y), a.giro, [it.id]); });
+}
+vagasDe(ILHA_D, "vitrine-1"); vagasDe(A_DIR, "vitrine-2"); vagasDe(A_ESQ1, "vitrine-3");
+
+// Placas grandes: faixa amarela de liquidação e a placa oval da loja, como nas fotos.
+quadro(placa(["Kamera Mori SALE", ["中古カメラ · レンズ · 特価", .4, .02]], { w: 1024, h: 200, fundo: "#f5d21a", cor: "#111", faixas: [[.8, .06, "#2a5fb0"], [.9, .05, "#2a5fb0"]] }), 2.3, .4, XE + .46, ALT - .2, -2.2, Math.PI / 2);
 {
-  const x0 = XE, x1 = XE + ESQ_PROF, xm = (x0 + x1) / 2, h = 2.3, n = 4, lu = (Z_FIM - Z_INI) / n;
-  for (let u = 0; u < n; u++) {
-    const za = Z_INI + u * lu, zb = za + lu, zm = (za + zb) / 2, comp = Math.abs(lu);
-    caixa(ESQ_PROF, .3, comp, xm, .15, zm, M.madeira);                // rodapé
-    caixa(.02, h - .3, comp, x0 + .02, .3 + (h - .3) / 2, zm, M.movel, false); // fundo escuro
-    caixa(ESQ_PROF, .04, comp, xm, h, zm, M.madeira);                 // tampo
-    caixa(.03, h, .03, x1 - .015, h / 2, za, M.aluminio, false);      // montante
-    caixa(ESQ_PROF, h - .3, .03, xm, .3 + (h - .3) / 2, za, M.madeira);
-    plano(comp - .04, h - .32, M.vidro, x1, .3 + (h - .32) / 2, zm, Math.PI / 2);
-    const prat = [.3, .62, .94, 1.26, 1.58, 1.9];
-    prat.forEach((y, k) => {
-      if (k > 0) caixa(ESQ_PROF - .04, .015, comp - .04, xm, y, zm, M.vidro, false);
-      caixa(.006, .012, comp - .06, x1 - .03, y + .2, zm, M.luzVitrine, false); // fita de luz
-      const qtd = 9 + (Math.random() * 3 | 0);
-      for (let i = 0; i < qtd; i++) {
-        const z = za - .12 - i * (comp - .2) / qtd + (Math.random() - .5) * .03;
-        cameraProvisoria(x0 + .2 + (Math.random() - .5) * .05, y + .008, z, Math.PI / 2 + (Math.random() - .5) * .3);
-      }
-    });
-  }
-  caixa(.03, h, .03, x1 - .015, h / 2, Z_FIM, M.aluminio, false);
-  solido(XE, x1, Z_INI, Z_FIM);
-  // placas penduradas acima dos armários
-  placaMesh(placa(["フィルム一眼レフ", ["FILM SLR · 一眼", .55]], { fundo: "#1f3b5c" }), .9, .22, x1 + .01, 2.48, -3, Math.PI / 2);
-  placaMesh(placa(["レンジファインダー", ["RANGEFINDER", .55]], { fundo: "#1f3b5c" }), .9, .22, x1 + .01, 2.48, -7, Math.PI / 2);
+  const oval = new THREE.Mesh(new THREE.PlaneGeometry(.75, .3), matTex(placa(["MORI"], { w: 512, h: 200, fundo: "#f5d21a", cor: "#111", oval: true }), .25, true));
+  oval.position.set(-.35, 2.02, -1.41); cena.add(oval);
 }
 
-// Lado direito: vitrines baixas de vidro (balcões expositores) e prateleiras de lentes na parede.
-const DIR_PROF = .6;
+// Caixotes de junk no chão, encostados nos armários (deixam o corredor bem apertado).
+filaCaixotes(XE + .45 + .18, -3.4, 1.6, Math.PI / 2, .3);
+filaCaixotes(.1 + .18, -2.5, 1.5, -Math.PI / 2, .4);
+filaCaixotes(-.2, -FUNDO + .45 + .18, 1.0, 0, .5);
+filaCaixotes(-1.65, -.45 - .18, 1.0, Math.PI, .2);
+quadro(placa(["ジャンク", ["JUNK ¥500〜", .6]], { w: 256, h: 160, fundo: "#f2d23c", cor: "#1a1a1a", borda: "#1a1a1a", inclina: -.05 }), .26, .16, XE + .45 + .37, .62, -3.4, Math.PI / 2);
+quadro(placa(["ジャンク", ["現状品 · ¥1,000", .5]], { w: 256, h: 160, fundo: "#f2d23c", cor: "#1a1a1a", borda: "#1a1a1a", inclina: .04 }), .26, .16, .1 + .37, .62, -2.5, -Math.PI / 2);
+
+// Lado direito, perto da porta: pilha de caixas de papelão e gaveteiros de plástico transparente.
 {
-  const x1 = XD, x0 = XD - DIR_PROF, xm = (x0 + x1) / 2, n = 4, lu = (Z_FIM - Z_INI) / n, comp = Math.abs(lu);
-  for (let u = 0; u < n; u++) {
-    const za = Z_INI + u * lu, zb = za + lu, zm = (za + zb) / 2;
-    caixa(DIR_PROF, .3, comp - .02, xm, .15, zm, M.movel);
-    caixa(DIR_PROF - .02, .01, comp - .04, xm, .305, zm, M.feltro, false);
-    caixa(DIR_PROF - .04, .012, comp - .06, xm, .64, zm, M.vidro, false);
-    // caixilho de alumínio
-    for (const zz of [za - .01, zb + .01]) for (const xx of [x0 + .01]) caixa(.02, .7, .02, xx, .65, zz, M.aluminio, false);
-    caixa(.02, .02, comp - .02, x0 + .01, 1.0, zm, M.aluminio, false);
-    plano(comp - .04, .69, M.vidro, x0, .655, zm, -Math.PI / 2);
-    plano(DIR_PROF, comp - .04, M.vidro, xm, 1.0, zm, 0, -Math.PI / 2);
-    for (const zz of [za - .01, zb + .01]) plano(DIR_PROF, .69, M.vidro, xm, .655, zz);
-    caixa(.4, .008, .02, xm + .05, .99, zm, M.luzVitrine, false);
-    const luzV = new THREE.PointLight(0xffd9a0, .5, 1.6, 2); luzV.position.set(xm, .95, zm); cena.add(luzV);
-    // câmeras: andar de baixo e de cima. As 3 primeiras de cima de cada vitrine (1 a 3) podem virar vagas de GLB.
-    for (const [y, nivel] of [[.31, 0], [.652, 1]]) {
-      const qtd = 6;
-      for (let i = 0; i < qtd; i++) {
-        const z = za - .2 - i * (comp - .4) / (qtd - 1);
-        const id = cameraProvisoria(xm + (nivel ? .02 : -.03), y, z, -Math.PI / 2 + (Math.random() - .5) * .3);
-        if (nivel === 1 && u < 3 && i % 2 === 0) vaga(`vitrine-${u + 1}`, xm + .02, y, z, -Math.PI / 2, [id]);
-      }
+  const x0 = XD - .5;
+  for (let z = -.5; z > -2.3; z -= .45) {
+    let y = 0;
+    while (y < ALT - .45) {
+      const h = rnd(.22, .4), transp = Math.random() < .35 && y < 1;
+      const b = mat(x0 + .22 + rnd(-.03, .03), y, z - .2, rnd(-.05, .05));
+      if (transp) { peca("caixote", b, 0, h / 2, 0, .44, h, .42, C(0xdfe8ee)); for (let i = 0; i < 4; i++) peca("saco", b, rnd(-.15, .15), h * .5, rnd(-.12, .12), .06, .04, .06, C(0xffffff)); }
+      else peca("papelao", b, 0, h / 2, 0, rnd(.38, .46), h, rnd(.34, .42), C(0xffffff));
+      y += h + .005;
     }
   }
-  solido(x0, XD, Z_INI, Z_FIM);
-  // prateleiras de lentes e caixas na parede acima das vitrines
-  const xs = XD - .14;
-  for (const y of [1.35, 1.75, 2.15]) {
-    caixa(.28, .02, Math.abs(Z_FIM - Z_INI), xs, y, (Z_INI + Z_FIM) / 2, M.madeiraClara);
-    for (let z = Z_INI - .15; z > Z_FIM + .1; z -= .1 + Math.random() * .06) {
-      if (Math.random() < .55) {
-        const r = .028 + Math.random() * .014, h = .05 + Math.random() * .12;
-        peca("lente", new THREE.Matrix4().compose(_v.set(xs + (Math.random() - .5) * .08, y + .01, z), _q.setFromEuler(_e.set(-Math.PI / 2, 0, 0)), _s.setScalar(1)), 0, 0, h / 2, r, r, h, Math.random() < .3 ? CROMO : PRETO, -1);
-      } else {
-        const cor = new THREE.Color().setHSL([.12, .0, .02, .58, .95][Math.random() * 5 | 0], .6, Math.random() < .4 ? .1 : .32);
-        const sx = .08 + Math.random() * .04, sy = .1 + Math.random() * .1;
-        peca("corpo", new THREE.Matrix4().makeTranslation(xs, y + .01 + sy / 2, z), 0, 0, 0, .14, sy, sx, cor, -1);
-      }
-    }
-  }
-  placaMesh(placa(["中古レンズ", ["USED LENSES", .55]], { fundo: "#3d5a2a" }), .9, .22, XD - .01, 2.48, -4.5, -Math.PI / 2);
+  solido(x0 - .02, XD, -2.3, -.3);
+  quadro(placa(["MORI", ["正規販売店", .5]], { w: 256, h: 160, fundo: "#f5d21a", cor: "#111" }), .34, .2, x0 - .01, 1.75, -2.45, -Math.PI / 2);
 }
 
-// Caixas de junk: cestos de papelão no corredor (deixam a passagem apertada) e um carrinho no fundo.
-function cestoJunk(x, z, w, d, h, yBase, giro = 0, lugar = "junk") {
-  const g = new THREE.Group(); g.position.set(x, yBase, z); g.rotation.y = giro; cena.add(g);
-  const t = .012;
-  const lados = [[w, h, t, 0, h / 2, d / 2], [w, h, t, 0, h / 2, -d / 2], [t, h, d, w / 2, h / 2, 0], [t, h, d, -w / 2, h / 2, 0], [w, t, d, 0, t / 2, 0]];
-  for (const [sx, sy, sz, px, py, pz] of lados) { const m = new THREE.Mesh(geoCaixa, M.papelao); m.scale.set(sx, sy, sz); m.position.set(px, py, pz); m.castShadow = m.receiveShadow = true; g.add(m); }
-  // câmeras amontoadas e tortas lá dentro
-  const qtd = Math.round(w * d * 110);
-  const cos = Math.cos(giro), sin = Math.sin(giro);
-  for (let i = 0; i < qtd; i++) {
-    const lx = (Math.random() - .5) * (w - .12), lz = (Math.random() - .5) * (d - .1);
-    const camada = i / qtd;
-    const id = cameraProvisoria(x + lx * cos + lz * sin, yBase + .02 + camada * (h - .07), z - lx * sin + lz * cos, Math.random() * Math.PI * 2,
-      { tombo: (Math.random() - .5) * 1.1, rolo: (Math.random() - .5) * 1.1, etiqueta: false });
-    if (i > qtd - 4) vaga(lugar, x + lx * cos + lz * sin, yBase + h - .03, z - lx * sin + lz * cos, Math.random() * 6.28, [id]);
-  }
-}
+// Balcão no canto do fundo à direita: vitrine baixa, tapete verde de corte, papelada, caixa registradora.
 {
-  // dois cestos sobre um suporte baixo, encostados nos armários da esquerda
-  const xc = XE + ESQ_PROF + .28;
-  caixa(.5, .45, 1.2, xc, .225, -5.3, M.movel);
-  cestoJunk(xc, -5.0, .46, .55, .22, .45);
-  cestoJunk(xc, -5.6, .46, .55, .22, .45);
-  solido(xc - .25, xc + .25, -5.9, -4.7);
-  placaMesh(placa(["ジャンク", ["JUNK ¥500〜", .6]], { w: 256, h: 160, fundo: "#f2d23c", cor: "#1a1a1a", borda: "#1a1a1a", inclina: -.05 }), .32, .2, xc + .255, .62, -5.3, Math.PI / 2);
-  // carrinho de junk no fundo do corredor
-  caixa(.7, .04, .5, 0, .55, -9.65, M.aluminio);
-  for (const [dx, dz] of [[-.32, -.22], [.32, -.22], [-.32, .22], [.32, .22]]) caixa(.025, .55, .025, dx, .275, -9.65 + dz, M.aluminio, false);
-  cestoJunk(0, -9.65, .66, .46, .2, .57, 0);
-  solido(-.38, .38, -9.92, -9.38);
-  placaMesh(placa(["ジャンク箱", ["動作未確認 · ¥1,000", .5]], { w: 256, h: 140, fundo: "#f2d23c", cor: "#1a1a1a", borda: "#1a1a1a", inclina: .04 }), .3, .17, 0, .69, -9.39);
+  const x0 = .95, z0 = -5.25, prof = .55, zc = z0 - prof / 2;
+  caixa(XD - x0, .35, prof, (x0 + XD) / 2, .175, zc, M.cinza);
+  plano(XD - x0, .6, M.vidro, (x0 + XD) / 2, .65, z0, 0);
+  caixa(XD - x0, .015, prof - .04, (x0 + XD) / 2, .6, zc, M.vidro, false);
+  caixa(XD - x0, .03, prof, (x0 + XD) / 2, .965, zc, M.madeira);
+  caixa(.03, .6, .03, x0 + .015, .65, z0 - .015, M.aluminio, false);
+  caixa(.03, .6, .03, x0 + .015, .65, z0 - prof + .015, M.aluminio, false);
+  plano(prof, .6, M.vidro, x0, .65, zc, Math.PI / 2);
+  const b = mat(0, 0, 0);
+  for (let x = x0 + .1; x < XD - .1; x += .16) { camera35(mat(x, .36, zc + .05, rnd(-.2, .2)), sorteia(["slr", "rf", "compacta"])); etiquetaPreco(b, x, .4, z0 - .05); }
+  for (let x = x0 + .1; x < XD - .1; x += .12) lenteSolta(mat(x, .61, zc, rnd(-.3, .3)));
+  caixa(.45, .004, .32, 1.35, .982, zc + .04, M.tapeteVerde, false);
+  caixa(.3, .13, .26, 2.05, 1.045, zc - .05, M.fundoArmario);
+  for (let i = 0; i < 7; i++) { const p = quadro(papel("aviso"), .16, .21, rnd(1.1, 2.2), .983 + i * .0005, zc + rnd(-.12, .12)); p.rotation.set(-Math.PI / 2, 0, rnd(6.28)); }
+  for (let i = 0; i < 4; i++) vaga("balcao", new THREE.Vector3(1.15 + i * .15, .98, zc + .14), Math.PI + rnd(-.3, .3));
+  solido(x0, XD, -FUNDO, z0);
+  // parede atrás do balcão: calendário, fotos, avisos e prateleira com tralha
+  quadro(papel("calendario"), .42, .5, XD - .02, 1.5, -6.0, -Math.PI / 2);
+  for (let i = 0; i < 8; i++) quadro(papel(i % 3 ? "foto" : "aviso"), .22, .2, XD - .02, rnd(1.05, 1.95), rnd(-6.3, -6.9), -Math.PI / 2, raiz, rnd(-.06, .06));
+  caixa(1.5, .02, .3, (x0 + XD) / 2 + .2, 1.95, -FUNDO + .15, M.madeira);
+  for (let x = x0 + .1; x < XD - .1; x += rnd(.16, .26)) { const h = rnd(.12, .3); peca("papelao", mat(x, 1.96, -FUNDO + .16, rnd(-.1, .1)), 0, h / 2, 0, rnd(.12, .22), h, .24, C(0xffffff)); }
+  quadro(placa(["高価買取", ["COMPRAMOS SUA CÂMERA", .4]], { w: 256, h: 320, fundo: "#c3261c" }), .3, .38, x0 + .25, 1.55, -FUNDO + .01);
 }
 
-// Balcão do caixa no fundo, com a área dos funcionários atrás.
+// Teto: lâmpadas fluorescentes sem calha, ar-condicionado de teto e detector de fumaça.
 {
-  const z0 = -10.2, z1 = -10.8, zm = (z0 + z1) / 2, x0 = XE, x1 = .7;
-  caixa(x1 - x0, .92, z0 - z1, (x0 + x1) / 2, .46, zm, M.madeira);
-  caixa(x1 - x0 + .04, .04, z0 - z1 + .06, (x0 + x1) / 2, .94, zm, M.madeiraClara);
-  // tapete de feltro e caixa registradora
-  caixa(.5, .006, .35, -.35, .963, zm + .05, M.feltro, false);
-  caixa(.32, .14, .28, -1.1, 1.03, zm - .05, M.movel);
-  caixa(.3, .05, .02, -1.1, 1.13, zm - .19, M.luzVitrine, false);
-  for (let i = 0; i < 4; i++) vaga("balcao", -.55 + i * .17, .966, zm + .07, (Math.random() - .5) * .5);
-  // corrente "STAFF ONLY" no vão
-  caixa(XD - x1, .01, .01, (x1 + XD) / 2, .8, zm, new THREE.MeshStandardMaterial({ color: 0xc23b22 }), false);
-  placaMesh(placa(["STAFF ONLY"], { w: 256, h: 64, fundo: "#c23b22" }), .3, .075, (x1 + XD) / 2, .74, zm + .01);
-  solido(XE, XD, -FUNDO, z0);
-  // fundo: estantes de caixas e placa da loja
-  caixa(LARG, 2.2, .03, 0, 1.1, -FUNDO + .015, M.madeira, false);
-  for (const y of [.5, .95, 1.4, 1.85]) caixa(LARG, .025, .32, 0, y - .0125, -FUNDO + .16, M.madeiraClara);
-  for (const y of [.5, .95, 1.4, 1.85]) for (let x = XE + .12; x < XD - .1; x += .12 + Math.random() * .06) {
-    const cor = new THREE.Color().setHSL([.12, .0, .02, .58, .95, .33][Math.random() * 6 | 0], .55, Math.random() < .4 ? .1 : .32);
-    const sy = .14 + Math.random() * .16;
-    peca("corpo", new THREE.Matrix4().makeTranslation(x, y + sy / 2, -FUNDO + .25), 0, 0, 0, .1, sy, .18, cor, -1);
+  const tubos = [[-1.2, -1.1], [.9, -1.1], [-1.2, -3.4], [.9, -3.4], [-1.2, -5.7], [.9, -5.7], [-.3, -6.2], [1.7, -3.5]];
+  for (const [x, z] of tubos) {
+    caixa(.08, .03, 1.22, x, ALT - .015, z, M.branco, false);
+    caixa(.03, .03, 1.18, x - .02, ALT - .045, z, M.luz, false);
+    caixa(.03, .03, 1.18, x + .02, ALT - .045, z, M.luz, false);
   }
-  placaMesh(placa(["カメラ森", ["KAMERA MORI · 中古カメラ", .42]], { w: 1024, h: 256, fundo: "#16120e", cor: "#e9b44c", borda: "#e9b44c" }), 1.8, .45, 0, 2.42, -FUNDO + .36);
-  placaMesh(placa(["高価買取", ["COMPRAMOS SUA CÂMERA", .4]], { w: 256, h: 320, fundo: "#b8241c" }), .32, .4, XD - .01, 1.6, -10.6, -Math.PI / 2);
-}
-
-// Teto: calhas de lâmpadas fluorescentes e luzes pontuais ao longo do corredor.
-{
-  for (let z = -1; z > -FUNDO + .5; z -= 1.6) {
-    for (const x of [-.55, .55]) {
-      caixa(.16, .04, 1.25, x, ALT - .02, z, M.movel, false);
-      caixa(.035, .035, 1.2, x, ALT - .05, z, M.luz, false);
-    }
+  for (const [x, z] of [[.7, -2.2], [-1.2, -6.0]]) {
+    caixa(.62, .16, .62, x, ALT - .08, z, M.branco);
+    plano(.36, .36, matTex(texGrade, .05), x, ALT - .161, z, 0, Math.PI / 2);
   }
-  const pts = [-1.5, -4.2, -7, -9.8];
-  pts.forEach((z, i) => {
-    const l = new THREE.PointLight(0xfff0d8, 5.5, 0, 2); l.position.set(0, ALT - .2, z);
-    if (i < 3) { l.castShadow = true; l.shadow.mapSize.set(512, 512); l.shadow.bias = -.004; l.shadow.radius = 3; l.shadow.camera.near = .1; l.shadow.camera.far = 8; }
+  for (const [x, z] of [[-.4, -1.0], [1.4, -4.6]]) { const d = new THREE.Mesh(new THREE.CylinderGeometry(.06, .07, .035, 20), M.branco); d.position.set(x, ALT - .018, z); cena.add(d); }
+  const pts = [[-.2, -1.2, true], [-1.3, -3.4, true], [.9, -3.6, false], [-.3, -5.8, true], [1.7, -6.0, false]];
+  for (const [x, z, sombra] of pts) {
+    const l = new THREE.PointLight(0xf3f7ff, 3.2, 0, 2); l.position.set(x, ALT - .12, z);
+    if (sombra) { l.castShadow = true; l.shadow.mapSize.set(512, 512); l.shadow.bias = -.003; l.shadow.camera.near = .05; l.shadow.camera.far = 7; }
     cena.add(l);
-  });
-  cena.add(new THREE.HemisphereLight(0xfff4e2, 0x3a2f24, .55));
-  // placas penduradas atravessando o corredor
-  placaMesh(placa(["中古カメラ", ["CÂMERAS USADAS", .45]], { fundo: "#b8241c" }), .9, .22, 0, 2.38, -2.4);
-  placaMesh(placa(["掘り出し物", ["ACHADOS", .5]], { fundo: "#16120e", cor: "#e9b44c" }), .7, .18, 0, 2.38, -6.2);
+  }
+  cena.add(new THREE.HemisphereLight(0xf4f7ff, 0x50483c, .9));
+}
+
+// Bandeirinhas de vários países atravessando a loja logo abaixo do teto.
+{
+  const paises = ["uk", "fr", "de", "it", "se", "ca", "us", "jp", "ch", "br"];
+  const texs = Object.fromEntries(paises.map(p => [p, matTex(bandeira(p), .2)]));
+  const varais = [[XE + .5, -.6, XD - .6, -1.5], [XE + .5, -2.9, XD - .5, -2.6], [XE + .5, -5.4, .8, -5.5], [-.3, -.4, -.3, -6.4]];
+  let k = 0;
+  for (const [x0, z0, x1, z1] of varais) {
+    const dx = x1 - x0, dz = z1 - z0, comp = Math.hypot(dx, dz), ang = Math.atan2(dx, dz);
+    const fio = caixa(.004, .004, comp, (x0 + x1) / 2, ALT - .06, (z0 + z1) / 2, M.cinza, false); fio.rotation.y = ang;
+    for (let t = .2; t < comp - .1; t += .34) {
+      const f = new THREE.Mesh(new THREE.PlaneGeometry(.27, .18), texs[paises[k++ % paises.length]]);
+      f.position.set(x0 + dx * t / comp, ALT - .16, z0 + dz * t / comp);
+      f.rotation.y = ang + Math.PI / 2; f.rotation.z = rnd(-.05, .05);
+      cena.add(f);
+    }
+  }
 }
 
 montarInstancias();
@@ -368,7 +506,7 @@ function colocarModelo(obj, { lugar = "balcao", tamanho = .14, giro = 0, nome, p
   const v = lista.find(v => v.livre) || lista[0];
   if (!v) return;
   v.livre = false;
-  if (v.ids.length) esconderCameras(v.ids);
+  if (v.ids.length) esconderItens(v.ids);
   const caixaB = new THREE.Box3().setFromObject(obj), dim = caixaB.getSize(new THREE.Vector3());
   const esc = tamanho / Math.max(dim.x, dim.y, dim.z, 1e-6);
   obj.scale.multiplyScalar(esc);
@@ -396,17 +534,37 @@ addEventListener("drop", e => {
   if (!arq) { avisar("Arraste um arquivo .glb"); return; }
   arq.arrayBuffer().then(buf => loader.parse(buf, "", g => {
     colocarModelo(g.scene, { lugar: "balcao", tamanho: .14, nome: arq.name.replace(/\.(glb|gltf)$/i, "") });
-    avisar(`${arq.name} está no balcão, lá no fundo da loja.`);
+    avisar(`${arq.name} está no balcão, no canto do fundo à direita.`);
   }, err => avisar("Esse arquivo não abriu: " + (err?.message || "formato inválido"), 6000)));
 });
 
 // ---------- andar em primeira pessoa ----------
 const controles = new PointerLockControls(camera, document.body);
 const entrada = document.getElementById("entrada"), mira = document.getElementById("mira");
-entrada.addEventListener("click", () => controles.lock());
-controles.addEventListener("lock", () => { entrada.style.display = "none"; mira.style.display = "block"; });
-controles.addEventListener("unlock", () => { entrada.style.display = "flex"; mira.style.display = "none"; });
+// Se o navegador recusar travar o mouse (por exemplo dentro de uma prévia), o jogo passa a olhar arrastando o mouse.
+function modoArrasto() {
+  if (arrasto) return;
+  arrasto = true; entrada.style.display = "none"; mira.style.display = "block";
+  avisar("Segure o botão do mouse e arraste para olhar. WASD para andar.", 6000);
+}
+entrada.addEventListener("click", () => {
+  try { const p = renderer.domElement.ownerDocument.body.requestPointerLock?.(); p?.catch?.(modoArrasto); if (!document.body.requestPointerLock) modoArrasto(); }
+  catch { modoArrasto(); }
+});
+document.addEventListener("pointerlockerror", modoArrasto);
+controles.addEventListener("lock", () => { arrasto = false; entrada.style.display = "none"; mira.style.display = "block"; });
+controles.addEventListener("unlock", () => { if (!arrasto) { entrada.style.display = "flex"; mira.style.display = "none"; } });
+const olhar = new THREE.Euler(0, 0, 0, "YXZ");
+renderer.domElement.addEventListener("pointerdown", () => { if (arrasto) arrastando = true; });
+addEventListener("pointerup", () => { arrastando = false; });
+addEventListener("pointermove", (e) => {
+  if (!arrasto || !arrastando) return;
+  olhar.setFromQuaternion(camera.quaternion);
+  olhar.y -= e.movementX * .004; olhar.x = Math.max(-1.4, Math.min(1.4, olhar.x - e.movementY * .004));
+  camera.quaternion.setFromEuler(olhar);
+});
 
+let arrasto = false, arrastando = false;
 const teclas = {};
 addEventListener("keydown", e => { teclas[e.code] = true; });
 addEventListener("keyup", e => { teclas[e.code] = false; });
@@ -418,29 +576,28 @@ function livre(x, z) {
   return true;
 }
 const frente = new THREE.Vector3(), lado = new THREE.Vector3();
-let passo = 0;
-let antes = performance.now();
-function quadro() {
+let passo = 0, antes = performance.now();
+function frame() {
   const agora = performance.now(), dt = Math.min((agora - antes) / 1000, .05); antes = agora;
-  if (controles.isLocked) {
+  if (controles.isLocked || arrasto) {
     camera.getWorldDirection(frente); frente.y = 0; frente.normalize();
     lado.crossVectors(frente, camera.up);
-    let f = (teclas.KeyW || teclas.ArrowUp ? 1 : 0) - (teclas.KeyS || teclas.ArrowDown ? 1 : 0);
-    let l = (teclas.KeyD || teclas.ArrowRight ? 1 : 0) - (teclas.KeyA || teclas.ArrowLeft ? 1 : 0);
+    const f = (teclas.KeyW || teclas.ArrowUp ? 1 : 0) - (teclas.KeyS || teclas.ArrowDown ? 1 : 0);
+    const l = (teclas.KeyD || teclas.ArrowRight ? 1 : 0) - (teclas.KeyA || teclas.ArrowLeft ? 1 : 0);
     if (f || l) {
-      const vel = (teclas.ShiftLeft || teclas.ShiftRight ? 2.6 : 1.4) * dt, n = Math.hypot(f, l);
+      const vel = (teclas.ShiftLeft || teclas.ShiftRight ? 2.2 : 1.2) * dt, n = Math.hypot(f, l);
       const dx = (frente.x * f + lado.x * l) / n * vel, dz = (frente.z * f + lado.z * l) / n * vel;
       const p = camera.position;
-      if (livre(p.x + dx, p.z)) p.x += dx;      // um eixo de cada vez: desliza na parede em vez de travar
+      if (livre(p.x + dx, p.z)) p.x += dx;      // um eixo de cada vez: desliza no móvel em vez de travar
       if (livre(p.x, p.z + dz)) p.z += dz;
       passo += vel * 7;
     }
-    camera.position.y = OLHO + Math.sin(passo) * .012;
+    camera.position.y = OLHO + Math.sin(passo) * .01;
   }
   renderer.render(cena, camera);
 }
-renderer.setAnimationLoop(quadro);
+renderer.setAnimationLoop(frame);
 addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
 // Para testes: window.loja expõe a cena e a função de colocar modelos.
-window.loja = { cena, camera, colocarModelo, VAGAS };
+window.loja = { cena, camera, renderer, colocarModelo, VAGAS };
