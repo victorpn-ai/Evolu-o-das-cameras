@@ -29,7 +29,10 @@ A cada visita a loja sorteia, entre as câmeras do site, o que vai em cada lugar
 | Caixotes de junk | câmeras e lentes baratas (até US$ 150), por ¥500 a ¥3,000, no estado. 5% de chance de cair uma raridade |
 | Vitrine do balcão | as raridades (a partir de US$ 800) e, na prateleira de cima, lentes caras (a partir de US$ 600) |
 
-A fileira da frente de cada armário mistura câmeras e lentes do site; as lentes em pé no fundo são só enfeite.
+A fileira da frente de cada armário mistura câmeras e lentes do site, e as lentes em pé no fundo também são do estoque: tudo dá para pegar e inspecionar.
+Cada peça tem a sua etiqueta, com o nome, a nota em japonês (美品, 良品, 並品, ジャンク) e o preço. As etiquetas são desenhadas em poucas texturas grandes (`montarEtiquetas`).
+Os caixotes de junk ficam numa bancada baixa, inclinados para o corredor, para dar para ver dentro.
+Peça junk ou com marcas de uso aparece empoeirada, e lente com fungo ou névoa tem o vidro um pouco leitoso: é a pista para inspecionar.
 O sorteio dá mais peso às peças antigas (antes de 1980 valem 6, até 1995 valem 4, até 2008 valem 1,5, depois 0,5 e 0,3),
 então a loja tem mais câmera de filme que digital. Os armários de DSLR e mirrorless têm menos câmeras e mais lentes.
 
