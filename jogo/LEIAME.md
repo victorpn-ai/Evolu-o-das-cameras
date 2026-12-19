@@ -76,5 +76,13 @@ comparação de 19/12), fica como recurso secundário, para quando o Meshy não 
 Para só testar um arquivo, arraste o .glb para a janela do jogo: ele aparece em cima do balcão (não fica salvo).
 Modelos compactados como acima ficam entre 8 e 20 MB cada.
 
+## Performance
+- Sombras paradas: calculadas na montagem e quando algo muda (pegar, devolver, modelo novo), não a cada quadro.
+- Modelos 3D em dois níveis (LOD): na prateleira fica a versão leve de `modelos/longe/` (simplificada, textura 1K,
+  ~1–2 MB); a completa só carrega quando você chega a menos de ~1,3 m ou pega a câmera. A versão leve sai do mesmo
+  original com `optimize --simplify-ratio 0.08 --simplify-error 0.001 --compress meshopt --texture-compress webp --texture-size 1024`.
+- A mira só refaz o raio quando você anda ou vira a cabeça. Resolução limitada a 1,5× em telas de alta densidade.
+- Numa vista de teste, os triângulos desenhados por quadro caíram de 116 milhões para 0,6 milhão.
+
 ## Testar no computador
 Na pasta do repositório: `python3 -m http.server`, depois abra http://localhost:8000/jogo/

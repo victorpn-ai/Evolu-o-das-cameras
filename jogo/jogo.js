@@ -41,12 +41,16 @@ const nomeItem = (it) => it?.lente ? it.lente.nome : nomeCamera(it?.camera);
 
 // ---------- motor ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.0;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
+// A loja é parada: as sombras são calculadas só quando algo muda (montagem, modelo novo, pegar/devolver),
+// e não a cada quadro. Antes, as 3 lâmpadas com sombra redesenhavam a loja inteira 18 vezes por quadro.
+renderer.shadowMap.autoUpdate = false;
+const atualizarSombras = () => { renderer.shadowMap.needsUpdate = true; };
 document.body.prepend(renderer.domElement);
 
 const cena = new THREE.Scene();
@@ -648,6 +652,7 @@ quadro(placa(["ジャンク", ["現状品 · ¥1,000", .5]], { w: 256, h: 160, f
 
 montarInstancias();
 montarEtiquetas();
+atualizarSombras();
 
 // ---------- carregar modelos GLB ----------
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder); // os .glb vêm compactados com meshopt
@@ -711,32 +716,60 @@ function trocarTexturas() {
 }
 // Ajusta o modelo para o tamanho pedido, apoia no chão da vaga e coloca na cena.
 // Estrutura: pivo (fica na vaga, origem embaixo) > miolo (centro do modelo, é o que gira na mão) > obj.
-function colocarModelo(obj, { lugar = "balcao", vaga: vagaDada = null, tamanho = .14, giro = 0, nome, preco, ficha, junk = false, est = null } = {}) {
+function colocarModelo(obj, { lugar = "balcao", vaga: vagaDada = null, tamanho = .14, giro = 0, nome, preco, ficha, junk = false, est = null, completo = null } = {}) {
   const lista = VAGAS[lugar] || VAGAS.balcao;
   const v = vagaDada || lista.find(v => v.livre) || lista[0];
   if (!v) return;
   v.livre = false;
   if (v.ids.length) { esconderItens(v.ids); for (const id of v.ids) delete ITENS[id]; }
-  const caixaB = new THREE.Box3().setFromObject(obj), dim = caixaB.getSize(new THREE.Vector3());
-  const esc = tamanho / Math.max(dim.x, dim.y, dim.z, 1e-6);
-  obj.scale.multiplyScalar(esc);
-  caixaB.setFromObject(obj);
-  const centro = caixaB.getCenter(new THREE.Vector3()), alt = caixaB.max.y - caixaB.min.y;
-  obj.position.sub(centro);
-  const miolo = new THREE.Group(); miolo.position.y = alt / 2; miolo.add(obj);
+  const alt = normalizar(obj, tamanho);
+  // LOD: de longe aparece a versão leve; a completa (milhões de triângulos) só perto ou na mão (veja trazerCompleto)
+  const lod = new THREE.LOD(); lod.addLevel(obj, 0);
+  const miolo = new THREE.Group(); miolo.position.y = alt / 2; miolo.add(lod);
   miolo.rotation.y = THREE.MathUtils.degToRad(giro);
   const pivo = new THREE.Group(); pivo.add(miolo);
   pivo.position.set(v.x, v.y + .002, v.z);
   pivo.rotation.y = v.giro;
+  acabamento(obj, est);
+  if (nome || preco) { const e = etiqueta(nome, preco, est); e.position.set(0, .001, tamanho * .55).applyEuler(pivo.rotation).add(pivo.position); e.rotation.y = pivo.rotation.y; e.rotation.order = "YXZ"; cena.add(e); }
+  pivo.userData = { nome, preco, ficha, junk, est, tamanho, alt, miolo, lod, completo: completo || null, giroBase: miolo.quaternion.clone() };
+  cena.add(pivo); pegaveis.push(pivo);
+  atualizarSombras();
+  return pivo;
+}
+// escala o modelo para a maior medida = tamanho e centraliza na origem; devolve a altura
+function normalizar(obj, tamanho) {
+  const caixaB = new THREE.Box3().setFromObject(obj), dim = caixaB.getSize(new THREE.Vector3());
+  obj.scale.multiplyScalar(tamanho / Math.max(dim.x, dim.y, dim.z, 1e-6));
+  caixaB.setFromObject(obj);
+  obj.position.sub(caixaB.getCenter(new THREE.Vector3()));
+  return caixaB.max.y - caixaB.min.y;
+}
+// sombras, textura simplificada e poeira da peça gasta (só na textura simplificada, que é de cada cópia)
+function acabamento(obj, est) {
   obj.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } });
   try { prepararMateriais(obj); } catch (e) { console.warn("textura simplificada falhou", e); }
-  // peça gasta: a cor fica empoeirada (só na textura simplificada, que é de cada cópia)
   const nota = est?.estado?.nota;
   if (nota === "J" || nota === "C") obj.traverse(o => { const s = o.userData.materiais?.simples; if (s) s.color.lerp(PO, nota === "J" ? .35 : .15); });
-  if (nome || preco) { const e = etiqueta(nome, preco, est); e.position.set(0, .001, tamanho * .55).applyEuler(pivo.rotation).add(pivo.position); e.rotation.y = pivo.rotation.y; e.rotation.order = "YXZ"; cena.add(e); }
-  pivo.userData = { nome, preco, ficha, junk, est, tamanho, alt, miolo, giroBase: miolo.quaternion.clone() };
-  cena.add(pivo); pegaveis.push(pivo);
-  return pivo;
+}
+// Carrega a versão completa de um modelo quando você chega perto (ou pega) e põe no LOD.
+const PERTO = .9;
+function trazerCompleto(p) {
+  const u = p.userData; if (!u.completo || u.pedindo) return;
+  u.pedindo = true;
+  abrirGlb({ arquivo: u.completo }).then(obj => {
+    if (!obj) return;
+    normalizar(obj, u.tamanho); acabamento(obj, u.est);
+    if (!texturaSimples) obj.traverse(o => { if (o.userData.materiais) o.material = o.userData.materiais.orig; });
+    u.lod.levels[0].distance = PERTO; u.lod.addLevel(obj, 0); u.lod.levels.sort((a, b) => a.distance - b.distance);
+    u.completo = null;
+  });
+}
+let contaPerto = 0;
+const _pc = new THREE.Vector3();
+function conferirPerto() {
+  if (++contaPerto % 15) return;
+  for (const p of pegaveis) if (p.userData.completo && p.getWorldPosition(_pc).distanceTo(camera.position) < PERTO + .4) trazerCompleto(p);
 }
 // Cada arquivo .glb é baixado uma vez só; cada câmera na loja é uma cópia dele.
 const glbs = new Map();
@@ -744,8 +777,10 @@ function abrirGlb(item) {
   if (!glbs.has(item.arquivo)) glbs.set(item.arquivo, new Promise((ok, falha) => loader.load(item.arquivo, g => ok(g.scene), undefined, falha)));
   return glbs.get(item.arquivo).then(cena => cena.clone(true)).catch(() => { avisar(`Não consegui abrir ${item.arquivo}. Confira o nome do arquivo em modelos.js.`, 6000); return null; });
 }
+// Na prateleira entra a versão leve (item.longe); a completa vem quando você chega perto.
 function porModelo(est, item, vaga) {
-  abrirGlb(item).then(obj => obj && colocarModelo(obj, { ...item, vaga, nome: nomeCamera(est.camera), preco: est.preco, ficha: est.camera.id, junk: est.junk, est }));
+  const leve = item.longe ? { arquivo: item.longe } : item;
+  abrirGlb(leve).then(obj => obj && colocarModelo(obj, { ...item, vaga, nome: nomeCamera(est.camera), preco: est.preco, ficha: est.camera.id, junk: est.junk, est, completo: item.longe ? item.arquivo : null }));
 }
 // destaques do dono: as câmeras com modelo 3D, nas vagas da prateleira com a plaquinha
 DESTAQUES.forEach((est, i) => { const v = VAGAS.destaques[i]; if (v) porModelo(est, COM_MODELO.get(est.camera.id), v); });
@@ -921,7 +956,12 @@ const luzMao = new THREE.PointLight(0xffffff, 0, 1.5, 2); luzMao.position.set(.2
 const mirar = new THREE.Raycaster(); mirar.far = 1.8;
 const CENTRO = new THREE.Vector2(0, 0);
 let mirando = null, segurando = null, distMao = .35;
+const _ultPos = new THREE.Vector3(), _ultQ = new THREE.Quaternion();
+let miraForcada = true;
 function atualizarMira() {
+  // a mira (raio contra milhares de peças) só é refeita quando você anda ou olha para outro lado
+  if (!segurando && !miraForcada && camera.position.distanceToSquared(_ultPos) < 1e-6 && Math.abs(camera.quaternion.dot(_ultQ)) > .999999) return;
+  _ultPos.copy(camera.position); _ultQ.copy(camera.quaternion); miraForcada = false;
   mirando = null;
   if (!segurando) {
     mirar.setFromCamera(CENTRO, camera);
@@ -948,6 +988,7 @@ function pegar(p) {
   p.position.set(0, -u.alt / 2, -distMao); p.quaternion.identity();
   u.miolo.quaternion.copy(u.giroBase).premultiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(.3, -.5, 0)));
   controles.enabled = false; luzMao.intensity = 1.6;
+  trazerCompleto(p); atualizarSombras();
   if (u.ficha && FICHAS[u.ficha]) ultimaCamera = FICHAS[u.ficha];
   mostrarFicha(u);
 }
@@ -957,6 +998,7 @@ function devolver() {
   cena.add(p); p.position.copy(pos); p.quaternion.copy(quat);
   p.userData.miolo.quaternion.copy(p.userData.giroBase);
   segurando = null; controles.enabled = true; luzMao.intensity = 0;
+  atualizarSombras(); miraForcada = true;
   painel.classList.remove("ver");
 }
 function abrirNoSite() {
@@ -1050,6 +1092,7 @@ function frame() {
     camera.position.y = OLHO + Math.sin(passo) * .01;
   }
   andarInspecao(agora);
+  conferirPerto();
   if (controles.isLocked || arrasto) atualizarMira();
   renderer.render(cena, camera);
 }
@@ -1057,4 +1100,4 @@ renderer.setAnimationLoop(frame);
 addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
 // Para testes: window.loja expõe a cena e as funções principais.
-window.loja = { cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, pegavelDeItem, inspecionar };
+window.loja = { THREE, cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, pegavelDeItem, inspecionar };

@@ -9,12 +9,13 @@
 //   ficha:   id da câmera em dados/cameras.json (é por ele que a loja acha o modelo)
 //   tamanho: maior medida da câmera em metros (uma SLR com lente tem uns 0.15; uma compacta, uns 0.12)
 //   giro:    quanto girar em graus, se ela aparecer de lado (opcional)
+//   longe:   versão leve para a prateleira (opcional, em modelos/longe/); a completa só carrega quando você chega perto
 //
 // Nome e preço vêm do sorteio do estoque (estoque.js), não daqui.
 
 export const MODELOS = [
-  { arquivo: "modelos/a1.glb", tamanho: 0.15, ficha: "a1" },
-  { arquivo: "modelos/eos3000n.glb", tamanho: 0.15, ficha: "e3000n" },
-  { arquivo: "modelos/eos40d.glb", tamanho: 0.16, ficha: "40d" },
-  { arquivo: "modelos/sureshot80.glb", tamanho: 0.12, ficha: "ss80" },
+  { arquivo: "modelos/a1.glb", longe: "modelos/longe/a1.glb", tamanho: 0.15, ficha: "a1" },
+  { arquivo: "modelos/eos3000n.glb", longe: "modelos/longe/eos3000n.glb", tamanho: 0.15, ficha: "e3000n" },
+  { arquivo: "modelos/eos40d.glb", longe: "modelos/longe/eos40d.glb", tamanho: 0.16, ficha: "40d" },
+  { arquivo: "modelos/sureshot80.glb", longe: "modelos/longe/sureshot80.glb", tamanho: 0.12, ficha: "ss80" },
 ];
