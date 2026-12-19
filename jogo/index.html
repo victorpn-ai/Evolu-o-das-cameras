@@ -28,6 +28,20 @@
   #ficha dt { color: #9d9283; }
   #ficha dd { margin: 0; }
   #ficha p { margin: 0 0 12px; line-height: 1.45; color: #d8cfc0; font-size: 14px; }
+  #ficha .estado { margin: -6px 0 12px; font-size: 14px; color: #d8cfc0; }
+  #ficha .nota { display: inline-block; padding: 1px 7px; border-radius: 4px; font-weight: 700; background: #3a342b; color: #f3ece0; }
+  #ficha .nota.nA { background: #1f6b45; } #ficha .nota.nB { background: #2a5fb0; } #ficha .nota.nC { background: #7a5a22; } #ficha .nota.nJ { background: #f2d23c; color: #1a1a1a; }
+  #ficha h3 { margin: 14px 0 6px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #e9b44c; }
+  #ficha .inspecao div, #ficha .compat div { margin: 0 0 6px; font-size: 14px; line-height: 1.4; color: #d8cfc0; }
+  #ficha .fraco { color: #9d9283 !important; font-size: 13px !important; }
+  #ficha .defeito b { color: #ff9b8a; }
+  #ficha .ok, #ficha .fit.direto { color: #8fdca8 !important; }
+  #ficha .fit.adaptador, #ficha .fit.recorte { color: #f5d21a !important; }
+  #ficha .fit.nao { color: #ff9b8a !important; }
+  #ficha .valor { font-weight: 600; color: #f3ece0 !important; }
+  #ficha .veredito { padding: 6px 10px; border-radius: 6px; font-weight: 600; background: #2a251f; }
+  #ficha .veredito.achado { background: #1f6b45; color: #fff !important; }
+  #ficha .veredito.cilada { background: #7a2a22; color: #fff !important; }
   #ficha a { color: #e9b44c; font-size: 14px; }
   #ficha .atalho { margin-top: 8px; font-size: 12px; color: #9d9283; }
   #ficha kbd { padding: 0 5px; border: 1px solid #6b6153; border-radius: 3px; font: 11px ui-monospace, monospace; }
@@ -46,14 +60,14 @@
   <div class="caixa">
     <h1>Kamera Mori</h1>
     <div class="jp">カメラ森 · 中古カメラ</div>
-    <p>Uma loja apertada de câmeras usadas. O estoque muda a cada visita: explore as vitrines e as caixas de junk.</p>
-    <p><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> andar · mouse olhar · <kbd>Shift</kbd> correr · <kbd>E</kbd> ou clique pega a câmera · <kbd>T</kbd> troca a textura · <kbd>Esc</kbd> pausar</p>
+    <p>Uma loja apertada de câmeras e lentes usadas. O estoque muda a cada visita: garimpe as vitrines e as caixas de junk, inspecione cada peça e ache as raridades escondidas.</p>
+    <p><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> andar · mouse olhar · <kbd>Shift</kbd> correr · <kbd>E</kbd> ou clique pega a câmera ou lente · <kbd>I</kbd> inspeciona · <kbd>T</kbd> troca a textura · <kbd>Esc</kbd> pausar</p>
     <div class="botao">Clique para entrar</div>
     <div class="dica">Tem um modelo .glb? Arraste o arquivo para esta janela e ele aparece em cima do balcão.</div>
   </div>
 </div>
 <div id="dica"></div>
-<aside id="ficha"><h2></h2><div class="preco"></div><dl></dl><p></p><a href="../" target="_blank" rel="noopener">Ver no site →</a><div class="atalho">Aperte <kbd>F</kbd> para abrir no site, ou <kbd>Esc</kbd> e clique no link.</div></aside>
+<aside id="ficha"><h2></h2><div class="preco"></div><div class="estado"></div><dl></dl><p></p><div class="inspecao"></div><div class="compat"></div><a href="../" target="_blank" rel="noopener">Ver no site →</a><div class="atalho">Aperte <kbd>F</kbd> para abrir no site, ou <kbd>Esc</kbd> e clique no link.</div></aside>
 <div id="aviso"></div>
 <a id="voltar" href="../">← voltar ao site</a>
 <script type="module" src="./jogo.js"></script>

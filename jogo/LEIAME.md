@@ -8,7 +8,8 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 ## Arquivos
 - `index.html`: tela de entrada e controles.
 - `jogo.js`: a loja (armários de vidro, ilha no meio, caixotes de junk, balcão, bandeirinhas, papéis, luzes) e o andar em primeira pessoa. Se o navegador não deixar travar o mouse, olha-se arrastando.
-- `estoque.js`: o sorteio do estoque. Lê as câmeras do site (`dados/cameras.json`), separa por seção e entrega uma câmera para cada lugar da loja.
+- `estoque.js`: o sorteio do estoque. Lê as câmeras (`dados/cameras.json`) e as lentes do site (`dados/lentes/*.json`), separa por seção e entrega uma peça para cada lugar da loja, com mais chance para as antigas.
+- `achados.js`: nota da etiqueta, defeitos escondidos, valor de verdade e compatibilidade de montagem entre lente e câmera.
 - `modelos.js`: lista dos modelos 3D (.glb), ligados à câmera do site pelo id da ficha.
 - `modelos/`: onde ficam os arquivos .glb.
 - `vendor/`: Three.js r187 (licença MIT em `vendor/LICENSE-three.txt`).
@@ -18,27 +19,47 @@ A cada visita a loja sorteia, entre as câmeras do site, o que vai em cada lugar
 
 | Lugar | O que vende |
 |---|---|
-| Armário da frente (一眼レフ SLR) | SLRs de filme 35 mm |
-| Parede esquerda, perto da porta (レンズ LENSES) | só lentes |
+| Armário da frente (ミラーレス MIRRORLESS) | mirrorless |
+| Parede esquerda, perto da porta (レンズ LENSES) | só lentes (as 106 do site) |
 | Parede esquerda, fundo (デジタル一眼 DSLR) | DSLRs |
 | Fundo (レンジファインダー · 中判) | telemétricas e médio formato (TLR, Hasselblad...) |
 | Parede direita (コンパクト COMPACT) | compactas de filme, digitais e instantâneas |
-| Ilha, lado esquerdo (ミラーレス MIRRORLESS) | mirrorless |
+| Ilha, lado esquerdo (一眼レフ SLR) | SLRs de filme 35 mm |
 | Ilha, lado direito (動作確認済 TESTED OK) | de tudo; a prateleira com plaquinha vermelha mostra as câmeras com modelo 3D |
-| Caixotes de junk | as mais baratas (até US$ 150), por ¥500 a ¥3,000, no estado |
-| Vitrine do balcão | as raridades (a partir de US$ 800) |
+| Caixotes de junk | câmeras e lentes baratas (até US$ 150), por ¥500 a ¥3,000, no estado. 5% de chance de cair uma raridade |
+| Vitrine do balcão | as raridades (a partir de US$ 800) e, na prateleira de cima, lentes caras (a partir de US$ 600) |
+
+A fileira da frente de cada armário mistura câmeras e lentes do site; as lentes em pé no fundo são só enfeite.
+O sorteio dá mais peso às peças antigas (antes de 1980 valem 6, até 1995 valem 4, até 2008 valem 1,5, depois 0,5 e 0,3),
+então a loja tem mais câmera de filme que digital. Os armários de DSLR e mirrorless têm menos câmeras e mais lentes.
 
 Câmera sem modelo 3D aparece com um modelo provisório da forma dela (SLR, DSLR, mirrorless, telemétrica,
 compacta, médio formato ou TLR), e também dá para pegar e ver a ficha. Quando a câmera ganha um .glb em
 `modelos.js`, ela aparece com o modelo 3D em qualquer lugar onde for sorteada. O preço sai da faixa
 "usada hoje" do site convertida em iene. Para repetir um sorteio, abra `jogo/?semente=123`.
 
+## Achados: estado, defeitos e inspeção
+Cada peça sai do sorteio com uma nota de etiqueta (美品 Excelente, 良品 Bom, 並品 Com marcas de uso, ジャンク Junk) e,
+às vezes, defeitos escondidos: fungo, névoa, obturador travado, fotômetro morto, prisma manchado, sensor sujo,
+óleo nas lâminas, separação de bálsamo e outros (lista em `achados.js`). No junk quase tudo tem defeito; nas vitrines
+só 16% (o vendedor deixou passar); nas raras, 6%.
+
+Com a peça na mão, aperte **I** para inspecionar: ela vira contra a luz e, depois de um segundo e pouco, a ficha mostra
+o que foi achado, o valor de verdade e o veredito (achado, preço justo ou cilada). Fungo, névoa e riscos aparecem
+desenhados no vidro da lente. O preço da etiqueta varia de -15% a +20% em cima do valor de mercado.
+
+## Lentes e compatibilidade
+A ficha da lente mostra encaixe, focal, abertura e a dica de compra do site. A parte "Compatibilidade" diz se ela serve
+na última câmera que você pegou (direto, com adaptador, com recorte ou não serve) e em quantas câmeras da loja ela encaixa.
+A ficha da câmera diz quantas lentes da loja servem nela. As regras vêm da mesma tabela de flanges do site.
+F abre a lente na aba Lentes do site.
+
 ## Pôr uma câmera de verdade (GLB do Meshy ou do Sketchfab)
 1. Copie o arquivo para `jogo/modelos/` (nome sem espaço, ex.: `canon-ae1.glb`).
 2. Em `modelos.js`, adicione uma linha como os exemplos, com o id da câmera em `ficha`.
 3. O jogo ajusta o tamanho e apoia o modelo no lugar; a câmera provisória que estava ali some.
 
-Quando você mira numa câmera aparece a dica; clique ou aperte E para pegar. Arrastar o mouse gira, a roda aproxima, F abre a câmera no site, clique ou E devolve. Esc com a câmera na mão deixa a ficha aberta para clicar no link. T alterna entre a textura original do Meshy e a simplificada. A ficha vem de `dados/cameras.json` (o mesmo arquivo do site), pelo id em `ficha`.
+Quando você mira numa câmera ou lente aparece a dica; clique ou aperte E para pegar. Arrastar o mouse gira, I inspeciona, a roda aproxima, F abre a câmera no site, clique ou E devolve. Esc com a câmera na mão deixa a ficha aberta para clicar no link. T alterna entre a textura original do Meshy e a simplificada. A ficha vem de `dados/cameras.json` (o mesmo arquivo do site), pelo id em `ficha`.
 
 Veja o [checklist de qualidade](CHECKLIST-MESHY.md) e o [catálogo de modelos](modelos/CATALOGO.md). Os modelos atuais vieram do Meshy (imagem para 3D, ~30 créditos cada) e foram reduzidos com
 `npx @gltf-transform/cli optimize entrada.glb saida.glb --simplify-ratio 0.07 --simplify-error 0.0004 --texture-compress webp --texture-size 2048 --compress quantize --instance false --flatten false`
