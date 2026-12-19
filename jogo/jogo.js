@@ -5,6 +5,7 @@
 import * as THREE from "three";
 import { PointerLockControls } from "./vendor/addons/controls/PointerLockControls.js";
 import { GLTFLoader } from "./vendor/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "./vendor/addons/libs/meshopt_decoder.module.js";
 import { RoomEnvironment } from "./vendor/addons/environments/RoomEnvironment.js";
 import { MODELOS } from "./modelos.js";
 import { criarEstoque } from "./estoque.js";
@@ -220,7 +221,18 @@ const CORES_CAIXOTE = [C(0xf2d21b), C(0xf2d21b), C(0xf2d21b), C(0xf2d21b), C(0x2
 const _p = new THREE.Matrix4(), _q = new THREE.Quaternion(), _v = new THREE.Vector3(), _s = new THREE.Vector3(), _e = new THREE.Euler();
 let nItem = 0;
 function mat(x, y, z, ry = 0, rx = 0, rz = 0, esc = 1) { return new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new THREE.Vector3(esc, esc, esc)); }
+// Desgaste visível: peça junk ou "com marcas de uso" sai empoeirada; lente com fungo/névoa tem o vidro um pouco leitoso
+// (só quem olha de perto percebe; a inspeção confirma). Ajustado por marcarDesgaste() antes de montar cada peça.
+const PO = C(0x8a7d66), LEITOSO = C(0xb9bdb6);
+let sujeira = 0, vidroRuim = 0;
+function marcarDesgaste(est) {
+  const e = est?.estado;
+  sujeira = !e ? 0 : e.nota === "J" ? .3 + .08 * e.defeitos.length : e.nota === "C" ? .14 : 0;
+  vidroRuim = e?.defeitos.some(d => d.vis) ? (e.nota === "J" ? .45 : .28) : 0;
+}
 function peca(tipo, base, px, py, pz, sx, sy, sz, cor, id = -1, rot = null) {
+  if (sujeira && (tipo === "corpo" || tipo === "topo" || tipo === "lente")) cor = cor.clone().lerp(PO, sujeira);
+  if (vidroRuim && tipo === "vidroLente") cor = cor.clone().lerp(LEITOSO, vidroRuim);
   _q.identity(); if (rot) _q.setFromEuler(_e.set(rot[0], rot[1], rot[2]));
   _p.compose(_v.set(px, py, pz), _q, _s.set(sx, sy, sz));
   inst[tipo].push({ m: base.clone().multiply(_p), cor, id });
@@ -235,6 +247,7 @@ function camera35(base, tipo, est = null) {
   const ano = est?.camera?.y || 1975;
   const cromada = ano < 1988 && Math.random() < .5;
   if (est) ITENS[id] = { ...est, base };
+  marcarDesgaste(est);
   if (tipo === "compacta") {
     const digital = /digital/.test(est?.camera?.t || "");
     const cor = digital ? sorteia([PRETO, PRATA, PRATA, VERMELHO, AZUL]) : sorteia([PRETO, PRATA, CHAMPANHE]);
@@ -273,6 +286,7 @@ function camera35(base, tipo, est = null) {
     peca("lente", base, 0, .038, .025 + cl / 2, rl, rl, cl, Math.random() < .2 ? CROMO : PRETO, id);
     peca("vidroLente", base, 0, .038, .0255 + cl, rl * .75, rl * .75, 1, CINZA_ESC, id);
   }
+  sujeira = vidroRuim = 0;
   return id;
 }
 // Uma câmera do estoque para um lugar da loja ("slr", "junk", ...). Sem dados, sorteia uma forma qualquer.
@@ -284,7 +298,8 @@ function cameraDoEstoque(base, lugar, formas = ["slr", "rf", "compacta"]) {
 // est: uma lente do estoque (dá para pegar e inspecionar); sem est, é só enfeite.
 function lenteSolta(base, emPe = false, est = null) {
   const id = nItem++;
-  if (est) ITENS[id] = { ...est, base };
+  if (est) ITENS[id] = { ...est, base, emPe };
+  marcarDesgaste(est);
   const r = est?.tam.r ?? rnd(.026, .042), c = est?.tam.c ?? rnd(.035, .13);
   const cor = (est ? (est.lente.ano || 2000) < 1975 && Math.random() < .5 : Math.random() < .15) ? CROMO : PRETO;
   if (emPe) {
@@ -294,10 +309,67 @@ function lenteSolta(base, emPe = false, est = null) {
     peca("lente", base, 0, r, 0, r, r, c, cor, id);
     peca("vidroLente", base, 0, r, c / 2 + .001, r * .8, r * .8, 1, CINZA_ESC, id);
   }
+  sujeira = vidroRuim = 0;
   return id;
 }
-function etiquetaPreco(base, x, y, z, larg = .032) {
-  peca("etiqueta", base, x, y, z, larg, larg * .7, 1, sorteia(PAPEIS), -1, [rnd(-.25, .1), rnd(-.3, .3), rnd(-.2, .2)]);
+// Etiqueta de preço. Com uma peça do estoque, é a etiqueta dela (nome, nota em japonês e preço, escrita como
+// nas lojas de Tóquio); sem peça, é só um papelzinho rabiscado.
+const ETIQUETAS = [];
+function etiquetaPreco(base, x, y, z, larg = .032, est = null) {
+  const rot = [rnd(-.25, .1), rnd(-.3, .3), rnd(-.2, .2)];
+  if (!est) { peca("etiqueta", base, x, y, z, larg, larg * .7, 1, sorteia(PAPEIS), -1, rot); return; }
+  _q.setFromEuler(_e.set(rot[0] * .5, rot[1] * .5, rot[2] * .4));
+  ETIQUETAS.push({ m: base.clone().multiply(new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), _q.clone(), new THREE.Vector3(1, 1, 1))), est, larg: .05, alt: .025 });
+}
+const NOTA_JP = { A: ["美品", "#1f6b45"], B: ["良品", "#1b3f8f"], C: ["並品", "#7a5a22"], J: ["ジャンク", "#b3261c"] };
+// desenha uma etiqueta (w × h px) em g, a partir de (ox, oy)
+function desenharEtiqueta(g, ox, oy, w, h, est) {
+  const nome = est.lente ? est.lente.nome : nomeCamera(est.camera), [jp, corJp] = NOTA_JP[est.estado?.nota] || ["", "#222"];
+  g.fillStyle = "#fbf8ef"; g.fillRect(ox, oy, w, h);
+  g.fillStyle = "#c3261c"; g.fillRect(ox, oy, w, h * .07);
+  g.fillStyle = "#1a1a1a"; g.textBaseline = "top"; g.textAlign = "left";
+  // nome em até duas linhas, diminuindo a letra até caber
+  let tam = h * .2, linhas;
+  for (; tam > h * .1; tam -= 1) {
+    g.font = `600 ${tam}px ${FONTE}`;
+    const pal = nome.split(" "); linhas = [""];
+    for (const p of pal) { const t = (linhas.at(-1) + " " + p).trim(); if (g.measureText(t).width < w * .92) linhas[linhas.length - 1] = t; else linhas.push(p); }
+    if (linhas.length <= 2) break;
+  }
+  linhas.slice(0, 2).forEach((l, i) => g.fillText(l, ox + w * .04, oy + h * .11 + i * tam * 1.08, w * .92));
+  // nota em japonês num carimbo e o preço em vermelho
+  g.font = `bold ${h * .19}px ${FONTE}`; const lj = g.measureText(jp).width + h * .1;
+  g.fillStyle = corJp; g.fillRect(ox + w * .04, oy + h * .62, lj, h * .26);
+  g.fillStyle = "#fff"; g.fillText(jp, ox + w * .04 + h * .05, oy + h * .655);
+  g.fillStyle = "#c3261c"; g.font = `bold ${h * .27}px ${FONTE}`; g.textAlign = "right";
+  g.fillText(est.preco + (est.junk ? "" : "-"), ox + w * .96, oy + h * .6);
+  g.textAlign = "left";
+}
+// Todas as etiquetas viram poucas malhas: cada lote desenha até 512 etiquetas numa textura grande (atlas).
+function montarEtiquetas() {
+  const CW = 256, CH = 128, COLS = 16, ROWS = 32, POR = COLS * ROWS;
+  for (let a = 0; a < ETIQUETAS.length; a += POR) {
+    const lote = ETIQUETAS.slice(a, a + POR);
+    const cv = document.createElement("canvas"); cv.width = CW * COLS; cv.height = CH * Math.ceil(lote.length / COLS);
+    const g = cv.getContext("2d");
+    const pos = [], uv = [], idx = [], v = new THREE.Vector3();
+    lote.forEach((t, i) => {
+      const cx = i % COLS, cy = i / COLS | 0;
+      desenharEtiqueta(g, cx * CW, cy * CH, CW, CH, t.est);
+      const u0 = cx / COLS, u1 = (cx + 1) / COLS, v0 = 1 - (cy + 1) * CH / cv.height, v1 = 1 - cy * CH / cv.height;
+      const b = pos.length / 3;
+      for (const [x, y, uu, vv] of [[-.5, -.5, u0, v0], [.5, -.5, u1, v0], [.5, .5, u1, v1], [-.5, .5, u0, v1]]) {
+        v.set(x * t.larg, y * t.alt, 0).applyMatrix4(t.m); pos.push(v.x, v.y, v.z); uv.push(uu, vv);
+      }
+      idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
+    });
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+    geo.setIndex(idx); geo.computeVertexNormals();
+    const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; tx.flipY = true;
+    const malha = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tx, roughness: .9, side: THREE.DoubleSide, emissive: 0xffffff, emissiveMap: tx, emissiveIntensity: .1 }));
+    malha.receiveShadow = true; cena.add(malha);
+  }
 }
 const malhasInst = {};
 function montarInstancias() {
@@ -348,16 +420,21 @@ function caixote(base, w = .5, h = .3, d = .36, cheio = true, lugar = "junk") {
   }
 }
 // fileira de caixotes no chão ao longo de um segmento (giro: para onde a "frente" aponta)
+// Os caixotes cheios ficam numa bancada baixa (ALT_JUNK), inclinados para o corredor, para dar para ver dentro;
+// embaixo da bancada ficam caixotes vazios.
+const ALT_JUNK = .5;
 function filaCaixotes(cx, cz, comp, giro, empilha = .35) {
   const base = mat(cx, 0, cz, giro);
   const n = Math.max(1, Math.round(comp / .52));
+  // bancada de metal: tampo e quatro pés
+  peca("papelao", base, 0, ALT_JUNK - .015, 0, comp + .04, .03, .42, C(0x6d7076));
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) peca("papelao", base, sx * (comp / 2 - .01), (ALT_JUNK - .03) / 2, sz * .18, .03, ALT_JUNK - .03, .03, C(0x55585d));
   for (let i = 0; i < n; i++) {
     const x = -comp / 2 + (i + .5) * comp / n;
-    const dois = Math.random() < empilha;
-    if (dois) caixote(base.clone().multiply(mat(x, 0, 0)), .5, .3, .36, false);
-    caixote(base.clone().multiply(mat(x + rnd(-.02, .02), dois ? .3 : 0, rnd(-.02, .02), rnd(-.05, .05))), .5, .3, .36, true);
+    if (Math.random() < empilha) caixote(base.clone().multiply(mat(x, 0, -.02)), .46, .28, .34, false);
+    caixote(base.clone().multiply(mat(x + rnd(-.02, .02), ALT_JUNK + .03, .02, rnd(-.04, .04), -.22)), .5, .26, .36, true);
   }
-  solidoGirado(cx, cz, comp, .36, giro);
+  solidoGirado(cx, cz, comp + .04, .42, giro);
 }
 
 // ---------- armário de vidro alto, lotado ----------
@@ -385,7 +462,11 @@ function armario(cx, cz, giro, larg, { alt = 1.95, prof = .45, prat = 8, topo = 
   ys.forEach((y, k) => {
     if (k > 0) caixa(larg - .05, .01, prof - .05, 0, y, -.005, M.vidro, false, g);
     // fileira de trás: lentes em pé, mais apertadas
-    for (let x = -larg / 2 + .07; x < larg / 2 - .05; x += rnd(.075, .095)) lenteSolta(base.clone().multiply(mat(x, y + .006, -prof / 2 + .09)), true);
+    for (let x = -larg / 2 + .07; x < larg / 2 - .05;) {
+      const estL = ESTOQUE?.tirar("lentes"), r = estL ? estL.tam.r : .035;
+      lenteSolta(base.clone().multiply(mat(x, y + .006, -prof / 2 + .09)), true, estL);
+      x += Math.max(.07, r * 2 + rnd(.008, .02));
+    }
     // fileira da frente: câmeras e lentes deitadas, cada uma com etiqueta
     const fila = [];
     for (let x = -larg / 2 + .09; x < larg / 2 - .07;) {
@@ -395,7 +476,7 @@ function armario(cx, cz, giro, larg, { alt = 1.95, prof = .45, prat = 8, topo = 
       const cx2 = x + w / 2 - .04;
       const b = base.clone().multiply(mat(cx2, y + .006, .03, rnd(-.12, .12)));
       const id = est ? camera35(b, est.forma, est.camera ? est : null) : lenteSolta(b, false, estL);
-      etiquetaPreco(base, cx2 + rnd(-.02, .02), y + rnd(.03, .05), .14);
+      etiquetaPreco(base, cx2 + rnd(-.01, .01), y + rnd(.03, .045), .14, .032, est?.camera ? est : estL);
       fila.push({ id, x: cx2, y: y + .006 });
       x += w + rnd(.01, .03);
     }
@@ -478,8 +559,8 @@ filaCaixotes(XE + .45 + .18, -3.4, 1.6, Math.PI / 2, .3);
 filaCaixotes(.1 + .18, -2.5, 1.5, -Math.PI / 2, .4);
 filaCaixotes(-.2, -FUNDO + .45 + .18, 1.0, 0, .5);
 filaCaixotes(-1.65, -.45 - .18, 1.0, Math.PI, .2);
-quadro(placa(["ジャンク", ["JUNK ¥500〜", .6]], { w: 256, h: 160, fundo: "#f2d23c", cor: "#1a1a1a", borda: "#1a1a1a", inclina: -.05 }), .26, .16, XE + .45 + .37, .62, -3.4, Math.PI / 2);
-quadro(placa(["ジャンク", ["現状品 · ¥1,000", .5]], { w: 256, h: 160, fundo: "#f2d23c", cor: "#1a1a1a", borda: "#1a1a1a", inclina: .04 }), .26, .16, .1 + .37, .62, -2.5, -Math.PI / 2);
+quadro(placa(["ジャンク", ["JUNK ¥500〜", .6]], { w: 256, h: 160, fundo: "#f2d23c", cor: "#1a1a1a", borda: "#1a1a1a", inclina: -.05 }), .26, .16, XE + .45 + .42, ALT_JUNK - .12, -3.4, Math.PI / 2);
+quadro(placa(["ジャンク", ["現状品 · ¥1,000", .5]], { w: 256, h: 160, fundo: "#f2d23c", cor: "#1a1a1a", borda: "#1a1a1a", inclina: .04 }), .26, .16, .1 + .37 - .05, ALT_JUNK - .12, -2.5, -Math.PI / 2);
 
 // Lado direito, perto da porta: pilha de caixas de papelão e gaveteiros de plástico transparente.
 {
@@ -510,7 +591,7 @@ quadro(placa(["ジャンク", ["現状品 · ¥1,000", .5]], { w: 256, h: 160, f
   plano(prof, .6, M.vidro, x0, .65, zc, Math.PI / 2);
   const b = mat(0, 0, 0);
   // vitrine baixa do balcão: as raridades (as mais caras do estoque)
-  for (let x = x0 + .1; x < XD - .1; x += .16) { cameraDoEstoque(mat(x, .36, zc + .05, rnd(-.2, .2)), "raras"); etiquetaPreco(b, x, .4, z0 - .05); }
+  for (let x = x0 + .1; x < XD - .1; x += .16) { const id = cameraDoEstoque(mat(x, .36, zc + .05, rnd(-.2, .2)), "raras"); etiquetaPreco(b, x, .4, z0 - .05, .032, ITENS[id]); }
   for (let x = x0 + .1; x < XD - .1; x += .12) lenteSolta(mat(x, .61, zc, rnd(-.3, .3)), false, ESTOQUE?.tirar("lentesRaras"));
   caixa(.45, .004, .32, 1.35, .982, zc + .04, M.tapeteVerde, false);
   caixa(.3, .13, .26, 2.05, 1.045, zc - .05, M.fundoArmario);
@@ -566,14 +647,16 @@ quadro(placa(["ジャンク", ["現状品 · ¥1,000", .5]], { w: 256, h: 160, f
 }
 
 montarInstancias();
+montarEtiquetas();
 
 // ---------- carregar modelos GLB ----------
-const loader = new GLTFLoader();
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder); // os .glb vêm compactados com meshopt
 const aviso = document.getElementById("aviso");
 function avisar(txt, ms = 3500) { aviso.textContent = txt; aviso.classList.add("ver"); clearTimeout(avisar.t); avisar.t = setTimeout(() => aviso.classList.remove("ver"), ms); }
 
-function etiqueta(nome, preco) {
-  const tex = placa([nome || "", [preco || "", .8]].filter(l => (Array.isArray(l) ? l[0] : l)), { w: 256, h: 96, fundo: "#fbf7ec", cor: "#1a1a1a", fonte: "600" });
+function etiqueta(nome, preco, est = null) {
+  const tex = est ? telaCanvas(256, 128, (g) => desenharEtiqueta(g, 0, 0, 256, 128, est))
+    : placa([nome || "", [preco || "", .8]].filter(l => (Array.isArray(l) ? l[0] : l)), { w: 256, h: 96, fundo: "#fbf7ec", cor: "#1a1a1a", fonte: "600" });
   const m = new THREE.Mesh(new THREE.PlaneGeometry(.07, .026), new THREE.MeshStandardMaterial({ map: tex, roughness: .9 }));
   m.rotation.x = -Math.PI / 2 + .35; return m;
 }
@@ -647,7 +730,10 @@ function colocarModelo(obj, { lugar = "balcao", vaga: vagaDada = null, tamanho =
   pivo.rotation.y = v.giro;
   obj.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } });
   try { prepararMateriais(obj); } catch (e) { console.warn("textura simplificada falhou", e); }
-  if (nome || preco) { const e = etiqueta(nome, preco); e.position.set(0, .001, tamanho * .55).applyEuler(pivo.rotation).add(pivo.position); e.rotation.y = pivo.rotation.y; e.rotation.order = "YXZ"; cena.add(e); }
+  // peça gasta: a cor fica empoeirada (só na textura simplificada, que é de cada cópia)
+  const nota = est?.estado?.nota;
+  if (nota === "J" || nota === "C") obj.traverse(o => { const s = o.userData.materiais?.simples; if (s) s.color.lerp(PO, nota === "J" ? .35 : .15); });
+  if (nome || preco) { const e = etiqueta(nome, preco, est); e.position.set(0, .001, tamanho * .55).applyEuler(pivo.rotation).add(pivo.position); e.rotation.y = pivo.rotation.y; e.rotation.order = "YXZ"; cena.add(e); }
   pivo.userData = { nome, preco, ficha, junk, est, tamanho, alt, miolo, giroBase: miolo.quaternion.clone() };
   cena.add(pivo); pegaveis.push(pivo);
   return pivo;
@@ -695,7 +781,7 @@ function pegavelDeItem(id) {
   obj.position.sub(centro);
   const miolo = new THREE.Group(); miolo.position.copy(centro); miolo.add(obj);
   const pivo = new THREE.Group(); pivo.add(miolo); it.base.decompose(pivo.position, pivo.quaternion, new THREE.Vector3());
-  pivo.userData = { nome: nomeItem(it), preco: it.preco, ficha: it.camera?.id, lente: it.lente?.id, est: it, junk: it.junk, tamanho: Math.max(dim.x, dim.y, dim.z), alt: dim.y, miolo, giroBase: miolo.quaternion.clone(), provisorio: true };
+  pivo.userData = { nome: nomeItem(it), preco: it.preco, ficha: it.camera?.id, lente: it.lente?.id, est: it, junk: it.junk, emPe: it.emPe, tamanho: Math.max(dim.x, dim.y, dim.z), alt: dim.y, miolo, giroBase: miolo.quaternion.clone(), provisorio: true };
   cena.add(pivo); pegaveis.push(pivo); it.pivo = pivo;
   return pivo;
 }
@@ -810,6 +896,7 @@ function inspecionar() {
   inspecao = { t0: performance.now(), p };
   luzMao.intensity = 4;
   p.userData.miolo.quaternion.copy(p.userData.giroBase); // a frente (o vidro) virada para você, contra a luz
+  if (p.userData.emPe) p.userData.miolo.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(EIXO_X, Math.PI / 2));
   dica.textContent = "Inspecionando…";
 }
 function andarInspecao(agora) {

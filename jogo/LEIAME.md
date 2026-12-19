@@ -29,7 +29,10 @@ A cada visita a loja sorteia, entre as câmeras do site, o que vai em cada lugar
 | Caixotes de junk | câmeras e lentes baratas (até US$ 150), por ¥500 a ¥3,000, no estado. 5% de chance de cair uma raridade |
 | Vitrine do balcão | as raridades (a partir de US$ 800) e, na prateleira de cima, lentes caras (a partir de US$ 600) |
 
-A fileira da frente de cada armário mistura câmeras e lentes do site; as lentes em pé no fundo são só enfeite.
+A fileira da frente de cada armário mistura câmeras e lentes do site, e as lentes em pé no fundo também são do estoque: tudo dá para pegar e inspecionar.
+Cada peça tem a sua etiqueta, com o nome, a nota em japonês (美品, 良品, 並品, ジャンク) e o preço. As etiquetas são desenhadas em poucas texturas grandes (`montarEtiquetas`).
+Os caixotes de junk ficam numa bancada baixa, inclinados para o corredor, para dar para ver dentro.
+Peça junk ou com marcas de uso aparece empoeirada, e lente com fungo ou névoa tem o vidro um pouco leitoso: é a pista para inspecionar.
 O sorteio dá mais peso às peças antigas (antes de 1980 valem 6, até 1995 valem 4, até 2008 valem 1,5, depois 0,5 e 0,3),
 então a loja tem mais câmera de filme que digital. Os armários de DSLR e mirrorless têm menos câmeras e mais lentes.
 
@@ -61,12 +64,17 @@ F abre a lente na aba Lentes do site.
 
 Quando você mira numa câmera ou lente aparece a dica; clique ou aperte E para pegar. Arrastar o mouse gira, I inspeciona, a roda aproxima, F abre a câmera no site, clique ou E devolve. Esc com a câmera na mão deixa a ficha aberta para clicar no link. T alterna entre a textura original do Meshy e a simplificada. A ficha vem de `dados/cameras.json` (o mesmo arquivo do site), pelo id em `ficha`.
 
-Veja o [checklist de qualidade](CHECKLIST-MESHY.md) e o [catálogo de modelos](modelos/CATALOGO.md). Os modelos atuais vieram do Meshy (imagem para 3D, ~30 créditos cada) e foram reduzidos com
-`npx @gltf-transform/cli optimize entrada.glb saida.glb --simplify-ratio 0.07 --simplify-error 0.0004 --texture-compress webp --texture-size 2048 --compress quantize --instance false --flatten false`
-(de ~100 MB para ~5 MB cada).
+Veja o [checklist de qualidade](CHECKLIST-MESHY.md) e o [catálogo de modelos](modelos/CATALOGO.md). Os modelos atuais vieram do Meshy (imagem para 3D, ~30 créditos cada) e foram compactados **sem perder geometria** com
+`npx @gltf-transform/cli optimize entrada.glb saida.glb --simplify false --compress meshopt --texture-compress webp --texture-size 4096 --instance false --flatten false`
+(de 50–120 MB para 8–20 MB cada). **Não use `--simplify`**: em 19/12 vimos que reduzir a malha (sobrava 7%)
+era o que derretia bordas, botões e a frente da lente. O jogo abre esses arquivos com o decodificador meshopt
+(`vendor/addons/libs/meshopt_decoder.module.js`, do Three.js r187).
+
+O Meshy é a ferramenta principal dos modelos. Um modelo montado em código, com medidas reais (o "nível 2" da
+comparação de 19/12), fica como recurso secundário, para quando o Meshy não der conta.
 
 Para só testar um arquivo, arraste o .glb para a janela do jogo: ele aparece em cima do balcão (não fica salvo).
-Prefira modelos com até uns 5 MB cada.
+Modelos compactados como acima ficam entre 8 e 20 MB cada.
 
 ## Testar no computador
 Na pasta do repositório: `python3 -m http.server`, depois abra http://localhost:8000/jogo/
