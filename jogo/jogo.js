@@ -512,6 +512,48 @@ function etiqueta(nome, preco) {
 }
 // Câmeras de verdade que dá para pegar na mão.
 const pegaveis = [];
+
+// Textura simplificada: o Meshy "pinta" brilhos e reflexos da foto na cor do modelo, e isso não combina
+// com a luz da loja. Aqui a cor é amaciada (brilhos achatados, sem mapa de relevo) e o material passa a
+// reagir às lâmpadas e ao ambiente. A tecla T alterna entre a textura original e a simplificada.
+let texturaSimples = true;
+function corSimplificada(mapa) {
+  const img = mapa.image, lado = 1024;
+  const c = document.createElement("canvas"); c.width = c.height = lado;
+  const g = c.getContext("2d");
+  g.filter = "blur(1.2px)"; g.drawImage(img, 0, 0, lado, lado); g.filter = "none";
+  const d = g.getImageData(0, 0, lado, lado), px = d.data;
+  for (let i = 0; i < px.length; i += 4) {
+    const r = px[i] / 255, gg = px[i + 1] / 255, b = px[i + 2] / 255;
+    const max = Math.max(r, gg, b), min = Math.min(r, gg, b), sat = max ? (max - min) / max : 0;
+    // brilho branco "pintado" (reflexo) vira cinza; cores de verdade (logos, vermelho do 40D) quase não mudam
+    let k = 1;
+    if (max > .5 && sat < .35) k = (.5 + (max - .5) * .45) / max;
+    px[i] = r * k * 255; px[i + 1] = gg * k * 255; px[i + 2] = b * k * 255;
+  }
+  g.putImageData(d, 0, 0);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.flipY = mapa.flipY; t.wrapS = mapa.wrapS; t.wrapT = mapa.wrapT;
+  t.channel = mapa.channel; t.anisotropy = 8;
+  return t;
+}
+function prepararMateriais(obj) {
+  obj.traverse(o => {
+    if (!o.isMesh || !o.material) return;
+    const orig = o.material;
+    const simples = new THREE.MeshStandardMaterial({
+      map: orig.map ? corSimplificada(orig.map) : null, color: orig.color?.clone() ?? new THREE.Color(0xffffff),
+      roughness: .5, metalness: .25, envMapIntensity: 1.2,
+    });
+    o.userData.materiais = { orig, simples };
+    o.material = texturaSimples ? simples : orig;
+  });
+}
+function trocarTexturas() {
+  texturaSimples = !texturaSimples;
+  for (const p of pegaveis) p.traverse(o => { if (o.userData.materiais) o.material = texturaSimples ? o.userData.materiais.simples : o.userData.materiais.orig; });
+  avisar(texturaSimples ? "Textura simplificada (T para trocar)" : "Textura original do Meshy (T para trocar)");
+}
 // Ajusta o modelo para o tamanho pedido, apoia no chão da vaga e coloca na cena.
 // Estrutura: pivo (fica na vaga, origem embaixo) > miolo (centro do modelo, é o que gira na mão) > obj.
 function colocarModelo(obj, { lugar = "balcao", tamanho = .14, giro = 0, nome, preco, ficha } = {}) {
@@ -532,6 +574,7 @@ function colocarModelo(obj, { lugar = "balcao", tamanho = .14, giro = 0, nome, p
   pivo.position.set(v.x, v.y + .002, v.z);
   pivo.rotation.y = v.giro;
   obj.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } });
+  try { prepararMateriais(obj); } catch (e) { console.warn("textura simplificada falhou", e); }
   if (nome || preco) { const e = etiqueta(nome, preco); e.position.set(0, .001, tamanho * .55).applyEuler(pivo.rotation).add(pivo.position); e.rotation.y = pivo.rotation.y; e.rotation.order = "YXZ"; cena.add(e); }
   pivo.userData = { nome, preco, ficha, tamanho, alt, miolo, giroBase: miolo.quaternion.clone() };
   cena.add(pivo); pegaveis.push(pivo);
@@ -577,6 +620,7 @@ function mostrarFicha(u) {
   painel.querySelector("p").textContent = c.d || (u.ficha ? "Ficha ainda carregando…" : "Sem ficha no site para este modelo.");
   const a = painel.querySelector("a"); a.hidden = !c.id; if (c.id) a.href = `../#c=${encodeURIComponent(c.id)}`;
   painel.classList.add("ver");
+  painel.querySelector(".atalho").hidden = !c.id;
 }
 
 // ---------- pegar e girar ----------
@@ -593,7 +637,7 @@ function atualizarMira() {
     if (hit) { let o = hit.object; while (o && !pegaveis.includes(o)) o = o.parent; mirando = o; }
   }
   mira.classList.toggle("alvo", !!mirando);
-  if (segurando) dica.textContent = "Arraste o mouse para girar · roda do mouse aproxima · clique ou E para devolver";
+  if (segurando) dica.textContent = "Arraste para girar · roda aproxima · F abre no site · clique ou E devolve";
   else if (mirando) dica.textContent = `Clique ou E para pegar · ${mirando.userData.nome || "câmera"}`;
   dica.classList.toggle("ver", !!(segurando || mirando));
 }
@@ -615,6 +659,12 @@ function devolver() {
   segurando = null; controles.enabled = true; luzMao.intensity = 0;
   painel.classList.remove("ver");
 }
+function abrirNoSite() {
+  const id = (segurando?.p || ultimaFicha)?.userData?.ficha; if (!id) return;
+  const url = new URL(`../#c=${encodeURIComponent(id)}`, location.href).href;
+  if (!window.open(url, "_blank", "noopener")) avisar("O navegador bloqueou a nova aba. Aperte Esc e clique em \"Ver no site\".", 5000);
+}
+let ultimaFicha = null;
 function acao() { if (segurando) devolver(); else if (mirando) pegar(mirando); }
 const _qa = new THREE.Quaternion(), EIXO_Y = new THREE.Vector3(0, 1, 0), EIXO_X = new THREE.Vector3(1, 0, 0);
 function girarNaMao(dx, dy) {
@@ -643,8 +693,8 @@ entrada.addEventListener("click", () => {
   catch { modoArrasto(); }
 });
 document.addEventListener("pointerlockerror", modoArrasto);
-controles.addEventListener("lock", () => { arrasto = false; entrada.style.display = "none"; mira.style.display = "block"; });
-controles.addEventListener("unlock", () => { devolver(); if (!arrasto) { entrada.style.display = "flex"; mira.style.display = "none"; dica.classList.remove("ver"); } });
+controles.addEventListener("lock", () => { arrasto = false; if (!segurando) painel.classList.remove("ver"); entrada.style.display = "none"; mira.style.display = "block"; });
+controles.addEventListener("unlock", () => { const u = segurando?.p.userData; devolver(); if (u) { ultimaFicha = { userData: u }; mostrarFicha(u); } if (!arrasto) { entrada.style.display = "flex"; mira.style.display = "none"; dica.classList.remove("ver"); } });
 const olhar = new THREE.Euler(0, 0, 0, "YXZ");
 renderer.domElement.addEventListener("pointerdown", () => { moveu = 0; if (arrasto) arrastando = true; });
 // clique: com o mouse travado, pega ou devolve; no modo arrastar, só conta se o mouse quase não andou
@@ -660,7 +710,13 @@ addEventListener("pointermove", (e) => {
 });
 
 const teclas = {};
-addEventListener("keydown", e => { teclas[e.code] = true; if (e.code === "KeyE" && (controles.isLocked || arrasto)) acao(); });
+addEventListener("keydown", e => {
+  teclas[e.code] = true;
+  if (e.repeat) return;
+  if (e.code === "KeyE" && (controles.isLocked || arrasto)) acao();
+  if (e.code === "KeyF" && segurando) abrirNoSite();
+  if (e.code === "KeyT") trocarTexturas();
+});
 addEventListener("keyup", e => { teclas[e.code] = false; });
 addEventListener("blur", () => { for (const k in teclas) teclas[k] = false; });
 
