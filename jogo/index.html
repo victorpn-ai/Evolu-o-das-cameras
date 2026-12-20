@@ -51,6 +51,16 @@
   #ficha kbd { padding: 0 5px; border: 1px solid #6b6153; border-radius: 3px; font: 11px ui-monospace, monospace; }
   #aviso { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 8px 16px; border-radius: 8px; background: rgba(0,0,0,.6); font-size: 14px; opacity: 0; transition: opacity .3s; pointer-events: none; }
   #aviso.ver { opacity: 1; }
+  #ficha .tenho { margin: -8px 0 12px; font-size: 13px; color: #8fdca8; }
+  #ficha .tenho:empty { display: none; }
+  #bolso { position: fixed; top: 10px; right: 14px; padding: 5px 12px; border-radius: 8px; background: rgba(0,0,0,.55); font-size: 14px; pointer-events: none; }
+  #bolso b { color: #f5d21a; } #bolso .falta { color: #ff9b8a; } #bolso .fraco { color: #9d9283; }
+  #sacola { position: fixed; top: 46px; right: 14px; width: min(320px, 36vw); max-height: 70vh; overflow: auto; padding: 12px 16px; border-radius: 10px; background: rgba(18,16,14,.92); border: 1px solid rgba(255,220,160,.22); font-size: 14px; display: none; }
+  #sacola.ver { display: block; }
+  #sacola h3 { margin: 4px 0 8px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #e9b44c; }
+  #sacola ol, #sacola ul { margin: 0 0 8px; padding-left: 0; list-style: none; } #sacola li { margin: 0 0 5px; line-height: 1.35; }
+  #sacola li b { color: #f5d21a; } #sacola .falta { color: #ff9b8a; } #sacola .fraco { color: #9d9283; font-size: 13px; margin-top: 6px; }
+  #sacola kbd { padding: 0 5px; border: 1px solid #6b6153; border-radius: 3px; font: 11px ui-monospace, monospace; }
   #voltar { position: fixed; top: 12px; left: 12px; color: #9d9283; font-size: 13px; text-decoration: none; }
   #voltar:hover { color: #f3ece0; }
 </style>
@@ -64,15 +74,17 @@
   <div class="caixa">
     <h1>Kamera Mori</h1>
     <div class="jp">カメラ森 · 中古カメラ</div>
-    <p>Uma loja apertada de câmeras e lentes usadas. O estoque muda a cada visita: garimpe as vitrines e as caixas de junk, inspecione cada peça e ache as raridades escondidas.</p>
-    <p><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> andar · mouse olhar · <kbd>Shift</kbd> correr · <kbd>E</kbd> ou clique pega a câmera ou lente · <kbd>I</kbd> inspeciona · <kbd>T</kbd> troca a textura · <kbd>P</kbd> medidor de desempenho · <kbd>Esc</kbd> pausar</p>
+    <p>Uma loja apertada de câmeras e lentes usadas. O estoque muda a cada visita: garimpe as vitrines e as caixas de junk, inspecione cada peça e ache as raridades escondidas. Você começa com ¥80,000 na carteira, e o que comprar fica guardado neste navegador.</p>
+    <p><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> andar · mouse olhar · <kbd>Shift</kbd> correr · <kbd>E</kbd> ou clique pega a câmera ou lente · <kbd>I</kbd> inspeciona · <kbd>C</kbd> põe na sacola · <kbd>B</kbd> paga no balcão · <kbd>Tab</kbd> sacola · <kbd>T</kbd> troca a textura · <kbd>P</kbd> medidor de desempenho · <kbd>Esc</kbd> pausar</p>
     <div class="botao">Clique para entrar</div>
     <div class="dica">Tem um modelo .glb? Arraste o arquivo para esta janela e ele aparece em cima do balcão.</div>
   </div>
 </div>
 <div id="dica"></div>
-<aside id="ficha"><h2></h2><div class="raridade" hidden></div><div class="preco"></div><div class="estado"></div><dl></dl><p></p><div class="inspecao"></div><div class="compat"></div><a href="../" target="_blank" rel="noopener">Ver no site →</a><div class="atalho">Aperte <kbd>F</kbd> para abrir no site, ou <kbd>Esc</kbd> e clique no link.</div></aside>
+<aside id="ficha"><h2></h2><div class="raridade" hidden></div><div class="preco"></div><div class="tenho"></div><div class="estado"></div><dl></dl><p></p><div class="inspecao"></div><div class="compat"></div><a href="../" target="_blank" rel="noopener">Ver no site →</a><div class="atalho">Aperte <kbd>F</kbd> para abrir no site, ou <kbd>Esc</kbd> e clique no link.</div></aside>
 <div id="aviso"></div>
+<div id="bolso"></div>
+<aside id="sacola"></aside>
 <a id="voltar" href="../">← voltar ao site</a>
 <script type="module" src="./jogo.js"></script>
 </body>
