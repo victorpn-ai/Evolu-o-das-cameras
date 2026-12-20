@@ -57,6 +57,17 @@ na última câmera que você pegou (direto, com adaptador, com recorte ou não s
 A ficha da câmera diz quantas lentes da loja servem nela. As regras vêm da mesma tabela de flanges do site.
 F abre a lente na aba Lentes do site.
 
+## Comprar (carteira, sacola e caixa)
+Você começa com ¥80,000 (`carteira.js`). Com a peça na mão, **C** põe na sacola (ela some da prateleira).
+**Tab** mostra a sacola e as últimas compras; com a sacola aberta, o número da peça devolve ela à prateleira.
+Para pagar, fique na frente do balcão do fundo, à direita, e aperte **B**. Se não der o dinheiro, o jogo avisa quanto falta.
+As raridades da vitrine do balcão ficam trancadas: ao pegar, o vendedor abre a vitrine e te entrega.
+
+Carteira, número de visitas, total gasto e compras ficam salvos no navegador (localStorage, chave `kameraMori.v1`).
+A sacola não fica salva: o que não foi pago volta para a prateleira quando você sai.
+Cada visita nova traz +¥5,000 (`MESADA`, provisório até dar para vender e consertar).
+A ficha avisa quando você já tem aquela câmera ou lente. Para começar do zero, abra `jogo/?zerar=1`.
+
 ## Pôr uma câmera de verdade (GLB do Meshy ou do Sketchfab)
 1. Copie o arquivo para `jogo/modelos/` (nome sem espaço, ex.: `canon-ae1.glb`).
 2. Em `modelos.js`, adicione uma linha como os exemplos, com o id da câmera em `ficha`.

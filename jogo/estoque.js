@@ -130,7 +130,7 @@ export function criarEstoque(cameras, semente = Math.random() * 2 ** 32 | 0, len
     if (regra.junk) preco = iene([500, 800, 1000, 1000, 1500, 2000, 3000][aleat() * 7 | 0] * (lente ? 1.5 : 1));
     else preco = iene(base * { A: 1.15, B: 1, C: .82 }[estado.nota] * (.85 + aleat() * .35));
     const valor = valorReal(base, estado);
-    const peca = { preco, precoNum: +preco.replace(/\D/g, ""), valor, estado, junk: !!regra.junk };
+    const peca = { preco, precoNum: +preco.replace(/\D/g, ""), valor, estado, junk: !!regra.junk, vitrine: !!regra.raras };
     if (lente) return { ...peca, lente: c, tam: tamanhoLente(c) };
     return { ...peca, camera: c, forma: forma(c) };
   }
