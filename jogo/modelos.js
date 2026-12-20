@@ -20,4 +20,8 @@ export const MODELOS = [
   { arquivo: "modelos/eos3000n.glb", longe: "modelos/longe/eos3000n.glb", perto: "modelos/perto/eos3000n.glb", tamanho: 0.15, ficha: "e3000n" },
   { arquivo: "modelos/eos40d.glb", longe: "modelos/longe/eos40d.glb", perto: "modelos/perto/eos40d.glb", tamanho: 0.16, ficha: "40d" },
   { arquivo: "modelos/sureshot80.glb", longe: "modelos/longe/sureshot80.glb", perto: "modelos/perto/sureshot80.glb", tamanho: 0.12, ficha: "ss80" },
+  { arquivo: "modelos/nf1.glb", longe: "modelos/longe/nf1.glb", perto: "modelos/perto/nf1.glb", tamanho: 0.15, ficha: "nf1" },
+  { arquivo: "modelos/nf3.glb", longe: "modelos/longe/nf3.glb", perto: "modelos/perto/nf3.glb", tamanho: 0.15, ficha: "nf3" },
+  { arquivo: "modelos/leicam3.glb", longe: "modelos/longe/leicam3.glb", perto: "modelos/perto/leicam3.glb", tamanho: 0.14, ficha: "leicam3" },
+  { arquivo: "modelos/r28f.glb", longe: "modelos/longe/r28f.glb", perto: "modelos/perto/r28f.glb", tamanho: 0.15, ficha: "r28f" },
 ];
