@@ -1,0 +1,8 @@
+/* Raridade (1 a 5): selo com losangos na cor do nível. Cores em dados/raridade.json.
+   O texto mistura a cor do nível com a cor do texto do tema, para ter contraste no claro e no escuro. */
+.rr-d{letter-spacing:-.5px;font-size:.85em}
+.rr-tx{white-space:nowrap;font-weight:600;color:color-mix(in srgb,var(--c) 60%,var(--fg))}
+.rr-tx .rr-d,.ch .rr-d{color:var(--c)}
+.rr-pl .rr-d{color:inherit}
+.rr-pl{border-color:var(--c)!important}
+.ch[aria-pressed="true"] .rr-d{color:inherit}

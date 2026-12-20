@@ -2,7 +2,7 @@
    Estratégia: a página (index.html) vem da rede quando há conexão e do cache quando está offline;
    ícones e manifesto vêm do cache. Fotos de outros sites (Wikipédia) não são guardadas.
    O jogo (pasta jogo/) fica de fora: sempre vem da rede. */
-const VERSAO="c160d03d3ede",CACHE="evcam-"+VERSAO;
+const VERSAO="1e7e406304d9",CACHE="evcam-"+VERSAO;
 const BASICO=["./","./index.html","./manifest.webmanifest","./icones/icone-192.png","./icones/icone-512.png","./icones/apple-touch-icon.png","./icones/favicon-32.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(BASICO)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("evcam-")&&k!=CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

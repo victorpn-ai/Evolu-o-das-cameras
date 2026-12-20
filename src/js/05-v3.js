@@ -42,6 +42,7 @@ function afs(){
  [...S.m].forEach(k=>a.push(["m:"+k,k]));
  [...S.c].forEach(k=>a.push(["c:"+k,CAT[k][0].replace(/ \(.*\)/,"")]));
  [...S.r].forEach(k=>a.push(["r:"+k,"Nível: "+TN[k]]));
+ [...S.rr].forEach(k=>a.push(["rr:"+k,"Raridade: "+RRN[k]]));
  [...S.f].forEach(k=>a.push(["f:"+k,k]));
  [...S.mt].forEach(k=>a.push(["mt:"+k,k]));
  if(S.v.size)a.push(["v:1","Com concorrente"]);

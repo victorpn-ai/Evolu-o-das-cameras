@@ -21,6 +21,8 @@ if (R / "dados/ajustes.json").exists():
     precos["ajustes"] = json.loads(rd("dados/ajustes.json"))
 dados["precos"] = precos
 # Ficha técnica estruturada (megapixels, foco, ISO, vídeo, estabilização, peso, preço de lançamento). Veja docs/FICHAS.md.
+if (R / "dados/raridade.json").exists():    # gerado por ferramentas/raridade.py
+    dados["raridade"] = json.loads(rd("dados/raridade.json"))
 if (R / "dados/fichas.json").exists():
     dados["fichas"] = json.loads(rd("dados/fichas.json"))
     for _i in dados["fichas"]["fichas"]:
