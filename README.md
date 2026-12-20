@@ -8,7 +8,7 @@ Site no ar: https://victorpn1.github.io/Evolu-o-das-cameras/
 
 | Pasta ou arquivo | O que é |
 |---|---|
-| `index.html` | **O site pronto.** É só esse arquivo que o GitHub Pages publica. Não edite à mão. |
+| `index.html`, `lista/`, `linha-do-tempo/`, `lentes/`, `busca/`, `colecao/`, `desejos/`, `fotografar/`, `guia/`, `assets/`, `sitemap.xml` | **O site pronto**, gerado pelo `construir.py`. Cada aba tem a sua página (ex.: `…/lista/`, `…/lentes/`); o código e os dados ficam em `assets/` e são baixados uma vez só. O Fotografar só é baixado quando a pessoa abre a aba. Não edite à mão. |
 | `dados/cameras.json` | Todas as câmeras (nome, ano, família, preço de referência, concorrentes…). |
 | `dados/fichas.json` | Ficha técnica (megapixels, foco, ISO, vídeo, estabilização, peso, rajada, vedação, preço de lançamento). Formato em `docs/FICHAS.md`. |
 | `dados/ancoras.json` | Preços reais vistos em anúncios e lojas, com fonte, link e data. |
@@ -20,7 +20,7 @@ Site no ar: https://victorpn1.github.io/Evolu-o-das-cameras/
 | `ferramentas/validar_lentes.py` | Confere os arquivos de lentes. O `construir.py` roda esse conferidor e **não gera o site se houver erro**. |
 | `ferramentas/amostra/` | Lentes e guia **fictícios** (nomes com "[AMOSTRA]"), só para testar a aba. Não entram no site publicado. |
 | `src/` | Código do site (partes em `src/js`, estilos em `src/css`). |
-| `construir.py` | Junta tudo e gera o `index.html`. |
+| `construir.py` | Junta tudo e gera as páginas e `assets/`. Com `--unico`, gera o site antigo num arquivo só. |
 | `ferramentas/construir_three.sh` | Regera `src/vendor/three-mini.js` (three.js empacotado com esbuild, sem CDN) das cenas 3D do jogo. Só precisa rodar se mudar `ferramentas/three-entrada.js`. Teste das cenas 3D: `NODE_PATH=$(npm root -g) node ferramentas/cenas3d_teste.js`. Contrato: `docs/CENAS-API.md`, seção 7. |
 | `ferramentas/calibrar.js` | Recalcula `dados/fatores.json` a partir das âncoras. |
 | `manifest.webmanifest`, `sw.js`, `icones/` | App instalável (PWA). O `sw.js` é **gerado** pelo `construir.py`. Veja `docs/PWA.md`. |
@@ -38,9 +38,9 @@ Quem tem pouca experiência com programação **não precisa mexer em nada disso
    ```
    python3 construir.py
    ```
-   Isso recria o `index.html`.
+   Isso recria as páginas do site (`index.html`, as pastas das abas e `assets/`).
 4. **Recalcular os fatores** depois de mudar as âncoras (precisa de Node e Playwright): `node ferramentas/calibrar.js`, e rode o passo 3 de novo.
-5. Envie os arquivos alterados ao GitHub (`dados/`, `index.html`). Em poucos minutos o site publicado muda.
+5. Envie os arquivos alterados ao GitHub (`dados/`, `index.html`, as pastas das abas e `assets/`). Em poucos minutos o site publicado muda.
 
 ## Como os preços funcionam
 

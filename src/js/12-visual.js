@@ -2,7 +2,7 @@
    Este arquivo só ENVOLVE funções que já existem (info, build, upd, mini, ltR, tab) e mexe no DOM depois que elas rodam.
    Assim ele quase não conflita com os outros módulos. Estilos: src/css/hero.css e src/css/visual.css.
 
-   COMO REGISTRAR UMA ABA NOVA (hoje são 9; a "Fotografar", id "jogo", é a 9ª). Cinco lugares:
+   COMO REGISTRAR UMA ABA NOVA (hoje são 9; a "Fotografar", id "jogo", é a 9ª). Seis lugares:
      1. src/base.html: botão em <nav class="tabs"> (copie um existente: data-tab="x", svg.ti, span.tx e span.sx)
         e a <section id="x" class="hide"> no fim do #app.
      2. src/js/01-base1.js: TABS (a chave da aba -> lista de seletores que aparecem junto).
@@ -10,7 +10,8 @@
      4. src/js/03-v2b.js: tabHook(k) se a aba precisa montar o conteúdo ao abrir.
      5. Aqui, NAV_PRIMARY (logo abaixo): no celular a barra inferior mostra só estas abas e as demais vão para "Mais".
         A aba nova aparece em "Mais" sozinha; se quiser que ela ocupe um lugar fixo na barra, acrescente a chave em NAV_PRIMARY
-        (no máximo 4, para a barra ficar com 5 itens de pelo menos 44 px). */
+        (no máximo 4, para a barra ficar com 5 itens de pelo menos 44 px).
+     6. construir.py: PAGINAS (pasta da página da aba, título e descrição para o Google). */
 (function(){
 "use strict";
 const qa=(s,r)=>[...(r||document).querySelectorAll(s)];

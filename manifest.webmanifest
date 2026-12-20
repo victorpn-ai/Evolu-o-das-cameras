@@ -16,8 +16,8 @@
     {"src": "icones/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ],
   "shortcuts": [
-    {"name": "Comparar câmeras", "url": "./#t=lst"},
-    {"name": "Busca ideal", "url": "./#t=buy"},
-    {"name": "Lista de desejos", "url": "./#t=wsh"}
+    {"name": "Comparar câmeras", "url": "./lista/"},
+    {"name": "Busca ideal", "url": "./busca/"},
+    {"name": "Lista de desejos", "url": "./desejos/"}
   ]
 }
