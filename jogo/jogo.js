@@ -10,6 +10,7 @@ import { RoomEnvironment } from "./vendor/addons/environments/RoomEnvironment.js
 import { MODELOS } from "./modelos.js";
 import { criarEstoque } from "./estoque.js";
 import { carregar, salvar, registro, iene as ieneFmt } from "./carteira.js";
+import { desenharAlbum, conferirConquistas } from "./album.js";
 import { NOTAS, veredito, serve, lenteFixa } from "./achados.js";
 
 const LARG = 4.8, FUNDO = 7, ALT = 2.3, XE = -LARG / 2, XD = LARG / 2;
@@ -985,6 +986,7 @@ function andarInspecao(agora) {
   if (k < 1) return;
   inspecao = null; luzMao.intensity = 1.6; p.userData.miolo.rotation.z = 0;
   const u = p.userData, e = u.est.estado; e.inspecionado = true;
+  SAVE.inspecoes = (SAVE.inspecoes || 0) + 1; conquistas();
   const vis = e.defeitos.find(d => d.vis);
   if (vis) p.traverse(o => { if (o.userData.vidro) o.material = marcaVidro(vis.vis); });
   const v = veredito(u.est.precoNum, u.est.valor);
@@ -1034,6 +1036,7 @@ function pegar(p) {
   controles.enabled = false; luzMao.intensity = 1.6;
   trazerCompleto(p); atualizarSombras();
   if (u.ficha && FICHAS[u.ficha]) ultimaCamera = FICHAS[u.ficha];
+  marcarVista(u.lente || u.ficha);
   mostrarFicha(u);
 }
 function devolver() {
@@ -1115,10 +1118,44 @@ function pagar() {
   for (const x of sacola) { SAVE.compras.push({ ...registro(x.est, SAVE.visitas), nome: x.nome }); cena.remove(x.p); }
   SAVE.dinheiro -= t; SAVE.gasto += t;
   const n = sacola.length; sacola.length = 0;
+  setTimeout(conquistas, 5200);
   avisar(salvar(SAVE) ? `ありがとうございました! Você pagou ${ieneFmt(t)} por ${n === 1 ? "1 peça" : n + " peças"}. Sobrou ${ieneFmt(SAVE.dinheiro)}.`
     : "Pago, mas o navegador não deixou salvar (modo anônimo?). As compras somem ao fechar.", 5000);
   atualizarBolso();
 }
+// ---------- álbum da coleção e conquistas (album.js) ----------
+SAVE.vistas ||= []; SAVE.inspecoes ||= 0; SAVE.conquistas ||= {};
+const vistasSet = new Set(SAVE.vistas);
+function marcarVista(id) {
+  if (!id || vistasSet.has(id)) return;
+  vistasSet.add(id); SAVE.vistas.push(id);
+  if (!conquistas()) salvar(SAVE);
+}
+// confere conquistas, avisa as novas e salva; devolve true se salvou
+function conquistas() {
+  const novas = conferirConquistas(SAVE, { FICHAS, LENTES });
+  novas.forEach((c, i) => setTimeout(() => avisar(`★ Conquista: ${c.nome}. ${c.txt}`, 4500), i * 4700));
+  salvar(SAVE); return true;
+}
+const album = document.getElementById("album"), albumMiolo = album.querySelector(".al-miolo");
+let filtroAlbum = "tudo";
+const albumAberto = () => album.classList.contains("ver");
+function abrirAlbum() {
+  devolver();
+  desenharAlbum(albumMiolo, SAVE, { CATALOGO, LENTES, NIVEL_RR, nomeCamera }, filtroAlbum);
+  album.classList.add("ver"); painel.classList.remove("ver");
+  if (controles.isLocked) controles.unlock();
+}
+function fecharAlbum() {
+  album.classList.remove("ver");
+  if (!arrasto) { entrada.style.display = "flex"; mira.style.display = "none"; }
+}
+album.addEventListener("click", e => {
+  const f = e.target.closest("button[data-filtro]")?.dataset.filtro;
+  if (f) { filtroAlbum = f; desenharAlbum(albumMiolo, SAVE, { CATALOGO, LENTES, NIVEL_RR, nomeCamera }, filtroAlbum); }
+  if (e.target.closest(".al-fechar")) fecharAlbum();
+});
+conquistas(); // quem já tinha compras de antes ganha as conquistas na primeira visita
 atualizarBolso();
 if (SAVE.mesada) setTimeout(() => avisar(`Visita ${SAVE.visitas}: você chegou com ${ieneFmt(SAVE.dinheiro)} (+${ieneFmt(SAVE.mesada)} desde a última vez).`, 5000), 1500);
 const _qa = new THREE.Quaternion(), EIXO_Y = new THREE.Vector3(0, 1, 0), EIXO_X = new THREE.Vector3(1, 0, 0);
@@ -1149,7 +1186,7 @@ entrada.addEventListener("click", () => {
 });
 document.addEventListener("pointerlockerror", modoArrasto);
 controles.addEventListener("lock", () => { arrasto = false; if (!segurando) painel.classList.remove("ver"); entrada.style.display = "none"; mira.style.display = "block"; });
-controles.addEventListener("unlock", () => { const u = segurando?.p.userData; devolver(); if (u) { ultimaFicha = { userData: u }; mostrarFicha(u); } if (!arrasto) { entrada.style.display = "flex"; mira.style.display = "none"; dica.classList.remove("ver"); } });
+controles.addEventListener("unlock", () => { const u = segurando?.p.userData; devolver(); if (u) { ultimaFicha = { userData: u }; mostrarFicha(u); } if (!arrasto && !albumAberto()) { entrada.style.display = "flex"; mira.style.display = "none"; dica.classList.remove("ver"); } if (albumAberto()) { entrada.style.display = "none"; dica.classList.remove("ver"); } });
 const olhar = new THREE.Euler(0, 0, 0, "YXZ");
 renderer.domElement.addEventListener("pointerdown", () => { moveu = 0; if (arrasto) arrastando = true; });
 // clique: com o mouse travado, pega ou devolve; no modo arrastar, só conta se o mouse quase não andou
@@ -1174,6 +1211,8 @@ addEventListener("keydown", e => {
   if (e.code === "KeyI" && segurando) inspecionar();
   if (e.code === "KeyC" && segurando) porNaSacola();
   if (e.code === "KeyB") pagar();
+  if (e.code === "KeyL") { albumAberto() ? fecharAlbum() : abrirAlbum(); return; }
+  if (e.code === "Escape" && albumAberto()) fecharAlbum();
   if (e.code === "Tab") { e.preventDefault(); painelSacola.classList.toggle("ver"); atualizarBolso(); }
   if (/^Digit[1-9]$/.test(e.code) && painelSacola.classList.contains("ver")) tirarDaSacola(+e.code.slice(5) - 1);
   if (e.code === "KeyT") trocarTexturas();

@@ -68,6 +68,13 @@ A sacola não fica salva: o que não foi pago volta para a prateleira quando voc
 Cada visita nova traz +¥5,000 (`MESADA`, provisório até dar para vender e consertar).
 A ficha avisa quando você já tem aquela câmera ou lente. Para começar do zero, abra `jogo/?zerar=1`.
 
+## Álbum da coleção e conquistas
+**L** abre o álbum (`album.js`): todas as câmeras e lentes do site por seção da loja, das mais raras para as comuns,
+com o progresso por nível de raridade. Peça comprada aparece acesa (com a nota e quanto você pagou), peça que você já
+pegou na mão aparece meio apagada ("vista na loja") e o resto bem apagado. Filtros: tudo, só as minhas, faltam.
+As 14 conquistas (primeira compra, garimpeiro, olho clínico, kit completo, lenda...) são conferidas a cada compra,
+inspeção e peça vista, e ficam no mesmo save (`vistas`, `inspecoes`, `conquistas`).
+
 ## Pôr uma câmera de verdade (GLB do Meshy ou do Sketchfab)
 1. Copie o arquivo para `jogo/modelos/` (nome sem espaço, ex.: `canon-ae1.glb`).
 2. Em `modelos.js`, adicione uma linha como os exemplos, com o id da câmera em `ficha`.
