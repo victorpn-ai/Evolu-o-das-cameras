@@ -16,6 +16,7 @@ algum item ou foi feito com uma foto só) ou **reprovado** (não vai para o jogo
 | Nikon F3 (unidade F3P) | `nf3.glb` | frente, trás e cima da mesma unidade, corpo com tampa: [Kamerastore](https://kamerastore.com/en-gb/products/nikon-f3p-nikon-f-t156338) | multi-imagem, 3 fotos | 01a293c5-53ff-75b2-abca-0ee592b84e06 | 30 | 14 MB | aprovado (só corpo, com tampa) |
 | Leica M3 | `leicam3.glb` | frente, trás e cima da mesma unidade, corpo com tampa: [Kamerastore](https://kamerastore.com/en-gb/products/leica-m3-silver-igemo-10150-leica-m-t126208) | multi-imagem, 3 fotos | 01a293c5-613d-7460-aa6b-5ed21f0a5a2c | 30 | 14 MB | aprovado (só corpo, com tampa) |
 | Rolleiflex 2.8F | `r28f.glb` | frente, trás e os dois lados da mesma unidade: [Kamerastore](https://kamerastore.com/en-gb/products/rollei-rolleiflex-2-8f-k7f-tlr-t163533) | multi-imagem, 4 fotos | 01a293c5-6e24-71ea-8814-d5ff791c2e9b | 30 | 18 MB | aprovado (letreiro ROLLEIFLEX um pouco borrado) |
+| Mamiya 645 | `m645.glb` | frente, 3/4 e trás da mesma unidade, em pé, com tampa: [Kamerastore](https://kamerastore.com/en-gb/products/mamiya-m645-mamiya-645-t164304) | multi-imagem, 3 fotos | 01a293d0-1edb-7656-8739-586b98fc0169 | 30 | 25 MB | aprovado (só corpo, com tampa) |
 
 ## Avaliação da primeira leva (19/12/2026)
 
@@ -54,7 +55,7 @@ Fotos da Kamerastore, corpo sem alça e com tampa, enviadas como arquivo para o 
 - **New F-1, Nikon F3, Leica M3 e Rolleiflex 2.8F:** formato, visor e marcações corretos; o cromado da M3 aparece com a
   luz da loja. Entraram no jogo.
 - **Mamiya 645** (tarefa 01a293c5-06c5-770c-b29f-59e09ebf2c71): **reprovada**. Uma das fotos era da câmera deitada (vista de baixo)
-  e o Meshy montou o corpo girado, sem o visor de prisma e com o logo ilegível. Refazer com frente, 3/4 e traseira em pé.
+  e o Meshy montou o corpo girado, sem o visor de prisma e com o logo ilegível. Refeita com frente, 3/4 e traseira em pé (tarefa 01a293d0-1edb-7656-8739-586b98fc0169): ficou boa, com prisma e logo legível.
 - AE-1, K1000 e OM-1 ficaram para depois: antes de gastar, procurar se já existem na comunidade do Meshy.
 
-Total desta leva: 150 créditos. Saldo: 155.
+Total desta leva: 180 créditos. Saldo: 125.

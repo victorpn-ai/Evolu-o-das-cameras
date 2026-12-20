@@ -24,4 +24,5 @@ export const MODELOS = [
   { arquivo: "modelos/nf3.glb", longe: "modelos/longe/nf3.glb", perto: "modelos/perto/nf3.glb", tamanho: 0.15, ficha: "nf3" },
   { arquivo: "modelos/leicam3.glb", longe: "modelos/longe/leicam3.glb", perto: "modelos/perto/leicam3.glb", tamanho: 0.14, ficha: "leicam3" },
   { arquivo: "modelos/r28f.glb", longe: "modelos/longe/r28f.glb", perto: "modelos/perto/r28f.glb", tamanho: 0.15, ficha: "r28f" },
+  { arquivo: "modelos/m645.glb", longe: "modelos/longe/m645.glb", perto: "modelos/perto/m645.glb", tamanho: 0.14, ficha: "m645" },
 ];
