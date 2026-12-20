@@ -8,6 +8,9 @@
 // As lentes do site (dados/lentes/*.json) entram do mesmo jeito, com lugares próprios.
 // Cada peça sai com nota de etiqueta e defeitos escondidos (achados.js).
 //
+// Raridade (dados/raridade.json, 1 = comum a 5 = lendária): quanto mais rara, menos aparece (pesoRaridade).
+// O balcão só expõe as raras para cima; uma rara no junk é o grande achado.
+//
 // Para repetir um sorteio, abra o jogo com ?semente=123 no endereço.
 import { sortearEstado, valorReal, lenteFixa } from "./achados.js";
 
@@ -46,6 +49,9 @@ export function pesoIdade(ano) {
   if (!ano) return 1;
   return ano < 1980 ? 6 : ano < 1995 ? 4 : ano < 2008 ? 1.5 : ano < 2016 ? .5 : .3;
 }
+// Peso no sorteio pela raridade: uma lendária aparece ~65× menos que uma comum.
+export const PESO_RARIDADE = [1, 1, .55, .25, .08, .015];
+export const pesoRaridade = (x) => PESO_RARIDADE[x.rr || 1] ?? 1;
 // Tamanho do modelo provisório de uma lente: raio pelo filtro, comprimento pelo peso.
 export function tamanhoLente(l) {
   const r = Math.min(.05, Math.max(.022, (l.filtro_mm ? l.filtro_mm / 2000 : .026) + .005));
@@ -62,12 +68,12 @@ export const LUGARES = {
   rf: { secoes: ["rf", "medio"] },
   compacta: { secoes: ["compacta"] },
   misto: { secoes: [] },
-  // caixa de junk: as mais baratas (até US$ 150 na ponta de baixo), de qualquer seção
-  // De vez em quando (5%) uma raridade cai no junk por engano: é o achado.
-  junk: { secoes: [], filtro: (c) => { const f = faixaUsd(c); return !f || f[0] <= 150; }, junk: true, surpresa: "junkRara" },
-  junkRara: { secoes: [], filtro: (c) => { const f = faixaUsd(c); return f && f[0] >= 300; }, junk: true },
-  // vitrine do balcão: as caras (a partir de US$ 800 na ponta de baixo)
-  raras: { secoes: [], filtro: (c) => { const f = faixaUsd(c); return f && f[0] >= 800; }, raras: true },
+  // caixa de junk: as mais baratas (até US$ 150 na ponta de baixo) e comuns ou incomuns, de qualquer seção
+  // De vez em quando (5%) uma rara cai no junk por engano: é o achado.
+  junk: { secoes: [], filtro: (c) => { const f = faixaUsd(c); return (!f || f[0] <= 150) && (c.rr || 1) <= 2; }, junk: true, surpresa: "junkRara" },
+  junkRara: { secoes: [], filtro: (c) => (c.rr || 1) >= 3, junk: true },
+  // vitrine do balcão: raras, muito raras e lendárias
+  raras: { secoes: [], filtro: (c) => (c.rr || 1) >= 3, raras: true },
   // lentes do site
   lentes: { lentes: true },
   lentesJunk: { lentes: true, filtro: (l) => { const f = faixaLente(l); return !f || f[0] <= 120; }, junk: true, surpresa: "lentesJunkRara" },
@@ -85,8 +91,8 @@ export function criarEstoque(cameras, semente = Math.random() * 2 ** 32 | 0, len
   const aleat = gerador(semente);
   const embaralha = (l) => { l = l.slice(); for (let i = l.length - 1; i > 0; i--) { const j = aleat() * (i + 1) | 0; [l[i], l[j]] = [l[j], l[i]]; } return l; };
   // peça que ainda não está na loja vale 4×: evita repetir, sem deixar de puxar para as antigas
-  const peso = (x) => pesoIdade(x.y ?? x.ano) * (usadas.has(x.id) ? 1 : 4);
-  // sorteio ponderado pela idade: as antigas aparecem mais
+  const peso = (x) => pesoIdade(x.y ?? x.ano) * pesoRaridade(x) * (usadas.has(x.id) ? 1 : 4);
+  // sorteio ponderado pela idade e pela raridade: as antigas aparecem mais, as raras menos
   function ponderado(lista) {
     let total = 0; for (const x of lista) total += peso(x);
     let r = aleat() * total;

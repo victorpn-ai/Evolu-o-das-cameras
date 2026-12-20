@@ -30,6 +30,14 @@ for (const pasta of ["../dados/lentes/", "dados/lentes/"]) {
   for (const l of lotes.flat()) if (l?.id) LENTES[l.id] = l;
   if (Object.keys(LENTES).length) break;
 }
+// raridade (1 a 5) de cada câmera e lente: dados/raridade.json, gerado por ferramentas/raridade.py
+let RARIDADE = { niveis: [], cameras: {}, lentes: {} };
+for (const url of ["../dados/raridade.json", "dados/raridade.json"]) {
+  try { const r = await fetch(url); if (!r.ok) continue; RARIDADE = await r.json(); break; } catch { }
+}
+for (const c of CATALOGO) c.rr = RARIDADE.cameras?.[c.id] || 1;
+for (const l of Object.values(LENTES)) l.rr = RARIDADE.lentes?.[l.id] || 1;
+const NIVEL_RR = (n) => RARIDADE.niveis?.find(x => x.n === n);
 const sementeUrl = parseInt(new URLSearchParams(location.search).get("semente"));
 const ESTOQUE = CATALOGO.length ? criarEstoque(CATALOGO, Number.isFinite(sementeUrl) ? sementeUrl : undefined, Object.values(LENTES)) : null;
 // câmeras que já têm modelo 3D (modelos.js), pelo id da ficha
@@ -876,6 +884,14 @@ function mostrarFicha(u) {
   const est = u.est, l = u.lente ? LENTES[u.lente] : null, c = l ? {} : (FICHAS[u.ficha] || {});
   q("h2").textContent = l ? l.nome : c.n ? nomeCamera(c) : (u.nome || "Câmera");
   q(".preco").textContent = !u.preco ? "" : u.junk ? `Junk, no estado: ${u.preco}` : `Preço na loja: ${u.preco}`;
+  // raridade: o mesmo selo do site
+  const rr = (l || c).rr, nv = rr && NIVEL_RR(rr), sr = q(".raridade");
+  sr.hidden = !nv;
+  if (nv) {
+    sr.style.setProperty("--c", nv.cor);
+    sr.replaceChildren(el("span", "◆".repeat(rr) + "◇".repeat(5 - rr), "rr-d"), el("b", " " + nv.nome), el("span", " · " + nv.desc, "rr-x"));
+    if (rr >= 4 && est && !est.rrAvisado) { est.rrAvisado = true; avisar(`${nv.nome}! ${nv.desc}`, 4500); }
+  }
   // nota da etiqueta
   const e = est?.estado, nota = e && NOTAS[e.nota];
   q(".estado").replaceChildren(...(nota ? [el("span", nota.jp, "nota n" + e.nota), el("span", " " + nota.pt)] : []));
