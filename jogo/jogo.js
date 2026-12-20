@@ -794,7 +794,7 @@ function trazerCompleto(p) {
 function largarCompleto(p) {
   const u = p.userData; u.pedidoCheio = null;
   if (u.cheio) { u.miolo.remove(u.cheio); u.cheio = null; }
-  u.lod.visible = true;
+  if (u.lod) u.lod.visible = true;   // peças provisórias (sem modelo 3D) não têm LOD
 }
 let contaPerto = 0;
 const _pc = new THREE.Vector3();
