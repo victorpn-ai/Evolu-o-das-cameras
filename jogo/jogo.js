@@ -41,15 +41,23 @@ const nomeItem = (it) => it?.lente ? it.lente.nome : nomeCamera(it?.camera);
 
 // ---------- motor ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+// Resolução adaptativa: começa em até 1,5× e baixa sozinha (até 0,75×) se o computador não segurar ~50 quadros/s.
+const RES_MAX = Math.min(devicePixelRatio, 1.5), RES_MIN = Math.min(.75, RES_MAX);
+let resAtual = RES_MAX;
+renderer.setPixelRatio(resAtual);
 renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.0;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
+// A loja é parada: as sombras são calculadas só quando algo muda (montagem, modelo novo, pegar/devolver),
+// e não a cada quadro. Antes, as 3 lâmpadas com sombra redesenhavam a loja inteira 18 vezes por quadro.
+renderer.shadowMap.autoUpdate = false;
+const atualizarSombras = () => { renderer.shadowMap.needsUpdate = true; };
 document.body.prepend(renderer.domElement);
 
 const cena = new THREE.Scene();
+const MAT_MIRA = new THREE.MeshBasicMaterial();
 cena.background = new THREE.Color(0x101214);
 const pmrem = new THREE.PMREMGenerator(renderer);
 cena.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -182,7 +190,7 @@ const M = {
   cinza: new THREE.MeshStandardMaterial({ color: 0x8b8e92, roughness: .6, metalness: .3 }),
   branco: new THREE.MeshStandardMaterial({ color: 0xf1efe9, roughness: .7 }),
   madeira: new THREE.MeshStandardMaterial({ color: 0xc9a46a, roughness: .55 }),
-  vidro: new THREE.MeshPhysicalMaterial({ color: 0xe6f2f0, roughness: .03, transparent: true, opacity: .1, depthWrite: false, side: THREE.DoubleSide, envMapIntensity: 2.2 }),
+  vidro: new THREE.MeshStandardMaterial({ color: 0xe6f2f0, roughness: .03, transparent: true, opacity: .1, depthWrite: false, side: THREE.DoubleSide, envMapIntensity: 2.2 }),
   fundoArmario: new THREE.MeshStandardMaterial({ color: 0x2a2b2d, roughness: .8 }),
   luz: new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xf4f8ff, emissiveIntensity: 2.6 }),
   ledArmario: new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xf8fbff, emissiveIntensity: 2.2 }),
@@ -648,6 +656,7 @@ quadro(placa(["ジャンク", ["現状品 · ¥1,000", .5]], { w: 256, h: 160, f
 
 montarInstancias();
 montarEtiquetas();
+atualizarSombras();
 
 // ---------- carregar modelos GLB ----------
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder); // os .glb vêm compactados com meshopt
@@ -711,32 +720,79 @@ function trocarTexturas() {
 }
 // Ajusta o modelo para o tamanho pedido, apoia no chão da vaga e coloca na cena.
 // Estrutura: pivo (fica na vaga, origem embaixo) > miolo (centro do modelo, é o que gira na mão) > obj.
-function colocarModelo(obj, { lugar = "balcao", vaga: vagaDada = null, tamanho = .14, giro = 0, nome, preco, ficha, junk = false, est = null } = {}) {
+function colocarModelo(obj, { lugar = "balcao", vaga: vagaDada = null, tamanho = .14, giro = 0, nome, preco, ficha, junk = false, est = null, perto = null, completo = null } = {}) {
   const lista = VAGAS[lugar] || VAGAS.balcao;
   const v = vagaDada || lista.find(v => v.livre) || lista[0];
   if (!v) return;
   v.livre = false;
   if (v.ids.length) { esconderItens(v.ids); for (const id of v.ids) delete ITENS[id]; }
-  const caixaB = new THREE.Box3().setFromObject(obj), dim = caixaB.getSize(new THREE.Vector3());
-  const esc = tamanho / Math.max(dim.x, dim.y, dim.z, 1e-6);
-  obj.scale.multiplyScalar(esc);
-  caixaB.setFromObject(obj);
-  const centro = caixaB.getCenter(new THREE.Vector3()), alt = caixaB.max.y - caixaB.min.y;
-  obj.position.sub(centro);
-  const miolo = new THREE.Group(); miolo.position.y = alt / 2; miolo.add(obj);
+  const alt = normalizar(obj, tamanho);
+  // LOD: de longe aparece a versão mínima; chegando perto, a comprimida (veja trazerPerto).
+  // A completa (milhões de triângulos) só entra quando a câmera está na sua mão (veja pegar).
+  const lod = new THREE.LOD(); lod.addLevel(obj, 0);
+  const miolo = new THREE.Group(); miolo.position.y = alt / 2; miolo.add(lod);
+  // a mira testa uma caixa invisível em vez dos triângulos do modelo (que são centenas de milhares)
+  const dim = new THREE.Box3().setFromObject(obj).getSize(new THREE.Vector3());
+  const caixaMira = new THREE.Mesh(new THREE.BoxGeometry(dim.x, dim.y, dim.z), MAT_MIRA); caixaMira.visible = false; miolo.add(caixaMira);
   miolo.rotation.y = THREE.MathUtils.degToRad(giro);
   const pivo = new THREE.Group(); pivo.add(miolo);
   pivo.position.set(v.x, v.y + .002, v.z);
   pivo.rotation.y = v.giro;
+  acabamento(obj, est);
+  if (nome || preco) { const e = etiqueta(nome, preco, est); e.position.set(0, .001, tamanho * .55).applyEuler(pivo.rotation).add(pivo.position); e.rotation.y = pivo.rotation.y; e.rotation.order = "YXZ"; cena.add(e); }
+  pivo.userData = { nome, preco, ficha, junk, est, tamanho, alt, miolo, lod, caixa: caixaMira, perto: perto || null, completo: completo || null, giroBase: miolo.quaternion.clone() };
+  cena.add(pivo); pegaveis.push(pivo);
+  atualizarSombras();
+  return pivo;
+}
+// escala o modelo para a maior medida = tamanho e centraliza na origem; devolve a altura
+function normalizar(obj, tamanho) {
+  const caixaB = new THREE.Box3().setFromObject(obj), dim = caixaB.getSize(new THREE.Vector3());
+  obj.scale.multiplyScalar(tamanho / Math.max(dim.x, dim.y, dim.z, 1e-6));
+  caixaB.setFromObject(obj);
+  obj.position.sub(caixaB.getCenter(new THREE.Vector3()));
+  return caixaB.max.y - caixaB.min.y;
+}
+// sombras, textura simplificada e poeira da peça gasta (só na textura simplificada, que é de cada cópia)
+function acabamento(obj, est) {
   obj.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } });
   try { prepararMateriais(obj); } catch (e) { console.warn("textura simplificada falhou", e); }
-  // peça gasta: a cor fica empoeirada (só na textura simplificada, que é de cada cópia)
   const nota = est?.estado?.nota;
   if (nota === "J" || nota === "C") obj.traverse(o => { const s = o.userData.materiais?.simples; if (s) s.color.lerp(PO, nota === "J" ? .35 : .15); });
-  if (nome || preco) { const e = etiqueta(nome, preco, est); e.position.set(0, .001, tamanho * .55).applyEuler(pivo.rotation).add(pivo.position); e.rotation.y = pivo.rotation.y; e.rotation.order = "YXZ"; cena.add(e); }
-  pivo.userData = { nome, preco, ficha, junk, est, tamanho, alt, miolo, giroBase: miolo.quaternion.clone() };
-  cena.add(pivo); pegaveis.push(pivo);
-  return pivo;
+}
+// Chegando perto, a versão comprimida entra no LOD no lugar da mínima.
+const PERTO = .7;
+function trazerPerto(p) {
+  const u = p.userData; if (!u.perto || u.pedindo) return;
+  u.pedindo = true;
+  abrirGlb({ arquivo: u.perto }).then(obj => {
+    if (!obj) return;
+    normalizar(obj, u.tamanho); acabamento(obj, u.est);
+    u.lod.levels[0].distance = PERTO; u.lod.addLevel(obj, 0); u.lod.levels.sort((a, b) => a.distance - b.distance);
+    atualizarSombras(); u.perto = null;
+  });
+}
+// A versão completa só existe enquanto a câmera está na mão; ao devolver, volta a comprimida.
+function trazerCompleto(p) {
+  const u = p.userData; if (!u.completo || u.cheio) return;
+  const pedido = u.pedidoCheio = {};
+  abrirGlb({ arquivo: u.completo }).then(obj => {
+    if (!obj || u.pedidoCheio !== pedido || segurando?.p !== p) return;   // já devolveu antes de carregar
+    normalizar(obj, u.tamanho); acabamento(obj, u.est);
+    obj.traverse(o => { if (o.isMesh) o.castShadow = false; });           // na mão não precisa de sombra
+    u.cheio = obj; u.miolo.add(obj); u.lod.visible = false;
+  });
+}
+function largarCompleto(p) {
+  const u = p.userData; u.pedidoCheio = null;
+  if (u.cheio) { u.miolo.remove(u.cheio); u.cheio = null; }
+  u.lod.visible = true;
+}
+let contaPerto = 0;
+const _pc = new THREE.Vector3();
+function conferirPerto() {
+  if (++contaPerto % 15) return;
+  for (const p of pegaveis) if (p.userData.perto && p.getWorldPosition(_pc).distanceTo(camera.position) < PERTO + .4) trazerPerto(p);
 }
 // Cada arquivo .glb é baixado uma vez só; cada câmera na loja é uma cópia dele.
 const glbs = new Map();
@@ -744,8 +800,11 @@ function abrirGlb(item) {
   if (!glbs.has(item.arquivo)) glbs.set(item.arquivo, new Promise((ok, falha) => loader.load(item.arquivo, g => ok(g.scene), undefined, falha)));
   return glbs.get(item.arquivo).then(cena => cena.clone(true)).catch(() => { avisar(`Não consegui abrir ${item.arquivo}. Confira o nome do arquivo em modelos.js.`, 6000); return null; });
 }
+// Na prateleira entra a versão mínima (item.longe), a comprimida (item.perto) quando você chega perto,
+// e a completa (item.arquivo) só na mão.
 function porModelo(est, item, vaga) {
-  abrirGlb(item).then(obj => obj && colocarModelo(obj, { ...item, vaga, nome: nomeCamera(est.camera), preco: est.preco, ficha: est.camera.id, junk: est.junk, est }));
+  const leve = item.longe ? { arquivo: item.longe } : item;
+  abrirGlb(leve).then(obj => obj && colocarModelo(obj, { ...item, vaga, nome: nomeCamera(est.camera), preco: est.preco, ficha: est.camera.id, junk: est.junk, est, perto: item.longe ? item.perto : null, completo: item.longe ? item.arquivo : null }));
 }
 // destaques do dono: as câmeras com modelo 3D, nas vagas da prateleira com a plaquinha
 DESTAQUES.forEach((est, i) => { const v = VAGAS.destaques[i]; if (v) porModelo(est, COM_MODELO.get(est.camera.id), v); });
@@ -921,12 +980,17 @@ const luzMao = new THREE.PointLight(0xffffff, 0, 1.5, 2); luzMao.position.set(.2
 const mirar = new THREE.Raycaster(); mirar.far = 1.8;
 const CENTRO = new THREE.Vector2(0, 0);
 let mirando = null, segurando = null, distMao = .35;
+const _ultPos = new THREE.Vector3(), _ultQ = new THREE.Quaternion();
+let miraForcada = true;
 function atualizarMira() {
+  // a mira (raio contra milhares de peças) só é refeita quando você anda ou olha para outro lado
+  if (!segurando && !miraForcada && camera.position.distanceToSquared(_ultPos) < 1e-6 && Math.abs(camera.quaternion.dot(_ultQ)) > .999999) return;
+  _ultPos.copy(camera.position); _ultQ.copy(camera.quaternion); miraForcada = false;
   mirando = null;
   if (!segurando) {
     mirar.setFromCamera(CENTRO, camera);
     // câmeras soltas (.glb ou provisórias já pegas) e as peças instanciadas das câmeras provisórias
-    const alvos = [...pegaveis, ...["corpo", "topo", "lente"].map(k => malhasInst[k]).filter(Boolean)];
+    const alvos = [...pegaveis.map(p => p.userData.caixa || p), ...["corpo", "topo", "lente"].map(k => malhasInst[k]).filter(Boolean)];
     for (const hit of mirar.intersectObjects(alvos, true)) {
       const k = Object.keys(malhasInst).find(k => malhasInst[k] === hit.object);
       if (k) { const id = inst[k][hit.instanceId]?.id; if (ITENS[id] && !ITENS[id].pivo) { mirando = { item: id, userData: { nome: nomeItem(ITENS[id]), lente: ITENS[id].lente } }; break; } continue; }
@@ -948,15 +1012,18 @@ function pegar(p) {
   p.position.set(0, -u.alt / 2, -distMao); p.quaternion.identity();
   u.miolo.quaternion.copy(u.giroBase).premultiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(.3, -.5, 0)));
   controles.enabled = false; luzMao.intensity = 1.6;
+  trazerCompleto(p); atualizarSombras();
   if (u.ficha && FICHAS[u.ficha]) ultimaCamera = FICHAS[u.ficha];
   mostrarFicha(u);
 }
 function devolver() {
   if (!segurando) return;
   const { p, pos, quat } = segurando;
+  largarCompleto(p);
   cena.add(p); p.position.copy(pos); p.quaternion.copy(quat);
   p.userData.miolo.quaternion.copy(p.userData.giroBase);
   segurando = null; controles.enabled = true; luzMao.intensity = 0;
+  atualizarSombras(); miraForcada = true;
   painel.classList.remove("ver");
 }
 function abrirNoSite() {
@@ -1021,6 +1088,7 @@ addEventListener("keydown", e => {
   if (e.code === "KeyF" && segurando) abrirNoSite();
   if (e.code === "KeyI" && segurando) inspecionar();
   if (e.code === "KeyT") trocarTexturas();
+  if (e.code === "KeyP") alternarMedidor();
 });
 addEventListener("keyup", e => { teclas[e.code] = false; });
 addEventListener("blur", () => { for (const k in teclas) teclas[k] = false; });
@@ -1050,11 +1118,33 @@ function frame() {
     camera.position.y = OLHO + Math.sin(passo) * .01;
   }
   andarInspecao(agora);
+  conferirPerto();
   if (controles.isLocked || arrasto) atualizarMira();
   renderer.render(cena, camera);
+  ajustarResolucao(agora);
+}
+// mede ~1 s de quadros; abaixo de ~45/s baixa a resolução, acima de ~58/s sobe de novo
+let qMedidos = 0, inicioMedida = performance.now();
+function ajustarResolucao(agora) {
+  if (document.hidden || !(controles.isLocked || arrasto || segurando)) { qMedidos = 0; inicioMedida = agora; return; }
+  if (++qMedidos < 60) return;
+  const fps = qMedidos * 1000 / (agora - inicioMedida); qMedidos = 0; inicioMedida = agora;
+  let nova = resAtual;
+  if (fps < 45 && resAtual > RES_MIN) nova = Math.max(RES_MIN, resAtual - .15);
+  else if (fps > 58 && resAtual < RES_MAX) nova = Math.min(RES_MAX, resAtual + .1);
+  if (nova !== resAtual) { resAtual = nova; renderer.setPixelRatio(resAtual); renderer.setSize(innerWidth, innerHeight); }
+  if (medidor) medidor.textContent = `${Math.round(fps)} quadros/s · resolução ${resAtual.toFixed(2)}× · ${(renderer.info.render.triangles / 1e6).toFixed(2)} mi triângulos`;
+}
+// P mostra/esconde o medidor de desempenho
+let medidor = null;
+function alternarMedidor() {
+  if (medidor) { medidor.remove(); medidor = null; return; }
+  medidor = document.createElement("div"); medidor.textContent = "medindo…";
+  medidor.style.cssText = "position:fixed;top:8px;left:8px;z-index:9;font:12px system-ui;color:#fff;background:#0009;padding:4px 8px;border-radius:4px;pointer-events:none";
+  document.body.append(medidor);
 }
 renderer.setAnimationLoop(frame);
 addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
 // Para testes: window.loja expõe a cena e as funções principais.
-window.loja = { cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, pegavelDeItem, inspecionar };
+window.loja = { THREE, cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, pegavelDeItem, inspecionar };
