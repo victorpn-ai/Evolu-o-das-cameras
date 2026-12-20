@@ -75,6 +75,13 @@ pegou na mão aparece meio apagada ("vista na loja") e o resto bem apagado. Filt
 As 14 conquistas (primeira compra, garimpeiro, olho clínico, kit completo, lenda...) são conferidas a cada compra,
 inspeção e peça vista, e ficam no mesmo save (`vistas`, `inspecoes`, `conquistas`).
 
+## Casa: a estante da coleção
+**H** leva para casa (`casa.js`): um quarto com uma estante de 5 prateleiras (cabem 60 peças diferentes) com o que
+você comprou, das mais raras para as comuns, começando na altura dos olhos. Câmera com modelo 3D aparece com ele
+(versão "perto"); as outras, com uma miniatura da forma delas. Cada peça tem etiqueta com nome, raridade, nota e
+quantas você tem. Clique numa peça para ver a ficha; A/D anda de lado, W/S ou a roda aproximam; H volta para a loja.
+Para ir para casa, a sacola precisa estar vazia (pague ou devolva).
+
 ## Pôr uma câmera de verdade (GLB do Meshy ou do Sketchfab)
 1. Copie o arquivo para `jogo/modelos/` (nome sem espaço, ex.: `canon-ae1.glb`).
 2. Em `modelos.js`, adicione uma linha como os exemplos, com o id da câmera em `ficha`.
