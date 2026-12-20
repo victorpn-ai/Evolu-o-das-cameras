@@ -44,8 +44,9 @@ const sementeUrl = parseInt(new URLSearchParams(location.search).get("semente"))
 const ESTOQUE = CATALOGO.length ? criarEstoque(CATALOGO, Number.isFinite(sementeUrl) ? sementeUrl : undefined, Object.values(LENTES)) : null;
 // câmeras que já têm modelo 3D (modelos.js), pelo id da ficha
 const COM_MODELO = new Map(MODELOS.filter(m => m.ficha).map(m => [m.ficha, m]));
-// Os destaques do dono (prateleira com plaquinha vermelha) mostram câmeras que já têm modelo 3D.
-const DESTAQUES = ESTOQUE ? ESTOQUE.embaralha([...COM_MODELO.keys()]).slice(0, 4).map(id => ESTOQUE.reservar(id)).filter(Boolean) : [];
+// Os destaques do dono (3 prateleiras abaixo da plaquinha vermelha, 12 vagas) mostram câmeras que já têm modelo 3D.
+// Com até 12 modelos, todos aparecem em toda visita; com mais, o sorteio escolhe 12.
+const DESTAQUES = ESTOQUE ? ESTOQUE.embaralha([...COM_MODELO.keys()]).slice(0, 12).map(id => ESTOQUE.reservar(id)).filter(Boolean) : [];
 const nomeCamera = (c) => !c ? "" : (c.n || "").startsWith(c.b || "\u0000") ? c.n : `${c.b || ""} ${c.n || ""}`.trim();
 const nomeItem = (it) => it?.lente ? it.lente.nome : nomeCamera(it?.camera);
 
@@ -548,7 +549,7 @@ const A_DIR = armario(XD - .225, -3.65, -Math.PI / 2, 2.4, { nome: ["コンパ�
 armario(-.575, -3.3, -Math.PI / 2, 3.0, { alt: 1.85, nome: ["一眼レフ", "SLR"], estoque: "slr" });
 const ILHA_D = armario(-.125, -3.3, Math.PI / 2, 3.0, { alt: 1.85, nome: ["動作確認済", "TESTED OK"] });
 armario(-.35, -1.6, 0, .9, { alt: 1.85, prof: .35, prat: 7, topo: false }); // ponta da ilha, de frente para a porta
-// vagas de GLB dos destaques do dono, na altura dos olhos (prateleira 6 de 8)
+// vagas de GLB dos destaques do dono: prateleiras 4, 5 e 6 de 8, logo abaixo da plaquinha
 function vagasDe(a, lugar, prat = 5) {
   const fila = a.ids[prat]; if (!fila) return;
   // quatro vagas espalhadas; cada uma tira o item do lugar e o vizinho, para caber uma câmera de verdade
@@ -558,7 +559,7 @@ function vagasDe(a, lugar, prat = 5) {
     vaga(lugar, a.mundo((it.x + viz.x) / 2, it.y), a.giro, [it.id, viz.id, ...(n > 12 && ant ? [ant.id] : [])]);
   });
 }
-vagasDe(ILHA_D, "destaques", 6);
+[6, 5, 4].forEach(n => vagasDe(ILHA_D, "destaques", n));
 { // plaquinha de destaque no vidro, acima da prateleira das câmeras de verdade
   const y = .11 + 6 * (1.85 - .2) / 8 + .2;
   const pl = quadro(placa(["店長おすすめ", ["DESTAQUES DO DONO", .45]], { w: 512, h: 128, fundo: "#c3261c" }), .42, .1, 0, 0, 0, Math.PI / 2);
