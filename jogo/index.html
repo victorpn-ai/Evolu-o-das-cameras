@@ -49,7 +49,7 @@
   #ficha a { color: #e9b44c; font-size: 14px; }
   #ficha .atalho { margin-top: 8px; font-size: 12px; color: #9d9283; }
   #ficha kbd { padding: 0 5px; border: 1px solid #6b6153; border-radius: 3px; font: 11px ui-monospace, monospace; }
-  #aviso { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 8px 16px; border-radius: 8px; background: rgba(0,0,0,.6); font-size: 14px; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  #aviso { z-index: 6; position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 8px 16px; border-radius: 8px; background: rgba(0,0,0,.6); font-size: 14px; opacity: 0; transition: opacity .3s; pointer-events: none; }
   #aviso.ver { opacity: 1; }
   #ficha .tenho { margin: -8px 0 12px; font-size: 13px; color: #8fdca8; }
   #ficha .tenho:empty { display: none; }
@@ -61,6 +61,26 @@
   #sacola ol, #sacola ul { margin: 0 0 8px; padding-left: 0; list-style: none; } #sacola li { margin: 0 0 5px; line-height: 1.35; }
   #sacola li b { color: #f5d21a; } #sacola .falta { color: #ff9b8a; } #sacola .fraco { color: #9d9283; font-size: 13px; margin-top: 6px; }
   #sacola kbd { padding: 0 5px; border: 1px solid #6b6153; border-radius: 3px; font: 11px ui-monospace, monospace; }
+  #album { position: fixed; inset: 4vh 4vw; z-index: 5; overflow: auto; padding: 22px 28px 40px; border-radius: 14px; background: rgba(16,14,12,.97); border: 1px solid rgba(255,220,160,.22); display: none; }
+  #album.ver { display: block; }
+  #album .al-fechar { position: sticky; top: 0; float: right; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #6b6153; background: #2a251f; color: #f3ece0; font-size: 20px; cursor: pointer; }
+  #album h2 { margin: 0 0 4px; font-size: 26px; }
+  #album h3 { margin: 22px 0 8px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #e9b44c; }
+  .al-resumo { color: #b9ae9d; font-size: 14px; margin-bottom: 12px; }
+  .al-barras { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 12px; }
+  .al-barra { font-size: 13px; color: color-mix(in srgb, var(--c) 55%, #fff); }
+  .al-barra b { float: right; color: #f3ece0; }
+  .al-trilho { height: 6px; margin-top: 4px; border-radius: 3px; background: #2a251f; overflow: hidden; } .al-trilho i { display: block; height: 100%; background: var(--c); }
+  .al-abas button { margin: 0 6px 0 0; padding: 5px 12px; border-radius: 999px; border: 1px solid #6b6153; background: transparent; color: #d8cfc0; cursor: pointer; font: inherit; font-size: 13px; }
+  .al-abas button.ativa { background: #e9b44c; border-color: #e9b44c; color: #1b1610; font-weight: 600; }
+  .al-conq { margin-top: 14px; } .al-conq summary { cursor: pointer; color: #e9b44c; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  .al-conq-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin-top: 8px; }
+  .al-cq { padding: 7px 10px; border-radius: 8px; background: #1d1a16; color: #8a8174; font-size: 13px; line-height: 1.35; } .al-cq b { display: block; color: #a89e90; }
+  .al-cq.feita { background: #2b2418; color: #d8cfc0; } .al-cq.feita b { color: #f5d21a; }
+  .al-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px; }
+  .al-card { padding: 7px 9px; border-radius: 7px; border-left: 3px solid var(--c); background: #1a1714; font-size: 12.5px; line-height: 1.3; opacity: .45; }
+  .al-card.vista { opacity: .75; } .al-card.tenho { opacity: 1; background: #26211a; }
+  .al-card b { display: block; color: #f3ece0; font-weight: 600; } .al-rr { float: right; color: var(--c); font-size: 10px; } .al-ano, .al-info { display: block; color: #9d9283; } .al-card.tenho .al-info { color: #8fdca8; }
   #voltar { position: fixed; top: 12px; left: 12px; color: #9d9283; font-size: 13px; text-decoration: none; }
   #voltar:hover { color: #f3ece0; }
 </style>
@@ -75,7 +95,7 @@
     <h1>Kamera Mori</h1>
     <div class="jp">カメラ森 · 中古カメラ</div>
     <p>Uma loja apertada de câmeras e lentes usadas. O estoque muda a cada visita: garimpe as vitrines e as caixas de junk, inspecione cada peça e ache as raridades escondidas. Você começa com ¥80,000 na carteira, e o que comprar fica guardado neste navegador.</p>
-    <p><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> andar · mouse olhar · <kbd>Shift</kbd> correr · <kbd>E</kbd> ou clique pega a câmera ou lente · <kbd>I</kbd> inspeciona · <kbd>C</kbd> põe na sacola · <kbd>B</kbd> paga no balcão · <kbd>Tab</kbd> sacola · <kbd>T</kbd> troca a textura · <kbd>P</kbd> medidor de desempenho · <kbd>Esc</kbd> pausar</p>
+    <p><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> andar · mouse olhar · <kbd>Shift</kbd> correr · <kbd>E</kbd> ou clique pega a câmera ou lente · <kbd>I</kbd> inspeciona · <kbd>C</kbd> põe na sacola · <kbd>B</kbd> paga no balcão · <kbd>Tab</kbd> sacola · <kbd>L</kbd> álbum da coleção · <kbd>T</kbd> troca a textura · <kbd>P</kbd> medidor de desempenho · <kbd>Esc</kbd> pausar</p>
     <div class="botao">Clique para entrar</div>
     <div class="dica">Tem um modelo .glb? Arraste o arquivo para esta janela e ele aparece em cima do balcão.</div>
   </div>
@@ -85,6 +105,7 @@
 <div id="aviso"></div>
 <div id="bolso"></div>
 <aside id="sacola"></aside>
+<section id="album"><button class="al-fechar" title="Fechar (L ou Esc)">×</button><div class="al-miolo"></div></section>
 <a id="voltar" href="../">← voltar ao site</a>
 <script type="module" src="./jogo.js"></script>
 </body>
