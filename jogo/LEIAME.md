@@ -78,10 +78,16 @@ Modelos compactados como acima ficam entre 8 e 20 MB cada.
 
 ## Performance
 - Sombras paradas: calculadas na montagem e quando algo muda (pegar, devolver, modelo novo), não a cada quadro.
-- Modelos 3D em dois níveis (LOD): na prateleira fica a versão leve de `modelos/longe/` (simplificada, textura 1K,
-  ~1–2 MB); a completa só carrega quando você chega a menos de ~1,3 m ou pega a câmera. A versão leve sai do mesmo
-  original com `optimize --simplify-ratio 0.08 --simplify-error 0.001 --compress meshopt --texture-compress webp --texture-size 1024`.
-- A mira só refaz o raio quando você anda ou vira a cabeça. Resolução limitada a 1,5× em telas de alta densidade.
+- Modelos 3D em três níveis:
+  - `modelos/longe/`: versão mínima da prateleira vista de longe (~15–35 mil triângulos, textura 512, <0,5 MB).
+    Sai da versão "perto" com `optimize --simplify-ratio 0.12 --simplify-error 0.002 --compress meshopt --texture-compress webp --texture-size 512`.
+  - `modelos/perto/`: versão comprimida, entra quando você chega a menos de ~1 m (~100–300 mil triângulos, textura 1K).
+    Sai do original com `optimize --simplify-ratio 0.08 --simplify-error 0.001 --compress meshopt --texture-compress webp --texture-size 1024`.
+  - `modelos/*.glb`: a completa, só enquanto a câmera está na sua mão; ao devolver, volta a comprimida.
+- A mira testa uma caixa invisível em volta de cada modelo, não os triângulos dele, e só quando você se mexe.
+- Resolução adaptativa: começa em até 1,5× e baixa sozinha até 0,75× se o jogo cair abaixo de ~45 quadros/s.
+  Aperte P para ver quadros por segundo, resolução e triângulos.
+- Vidro dos armários com material comum (o "físico" era mais caro e não mudava nada aqui).
 - Numa vista de teste, os triângulos desenhados por quadro caíram de 116 milhões para 0,6 milhão.
 
 ## Testar no computador
