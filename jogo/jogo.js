@@ -8,9 +8,10 @@ import { GLTFLoader } from "./vendor/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "./vendor/addons/libs/meshopt_decoder.module.js";
 import { RoomEnvironment } from "./vendor/addons/environments/RoomEnvironment.js";
 import { MODELOS } from "./modelos.js";
-import { criarEstoque } from "./estoque.js";
+import { criarEstoque, forma as formaDe } from "./estoque.js";
 import { carregar, salvar, registro, iene as ieneFmt } from "./carteira.js";
 import { desenharAlbum, conferirConquistas } from "./album.js";
+import { montarCasa, CABEM } from "./casa.js";
 import { NOTAS, veredito, serve, lenteFixa } from "./achados.js";
 
 const LARG = 4.8, FUNDO = 7, ALT = 2.3, XE = -LARG / 2, XD = LARG / 2;
@@ -1155,6 +1156,32 @@ album.addEventListener("click", e => {
   if (f) { filtroAlbum = f; desenharAlbum(albumMiolo, SAVE, { CATALOGO, LENTES, NIVEL_RR, nomeCamera }, filtroAlbum); }
   if (e.target.closest(".al-fechar")) fecharAlbum();
 });
+// ---------- casa: a estante com as suas compras (casa.js) ----------
+let casa = null;
+const casaHud = document.getElementById("casa");
+function irParaCasa() {
+  if (sacola.length) { avisar("Pague ou devolva o que está na sacola antes de ir para casa (Tab mostra a sacola).", 4500); return; }
+  devolver(); fecharAlbum(); painel.classList.remove("ver");
+  const grupos = new Map();
+  for (const c of SAVE.compras) { const g = grupos.get(c.id); if (g) g.n++; else grupos.set(c.id, { ...c, n: 1 }); }
+  const pecas = [...grupos.values()].sort((a, b) => b.rr - a.rr || (a.tipo === b.tipo ? 0 : a.tipo === "camera" ? -1 : 1)).map(c => {
+    const f = c.tipo === "camera" ? FICHAS[c.id] : null, nv = NIVEL_RR(c.rr);
+    return { ...c, linha2: `${"◆".repeat(c.rr)} ${NOTAS[c.nota]?.jp || ""}${c.n > 1 ? " ×" + c.n : ""}`, cor: nv?.cor || "#888",
+      forma: f ? formaDe(f) : "lente", antiga: (f?.y || 2000) < 1988, modelo: f ? COM_MODELO.get(c.id) : null };
+  });
+  casa = montarCasa({ pecas, env: cena.environment, abrirModelo: (m) => abrirGlb({ arquivo: m.perto || m.arquivo }).then(obj => { if (obj) normalizar(obj, m.tamanho); return obj; }) });
+  if (controles.isLocked) controles.unlock();
+  entrada.style.display = "none"; mira.style.display = "none"; dica.classList.remove("ver");
+  casaHud.querySelector(".casa-n").textContent = pecas.length ? `${pecas.length} ${pecas.length === 1 ? "peça" : "peças"} na estante` + (pecas.length > CABEM ? ` (cabem ${CABEM}; as mais raras ficam)` : "") : "A estante está vazia. Compre alguma coisa na loja!";
+  casaHud.classList.add("ver");
+}
+function voltarDaCasa() {
+  if (!casa) return;
+  casa.cena.traverse(o => { o.geometry?.dispose?.(); const m = o.material; if (m && !o.userData.glb) { m.map?.dispose?.(); m.dispose?.(); } });
+  casa = null; casaHud.classList.remove("ver"); painel.classList.remove("ver");
+  if (!arrasto) { entrada.style.display = "flex"; } else mira.style.display = "block";
+  miraForcada = true;
+}
 conquistas(); // quem já tinha compras de antes ganha as conquistas na primeira visita
 atualizarBolso();
 if (SAVE.mesada) setTimeout(() => avisar(`Visita ${SAVE.visitas}: você chegou com ${ieneFmt(SAVE.dinheiro)} (+${ieneFmt(SAVE.mesada)} desde a última vez).`, 5000), 1500);
@@ -1164,6 +1191,7 @@ function girarNaMao(dx, dy) {
   m.quaternion.premultiply(_qa.setFromAxisAngle(EIXO_Y, dx * .008)).premultiply(_qa.setFromAxisAngle(EIXO_X, dy * .008));
 }
 addEventListener("wheel", e => {
+  if (casa) { casa.roda(e.deltaY); return; }
   if (!segurando) return;
   const t = segurando.p.userData.tamanho;
   distMao = Math.max(t * 1.4, Math.min(t * 4.5, distMao + e.deltaY * .0004));
@@ -1186,13 +1214,16 @@ entrada.addEventListener("click", () => {
 });
 document.addEventListener("pointerlockerror", modoArrasto);
 controles.addEventListener("lock", () => { arrasto = false; if (!segurando) painel.classList.remove("ver"); entrada.style.display = "none"; mira.style.display = "block"; });
-controles.addEventListener("unlock", () => { const u = segurando?.p.userData; devolver(); if (u) { ultimaFicha = { userData: u }; mostrarFicha(u); } if (!arrasto && !albumAberto()) { entrada.style.display = "flex"; mira.style.display = "none"; dica.classList.remove("ver"); } if (albumAberto()) { entrada.style.display = "none"; dica.classList.remove("ver"); } });
+controles.addEventListener("unlock", () => { const u = segurando?.p.userData; devolver(); if (u) { ultimaFicha = { userData: u }; mostrarFicha(u); } if (!arrasto && !albumAberto() && !casa) { entrada.style.display = "flex"; mira.style.display = "none"; dica.classList.remove("ver"); } if (albumAberto()) { entrada.style.display = "none"; dica.classList.remove("ver"); } });
 const olhar = new THREE.Euler(0, 0, 0, "YXZ");
 renderer.domElement.addEventListener("pointerdown", () => { moveu = 0; if (arrasto) arrastando = true; });
 // clique: com o mouse travado, pega ou devolve; no modo arrastar, só conta se o mouse quase não andou
-renderer.domElement.addEventListener("pointerup", () => { if ((controles.isLocked || (arrasto && moveu < 6))) acao(); });
+renderer.domElement.addEventListener("pointerup", (e) => {
+  if (casa) { const p = casa.apontar(e.clientX, e.clientY); if (p) { mostrarFicha({ nome: p.nome, ficha: p.tipo === "camera" ? p.id : undefined, lente: p.tipo === "lente" ? p.id : undefined }); ultimaFicha = { userData: { ficha: p.tipo === "camera" ? p.id : undefined, lente: p.tipo === "lente" ? p.id : undefined } }; } else painel.classList.remove("ver"); return; }
+  if ((controles.isLocked || (arrasto && moveu < 6))) acao(); });
 addEventListener("pointerup", () => { arrastando = false; });
 addEventListener("pointermove", (e) => {
+  if (casa) { casa.mouse(e.clientX, e.clientY); return; }
   if (segurando && inspecao) return;
   if (segurando && (controles.isLocked || arrastando)) { girarNaMao(e.movementX, e.movementY); moveu += Math.abs(e.movementX) + Math.abs(e.movementY); return; }
   if (!arrasto || !arrastando) return;
@@ -1206,6 +1237,8 @@ const teclas = {};
 addEventListener("keydown", e => {
   teclas[e.code] = true;
   if (e.repeat) return;
+  if (e.code === "KeyH") { casa ? voltarDaCasa() : irParaCasa(); return; }
+  if (casa) { if (e.code === "Escape") painel.classList.remove("ver"); if (e.code === "KeyP") alternarMedidor(); return; }
   if (e.code === "KeyE" && (controles.isLocked || arrasto)) acao();
   if (e.code === "KeyF" && segurando) abrirNoSite();
   if (e.code === "KeyI" && segurando) inspecionar();
@@ -1230,6 +1263,7 @@ const frente = new THREE.Vector3(), lado = new THREE.Vector3();
 let passo = 0, antes = performance.now();
 function frame() {
   const agora = performance.now(), dt = Math.min((agora - antes) / 1000, .05); antes = agora;
+  if (casa) { casa.andar(dt, teclas); renderer.render(casa.cena, casa.camera); return; }
   if ((controles.isLocked || arrasto) && !segurando) {
     camera.getWorldDirection(frente); frente.y = 0; frente.normalize();
     lado.crossVectors(frente, camera.up);
@@ -1272,7 +1306,7 @@ function alternarMedidor() {
   document.body.append(medidor);
 }
 renderer.setAnimationLoop(frame);
-addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+addEventListener("resize", () => { casa?.redimensionar(); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
 // Para testes: window.loja expõe a cena e as funções principais.
-window.loja = { SAVE, sacola, porNaSacola, pagar, tirarDaSacola, THREE, cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, pegavelDeItem, inspecionar };
+window.loja = { irParaCasa, voltarDaCasa, casa: () => casa, SAVE, sacola, porNaSacola, pagar, tirarDaSacola, THREE, cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, pegavelDeItem, inspecionar };
