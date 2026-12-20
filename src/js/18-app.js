@@ -3,7 +3,7 @@
 (function(){
 let topo=true;try{topo=window.top===window}catch(e){topo=false}
 if(!("serviceWorker" in navigator)||location.protocol!="https:"||!topo)return;
-addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
+addEventListener("load",()=>{navigator.serviceWorker.register((window.RAIZ||"")+"sw.js").catch(()=>{})});
 let ev=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;
  let visto=false;try{visto=sessionStorage.getItem("evcam_inst")=="1";sessionStorage.setItem("evcam_inst","1")}catch(x){}

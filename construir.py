@@ -43,24 +43,107 @@ if _gl.exists():
     dados["guia_lentes"] = json.loads(_gl.read_text(encoding="utf-8"))
 blob = json.dumps(dados, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
-html = rd("src/base.html")
+# ---------- Montagem em várias páginas ----------
+# Cada aba vira uma página própria (lista/, lentes/, busca/…), todas com o mesmo código. O que é pesado e igual em todas
+# fica em assets/ (baixado uma vez e reaproveitado pelo navegador): dados.js, base.js, site.js, site.css.
+# O Fotografar (three.js + cenas + jogo) vai em assets/fotografar.js e só é baixado quando a pessoa abre a aba.
+# Com --unico, gera o index.html antigo, tudo num arquivo só (bom para prévias fechadas, como Artifact).
+import hashlib, shutil
+UNICO = "--unico" in sys.argv
+SITE = "https://victorpn1.github.io/Evolu-o-das-cameras/"
+NC = len(dados["cameras"]); NM = len({c.get("b") for c in dados["cameras"] if c.get("b")})
+PAGINAS = [  # aba, pasta, título, descrição
+    ("tree", "", "A Evolução das Câmeras",
+     f"Mapa interativo com a genealogia de {NC} câmeras de {NM} marcas, de 1901 a 2025: famílias, concorrentes, lentes, preços de usado no Brasil, Japão e EUA e busca da câmera ideal."),
+    ("lst", "lista/", "Lista de câmeras",
+     f"Lista ordenável das {NC} câmeras de {NM} marcas: ano, categoria, formato, nível, raridade e preço de usado. Compare até 6 lado a lado."),
+    ("tl", "linha-do-tempo/", "Linha do tempo das câmeras",
+     f"Linha do tempo de {NC} câmeras, de 1901 a 2025: veja o que cada marca lançou em cada época."),
+    ("lens", "lentes/", "Lentes e adaptadores",
+     "Catálogo de lentes, compatibilidade com cada câmera, adaptadores entre encaixes e guia de escolha de lente."),
+    ("buy", "busca/", "Busca ideal: qual câmera comprar",
+     "Responda algumas perguntas e veja as câmeras que combinam com o seu uso e o seu orçamento, com preço de usado no Brasil, Japão e EUA."),
+    ("col", "colecao/", "Minha coleção de câmeras",
+     "Marque as câmeras que você tem e acompanhe a sua coleção, com valor estimado e raridade."),
+    ("wsh", "desejos/", "Lista de desejos de câmeras",
+     "Guarde as câmeras que você quer comprar, com prioridade, preço estimado e link para compartilhar a lista."),
+    ("jogo", "fotografar/", "Fotografar: teste uma câmera",
+     "Escolha uma câmera e fotografe cenas simuladas, ajustando abertura, tempo e ISO como na câmera de verdade."),
+    ("guide", "guia/", "Guia: categorias, formatos e encaixes",
+     "Guia rápido das categorias de câmera, formatos de sensor e filme, encaixes de lente e níveis."),
+]
+JOGO = lambda n: n.startswith("13-") or n.startswith("14-")
+html0 = rd("src/base.html")
 js1 = rd("src/js/01-base1.js")
-js2 = "".join(rd("src/js/" + f.name) for f in sorted((R / "src/js").glob("*.js")) if f.name != "01-base1.js")
-vendor = "".join(rd("src/vendor/" + f.name).replace("</script", "<\\/script") for f in sorted((R / "src/vendor").glob("*.js"))) if (R / "src/vendor").exists() else ""
+_js = sorted((R / "src/js").glob("*.js"))
+js2 = "".join(rd("src/js/" + f.name) for f in _js if f.name != "01-base1.js" and (UNICO or not JOGO(f.name)))
+jsjogo = "".join(rd("src/js/" + f.name) for f in _js if JOGO(f.name))
+vendor = "".join(rd("src/vendor/" + f.name) for f in sorted((R / "src/vendor").glob("*.js"))) if (R / "src/vendor").exists() else ""
 css = "".join(rd("src/css/" + f.name) for f in sorted((R / "src/css").glob("*.css")))
 head = rd("src/head.html") if (R / "src/head.html").exists() else ""
+pwa = rd("src/pwa-head.html").strip() if (R / "src/pwa-head.html").exists() else ""
 
-for marca, texto in (("<!--@@DADOS@@-->", "<script>const DADOS=" + blob + ";</script>"),
-                     ("/*@@JS1@@*/", js1), ("/*@@VENDOR@@*/", vendor), ("/*@@JS2@@*/", js2), ("/*@@CSS@@*/", css)):
-    assert html.count(marca) == 1, marca
-    html = html.replace(marca, texto)
-if head:
-    html = html.replace("</head>", head + "</head>", 1)
-# App instalável (PWA): manifesto, ícones e service worker. Veja docs/PWA.md.
-if (R / "src/pwa-head.html").exists():
-    html = html.replace("</head>", rd("src/pwa-head.html").strip() + "</head>", 1)
-(R / "index.html").write_text(html, encoding="utf-8")
+def esc_attr(t): return t.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
+
+def montar(aba, pasta, titulo, desc, assets):
+    pre = "../" * pasta.count("/")
+    html = html0
+    if UNICO:
+        trocas = (("<!--@@DADOS@@-->", "<script>const DADOS=" + blob + ";</script>"), ("/*@@JS1@@*/", js1),
+                  ("/*@@VENDOR@@*/", vendor.replace("</script", "<\\/script")), ("/*@@JS2@@*/", js2), ("/*@@CSS@@*/", css))
+    else:
+        trocas = (("<!--@@DADOS@@-->", ""), ("/*@@JS1@@*/", ""), ("/*@@VENDOR@@*/", ""), ("/*@@JS2@@*/", ""), ("/*@@CSS@@*/", ""))
+    for marca, texto in trocas:
+        assert html.count(marca) == 1, marca
+        html = html.replace(marca, texto)
+    if not UNICO:  # tira os <script> vazios que guardavam o código e põe os arquivos de assets/
+        html = re.sub(r"<script>\s*</script>", "", html)
+        a = lambda k: pre + "assets/" + assets[k]
+        html = html.replace("</body>", f'<script>window.RAIZ="{pre}";window.FOTOGRAFAR_SRC=new URL("{a("fotografar.js")}",location.href).href</script>'
+                            f'<script src="{a("dados.js")}"></script><script src="{a("base.js")}"></script><script src="{a("site.js")}"></script></body>', 1)
+        html = html.replace("</head>", f'<link rel="stylesheet" href="{a("site.css")}"></head>', 1)
+    t = titulo if aba == "tree" else titulo + " · A Evolução das Câmeras"
+    html = re.sub(r"<title>.*?</title>", "<title>" + esc_attr(t) + "</title>", html, count=1)
+    url = SITE + pasta
+    h = head.replace("https://victorpn-ai.github.io/Evolu-o-das-cameras/", SITE)
+    h = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + esc_attr(desc), h)
+    h = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + url, h)
+    if aba != "tree":
+        h = re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*', lambda m: m.group(1) + esc_attr(t), h)
+        h = re.sub(r'(<meta (?:property="og:description"|name="twitter:description") content=")[^"]*', lambda m: m.group(1) + esc_attr(desc), h)
+    h += f'<link rel="canonical" href="{url}">'
+    pg = rd("src/paginas.js").replace("@@PAGINAS@@", json.dumps({p[0]: p[1] for p in PAGINAS})).replace("@@TITULOS@@", json.dumps({p[0]: p[2] for p in PAGINAS}, ensure_ascii=False))
+    if not UNICO:  # no arquivo único as abas continuam no "#t=…"
+        h = f'<script data-raiz="{pre}">{pg}</script>' + h
+    html = html.replace("</head>", h + "</head>", 1)
+    if pwa:
+        html = html.replace("</head>", re.sub(r'(href=")(?!https?:)', r"\g<1>" + pre, pwa) + "</head>", 1)
+    return html
+
+assets = {}
+if not UNICO:
+    pasta_a = R / "assets"
+    if pasta_a.exists(): shutil.rmtree(pasta_a)
+    pasta_a.mkdir()
+    for nome, txt in (("dados.js", "const DADOS=" + blob + ";"), ("base.js", js1), ("site.js", js2),
+                      ("fotografar.js", vendor + "\n" + jsjogo), ("site.css", css)):
+        (pasta_a / nome).write_text(txt, encoding="utf-8")
+        assets[nome] = nome + "?v=" + hashlib.sha256(txt.encode("utf-8")).hexdigest()[:10]
+paginas_geradas = []
+for aba, pasta, titulo, desc in (PAGINAS[:1] if UNICO else PAGINAS):
+    html = montar(aba, pasta, titulo, desc, assets)
+    destino = R / pasta / "index.html"
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(html, encoding="utf-8")
+    paginas_geradas.append((pasta, html))
+if not UNICO:
+    (R / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"<url><loc>{SITE}{p[1]}</loc></url>\n" for p in PAGINAS) + "</urlset>\n", encoding="utf-8")
+html = paginas_geradas[0][1]
 if (R / "src/sw.js").exists():
-    import hashlib
-    (R / "sw.js").write_text(rd("src/sw.js").replace("@@VERSAO@@", hashlib.sha256(html.encode("utf-8")).hexdigest()[:12]), encoding="utf-8")
-print("index.html:", len(html.encode("utf-8")), "bytes;", len(dados["cameras"]), "câmeras;", len(dados["lentes"]), "lentes")
+    tudo = "".join(h for _, h in paginas_geradas) + "".join(assets.values())
+    guardar = ["./" + p for p, _ in paginas_geradas] + ["./assets/" + assets[k] for k in ("dados.js", "base.js", "site.js", "site.css") if k in assets]
+    (R / "sw.js").write_text(rd("src/sw.js").replace("@@VERSAO@@", hashlib.sha256(tudo.encode("utf-8")).hexdigest()[:12])
+                             .replace('"@@PAGINAS@@"', ",".join(json.dumps(g) for g in guardar)), encoding="utf-8")
+peso = sum(len(h.encode("utf-8")) for _, h in paginas_geradas[:1]) + sum((R / "assets" / k).stat().st_size for k in ("dados.js", "base.js", "site.js", "site.css")) if not UNICO else len(html.encode("utf-8"))
+print(f"{len(paginas_geradas)} páginas; primeira visita sem o Fotografar: {peso} bytes;", len(dados["cameras"]), "câmeras;", len(dados["lentes"]), "lentes")

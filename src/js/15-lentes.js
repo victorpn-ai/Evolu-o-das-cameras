@@ -276,7 +276,7 @@ function lnParse(q){
 let LAST="",ENT=false;   /* ENT: a aba está abrindo; o endereço só é ajustado depois que tab() empurra a entrada do histórico */
 function lnSync(push){
  if(window.__ct!=="lens"||ENT)return;
- const h="#"+window.enc();LAST=h;if(h===location.hash||(h==="#"&&!location.hash))return;
+ const h="#"+window.enc();LAST=h;if(window.mesmoEnd?mesmoEnd(h):(h===location.hash||(h==="#"&&!location.hash)))return;
  try{history[push?"pushState":"replaceState"](null,"",h)}catch(e){}}
 const encOld=window.enc;
 window.enc=function(){const s=encOld();if(window.__ct!=="lens")return s;const q=lnQuery();return q?(s?s+"&":"")+q:s};
@@ -595,7 +595,7 @@ const subs=()=>SUBS.filter(k=>RENDER[k]);
 function applyParsed(p){ST.f=p.f;ST.ord=p.ord;ST.dir=p.dir;ST.mk=p.mk;ST.sub=p.sub;ST.l=p.l;ST.n=PAGE}
 function boot(init){
  if(booted)return;booted=true;setData(DADOS.lentes);buildOpts();
- if(init&&LN0.get("t")==="lens")applyParsed(lnParse(LN0))}
+ if(init&&(LN0.get("t")||window.PAGINA)==="lens")applyParsed(lnParse(LN0))}
 function shellHtml(){
  return`<div class="ln-root" id="ln"><svg class="ln-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><linearGradient id="ln-gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient></defs></svg>
 <div class="ln-hd"><h2>Lentes</h2><p class="sub" id="ln-sub"></p></div>
@@ -650,8 +650,8 @@ document.addEventListener("keydown",e=>{
  if(e.key==="ArrowRight")j=(i+1)%tabs.length;else if(e.key==="ArrowLeft")j=(i-1+tabs.length)%tabs.length;else if(e.key==="Home")j=0;else if(e.key==="End")j=tabs.length-1;
  if(j>=0){e.preventDefault();tabs[j].focus();tabs[j].click()}});
 addEventListener("popstate",()=>{
- if(!built||window.__ct!=="lens"||location.hash===LAST)return;const q=new URLSearchParams(location.hash.slice(1));if(q.get("t")!=="lens")return;
- applyParsed(lnParse(q));LAST=location.hash;showSub(ST.sub||defSub());
+ if(!built||window.__ct!=="lens"||(window.mesmoEnd?mesmoEnd(LAST):location.hash===LAST))return;const q=new URLSearchParams(location.hash.slice(1));if((window.tAtual?tAtual():q.get("t"))!=="lens")return;
+ applyParsed(lnParse(q));LAST="#"+window.enc();showSub(ST.sub||defSub());
  if(ST.l&&LI[ST.l]&&HOOK.open)HOOK.open(ST.l,null,true);else if(!ST.l&&HOOK.close)HOOK.close()});
 window.lnTab=lnTab;window.lnFor=lnFor;
 window.LN={state:ST,setData:a=>{setData(a);buildOpts();ST.f=F0();ST.n=PAGE;ST.l=null;if(built){resetPanels();showSub(ST.sub||defSub())}},ids:()=>L.map(l=>l.id),count:()=>L.length,fitOf,priceOf,artSvg,catsOf,camSensor,sensors,

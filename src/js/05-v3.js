@@ -19,10 +19,10 @@ window.tab=function(k,np){
  const ch=k!==window.__ct;window.__ct=k;_tab(k);
  qa(".tab").forEach(b=>b.dataset.tab==k?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
  qa("[role=main]").forEach(e=>e.removeAttribute("role"));const m=$(MAIN[k]);if(m)m.setAttribute("role","main");
- document.title=(k=="tree"?"":TT[k]+" · ")+"A Evolução das Câmeras";
+ document.title=(k=="tree"?"":((window.TITULOS&&TITULOS[k])||TT[k])+" · ")+"A Evolução das Câmeras";
  if(!np&&ch){try{history.pushState(null,"","#"+enc())}catch(e){}}
 };
-addEventListener("popstate",()=>{if(app.classList.contains("hide"))return;const q=new URLSearchParams(location.hash.slice(1)),t=q.get("t")||"tree";if(TABS[t]&&t!=window.__ct)window.tab(t,true)});
+addEventListener("popstate",()=>{if(app.classList.contains("hide"))return;const t=window.tAtual?tAtual():(new URLSearchParams(location.hash.slice(1)).get("t")||"tree");if(TABS[t]&&t!=window.__ct)window.tab(t,true)});
 $("#skip").onclick=e=>{e.preventDefault();const k=window.__ct,el=k=="tree"?$("#tree"):$(TABS[k][0]);el.setAttribute("tabindex","-1");el.focus()};
 
 /* ---------- janela (modal): foco, fundo inerte, devolve o foco ---------- */
@@ -149,9 +149,9 @@ rove();
 
 /* ---------- link direto: abre na aba/câmera pedida, sem a tela inicial ---------- */
 (function(){
- const q=new URLSearchParams(location.hash.slice(1)),t=q.has("w")?"wsh":q.get("t");   /* #w=… é uma lista de desejos compartilhada (10-desejos.js) */
+ const q=new URLSearchParams(location.hash.slice(1)),t=window.tAtual?tAtual():(q.has("w")?"wsh":q.get("t"));   /* #w=… é uma lista de desejos compartilhada (10-desejos.js) */
  const deep=(t&&TABS[t]&&t!="tree")||q.get("s");
- if(deep){$("#hero").classList.add("gone");Promise.resolve().then(()=>{$("#open").click();if(t&&TABS[t]&&t!="tree")window.tab(t,true)})}   /* depois que todos os módulos carregaram (preços, lista, fotos) */
+ if(deep){$("#hero").classList.add("gone");Promise.resolve().then(()=>{$("#open").click();if(t&&TABS[t]&&t!="tree")window.tab(t,true);try{history.replaceState(null,"","#"+enc())}catch(e){}})}   /* depois que todos os módulos carregaram (preços, lista, fotos) */
  else setTimeout(()=>{try{$("#open").focus({preventScroll:true})}catch(e){}},900);
 })();
 })();
