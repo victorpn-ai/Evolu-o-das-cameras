@@ -17,6 +17,7 @@ algum item ou foi feito com uma foto só) ou **reprovado** (não vai para o jogo
 | Leica M3 | `leicam3.glb` | frente, trás e cima da mesma unidade, corpo com tampa: [Kamerastore](https://kamerastore.com/en-gb/products/leica-m3-silver-igemo-10150-leica-m-t126208) | multi-imagem, 3 fotos | 01a293c5-613d-7460-aa6b-5ed21f0a5a2c | 30 | 14 MB | aprovado (só corpo, com tampa) |
 | Rolleiflex 2.8F | `r28f.glb` | frente, trás e os dois lados da mesma unidade: [Kamerastore](https://kamerastore.com/en-gb/products/rollei-rolleiflex-2-8f-k7f-tlr-t163533) | multi-imagem, 4 fotos | 01a293c5-6e24-71ea-8814-d5ff791c2e9b | 30 | 18 MB | aprovado (letreiro ROLLEIFLEX um pouco borrado) |
 | Mamiya 645 | `m645.glb` | frente, 3/4 e trás da mesma unidade, em pé, com tampa: [Kamerastore](https://kamerastore.com/en-gb/products/mamiya-m645-mamiya-645-t164304) | multi-imagem, 3 fotos | 01a293d0-1edb-7656-8739-586b98fc0169 | 30 | 25 MB | aprovado (só corpo, com tampa) |
+| Nikon Z 6 (com 24-70mm f/4) | `nz6.glb` | modelo pronto da comunidade do Meshy, licença CC0 ([post](https://www.meshy.ai/posts/nikon-z6-mirrorless-camera-24-70mm-lens-3d-model-01a16a5f-53cd-71e7-bbe8-a9ec423e4a68)), baixado pelo Victor | comunidade (Meshy 7.1) | 01a16a59-6cb8-735b-8959-e64405690854 | 0 | 7 MB | aprovado (com lente) |
 
 ## Avaliação da primeira leva (19/12/2026)
 
@@ -59,3 +60,5 @@ Fotos da Kamerastore, corpo sem alça e com tampa, enviadas como arquivo para o 
 - AE-1, K1000 e OM-1 ficaram para depois: antes de gastar, procurar se já existem na comunidade do Meshy.
 
 Total desta leva: 180 créditos. Saldo: 125.
+
+- **Nikon Z 6:** veio pronta da comunidade do Meshy (CC0, sem gastar créditos). Regra do Victor: só usar modelos da comunidade que batem exatamente com uma câmera do catálogo; se faltar a câmera, incluir no catálogo.
