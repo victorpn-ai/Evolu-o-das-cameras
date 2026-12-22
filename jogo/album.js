@@ -7,6 +7,7 @@
 import { secao, MUSEU } from "./estoque.js";
 import { serve, lenteFixa, NOTAS } from "./achados.js";
 import { iene } from "./carteira.js";
+import { FERRAMENTAS } from "./oficina.js";
 
 const SECOES = [
   ["slr", "SLR de filme · 一眼レフ"], ["rf", "Telemétricas · レンジファインダー"], ["medio", "Médio formato · 中判"],
@@ -42,6 +43,9 @@ export const CONQUISTAS = [
   { id: "troca", nome: "Negócio fechado", txt: "Dar uma peça na troca por outra.", ok: (s) => (s.trocas || 0) >= 1 },
   { id: "conserto", nome: "Nova em folha", txt: "Receber 5 peças consertadas da oficina.", ok: (s) => (s.consertadas || 0) >= 5 },
   { id: "lucro", nome: "Faro de negociante", txt: "Lucrar ¥30,000 numa peça só, já descontado o conserto.", ok: (s) => (s.melhorLucro || 0) >= 30000 },
+  { id: "bancada", nome: "Mãos na massa", txt: "Consertar 5 peças na sua bancada.", ok: (s) => (s.consertosCasa || 0) >= 5 },
+  { id: "oficina", nome: "Oficina completa", txt: "Ter todas as ferramentas da bancada.", ok: (s) => (s.ferramentas || []).length >= FERRAMENTAS.length - 1 },
+  { id: "online", nome: "Vendedor de confiança", txt: "Vender 10 peças online.", ok: (s) => (s.online?.vendas || 0) >= 10 },
   { id: "visto100", nome: "Rato de loja", txt: "Pegar na mão 100 peças diferentes.", ok: (s) => (s.vistas || []).length >= 100 },
 ];
 

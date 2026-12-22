@@ -503,7 +503,7 @@ export function montarEscada({ cena, renderer, pmrem, M, vao }) {
         renderer.render(fora, camera); renderer.shadowMap.needsUpdate = s; renderer.autoClear = false;
       }
       if (lojaVisivel) renderer.render(cena, camera);
-      renderer.autoClear = true;
+      renderer.autoClear = true; renderer.info.autoReset = true; // o medidor (P) soma as duas cenas
     },
   };
 }

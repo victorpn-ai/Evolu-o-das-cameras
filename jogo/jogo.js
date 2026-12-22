@@ -15,14 +15,16 @@ import { desenharBalcao, buscarNaOficina, socorro, vender, consertar, contaTroca
 import { montarCasa, CABEM } from "./casa.js";
 import { montarGuia } from "./guia.js";
 import { montarEscada } from "./escada.js";
+import { receberOnline } from "./oficina.js";
+import { montarTelaBancada, noticiasOnline } from "./bancada.js";
 import { NOTAS, defeitoDe, veredito, serve, lenteFixa } from "./achados.js";
 import { TARDE, hora, testesDe, testesFeitos, anotarTeste, pistasDe, aVista, daTempo, fechou } from "./inspecao.js";
 
 const LARG = 4.8, FUNDO = 7, ALT = 2.3, XE = -LARG / 2, XD = LARG / 2;
-const OLHO = 1.6, RAIO = 0.2;
+const OLHO = 1.6, OLHO_AGACHADO = .85, RAIO = 0.2;
 // O save abre primeiro: ele diz qual é a visita atual, e a semente dela monta a mesma loja ao recarregar a página.
 const SAVE = carregar();
-const PRONTAS = buscarNaOficina(SAVE), AJUDA = socorro(SAVE);
+const PRONTAS = buscarNaOficina(SAVE), ONLINE = receberOnline(SAVE), AJUDA = socorro(SAVE);
 const acaso = gerador(SAVE.semente ^ 0x5bd1e995);
 const rnd = (a = 1, b) => b === undefined ? acaso() * a : a + acaso() * (b - a);
 const sorteia = (lista) => lista[acaso() * lista.length | 0];
@@ -265,7 +267,6 @@ function peca(tipo, base, px, py, pz, sx, sy, sz, cor, id = -1, rot = null) {
 }
 // Câmera provisória (enquanto não há .glb), com a forma do tipo dela. A frente (lente) aponta para +z local.
 // Formas: slr, rf, compacta, dslr, mirrorless, medio (caixote estilo Hasselblad), tlr (duas lentes).
-const LARGURA = { slr: .145, rf: .14, compacta: .115, dslr: .15, mirrorless: .13, medio: .1, tlr: .08 };
 const ITENS = {}; // id do item → câmera do estoque que ele representa
 const VERMELHO = C(0xa8261f), AZUL = C(0x274f8f);
 function camera35(base, tipo, est = null) {
@@ -322,11 +323,11 @@ function cameraDoEstoque(base, lugar, formas = ["slr", "rf", "compacta"]) {
 }
 // Lente deitada com a frente para +z local, ou em pé.
 // est: uma lente do estoque (dá para pegar e inspecionar); sem est, é só enfeite.
-function lenteSolta(base, emPe = false, est = null) {
+function lenteSolta(base, emPe = false, est = null, tam = est?.tam) {
   const id = nItem++;
   if (est) ITENS[id] = { ...est, base, emPe };
   marcarDesgaste(est);
-  const r = est?.tam.r ?? rnd(.026, .042), c = est?.tam.c ?? rnd(.035, .13);
+  const r = tam?.r ?? rnd(.026, .042), c = tam?.c ?? rnd(.035, .13);
   const cor = (est ? (est.lente.ano || 2000) < 1975 && acaso() < .5 : acaso() < .15) ? CROMO : PRETO;
   if (emPe) {
     peca("lente", base, 0, c / 2, 0, r, r, c, cor, id, [-Math.PI / 2, 0, 0]);
@@ -417,7 +418,7 @@ function esconderItens(ids) {
 }
 
 // ---------- vagas para modelos GLB e colisão ----------
-const VAGAS = { balcao: [], destaques: [], junk: [] };
+const VAGAS = { balcao: [], destaques: [] };
 function vaga(lugar, pos, giro, ids = []) { VAGAS[lugar]?.push({ x: pos.x, y: pos.y, z: pos.z, giro, ids, livre: true }); }
 const solidos = []; // retângulos no chão: [xmin, xmax, zmin, zmax]
 function solido(x0, x1, z0, z1) { solidos.push([Math.min(x0, x1), Math.max(x0, x1), Math.min(z0, z1), Math.max(z0, z1)]); }
@@ -428,22 +429,78 @@ function solidoGirado(cx, cz, w, d, giro) {
   solido(cx - hx, cx + hx, cz - hz, cz + hz);
 }
 
+// ---------- medir antes de colocar, para nada atravessar nada ----------
+// Monta uma peça na origem e mede a caixa que ela ocupa. por(base) leva a peça para o lugar; tirar() desiste dela.
+// Câmera que tem modelo 3D conta com as medidas dele (modelos.js), que entra depois no lugar da provisória.
+function medir(fazer) {
+  const antes = Object.fromEntries(Object.keys(inst).map(k => [k, inst[k].length]));
+  const id = fazer(new THREE.Matrix4()), novas = Object.keys(inst).flatMap(k => inst[k].slice(antes[k]).map(e => ({ k, e })));
+  const cx = new THREE.Box3(), b = new THREE.Box3(), med = COM_MODELO.get(ITENS[id]?.camera?.id)?.medidas;
+  for (const { k, e } of novas) { const g = PECAS[k].geo; if (!g.boundingBox) g.computeBoundingBox(); cx.union(b.copy(g.boundingBox).applyMatrix4(e.m)); }
+  if (med) cx.union(b.set(_v.set(-med[0] / 2, 0, -med[2] / 2), _s.set(med[0] / 2, med[1] + .004, med[2] / 2)));
+  return {
+    id, cx, modelo: !!med,
+    por(base) { for (const { e } of novas) e.m.premultiply(base); if (ITENS[id]) ITENS[id].base = base.clone(); return id; },
+    tirar() { for (const { k, e } of novas) inst[k].splice(inst[k].indexOf(e), 1); delete ITENS[id]; },
+  };
+}
+// caixa que a peça ocupa depois de girada
+const girada = (cx, ry = 0, rx = 0) => cx.clone().applyMatrix4(mat(0, 0, 0, ry, rx));
+// Papéis colados sem ficar um por cima do outro: guarda os retângulos ocupados e procura um canto livre.
+function lugarLivre(ocupados, w, h, sortear) {
+  for (let t = 0; t < 40; t++) {
+    const [x, y] = sortear(), folga = .012;
+    if (ocupados.some(o => Math.abs(o[0] - x) < (o[2] + w) / 2 + folga && Math.abs(o[1] - y) < (o[3] + h) / 2 + folga)) continue;
+    ocupados.push([x, y, w, h]); return [x, y];
+  }
+  return null;
+}
+const NO_ALTO = []; // caixas do que fica perto do teto: as bandeirinhas desviam
+
 // ---------- caixote plástico com junk dentro ----------
-function caixote(base, w = .5, h = .3, d = .36, cheio = true, lugar = "junk") {
+// Empilha as peças como se tivessem caído ali: cada uma pousa no fundo ou em cima das que já estão, no ponto mais baixo que achar.
+const FORRO = .07;
+function empilhar(base, w, h, d, pecas) {
+  const postas = [];
+  const separados = (a, b) => { // dois retângulos girados, vistos de cima
+    const dx = b.x - a.x, dz = b.z - a.z;
+    for (const r of [a, b]) for (const [ex, ez] of [[r.c, -r.s], [r.s, r.c]]) {
+      let soma = 0; for (const o of [a, b]) soma += Math.abs(o.c * ex - o.s * ez) * o.hx + Math.abs(o.s * ex + o.c * ez) * o.hz;
+      if (Math.abs(dx * ex + dz * ez) >= soma) return true;
+    }
+    return false;
+  };
+  for (const p of pecas) {
+    let melhor = null;
+    for (let t = 0; t < 60; t++) {
+      const rx = !p.modelo && t % 3 === 2 ? -Math.PI / 2 : 0, cx = girada(p.cx, 0, rx); // algumas caem de costas; as com modelo 3D ficam em pé
+      const ry = acaso() < .5 ? sorteia([0, 1, 2, 3]) * Math.PI / 2 + rnd(-.15, .15) : rnd(6.28);
+      const c = Math.cos(ry), s = Math.sin(ry), hx = (cx.max.x - cx.min.x) / 2 + .002, hz = (cx.max.z - cx.min.z) / 2 + .002;
+      const mx = w / 2 - .012 - Math.abs(c) * hx - Math.abs(s) * hz, mz = d / 2 - .012 - Math.abs(s) * hx - Math.abs(c) * hz;
+      if (mx < 0 || mz < 0) continue;
+      const r = { x: rnd(-mx, mx), z: rnd(-mz, mz), c, s, hx, hz };
+      let y = FORRO + .01; for (const o of postas) if (o.topo > y && !separados(r, o)) y = o.topo;
+      if (!melhor || y < melhor.y) melhor = { ...r, y, topo: y + cx.max.y - cx.min.y + .002, ry, rx, cx };
+    }
+    if (!melhor || melhor.topo > h + .06) { p.tirar(); continue; } // não coube
+    const m = melhor, ox = (m.cx.min.x + m.cx.max.x) / 2, oz = (m.cx.min.z + m.cx.max.z) / 2;
+    postas.push(m);
+    p.por(base.clone().multiply(mat(m.x - (m.c * ox + m.s * oz), m.y - m.cx.min.y, m.z - (-m.s * ox + m.c * oz), m.ry)).multiply(mat(0, 0, 0, 0, m.rx)));
+  }
+}
+function caixote(base, w = .5, h = .3, d = .36, cheio = true) {
   peca("caixote", base, 0, h / 2 + .003, 0, w, h, d, sorteia(CORES_CAIXOTE));
   if (!cheio) return;
-  const n = Math.round(w * d * 70);
-  for (let i = 0; i < n; i++) {
-    const lx = rnd(-.5, .5) * (w - .1), lz = rnd(-.5, .5) * (d - .1), y = h * rnd(.55, .9);
-    if (acaso() < .55) {
-      // lente ou câmera dentro de saquinho plástico
-      peca("saco", base, lx, y, lz, rnd(.05, .075), rnd(.035, .05), rnd(.05, .07), C(0xffffff), -1, [rnd(-.4, .4), rnd(6.28), rnd(-.4, .4)]);
-      lenteSolta(base.clone().multiply(mat(lx, y - .03, lz, rnd(6.28), rnd(-.5, .5), rnd(-.5, .5))), false, acaso() < .5 ? ESTOQUE?.tirar("lentesJunk") : null);
-    } else {
-      const id = cameraDoEstoque(base.clone().multiply(mat(lx, y - .04, lz, rnd(6.28), rnd(-.6, .6), rnd(-.6, .6))), "junk", ["slr", "rf", "compacta", "compacta"]);
-      if (i > n - 3) vaga(lugar, _v.set(lx, h, lz).applyMatrix4(base).clone(), rnd(6.28), [id]);
-    }
-  }
+  const n = Math.round(w * d * 90), pecas = [];
+  for (let i = 0; i < n; i++) pecas.push(acaso() < .55
+    // lente dentro de saquinho plástico (o saquinho é do tamanho da lente)
+    ? medir(b => {
+      const est = acaso() < .5 ? ESTOQUE?.tirar("lentesJunk") : null, r = est?.tam.r ?? rnd(.026, .038), c = est?.tam.c ?? rnd(.035, .1);
+      const id = lenteSolta(b, false, est, { r, c }); peca("saco", b, 0, r, 0, r * 1.5, r * 1.5, c * .62 + .015, C(0xffffff), id); return id;
+    })
+    : medir(b => cameraDoEstoque(b, "junk", ["slr", "rf", "compacta", "compacta"])));
+  peca("papelao", base, 0, FORRO / 2 + .008, 0, w - .02, FORRO, d - .02, C(0xffffff)); // forro de papelão, para as peças não sumirem lá no fundo
+  empilhar(base, w, h, d, pecas);
 }
 // fileira de caixotes no chão ao longo de um segmento (giro: para onde a "frente" aponta)
 // Os caixotes cheios ficam numa bancada baixa (ALT_JUNK), inclinados para o corredor, para dar para ver dentro;
@@ -451,14 +508,14 @@ function caixote(base, w = .5, h = .3, d = .36, cheio = true, lugar = "junk") {
 const ALT_JUNK = .5;
 function filaCaixotes(cx, cz, comp, giro, empilha = .35) {
   const base = mat(cx, 0, cz, giro);
-  const n = Math.max(1, Math.round(comp / .52));
+  const n = Math.max(1, Math.floor(comp / .53));
   // bancada de metal: tampo e quatro pés
   peca("papelao", base, 0, ALT_JUNK - .015, 0, comp + .04, .03, .42, C(0x6d7076));
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) peca("papelao", base, sx * (comp / 2 - .01), (ALT_JUNK - .03) / 2, sz * .18, .03, ALT_JUNK - .03, .03, C(0x55585d));
   for (let i = 0; i < n; i++) {
     const x = -comp / 2 + (i + .5) * comp / n;
     if (acaso() < empilha) caixote(base.clone().multiply(mat(x, 0, -.02)), .46, .28, .34, false);
-    caixote(base.clone().multiply(mat(x + rnd(-.02, .02), ALT_JUNK + .03, .02, rnd(-.04, .04), -.22)), .5, .26, .36, true);
+    caixote(base.clone().multiply(mat(x + rnd(-.006, .006), ALT_JUNK + .042, -.012, rnd(-.015, .015), .22)), .5, .26, .36, true);
   }
   solidoGirado(cx, cz, comp + .04, .42, giro);
 }
@@ -466,7 +523,7 @@ function filaCaixotes(cx, cz, comp, giro, empilha = .35) {
 // ---------- armário de vidro alto, lotado ----------
 // (cx, cz): centro no chão; giro: para onde a frente de vidro aponta (0 = +z); larg: largura da frente.
 // estoque: de que seção vêm as câmeras (veja LUGARES em estoque.js); cameras: fração da fileira que é câmera.
-function armario(cx, cz, giro, larg, { alt = 1.95, prof = .45, prat = 8, topo = true, nome = null, estoque = "misto", cameras = .5 } = {}) {
+function armario(cx, cz, giro, larg, { alt = 1.95, prof = .45, prat = 8, topo = true, nome = null, estoque = "misto", cameras = .5, destaques = [] } = {}) {
   const g = new THREE.Group(); g.position.set(cx, 0, cz); g.rotation.y = giro; cena.add(g);
   const base = mat(cx, 0, cz, giro);
   const zf = prof / 2, zt = -prof / 2;
@@ -480,48 +537,73 @@ function armario(cx, cz, giro, larg, { alt = 1.95, prof = .45, prat = 8, topo = 
   }
   // portas de correr de vidro, com o perfil de alumínio no meio
   plano(larg - .04, alt - .12, M.vidro, 0, .1 + (alt - .12) / 2, zf, 0, 0, g);
-  caixa(.025, alt - .12, .02, rnd(-.1, .1) * larg, .1 + (alt - .12) / 2, zf - .005, M.aluminio, false, g);
+  const xPerfil = rnd(-.1, .1) * larg;
+  caixa(.025, alt - .12, .02, xPerfil, .1 + (alt - .12) / 2, zf - .005, M.aluminio, false, g);
   caixa(larg, .03, .03, 0, .1, zf - .015, M.aluminio, false, g);
   // prateleiras de vidro e mercadoria
   const ys = Array.from({ length: prat }, (_, i) => .11 + i * (alt - .2) / prat);
-  const ids = [];
+  const passoPrat = (alt - .2) / prat, frenteMax = zf - .09; // até onde as peças vêm; depois delas ficam as etiquetas
   ys.forEach((y, k) => {
     if (k > 0) caixa(larg - .05, .01, prof - .05, 0, y, -.005, M.vidro, false, g);
-    // fileira de trás: lentes em pé, mais apertadas
-    for (let x = -larg / 2 + .07; x < larg / 2 - .05;) {
-      const estL = ESTOQUE?.tirar("lentes"), r = estL ? estL.tam.r : .035;
-      lenteSolta(base.clone().multiply(mat(x, y + .006, -prof / 2 + .09)), true, estL);
-      x += Math.max(.07, r * 2 + rnd(.008, .02));
-    }
-    // fileira da frente: câmeras e lentes deitadas, cada uma com etiqueta
-    const fila = [];
-    for (let x = -larg / 2 + .09; x < larg / 2 - .07;) {
+    // fileira da frente: câmeras e lentes deitadas, cada uma com etiqueta. Cada peça é medida, para não encostar na vizinha.
+    const fim = larg / 2 - .05, naFrente = [], linhaD = destaques.indexOf(k);
+    // quatro lugares marcados nas prateleiras dos destaques do dono, do tamanho de uma câmera com modelo 3D
+    const marcados = linhaD < 0 ? [] : [.1, .37, .63, .9].map((f, i) => ({ x: (f - .5) * larg, n: linhaD * 4 + i }));
+    const colocar = (p, x, ry, est) => {
+      const cx = girada(p.cx, ry), z = Math.min(frenteMax - cx.max.z, .05);
+      p.por(base.clone().multiply(mat(x - cx.min.x, y + .006, z, ry)));
+      naFrente.push([x, x + cx.max.x - cx.min.x, z + cx.min.z]);
+      if (est !== undefined) etiquetaPreco(base, x + (cx.max.x - cx.min.x) / 2 + rnd(-.005, .005), y + .021, zf - .065, .032, est);
+      return cx.max.x - cx.min.x;
+    };
+    for (let x = -larg / 2 + .05; x < fim;) {
+      const m = marcados[0];
+      if (m && x > m.x - .2) {
+        marcados.shift();
+        const p = medir(b => cameraDoEstoque(b, estoque)), l = p.cx.max.x - p.cx.min.x, d = DESTAQUES[m.n], x0 = Math.max(x, m.x - .09);
+        colocar(p, x0 + .09 - l / 2, 0, d || ITENS[p.id]);
+        VAGAS.destaques[m.n] = { ..._v.set(x0 + .09, y + .006, .03).applyMatrix4(base), giro, ids: [p.id], livre: true };
+        x = x0 + .19; continue;
+      }
       const est = acaso() < cameras ? (ESTOQUE?.tirar(estoque) || { forma: sorteia(["slr", "slr", "rf", "compacta"]) }) : null;
       const estL = est ? null : ESTOQUE?.tirar("lentes");
-      const w = est ? LARGURA[est.forma] : estL ? Math.max(.06, estL.tam.r * 2 + .012) : .075;
-      const cx2 = x + w / 2 - .04;
-      const b = base.clone().multiply(mat(cx2, y + .006, .03, rnd(-.12, .12)));
-      const id = est ? camera35(b, est.forma, est.camera ? est : null) : lenteSolta(b, false, estL);
-      etiquetaPreco(base, cx2 + rnd(-.01, .01), y + rnd(.03, .045), .14, .032, est?.camera ? est : estL);
-      fila.push({ id, x: cx2, y: y + .006 });
-      x += w + rnd(.01, .03);
+      let p = medir(b => est ? camera35(b, est.forma, est.camera ? est : null) : lenteSolta(b, false, estL)), ry = rnd(-.1, .1), cx = girada(p.cx, ry);
+      // lente comprida demais para a prateleira fica em pé
+      if (!est && cx.max.z - cx.min.z > frenteMax - zt - .04) { p.tirar(); p = medir(b => lenteSolta(b, true, estL, estL?.tam ?? { r: .035, c: .1 })); cx = girada(p.cx, ry); }
+      const l = cx.max.x - cx.min.x;
+      if (x + l > (m ? m.x - .1 : fim)) { p.tirar(); if (!m) break; x = m.x - .1; continue; }
+      colocar(p, x, ry, est?.camera ? est : estL);
+      x += Math.max(.062, l + rnd(.008, .025));
     }
-    ids.push(fila);
+    // fileira de trás: lentes em pé, mais apertadas, onde as da frente deixam espaço
+    for (let x = -larg / 2 + .03; ;) {
+      const estL = ESTOQUE?.tirar("lentes"), tam = estL?.tam ?? { r: rnd(.026, .042), c: rnd(.035, .13) }, l = tam.r * 2, z = zt + .04;
+      for (let o; (o = naFrente.find(([a, b, zi]) => zi < z + l + .004 && a < x + l + .004 && b > x - .004));) x = o[1] + .006;
+      if (x + l > larg / 2 - .03) break;
+      lenteSolta(base.clone().multiply(mat(x + tam.r, y + .006, z + tam.r)), true, estL, tam);
+      x += Math.max(.07, l + rnd(.008, .02));
+    }
   });
-  // em cima do armário: caixotes vazios e caixas de papelão, até perto do teto
+  // em cima do armário: caixotes vazios e caixas de papelão, até perto do teto (sem encostar nas lâmpadas)
   if (topo) {
-    for (let x = -larg / 2 + .27; x < larg / 2 - .25; x += rnd(.5, .62)) {
-      const b = base.clone().multiply(mat(x, alt + .015, rnd(-.03, .03), rnd(-.06, .06)));
-      if (acaso() < .6) caixote(b, .5, Math.min(.26, ALT - alt - .06), .38, false);
-      else { const h = Math.min(rnd(.15, .3), ALT - alt - .04); peca("papelao", b, 0, h / 2, 0, rnd(.3, .46), h, rnd(.25, .38), C(0xffffff)); }
+    const altMax = ALT - .09 - alt - .016;
+    for (let x = -larg / 2 + .02; ;) {
+      const vazado = acaso() < .6, w = vazado ? .5 : rnd(.3, .46), h = Math.min(vazado ? .26 : rnd(.15, .3), altMax), d = vazado ? .36 : rnd(.25, .36);
+      if (x + w > larg / 2 - .01) break;
+      const b = base.clone().multiply(mat(x + w / 2 + .012, alt + .016, rnd(.01, .02), rnd(-.03, .03)));
+      if (vazado) caixote(b, w, h, d, false); else peca("papelao", b, 0, h / 2, 0, w, h, d, C(0xffffff));
+      NO_ALTO.push(new THREE.Box3(new THREE.Vector3(-w / 2, 0, -d / 2), new THREE.Vector3(w / 2, h, d / 2)).applyMatrix4(b));
+      x += w + rnd(.035, .12);
     }
   }
   if (nome) quadro(placa([nome[0], [nome[1], .5]], { w: 256, h: 64, fundo: "#1e3c8c" }), Math.min(.6, larg * .5), .15, 0, alt - .09, zf + .012, 0, g);
   // papeizinhos colados no vidro
-  for (let i = 0; i < Math.round(larg * 1.2); i++) quadro(papel(acaso() < .3 ? "foto" : "aviso"), .09, .12, rnd(-.45, .45) * larg, rnd(.3, 1.6), zf + .004, 0, g, rnd(-.04, .04));
+  const colados = [[xPerfil, 1, .03, 2]]; // o perfil da porta também conta
+  for (let i = 0; i < Math.round(larg * 1.2); i++) {
+    const l = lugarLivre(colados, .09, .12, () => [rnd(-.45, .45) * larg, rnd(.3, 1.6)]);
+    if (l) quadro(papel(acaso() < .3 ? "foto" : "aviso"), .09, .12, l[0], l[1], zf + .004, 0, g, rnd(-.04, .04));
+  }
   solidoGirado(cx, cz, larg, prof, giro);
-  // posição de mundo de um item da fileira da frente, para virar vaga de GLB
-  return { ids, mundo: (x, y) => new THREE.Vector3(x, y, .03).applyMatrix4(base), giro };
 }
 
 // ---------- a sala ----------
@@ -543,61 +625,51 @@ let escada;
   quadro(placa(["営業時間", ["AM10:30~PM7:30", .7], ["中古カメラ", .6]], { w: 256, h: 256, fundo: "#fbfaf6", cor: "#222" }), .3, .3, 1.0, 1.65, -.03, Math.PI);
   quadro(placa(["CARD OK", ["カード使えます", .6]], { w: 256, h: 128, fundo: "#1f4fa8" }), .26, .13, 1.35, 1.45, -.03, Math.PI);
   quadro(placa(["TAX FREE", ["免税", .8]], { w: 256, h: 128, fundo: "#c3261c" }), .26, .13, 1.62, 1.45, -.03, Math.PI);
-  for (let i = 0; i < 6; i++) quadro(papel(i % 2 ? "foto" : "aviso"), .2, .25, .8 + (i % 3) * .3, .95 + (i / 3 | 0) * .32, -.03, Math.PI, raiz, rnd(-.05, .05));
+  for (let i = 0; i < 6; i++) quadro(papel(i % 2 ? "foto" : "aviso"), .2, .25, .8 + (i % 3) * .3, .9 + (i / 3 | 0) * .3, -.03, Math.PI, raiz, rnd(-.05, .05));
   solido(XE, xp0, -.05, .06); solido(xp1, XD, -.05, .06);
 }
 
 // Armários: frente esquerda (de costas para a rua), parede esquerda, fundo, parede direita e a ilha do meio.
 // Cada armário vende uma seção do estoque (as câmeras do site sorteadas a cada visita).
 armario(-1.45, -.24, Math.PI, 1.9, { nome: ["ミラーレス", "MIRRORLESS"], estoque: "mirrorless", cameras: .35 });
-const A_ESQ1 = armario(XE + .225, -2.0, Math.PI / 2, 2.7, { nome: ["レンズ", "LENSES"], cameras: 0 });
+armario(XE + .225, -2.0, Math.PI / 2, 2.7, { nome: ["レンズ", "LENSES"], cameras: 0 });
 armario(XE + .225, -4.75, Math.PI / 2, 2.7, { nome: ["デジタル一眼", "DSLR"], estoque: "dslr", cameras: .35 });
 armario(-.55, -FUNDO + .225, 0, 2.8, { nome: ["レンジファインダー · 中判", "RANGEFINDER · MÉDIO FORMATO"], estoque: "rf" });
-const A_DIR = armario(XD - .225, -3.65, -Math.PI / 2, 2.4, { nome: ["コンパクト", "COMPACT"], estoque: "compacta" });
+armario(XD - .225, -3.65, -Math.PI / 2, 2.4, { nome: ["コンパクト", "COMPACT"], estoque: "compacta" });
 armario(-.575, -3.3, -Math.PI / 2, 3.0, { alt: 1.85, nome: ["一眼レフ", "SLR"], estoque: "slr" });
-const ILHA_D = armario(-.125, -3.3, Math.PI / 2, 3.0, { alt: 1.85, nome: ["動作確認済", "TESTED OK"] });
+// as prateleiras 6, 5 e 4 (de 8), logo abaixo da plaquinha, têm as vagas dos destaques do dono
+armario(-.125, -3.3, Math.PI / 2, 3.0, { alt: 1.85, nome: ["動作確認済", "TESTED OK"], destaques: [6, 5, 4] });
 armario(-.35, -1.6, 0, .9, { alt: 1.85, prof: .35, prat: 7, topo: false }); // ponta da ilha, de frente para a porta
-// vagas de GLB dos destaques do dono: prateleiras 4, 5 e 6 de 8, logo abaixo da plaquinha
-function vagasDe(a, lugar, prat = 5) {
-  const fila = a.ids[prat]; if (!fila) return;
-  // quatro vagas espalhadas; cada uma tira o item do lugar e o vizinho, para caber uma câmera de verdade
-  const n = fila.length;
-  [1, Math.round(n * .32), Math.round(n * .6), n - 3].forEach(i => {
-    const it = fila[i], viz = fila[i + 1], ant = fila[i - 1]; if (!it || !viz) return;
-    vaga(lugar, a.mundo((it.x + viz.x) / 2, it.y), a.giro, [it.id, viz.id, ...(n > 12 && ant ? [ant.id] : [])]);
-  });
-}
-[6, 5, 4].forEach(n => vagasDe(ILHA_D, "destaques", n));
 { // plaquinha de destaque no vidro, acima da prateleira das câmeras de verdade
   const y = .11 + 6 * (1.85 - .2) / 8 + .2;
   const pl = quadro(placa(["店長おすすめ", ["DESTAQUES DO DONO", .45]], { w: 512, h: 128, fundo: "#c3261c" }), .42, .1, 0, 0, 0, Math.PI / 2);
-  pl.position.set(-.125 + .225 + .006, y, -3.3);
+  pl.position.set(-.125 + .225 + .012, y, -3.3);
 }
 
 // Placas grandes: faixa amarela de liquidação e a placa oval da loja, como nas fotos.
-quadro(placa(["Kamera Mori SALE", ["中古カメラ · レンズ · 特価", .4, .02]], { w: 1024, h: 200, fundo: "#f5d21a", cor: "#111", faixas: [[.8, .06, "#2a5fb0"], [.9, .05, "#2a5fb0"]] }), 2.3, .4, XE + .46, ALT - .2, -2.2, Math.PI / 2);
+quadro(placa(["Kamera Mori SALE", ["中古カメラ · レンズ · 特価", .4, .02]], { w: 1024, h: 200, fundo: "#f5d21a", cor: "#111", faixas: [[.8, .06, "#2a5fb0"], [.9, .05, "#2a5fb0"]] }), 2.3, .4, XE + .48, ALT - .2, -2.2, Math.PI / 2);
 {
   const oval = new THREE.Mesh(new THREE.PlaneGeometry(.75, .3), matTex(placa(["MORI"], { w: 512, h: 200, fundo: "#f5d21a", cor: "#111", oval: true }), .25, true));
   oval.position.set(-.35, 2.02, -1.41); cena.add(oval);
 }
 
 // Caixotes de junk no chão, encostados nos armários (deixam o corredor bem apertado).
-filaCaixotes(XE + .45 + .18, -3.4, 1.6, Math.PI / 2, .3);
-filaCaixotes(.1 + .18, -2.5, 1.5, -Math.PI / 2, .4);
-filaCaixotes(-.2, -FUNDO + .45 + .18, 1.0, 0, .5);
-filaCaixotes(-1.65, -.45 - .18, 1.0, Math.PI, .2);
-quadro(placa(["ジャンク", ["JUNK ¥500〜", .6]], { w: 256, h: 160, fundo: "#f2d23c", cor: "#1a1a1a", borda: "#1a1a1a", inclina: -.05 }), .26, .16, XE + .45 + .42, ALT_JUNK - .12, -3.4, Math.PI / 2);
-quadro(placa(["ジャンク", ["現状品 · ¥1,000", .5]], { w: 256, h: 160, fundo: "#f2d23c", cor: "#1a1a1a", borda: "#1a1a1a", inclina: .04 }), .26, .16, .1 + .37 - .05, ALT_JUNK - .12, -2.5, -Math.PI / 2);
+filaCaixotes(XE + .45 + .23, -3.4, 1.6, Math.PI / 2, .3);
+filaCaixotes(.1 + .23, -2.6, 1.6, Math.PI / 2, .4);
+filaCaixotes(-.2, -FUNDO + .45 + .23, 1.08, 0, .5);
+filaCaixotes(-1.36, -.465 - .23, 1.08, Math.PI, .2);
+quadro(placa(["ジャンク", ["JUNK ¥500〜", .6]], { w: 256, h: 160, fundo: "#f2d23c", cor: "#1a1a1a", borda: "#1a1a1a", inclina: -.05 }), .26, .16, XE + .45 + .45, ALT_JUNK - .12, -3.4, Math.PI / 2);
+quadro(placa(["ジャンク", ["現状品 · ¥1,000", .5]], { w: 256, h: 160, fundo: "#f2d23c", cor: "#1a1a1a", borda: "#1a1a1a", inclina: .04 }), .26, .16, .1 + .45, ALT_JUNK - .12, -2.6, Math.PI / 2);
 
 // Lado direito, perto da porta: pilha de caixas de papelão e gaveteiros de plástico transparente.
 {
   const x0 = XD - .5;
-  for (let z = -.5; z > -2.3; z -= .45) {
+  for (let z = -.5; z > -2; z -= .45) {
     let y = 0;
     while (y < ALT - .45) {
       const h = rnd(.22, .4), transp = acaso() < .35 && y < 1;
-      const b = mat(x0 + .22 + rnd(-.03, .03), y, z - .2, rnd(-.05, .05));
-      if (transp) { peca("caixote", b, 0, h / 2 + .003, 0, .44, h, .42, C(0xdfe8ee)); for (let i = 0; i < 4; i++) peca("saco", b, rnd(-.15, .15), h * .5, rnd(-.12, .12), .06, .04, .06, C(0xffffff)); }
+      const b = mat(x0 + .23 + rnd(-.01, .01), y, z - .2, rnd(-.03, .03));
+      if (transp) { peca("caixote", b, 0, h / 2 + .003, 0, .44, h, .42, C(0xdfe8ee)); for (let i = 0; i < 4; i++) peca("saco", b, (i % 2 - .5) * .22, .048, ((i >> 1) - .5) * .2, .06, .04, .06, C(0xffffff)); }
       else peca("papelao", b, 0, h / 2, 0, rnd(.38, .46), h, rnd(.34, .42), C(0xffffff));
       y += h + .005;
     }
@@ -618,18 +690,26 @@ quadro(placa(["ジャンク", ["現状品 · ¥1,000", .5]], { w: 256, h: 160, f
   plano(prof, .6, M.vidro, x0, .65, zc, Math.PI / 2);
   const b = mat(0, 0, 0);
   // vitrine baixa do balcão: as raridades (as mais caras do estoque)
-  for (let x = x0 + .1; x < XD - .1; x += .16) { const id = cameraDoEstoque(mat(x, .36, zc + .05, rnd(-.2, .2)), "raras"); etiquetaPreco(b, x, .4, z0 - .05, .032, ITENS[id]); }
-  for (let x = x0 + .1; x < XD - .1; x += .12) lenteSolta(mat(x, .61, zc, rnd(-.3, .3)), false, ESTOQUE?.tirar("lentesRaras"));
+  const emFila = (y, z, giroMax, fazer, depois) => {
+    for (let x = x0 + .05; ;) {
+      const p = medir(fazer), ry = rnd(-giroMax, giroMax), cx = girada(p.cx, ry), l = cx.max.x - cx.min.x;
+      if (x + l > XD - .03) { p.tirar(); break; }
+      p.por(mat(x - cx.min.x, y, z - cx.max.z, ry)); depois?.(p.id, x + l / 2); x += l + rnd(.015, .035);
+    }
+  };
+  emFila(.352, z0 - .13, .15, m => cameraDoEstoque(m, "raras"), (id, x) => etiquetaPreco(b, x, .368, z0 - .06, .032, ITENS[id]));
+  emFila(.609, zc + .1, .2, m => lenteSolta(m, false, ESTOQUE?.tirar("lentesRaras")));
   caixa(.45, .004, .32, 1.35, .982, zc + .04, M.tapeteVerde, false);
   caixa(.3, .13, .26, 2.05, 1.045, zc - .05, M.fundoArmario);
-  for (let i = 0; i < 7; i++) { const p = quadro(papel("aviso"), .16, .21, rnd(1.1, 2.2), .988 + i * .0015, zc + rnd(-.12, .12)); p.rotation.set(-Math.PI / 2, 0, rnd(6.28)); }
+  for (let i = 0; i < 7; i++) { const p = quadro(papel("aviso"), .16, .21, rnd(1.1, 1.75), .988 + i * .0015, zc + rnd(-.12, .12)); p.rotation.set(-Math.PI / 2, 0, rnd(6.28)); }
   for (let i = 0; i < 4; i++) vaga("balcao", new THREE.Vector3(1.15 + i * .15, .98, zc + .14), Math.PI + rnd(-.3, .3));
   solido(x0, XD, -FUNDO, z0);
   // parede atrás do balcão: calendário, fotos, avisos e prateleira com tralha
   quadro(papel("calendario"), .42, .5, XD - .02, 1.5, -6.0, -Math.PI / 2);
-  for (let i = 0; i < 8; i++) quadro(papel(i % 3 ? "foto" : "aviso"), .22, .2, XD - .02, rnd(1.05, 1.95), rnd(-6.3, -6.9), -Math.PI / 2, raiz, rnd(-.06, .06));
-  caixa(1.5, .02, .3, (x0 + XD) / 2 + .2, 1.95, -FUNDO + .15, M.madeira);
-  for (let x = x0 + .1; x < XD - .1; x += rnd(.16, .26)) { const h = rnd(.12, .3); peca("papelao", mat(x, 1.96, -FUNDO + .16, rnd(-.1, .1)), 0, h / 2, 0, rnd(.12, .22), h, .24, C(0xffffff)); }
+  const naParede = [[-6.0, 1.5, .42, .5]];
+  for (let i = 0; i < 8; i++) { const l = lugarLivre(naParede, .23, .21, () => [rnd(-6.3, -6.86), rnd(1.1, 1.82)]); if (l) quadro(papel(i % 3 ? "foto" : "aviso"), .22, .2, XD - .02, l[1], l[0], -Math.PI / 2, raiz, rnd(-.04, .04)); }
+  caixa(XD - x0 - .02, .02, .3, (x0 + XD) / 2, 1.95, -FUNDO + .15, M.madeira);
+  for (let x = x0 + .04; ;) { const w = rnd(.12, .22), h = rnd(.12, .24); if (x + w > XD - .03) break; peca("papelao", mat(x + w / 2, 1.961, -FUNDO + .16, rnd(-.05, .05)), 0, h / 2, 0, w, h, .24, C(0xffffff)); x += w + rnd(.02, .06); }
   quadro(placa(["高価買取", ["COMPRAMOS SUA CÂMERA", .4]], { w: 256, h: 320, fundo: "#c3261c" }), .3, .38, x0 + .25, 1.55, -FUNDO + .01);
 }
 
@@ -642,7 +722,7 @@ quadro(placa(["ジャンク", ["現状品 · ¥1,000", .5]], { w: 256, h: 160, f
     caixa(.03, .03, 1.18, x + .02, ALT - .045, z, M.luz, false);
   }
   for (const [x, z] of [[.7, -2.2], [-1.2, -6.0]]) {
-    caixa(.62, .16, .62, x, ALT - .08, z, M.branco);
+    caixa(.62, .16, .62, x, ALT - .08, z, M.branco); NO_ALTO.push(new THREE.Box3().setFromCenterAndSize(new THREE.Vector3(x, ALT - .08, z), new THREE.Vector3(.64, .18, .64)));
     plano(.36, .36, matTex(texGrade, .05), x, ALT - .161, z, 0, Math.PI / 2);
   }
   for (const [x, z] of [[-.4, -1.0], [1.4, -4.6]]) { const d = new THREE.Mesh(new THREE.CylinderGeometry(.06, .07, .035, 20), M.branco); d.position.set(x, ALT - .018, z); cena.add(d); }
@@ -659,7 +739,7 @@ quadro(placa(["ジャンク", ["現状品 · ¥1,000", .5]], { w: 256, h: 160, f
 {
   const paises = ["uk", "fr", "de", "it", "se", "ca", "us", "jp", "ch", "br"];
   const texs = Object.fromEntries(paises.map(p => [p, matTex(bandeira(p), .2)]));
-  const varais = [[XE + .5, -.6, XD - .6, -1.5], [XE + .5, -2.9, XD - .5, -2.6], [XE + .5, -5.4, .8, -5.5], [-.3, -.4, -.3, -6.4]];
+  const varais = [[XE + .5, -.6, XD - .6, -1.5], [XE + .5, -2.9, XD - .5, -2.6], [XE + .5, -5.4, .8, -5.5], [-1.1, -.55, -1.1, -5.6]];
   let k = 0;
   for (const [x0, z0, x1, z1] of varais) {
     const dx = x1 - x0, dz = z1 - z0, comp = Math.hypot(dx, dz), ang = Math.atan2(dx, dz);
@@ -668,7 +748,9 @@ quadro(placa(["ジャンク", ["現状品 · ¥1,000", .5]], { w: 256, h: 160, f
       const f = new THREE.Mesh(new THREE.PlaneGeometry(.27, .18), texs[paises[k++ % paises.length]]);
       f.position.set(x0 + dx * t / comp, ALT - .16, z0 + dz * t / comp);
       f.rotation.y = ang + Math.PI / 2; f.rotation.z = rnd(-.05, .05);
-      cena.add(f);
+      // bandeirinha que bateria numa caixa, no ar-condicionado ou em outra bandeirinha não entra
+      const cx = new THREE.Box3().setFromObject(f); if (NO_ALTO.some(o => o.intersectsBox(cx))) continue;
+      NO_ALTO.push(cx); cena.add(f);
     }
   }
 }
@@ -742,7 +824,7 @@ function trocarTexturas() {
 }
 // Ajusta o modelo para o tamanho pedido, apoia no chão da vaga e coloca na cena.
 // Estrutura: pivo (fica na vaga, origem embaixo) > miolo (centro do modelo, é o que gira na mão) > obj.
-function colocarModelo(obj, { lugar = "balcao", vaga: vagaDada = null, tamanho = .14, giro = 0, nome, preco, ficha, junk = false, est = null, perto = null, completo = null } = {}) {
+function colocarModelo(obj, { lugar = "balcao", vaga: vagaDada = null, tamanho = .14, giro = 0, nome, preco, ficha, junk = false, est = null, perto = null, completo = null, semEtiqueta = false } = {}) {
   const lista = VAGAS[lugar] || VAGAS.balcao;
   const v = vagaDada || lista.find(v => v.livre) || lista[0];
   if (!v) return;
@@ -759,9 +841,9 @@ function colocarModelo(obj, { lugar = "balcao", vaga: vagaDada = null, tamanho =
   miolo.rotation.y = THREE.MathUtils.degToRad(giro);
   const pivo = new THREE.Group(); pivo.add(miolo);
   pivo.position.set(v.x, v.y + .002, v.z);
-  pivo.rotation.y = v.giro;
+  if (v.quat) pivo.quaternion.copy(v.quat); else pivo.rotation.y = v.giro; // quat: dentro do caixote inclinado
   acabamento(obj, est);
-  if (nome || preco) { const e = etiqueta(nome, preco, est); e.position.set(0, .001, tamanho * .55).applyEuler(pivo.rotation).add(pivo.position); e.rotation.y = pivo.rotation.y; e.rotation.order = "YXZ"; cena.add(e); }
+  if (!semEtiqueta && (nome || preco)) { const e = etiqueta(nome, preco, est); e.position.set(0, .001, tamanho * .55).applyEuler(pivo.rotation).add(pivo.position); e.rotation.y = pivo.rotation.y; e.rotation.order = "YXZ"; cena.add(e); }
   pivo.userData = { nome, preco, ficha, junk, est, tamanho, alt, miolo, lod, caixa: caixaMira, perto: perto || null, completo: completo || null, giroBase: miolo.quaternion.clone() };
   cena.add(pivo); pegaveis.push(pivo);
   atualizarSombras();
@@ -826,7 +908,7 @@ function abrirGlb(item) {
 // e a completa (item.arquivo) só na mão.
 function porModelo(est, item, vaga) {
   const leve = item.longe ? { arquivo: item.longe } : item;
-  abrirGlb(leve).then(obj => obj && colocarModelo(obj, { ...item, vaga, nome: nomeCamera(est.camera), preco: est.preco, ficha: est.camera.id, junk: est.junk, est, perto: item.longe ? item.perto : null, completo: item.longe ? item.arquivo : null }));
+  abrirGlb(leve).then(obj => obj && colocarModelo(obj, { ...item, vaga, nome: nomeCamera(est.camera), preco: est.preco, ficha: est.camera.id, junk: est.junk, est, semEtiqueta: true, perto: item.longe ? item.perto : null, completo: item.longe ? item.arquivo : null }));
 }
 // destaques do dono: as câmeras com modelo 3D, nas vagas da prateleira com a plaquinha
 DESTAQUES.forEach((est, i) => {
@@ -836,10 +918,12 @@ DESTAQUES.forEach((est, i) => {
   v.livre = false; esconderItens(v.ids); for (const id of v.ids) delete ITENS[id];
 });
 // no resto da loja, toda câmera sorteada que já tem modelo 3D aparece com ele no lugar do provisório
+const COBERTAS = new Set(DESTAQUES.flatMap((_, i) => VAGAS.destaques[i]?.ids || [])); // provisórias que um destaque vai substituir
 for (const [id, it] of Object.entries(ITENS)) {
+  if (COBERTAS.has(+id)) continue;
   const item = it.camera && COM_MODELO.get(it.camera.id); if (!item) continue;
   const pos = new THREE.Vector3(), q = new THREE.Quaternion(); it.base.decompose(pos, q, new THREE.Vector3());
-  porModelo(it, item, { x: pos.x, y: pos.y, z: pos.z, giro: new THREE.Euler().setFromQuaternion(q, "YXZ").y, ids: [+id] });
+  porModelo(it, item, { x: pos.x, y: pos.y, z: pos.z, quat: q, ids: [+id] });
 }
 // Sem os dados do site (por exemplo, abrindo o arquivo direto do disco), os modelos vão para os destaques.
 if (!ESTOQUE) MODELOS.forEach(item => abrirGlb(item).then(obj => obj && colocarModelo(obj, { ...item, lugar: "destaques" })));
@@ -856,7 +940,7 @@ function pegavelDeItem(id) {
   if (it.pivo) return it.pivo;
   const inv = it.base.clone().invert(), obj = new THREE.Group(), m4 = new THREE.Matrix4();
   for (const [k, lista] of Object.entries(inst)) for (const e of lista) {
-    if (e.id !== +id) continue;
+    if (e.id !== +id || k === "saco") continue; // a lente sai do saquinho para a sua mão
     const m = new THREE.Mesh(PECAS[k].geo, materialSolto(k, e.cor));
     if (k === "vidroLente") m.userData.vidro = true;
     m4.multiplyMatrices(inv, e.m).decompose(m.position, m.quaternion, m.scale);
@@ -1244,10 +1328,11 @@ balcao.addEventListener("click", e => {
 const guia = montarGuia(document.getElementById("guia"), () => {
   // na loja, volta para a tela de entrada (o navegador só trava o mouse de novo com um clique); em casa e no álbum, volta para onde estava
   if (!arrasto && !casa && !albumAberto() && !balcaoAberto()) { entrada.style.display = "flex"; mira.style.display = "none"; }
+  if (casa && !bancada.aberta()) retomarCasa(false);
   miraForcada = true;
 });
 function abrirGuia(pagina) {
-  pagina ||= casa || albumAberto() ? "casa" : balcaoAberto() ? "vender" : segurando ? "testar" : pertoDoCaixa() ? (sacola.length ? "comprar" : "vender") : undefined;
+  pagina ||= bancada.aberta() ? "bancada" : casa || albumAberto() ? "casa" : balcaoAberto() ? "vender" : segurando ? "testar" : pertoDoCaixa() ? (sacola.length ? "comprar" : "vender") : undefined;
   for (const k in teclas) teclas[k] = false;
   guia.abrir(pagina); // antes de soltar o mouse: o "unlock" confere se o guia está aberto
   dica.classList.remove("ver");
@@ -1276,27 +1361,63 @@ function irParaCasa() {
     return { ...c, linha2: `${"◆".repeat(c.rr)} ${NOTAS[c.nota]?.jp || ""}${c.n > 1 ? " ×" + c.n : ""}`, cor: nv?.cor || "#888",
       forma: f ? formaDe(f) : "lente", antiga: (f?.y || 2000) < 1988, modelo: f ? COM_MODELO.get(c.id) : null };
   });
-  casa = montarCasa({ pecas, env: cena.environment, abrirModelo: (m) => abrirGlb({ arquivo: m.perto || m.arquivo }).then(obj => { if (obj) normalizar(obj, m.tamanho); return obj; }) });
-  if (controles.isLocked) controles.unlock();
-  entrada.style.display = "none"; mira.style.display = "none"; dica.classList.remove("ver");
+  casa = montarCasa({ pecas, env: cena.environment, ferramentas: SAVE.ferramentas, sombra: atualizarSombras, abrirModelo: (m) => abrirGlb({ arquivo: m.perto || m.arquivo }).then(obj => { if (obj) normalizar(obj, m.tamanho); return obj; }) });
+  // a pé, com os mesmos controles da loja: o mouse passa a girar a câmera da casa
+  controles.object = casa.camera; agachado = false; altura = OLHO; alvoCasa = null;
+  entrada.style.display = "none"; dica.classList.remove("ver"); retomarCasa();
   casaHud.querySelector(".casa-n").textContent = pecas.length ? `${pecas.length} ${pecas.length === 1 ? "peça" : "peças"} na estante` + (pecas.length > CABEM ? ` (cabem ${CABEM}; as mais raras ficam)` : "") : naOficina ? "A estante está vazia" : "A estante está vazia. Compre alguma coisa na loja!";
   if (naOficina) casaHud.querySelector(".casa-n").textContent += ` · ${naOficina} na oficina`;
   casaHud.classList.add("ver");
 }
+// bancada de trabalho em casa: testar, consertar, ferramentas e venda online (bancada.js e oficina.js)
+const bancada = montarTelaBancada(document.getElementById("bancada"), SAVE, {
+  avisar, aoMudar() { conquistas(); atualizarBolso(); }, aoComprarFerramenta() { casa?.arrumarMesa(SAVE.ferramentas); }, aoFechar: retomarCasa,
+});
+// O que está na mira dentro de casa: uma peça da estante, a mesa ou o notebook.
+let alvoCasa = null, fichaDe = null;
+const DICA_CASA = { bancada: "Clique ou E para usar a bancada", online: "Clique ou E para vender online" };
+function mirarNaCasa() {
+  alvoCasa = casa.mirar();
+  mira.classList.toggle("alvo", !!alvoCasa);
+  if (alvoCasa) dica.textContent = DICA_CASA[alvoCasa.abre] || `Clique ou E para ver a ficha · ${alvoCasa.peca.nome}`;
+  dica.classList.toggle("ver", !!alvoCasa);
+  if (fichaDe && alvoCasa?.peca !== fichaDe) { fichaDe = null; painel.classList.remove("ver"); } // olhou para outro lado
+}
+function acaoNaCasa() {
+  if (alvoCasa?.abre) { abrirBancada(alvoCasa.abre); return; }
+  const p = alvoCasa?.peca; if (!p || p === fichaDe) { fichaDe = null; painel.classList.remove("ver"); return; }
+  const u = { nome: p.nome, ficha: p.tipo === "camera" ? p.id : undefined, lente: p.tipo === "lente" ? p.id : undefined };
+  mostrarFicha(u); ultimaFicha = { userData: u }; fichaDe = p;
+}
+// Volta a andar em casa. O navegador só trava o mouse depois de um clique ou tecla; sem isso, fica o convite na tela.
+function retomarCasa(porGesto = true) {
+  if (controles.isLocked || arrasto) { mira.style.display = "block"; return; }
+  convidarNaCasa();
+  if (porGesto) travarMouse();
+}
+function convidarNaCasa() { mira.style.display = "none"; dica.textContent = "Clique para andar pela casa"; dica.classList.add("ver"); }
+function abrirBancada(aba) {
+  for (const k in teclas) teclas[k] = false;
+  painel.classList.remove("ver"); fichaDe = null; bancada.abrir(aba); // antes de soltar o mouse: o "unlock" confere se ela está aberta
+  mira.style.display = "none"; dica.classList.remove("ver");
+  if (controles.isLocked) controles.unlock();
+}
 function voltarDaCasa() {
   if (!casa) return;
-  casa.cena.traverse(o => { o.geometry?.dispose?.(); const m = o.material; if (m && !o.userData.glb) { m.map?.dispose?.(); m.dispose?.(); } });
-  casa = null; casaHud.classList.remove("ver"); painel.classList.remove("ver");
-  if (!arrasto) { entrada.style.display = "flex"; } else mira.style.display = "block";
+  casa.cena.traverse(o => { o.geometry?.dispose?.(); o.shadow?.dispose?.(); const m = o.material; if (m && !o.userData.glb) { m.map?.dispose?.(); m.emissiveMap?.dispose?.(); m.dispose?.(); } });
+  casa = null; casaHud.classList.remove("ver"); painel.classList.remove("ver"); dica.classList.remove("ver");
+  controles.object = camera; agachado = false; altura = OLHO; fichaDe = null;
+  if (!arrasto && !controles.isLocked) { entrada.style.display = "flex"; } else mira.style.display = "block";
   miraForcada = true;
 }
 conquistas(); // quem já tinha compras de antes ganha as conquistas na primeira visita
 atualizarBolso();
 const chegada = [
   PRONTAS.length && `A oficina entregou: ${PRONTAS.map(c => c.nome).join(", ")}.`,
+  noticiasOnline(ONLINE),
   AJUDA && `Você estava sem dinheiro: o dono te adiantou ${ieneFmt(AJUDA)}.`,
 ].filter(Boolean).join(" ");
-if (chegada) setTimeout(() => avisar(chegada, 6000), 1500);
+if (chegada) setTimeout(() => avisar(chegada, 5000 + chegada.length * 25), 1500);
 const _qa = new THREE.Quaternion(), EIXO_Y = new THREE.Vector3(0, 1, 0), EIXO_X = new THREE.Vector3(1, 0, 0), EIXO_Z = new THREE.Vector3(0, 0, 1);
 function girarNaMao(dx, dy) {
   const m = segurando.p.userData.miolo;
@@ -1304,7 +1425,7 @@ function girarNaMao(dx, dy) {
 }
 addEventListener("wheel", e => {
   if (guia.aberto()) return;
-  if (casa) { casa.roda(e.deltaY); return; }
+  if (casa) { if (!bancada.aberta()) casa.roda(e.deltaY); return; }
   if (!segurando) return;
   const t = segurando.p.userData.tamanho;
   distMao = Math.max(t * 1.4, Math.min(t * 4.5, distMao + e.deltaY * .0004));
@@ -1316,9 +1437,11 @@ let arrasto = false, arrastando = false, moveu = 0;
 const controles = new PointerLockControls(camera, document.body);
 const entrada = document.getElementById("entrada"), mira = document.getElementById("mira");
 // Se o navegador recusar travar o mouse (por exemplo dentro de uma prévia), o jogo passa a olhar arrastando o mouse.
+let soltouEm = -1e4;
 function modoArrasto() {
-  if (arrasto) return;
-  arrasto = true; entrada.style.display = "none"; mira.style.display = "block";
+  // logo depois do Esc o navegador recusa travar o mouse por um instante: basta clicar de novo
+  if (arrasto || performance.now() - soltouEm < 1600) return;
+  arrasto = true; entrada.style.display = "none"; mira.style.display = casa && bancada.aberta() ? "none" : "block"; dica.classList.remove("ver");
   avisar("Segure o botão do mouse e arraste para olhar. WASD para andar. Clique numa câmera para pegar.", 6000);
 }
 document.getElementById("outro-dia").addEventListener("click", e => { e.stopPropagation(); novaVisita(); });
@@ -1327,40 +1450,47 @@ const botaoLivre = document.getElementById("modo-livre");
 const rotuloLivre = () => { botaoLivre.textContent = SAVE.livre ? "Modo livre: ligado (sem relógio)" : "Modo livre: desligado"; };
 botaoLivre.addEventListener("click", e => { e.stopPropagation(); SAVE.livre = !SAVE.livre; salvar(SAVE); rotuloLivre(); atualizarBolso(); });
 rotuloLivre();
-entrada.addEventListener("click", () => {
+function travarMouse() {
   try { const p = document.body.requestPointerLock?.(); p?.catch?.(modoArrasto); if (!document.body.requestPointerLock) modoArrasto(); }
   catch { modoArrasto(); }
-});
+}
+entrada.addEventListener("click", travarMouse);
 document.addEventListener("pointerlockerror", modoArrasto);
-controles.addEventListener("lock", () => { arrasto = false; if (!segurando) painel.classList.remove("ver"); entrada.style.display = "none"; mira.style.display = "block"; });
-controles.addEventListener("unlock", () => { const u = segurando?.p.userData; devolver(); if (u) { ultimaFicha = { userData: u }; mostrarFicha(u); } if (!arrasto && !albumAberto() && !balcaoAberto() && !casa) { entrada.style.display = "flex"; mira.style.display = "none"; dica.classList.remove("ver"); } if (albumAberto()) { entrada.style.display = "none"; dica.classList.remove("ver"); } });
+controles.addEventListener("lock", () => { arrasto = false; dica.classList.remove("ver"); if (!segurando) painel.classList.remove("ver"); entrada.style.display = "none"; mira.style.display = "block"; });
+// (no "unlock", controles.isLocked ainda é true)
+controles.addEventListener("unlock", () => { soltouEm = performance.now(); const u = segurando?.p.userData; devolver(); if (u) { ultimaFicha = { userData: u }; mostrarFicha(u); } if (!arrasto && !albumAberto() && !balcaoAberto() && !casa) { entrada.style.display = "flex"; mira.style.display = "none"; dica.classList.remove("ver"); } if (casa && !arrasto && !bancada.aberta() && !guia.aberto()) convidarNaCasa(); if (albumAberto()) { entrada.style.display = "none"; dica.classList.remove("ver"); } });
 const olhar = new THREE.Euler(0, 0, 0, "YXZ");
 renderer.domElement.addEventListener("pointerdown", () => { moveu = 0; if (arrasto) arrastando = true; });
 // clique: com o mouse travado, pega ou devolve; no modo arrastar, só conta se o mouse quase não andou
 renderer.domElement.addEventListener("pointerup", (e) => {
-  if (casa) { const p = casa.apontar(e.clientX, e.clientY); if (p) { mostrarFicha({ nome: p.nome, ficha: p.tipo === "camera" ? p.id : undefined, lente: p.tipo === "lente" ? p.id : undefined }); ultimaFicha = { userData: { ficha: p.tipo === "camera" ? p.id : undefined, lente: p.tipo === "lente" ? p.id : undefined } }; } else painel.classList.remove("ver"); return; }
+  if (casa) {
+    if (bancada.aberta() || guia.aberto()) return;
+    if (!controles.isLocked && !arrasto) travarMouse(); else if (controles.isLocked || moveu < 6) acaoNaCasa();
+    return;
+  }
   if ((controles.isLocked || (arrasto && moveu < 6))) acao(); });
 addEventListener("pointerup", () => { arrastando = false; });
 addEventListener("pointermove", (e) => {
-  if (casa) { casa.mouse(e.clientX, e.clientY); return; }
   if (segurando && inspecao) return;
   if (segurando && (controles.isLocked || arrastando)) { girarNaMao(e.movementX, e.movementY); moveu += Math.abs(e.movementX) + Math.abs(e.movementY); return; }
   if (!arrasto || !arrastando) return;
   moveu += Math.abs(e.movementX) + Math.abs(e.movementY);
-  olhar.setFromQuaternion(camera.quaternion);
+  const cam = casa ? casa.camera : camera;
+  olhar.setFromQuaternion(cam.quaternion);
   olhar.y -= e.movementX * .004; olhar.x = Math.max(-1.4, Math.min(1.4, olhar.x - e.movementY * .004));
-  camera.quaternion.setFromEuler(olhar);
+  cam.quaternion.setFromEuler(olhar);
 });
 
 const teclas = {};
 addEventListener("keydown", e => {
   if (guia.aberto()) { if (!e.repeat || e.code.startsWith("Arrow")) guia.tecla(e); else if (e.code === "Tab") e.preventDefault(); return; }
+  if (bancada.aberta() && (bancada.trabalhando() || e.code !== "KeyG")) { bancada.tecla(e); return; }
   if (e.code === "KeyG" && !e.repeat && !e.ctrlKey && !e.metaKey) { abrirGuia(); return; }
   if (balcaoAberto()) { if (e.code === "KeyV" || e.code === "Escape") fecharBalcao(); return; }
   teclas[e.code] = true;
   if (e.repeat) return;
   if (e.code === "KeyH") { casa ? voltarDaCasa() : irParaCasa(); return; }
-  if (casa) { if (e.code === "KeyN") novaVisita(); if (e.code === "Escape") painel.classList.remove("ver"); if (e.code === "KeyP") alternarMedidor(); return; }
+  if (casa) { if (e.code === "KeyE" && (controles.isLocked || arrasto)) { acaoNaCasa(); return; } if (e.code === "KeyX" && !e.ctrlKey && !e.metaKey) agachado = !agachado; if (e.code === "KeyB") abrirBancada("bancada"); if (e.code === "KeyV") abrirBancada("online"); if (e.code === "KeyN") novaVisita(); if (e.code === "Escape") painel.classList.remove("ver"); if (e.code === "KeyP") alternarMedidor(); return; }
   if (e.code === "KeyE" && (controles.isLocked || arrasto)) acao();
   if (e.code === "KeyF" && segurando) abrirNoSite();
   if (e.code === "KeyI" && segurando) avisar("Escolha um teste na ficha e aperte o número dele.");
@@ -1372,6 +1502,8 @@ addEventListener("keydown", e => {
   if (e.code === "Escape" && albumAberto()) fecharAlbum();
   if (e.code === "Tab") { e.preventDefault(); painelSacola.classList.toggle("ver"); atualizarBolso(); }
   if (/^Digit[1-9]$/.test(e.code) && painelSacola.classList.contains("ver")) tirarDaSacola(+e.code.slice(5) - 1);
+  // X e não Ctrl: Ctrl + W fecharia a aba do navegador
+  if (e.code === "KeyX" && !e.ctrlKey && !e.metaKey && !albumAberto() && (controles.isLocked || arrasto)) { agachado = !agachado; avisar(agachado ? "Agachado. X levanta." : "Em pé.", 1500); }
   if (e.code === "KeyT") trocarTexturas();
   if (e.code === "KeyP") alternarMedidor();
 });
@@ -1387,25 +1519,33 @@ function livre(x, z) {
   return true;
 }
 const frente = new THREE.Vector3(), lado = new THREE.Vector3();
-let passo = 0, antes = performance.now();
-function frame() {
-  const agora = performance.now(), dt = Math.min((agora - antes) / 1000, .05); antes = agora;
-  if (casa) { casa.andar(dt, teclas); renderer.render(casa.cena, casa.camera); return; }
-  if ((controles.isLocked || arrasto) && !segurando) {
-    camera.getWorldDirection(frente); frente.y = 0; frente.normalize();
-    lado.crossVectors(frente, camera.up);
+let passo = 0, agachado = false, altura = OLHO, antes = performance.now();
+// Um passo a pé, na loja ou em casa. livreEm(x, z) diz onde dá para pisar.
+function caminhar(cam, livreEm, dt, podeAndar = true) {
+  if (podeAndar) {
+    cam.getWorldDirection(frente); frente.y = 0; frente.normalize();
+    lado.crossVectors(frente, cam.up);
     const f = (teclas.KeyW || teclas.ArrowUp ? 1 : 0) - (teclas.KeyS || teclas.ArrowDown ? 1 : 0);
     const l = (teclas.KeyD || teclas.ArrowRight ? 1 : 0) - (teclas.KeyA || teclas.ArrowLeft ? 1 : 0);
     if (f || l) {
-      const vel = (teclas.ShiftLeft || teclas.ShiftRight ? 2.2 : 1.2) * dt, n = Math.hypot(f, l);
+      const vel = (agachado ? .7 : teclas.ShiftLeft || teclas.ShiftRight ? 2.2 : 1.2) * dt, n = Math.hypot(f, l);
       const dx = (frente.x * f + lado.x * l) / n * vel, dz = (frente.z * f + lado.z * l) / n * vel;
-      const p = camera.position;
-      if (livre(p.x + dx, p.z)) p.x += dx;      // um eixo de cada vez: desliza no móvel em vez de travar
-      if (livre(p.x, p.z + dz)) p.z += dz;
+      const p = cam.position;
+      if (livreEm(p.x + dx, p.z)) p.x += dx;      // um eixo de cada vez: desliza no móvel em vez de travar
+      if (livreEm(p.x, p.z + dz)) p.z += dz;
       passo += vel * 7;
     }
-    camera.position.y = OLHO + escada.chao(camera.position.z) + Math.sin(passo) * .01;
   }
+  altura += ((agachado ? OLHO_AGACHADO : OLHO) - altura) * Math.min(1, dt * 9);
+  cam.position.y = altura + Math.sin(passo) * .01;
+}
+function frame() {
+  const agora = performance.now(), dt = Math.min((agora - antes) / 1000, .05); antes = agora;
+  if (casa) {
+    if ((controles.isLocked || arrasto) && !bancada.aberta() && !guia.aberto()) { caminhar(casa.camera, casa.livre, dt); mirarNaCasa(); }
+    renderer.render(casa.cena, casa.camera); ajustarResolucao(agora); return;
+  }
+  if (controles.isLocked || arrasto) { caminhar(camera, livre, dt, !segurando); camera.position.y += escada.chao(camera.position.z); } // lá fora, o chão sobe com a escada
   escada.andar(dt, camera.position);
   andarInspecao(agora);
   conferirPerto();
@@ -1437,4 +1577,4 @@ renderer.setAnimationLoop(frame);
 addEventListener("resize", () => { casa?.redimensionar(); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
 // Para testes: window.loja expõe a cena e as funções principais.
-window.loja = { escada, livre, guia, abrirGuia, abrirBalcao, fecharBalcao, novaVisita, troca, irParaCasa, voltarDaCasa, casa: () => casa, SAVE, sacola, porNaSacola, pagar, tirarDaSacola, THREE, cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, pegavelDeItem, testar, testesDe };
+window.loja = { escada, guia, abrirGuia, abrirBalcao, fecharBalcao, bancada, abrirBancada, novaVisita, troca, irParaCasa, voltarDaCasa, casa: () => casa, SAVE, sacola, porNaSacola, pagar, tirarDaSacola, THREE, cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, inst, malhasInst, ETIQUETAS, livre, pegavelDeItem, testar, testesDe };

@@ -95,13 +95,14 @@
   #balcao button[data-acao] { padding: 5px 12px; border-radius: 999px; border: 1px solid #6b6153; background: #2a251f; color: #f3ece0; font: inherit; font-size: 13px; cursor: pointer; }
   #balcao button[data-acao]:hover:not(:disabled) { border-color: #e9b44c; } #balcao button[data-acao]:disabled { opacity: .4; cursor: default; }
   #balcao button.bl-forte { background: #e9b44c; border-color: #e9b44c; color: #1b1610; font-weight: 600; }
-  #casa { position: fixed; left: 50%; top: 10px; transform: translateX(-50%); padding: 8px 16px; border-radius: 10px; background: rgba(0,0,0,.6); font-size: 14px; text-align: center; line-height: 1.6; display: none; pointer-events: none; }
+  #casa { position: fixed; left: 14px; top: 42px; max-width: 200px; padding: 10px 14px; border-radius: 10px; background: rgba(0,0,0,.6); font-size: 14px; line-height: 1.7; display: none; pointer-events: none; }
   #casa.ver { display: block; } #casa b { color: #e9b44c; } #casa .fraco { color: #b9ae9d; font-size: 13px; }
   #casa kbd { padding: 0 5px; border: 1px solid #6b6153; border-radius: 3px; font: 11px ui-monospace, monospace; }
   #voltar { position: fixed; top: 12px; left: 12px; color: #9d9283; font-size: 13px; text-decoration: none; }
   #voltar:hover { color: #f3ece0; }
 </style>
 <link rel="stylesheet" href="./guia.css">
+<link rel="stylesheet" href="./bancada.css">
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.min.js" } }
 </script>
@@ -123,8 +124,9 @@
 <button id="abrir-guia" type="button"><kbd>G</kbd> Como jogar</button>
 <div id="bolso"></div>
 <aside id="sacola"></aside>
-<div id="casa"><b>Casa</b> · <span class="casa-n"></span><br><span class="fraco">Clique numa peça para ver a ficha · <kbd>A</kbd> <kbd>D</kbd> anda de lado · <kbd>W</kbd> <kbd>S</kbd> ou a roda aproxima · <kbd>L</kbd> álbum · <kbd>H</kbd> volta para a loja · <kbd>N</kbd> volta outro dia (estoque novo)</span></div>
+<div id="casa"><b>Casa</b> · <span class="casa-n"></span><br><span class="fraco"><kbd>B</kbd> Bancada<br><kbd>V</kbd> Vender online<br><kbd>H</kbd> Voltar à loja<br><kbd>N</kbd> Outro dia, estoque novo</span></div>
 <section id="balcao"><button class="al-fechar" title="Fechar (V ou Esc)">×</button><div class="bl-miolo"></div></section>
+<section id="bancada" aria-label="Oficina em casa"></section>
 <section id="album"><button class="al-fechar" title="Fechar (L ou Esc)">×</button><div class="al-miolo"></div></section>
 <section id="guia" role="dialog" aria-modal="true" aria-labelledby="gu-titulo"></section>
 <a id="voltar" href="../">← voltar ao site</a>

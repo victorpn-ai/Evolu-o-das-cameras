@@ -20,7 +20,7 @@ export const CONSERTO = {
   liga: [4000, .2], cartao: [2500, .1], borracha: [800, 0], oleo: [2000, .08], foco: [1500, .05], af: [3500, .15], poeira: [1000, .01],
 };
 
-const cem = (v) => Math.max(100, Math.round(v / 100) * 100);
+export const cem = (v) => Math.max(100, Math.round(v / 100) * 100);
 const sobra = (c) => (c.defeitos || []).reduce((m, id) => m * (defeitoDe(c.tipo, id)?.mult ?? 1), 1);
 export const funciona = (c) => sobra(c) >= LEVE;
 export const emDinheiro = (c) => cem((c.valor || 0) * (funciona(c) ? PAGA.funciona : PAGA.defeito));
@@ -30,7 +30,7 @@ export function custoConserto(c, id) {
   return cem(r[0] + (c.valor || 0) / sobra(c) * r[1]);
 }
 // Quanto a peça passa a valer sem esse defeito. Junk consertada por inteiro sai do junk e vira 並品.
-function semDefeito(c, id) {
+export function semDefeito(c, id) {
   const defeitos = c.defeitos.filter(d => d !== id);
   const promove = c.nota === "J" && !defeitos.length;
   return { defeitos, nota: promove ? "C" : c.nota, valor: cem(c.valor / (defeitoDe(c.tipo, id)?.mult ?? 1) * (promove ? NOTAS.C.mult / NOTAS.J.mult : 1)) };
@@ -39,15 +39,17 @@ function semDefeito(c, id) {
 // Por que a loja não compra esta peça agora (texto) ou null se compra.
 export function impedimento(c, s) {
   if (c.conserto) return "Na oficina: fica pronta na próxima visita.";
+  if (c.anuncio) return "Anunciada online: tire o anúncio em casa para negociar aqui.";
   if (c.visita === s.visitas) return "Comprada hoje: a loja só compra de volta a partir da próxima visita.";
   if (!c.inspecionado) return "Ainda não avaliada: peça a avaliação para saber o que você comprou e quanto vale.";
   return null;
 }
 export const restam = (s) => Math.max(0, POR_VISITA - (s.negociadas || 0));
 
-function sair(s, c, recebido) {
+// daLoja: conta no limite de peças que a loja compra por visita (a venda online não conta)
+export function sair(s, c, recebido, daLoja = true) {
   s.compras.splice(s.compras.indexOf(c), 1);
-  s.negociadas = (s.negociadas || 0) + 1;
+  if (daLoja) s.negociadas = (s.negociadas || 0) + 1;
   s.tive ||= []; if (!s.tive.includes(c.id)) s.tive.push(c.id);
   s.ganho = (s.ganho || 0) + recebido;
   s.melhorLucro = Math.max(s.melhorLucro || 0, recebido - c.pago - (c.consertos || 0));
@@ -73,7 +75,7 @@ export function entregarNaTroca(s, pecas, total) {
 }
 export function consertar(s, c, id) {
   const custo = custoConserto(c, id);
-  if (custo === null || custo > s.dinheiro || !c.inspecionado || !c.defeitos.includes(id) || c.conserto?.defeitos.includes(id)) return 0;
+  if (custo === null || custo > s.dinheiro || c.anuncio || !c.inspecionado || !c.defeitos.includes(id) || c.conserto?.defeitos.includes(id)) return 0;
   s.dinheiro -= custo; c.consertos = (c.consertos || 0) + custo;
   c.conserto ||= { visita: s.visitas, defeitos: [] }; c.conserto.defeitos.push(id);
   return custo;
@@ -126,7 +128,7 @@ export function desenharBalcao(raiz, s, x) {
       const nome = el("span", d?.txt || id); if (d) nome.append(el("div", d.pista, "bl-fraco")); l.append(nome); // liga a pista ao nome do defeito
       if (c.conserto?.defeitos.includes(id)) l.append(el("i", "na oficina"));
       else if (custo === null) l.append(el("i", "sem conserto"));
-      else { const b = botao(`Consertar ${iene(custo)}`, "consertar", { i, id }); b.disabled = custo > s.dinheiro || x.troca.has(c); b.title = `Depois do conserto vale ${iene(semDefeito(c, id).valor)}`; l.append(el("i", `passa a valer ${iene(semDefeito(c, id).valor)}`), b); }
+      else { const b = botao(`Consertar ${iene(custo)}`, "consertar", { i, id }); b.disabled = custo > s.dinheiro || !!c.anuncio || x.troca.has(c); b.title = `Depois do conserto vale ${iene(semDefeito(c, id).valor)}`; l.append(el("i", `passa a valer ${iene(semDefeito(c, id).valor)}`), b); }
       card.append(l);
     }
     if (imp) card.append(el("div", imp, "bl-fraco"));
