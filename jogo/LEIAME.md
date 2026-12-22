@@ -13,6 +13,7 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 - `inspecao.js`: os testes que o jogador escolhe, as pistas e o relógio da loja (duração da tarde e minutos de cada teste).
 - `carteira.js`: dinheiro, compras e o save no navegador.
 - `balcao.js`: vender, trocar e consertar (regras, preços e a tela do balcão).
+- `escada.js`: o lado de fora da loja (patamar, escada até a calçada e a rua à noite) e a porta de correr. Veja "Lado de fora".
 - `vendedor.js`: o Mori-san atrás do balcão (boneco low poly montado em código, gestos, cabeça que acompanha você, boca que segue o texto).
 - `conversa.js` e `conversa.css`: o que ele diz e a caixa de diálogo.
 - `ferramentas/conferir-atravessados.js` (na raiz do repositório): abre a loja e lista os objetos que se atravessam. Rode depois de mudar móveis, caixotes ou modelos. Cada modelo 3D precisa do campo `medidas` em `modelos.js`, para a loja reservar o espaço dele.
@@ -172,6 +173,15 @@ comparação de 19/12), fica como recurso secundário, para quando o Meshy não 
 
 Para só testar um arquivo, arraste o .glb para a janela do jogo: ele aparece em cima do balcão (não fica salvo).
 Modelos compactados como acima ficam entre 8 e 20 MB cada.
+
+## Lado de fora: a escada e a rua
+A loja fica no subsolo. A porta de vidro abre sozinha quando você chega perto, e a escada sobe 2,85 m até a calçada
+(15 degraus de 19 cm). Dá para andar no patamar, na escada e num trecho da calçada; a rua é só cenário e é sempre noite,
+sem ligação com o relógio da loja. Com algo na sacola, o vendedor não deixa sair. Os nomes nas placas são inventados.
+
+Tudo é feito em código (`escada.js`, sem arquivos para baixar) e fica numa cena separada, com luzes próprias:
+`desenhar` pinta a rua e depois a loja por cima, e pula a que não está à vista. As sombras de fora são calculadas uma vez.
+Quem mexer na loja não precisa mexer lá: `jogo.js` só usa `livre` (onde dá para pisar), `chao` (altura), `andar` (porta) e `desenhar`.
 
 ## Performance
 - Sombras paradas: calculadas na montagem e quando algo muda (pegar, devolver, modelo novo), não a cada quadro.
