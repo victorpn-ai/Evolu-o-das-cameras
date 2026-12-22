@@ -9,6 +9,8 @@ Site no ar: https://victorpn1.github.io/Evolu-o-das-cameras/
 | Pasta ou arquivo | O que é |
 |---|---|
 | `index.html`, `lista/`, `linha-do-tempo/`, `lentes/`, `busca/`, `colecao/`, `desejos/`, `fotografar/`, `guia/`, `assets/`, `sitemap.xml` | **O site pronto**, gerado pelo `construir.py`. Cada aba tem a sua página (ex.: `…/lista/`, `…/lentes/`); o código e os dados ficam em `assets/` e são baixados uma vez só. O Fotografar só é baixado quando a pessoa abre a aba. Não edite à mão. |
+| `cameras/` | **Uma página por câmera** (ex.: `…/cameras/canon-ae-1/`) e o índice de todas. Gerado pelo `construir.py`, com o código em `ferramentas/paginas_cameras.py` e `src/camera/`. Não edite à mão. |
+| `dados/enderecos.json` | O endereço de cada câmera em `cameras/`. Câmera nova entra sozinha; **não mude um endereço já publicado**, senão os links compartilhados quebram. |
 | `dados/cameras.json` | Todas as câmeras (nome, ano, família, preço de referência, concorrentes…). |
 | `dados/fichas.json` | Ficha técnica (megapixels, foco, ISO, vídeo, estabilização, peso, rajada, vedação, preço de lançamento). Formato em `docs/FICHAS.md`. |
 | `dados/ancoras.json` | Preços reais vistos em anúncios e lojas, com fonte, link e data. |
@@ -40,7 +42,7 @@ Quem tem pouca experiência com programação **não precisa mexer em nada disso
    ```
    Isso recria as páginas do site (`index.html`, as pastas das abas e `assets/`).
 4. **Recalcular os fatores** depois de mudar as âncoras (precisa de Node e Playwright): `node ferramentas/calibrar.js`, e rode o passo 3 de novo.
-5. Envie os arquivos alterados ao GitHub (`dados/`, `index.html`, as pastas das abas e `assets/`). Em poucos minutos o site publicado muda.
+5. Envie os arquivos alterados ao GitHub (`dados/`, `index.html`, as pastas das abas, `cameras/`, `sitemap.xml`, `sw.js` e `assets/`). Em poucos minutos o site publicado muda.
 
 ## Como os preços funcionam
 

@@ -84,14 +84,15 @@
 .hr-cta:active{transform:translateY(0) scale(.97);transition-duration:.1s}
 #hero :focus-visible{outline:2px solid var(--hr);outline-offset:3px}
 .hr-cta:focus-visible{outline-color:var(--hi)}
+.hr-all{font-size:16px!important}
 .hr-idx{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}
 .hr-k{font:600 11px/1 var(--fg2);letter-spacing:.16em;text-transform:uppercase;color:var(--hm);margin-right:8px}
-.hr-idx button{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 10px;background:none;border:0;border-radius:8px;cursor:pointer;font:500 14.5px/1 var(--fb);color:var(--hi);transition:color .2s,transform .2s}
-.hr-idx button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--hb);transition:transform .25s}
-.hr-idx button::after{content:"";position:absolute;left:10px;right:10px;bottom:8px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
-.hr-idx button:hover::after,.hr-idx button:focus-visible::after{transform:scaleX(1)}
-.hr-idx button:hover svg{transform:translateY(-2px)}
-.hr-idx button:active{transform:scale(.96)}
+:is(.hr-idx button,.hr-all){position:relative;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 10px;background:none;border:0;border-radius:8px;cursor:pointer;text-decoration:none;font:500 14.5px/1 var(--fb);color:var(--hi);transition:color .2s,transform .2s}
+:is(.hr-idx button,.hr-all) svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--hb);transition:transform .25s}
+:is(.hr-idx button,.hr-all)::after{content:"";position:absolute;left:10px;right:10px;bottom:8px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+:is(.hr-idx button,.hr-all):hover::after,:is(.hr-idx button,.hr-all):focus-visible::after{transform:scaleX(1)}
+:is(.hr-idx button,.hr-all):hover svg{transform:translateY(-2px)}
+:is(.hr-idx button,.hr-all):active{transform:scale(.96)}
 .hr-my{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px}
 .hr-my[hidden]{display:none}
 .hr-my .hr-k{display:inline-flex;align-items:center;gap:7px;margin-right:6px}
@@ -152,7 +153,7 @@
  .hr-act{flex-direction:column;align-items:stretch;gap:10px;width:100%}
  .hr-cta{justify-content:space-between;width:100%;min-height:58px}
  .hr-idx{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}.hr-idx .hr-k{display:none}
- .hr-idx button{padding:0 6px;justify-content:flex-start}
+ :is(.hr-idx button,.hr-all){padding:0 6px;justify-content:flex-start}
  .hr-my{flex-wrap:nowrap;overflow-x:auto;width:calc(100% + 44px);max-width:none!important;margin-inline:-22px;padding:2px 22px 4px;scrollbar-width:none}
  .hr-my::-webkit-scrollbar{display:none}
  .hr-my>*{flex:none}
@@ -162,12 +163,12 @@
 @media(max-width:430px){.rl-e{display:none}.hr-rail{--ic:50px;height:calc(var(--lt) + 34px + var(--cap))}}
 @media(max-width:430px){.hr-eb span+span{display:none}}
 @media(max-width:340px){.hr-st{grid-template-columns:repeat(2,minmax(0,1fr))}.hr-st>div:nth-child(odd){padding-left:0}.hr-st>div:nth-child(n+3){border-top:1px solid var(--hl)}}
-@media(max-width:380px){.hr-idx button{padding:0 7px;font-size:14px}}
+@media(max-width:380px){:is(.hr-idx button,.hr-all){padding:0 7px;font-size:14px}}
 @media(max-height:760px) and (min-width:761px){
  .hr-main{gap:12px}.hr-st>div{padding-block:10px 9px}.hr-st dd{font-size:38px}.hr-rail{--ic:70px}
  .hr-h1{font-size:clamp(46px,6.4vw,96px)}
 }
-@media(pointer:coarse){.hr-idx button,.hr-chip{min-height:44px}.rl-it{min-height:44px}}
+@media(pointer:coarse){:is(.hr-idx button,.hr-all),.hr-chip{min-height:44px}.rl-it{min-height:44px}}
 @media(prefers-reduced-motion:reduce){
  #hero,#hero *,#hero *::before,#hero *::after{animation:none!important;transition:none!important}
  .hr-lens{translate:none}

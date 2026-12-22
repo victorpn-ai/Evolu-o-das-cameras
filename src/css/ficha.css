@@ -39,3 +39,5 @@ html[data-theme=dark] :is(.cmpt td.bst,.cmpk.bst){background:#0f2e1f;color:#9ff0
 .gd .qc{min-height:40px}
 .gd .tch{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 @media(pointer:coarse){.gd .qc{min-height:44px}}
+/* link para a página própria da câmera (20-pagina-camera.js) */
+.pgc{text-decoration:none}

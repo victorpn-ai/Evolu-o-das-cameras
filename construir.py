@@ -41,6 +41,11 @@ dados["lentes"] = _lentes
 _gl = pathlib.Path(os.environ.get("GUIA_LENTES", "dados/guia_lentes.json")); _gl = _gl if _gl.is_absolute() else R / _gl
 if _gl.exists():
     dados["guia_lentes"] = json.loads(_gl.read_text(encoding="utf-8"))
+# Uma página por câmera: cameras/<endereço>/ (ferramentas/paginas_cameras.py). O site usa DADOS.enderecos para os links.
+_sp = importlib.util.spec_from_file_location("paginas_cameras", R / "ferramentas/paginas_cameras.py")
+_pc = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(_pc)
+for _c in dados["cameras"]: _c["b"] = _c.get("b") or "Canon"
+dados["enderecos"] = _pc.enderecos(R, dados["cameras"])
 blob = json.dumps(dados, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 # ---------- Montagem em várias páginas ----------
@@ -87,7 +92,7 @@ def esc_attr(t): return t.replace("&", "&amp;").replace('"', "&quot;").replace("
 
 def montar(aba, pasta, titulo, desc, assets):
     pre = "../" * pasta.count("/")
-    html = html0
+    html = html0.replace("@@RAIZ@@", SITE if UNICO else pre)
     if UNICO:
         trocas = (("<!--@@DADOS@@-->", "<script>const DADOS=" + blob + ";</script>"), ("/*@@JS1@@*/", js1),
                   ("/*@@VENDOR@@*/", vendor.replace("</script", "<\\/script")), ("/*@@JS2@@*/", js2), ("/*@@CSS@@*/", css))
@@ -126,7 +131,8 @@ if not UNICO:
     if pasta_a.exists(): shutil.rmtree(pasta_a)
     pasta_a.mkdir()
     for nome, txt in (("dados.js", "const DADOS=" + blob + ";"), ("base.js", js1), ("site.js", js2),
-                      ("fotografar.js", vendor + "\n" + jsjogo), ("site.css", css)):
+                      ("fotografar.js", vendor + "\n" + jsjogo), ("site.css", css),
+                      ("camera.js", _pc.js_da_pagina(R)), ("camera.css", rd("src/css/fotos.css") + rd("src/camera/camera.css"))):
         (pasta_a / nome).write_text(txt, encoding="utf-8")
         assets[nome] = nome + "?v=" + hashlib.sha256(txt.encode("utf-8")).hexdigest()[:10]
 paginas_geradas = []
@@ -136,9 +142,16 @@ for aba, pasta, titulo, desc in (PAGINAS[:1] if UNICO else PAGINAS):
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(html, encoding="utf-8")
     paginas_geradas.append((pasta, html))
+paginas_cam = []
+if not UNICO:
+    if (R / "cameras").exists(): shutil.rmtree(R / "cameras")   # pasta toda gerada: câmera que saiu do catálogo some daqui
+    for pasta, html in _pc.Paginas(R, dados, dados["enderecos"], SITE, pwa).todas(assets):
+        (R / pasta).mkdir(parents=True, exist_ok=True)
+        (R / pasta / "index.html").write_text(html, encoding="utf-8")
+        paginas_cam.append(pasta)
 if not UNICO:
     (R / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"<url><loc>{SITE}{p[1]}</loc></url>\n" for p in PAGINAS) + "</urlset>\n", encoding="utf-8")
+        + "".join(f"<url><loc>{SITE}{p}</loc></url>\n" for p in [x[1] for x in PAGINAS] + paginas_cam) + "</urlset>\n", encoding="utf-8")
 html = paginas_geradas[0][1]
 if (R / "src/sw.js").exists():
     tudo = "".join(h for _, h in paginas_geradas) + "".join(assets.values())
@@ -146,4 +159,4 @@ if (R / "src/sw.js").exists():
     (R / "sw.js").write_text(rd("src/sw.js").replace("@@VERSAO@@", hashlib.sha256(tudo.encode("utf-8")).hexdigest()[:12])
                              .replace('"@@PAGINAS@@"', ",".join(json.dumps(g) for g in guardar)), encoding="utf-8")
 peso = sum(len(h.encode("utf-8")) for _, h in paginas_geradas[:1]) + sum((R / "assets" / k).stat().st_size for k in ("dados.js", "base.js", "site.js", "site.css")) if not UNICO else len(html.encode("utf-8"))
-print(f"{len(paginas_geradas)} páginas; primeira visita sem o Fotografar: {peso} bytes;", len(dados["cameras"]), "câmeras;", len(dados["lentes"]), "lentes")
+print(f"{len(paginas_geradas)} páginas e {len(paginas_cam)} de câmeras; primeira visita sem o Fotografar: {peso} bytes;", len(dados["cameras"]), "câmeras;", len(dados["lentes"]), "lentes")
