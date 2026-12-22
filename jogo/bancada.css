@@ -1,0 +1,28 @@
+/* Bancada em casa (bancada.js). Os cartões usam as classes .bl-* do balcão (index.html). */
+#bancada { position: fixed; inset: 4vh max(4vw, calc(50vw - 460px)); z-index: 5; overflow: auto; padding: 22px 28px 40px; border-radius: 14px; background: rgba(16,14,12,.97); border: 1px solid rgba(255,220,160,.22); display: none; font-size: 14px; }
+#bancada.ver { display: block; }
+#bancada h2 { margin: 0 0 4px; font-size: 26px; }
+#bancada p { margin: 0 0 6px; line-height: 1.45; }
+#bancada .bn-fechar { position: sticky; top: 0; float: right; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #6b6153; background: #2a251f; color: #f3ece0; font-size: 20px; cursor: pointer; }
+#bancada button[data-acao] { padding: 5px 12px; border-radius: 999px; border: 1px solid #6b6153; background: #2a251f; color: #f3ece0; font: inherit; font-size: 13px; cursor: pointer; }
+#bancada button[data-acao]:hover:not(:disabled) { border-color: #e9b44c; } #bancada button[data-acao]:disabled { opacity: .4; cursor: default; }
+#bancada button.bl-forte { background: #e9b44c; border-color: #e9b44c; color: #1b1610; font-weight: 600; }
+#bancada button:focus-visible { outline: 2px solid #f5d21a; outline-offset: 2px; }
+.bn-abas { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+#bancada .bn-abas button { padding: 8px 16px; font-size: 14px; } #bancada .bn-abas .ativa { background: #e9b44c; border-color: #e9b44c; color: #1b1610; font-weight: 600; }
+.bn-linha { color: #f3ece0; } .bn-obs { margin-top: 6px; }
+#bancada .bl-botoes { align-items: center; } #bancada .bl-botoes [data-acao="tirar"] { margin-left: auto; }
+#bancada .bl-defeito i { text-align: right; }
+.bn-noar { border-color: #8fdca8; }
+.bn-ferramentas { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; margin-top: 14px; }
+.bn-serve { margin-top: 7px; color: #d8cfc0; line-height: 1.4; } .bn-tenho { margin-top: 9px; color: #8fdca8; } .bn-minha { background: #1b231c; }
+.bn-precos { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-top: 9px; }
+#bancada .bn-precos button { display: grid; gap: 2px; padding: 9px 12px; border-radius: 8px; text-align: left; } .bn-precos span { color: #b9ae9d; }
+/* o conserto */
+.bn-passos { display: grid; gap: 8px; margin: 22px 0; padding: 0 0 0 24px; font-size: 17px; color: #8a8174; }
+.bn-passos .agora { color: #f3ece0; font-weight: 600; } .bn-passos .certo { color: #8fdca8; } .bn-passos .errado { color: #ff9b8a; }
+.bn-passos .certo::after { content: " ✓"; } .bn-passos .errado::after { content: " ✗"; }
+.bn-barra { position: relative; height: 46px; border-radius: 6px; background: #2f5d4a repeating-linear-gradient(90deg, transparent 0 calc(5% - 1px), rgba(255,255,255,.12) calc(5% - 1px) 5%); background-color: #26352e; overflow: hidden; }
+.bn-barra i { position: absolute; top: 0; bottom: 0; background: #58c98a; } .bn-barra b { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: #fff; box-shadow: 0 0 0 1px #000; }
+.bn-agora { display: block; margin: 20px auto 12px; padding: 12px 40px; border: 0; border-radius: 999px; background: #e9b44c; color: #1b1610; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
+#bancada .bn-dica { min-height: 3em; text-align: center; font-size: 15px; color: #d8cfc0; } #bancada .bn-dica.bn-bom { color: #8fdca8; } #bancada .bn-dica.bl-ruim { color: #ff9b8a; }

@@ -4,7 +4,7 @@
 // Os gestos são poses (POSES): cada quadro anda um pouco da pose atual para a pedida.
 import * as THREE from "three";
 
-export const LUGAR = { x: 1.6, z: -6.12 }; // em pé entre o balcão e a parede do fundo
+export const LUGAR = { x: 1.6, z: -6.25 }; // entre o balcão e a parede do fundo: mais perto, as mãos entram no tampo quando ele fala
 const OLHOS = 1.43;                        // altura dos olhos dele, para onde a câmera vira na conversa
 const VE = 3.6;                            // a partir desta distância ele acompanha você com a cabeça
 // quanto a boca abre em cada letra: [largura, altura]; o resto fecha

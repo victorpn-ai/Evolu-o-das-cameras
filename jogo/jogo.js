@@ -16,6 +16,8 @@ import { montarCasa, CABEM } from "./casa.js";
 import { montarGuia } from "./guia.js";
 import { criarVendedor } from "./vendedor.js";
 import { montarConversa, criarFalas, NOME as VENDEDOR } from "./conversa.js";
+import { receberOnline } from "./oficina.js";
+import { montarTelaBancada, noticiasOnline } from "./bancada.js";
 import { NOTAS, defeitoDe, veredito, serve, lenteFixa } from "./achados.js";
 import { TARDE, hora, testesDe, testesFeitos, anotarTeste, pistasDe, aVista, daTempo, fechou } from "./inspecao.js";
 
@@ -23,7 +25,7 @@ const LARG = 4.8, FUNDO = 7, ALT = 2.3, XE = -LARG / 2, XD = LARG / 2;
 const OLHO = 1.6, OLHO_AGACHADO = .85, RAIO = 0.2;
 // O save abre primeiro: ele diz qual é a visita atual, e a semente dela monta a mesma loja ao recarregar a página.
 const SAVE = carregar();
-const PRONTAS = buscarNaOficina(SAVE), AJUDA = socorro(SAVE);
+const PRONTAS = buscarNaOficina(SAVE), ONLINE = receberOnline(SAVE), AJUDA = socorro(SAVE);
 const acaso = gerador(SAVE.semente ^ 0x5bd1e995);
 const rnd = (a = 1, b) => b === undefined ? acaso() * a : a + acaso() * (b - a);
 const sorteia = (lista) => lista[acaso() * lista.length | 0];
@@ -1364,10 +1366,11 @@ function andarVendedor(dt) {
 const guia = montarGuia(document.getElementById("guia"), () => {
   // na loja, volta para a tela de entrada (o navegador só trava o mouse de novo com um clique); em casa e no álbum, volta para onde estava
   if (!arrasto && !casa && !albumAberto() && !balcaoAberto()) { entrada.style.display = "flex"; mira.style.display = "none"; }
+  if (casa && !bancada.aberta()) retomarCasa(false);
   miraForcada = true;
 });
 function abrirGuia(pagina) {
-  pagina ||= casa || albumAberto() ? "casa" : balcaoAberto() ? "vender" : segurando ? "testar" : pertoDoCaixa() ? (sacola.length ? "comprar" : "vender") : undefined;
+  pagina ||= bancada.aberta() ? "bancada" : casa || albumAberto() ? "casa" : balcaoAberto() ? "vender" : segurando ? "testar" : pertoDoCaixa() ? (sacola.length ? "comprar" : "vender") : undefined;
   for (const k in teclas) teclas[k] = false;
   guia.abrir(pagina); // antes de soltar o mouse: o "unlock" confere se o guia está aberto
   dica.classList.remove("ver");
@@ -1396,27 +1399,63 @@ function irParaCasa() {
     return { ...c, linha2: `${"◆".repeat(c.rr)} ${NOTAS[c.nota]?.jp || ""}${c.n > 1 ? " ×" + c.n : ""}`, cor: nv?.cor || "#888",
       forma: f ? formaDe(f) : "lente", antiga: (f?.y || 2000) < 1988, modelo: f ? COM_MODELO.get(c.id) : null };
   });
-  casa = montarCasa({ pecas, env: cena.environment, abrirModelo: (m) => abrirGlb({ arquivo: m.perto || m.arquivo }).then(obj => { if (obj) normalizar(obj, m.tamanho); return obj; }) });
-  if (controles.isLocked) controles.unlock();
-  entrada.style.display = "none"; mira.style.display = "none"; dica.classList.remove("ver");
+  casa = montarCasa({ pecas, env: cena.environment, ferramentas: SAVE.ferramentas, sombra: atualizarSombras, abrirModelo: (m) => abrirGlb({ arquivo: m.perto || m.arquivo }).then(obj => { if (obj) normalizar(obj, m.tamanho); return obj; }) });
+  // a pé, com os mesmos controles da loja: o mouse passa a girar a câmera da casa
+  controles.object = casa.camera; agachado = false; altura = OLHO; alvoCasa = null;
+  entrada.style.display = "none"; dica.classList.remove("ver"); retomarCasa();
   casaHud.querySelector(".casa-n").textContent = pecas.length ? `${pecas.length} ${pecas.length === 1 ? "peça" : "peças"} na estante` + (pecas.length > CABEM ? ` (cabem ${CABEM}; as mais raras ficam)` : "") : naOficina ? "A estante está vazia" : "A estante está vazia. Compre alguma coisa na loja!";
   if (naOficina) casaHud.querySelector(".casa-n").textContent += ` · ${naOficina} na oficina`;
   casaHud.classList.add("ver");
 }
+// bancada de trabalho em casa: testar, consertar, ferramentas e venda online (bancada.js e oficina.js)
+const bancada = montarTelaBancada(document.getElementById("bancada"), SAVE, {
+  avisar, aoMudar() { conquistas(); atualizarBolso(); }, aoComprarFerramenta() { casa?.arrumarMesa(SAVE.ferramentas); }, aoFechar: retomarCasa,
+});
+// O que está na mira dentro de casa: uma peça da estante, a mesa ou o notebook.
+let alvoCasa = null, fichaDe = null;
+const DICA_CASA = { bancada: "Clique ou E para usar a bancada", online: "Clique ou E para vender online" };
+function mirarNaCasa() {
+  alvoCasa = casa.mirar();
+  mira.classList.toggle("alvo", !!alvoCasa);
+  if (alvoCasa) dica.textContent = DICA_CASA[alvoCasa.abre] || `Clique ou E para ver a ficha · ${alvoCasa.peca.nome}`;
+  dica.classList.toggle("ver", !!alvoCasa);
+  if (fichaDe && alvoCasa?.peca !== fichaDe) { fichaDe = null; painel.classList.remove("ver"); } // olhou para outro lado
+}
+function acaoNaCasa() {
+  if (alvoCasa?.abre) { abrirBancada(alvoCasa.abre); return; }
+  const p = alvoCasa?.peca; if (!p || p === fichaDe) { fichaDe = null; painel.classList.remove("ver"); return; }
+  const u = { nome: p.nome, ficha: p.tipo === "camera" ? p.id : undefined, lente: p.tipo === "lente" ? p.id : undefined };
+  mostrarFicha(u); ultimaFicha = { userData: u }; fichaDe = p;
+}
+// Volta a andar em casa. O navegador só trava o mouse depois de um clique ou tecla; sem isso, fica o convite na tela.
+function retomarCasa(porGesto = true) {
+  if (controles.isLocked || arrasto) { mira.style.display = "block"; return; }
+  convidarNaCasa();
+  if (porGesto) travarMouse();
+}
+function convidarNaCasa() { mira.style.display = "none"; dica.textContent = "Clique para andar pela casa"; dica.classList.add("ver"); }
+function abrirBancada(aba) {
+  for (const k in teclas) teclas[k] = false;
+  painel.classList.remove("ver"); fichaDe = null; bancada.abrir(aba); // antes de soltar o mouse: o "unlock" confere se ela está aberta
+  mira.style.display = "none"; dica.classList.remove("ver");
+  if (controles.isLocked) controles.unlock();
+}
 function voltarDaCasa() {
   if (!casa) return;
-  casa.cena.traverse(o => { o.geometry?.dispose?.(); const m = o.material; if (m && !o.userData.glb) { m.map?.dispose?.(); m.dispose?.(); } });
-  casa = null; casaHud.classList.remove("ver"); painel.classList.remove("ver");
-  if (!arrasto) { entrada.style.display = "flex"; } else mira.style.display = "block";
+  casa.cena.traverse(o => { o.geometry?.dispose?.(); o.shadow?.dispose?.(); const m = o.material; if (m && !o.userData.glb) { m.map?.dispose?.(); m.emissiveMap?.dispose?.(); m.dispose?.(); } });
+  casa = null; casaHud.classList.remove("ver"); painel.classList.remove("ver"); dica.classList.remove("ver");
+  controles.object = camera; agachado = false; altura = OLHO; fichaDe = null;
+  if (!arrasto && !controles.isLocked) { entrada.style.display = "flex"; } else mira.style.display = "block";
   miraForcada = true;
 }
 conquistas(); // quem já tinha compras de antes ganha as conquistas na primeira visita
 atualizarBolso();
 const chegada = [
   PRONTAS.length && `A oficina entregou: ${PRONTAS.map(c => c.nome).join(", ")}.`,
+  noticiasOnline(ONLINE),
   AJUDA && `Você estava sem dinheiro: o dono te adiantou ${ieneFmt(AJUDA)}.`,
 ].filter(Boolean).join(" ");
-if (chegada) setTimeout(() => avisar(chegada, 6000), 1500);
+if (chegada) setTimeout(() => avisar(chegada, 5000 + chegada.length * 25), 1500);
 const _qa = new THREE.Quaternion(), EIXO_Y = new THREE.Vector3(0, 1, 0), EIXO_X = new THREE.Vector3(1, 0, 0), EIXO_Z = new THREE.Vector3(0, 0, 1);
 function girarNaMao(dx, dy) {
   const m = segurando.p.userData.miolo;
@@ -1424,7 +1463,7 @@ function girarNaMao(dx, dy) {
 }
 addEventListener("wheel", e => {
   if (guia.aberto()) return;
-  if (casa) { casa.roda(e.deltaY); return; }
+  if (casa) { if (!bancada.aberta()) casa.roda(e.deltaY); return; }
   if (conversa.aberta()) { conversa.roda(e.deltaY); return; }
   if (!segurando) return;
   const t = segurando.p.userData.tamanho;
@@ -1437,9 +1476,11 @@ let arrasto = false, arrastando = false, moveu = 0;
 const controles = new PointerLockControls(camera, document.body);
 const entrada = document.getElementById("entrada"), mira = document.getElementById("mira");
 // Se o navegador recusar travar o mouse (por exemplo dentro de uma prévia), o jogo passa a olhar arrastando o mouse.
+let soltouEm = -1e4;
 function modoArrasto() {
-  if (arrasto) return;
-  arrasto = true; entrada.style.display = "none"; mira.style.display = "block";
+  // logo depois do Esc o navegador recusa travar o mouse por um instante: basta clicar de novo
+  if (arrasto || performance.now() - soltouEm < 1600) return;
+  arrasto = true; entrada.style.display = "none"; mira.style.display = casa && bancada.aberta() ? "none" : "block"; dica.classList.remove("ver");
   avisar("Segure o botão do mouse e arraste para olhar. WASD para andar. Clique numa câmera para pegar.", 6000);
 }
 document.getElementById("outro-dia").addEventListener("click", e => { e.stopPropagation(); novaVisita(); });
@@ -1448,43 +1489,50 @@ const botaoLivre = document.getElementById("modo-livre");
 const rotuloLivre = () => { botaoLivre.textContent = SAVE.livre ? "Modo livre: ligado (sem relógio)" : "Modo livre: desligado"; };
 botaoLivre.addEventListener("click", e => { e.stopPropagation(); SAVE.livre = !SAVE.livre; salvar(SAVE); rotuloLivre(); atualizarBolso(); });
 rotuloLivre();
-entrada.addEventListener("click", () => {
+function travarMouse() {
   try { const p = document.body.requestPointerLock?.(); p?.catch?.(modoArrasto); if (!document.body.requestPointerLock) modoArrasto(); }
   catch { modoArrasto(); }
-});
+}
+entrada.addEventListener("click", travarMouse);
 document.addEventListener("pointerlockerror", modoArrasto);
-controles.addEventListener("lock", () => { arrasto = false; if (!segurando) painel.classList.remove("ver"); entrada.style.display = "none"; mira.style.display = "block"; });
-controles.addEventListener("unlock", () => { conversa.fechar(); const u = segurando?.p.userData; devolver(); if (u) { ultimaFicha = { userData: u }; mostrarFicha(u); } if (!arrasto && !albumAberto() && !balcaoAberto() && !casa) { entrada.style.display = "flex"; mira.style.display = "none"; dica.classList.remove("ver"); } if (albumAberto()) { entrada.style.display = "none"; dica.classList.remove("ver"); } });
+controles.addEventListener("lock", () => { arrasto = false; dica.classList.remove("ver"); if (!segurando) painel.classList.remove("ver"); entrada.style.display = "none"; mira.style.display = "block"; });
+// (no "unlock", controles.isLocked ainda é true)
+controles.addEventListener("unlock", () => { conversa.fechar(); soltouEm = performance.now(); const u = segurando?.p.userData; devolver(); if (u) { ultimaFicha = { userData: u }; mostrarFicha(u); } if (!arrasto && !albumAberto() && !balcaoAberto() && !casa) { entrada.style.display = "flex"; mira.style.display = "none"; dica.classList.remove("ver"); } if (casa && !arrasto && !bancada.aberta() && !guia.aberto()) convidarNaCasa(); if (albumAberto()) { entrada.style.display = "none"; dica.classList.remove("ver"); } });
 const olhar = new THREE.Euler(0, 0, 0, "YXZ");
 renderer.domElement.addEventListener("pointerdown", () => { moveu = 0; if (arrasto) arrastando = true; });
 // clique: com o mouse travado, pega ou devolve; no modo arrastar, só conta se o mouse quase não andou
 // (com o mouse travado, o navegador entrega o clique ao body, não ao canvas)
 addEventListener("pointerup", (e) => {
   if (e.target !== renderer.domElement && !controles.isLocked) return;
-  if (casa) { const p = casa.apontar(e.clientX, e.clientY); if (p) { mostrarFicha({ nome: p.nome, ficha: p.tipo === "camera" ? p.id : undefined, lente: p.tipo === "lente" ? p.id : undefined }); ultimaFicha = { userData: { ficha: p.tipo === "camera" ? p.id : undefined, lente: p.tipo === "lente" ? p.id : undefined } }; } else painel.classList.remove("ver"); return; }
+  if (casa) {
+    if (bancada.aberta() || guia.aberto()) return;
+    if (!controles.isLocked && !arrasto) travarMouse(); else if (controles.isLocked || moveu < 6) acaoNaCasa();
+    return;
+  }
   if ((controles.isLocked || (arrasto && moveu < 6))) acao(); });
 addEventListener("pointerup", () => { arrastando = false; });
 addEventListener("pointermove", (e) => {
-  if (casa) { casa.mouse(e.clientX, e.clientY); return; }
   if (segurando && inspecao) return;
   if (segurando && (controles.isLocked || arrastando)) { girarNaMao(e.movementX, e.movementY); moveu += Math.abs(e.movementX) + Math.abs(e.movementY); return; }
   if (!arrasto || !arrastando || conversa.aberta()) return;
   moveu += Math.abs(e.movementX) + Math.abs(e.movementY);
-  olhar.setFromQuaternion(camera.quaternion);
+  const cam = casa ? casa.camera : camera;
+  olhar.setFromQuaternion(cam.quaternion);
   olhar.y -= e.movementX * .004; olhar.x = Math.max(-1.4, Math.min(1.4, olhar.x - e.movementY * .004));
-  camera.quaternion.setFromEuler(olhar);
+  cam.quaternion.setFromEuler(olhar);
 });
 
 const teclas = {};
 addEventListener("keydown", e => {
   if (guia.aberto()) { if (!e.repeat || e.code.startsWith("Arrow")) guia.tecla(e); else if (e.code === "Tab") e.preventDefault(); return; }
   if (conversa.aberta()) { if (e.code !== "KeyG") { if (!e.repeat) conversa.tecla(e); else if (e.code === "Tab") e.preventDefault(); return; } conversa.fechar(); }
+  if (bancada.aberta() && (bancada.trabalhando() || e.code !== "KeyG")) { bancada.tecla(e); return; }
   if (e.code === "KeyG" && !e.repeat && !e.ctrlKey && !e.metaKey) { abrirGuia(); return; }
   if (balcaoAberto()) { if (e.code === "KeyV" || e.code === "Escape") fecharBalcao(); return; }
   teclas[e.code] = true;
   if (e.repeat) return;
   if (e.code === "KeyH") { casa ? voltarDaCasa() : irParaCasa(); return; }
-  if (casa) { if (e.code === "KeyN") novaVisita(); if (e.code === "Escape") painel.classList.remove("ver"); if (e.code === "KeyP") alternarMedidor(); return; }
+  if (casa) { if (e.code === "KeyE" && (controles.isLocked || arrasto)) { acaoNaCasa(); return; } if (e.code === "KeyX" && !e.ctrlKey && !e.metaKey) agachado = !agachado; if (e.code === "KeyB") abrirBancada("bancada"); if (e.code === "KeyV") abrirBancada("online"); if (e.code === "KeyN") novaVisita(); if (e.code === "Escape") painel.classList.remove("ver"); if (e.code === "KeyP") alternarMedidor(); return; }
   if (e.code === "KeyE" && (controles.isLocked || arrasto)) acao();
   if (e.code === "KeyF" && segurando) abrirNoSite();
   if (e.code === "KeyI" && segurando) avisar("Escolha um teste na ficha e aperte o número dele.");
@@ -1511,27 +1559,32 @@ function livre(x, z) {
 }
 const frente = new THREE.Vector3(), lado = new THREE.Vector3();
 let passo = 0, agachado = false, altura = OLHO, antes = performance.now();
-function frame() {
-  const agora = performance.now(), dt = Math.min((agora - antes) / 1000, .05); antes = agora;
-  if (casa) { casa.andar(dt, teclas); renderer.render(casa.cena, casa.camera); return; }
-  if ((controles.isLocked || arrasto) && !segurando && !conversa.aberta()) {
-    camera.getWorldDirection(frente); frente.y = 0; frente.normalize();
-    lado.crossVectors(frente, camera.up);
+// Um passo a pé, na loja ou em casa. livreEm(x, z) diz onde dá para pisar.
+function caminhar(cam, livreEm, dt, podeAndar = true) {
+  if (podeAndar) {
+    cam.getWorldDirection(frente); frente.y = 0; frente.normalize();
+    lado.crossVectors(frente, cam.up);
     const f = (teclas.KeyW || teclas.ArrowUp ? 1 : 0) - (teclas.KeyS || teclas.ArrowDown ? 1 : 0);
     const l = (teclas.KeyD || teclas.ArrowRight ? 1 : 0) - (teclas.KeyA || teclas.ArrowLeft ? 1 : 0);
     if (f || l) {
       const vel = (agachado ? .7 : teclas.ShiftLeft || teclas.ShiftRight ? 2.2 : 1.2) * dt, n = Math.hypot(f, l);
       const dx = (frente.x * f + lado.x * l) / n * vel, dz = (frente.z * f + lado.z * l) / n * vel;
-      const p = camera.position;
-      if (livre(p.x + dx, p.z)) p.x += dx;      // um eixo de cada vez: desliza no móvel em vez de travar
-      if (livre(p.x, p.z + dz)) p.z += dz;
+      const p = cam.position;
+      if (livreEm(p.x + dx, p.z)) p.x += dx;      // um eixo de cada vez: desliza no móvel em vez de travar
+      if (livreEm(p.x, p.z + dz)) p.z += dz;
       passo += vel * 7;
     }
   }
-  if (controles.isLocked || arrasto) {
-    altura += ((agachado ? OLHO_AGACHADO : OLHO) - altura) * Math.min(1, dt * 9);
-    camera.position.y = altura + Math.sin(passo) * .01;
+  altura += ((agachado ? OLHO_AGACHADO : OLHO) - altura) * Math.min(1, dt * 9);
+  cam.position.y = altura + Math.sin(passo) * .01;
+}
+function frame() {
+  const agora = performance.now(), dt = Math.min((agora - antes) / 1000, .05); antes = agora;
+  if (casa) {
+    if ((controles.isLocked || arrasto) && !bancada.aberta() && !guia.aberto()) { caminhar(casa.camera, casa.livre, dt); mirarNaCasa(); }
+    renderer.render(casa.cena, casa.camera); ajustarResolucao(agora); return;
   }
+  if (controles.isLocked || arrasto) caminhar(camera, livre, dt, !segurando && !conversa.aberta());
   andarInspecao(agora);
   conferirPerto();
   andarVendedor(dt);
@@ -1563,4 +1616,4 @@ renderer.setAnimationLoop(frame);
 addEventListener("resize", () => { casa?.redimensionar(); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
 // Para testes: window.loja expõe a cena e as funções principais.
-window.loja = { vendedor, conversa, conversar, falas, guia, abrirGuia, abrirBalcao, fecharBalcao, novaVisita, troca, irParaCasa, voltarDaCasa, casa: () => casa, SAVE, sacola, porNaSacola, pagar, tirarDaSacola, THREE, cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, inst, malhasInst, ETIQUETAS, livre, pegavelDeItem, testar, testesDe };
+window.loja = { vendedor, conversa, conversar, falas, guia, abrirGuia, abrirBalcao, fecharBalcao, bancada, abrirBancada, novaVisita, troca, irParaCasa, voltarDaCasa, casa: () => casa, SAVE, sacola, porNaSacola, pagar, tirarDaSacola, THREE, cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, inst, malhasInst, ETIQUETAS, livre, pegavelDeItem, testar, testesDe };
