@@ -1,0 +1,65 @@
+// Refaz as fotos do guia "Como jogar" (jogo/guia/*.webp) a partir do próprio jogo.
+// Uso, na raiz do repositório: python3 -m http.server 8123 &  e depois  node ferramentas/fotos-do-guia.js
+// Precisa do Playwright com Chromium. Se mudar o enquadramento, confira os números em cima das fotos (jogo/guia.js).
+const { chromium } = require("playwright"), fs = require("fs"), path = require("path");
+const PASTA = path.join(__dirname, "../jogo/guia/"), W = 1000, H = 640, FOTO = { width: 560, height: 520 };
+
+async function comLoja(b, fazer) {
+  const p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1.5 });
+  p.on("pageerror", e => console.log("erro:", e.message));
+  await p.addInitScript(() => { window.requestAnimationFrame = f => { window.__quadro = f; return 1; }; }); // desenha só quando pedimos
+  await p.goto("http://localhost:8123/jogo/?semente=123");
+  await p.waitForFunction(() => window.loja, null, { polling: 300, timeout: 60000 });
+  await p.addStyleTag({ content: "#entrada,#voltar,#mira,#dica,#aviso,#abrir-guia{display:none!important}" });
+  await p.waitForFunction(() => loja.pegaveis.filter(x => x.userData.ficha).length >= 9, null, { polling: 500, timeout: 40000 });
+  await fazer(p, async (nome, x, y) => {
+    const png = await p.screenshot({ clip: { x, y, ...FOTO } });
+    // o próprio navegador converte para WebP
+    const url = await p.evaluate(async s => { const i = new Image(); i.src = s; await i.decode(); const c = document.createElement("canvas"); c.width = i.width; c.height = i.height; c.getContext("2d").drawImage(i, 0, 0); return c.toDataURL("image/webp", .82); }, "data:image/png;base64," + png.toString("base64"));
+    fs.writeFileSync(PASTA + nome + ".webp", Buffer.from(url.split(",")[1], "base64"));
+    console.log(nome);
+  });
+  await p.close();
+}
+const olhar = (p, de, para) => p.evaluate(([de, para]) => {
+  const l = loja; l.camera.position.set(...de); l.camera.lookAt(...para); l.camera.updateMatrixWorld();
+  l.renderer.setPixelRatio(1.5); l.renderer.shadowMap.needsUpdate = true; l.renderer.render(l.cena, l.camera);
+}, [de, para]);
+
+(async () => {
+  const b = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+  await Promise.all([
+    comLoja(b, async (p, foto) => {
+      await p.addStyleTag({ content: "#bolso{display:none}" });
+      await olhar(p, [.05, 1.6, -.4], [0, 1.3, -5]); await foto("loja", 220, 60);
+      await olhar(p, [1.2, 1.6, -2], [0, .95, -2.6]); await foto("junk", 220, 100);
+      await olhar(p, [1.2, 1.6, -3.7], [1.2, 1.05, -7]); await foto("balcao", 220, 60);
+    }),
+    comLoja(b, async (p, foto) => { // peça na mão, com um teste feito
+      await p.evaluate(() => { loja.camera.position.set(1.2, 1.6, -2); loja.camera.lookAt(0, .95, -2.6); loja.pegar(loja.pegaveis.find(x => x.userData.ficha === "a1")); });
+      await p.waitForTimeout(9000);
+      await p.evaluate(() => { const est = loja.pegaveis.find(x => x.userData.ficha === "a1").userData.est; loja.testar(loja.testesDe(est)[0]); });
+      await p.waitForTimeout(1600);
+      await p.evaluate(() => { window.__quadro(); loja.renderer.setPixelRatio(1.5); loja.renderer.render(loja.cena, loja.camera); });
+      await p.waitForTimeout(400);
+      await foto("teste", W - FOTO.width, 0);
+    }),
+    comLoja(b, async (p, foto) => { // casa e balcão com compras de exemplo
+      await p.evaluate(() => {
+        const S = loja.SAVE, ids = ["a1", "nf1", "nf3", "leicam3", "r28f", "m645", "eos40d", "nz6", "eos3000n", "sureshot80"];
+        for (const id of ids) { const c = loja.FICHAS[id]; if (c) S.compras.push({ tipo: "camera", id, nome: (c.n.startsWith(c.b) ? "" : c.b + " ") + c.n, rr: c.rr, pago: 6800, valor: 14500, nota: "B", defeitos: [], inspecionado: true, testes: [], visita: 0 }); }
+        Object.assign(S.compras.find(c => c.id === "a1"), { pago: 4200, valor: 11900, nota: "J", defeitos: ["vedacao"] });
+        loja.irParaCasa();
+      });
+      await p.waitForTimeout(9000);
+      await p.evaluate(() => { document.getElementById("casa").style.display = "none"; document.getElementById("bolso").style.display = "none"; const c = loja.casa(); c.roda(-1100); for (let i = 0; i < 40; i++) c.andar(.05, { KeyA: i < 5 }); loja.renderer.setPixelRatio(1.5); c.andar(0, {}); loja.renderer.render(c.cena, c.camera); });
+      await foto("casa", 220, 60);
+      await p.evaluate(() => { loja.voltarDaCasa(); const C = loja.SAVE.compras; C.splice(3);
+        Object.assign(C[1], { inspecionado: false, visita: loja.SAVE.visitas, nota: "C" }); loja.camera.position.set(1.2, 1.6, -5); loja.abrirBalcao(); });
+      await p.setViewportSize({ width: 620, height: 560 });
+      await p.waitForTimeout(300);
+      await foto("negocio", 30, 24);
+    }),
+  ]);
+  await b.close();
+})();

@@ -1,0 +1,72 @@
+/* Guia "Como jogar" (guia.js): papel de manual de câmera, capa no amarelo dos caixotes da loja. */
+#guia { --papel: #eceeea; --tinta: #17191a; --cinza: #565c5c; --risco: #c5cac5; --amarelo: #f5d21a;
+  position: fixed; inset: 0; z-index: 7; display: none; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box;
+  background: rgba(8,7,6,.72); color: var(--tinta); font: 15px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif; cursor: default; }
+#guia.ver { display: flex; }
+#guia .gu-manual { display: grid; grid-template-columns: 232px minmax(0, 1fr); width: min(1120px, 100%); height: min(690px, 100%); border-radius: 3px; overflow: hidden; background: var(--papel); box-shadow: 0 18px 60px rgba(0,0,0,.55); }
+#guia button { font: inherit; color: inherit; cursor: pointer; }
+#guia button:focus-visible { outline: 3px solid var(--tinta); outline-offset: -3px; }
+#guia article:focus { outline: none; }
+
+#guia .gu-indice { padding: 28px 0 20px; background: var(--amarelo); overflow: auto; }
+#guia .gu-indice h2 { margin: 0 22px 30px; font-size: 38px; line-height: .98; letter-spacing: -.035em; }
+#guia .gu-indice ol { margin: 0; padding: 0; list-style: none; }
+#guia .gu-indice button { display: block; width: 100%; padding: 9px 22px; border: 0; background: none; text-align: left; line-height: 1.25; }
+#guia .gu-indice button:hover { background: rgba(0,0,0,.08); }
+#guia .gu-indice button[aria-current] { background: var(--papel); font-weight: 700; }
+
+#guia .gu-pagina { position: relative; display: flex; flex-direction: column; min-height: 0; }
+#guia .gu-fechar { position: absolute; top: 14px; right: 14px; z-index: 1; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; font-size: 28px; line-height: 1; }
+#guia .gu-fechar:hover { background: rgba(0,0,0,.08); }
+#guia article { flex: 1; min-height: 0; overflow: auto; padding: 26px 34px 12px; }
+#guia article h2 { margin: 0 44px 6px 0; font-size: 29px; line-height: 1.1; letter-spacing: -.02em; }
+#guia .gu-intro { max-width: 72ch; margin: 0 0 18px; font-size: 17px; }
+#guia .gu-duas { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 26px; align-items: start; }
+#guia .gu-foto { position: relative; margin: 0; }
+#guia .gu-foto img { display: block; width: 100%; height: auto; background: #1b1d1d; }
+#guia .gu-n, #guia .gu-leg li::before { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--amarelo); color: var(--tinta); font-size: 14px; font-weight: 700; line-height: 1; }
+#guia .gu-n { position: absolute; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px var(--tinta); }
+#guia .gu-leg, #guia .gu-passos { margin: 0; padding: 0; list-style: none; counter-reset: n; }
+#guia .gu-leg li, #guia .gu-passos li { position: relative; padding-left: 36px; margin-bottom: 11px; counter-increment: n; }
+#guia .gu-leg li::before { content: counter(n); position: absolute; left: 0; top: 0; }
+#guia .gu-leg b, #guia .gu-passos b { display: block; }
+#guia .gu-passos li { margin-bottom: 13px; }
+#guia .gu-passos li::before { content: counter(n); position: absolute; left: 0; top: -3px; font-size: 25px; font-weight: 700; line-height: 1.1; letter-spacing: -.04em; }
+#guia .gu-nota { max-width: 78ch; margin: 16px 0 0; color: var(--cinza); }
+#guia .gu-solto { margin: 0 0 10px; }
+#guia kbd { display: inline-block; min-width: 14px; padding: 1px 6px; border: 1px solid #8d9492; border-bottom-width: 3px; border-radius: 4px; background: #fff; font: 600 13px/1.35 "Helvetica Neue", Helvetica, Arial, sans-serif; text-align: center; }
+#guia .gu-teclas { margin: 0 0 16px; }
+#guia .gu-teclas div { display: grid; grid-template-columns: 128px 1fr; gap: 12px; padding: 6px 0; border-top: 1px solid var(--risco); }
+#guia .gu-teclas dt, #guia .gu-teclas dd { margin: 0; }
+#guia .gu-tab { width: 100%; border-collapse: collapse; text-align: left; }
+#guia .gu-tab th, #guia .gu-tab td { padding: 4px 14px 4px 0; border-bottom: 1px solid var(--risco); vertical-align: top; font-weight: 400; }
+#guia .gu-tab thead th { color: var(--cinza); }
+#guia .gu-tab tbody th { padding-top: 11px; border-bottom: 2px solid var(--tinta); font-weight: 700; }
+#guia .gu-tab td:last-child, #guia .gu-tab thead th:last-child { padding-right: 0; text-align: right; white-space: nowrap; }
+#guia .gu-colunas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 28px; margin-top: 18px; }
+#guia .gu-colunas .gu-teclas div { grid-template-columns: 108px 1fr; gap: 8px; }
+#guia .gu-colunas dt { white-space: nowrap; } #guia .gu-colunas kbd { padding: 1px 4px; }
+#guia .gu-colunas h3 { margin: 0 0 5px; font-size: 16px; }
+#guia footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 34px 18px; }
+#guia footer span { color: var(--cinza); }
+#guia footer button { min-height: 42px; padding: 0 18px; border: 0; border-radius: 3px; background: none; }
+#guia footer button[data-anda="-1"] { margin-left: -18px; }
+#guia footer button[data-anda="-1"]:hover { background: rgba(0,0,0,.08); }
+#guia footer button[data-anda="1"] { background: var(--tinta); color: var(--papel); font-weight: 700; }
+#guia footer button[data-anda="1"]:hover { background: #3a3f40; }
+#guia footer button[data-anda="1"]:focus-visible { outline-color: var(--amarelo); }
+
+/* aviso fixo no canto, para achar o guia no meio do jogo */
+#abrir-guia { position: fixed; left: 14px; bottom: 14px; padding: 5px 12px; border: 0; border-radius: 8px; background: rgba(0,0,0,.55); color: #d8cfc0; font: inherit; font-size: 13px; cursor: pointer; }
+#abrir-guia:hover { color: #fff; }
+#abrir-guia kbd { padding: 0 5px; border: 1px solid #6b6153; border-radius: 3px; font: 11px ui-monospace, monospace; }
+
+@media (max-width: 820px) {
+  #guia { padding: 0; }
+  #guia .gu-manual { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); border-radius: 0; }
+  #guia .gu-indice { padding: 12px 0 0; }
+  #guia .gu-indice h2 { margin: 0 18px 8px; font-size: 24px; }
+  #guia .gu-indice ol { display: flex; overflow-x: auto; } #guia .gu-indice button { padding: 11px 16px; white-space: nowrap; }
+  #guia article { padding: 20px 18px 10px; } #guia footer { padding: 10px 18px 14px; } #guia footer span { white-space: nowrap; }
+  #guia .gu-duas, #guia .gu-colunas { grid-template-columns: minmax(0, 1fr); }
+}
