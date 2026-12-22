@@ -4,7 +4,7 @@
 // e marca o que você já viu na mão (vistas) e o que comprou. O progresso sai por nível de raridade.
 // As conquistas são conferidas depois de cada compra e inspeção; as novas aparecem num aviso.
 // Tudo fica no mesmo save da carteira (carteira.js).
-import { secao } from "./estoque.js";
+import { secao, MUSEU } from "./estoque.js";
 import { serve, lenteFixa, NOTAS } from "./achados.js";
 import { iene } from "./carteira.js";
 
@@ -110,6 +110,7 @@ export function desenharAlbum(raiz, s, x, filtro = "tudo") {
         const m = minhas[minhas.length - 1], nota = NOTAS[m.nota];
         card.append(el("span", (minhas.length > 1 ? `×${minhas.length} · ` : "") + (nota ? nota.jp + " · " : "") + "pagou " + iene(m.pago), "al-info"));
       } else if (tive.has(p.id)) card.append(el("span", "já foi sua", "al-info"));
+      else if (MUSEU.has(p.id)) card.append(el("span", "peça de museu, não aparece à venda", "al-info"));
       else if (vistas.has(p.id)) card.append(el("span", "vista na loja", "al-info"));
       card.title = nv ? `${nv.nome}: ${nv.desc}` : "";
       grade.append(card);

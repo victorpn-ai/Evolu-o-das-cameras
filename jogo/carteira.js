@@ -21,11 +21,21 @@ export function carregar() {
   let d = null;
   try { d = JSON.parse(localStorage.getItem(CHAVE) || "null"); } catch { }
   if (!d || d.versao !== 1) d = vazio();
-  d.visitas++;
-  d.negociadas = 0; // quantas peças a loja já comprou de você nesta visita (balcao.js)
+  // Recarregar a página continua a mesma visita (mesmo estoque, menos o que você levou). A visita só vira quando
+  // você vai embora (encerrarVisita) ou abre outra ?semente=.
+  const pedida = parseInt(url.searchParams.get("semente"));
+  if (d.semente == null || d.foiEmbora || (Number.isFinite(pedida) && pedida !== d.semente)) {
+    d.visitas++;
+    d.semente = Number.isFinite(pedida) ? pedida : Math.random() * 2 ** 32 >>> 0;
+    d.negociadas = 0; // quantas peças a loja já comprou de você nesta visita (balcao.js)
+    d.levadas = [];   // peças do estoque desta visita que você já comprou (número do sorteio)
+    delete d.foiEmbora;
+  }
   salvar(d);
   return d;
 }
+
+export function encerrarVisita(d) { d.foiEmbora = true; salvar(d); }
 
 export function salvar(d) {
   try { localStorage.setItem(CHAVE, JSON.stringify(d)); return true; } catch { return false; }

@@ -28,7 +28,7 @@ A cada visita a loja sorteia, entre as câmeras do site, o que vai em cada lugar
 | Parede direita (コンパクト COMPACT) | compactas de filme, digitais e instantâneas |
 | Ilha, lado esquerdo (一眼レフ SLR) | SLRs de filme 35 mm |
 | Ilha, lado direito (動作確認済 TESTED OK) | de tudo; a prateleira com plaquinha vermelha mostra as câmeras com modelo 3D |
-| Caixotes de junk | câmeras e lentes baratas (até US$ 150), por ¥500 a ¥3,000, no estado. 5% de chance de cair uma raridade |
+| Caixotes de junk | câmeras e lentes baratas (até US$ 150), por 20% a 50% do valor de mercado, no estado (`PRECO_JUNK`). 5% de chance de cair uma raridade por ¥500 a ¥3,000 |
 | Vitrine do balcão | as raridades (a partir de US$ 800) e, na prateleira de cima, lentes caras (a partir de US$ 600) |
 
 A fileira da frente de cada armário mistura câmeras e lentes do site, e as lentes em pé no fundo também são do estoque: tudo dá para pegar e inspecionar.
@@ -40,7 +40,8 @@ então a loja tem mais câmera de filme que digital. Os armários de DSLR e mirr
 
 Câmera sem modelo 3D aparece com um modelo provisório da forma dela (SLR, DSLR, mirrorless, telemétrica,
 compacta, médio formato ou TLR), e também dá para pegar e ver a ficha. Quando a câmera ganha um .glb em
-`modelos.js`, ela aparece com o modelo 3D em qualquer lugar onde for sorteada. O preço sai da faixa
+`modelos.js`, ela aparece com o modelo 3D em qualquer lugar onde for sorteada. As câmeras atuais sem preço de usada no site usam 83% do lançamento
+(`LANCAMENTO` em `estoque.js`); a Ur-Leica e a Nikon I são peças de museu e não aparecem à venda. O preço sai da faixa
 "usada hoje" do site convertida em iene. Para repetir um sorteio, abra `jogo/?semente=123`.
 
 ## Achados: estado, defeitos e inspeção
@@ -80,10 +81,12 @@ Na frente do balcão do fundo, à direita, **V** abre a lista do que é seu (`ba
 - Peça comprada sem inspecionar precisa da avaliação do vendedor (grátis), que revela os defeitos.
 - Quem fica sem dinheiro e sem nada para vender recebe um adiantamento até ¥5,000 (`MINIMO`).
 
-Em casa, **N** volta outro dia: estoque novo e o que estava na oficina pronto. Recarregar a página faz o mesmo.
+Em casa, **N** volta outro dia: estoque novo e o que estava na oficina pronto. O botão "Voltar outro dia" da tela de entrada faz o mesmo.
+Recarregar a página continua a mesma visita: mesmo estoque, sem o que você já levou (a semente fica no save).
 Peça vendida sai da estante e aparece no álbum como "já foi sua".
 
-Numa simulação de 400 visitas, quem olha 20 peças de junk e vende as 3 melhores lucra uns ¥50 mil por visita (mediana).
+Numa simulação de 400 visitas, quem olha 20 peças de junk e revende as 3 melhores lucra uns ¥39 mil por visita (mediana).
+Comprar junk às cegas para revender dá prejuízo médio de uns ¥1,200 por peça.
 
 ## Álbum da coleção e conquistas
 **L** abre o álbum (`album.js`): todas as câmeras e lentes do site por seção da loja, das mais raras para as comuns,
