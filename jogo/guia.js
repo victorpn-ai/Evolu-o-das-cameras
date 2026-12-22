@@ -1,0 +1,156 @@
+// Guia "Como jogar": um manual de várias páginas, no jeito dos manuais de câmera (foto numerada e legenda ao lado).
+//
+// Os números das regras (preços, horários, testes) vêm dos arquivos de regras, para o guia não ficar desatualizado.
+// As fotos (guia/*.webp) saem do próprio jogo: ferramentas/fotos-do-guia.js refaz todas.
+import { DINHEIRO_INICIAL, iene } from "./carteira.js";
+import { TARDE, TESTES, hora } from "./inspecao.js";
+import { PAGA, BONUS_TROCA, POR_VISITA, MINIMO } from "./balcao.js";
+import { CABEM } from "./casa.js";
+
+// avaliar, consertar, vender na foto do balcão
+const MARCAS_NEGOCIO = [[41, 64], [96, 79], [31, 96]];
+const pc = (v) => Math.round(v * 100) + "%";
+const k = (...teclas) => teclas.map(t => `<kbd>${t}</kbd>`).join(" ");
+// Foto com marcas numeradas. marcas: [x%, y%] na ordem da legenda.
+const foto = (arq, alt, marcas = []) => `<figure class="gu-foto"><img src="./guia/${arq}.webp" width="560" height="520" alt="${alt}">${marcas.map(([x, y], i) => `<span class="gu-n" style="left:${x}%;top:${y}%">${i + 1}</span>`).join("")}</figure>`;
+const legenda = (itens) => `<ol class="gu-leg">${itens.map(([t, d]) => `<li><b>${t}</b>${d}</li>`).join("")}</ol>`;
+const teclas = (linhas) => `<dl class="gu-teclas">${linhas.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl>`;
+
+// O que procurar em cada teste. Os nomes e os minutos vêm de inspecao.js.
+const PROCURE = {
+  luz: "Manchas, teias, riscos ou poeira no vidro da lente.", disparo: "Se o obturador abre, e se os tempos longos soam certos.",
+  abrir: "Espuma desmanchando e ferrugem nos contatos da pilha.", visor: "Imagem manchada ou fotômetro que não reage.",
+  foto: "Se ela liga, se grava no cartão e se a foto sai sem pontos.", menu: "Quantas fotos a câmera já fez e o estado da tela.",
+  aneis: "Foco duro e óleo nas lâminas do diafragma.", encaixar: "Se o foco automático ainda funciona.",
+};
+const tabela = (titulo, ids) => `<tbody><tr><th colspan="3" scope="colgroup">${titulo}</th></tr>${ids.map(id => `<tr><td>${TESTES[id].nome}</td><td>${PROCURE[id]}</td><td>${TESTES[id].min} min</td></tr>`).join("")}</tbody>`;
+
+export const PAGINAS = [
+  { id: "visita", nome: "Uma visita à loja", corpo: () => `
+    <p class="gu-intro">Câmera usada pode esconder defeito. Descubra o que presta antes de pagar, e monte a sua coleção sem ficar sem dinheiro.</p>
+    <div class="gu-duas">${foto("loja", "A loja vista da porta: armários de vidro cheios de câmeras, caixotes amarelos e o balcão no fundo.")}
+    <ol class="gu-passos">
+      <li><b>Garimpe</b>Escolha uma peça nas vitrines ou nos caixotes amarelos.</li>
+      <li><b>Teste</b>Cada teste gasta minutos da tarde e mostra uma pista.</li>
+      <li><b>Compre</b>Ponha na sacola e pague no balcão do fundo.</li>
+      <li><b>Peça a avaliação</b>De graça, o vendedor diz os defeitos e quanto a peça vale.</li>
+      <li><b>Guarde, conserte ou venda</b>Fique com as preferidas e use as outras para fazer dinheiro.</li>
+      <li><b>Volte outro dia</b>O estoque muda inteiro e a tarde recomeça.</li>
+    </ol></div>
+    <p class="gu-nota">Você começa com ${iene(DINHEIRO_INICIAL)}. Dinheiro e coleção ficam salvos neste navegador.</p>` },
+
+  { id: "andar", nome: "Andar e pegar peças", corpo: () => `
+    <p class="gu-intro">Aponte o centro da tela para uma peça. Quando o ponto virar um círculo amarelo, clique para pegar.</p>
+    <div class="gu-duas">${foto("junk", "Caixotes amarelos de junk na frente de um armário de vidro com câmeras.", [[32, 18], [84, 5], [40, 72]])}
+    <div>${legenda([
+      ["Vitrines", "Preço de mercado. A maioria funciona, mas algumas têm defeito que o vendedor não viu."],
+      ["Destaques do dono", "As câmeras com o modelo 3D mais detalhado ficam abaixo da placa vermelha."],
+      ["Caixotes de junk", "Bem baratas e quase sempre com defeito. De vez em quando aparece uma rara por engano."],
+    ])}
+    ${teclas([[k("W", "A", "S", "D"), "Andar"], ["Mouse", "Olhar. Com uma peça na mão, gira a peça"], [k("Shift"), "Andar mais rápido"], [`Clique ou ${k("E")}`, "Pegar e devolver"], ["Roda do mouse", "Aproximar a peça da mão"]])}</div></div>` },
+
+  { id: "testar", nome: "Testar antes de comprar", corpo: () => `
+    <p class="gu-intro">Com a peça na mão, a ficha abre à direita. Aperte o número do teste que quiser fazer.</p>
+    <div class="gu-duas">${foto("teste", "Uma Canon A-1 na mão com a ficha aberta: preço, testes e faixa de preço de usada.", [[25.5, 4.5], [27.5, 31], [27.5, 48], [27.5, 63], [27.5, 96]])}
+    <div>${legenda([
+      ["Relógio", `A loja abre às ${hora(0)} e fecha às ${hora(TARDE)}. Só os testes gastam tempo.`],
+      ["Preço e nota da etiqueta", "美品 excelente, 良品 bom, 並品 com marcas de uso, ジャンク junk, vendida sem garantia."],
+      ["Pista", "O que você viu ou ouviu no teste. O jogo não diz se é bom ou ruim."],
+      ["Testes que faltam", "O número é a tecla. À direita, os minutos que ele gasta."],
+      ["Usada hoje", "Quanto essa câmera costuma custar. Compare com o preço da loja."],
+    ])}</div></div>
+    <p class="gu-nota">Não dá tempo de testar tudo: são uns ${Math.floor(TARDE / 12)} testes por tarde. Comece pelas que custam bem menos do que costumam valer. Se preferir jogar sem relógio, ligue o modo livre na tela de entrada.</p>` },
+
+  { id: "pistas", nome: "O que cada teste mostra", corpo: () => `
+    <p class="gu-intro">Os testes mudam conforme a peça. Uma pista estranha costuma ser defeito, e defeito derruba o preço.</p>
+    <table class="gu-tab"><thead><tr><th scope="col">Teste</th><th scope="col">Preste atenção em</th><th scope="col">Tempo</th></tr></thead>
+    ${tabela("Câmera de filme", ["luz", "disparo", "abrir", "visor"])}${tabela("Câmera digital", ["foto", "menu"])}${tabela("Lente", ["luz", "aneis", "encaixar"])}</table>
+    <p class="gu-nota">O último teste só aparece em lente com foco automático. Couro ou borracha soltos aparecem sem gastar tempo, só de pegar a peça.</p>` },
+
+  { id: "comprar", nome: "Comprar", corpo: () => `
+    <p class="gu-intro">Primeiro a peça vai para a sacola. Ela só é sua depois de paga no balcão.</p>
+    <div class="gu-duas">${foto("balcao", "O balcão no fundo da loja, à direita, com uma vitrine de peças raras embaixo.", [[66, 63], [56, 84]])}
+    <div>${legenda([
+      ["Balcão", "Fica no fundo da loja, à direita. Chegue perto para pagar."],
+      ["Vitrine das raras", "Fica trancada. Clique na peça e o vendedor abre para você."],
+    ])}
+    ${teclas([[k("C"), "Pôr na sacola a peça que está na mão"], [k("Tab"), "Ver a sacola e o total"], [`${k("Tab")} e ${k("1")} a ${k("9")}`, "Tirar uma peça da sacola"], [k("B"), "Pagar, perto do balcão"]])}</div></div>` },
+
+  { id: "vender", nome: "Avaliar, consertar e vender", corpo: () => `
+    <p class="gu-intro">Perto do balcão, aperte ${k("V")} para ver tudo o que você já comprou.</p>
+    <div class="gu-duas">${foto("negocio", "A tela do balcão com as peças do jogador e os botões de avaliar, consertar e vender.", MARCAS_NEGOCIO)}
+    <div>${legenda([
+      ["Avaliar", "Grátis. Mostra os defeitos e o valor de verdade. É preciso avaliar antes de vender ou consertar."],
+      ["Consertar", "Paga na hora e a peça fica pronta na próxima visita, valendo mais. Alguns defeitos não têm conserto."],
+      ["Vender", `A loja paga ${pc(PAGA.funciona)} do valor se a peça funciona e ${pc(PAGA.defeito)} se o defeito é sério. A venda só abre na visita seguinte à compra.`],
+    ])}
+    <p class="gu-solto"><b>Trocar rende mais.</b> Com algo na sacola, você pode dar peças suas como parte do pagamento, e a loja paga ${pc(BONUS_TROCA)} do valor a mais por elas.</p></div></div>
+    <p class="gu-nota">A loja compra até ${POR_VISITA} peças por visita. Se você ficar sem dinheiro e sem o que vender, o dono adianta até ${iene(MINIMO)}.</p>` },
+
+  { id: "casa", nome: "Casa e coleção", corpo: () => `
+    <p class="gu-intro">O que você compra e não vende vai para a estante da sua casa.</p>
+    <div class="gu-duas">${foto("casa", "A estante de madeira em casa com as câmeras compradas.")}
+    <div>${teclas([[k("H"), "Ir para casa e voltar. Pague ou esvazie a sacola antes"], [k("N"), "Em casa: voltar à loja outro dia, com estoque novo"], [k("L"), "Abrir o álbum com todas as câmeras e lentes que existem no jogo"]])}
+    <p class="gu-solto"><b>Raridade.</b> Os losangos na ficha vão de ◆◇◇◇◇ (comum) a ◆◆◆◆◆ (lendária).</p>
+    <p class="gu-solto"><b>Conquistas.</b> Ficam no álbum. Cada uma diz o que falta fazer para ganhar.</p>
+    <p class="gu-solto"><b>Estante.</b> Cabem ${CABEM} peças diferentes. Clique em uma para rever a ficha.</p></div></div>` },
+
+  { id: "teclas", nome: "Todas as teclas", corpo: () => `
+    <div class="gu-colunas">
+    <section><h3>Andando</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [k("Shift"), "Andar mais rápido"], [`Clique ou ${k("E")}`, "Pegar a peça"], [k("Tab"), "Sacola"], [k("L"), "Álbum da coleção"], [k("H"), "Ir para casa"]])}</section>
+    <section><h3>Com a peça na mão</h3>${teclas([["Mouse", "Girar"], ["Roda do mouse", "Aproximar"], [`${k("1")} a ${k("4")}`, "Fazer um teste"], [k("C"), "Pôr na sacola"], [k("F"), "Abrir a ficha no site"], [`Clique ou ${k("E")}`, "Devolver"]])}</section>
+    <section><h3>No balcão</h3>${teclas([[k("B"), "Pagar a sacola"], [k("V"), "Avaliar, consertar, vender e trocar"]])}</section>
+    <section><h3>Em casa</h3>${teclas([[k("A", "D"), "Andar de lado"], [k("W", "S"), "Aproximar e afastar"], [k("H"), "Voltar para a loja"], [k("N"), "Voltar outro dia"]])}</section>
+    <section><h3>Sempre</h3>${teclas([[k("G"), "Abrir e fechar este guia"], [k("Esc"), "Pausar"]])}</section>
+    <section><h3>Imagem</h3>${teclas([[k("T"), "Trocar a textura dos modelos 3D"], [k("P"), "Medidor de desempenho"]])}</section>
+    </div>
+    <p class="gu-nota">Tem um modelo 3D em .glb? Arraste o arquivo para a janela e ele aparece em cima do balcão.</p>` },
+];
+
+// Monta o guia dentro de "caixa". aoFechar é chamado quando o jogador sai dele.
+export function montarGuia(caixa, aoFechar) {
+  let n = 0, focoAntes = null;
+  caixa.innerHTML = `<div class="gu-manual"><nav class="gu-indice" aria-label="Páginas do guia"><h2 id="gu-titulo">Como jogar</h2>
+    <ol>${PAGINAS.map((p, i) => `<li><button type="button" data-ir="${i}">${p.nome}</button></li>`).join("")}</ol></nav>
+    <div class="gu-pagina"><button type="button" class="gu-fechar" aria-label="Fechar o guia" title="Fechar (G ou Esc)">×</button>
+    <article tabindex="-1"></article>
+    <footer><button type="button" data-anda="-1"></button><span></span><button type="button" data-anda="1"></button></footer></div></div>`;
+  const artigo = caixa.querySelector("article"), [volta, segue] = caixa.querySelectorAll("[data-anda]"), conta = caixa.querySelector("footer span");
+  const aberto = () => caixa.classList.contains("ver");
+  function ir(i) {
+    n = Math.max(0, Math.min(PAGINAS.length - 1, i));
+    const p = PAGINAS[n];
+    artigo.innerHTML = `<h2>${p.nome}</h2>${p.corpo()}`; artigo.scrollTop = 0;
+    caixa.querySelectorAll("[data-ir]").forEach((b, j) => j === n ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+    volta.textContent = "Voltar"; volta.style.visibility = n ? "" : "hidden";
+    segue.textContent = n < PAGINAS.length - 1 ? `Próxima: ${PAGINAS[n + 1].nome}` : "Fechar o guia";
+    conta.textContent = `${n + 1} de ${PAGINAS.length}`;
+  }
+  // sem página pedida, volta para a última que o jogador leu
+  function abrir(id) {
+    const i = PAGINAS.findIndex(p => p.id === id);
+    focoAntes = document.activeElement;
+    ir(i < 0 ? n : i); caixa.classList.add("ver"); artigo.focus({ preventScroll: true });
+  }
+  function fechar() {
+    if (!aberto()) return;
+    caixa.classList.remove("ver"); aoFechar?.(); focoAntes?.focus?.({ preventScroll: true });
+  }
+  const andar = (d) => n + d >= PAGINAS.length ? fechar() : ir(n + d);
+  caixa.addEventListener("click", e => {
+    if (e.target === caixa || e.target.closest(".gu-fechar")) { fechar(); return; }
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.ir) ir(+b.dataset.ir); else andar(+b.dataset.anda);
+  });
+  // Com o guia aberto, as teclas são só dele. Tab dá a volta nos botões para o foco não ir para trás do guia.
+  function tecla(e) {
+    if (e.code === "Escape" || e.code === "KeyG") fechar();
+    else if (e.code === "ArrowRight" && n < PAGINAS.length - 1) ir(n + 1);
+    else if (e.code === "ArrowLeft") ir(n - 1);
+    else if (e.code === "Tab") {
+      const bs = [...caixa.querySelectorAll("button")].filter(b => b.style.visibility !== "hidden"), i = bs.indexOf(document.activeElement);
+      e.preventDefault(); bs[(i + (e.shiftKey ? (i < 0 ? 0 : -1) : 1) + bs.length) % bs.length].focus();
+    }
+  }
+  return { abrir, fechar, aberto, tecla };
+}

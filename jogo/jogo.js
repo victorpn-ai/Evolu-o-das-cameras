@@ -13,6 +13,7 @@ import { carregar, salvar, encerrarVisita, registro, iene as ieneFmt } from "./c
 import { desenharAlbum, conferirConquistas } from "./album.js";
 import { desenharBalcao, buscarNaOficina, socorro, vender, consertar, contaTroca, entregarNaTroca, impedimento, restam } from "./balcao.js";
 import { montarCasa, CABEM } from "./casa.js";
+import { montarGuia } from "./guia.js";
 import { NOTAS, defeitoDe, veredito, serve, lenteFixa } from "./achados.js";
 import { TARDE, hora, testesDe, testesFeitos, anotarTeste, pistasDe, aVista, daTempo, fechou } from "./inspecao.js";
 
@@ -1238,6 +1239,21 @@ balcao.addEventListener("click", e => {
   }
   atualizarBolso(); desenhaBalcao();
 });
+// ---------- guia "Como jogar" (guia.js): abre na página do que você está fazendo ----------
+const guia = montarGuia(document.getElementById("guia"), () => {
+  // na loja, volta para a tela de entrada (o navegador só trava o mouse de novo com um clique); em casa e no álbum, volta para onde estava
+  if (!arrasto && !casa && !albumAberto() && !balcaoAberto()) { entrada.style.display = "flex"; mira.style.display = "none"; }
+  miraForcada = true;
+});
+function abrirGuia(pagina) {
+  pagina ||= casa || albumAberto() ? "casa" : balcaoAberto() ? "vender" : segurando ? "testar" : pertoDoCaixa() ? (sacola.length ? "comprar" : "vender") : undefined;
+  for (const k in teclas) teclas[k] = false;
+  guia.abrir(pagina); // antes de soltar o mouse: o "unlock" confere se o guia está aberto
+  dica.classList.remove("ver");
+  if (controles.isLocked) controles.unlock();
+}
+document.getElementById("ler-guia").addEventListener("click", e => { e.stopPropagation(); abrirGuia("visita"); });
+document.getElementById("abrir-guia").addEventListener("click", e => { e.currentTarget.blur(); abrirGuia(); });
 // Nova visita: a loja sorteia outro estoque e a oficina entrega o que ficou pronto.
 function novaVisita() {
   if (sacola.length) { avisar("Pague ou devolva o que está na sacola antes de ir embora."); return; }
@@ -1286,6 +1302,7 @@ function girarNaMao(dx, dy) {
   m.quaternion.premultiply(_qa.setFromAxisAngle(EIXO_Y, dx * .008)).premultiply(_qa.setFromAxisAngle(EIXO_X, dy * .008));
 }
 addEventListener("wheel", e => {
+  if (guia.aberto()) return;
   if (casa) { casa.roda(e.deltaY); return; }
   if (!segurando) return;
   const t = segurando.p.userData.tamanho;
@@ -1336,6 +1353,8 @@ addEventListener("pointermove", (e) => {
 
 const teclas = {};
 addEventListener("keydown", e => {
+  if (guia.aberto()) { if (!e.repeat || e.code.startsWith("Arrow")) guia.tecla(e); else if (e.code === "Tab") e.preventDefault(); return; }
+  if (e.code === "KeyG" && !e.repeat && !e.ctrlKey && !e.metaKey) { abrirGuia(); return; }
   if (balcaoAberto()) { if (e.code === "KeyV" || e.code === "Escape") fecharBalcao(); return; }
   teclas[e.code] = true;
   if (e.repeat) return;
@@ -1413,4 +1432,4 @@ renderer.setAnimationLoop(frame);
 addEventListener("resize", () => { casa?.redimensionar(); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
 // Para testes: window.loja expõe a cena e as funções principais.
-window.loja = { abrirBalcao, fecharBalcao, novaVisita, troca, irParaCasa, voltarDaCasa, casa: () => casa, SAVE, sacola, porNaSacola, pagar, tirarDaSacola, THREE, cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, pegavelDeItem, testar, testesDe };
+window.loja = { guia, abrirGuia, abrirBalcao, fecharBalcao, novaVisita, troca, irParaCasa, voltarDaCasa, casa: () => casa, SAVE, sacola, porNaSacola, pagar, tirarDaSacola, THREE, cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, pegavelDeItem, testar, testesDe };
