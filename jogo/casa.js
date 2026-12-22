@@ -5,6 +5,7 @@
 // para as comuns, com uma etiqueta embaixo. Câmera com modelo 3D aparece com ele; as outras, com uma
 // miniatura da forma delas. Clique numa peça para ver a ficha.
 import * as THREE from "three";
+import { montarMesa } from "./bancada3d.js";
 
 const LARG = 2.6, PRATELEIRAS = [1.86, 1.5, 1.14, .78, .42], VAO = .21, POR_FILEIRA = Math.floor((LARG - .1) / VAO);
 export const CABEM = POR_FILEIRA * PRATELEIRAS.length;
@@ -60,7 +61,8 @@ export function miniatura(forma, antiga = false) {
 
 // pecas: [{ id, tipo, nome, rr, n, linha2, cor, forma, antiga, modelo }] (já agrupadas e ordenadas).
 // abrirModelo(modelo) → Promise<Object3D já no tamanho>.
-export function montarCasa({ pecas, env, abrirModelo }) {
+// ferramentas: ids das que estão na mesa de trabalho (oficina.js).
+export function montarCasa({ pecas, env, abrirModelo, ferramentas = [] }) {
   const cena = new THREE.Scene();
   cena.background = new THREE.Color(0x1c1814);
   cena.environment = env; cena.environmentIntensity = .5;
@@ -82,11 +84,16 @@ export function montarCasa({ pecas, env, abrirModelo }) {
   // luz: teto quente e fitas de LED em cada prateleira
   cena.add(new THREE.HemisphereLight(0xfff4e0, 0x3a2d22, .7));
   const sol = new THREE.DirectionalLight(0xfff0dc, 1.6); sol.position.set(1, 3, 3); sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024);
-  Object.assign(sol.shadow.camera, { left: -2, right: 2, top: 2.5, bottom: -.5, near: .5, far: 8 }); cena.add(sol);
+  Object.assign(sol.shadow.camera, { left: -2, right: 3, top: 2.5, bottom: -.5, near: .5, far: 8 }); cena.add(sol);
   for (const y of PRATELEIRAS) { const p = new THREE.PointLight(0xffe2b0, .5, 1.6, 2); p.position.set(0, y + .3, .12); cena.add(p); }
   // placa
   const placa = new THREE.Mesh(new THREE.PlaneGeometry(.9, .14), new THREE.MeshBasicMaterial({ map: canvasTex(512, 80, (g, w, h) => { g.fillStyle = "#1c1814"; g.fillRect(0, 0, w, h); g.fillStyle = "#e9b44c"; g.font = "600 40px system-ui"; g.textAlign = "center"; g.fillText("Minha coleção · 私のカメラ", w / 2, 54); }) }));
   placa.position.set(0, 2.32, -.29); cena.add(placa);
+
+  // mesa de trabalho, à direita da estante
+  let mesa = null;
+  function arrumarMesa(ids) { if (mesa) { cena.remove(mesa); mesa.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); } mesa = montarMesa(ids); cena.add(mesa); }
+  arrumarMesa(ferramentas);
 
   const alvos = [];
   pecas.slice(0, CABEM).forEach((p, i) => {
@@ -110,12 +117,17 @@ export function montarCasa({ pecas, env, abrirModelo }) {
     v2.set(px / innerWidth * 2 - 1, -(py / innerHeight) * 2 + 1); ray.setFromCamera(v2, camera);
     return ray.intersectObjects(alvos)[0]?.object.userData.peca || null;
   }
+  // "bancada" ou "online" se o ponto da tela está na mesa ou no notebook
+  function apontarMesa(px, py) {
+    v2.set(px / innerWidth * 2 - 1, -(py / innerHeight) * 2 + 1); ray.setFromCamera(v2, camera);
+    return ray.intersectObjects(mesa.userData.alvos)[0]?.object.userData.abre || null;
+  }
   // olhar: o mouse mexe um pouco a câmera; A/D anda de lado; a roda aproxima
   let alvoX = 0, zoom = 3, olharX = 0, olharY = 0;
   function andar(dt, teclas) {
     const l = (teclas.KeyD || teclas.ArrowRight ? 1 : 0) - (teclas.KeyA || teclas.ArrowLeft ? 1 : 0);
     const f = (teclas.KeyW || teclas.ArrowUp ? 1 : 0) - (teclas.KeyS || teclas.ArrowDown ? 1 : 0);
-    alvoX = Math.max(-1.1, Math.min(1.1, alvoX + l * dt * 1.2));
+    alvoX = Math.max(-1.1, Math.min(2.1, alvoX + l * dt * 1.2));
     zoom = Math.max(.6, Math.min(3.2, zoom - f * dt * 1.5));
     camera.position.x += (alvoX - camera.position.x) * Math.min(1, dt * 8);
     camera.position.z += (zoom - camera.position.z) * Math.min(1, dt * 8);
@@ -126,5 +138,5 @@ export function montarCasa({ pecas, env, abrirModelo }) {
   function mouse(px, py) { olharX = px / innerWidth * 2 - 1; olharY = -(py / innerHeight * 2 - 1); }
   function roda(dy) { zoom = Math.max(.6, Math.min(3.2, zoom + dy * .001)); }
   function redimensionar() { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
-  return { cena, camera, apontar, andar, mouse, roda, redimensionar, total: pecas.length };
+  return { cena, camera, apontar, apontarMesa, arrumarMesa, andar, mouse, roda, redimensionar, total: pecas.length };
 }

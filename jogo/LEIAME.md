@@ -110,11 +110,25 @@ Peça vendida sai da estante e aparece no álbum como "já foi sua".
 Numa simulação de 400 visitas, quem olha 20 peças de junk e revende as 3 melhores lucra uns ¥39 mil por visita (mediana).
 Comprar junk às cegas para revender dá prejuízo médio de uns ¥1,200 por peça.
 
+## Bancada em casa e venda online
+Em casa, **B** (ou clique na mesa) abre a bancada e **V** (ou clique no notebook) abre a venda online. As regras ficam em `oficina.js`,
+a tela em `bancada.js` e a mesa 3D em `bancada3d.js`.
+- **Testar em casa:** mostra os defeitos que as suas ferramentas alcançam. Se não sobrar nada escondido, vale como a avaliação do vendedor.
+- **Consertar:** 3 passos de mira. Com 2 acertos a peça fica pronta na hora; com nenhum, perde 10% do valor (`ESTRAGO`). O material custa 35% do preço
+  da oficina da loja (`MATERIAL`). Cabem 3 consertos por visita (`POR_NOITE`). A experiência alarga a faixa certa.
+- **Ferramentas** (`FERRAMENTAS`): o kit básico vem de graça. As outras vão de ¥5,000 a ¥120,000; o microscópio e a bancada de mestre
+  liberam as peças acima de ¥50,000 e de ¥200,000. Cada compra aparece na mesa.
+- **Vender online:** três preços, cada um com a sua chance por visita (`PRECOS`). O site fica com 10% e o envio custa ¥800. Defeito sério que você
+  não conhecia volta como devolução e tira 2 pontos de reputação. A reputação aumenta quantos anúncios cabem (de 2 a 5).
+
+Numa simulação de 40 partidas (4 peças de junk boas por visita), quem conserta e vende online junta as ferramentas aos poucos,
+e a última chega por volta da 16ª visita.
+
 ## Álbum da coleção e conquistas
 **L** abre o álbum (`album.js`): todas as câmeras e lentes do site por seção da loja, das mais raras para as comuns,
 com o progresso por nível de raridade. Peça comprada aparece acesa (com a nota e quanto você pagou), peça que você já
 pegou na mão aparece meio apagada ("vista na loja") e o resto bem apagado. Filtros: tudo, só as minhas, faltam.
-As 18 conquistas (primeira compra, garimpeiro, olho clínico, kit completo, lenda...) são conferidas a cada compra,
+As 21 conquistas (primeira compra, garimpeiro, olho clínico, kit completo, lenda...) são conferidas a cada compra,
 teste, avaliação e peça vista, e ficam no mesmo save (`vistas`, `inspecoes`, `conquistas`).
 
 ## Casa: a estante da coleção

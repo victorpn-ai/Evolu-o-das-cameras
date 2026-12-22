@@ -59,6 +59,13 @@ const olhar = (p, de, para) => p.evaluate(([de, para]) => {
       await p.setViewportSize({ width: 620, height: 560 });
       await p.waitForTimeout(300);
       await foto("negocio", 30, 24);
+      await p.evaluate(() => { // um conserto pela metade, com o ponteiro dentro da faixa
+        loja.fecharBalcao(); loja.irParaCasa(); loja.abrirBancada("bancada"); document.querySelector("#bancada [data-id=vedacao]").click();
+        const j = loja.bancada.trabalhando(); j.passos.children[0].className = "certo"; j.passos.children[1].className = "agora";
+        j.alvo.style.left = "42%"; j.ponteiro.style.left = "50%";
+      });
+      await p.waitForTimeout(300);
+      await foto("bancada", 30, 24);
     }),
   ]);
   await b.close();
