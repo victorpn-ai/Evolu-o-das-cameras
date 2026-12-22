@@ -10,7 +10,7 @@ async function comLoja(b, fazer) {
   await p.addInitScript(() => { window.requestAnimationFrame = f => { window.__quadro = f; return 1; }; }); // desenha só quando pedimos
   await p.goto("http://localhost:8123/jogo/?semente=123");
   await p.waitForFunction(() => window.loja, null, { polling: 300, timeout: 60000 });
-  await p.addStyleTag({ content: "#entrada,#voltar,#mira,#dica,#aviso,#abrir-guia{display:none!important}" });
+  await p.addStyleTag({ content: "#entrada,#voltar,#mira,#dica,#aviso,#abrir-guia,#musica{display:none!important}" });
   await p.waitForFunction(() => loja.pegaveis.filter(x => x.userData.ficha).length >= 9, null, { polling: 500, timeout: 40000 });
   await fazer(p, async (nome, x, y) => {
     const png = await p.screenshot({ clip: { x, y, ...FOTO } });

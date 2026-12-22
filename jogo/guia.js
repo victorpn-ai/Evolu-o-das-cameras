@@ -101,7 +101,7 @@ export const PAGINAS = [
     <section><h3>Com a peça na mão</h3>${teclas([["Mouse", "Girar"], ["Roda do mouse", "Aproximar"], [`${k("1")} a ${k("4")}`, "Fazer um teste"], [k("C"), "Pôr na sacola"], [k("F"), "Abrir a ficha no site"], [`Clique ou ${k("E")}`, "Devolver"]])}</section>
     <section><h3>No balcão</h3>${teclas([[k("B"), "Pagar a sacola"], [k("V"), "Avaliar, consertar, vender e trocar"]])}</section>
     <section><h3>Em casa</h3>${teclas([[k("A", "D"), "Andar de lado"], [k("W", "S"), "Aproximar e afastar"], [k("H"), "Voltar para a loja"], [k("N"), "Voltar outro dia"]])}</section>
-    <section><h3>Sempre</h3>${teclas([[k("G"), "Abrir e fechar este guia"], [k("Esc"), "Pausar"]])}</section>
+    <section><h3>Sempre</h3>${teclas([[k("G"), "Abrir e fechar este guia"], [k("M"), "Ligar e desligar a música"], [k("Esc"), "Pausar"]])}</section>
     <section><h3>Imagem</h3>${teclas([[k("T"), "Trocar a textura dos modelos 3D"], [k("P"), "Medidor de desempenho"]])}</section>
     </div>
     <p class="gu-nota">Tem um modelo 3D em .glb? Arraste o arquivo para a janela e ele aparece em cima do balcão.</p>` },

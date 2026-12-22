@@ -14,6 +14,7 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 - `carteira.js`: dinheiro, compras e o save no navegador.
 - `balcao.js`: vender, trocar e consertar (regras, preços e a tela do balcão).
 - `guia.js` e `guia.css`: o guia "Como jogar" (tecla G ou botão da entrada), em 8 páginas. Os números das regras vêm de `carteira.js`, `inspecao.js` e `balcao.js`; as fotos de `guia/` saem do jogo com `node ferramentas/fotos-do-guia.js`. Tecla ou regra nova: atualize a página dela.
+- `musica.js` e `musica.css`: a trilha de fundo, a tecla M e o volume (guardados no navegador). A música (`musica/kamera-mori.mp3`) é original: a partitura e a gravação saem de `python3 ferramentas/musica.py`, com os instrumentos FluidR3 GM (de Frank Wen, licença MIT).
 - `modelos.js`: lista dos modelos 3D (.glb), ligados à câmera do site pelo id da ficha.
 - `modelos/`: onde ficam os arquivos .glb.
 - `vendor/`: Three.js r187 (licença MIT em `vendor/LICENSE-three.txt`).

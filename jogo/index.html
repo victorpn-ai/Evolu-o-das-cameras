@@ -102,6 +102,7 @@
   #voltar:hover { color: #f3ece0; }
 </style>
 <link rel="stylesheet" href="./guia.css">
+<link rel="stylesheet" href="./musica.css">
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.min.js" } }
 </script>
@@ -121,6 +122,7 @@
 <aside id="ficha"><h2></h2><div class="raridade" hidden></div><div class="preco"></div><div class="tenho"></div><div class="estado"></div><div class="inspecao"></div><dl></dl><p></p><div class="compat"></div><a href="../" target="_blank" rel="noopener">Ver no site →</a><div class="atalho">Aperte <kbd>F</kbd> para abrir no site, ou <kbd>Esc</kbd> e clique no link.</div></aside>
 <div id="aviso"></div>
 <button id="abrir-guia" type="button"><kbd>G</kbd> Como jogar</button>
+<div id="musica"></div>
 <div id="bolso"></div>
 <aside id="sacola"></aside>
 <div id="casa"><b>Casa</b> · <span class="casa-n"></span><br><span class="fraco">Clique numa peça para ver a ficha · <kbd>A</kbd> <kbd>D</kbd> anda de lado · <kbd>W</kbd> <kbd>S</kbd> ou a roda aproxima · <kbd>L</kbd> álbum · <kbd>H</kbd> volta para a loja · <kbd>N</kbd> volta outro dia (estoque novo)</span></div>
@@ -129,5 +131,6 @@
 <section id="guia" role="dialog" aria-modal="true" aria-labelledby="gu-titulo"></section>
 <a id="voltar" href="../">← voltar ao site</a>
 <script type="module" src="./jogo.js"></script>
+<script type="module" src="./musica.js"></script>
 </body>
 </html>
