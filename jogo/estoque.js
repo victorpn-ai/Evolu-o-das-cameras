@@ -51,6 +51,9 @@ export function faixaUsd(c) {
 }
 // Faixa de preço em dólar de uma lente (campo preco.usd = [min, max]).
 export const faixaLente = (l) => Array.isArray(l.preco?.usd) ? l.preco.usd : null;
+// A mesma faixa em iene (câmera ou lente), para a ficha: é com ela que o jogador compara a etiqueta.
+export const DOLAR = 150;
+export const faixaIene = (x) => (x.encaixe ? faixaLente(x) : faixaUsd(x))?.map(v => Math.round(v * DOLAR / 100) * 100) || null;
 // Peso no sorteio pela idade: quanto mais antiga, mais chance de estar na loja.
 export function pesoIdade(ano) {
   if (!ano) return 1;
@@ -133,10 +136,11 @@ export function criarEstoque(cameras, semente = Math.random() * 2 ** 32 | 0, len
     usadas.add(c.id);
     const lente = !!regra.lentes;
     const f = lente ? faixaLente(c) : faixaUsd(c);
-    const base = f ? (f[0] + f[1]) / 2 * 150 : 9800; // valor de mercado em iene
+    const base = f ? (f[0] + f[1]) / 2 * DOLAR : 9800; // valor de mercado em iene
+    const digital = !lente && !(/^Filme/.test(c.s || "") || /Instantâneo|Polaroid|Instax/.test(c.s || ""));
     const estado = lente
       ? sortearEstado({ tipo: "lente", junk: regra.junk, raras: regra.raras, af: c.foco && c.foco !== "manual" }, aleat)
-      : sortearEstado({ tipo: /^Filme/.test(c.s || "") || /Instantâneo|Polaroid|Instax/.test(c.s || "") ? "filme" : "digital", junk: regra.junk, raras: regra.raras, slr: secao(c) === "slr", lenteFixa: lenteFixa(c) }, aleat);
+      : sortearEstado({ tipo: digital ? "digital" : "filme", junk: regra.junk, raras: regra.raras, slr: secao(c) === "slr", lenteFixa: lenteFixa(c) }, aleat);
     let preco;
     // o preço varia: a loja erra para mais ou para menos (entre -15% e +20%)
     if (regra.engano) preco = iene(PRECO_ENGANO[aleat() * PRECO_ENGANO.length | 0]);
@@ -145,7 +149,7 @@ export function criarEstoque(cameras, semente = Math.random() * 2 ** 32 | 0, len
     const valor = valorReal(base, estado);
     const peca = { n: numero++, preco, precoNum: +preco.replace(/\D/g, ""), valor, estado, junk: !!regra.junk, vitrine: !!regra.raras };
     if (lente) return { ...peca, lente: c, tam: tamanhoLente(c) };
-    return { ...peca, camera: c, forma: forma(c) };
+    return { ...peca, camera: c, digital, forma: forma(c) };
   }
   // Escolhe uma câmera específica (por exemplo, uma que já tem modelo 3D) e marca como usada.
   function reservar(id, lugar = "misto") {

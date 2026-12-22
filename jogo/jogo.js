@@ -8,12 +8,13 @@ import { GLTFLoader } from "./vendor/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "./vendor/addons/libs/meshopt_decoder.module.js";
 import { RoomEnvironment } from "./vendor/addons/environments/RoomEnvironment.js";
 import { MODELOS } from "./modelos.js";
-import { criarEstoque, gerador, forma as formaDe } from "./estoque.js";
+import { criarEstoque, gerador, faixaIene, forma as formaDe } from "./estoque.js";
 import { carregar, salvar, encerrarVisita, registro, iene as ieneFmt } from "./carteira.js";
 import { desenharAlbum, conferirConquistas } from "./album.js";
 import { desenharBalcao, buscarNaOficina, socorro, vender, consertar, contaTroca, entregarNaTroca, impedimento, restam } from "./balcao.js";
 import { montarCasa, CABEM } from "./casa.js";
 import { NOTAS, defeitoDe, veredito, serve, lenteFixa } from "./achados.js";
+import { TARDE, hora, testesDe, testesFeitos, anotarTeste, pistasDe, aVista, daTempo, fechou } from "./inspecao.js";
 
 const LARG = 4.8, FUNDO = 7, ALT = 2.3, XE = -LARG / 2, XD = LARG / 2;
 const OLHO = 1.6, RAIO = 0.2;
@@ -890,7 +891,9 @@ function linha(rotulo, valor) {
   q("dl").append(dt, dd);
 }
 function el(tag, txt, classe) { const e = document.createElement(tag); if (txt) e.textContent = txt; if (classe) e.className = classe; return e; }
-const ieneTxt = (v) => "¥" + Math.round(v).toLocaleString("en-US");
+// a faixa de preço do site em iene, para comparar com a etiqueta
+const emIene = (x) => { const f = faixaIene(x); return f ? ` (${ieneFmt(f[0])}${f[1] > f[0] ? ` a ${ieneFmt(f[1])}` : ""})` : ""; };
+const AVISO_FECHOU = "店員「閉店です」 A loja está fechando. Pague o que quiser levar e volte outro dia (H vai para casa).";
 const num = (v) => String(v).replace(".", ",");
 // Última câmera que você pegou: as lentes dizem se servem nela.
 let ultimaCamera = null;
@@ -919,25 +922,29 @@ function mostrarFicha(u) {
     const ab = l.ab_max === l.ab_max_tele || !l.ab_max_tele ? `f/${num(l.ab_max)}` : `f/${num(l.ab_max)}–${num(l.ab_max_tele)}`;
     linha("Encaixe", l.encaixe); linha("Focal", foc); linha("Abertura", ab); linha("Ano", l.ano && String(l.ano));
     linha("Cobertura", l.cobertura); linha("Foco", l.foco); linha("Peso", l.peso_g && `${l.peso_g} g`);
-    linha("Usada hoje (estimativa)", l.preco?.usd && `US$ ${l.preco.usd[0]}–${l.preco.usd[1]}`);
+    linha("Usada hoje (estimativa)", l.preco?.usd && `US$ ${l.preco.usd[0]}–${l.preco.usd[1]}${emIene(l)}`);
     q("p").textContent = l.resumo || "";
   } else {
     linha("Ano", c.y && String(c.y)); linha("Tipo", c.t); linha("Montagem / lente", c.m); linha("Filme / sensor", c.s);
-    linha("Velocidade", c.f); linha("Outros nomes", c.o); linha("Usada hoje (estimativa)", c.usd && `US$ ${c.usd}`);
+    linha("Velocidade", c.f); linha("Outros nomes", c.o); linha("Usada hoje (estimativa)", /\d/.test(c.usd || "") ? `US$ ${c.usd}${emIene(c)}` : emIene(c) && `Atual, sem preço de usada no site${emIene(c)}`);
     q("p").textContent = c.d || (u.ficha ? "Ficha ainda carregando…" : "Sem ficha no site para este modelo.");
   }
-  // inspeção
+  // testes: o que já se vê, as pistas encontradas e o que ainda dá para testar. Sem nome de defeito, valor ou veredito.
   const box = q(".inspecao"); box.replaceChildren();
   if (e) {
-    if (!e.inspecionado) box.append(el("div", segurando?.p.userData === u ? "Aperte I para inspecionar: os defeitos só aparecem de perto." : "Ainda não inspecionada.", "fraco"));
-    else {
-      box.append(el("h3", "Inspeção"));
-      if (!e.defeitos.length) box.append(el("div", l ? "Vidro limpo, diafragma seco, foco macio. Nada de errado." : "Tudo funciona: obturador, fotômetro e visor em ordem.", "ok"));
-      for (const d of e.defeitos) { const li = el("div", "", "defeito"); li.append(el("b", d.txt + ". "), d.achado); box.append(li); }
-      const v = veredito(est.precoNum, est.valor);
-      box.append(el("div", `Valor de verdade: ${ieneTxt(est.valor)}`, "valor"));
-      box.append(el("div", (est.surpresa && v.k === "achado" ? "Raridade perdida no junk! " : "") + v.txt, "veredito " + v.k));
-    }
+    const feitos = testesFeitos(SAVE, est), naMao = segurando?.p.userData === u;
+    const pista = (rotulo, txt) => { const d = el("div", "", "pista"); d.append(el("b", rotulo), txt); box.append(d); };
+    const vista = aVista(e), testes = testesDe(est);
+    if (naMao || vista.length || feitos.length) box.append(el("h3", "Testes"));
+    for (const t of vista) pista("À vista", t);
+    for (const t of testes) if (feitos.includes(t.id)) for (const x of pistasDe(est, t)) pista(t.nome, x);
+    if (naMao) testes.forEach((t, i) => {
+      if (feitos.includes(t.id)) return;
+      const b = el("button", "", "teste"); b.append(el("kbd", String(i + 1)), " " + t.nome, el("i", SAVE.livre ? "" : `${t.min} min`));
+      b.disabled = !!inspecao || !daTempo(SAVE, t); b.addEventListener("click", () => testar(t)); box.append(b);
+    });
+    else if (!feitos.length) box.append(el("div", "Você ainda não testou esta peça.", "fraco"));
+    if (naMao && fechou(SAVE)) box.append(el("div", "A loja está fechando: não dá mais tempo de testar.", "fraco"));
   }
   // compatibilidade de montagem
   const cp = q(".compat"); cp.replaceChildren();
@@ -982,31 +989,39 @@ function marcaVidro(tipo) {
   });
   return (texDefeito[tipo] = new THREE.MeshStandardMaterial({ map: t, roughness: .2, metalness: .3, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: .35 }));
 }
-let inspecao = null; // { t0, p }
-function inspecionar() {
-  const p = segurando?.p, e = p?.userData.est?.estado; if (!e || inspecao) return;
-  if (e.inspecionado) { avisar("Você já inspecionou esta peça."); return; }
-  inspecao = { t0: performance.now(), p };
-  luzMao.intensity = 4;
-  p.userData.miolo.quaternion.copy(p.userData.giroBase); // a frente (o vidro) virada para você, contra a luz
-  if (p.userData.emPe) p.userData.miolo.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(EIXO_X, Math.PI / 2));
-  dica.textContent = "Inspecionando…";
+// Fungo, névoa e risco ficam desenhados no vidro depois do teste contra a luz.
+function marcarVidro(p) {
+  const vis = p.userData.est?.estado?.defeitos.find(d => d.vis);
+  if (vis) p.traverse(o => { if (o.userData.vidro) o.material = marcaVidro(vis.vis); });
+}
+let inspecao = null; // { t0, p, teste, q0 }: o teste em andamento
+// Faz um teste (inspecao.js) na peça que está na mão. O tempo só é cobrado quando o teste termina.
+function testar(teste) {
+  const p = segurando?.p, est = p?.userData.est; if (!est?.estado || !teste || inspecao) return;
+  if (testesFeitos(SAVE, est).includes(teste.id)) { avisar("Você já fez esse teste nesta peça. A pista está na ficha."); return; }
+  if (!daTempo(SAVE, teste)) { avisar(fechou(SAVE) ? AVISO_FECHOU : `Não dá tempo: esse teste leva ${teste.min} min e a loja fecha às ${hora(TARDE)}.`, 4500); return; }
+  const miolo = p.userData.miolo, q0 = p.userData.giroBase.clone();
+  if (p.userData.emPe) q0.premultiply(new THREE.Quaternion().setFromAxisAngle(EIXO_X, Math.PI / 2)); // lente em pé: o vidro vira para você
+  if (teste.costas) q0.premultiply(new THREE.Quaternion().setFromAxisAngle(EIXO_Y, Math.PI));
+  miolo.quaternion.copy(q0);
+  inspecao = { t0: performance.now(), p, teste, q0 };
+  if (teste.id === "luz") luzMao.intensity = 4;
+  dica.textContent = teste.nome + "…"; mostrarFicha(p.userData);
 }
 function andarInspecao(agora) {
   if (!inspecao) return;
-  const { p, t0 } = inspecao, k = (agora - t0) / 1400;
+  const { p, t0, teste, q0 } = inspecao, k = (agora - t0) / 1400, miolo = p.userData.miolo;
   if (segurando?.p !== p) { inspecao = null; return; }
-  p.userData.miolo.rotation.z = Math.sin(k * 9) * .05;
+  miolo.quaternion.copy(q0).premultiply(_qa.setFromAxisAngle(EIXO_Z, k < 1 ? Math.sin(k * 9) * (teste.id === "aneis" ? .5 : .05) : 0));
   if (k < 1) return;
-  inspecao = null; luzMao.intensity = 1.6; p.userData.miolo.rotation.z = 0;
-  const u = p.userData, e = u.est.estado; e.inspecionado = true;
-  SAVE.inspecoes = (SAVE.inspecoes || 0) + 1; conquistas();
-  const vis = e.defeitos.find(d => d.vis);
-  if (vis) p.traverse(o => { if (o.userData.vidro) o.material = marcaVidro(vis.vis); });
-  const v = veredito(u.est.precoNum, u.est.valor);
-  avisar(e.defeitos.length ? `Encontrou: ${e.defeitos.map(d => d.txt.toLowerCase()).join(", ")}.` : "Nenhum defeito.", 4000);
-  if (v.k === "achado") setTimeout(() => avisar("Achado! Vale " + ieneTxt(u.est.valor) + " e custa " + u.preco + ".", 4500), 1800);
-  mostrarFicha(u);
+  inspecao = null; luzMao.intensity = 1.6;
+  const u = p.userData;
+  if (!testesFeitos(SAVE, u.est).length) SAVE.inspecoes = (SAVE.inspecoes || 0) + 1;
+  anotarTeste(SAVE, u.est, teste);
+  if (teste.id === "luz") marcarVidro(p);
+  conquistas(); // também salva
+  if (fechou(SAVE)) avisar(AVISO_FECHOU, 6000);
+  atualizarBolso(); mostrarFicha(u);
 }
 
 // ---------- pegar e girar ----------
@@ -1034,8 +1049,8 @@ function atualizarMira() {
     }
   }
   mira.classList.toggle("alvo", !!mirando);
-  if (inspecao) dica.textContent = "Inspecionando…";
-  else if (segurando) dica.textContent = "Arraste para girar · I inspeciona · C põe na sacola · roda aproxima · F abre no site · clique ou E devolve";
+  if (inspecao) dica.textContent = inspecao.teste.nome + "…";
+  else if (segurando) dica.textContent = "Arraste para girar · números testam · C põe na sacola · roda aproxima · F abre no site · clique ou E devolve";
   else if (mirando) dica.textContent = (estDoAlvo(mirando)?.vitrine && !estDoAlvo(mirando).liberada ? `Clique ou E para pedir ao vendedor · ${mirando.userData.nome || "câmera"}` : `Clique ou E para pegar · ${mirando.userData.nome || "câmera"}`) + (noBalcao() ? " · V negocia" : "");
   else if (sacola.length && pertoDoCaixa()) dica.textContent = `B paga ${ieneFmt(totalSacola())} no caixa · V dá peças na troca · Tab mostra a sacola`;
   else if (noBalcao()) dica.textContent = "V vende, troca ou conserta as suas peças";
@@ -1052,6 +1067,7 @@ function pegar(p) {
   trazerCompleto(p); atualizarSombras();
   if (u.ficha && FICHAS[u.ficha]) ultimaCamera = FICHAS[u.ficha];
   marcarVista(u.lente || u.ficha);
+  if (u.est && testesFeitos(SAVE, u.est).includes("luz")) marcarVidro(p); // já testada antes de recarregar a página
   mostrarFicha(u);
 }
 function devolver() {
@@ -1090,7 +1106,7 @@ const pertoDoCaixa = () => camera.position.x > .6 && camera.position.z < -4.3;
 const noBalcao = () => SAVE.compras.length > 0 && pertoDoCaixa();
 function atualizarBolso() {
   const t = totalSacola(), falta = t > SAVE.dinheiro;
-  bolso.replaceChildren(el("span", "Carteira "), el("b", ieneFmt(SAVE.dinheiro)));
+  bolso.replaceChildren(el("span", SAVE.livre ? "Modo livre · " : `${hora(SAVE.minutos)} `, fechou(SAVE) ? "falta" : ""), el("span", SAVE.livre ? "" : fechou(SAVE) ? "fechando · " : `(fecha às ${hora(TARDE)}) · `, "fraco"), el("span", "Carteira "), el("b", ieneFmt(SAVE.dinheiro)));
   if (sacola.length) bolso.append(el("span", ` · Sacola ${sacola.length} `), el("b", ieneFmt(t), falta ? "falta" : ""));
   bolso.append(el("span", ` · ${SAVE.compras.length} na coleção`, "fraco"));
   if (!painelSacola.classList.contains("ver")) return;
@@ -1132,7 +1148,7 @@ function pagar(troca = []) {
   const t = totalSacola();
   const conta = contaTroca(troca, t);
   if (conta.pagar > SAVE.dinheiro) { avisar(`Faltam ${ieneFmt(conta.pagar - SAVE.dinheiro)}. Aperte Tab e devolva alguma peça.`, 4500); return; }
-  for (const x of sacola) { SAVE.compras.push({ ...registro(x.est, SAVE.visitas), nome: x.nome }); SAVE.levadas.push(x.est.n); cena.remove(x.p); }
+  for (const x of sacola) { SAVE.compras.push({ ...registro(x.est, SAVE.visitas, testesFeitos(SAVE, x.est)), nome: x.nome }); SAVE.levadas.push(x.est.n); cena.remove(x.p); }
   if (troca.length) entregarNaTroca(SAVE, troca, t);
   SAVE.dinheiro += conta.troco - conta.pagar; SAVE.gasto += t;
   const n = sacola.length; sacola.length = 0;
@@ -1200,9 +1216,10 @@ balcao.addEventListener("click", e => {
   const c = SAVE.compras[+b.dataset.i], acao = b.dataset.acao, antesDe = confirmarVenda;
   confirmarVenda = null;
   if (acao === "avaliar") {
-    conquistas(); // antes de revelar: comprar no escuro uma peça com defeito vale conquista
+    // a hora da verdade: só aqui o jogo diz o nome dos defeitos, o valor e se foi bom negócio
     c.inspecionado = true;
-    avisar(c.defeitos?.length ? `O vendedor achou: ${c.defeitos.map(id => defeitoDe(c.tipo, id)?.txt.toLowerCase() || id).join(", ")}.` : "O vendedor não achou nenhum defeito.", 4000);
+    avisar((c.defeitos?.length ? `O vendedor achou: ${c.defeitos.map(id => defeitoDe(c.tipo, id)?.txt.toLowerCase() || id).join(", ")}.` : "O vendedor não achou nenhum defeito.") + ` Vale ${ieneFmt(c.valor)}, e você pagou ${ieneFmt(c.pago)}. ${veredito(c.pago, c.valor).txt}`, 7000);
+    setTimeout(conquistas, 7200);
   } else if (acao === "vender") {
     if (antesDe !== c) confirmarVenda = c;
     else { conquistas(); const v = vender(SAVE, c); if (v) avisar(`Vendida: ${c.nome} por ${ieneFmt(v)}.`, 4000); }
@@ -1263,7 +1280,7 @@ const chegada = [
   AJUDA && `Você estava sem dinheiro: o dono te adiantou ${ieneFmt(AJUDA)}.`,
 ].filter(Boolean).join(" ");
 if (chegada) setTimeout(() => avisar(chegada, 6000), 1500);
-const _qa = new THREE.Quaternion(), EIXO_Y = new THREE.Vector3(0, 1, 0), EIXO_X = new THREE.Vector3(1, 0, 0);
+const _qa = new THREE.Quaternion(), EIXO_Y = new THREE.Vector3(0, 1, 0), EIXO_X = new THREE.Vector3(1, 0, 0), EIXO_Z = new THREE.Vector3(0, 0, 1);
 function girarNaMao(dx, dy) {
   const m = segurando.p.userData.miolo;
   m.quaternion.premultiply(_qa.setFromAxisAngle(EIXO_Y, dx * .008)).premultiply(_qa.setFromAxisAngle(EIXO_X, dy * .008));
@@ -1287,6 +1304,11 @@ function modoArrasto() {
   avisar("Segure o botão do mouse e arraste para olhar. WASD para andar. Clique numa câmera para pegar.", 6000);
 }
 document.getElementById("outro-dia").addEventListener("click", e => { e.stopPropagation(); novaVisita(); });
+// Modo livre: sem relógio, para passear e testar à vontade. Vale na hora e fica no save.
+const botaoLivre = document.getElementById("modo-livre");
+const rotuloLivre = () => { botaoLivre.textContent = SAVE.livre ? "Modo livre: ligado (sem relógio)" : "Modo livre: desligado"; };
+botaoLivre.addEventListener("click", e => { e.stopPropagation(); SAVE.livre = !SAVE.livre; salvar(SAVE); rotuloLivre(); atualizarBolso(); });
+rotuloLivre();
 entrada.addEventListener("click", () => {
   try { const p = document.body.requestPointerLock?.(); p?.catch?.(modoArrasto); if (!document.body.requestPointerLock) modoArrasto(); }
   catch { modoArrasto(); }
@@ -1321,7 +1343,8 @@ addEventListener("keydown", e => {
   if (casa) { if (e.code === "KeyN") novaVisita(); if (e.code === "Escape") painel.classList.remove("ver"); if (e.code === "KeyP") alternarMedidor(); return; }
   if (e.code === "KeyE" && (controles.isLocked || arrasto)) acao();
   if (e.code === "KeyF" && segurando) abrirNoSite();
-  if (e.code === "KeyI" && segurando) inspecionar();
+  if (e.code === "KeyI" && segurando) avisar("Escolha um teste na ficha e aperte o número dele.");
+  if (/^Digit[1-9]$/.test(e.code) && segurando) { const est = segurando.p.userData.est; if (est?.estado) testar(testesDe(est)[+e.code.slice(5) - 1]); return; }
   if (e.code === "KeyC" && segurando) porNaSacola();
   if (e.code === "KeyB") pagar();
   if (e.code === "KeyV") abrirBalcao();
@@ -1390,4 +1413,4 @@ renderer.setAnimationLoop(frame);
 addEventListener("resize", () => { casa?.redimensionar(); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
 // Para testes: window.loja expõe a cena e as funções principais.
-window.loja = { abrirBalcao, fecharBalcao, novaVisita, troca, irParaCasa, voltarDaCasa, casa: () => casa, SAVE, sacola, porNaSacola, pagar, tirarDaSacola, THREE, cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, pegavelDeItem, inspecionar };
+window.loja = { abrirBalcao, fecharBalcao, novaVisita, troca, irParaCasa, voltarDaCasa, casa: () => casa, SAVE, sacola, porNaSacola, pagar, tirarDaSacola, THREE, cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, pegavelDeItem, testar, testesDe };

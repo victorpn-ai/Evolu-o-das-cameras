@@ -40,7 +40,7 @@ function semDefeito(c, id) {
 export function impedimento(c, s) {
   if (c.conserto) return "Na oficina: fica pronta na próxima visita.";
   if (c.visita === s.visitas) return "Comprada hoje: a loja só compra de volta a partir da próxima visita.";
-  if (!c.inspecionado) return "Ainda não inspecionada: peça a avaliação para saber quanto vale.";
+  if (!c.inspecionado) return "Ainda não avaliada: peça a avaliação para saber o que você comprou e quanto vale.";
   return null;
 }
 export const restam = (s) => Math.max(0, POR_VISITA - (s.negociadas || 0));
@@ -123,7 +123,7 @@ export function desenharBalcao(raiz, s, x) {
     const imp = impedimento(c, s);
     if (c.inspecionado) for (const id of c.defeitos || []) {
       const d = defeitoDe(c.tipo, id), custo = custoConserto(c, id), l = el("div", "", "bl-defeito");
-      l.append(el("span", d?.txt || id));
+      const nome = el("span", d?.txt || id); if (d) nome.append(el("div", d.pista, "bl-fraco")); l.append(nome); // liga a pista ao nome do defeito
       if (c.conserto?.defeitos.includes(id)) l.append(el("i", "na oficina"));
       else if (custo === null) l.append(el("i", "sem conserto"));
       else { const b = botao(`Consertar ${iene(custo)}`, "consertar", { i, id }); b.disabled = custo > s.dinheiro || x.troca.has(c); b.title = `Depois do conserto vale ${iene(semDefeito(c, id).valor)}`; l.append(el("i", `passa a valer ${iene(semDefeito(c, id).valor)}`), b); }

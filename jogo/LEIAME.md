@@ -10,6 +10,7 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 - `jogo.js`: a loja (armários de vidro, ilha no meio, caixotes de junk, balcão, bandeirinhas, papéis, luzes) e o andar em primeira pessoa. Se o navegador não deixar travar o mouse, olha-se arrastando.
 - `estoque.js`: o sorteio do estoque. Lê as câmeras (`dados/cameras.json`) e as lentes do site (`dados/lentes/*.json`), separa por seção e entrega uma peça para cada lugar da loja, com mais chance para as antigas.
 - `achados.js`: nota da etiqueta, defeitos escondidos, valor de verdade e compatibilidade de montagem entre lente e câmera.
+- `inspecao.js`: os testes que o jogador escolhe, as pistas e o relógio da loja (duração da tarde e minutos de cada teste).
 - `carteira.js`: dinheiro, compras e o save no navegador.
 - `balcao.js`: vender, trocar e consertar (regras, preços e a tela do balcão).
 - `modelos.js`: lista dos modelos 3D (.glb), ligados à câmera do site pelo id da ficha.
@@ -31,10 +32,10 @@ A cada visita a loja sorteia, entre as câmeras do site, o que vai em cada lugar
 | Caixotes de junk | câmeras e lentes baratas (até US$ 150), por 20% a 50% do valor de mercado, no estado (`PRECO_JUNK`). 5% de chance de cair uma raridade por ¥500 a ¥3,000 |
 | Vitrine do balcão | as raridades (a partir de US$ 800) e, na prateleira de cima, lentes caras (a partir de US$ 600) |
 
-A fileira da frente de cada armário mistura câmeras e lentes do site, e as lentes em pé no fundo também são do estoque: tudo dá para pegar e inspecionar.
+A fileira da frente de cada armário mistura câmeras e lentes do site, e as lentes em pé no fundo também são do estoque: tudo dá para pegar e testar.
 Cada peça tem a sua etiqueta, com o nome, a nota em japonês (美品, 良品, 並品, ジャンク) e o preço. As etiquetas são desenhadas em poucas texturas grandes (`montarEtiquetas`).
 Os caixotes de junk ficam numa bancada baixa, inclinados para o corredor, para dar para ver dentro.
-Peça junk ou com marcas de uso aparece empoeirada, e lente com fungo ou névoa tem o vidro um pouco leitoso: é a pista para inspecionar.
+Peça junk ou com marcas de uso aparece empoeirada, e lente com fungo ou névoa tem o vidro um pouco leitoso: é a pista para testar contra a luz.
 O sorteio dá mais peso às peças antigas (antes de 1980 valem 6, até 1995 valem 4, até 2008 valem 1,5, depois 0,5 e 0,3),
 então a loja tem mais câmera de filme que digital. Os armários de DSLR e mirrorless têm menos câmeras e mais lentes.
 
@@ -44,15 +45,35 @@ compacta, médio formato ou TLR), e também dá para pegar e ver a ficha. Quando
 (`LANCAMENTO` em `estoque.js`); a Ur-Leica e a Nikon I são peças de museu e não aparecem à venda. O preço sai da faixa
 "usada hoje" do site convertida em iene. Para repetir um sorteio, abra `jogo/?semente=123`.
 
-## Achados: estado, defeitos e inspeção
+## Achados: testes, pistas e relógio
 Cada peça sai do sorteio com uma nota de etiqueta (美品 Excelente, 良品 Bom, 並品 Com marcas de uso, ジャンク Junk) e,
 às vezes, defeitos escondidos: fungo, névoa, obturador travado, fotômetro morto, prisma manchado, sensor sujo,
 óleo nas lâminas, separação de bálsamo e outros (lista em `achados.js`). No junk quase tudo tem defeito; nas vitrines
 só 16% (o vendedor deixou passar); nas raras, 6%.
 
-Com a peça na mão, aperte **I** para inspecionar: ela vira contra a luz e, depois de um segundo e pouco, a ficha mostra
-o que foi achado, o valor de verdade e o veredito (achado, preço justo ou cilada). Fungo, névoa e riscos aparecem
-desenhados no vidro da lente. O preço da etiqueta varia de -15% a +20% em cima do valor de mercado.
+Com a peça na mão, a ficha lista os testes que servem para ela, e o número faz o teste (`inspecao.js`):
+
+| Teste | Minutos | O que pode revelar |
+|---|---|---|
+| Olhar contra a luz | 10 | fungo, névoa, risco, bálsamo, poeira |
+| Disparar em 1 s e em 1/1000 | 15 | obturador travado, velocidades lentas |
+| Abrir a porta e a tampa da pilha | 15 | espuma desfeita, corrosão |
+| Olhar pelo visor | 10 | prisma manchado, fotômetro morto |
+| Ligar e fazer uma foto (digital) | 15 | não liga, sensor sujo, erro no cartão |
+| Ver o menu e a tela (digital) | 10 | muitos disparos, tela riscada |
+| Girar os anéis (lente) | 10 | foco duro, óleo nas lâminas |
+| Encaixar numa câmera (lente com AF) | 15 | foco automático morto |
+
+O jogo mostra só a **pista**, sem o nome do defeito, o valor ou um veredito. O jogador compara com a faixa "usada hoje",
+que a ficha mostra também em iene. Couro e borracha soltos aparecem de graça, só de pegar a peça. Câmera que não liga e
+obturador travado escondem o que mais aquele teste mostraria. A resposta vem na avaliação do vendedor, depois da compra:
+defeitos, valor e se foi achado ou cilada.
+
+**Relógio:** a visita vai das 14:00 às 18:00, e só os testes gastam tempo (dá para uns 20). Depois disso não dá mais para testar,
+mas dá para pagar, negociar e voltar outro dia. A hora e os testes feitos ficam no save, então recarregar a página não devolve
+tempo. O botão **Modo livre** da tela de entrada desliga o relógio.
+
+Fungo, névoa e riscos aparecem desenhados no vidro da lente depois do teste contra a luz. O preço da etiqueta varia de -15% a +20% em cima do valor de mercado.
 
 ## Lentes e compatibilidade
 A ficha da lente mostra encaixe, focal, abertura e a dica de compra do site. A parte "Compatibilidade" diz se ela serve
@@ -78,7 +99,7 @@ Na frente do balcão do fundo, à direita, **V** abre a lista do que é seu (`ba
 - **Consertar:** cada defeito tem um custo fixo mais uma parte do valor (`CONSERTO`). Paga na hora, fica pronto na próxima visita.
   Risco no vidro e separação de bálsamo não têm conserto. Junk consertada por inteiro vira 並品.
 - A loja compra 3 peças por visita (`POR_VISITA`), entre vendas e trocas, e não compra de volta no mesmo dia o que vendeu.
-- Peça comprada sem inspecionar precisa da avaliação do vendedor (grátis), que revela os defeitos.
+- Toda peça comprada precisa da avaliação do vendedor (grátis) antes de vender ou consertar. É ela que revela os defeitos e o valor.
 - Quem fica sem dinheiro e sem nada para vender recebe um adiantamento até ¥5,000 (`MINIMO`).
 
 Em casa, **N** volta outro dia: estoque novo e o que estava na oficina pronto. O botão "Voltar outro dia" da tela de entrada faz o mesmo.
@@ -93,7 +114,7 @@ Comprar junk às cegas para revender dá prejuízo médio de uns ¥1,200 por pe�
 com o progresso por nível de raridade. Peça comprada aparece acesa (com a nota e quanto você pagou), peça que você já
 pegou na mão aparece meio apagada ("vista na loja") e o resto bem apagado. Filtros: tudo, só as minhas, faltam.
 As 18 conquistas (primeira compra, garimpeiro, olho clínico, kit completo, lenda...) são conferidas a cada compra,
-inspeção e peça vista, e ficam no mesmo save (`vistas`, `inspecoes`, `conquistas`).
+teste, avaliação e peça vista, e ficam no mesmo save (`vistas`, `inspecoes`, `conquistas`).
 
 ## Casa: a estante da coleção
 **H** leva para casa (`casa.js`): um quarto com uma estante de 5 prateleiras (cabem 60 peças diferentes) com o que
@@ -107,7 +128,7 @@ Para ir para casa, a sacola precisa estar vazia (pague ou devolva).
 2. Em `modelos.js`, adicione uma linha como os exemplos, com o id da câmera em `ficha`.
 3. O jogo ajusta o tamanho e apoia o modelo no lugar; a câmera provisória que estava ali some.
 
-Quando você mira numa câmera ou lente aparece a dica; clique ou aperte E para pegar. Arrastar o mouse gira, I inspeciona, a roda aproxima, F abre a câmera no site, clique ou E devolve. Esc com a câmera na mão deixa a ficha aberta para clicar no link. T alterna entre a textura original do Meshy e a simplificada. A ficha vem de `dados/cameras.json` (o mesmo arquivo do site), pelo id em `ficha`.
+Quando você mira numa câmera ou lente aparece a dica; clique ou aperte E para pegar. Arrastar o mouse gira, os números testam, a roda aproxima, F abre a câmera no site, clique ou E devolve. Esc com a câmera na mão deixa a ficha aberta para clicar no link. T alterna entre a textura original do Meshy e a simplificada. A ficha vem de `dados/cameras.json` (o mesmo arquivo do site), pelo id em `ficha`.
 
 Veja o [checklist de qualidade](CHECKLIST-MESHY.md) e o [catálogo de modelos](modelos/CATALOGO.md). Os modelos atuais vieram do Meshy (imagem para 3D, ~30 créditos cada) e foram compactados **sem perder geometria** com
 `npx @gltf-transform/cli optimize entrada.glb saida.glb --simplify false --compress meshopt --texture-compress webp --texture-size 4096 --instance false --flatten false`

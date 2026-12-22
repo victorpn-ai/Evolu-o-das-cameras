@@ -2,7 +2,7 @@
 //
 // O álbum lista todas as câmeras e lentes do site (as mesmas do estoque), agrupadas por seção da loja,
 // e marca o que você já viu na mão (vistas) e o que comprou. O progresso sai por nível de raridade.
-// As conquistas são conferidas depois de cada compra e inspeção; as novas aparecem num aviso.
+// As conquistas são conferidas depois de cada compra, teste e avaliação; as novas aparecem num aviso.
 // Tudo fica no mesmo save da carteira (carteira.js).
 import { secao, MUSEU } from "./estoque.js";
 import { serve, lenteFixa, NOTAS } from "./achados.js";
@@ -20,9 +20,9 @@ const cams = (s) => s.compras.filter(c => c.tipo === "camera");
 export const CONQUISTAS = [
   { id: "primeira", nome: "Primeira compra", txt: "Comprar a primeira peça.", ok: (s) => pecas(s).length >= 1 },
   { id: "junk", nome: "Garimpeiro", txt: "Comprar uma peça da caixa de junk.", ok: (s) => pecas(s).some(c => c.junk) },
-  { id: "achado", nome: "Olho clínico", txt: "Comprar uma peça que vale pelo menos 30% a mais do que você pagou.", ok: (s) => pecas(s).some(c => c.valor >= c.pago * 1.3) },
-  { id: "cilada", nome: "Lição aprendida", txt: "Comprar sem inspecionar uma peça com defeito.", ok: (s) => pecas(s).some(c => !c.inspecionado && c.defeitos?.length) },
-  { id: "inspetor", nome: "Inspetor", txt: "Inspecionar 20 peças.", ok: (s) => (s.inspecoes || 0) >= 20 },
+  { id: "achado", nome: "Olho clínico", txt: "Ter uma peça avaliada em pelo menos 30% a mais do que você pagou.", ok: (s) => pecas(s).some(c => c.inspecionado && c.valor >= c.pago * 1.3) },
+  { id: "cilada", nome: "Lição aprendida", txt: "Comprar sem nenhum teste uma peça que a avaliação mostra ter defeito.", ok: (s) => pecas(s).some(c => c.inspecionado && c.testes && !c.testes.length && c.defeitos?.length) },
+  { id: "inspetor", nome: "Inspetor", txt: "Testar 20 peças.", ok: (s) => (s.inspecoes || 0) >= 20 },
   { id: "rara", nome: "Caçador de raras", txt: "Ter uma peça Rara ou mais.", ok: (s) => pecas(s).some(c => c.rr >= 3) },
   { id: "muitorara", nome: "Peça de colecionador", txt: "Ter uma peça Muito rara.", ok: (s) => pecas(s).some(c => c.rr >= 4) },
   { id: "lendaria", nome: "Lenda", txt: "Ter uma peça Lendária.", ok: (s) => pecas(s).some(c => c.rr >= 5) },

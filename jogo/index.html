@@ -16,7 +16,7 @@
   #entrada p { margin: 8px 0; line-height: 1.5; color: #d8cfc0; }
   #entrada kbd { display: inline-block; min-width: 18px; padding: 1px 6px; border: 1px solid #6b6153; border-bottom-width: 2px; border-radius: 4px; background: #2a251f; font: 13px ui-monospace, monospace; color: #f3ece0; }
   #entrada .botao { display: inline-block; margin-top: 16px; padding: 10px 22px; border-radius: 999px; background: #e9b44c; color: #1b1610; font-weight: 600; }
-  #outro-dia { margin-top: 12px; padding: 6px 14px; border-radius: 999px; border: 1px solid #6b6153; background: transparent; color: #d8cfc0; font: inherit; font-size: 13px; cursor: pointer; } #outro-dia:hover { border-color: #e9b44c; }
+  #outro-dia, #modo-livre { margin-top: 12px; padding: 6px 14px; border-radius: 999px; border: 1px solid #6b6153; background: transparent; color: #d8cfc0; font: inherit; font-size: 13px; cursor: pointer; } #outro-dia:hover, #modo-livre:hover { border-color: #e9b44c; }
   #entrada .dica { margin-top: 18px; font-size: 13px; color: #9d9283; }
   #mira.alvo { width: 14px; height: 14px; margin: -7px 0 0 -7px; background: transparent; border: 2px solid #f5d21a; }
   #dica { position: fixed; left: 50%; bottom: 64px; transform: translateX(-50%); padding: 5px 12px; border-radius: 6px; background: rgba(0,0,0,.55); font-size: 14px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
@@ -39,14 +39,14 @@
   #ficha h3 { margin: 14px 0 6px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #e9b44c; }
   #ficha .inspecao div, #ficha .compat div { margin: 0 0 6px; font-size: 14px; line-height: 1.4; color: #d8cfc0; }
   #ficha .fraco { color: #9d9283 !important; font-size: 13px !important; }
-  #ficha .defeito b { color: #ff9b8a; }
-  #ficha .ok, #ficha .fit.direto { color: #8fdca8 !important; }
+  #ficha .inspecao { margin-bottom: 12px; }
+  #ficha .teste { display: block; width: 100%; margin: 0 0 5px; padding: 6px 9px; border: 1px solid #4a4238; border-radius: 6px; background: #2a251f; color: #f3ece0; font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+  #ficha .teste:hover:not(:disabled) { border-color: #e9b44c; } #ficha .teste:disabled { opacity: .5; cursor: default; }
+  #ficha .teste i { float: right; color: #9d9283; font-style: normal; font-size: 13px; }
+  #ficha .inspecao .pista { padding-left: 9px; border-left: 2px solid #e9b44c; } #ficha .pista b { display: block; color: #9d9283; font-weight: 400; font-size: 13px; }
+  #ficha .fit.direto { color: #8fdca8 !important; }
   #ficha .fit.adaptador, #ficha .fit.recorte { color: #f5d21a !important; }
   #ficha .fit.nao { color: #ff9b8a !important; }
-  #ficha .valor { font-weight: 600; color: #f3ece0 !important; }
-  #ficha .veredito { padding: 6px 10px; border-radius: 6px; font-weight: 600; background: #2a251f; }
-  #ficha .veredito.achado { background: #1f6b45; color: #fff !important; }
-  #ficha .veredito.cilada { background: #7a2a22; color: #fff !important; }
   #ficha a { color: #e9b44c; font-size: 14px; }
   #ficha .atalho { margin-top: 8px; font-size: 12px; color: #9d9283; }
   #ficha kbd { padding: 0 5px; border: 1px solid #6b6153; border-radius: 3px; font: 11px ui-monospace, monospace; }
@@ -112,15 +112,15 @@
   <div class="caixa">
     <h1>Kamera Mori</h1>
     <div class="jp">カメラ森 · 中古カメラ</div>
-    <p>Uma loja apertada de câmeras e lentes usadas. O estoque muda a cada visita: garimpe as vitrines e as caixas de junk, inspecione cada peça e ache as raridades escondidas. Você começa com ¥80,000 na carteira, e o que comprar fica guardado neste navegador. Ache peças que valem mais do que custam, conserte e venda para continuar caçando.</p>
-    <p><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> andar · mouse olhar · <kbd>Shift</kbd> correr · <kbd>E</kbd> ou clique pega a câmera ou lente · <kbd>I</kbd> inspeciona · <kbd>C</kbd> põe na sacola · <kbd>B</kbd> paga no balcão · <kbd>V</kbd> vende, troca e conserta no balcão · <kbd>Tab</kbd> sacola · <kbd>L</kbd> álbum da coleção · <kbd>H</kbd> vai para casa · <kbd>T</kbd> troca a textura · <kbd>P</kbd> medidor de desempenho · <kbd>Esc</kbd> pausar</p>
+    <p>Uma loja apertada de câmeras e lentes usadas. O estoque muda a cada visita: garimpe as vitrines e as caixas de junk e escolha quais peças merecem um teste. Cada teste gasta minutos da tarde e mostra uma pista. O que ela quer dizer, e se o preço compensa, é com você. Você começa com ¥80,000 na carteira, e o que comprar fica guardado neste navegador. Ache peças que valem mais do que custam, conserte e venda para continuar caçando.</p>
+    <p><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> andar · mouse olhar · <kbd>Shift</kbd> correr · <kbd>E</kbd> ou clique pega a câmera ou lente · <kbd>1</kbd> a <kbd>4</kbd> testa a peça na mão · <kbd>C</kbd> põe na sacola · <kbd>B</kbd> paga no balcão · <kbd>V</kbd> vende, troca e conserta no balcão · <kbd>Tab</kbd> sacola · <kbd>L</kbd> álbum da coleção · <kbd>H</kbd> vai para casa · <kbd>T</kbd> troca a textura · <kbd>P</kbd> medidor de desempenho · <kbd>Esc</kbd> pausar</p>
     <div class="botao">Clique para entrar</div>
-    <div><button id="outro-dia" title="Termina esta visita: estoque novo, e a oficina entrega os consertos">Voltar outro dia (estoque novo)</button></div>
+    <div><button id="outro-dia" title="Termina esta visita: estoque novo, e a oficina entrega os consertos">Voltar outro dia (estoque novo)</button> <button id="modo-livre" title="No modo livre os testes não gastam tempo e a loja não fecha"></button></div>
     <div class="dica">Tem um modelo .glb? Arraste o arquivo para esta janela e ele aparece em cima do balcão.</div>
   </div>
 </div>
 <div id="dica"></div>
-<aside id="ficha"><h2></h2><div class="raridade" hidden></div><div class="preco"></div><div class="tenho"></div><div class="estado"></div><dl></dl><p></p><div class="inspecao"></div><div class="compat"></div><a href="../" target="_blank" rel="noopener">Ver no site →</a><div class="atalho">Aperte <kbd>F</kbd> para abrir no site, ou <kbd>Esc</kbd> e clique no link.</div></aside>
+<aside id="ficha"><h2></h2><div class="raridade" hidden></div><div class="preco"></div><div class="tenho"></div><div class="estado"></div><div class="inspecao"></div><dl></dl><p></p><div class="compat"></div><a href="../" target="_blank" rel="noopener">Ver no site →</a><div class="atalho">Aperte <kbd>F</kbd> para abrir no site, ou <kbd>Esc</kbd> e clique no link.</div></aside>
 <div id="aviso"></div>
 <div id="bolso"></div>
 <aside id="sacola"></aside>
