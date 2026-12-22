@@ -6,9 +6,12 @@ import { DINHEIRO_INICIAL, iene } from "./carteira.js";
 import { TARDE, TESTES, hora } from "./inspecao.js";
 import { PAGA, BONUS_TROCA, POR_VISITA, MINIMO } from "./balcao.js";
 import { CABEM } from "./casa.js";
+import { POR_NOITE, ACERTOS, ESTRAGO, TAXA, FRETE, TETO } from "./oficina.js";
 
 // avaliar, consertar, vender na foto do balcão
 const MARCAS_NEGOCIO = [[41, 64], [96, 79], [31, 96]];
+// três passos, faixa verde na foto da bancada
+const MARCAS_BANCADA = [[56, 25], [71, 41]];
 const pc = (v) => Math.round(v * 100) + "%";
 const k = (...teclas) => teclas.map(t => `<kbd>${t}</kbd>`).join(" ");
 // Foto com marcas numeradas. marcas: [x%, y%] na ordem da legenda.
@@ -47,7 +50,7 @@ export const PAGINAS = [
       ["Destaques do dono", "As câmeras com o modelo 3D mais detalhado ficam abaixo da placa vermelha."],
       ["Caixotes de junk", "Bem baratas e quase sempre com defeito. De vez em quando aparece uma rara por engano."],
     ])}
-    ${teclas([[k("W", "A", "S", "D"), "Andar"], ["Mouse", "Olhar. Com uma peça na mão, gira a peça"], [k("Shift"), "Andar mais rápido"], [`Clique ou ${k("E")}`, "Pegar e devolver"], ["Roda do mouse", "Aproximar a peça da mão"]])}</div></div>` },
+    ${teclas([[k("W", "A", "S", "D"), "Andar"], ["Mouse", "Olhar. Com uma peça na mão, gira a peça"], [k("Shift"), "Andar mais rápido"], [k("X"), "Agachar e levantar, para ver as prateleiras de baixo"], [`Clique ou ${k("E")}`, "Pegar e devolver"], ["Roda do mouse", "Aproximar a peça da mão"]])}</div></div>` },
 
   { id: "testar", nome: "Testar antes de comprar", corpo: () => `
     <p class="gu-intro">Com a peça na mão, a ficha abre à direita. Aperte o número do teste que quiser fazer.</p>
@@ -87,6 +90,18 @@ export const PAGINAS = [
     <p class="gu-solto"><b>Trocar rende mais.</b> Com algo na sacola, você pode dar peças suas como parte do pagamento, e a loja paga ${pc(BONUS_TROCA)} do valor a mais por elas.</p></div></div>
     <p class="gu-nota">A loja compra até ${POR_VISITA} peças por visita. Se você ficar sem dinheiro e sem o que vender, o dono adianta até ${iene(MINIMO)}.</p>` },
 
+  { id: "bancada", nome: "Consertar e vender em casa", corpo: () => `
+    <p class="gu-intro">Em casa, aperte ${k("B")} ou clique na mesa de trabalho. Sai mais barato que a oficina da loja, mas pode dar errado.</p>
+    <div class="gu-duas">${foto("bancada", "Um conserto em andamento: os três passos e a barra com a faixa verde.", MARCAS_BANCADA)}
+    <div>${legenda([
+      ["Três passos", `Acerte ${ACERTOS} e a peça fica consertada. Se errar os 3, ela perde ${pc(ESTRAGO)} do valor.`],
+      ["Faixa verde", "Aperte espaço quando o ponteiro passar por ela. Defeito difícil e peça cara encolhem a faixa. Experiência alarga."],
+    ])}
+    <p class="gu-solto"><b>Ferramentas.</b> O kit básico resolve o simples. Compre as outras para consertar mais defeitos e para mexer em peças acima de ${iene(TETO)}.</p>
+    <p class="gu-solto"><b>Vender online.</b> Aperte ${k("V")} em casa. Paga mais que a loja, mas pode demorar. O site fica com ${pc(TAXA)} e o envio custa ${iene(FRETE)}.</p>
+    <p class="gu-solto"><b>Teste antes de anunciar.</b> Se o comprador achar um defeito sério que você não viu, ele devolve a peça e a sua reputação cai.</p></div></div>
+    <p class="gu-nota">Dá para fazer ${POR_NOITE} consertos por visita. O resultado dos anúncios sai quando você volta à loja em outro dia.</p>` },
+
   { id: "casa", nome: "Casa e coleção", corpo: () => `
     <p class="gu-intro">O que você compra e não vende vai para a estante da sua casa.</p>
     <div class="gu-duas">${foto("casa", "A estante de madeira em casa com as câmeras compradas.")}
@@ -97,10 +112,10 @@ export const PAGINAS = [
 
   { id: "teclas", nome: "Todas as teclas", corpo: () => `
     <div class="gu-colunas">
-    <section><h3>Andando</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [k("Shift"), "Andar mais rápido"], [`Clique ou ${k("E")}`, "Pegar a peça"], [k("Tab"), "Sacola"], [k("L"), "Álbum da coleção"], [k("H"), "Ir para casa"]])}</section>
+    <section><h3>Andando</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [k("Shift"), "Andar mais rápido"], [k("X"), "Agachar e levantar"], [`Clique ou ${k("E")}`, "Pegar a peça"], [k("Tab"), "Sacola"], [k("L"), "Álbum da coleção"], [k("H"), "Ir para casa"]])}</section>
     <section><h3>Com a peça na mão</h3>${teclas([["Mouse", "Girar"], ["Roda do mouse", "Aproximar"], [`${k("1")} a ${k("4")}`, "Fazer um teste"], [k("C"), "Pôr na sacola"], [k("F"), "Abrir a ficha no site"], [`Clique ou ${k("E")}`, "Devolver"]])}</section>
     <section><h3>No balcão</h3>${teclas([[k("B"), "Pagar a sacola"], [k("V"), "Avaliar, consertar, vender e trocar"]])}</section>
-    <section><h3>Em casa</h3>${teclas([[k("A", "D"), "Andar de lado"], [k("W", "S"), "Aproximar e afastar"], [k("H"), "Voltar para a loja"], [k("N"), "Voltar outro dia"]])}</section>
+    <section><h3>Em casa</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [`Clique ou ${k("E")}`, "Ver a ficha, usar a mesa ou o notebook"], ["Roda do mouse", "Olhar mais de perto"], [k("B"), "Bancada de trabalho"], [k("V"), "Vender online"], [k("H"), "Voltar para a loja"], [k("N"), "Voltar outro dia"]])}</section>
     <section><h3>Sempre</h3>${teclas([[k("G"), "Abrir e fechar este guia"], [k("M"), "Ligar e desligar a música"], [k("Esc"), "Pausar"]])}</section>
     <section><h3>Imagem</h3>${teclas([[k("T"), "Trocar a textura dos modelos 3D"], [k("P"), "Medidor de desempenho"]])}</section>
     </div>
