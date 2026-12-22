@@ -1,4 +1,4 @@
-// A conversa com o vendedor (Kenta Mori): o que ele diz e a caixa de diálogo.
+// A conversa com o vendedor (o seu Mori, dono da loja): o que ele diz e a caixa de diálogo.
 //
 // Ele fala do que existe de verdade na loja: procura no estoque da visita, diz onde está e quanto custa.
 // Regra da casa: antes da compra ele não conta defeito nem diz se o preço é bom. Isso continua sendo o jogo.
@@ -8,7 +8,7 @@ import { secao } from "./estoque.js";
 import { testesDe, testesFeitos, fechou, hora, TARDE } from "./inspecao.js";
 import { iene } from "./carteira.js";
 
-export const NOME = "Kenta";
+export const NOME = "Mori-san";
 const nomeDe = (est) => est.lente ? est.lente.nome : est.camera ? ((est.camera.n || "").startsWith(est.camera.b) ? est.camera.n : `${est.camera.b} ${est.camera.n}`) : "essa peça";
 const marca = (est) => (est.lente ? est.lente.marca : est.camera?.b) || "marca boa";
 
@@ -42,12 +42,12 @@ const DICAS = [
   "Não dá tempo de testar tudo numa tarde. Eu testaria primeiro o que é mais caro de consertar: obturador e autofoco.",
 ];
 const HISTORIAS = [
-  "Meu avô abriu a loja em 1974, com o que cabia em duas malas. Mori é o nosso sobrenome, e também quer dizer floresta. Olhe em volta: faz sentido.",
-  "Metade das etiquetas ainda é a letra do meu avô. Quando não consigo ler, eu ligo para ele. Ele também não consegue.",
+  "Abri a loja em 1974, com o que cabia em duas malas. Mori é o meu sobrenome, e também quer dizer floresta. Olhe em volta: faz sentido.",
+  "Todas as etiquetas são escritas por mim, à mão. Algumas nem eu consigo ler. Aí eu invento um preço justo.",
   "As bandeirinhas são dos países de onde veio freguês. O Brasil entrou numa terça de chuva, com um senhor que levou três lentes.",
-  "Dizem que a gente devia arrumar a loja. Já tentamos em 2009. Ninguém achou mais nada por um mês.",
-  "Eu uso uma Mamiya 645. Pesa como um tijolo, mas quando você revela um 120 bem exposto, esquece do ombro.",
-  "Os caixotes amarelos eram para ser provisórios. Isso foi antes de eu nascer.",
+  "Minha esposa diz que eu devia arrumar a loja. Arrumei em 2009. Não achei mais nada por um mês.",
+  "Eu uso a mesma Mamiya 645 há quarenta anos. Ela pesa cada vez mais, ou sou eu que estou ficando velho.",
+  "Os caixotes amarelos eram para ser provisórios. Isso foi em 1981.",
   "O pessoal da oficina é o seu Tanaka e um rádio que só pega uma estação. Ele conserta quase tudo. Vidro riscado, não.",
 ];
 
@@ -73,7 +73,7 @@ export function criarFalas(x) {
   function comecar() {
     const primeira = !m.vezes++, hoje = m.visita === x.SAVE.visitas; m.visita = x.SAVE.visitas;
     let t;
-    if (primeira) t = "いらっしゃいませ! Bem-vindo à Kamera Mori. Eu sou o Kenta, o neto do dono. Pode mexer em tudo, só não derrube a pilha de caixas. O que você procura?";
+    if (primeira) t = "いらっしゃいませ! Bem-vindo à Kamera Mori. Eu sou o Mori, o dono. Pode mexer em tudo com calma, só não derrube a pilha de caixas. O que você procura?";
     else if (x.sacola.length) t = x.sacola.length === 1 ? `Vai levar a ${x.sacola[0].nome}? Boa companhia para a volta de trem.` : `Sacola com ${x.sacola.length} peças! Quer fechar ou ainda vai olhar?`;
     else if (fechou(x.SAVE)) t = "Já estou quase baixando a porta. Se quiser levar alguma coisa, ainda dá tempo de pagar.";
     else if (hoje) t = escolhe(["Oi de novo. Achou alguma coisa?", "Diga.", "E aí, sujou muito a mão no junk?"]);
@@ -106,12 +106,12 @@ export function criarFalas(x) {
   function sobre(est) {
     const c = est.camera, l = est.lente, comprada = x.SAVE.levadas.includes(est.n);
     const feitos = testesFeitos(x.SAVE, est).length, total = testesDe(est).length;
-    const texto = (l ? l.resumo : c?.d) || "Dessa eu sei pouco. Meu avô saberia.";
+    const texto = (l ? l.resumo : c?.d) || "Dessa eu sei pouco. E olha que estou aqui desde 1974.";
     const curto = texto.length > 230 ? (texto.slice(0, 230).match(/^.*[.!?](?=\s)/s)?.[0] || texto.slice(0, 225).replace(/\s+\S*$/, "") + "…") : texto; // só as primeiras frases
     const ano = l?.ano || c?.y;
     const fim = comprada ? "Essa já é sua. No balcão eu faço a avaliação de graça."
       : est.junk ? "Essa é junk: vai no estado, sem garantia nenhuma."
-      : !feitos ? "Se ela funciona? Só abro para avaliar depois da compra, é regra do meu avô. Mas testar, pode à vontade."
+      : !feitos ? "Se ela funciona? Só abro para avaliar depois da compra, é regra da casa. Mas testar, pode à vontade."
       : feitos < total ? "Vi que você já testou alguma coisa. Falta um pouco ainda, hein?" : "Você já fez todos os testes. Agora sabe tanto quanto eu.";
     const r = volta(`${ano ? `É de ${ano}. ` : ""}${curto} ${fim}`);
     if (c && !lenteFixa(c)) r.opcoes.unshift(["Que lente serve nela?", () => lentePara(c)]);
@@ -133,7 +133,7 @@ export function criarFalas(x) {
 // aoLetra(l): cada letra que aparece (mexe a boca do vendedor), "" quando a frase termina. aoFechar(despediu)
 export function montarConversa({ aoLetra, aoFechar }) {
   const caixa = document.createElement("section"); caixa.id = "conversa"; caixa.setAttribute("aria-label", "Conversa com o vendedor");
-  caixa.innerHTML = `<div class="cv-nome">${NOME} <span>店員</span></div><p class="cv-fala" aria-live="polite"></p><ol class="cv-opcoes"></ol>`;
+  caixa.innerHTML = `<div class="cv-nome">${NOME} <span>店主</span></div><p class="cv-fala" aria-live="polite"></p><ol class="cv-opcoes"></ol>`;
   document.body.append(caixa);
   const fala = caixa.querySelector(".cv-fala"), lista = caixa.querySelector(".cv-opcoes");
   let atual = null, n = 0, acumulado = 0, marcada = 0;
