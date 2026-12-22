@@ -1,0 +1,10 @@
+/* Conversa com o vendedor (conversa.js): fala embaixo, opções numeradas como nos testes. */
+#conversa { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 4; box-sizing: border-box; width: min(760px, calc(100vw - 32px)); max-height: 60vh; overflow: auto; padding: 16px 22px 14px; border-radius: 12px; background: rgba(18,16,14,.93); border: 1px solid rgba(255,220,160,.28); display: none; }
+#conversa.ver { display: block; }
+#conversa .cv-nome { color: #f5d21a; font-weight: 700; font-size: 15px; } #conversa .cv-nome span { margin-left: 4px; color: #9d9283; font-weight: 400; font-size: 13px; }
+#conversa .cv-fala { margin: 6px 0 10px; font-size: 17px; line-height: 1.5; } #conversa .cv-fala i { visibility: hidden; font-style: normal; }
+#conversa .cv-opcoes { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; margin: 0; padding: 0; list-style: none; visibility: hidden; } #conversa .cv-opcoes.ver { visibility: visible; }
+#conversa button { width: 100%; padding: 6px 9px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #d8cfc0; font: inherit; font-size: 14.5px; text-align: left; cursor: pointer; }
+#conversa button:hover, #conversa button.marcada { border-color: #e9b44c; background: #2a251f; color: #f3ece0; }
+#conversa kbd { margin-right: 3px; padding: 0 5px; border: 1px solid #6b6153; border-radius: 3px; font: 12px ui-monospace, monospace; }
+@media (max-width: 620px) { #conversa .cv-opcoes { grid-template-columns: 1fr; } }

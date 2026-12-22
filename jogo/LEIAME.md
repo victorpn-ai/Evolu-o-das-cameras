@@ -13,6 +13,8 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 - `inspecao.js`: os testes que o jogador escolhe, as pistas e o relógio da loja (duração da tarde e minutos de cada teste).
 - `carteira.js`: dinheiro, compras e o save no navegador.
 - `balcao.js`: vender, trocar e consertar (regras, preços e a tela do balcão).
+- `vendedor.js`: o Mori-san atrás do balcão (boneco low poly montado em código, gestos, cabeça que acompanha você, boca que segue o texto).
+- `conversa.js` e `conversa.css`: o que ele diz e a caixa de diálogo.
 - `ferramentas/conferir-atravessados.js` (na raiz do repositório): abre a loja e lista os objetos que se atravessam. Rode depois de mudar móveis, caixotes ou modelos. Cada modelo 3D precisa do campo `medidas` em `modelos.js`, para a loja reservar o espaço dele.
 - `guia.js` e `guia.css`: o guia "Como jogar" (tecla G ou botão da entrada), em 8 páginas. Os números das regras vêm de `carteira.js`, `inspecao.js` e `balcao.js`; as fotos de `guia/` saem do jogo com `node ferramentas/fotos-do-guia.js`. Tecla ou regra nova: atualize a página dela.
 - `musica.js` e `musica.css`: a trilha de fundo, a tecla M e o volume (guardados no navegador). A música (`musica/kamera-mori.mp3`) é original: a partitura e a gravação saem de `python3 ferramentas/musica.py`, com os instrumentos FluidR3 GM (de Frank Wen, licença MIT).
@@ -111,6 +113,18 @@ Peça vendida sai da estante e aparece no álbum como "já foi sua".
 
 Numa simulação de 400 visitas, quem olha 20 peças de junk e revende as 3 melhores lucra uns ¥39 mil por visita (mediana).
 Comprar junk às cegas para revender dá prejuízo médio de uns ¥1,200 por peça.
+
+## O vendedor
+O Mori-san, dono da loja, fica em pé atrás do balcão. Mire nele e clique (ou **E**) para conversar; as opções se escolhem pelo
+número, ou com W/S e E. Conversar não gasta tempo da tarde. As falas ficam em `conversa.js`:
+- **Chegou alguma coisa boa?** A peça mais rara da vitrine e uma pista por visita sobre uma rara que caiu no junk (só a marca e o canto).
+- **Estou procurando…** Acha no estoque de verdade a mais barata do tipo pedido e a melhor que cabe na carteira, e diz onde estão.
+- **O que me diz da…** Fala da última peça que você pegou e indica uma lente que encaixa nela.
+- Dicas de teste, histórias da loja, e atalhos para pagar e para o balcão de negócios.
+
+Ele não conta defeito nem diz se o preço é bom antes da compra: isso é o jogo. Pechinchar ainda não existe.
+
+É um senhor low poly montado em código, sem arquivo de modelo: as cores ficam em `COR` e os gestos em `POSES` (`vendedor.js`).
 
 ## Bancada em casa e venda online
 Em casa, **B** (ou clique na mesa) abre a bancada e **V** (ou clique no notebook) abre a venda online. As regras ficam em `oficina.js`,

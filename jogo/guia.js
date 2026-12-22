@@ -72,10 +72,11 @@ export const PAGINAS = [
 
   { id: "comprar", nome: "Comprar", corpo: () => `
     <p class="gu-intro">Primeiro a peça vai para a sacola. Ela só é sua depois de paga no balcão.</p>
-    <div class="gu-duas">${foto("balcao", "O balcão no fundo da loja, à direita, com uma vitrine de peças raras embaixo.", [[66, 63], [56, 84]])}
+    <div class="gu-duas">${foto("balcao", "O balcão no fundo da loja, à direita, com uma vitrine de peças raras embaixo.", [[66, 63], [56, 84], [72, 47]])}
     <div>${legenda([
       ["Balcão", "Fica no fundo da loja, à direita. Chegue perto para pagar."],
       ["Vitrine das raras", "Fica trancada. Clique na peça e o vendedor abre para você."],
+      ["Mori-san, o dono da loja", "Clique nele para conversar. Ele acha peças para você, indica lentes e dá dicas. Não gasta tempo."],
     ])}
     ${teclas([[k("C"), "Pôr na sacola a peça que está na mão"], [k("Tab"), "Ver a sacola e o total"], [`${k("Tab")} e ${k("1")} a ${k("9")}`, "Tirar uma peça da sacola"], [k("B"), "Pagar, perto do balcão"]])}</div></div>` },
 
@@ -114,7 +115,7 @@ export const PAGINAS = [
     <div class="gu-colunas">
     <section><h3>Andando</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [k("Shift"), "Andar mais rápido"], [k("X"), "Agachar e levantar"], [`Clique ou ${k("E")}`, "Pegar a peça"], [k("Tab"), "Sacola"], [k("L"), "Álbum da coleção"], [k("H"), "Ir para casa"]])}</section>
     <section><h3>Com a peça na mão</h3>${teclas([["Mouse", "Girar"], ["Roda do mouse", "Aproximar"], [`${k("1")} a ${k("4")}`, "Fazer um teste"], [k("C"), "Pôr na sacola"], [k("F"), "Abrir a ficha no site"], [`Clique ou ${k("E")}`, "Devolver"]])}</section>
-    <section><h3>No balcão</h3>${teclas([[k("B"), "Pagar a sacola"], [k("V"), "Avaliar, consertar, vender e trocar"]])}</section>
+    <section><h3>No balcão</h3>${teclas([["Clique no Mori-san", "Conversar. Escolha a resposta pelo número"], [k("B"), "Pagar a sacola"], [k("V"), "Avaliar, consertar, vender e trocar"]])}</section>
     <section><h3>Em casa</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [`Clique ou ${k("E")}`, "Ver a ficha, usar a mesa ou o notebook"], ["Roda do mouse", "Olhar mais de perto"], [k("B"), "Bancada de trabalho"], [k("V"), "Vender online"], [k("H"), "Voltar para a loja"], [k("N"), "Voltar outro dia"]])}</section>
     <section><h3>Sempre</h3>${teclas([[k("G"), "Abrir e fechar este guia"], [k("M"), "Ligar e desligar a música"], [k("Esc"), "Pausar"]])}</section>
     <section><h3>Imagem</h3>${teclas([[k("T"), "Trocar a textura dos modelos 3D"], [k("P"), "Medidor de desempenho"]])}</section>
