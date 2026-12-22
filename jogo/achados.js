@@ -1,4 +1,4 @@
-// Achados: estado de cada peça (a nota da etiqueta), defeitos escondidos que só a inspeção revela,
+// Achados: estado de cada peça (a nota da etiqueta), defeitos escondidos, cada um com a sua pista,
 // o valor de verdade e a compatibilidade de montagem entre lentes e câmeras.
 //
 // Tudo aqui é sorteado pelo estoque (estoque.js) com o mesmo gerador com semente, então ?semente=123
@@ -12,37 +12,38 @@ export const NOTAS = {
   J: { jp: "ジャンク", pt: "Junk, no estado, sem garantia", mult: .8 },
 };
 
-// Defeitos. txt: o que é; achado: o que a inspeção mostra; mult: quanto sobra do valor;
-// vis: marca desenhada no vidro da lente quando a inspeção encontra (fungo, névoa, risco).
-const D = (id, txt, achado, mult, extra = {}) => ({ id, txt, achado, mult, ...extra });
+// Defeitos. teste: qual teste mostra a pista (inspecao.js; null = dá para ver só de pegar na mão);
+// txt: o nome do defeito, que só o vendedor diz, na avaliação depois da compra; pista: o que o jogador vê no teste,
+// sem o nome do defeito; mult: quanto sobra do valor; vis: marca desenhada no vidro da lente.
+const D = (id, teste, txt, pista, mult, extra = {}) => ({ id, teste, txt, pista, mult, ...extra });
 const FILME = [
-  D("fungo", "Fungo na lente", "Contra a luz aparece uma teia branca de fungo entre os elementos.", .5, { vis: "fungo", lente: 1 }),
-  D("nevoa", "Névoa na lente", "Contra a luz o vidro fica leitoso: névoa (haze) nos elementos internos.", .7, { vis: "nevoa", lente: 1 }),
-  D("obturador", "Obturador travado", "Você arma a alavanca e aperta o disparador: nada. O obturador está travado.", .3),
-  D("fotometro", "Fotômetro morto", "Com pilha nova, a agulha do fotômetro não se mexe.", .75),
-  D("vedacao", "Espuma de vedação desfeita", "A espuma da porta virou pó grudento: vai vazar luz no filme (conserto barato).", .88),
-  D("prisma", "Prisma com manchas", "No visor aparece uma faixa escura: o prisma está perdendo o espelhamento.", .6, { so: "slr" }),
-  D("pilha", "Corrosão no compartimento da pilha", "Ao abrir a tampa da pilha, os contatos estão verdes de corrosão.", .7),
-  D("lentas", "Velocidades lentas imprecisas", "Em 1 s o obturador fica aberto quase 3 s: as velocidades lentas estão gomadas.", .8),
-  D("couro", "Couro descolando", "O revestimento está soltando nas bordas (só aparência).", .93),
+  D("fungo", "luz", "Fungo na lente", "Fios brancos e finos se espalham como uma teia por dentro do vidro.", .5, { vis: "fungo", lente: 1 }),
+  D("nevoa", "luz", "Névoa na lente", "O vidro inteiro fica leitoso, como se alguém tivesse respirado dentro dele.", .7, { vis: "nevoa", lente: 1 }),
+  D("obturador", "disparo", "Obturador travado", "Você aperta o disparador, em 1 s e em 1/1000: silêncio. Nada se mexe lá dentro.", .3),
+  D("fotometro", "visor", "Fotômetro morto", "Você aponta para a lâmpada e depois para a sombra: a leitura de luz não muda.", .75),
+  D("vedacao", "abrir", "Espuma de vedação desfeita", "Um pó preto e grudento sai da beirada da porta e suja o seu dedo.", .88),
+  D("prisma", "visor", "Prisma com manchas", "Uma faixa escura atravessa a imagem do visor.", .6, { so: "slr" }),
+  D("pilha", "abrir", "Corrosão no compartimento da pilha", "Debaixo da tampa da pilha, os contatos têm uma crosta esverdeada.", .7),
+  D("lentas", "disparo", "Velocidades lentas imprecisas", "Em 1/1000 soa normal. Em 1 s, demora quase 3 s para fechar.", .8),
+  D("couro", null, "Couro descolando", "O revestimento está soltando nas bordas.", .93),
 ];
 const DIGITAL = [
-  D("sensor", "Manchas no sensor", "Uma foto do teto mostra manchas escuras: sujeira grudada no sensor.", .85),
-  D("disparos", "Muitos disparos", "O contador interno marca uns 180 mil disparos: o obturador está perto do fim.", .7),
-  D("tela", "Tela riscada", "A tela traseira tem riscos fundos que aparecem com a imagem clara.", .9),
-  D("liga", "Não liga", "Com bateria carregada, nada acende.", .2),
-  D("cartao", "Erro no cartão", "Pede para formatar qualquer cartão: o leitor de cartão está com defeito.", .6),
-  D("borracha", "Borracha da empunhadura solta", "A borracha da empunhadura está esticada e solta (só aparência).", .93),
+  D("sensor", "foto", "Manchas no sensor", "Na foto do teto branco há manchas escuras, sempre no mesmo lugar.", .85),
+  D("disparos", "menu", "Muitos disparos", "Nas informações do sistema, o contador de fotos marca uns 180 mil.", .7),
+  D("tela", "menu", "Tela riscada", "Com a imagem clara, aparecem riscos fundos na tela.", .9),
+  D("liga", "foto", "Não liga", "Bateria carregada, botão em ON: nada acende.", .2),
+  D("cartao", "foto", "Erro no cartão", "A foto não grava. Você troca o cartão, e ela pede para formatar esse também.", .6),
+  D("borracha", null, "Borracha da empunhadura solta", "A borracha da empunhadura está esticada e solta.", .93),
 ];
 const LENTE = [
-  D("fungo", "Fungo", "Contra a luz aparece uma teia branca de fungo entre os elementos.", .4, { vis: "fungo" }),
-  D("nevoa", "Névoa (haze)", "Contra a luz o vidro fica leitoso: névoa nos elementos internos.", .6, { vis: "nevoa" }),
-  D("risco", "Risco no elemento frontal", "Com a luz batendo de lado aparece um risco no vidro da frente.", .7, { vis: "risco" }),
-  D("oleo", "Óleo nas lâminas", "O diafragma brilha de óleo e fecha devagar.", .6),
-  D("foco", "Anel de foco duro", "O anel de foco range e pesa: a graxa ressecou.", .8),
-  D("balsamo", "Separação de bálsamo", "Contra a luz aparecem manchas coloridas nas bordas: o bálsamo entre os elementos está se soltando.", .35, { vis: "nevoa" }),
-  D("af", "Foco automático morto", "Na câmera, o motor de foco não responde.", .4, { af: 1 }),
-  D("poeira", "Poeira interna leve", "Alguns pontinhos de poeira por dentro (não aparece na foto).", .96),
+  D("fungo", "luz", "Fungo", "Fios brancos e finos se espalham como uma teia por dentro do vidro.", .4, { vis: "fungo" }),
+  D("nevoa", "luz", "Névoa (haze)", "O vidro inteiro fica leitoso, como se alguém tivesse respirado dentro dele.", .6, { vis: "nevoa" }),
+  D("risco", "luz", "Risco no elemento frontal", "Uma linha brilha no vidro da frente e não sai com o pano.", .7, { vis: "risco" }),
+  D("oleo", "aneis", "Óleo nas lâminas", "As lâminas do diafragma brilham, molhadas, e fecham devagar.", .6),
+  D("foco", "aneis", "Anel de foco duro", "O anel de foco range e pesa na mão.", .8),
+  D("balsamo", "luz", "Separação de bálsamo", "Manchas com cores de arco-íris avançam pela beirada do vidro.", .35, { vis: "nevoa" }),
+  D("af", "encaixar", "Foco automático morto", "Você aperta o botão até a metade: o motor não faz nada, e a imagem continua borrada.", .4, { af: 1 }),
+  D("poeira", "luz", "Poeira interna leve", "Alguns pontinhos soltos aparecem entre os vidros.", .96),
 ];
 
 // Acha um defeito pelo id guardado no save (fungo e névoa pesam mais numa lente do que numa câmera).
@@ -61,16 +62,16 @@ export function sortearEstado({ tipo, junk = false, raras = false, slr = false, 
     .filter(d => (!d.so || (d.so === "slr" && slr)) && (!d.af || af) && (!d.lente || lenteFixa || aleat() < .6));
   const defeitos = [];
   for (let i = 0; i < n * 3 && defeitos.length < n; i++) { const d = escolhe(lista, aleat); if (!defeitos.includes(d)) defeitos.push(d); }
-  return { nota, defeitos, inspecionado: false };
+  return { nota, defeitos };
 }
 
-// Valor de verdade (em ienes) depois da inspeção: valor de mercado × nota × defeitos.
+// Valor de verdade (em ienes), que o jogador só descobre na avaliação depois da compra: valor de mercado × nota × defeitos.
 export function valorReal(baseIene, estado) {
   return Math.round(estado.defeitos.reduce((v, d) => v * d.mult, baseIene * NOTAS[estado.nota].mult) / 100) * 100;
 }
 // Veredito de um negócio: compara o preço da etiqueta com o valor de verdade.
 export function veredito(preco, valor) {
-  if (valor >= preco * 1.6 && valor - preco >= 3000) return { k: "achado", txt: "Achado! Vale bem mais do que custa." };
+  if (valor >= preco * 1.6 && valor - preco >= 3000) return { k: "achado", txt: "Achado! Vale bem mais do que você pagou." };
   if (valor < preco * .8) return { k: "cilada", txt: "Cilada: caro para o estado em que está." };
   return { k: "justo", txt: "Preço justo." };
 }
