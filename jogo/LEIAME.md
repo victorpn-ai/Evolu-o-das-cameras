@@ -10,6 +10,8 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 - `jogo.js`: a loja (armários de vidro, ilha no meio, caixotes de junk, balcão, bandeirinhas, papéis, luzes) e o andar em primeira pessoa. Se o navegador não deixar travar o mouse, olha-se arrastando.
 - `estoque.js`: o sorteio do estoque. Lê as câmeras (`dados/cameras.json`) e as lentes do site (`dados/lentes/*.json`), separa por seção e entrega uma peça para cada lugar da loja, com mais chance para as antigas.
 - `achados.js`: nota da etiqueta, defeitos escondidos, valor de verdade e compatibilidade de montagem entre lente e câmera.
+- `carteira.js`: dinheiro, compras e o save no navegador.
+- `balcao.js`: vender, trocar e consertar (regras, preços e a tela do balcão).
 - `modelos.js`: lista dos modelos 3D (.glb), ligados à câmera do site pelo id da ficha.
 - `modelos/`: onde ficam os arquivos .glb.
 - `vendor/`: Three.js r187 (licença MIT em `vendor/LICENSE-three.txt`).
@@ -65,14 +67,29 @@ As raridades da vitrine do balcão ficam trancadas: ao pegar, o vendedor abre a 
 
 Carteira, número de visitas, total gasto e compras ficam salvos no navegador (localStorage, chave `kameraMori.v1`).
 A sacola não fica salva: o que não foi pago volta para a prateleira quando você sai.
-Cada visita nova traz +¥5,000 (`MESADA`, provisório até dar para vender e consertar).
 A ficha avisa quando você já tem aquela câmera ou lente. Para começar do zero, abra `jogo/?zerar=1`.
+
+## Vender, trocar e consertar (balcão)
+Na frente do balcão do fundo, à direita, **V** abre a lista do que é seu (`balcao.js`). As regras ficam no começo do arquivo:
+- **Vender:** a loja paga 60% do valor de verdade se a peça funciona e 45% se tem defeito sério (`PAGA`). O botão pede um segundo clique.
+- **Trocar:** com algo na sacola, dá para usar peças suas como parte do pagamento, e a loja paga 15 pontos a mais (`BONUS_TROCA`).
+  Se a troca valer mais que a sacola, a diferença volta em dinheiro, pelo preço de venda.
+- **Consertar:** cada defeito tem um custo fixo mais uma parte do valor (`CONSERTO`). Paga na hora, fica pronto na próxima visita.
+  Risco no vidro e separação de bálsamo não têm conserto. Junk consertada por inteiro vira 並品.
+- A loja compra 3 peças por visita (`POR_VISITA`), entre vendas e trocas, e não compra de volta no mesmo dia o que vendeu.
+- Peça comprada sem inspecionar precisa da avaliação do vendedor (grátis), que revela os defeitos.
+- Quem fica sem dinheiro e sem nada para vender recebe um adiantamento até ¥5,000 (`MINIMO`).
+
+Em casa, **N** volta outro dia: estoque novo e o que estava na oficina pronto. Recarregar a página faz o mesmo.
+Peça vendida sai da estante e aparece no álbum como "já foi sua".
+
+Numa simulação de 400 visitas, quem olha 20 peças de junk e vende as 3 melhores lucra uns ¥50 mil por visita (mediana).
 
 ## Álbum da coleção e conquistas
 **L** abre o álbum (`album.js`): todas as câmeras e lentes do site por seção da loja, das mais raras para as comuns,
 com o progresso por nível de raridade. Peça comprada aparece acesa (com a nota e quanto você pagou), peça que você já
 pegou na mão aparece meio apagada ("vista na loja") e o resto bem apagado. Filtros: tudo, só as minhas, faltam.
-As 14 conquistas (primeira compra, garimpeiro, olho clínico, kit completo, lenda...) são conferidas a cada compra,
+As 18 conquistas (primeira compra, garimpeiro, olho clínico, kit completo, lenda...) são conferidas a cada compra,
 inspeção e peça vista, e ficam no mesmo save (`vistas`, `inspecoes`, `conquistas`).
 
 ## Casa: a estante da coleção
