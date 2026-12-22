@@ -50,7 +50,7 @@ export const PAGINAS = [
       ["Destaques do dono", "As câmeras com o modelo 3D mais detalhado ficam abaixo da placa vermelha."],
       ["Caixotes de junk", "Bem baratas e quase sempre com defeito. De vez em quando aparece uma rara por engano."],
     ])}
-    ${teclas([[k("W", "A", "S", "D"), "Andar"], ["Mouse", "Olhar. Com uma peça na mão, gira a peça"], [k("Shift"), "Andar mais rápido"], [`Clique ou ${k("E")}`, "Pegar e devolver"], ["Roda do mouse", "Aproximar a peça da mão"]])}</div></div>` },
+    ${teclas([[k("W", "A", "S", "D"), "Andar"], ["Mouse", "Olhar. Com uma peça na mão, gira a peça"], [k("Shift"), "Andar mais rápido"], [k("X"), "Agachar e levantar, para ver as prateleiras de baixo"], [`Clique ou ${k("E")}`, "Pegar e devolver"], ["Roda do mouse", "Aproximar a peça da mão"]])}</div></div>` },
 
   { id: "testar", nome: "Testar antes de comprar", corpo: () => `
     <p class="gu-intro">Com a peça na mão, a ficha abre à direita. Aperte o número do teste que quiser fazer.</p>
@@ -112,7 +112,7 @@ export const PAGINAS = [
 
   { id: "teclas", nome: "Todas as teclas", corpo: () => `
     <div class="gu-colunas">
-    <section><h3>Andando</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [k("Shift"), "Andar mais rápido"], [`Clique ou ${k("E")}`, "Pegar a peça"], [k("Tab"), "Sacola"], [k("L"), "Álbum da coleção"], [k("H"), "Ir para casa"]])}</section>
+    <section><h3>Andando</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [k("Shift"), "Andar mais rápido"], [k("X"), "Agachar e levantar"], [`Clique ou ${k("E")}`, "Pegar a peça"], [k("Tab"), "Sacola"], [k("L"), "Álbum da coleção"], [k("H"), "Ir para casa"]])}</section>
     <section><h3>Com a peça na mão</h3>${teclas([["Mouse", "Girar"], ["Roda do mouse", "Aproximar"], [`${k("1")} a ${k("4")}`, "Fazer um teste"], [k("C"), "Pôr na sacola"], [k("F"), "Abrir a ficha no site"], [`Clique ou ${k("E")}`, "Devolver"]])}</section>
     <section><h3>No balcão</h3>${teclas([[k("B"), "Pagar a sacola"], [k("V"), "Avaliar, consertar, vender e trocar"]])}</section>
     <section><h3>Em casa</h3>${teclas([[k("A", "D"), "Andar de lado"], [k("W", "S"), "Aproximar e afastar"], [k("B"), "Bancada de trabalho"], [k("V"), "Vender online"], [k("H"), "Voltar para a loja"], [k("N"), "Voltar outro dia"]])}</section>
