@@ -115,7 +115,7 @@ export const PAGINAS = [
     <section><h3>Andando</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [k("Shift"), "Andar mais rápido"], [k("X"), "Agachar e levantar"], [`Clique ou ${k("E")}`, "Pegar a peça"], [k("Tab"), "Sacola"], [k("L"), "Álbum da coleção"], [k("H"), "Ir para casa"]])}</section>
     <section><h3>Com a peça na mão</h3>${teclas([["Mouse", "Girar"], ["Roda do mouse", "Aproximar"], [`${k("1")} a ${k("4")}`, "Fazer um teste"], [k("C"), "Pôr na sacola"], [k("F"), "Abrir a ficha no site"], [`Clique ou ${k("E")}`, "Devolver"]])}</section>
     <section><h3>No balcão</h3>${teclas([[k("B"), "Pagar a sacola"], [k("V"), "Avaliar, consertar, vender e trocar"]])}</section>
-    <section><h3>Em casa</h3>${teclas([[k("A", "D"), "Andar de lado"], [k("W", "S"), "Aproximar e afastar"], [k("B"), "Bancada de trabalho"], [k("V"), "Vender online"], [k("H"), "Voltar para a loja"], [k("N"), "Voltar outro dia"]])}</section>
+    <section><h3>Em casa</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [`Clique ou ${k("E")}`, "Ver a ficha, usar a mesa ou o notebook"], ["Roda do mouse", "Olhar mais de perto"], [k("B"), "Bancada de trabalho"], [k("V"), "Vender online"], [k("H"), "Voltar para a loja"], [k("N"), "Voltar outro dia"]])}</section>
     <section><h3>Sempre</h3>${teclas([[k("G"), "Abrir e fechar este guia"], [k("Esc"), "Pausar"]])}</section>
     <section><h3>Imagem</h3>${teclas([[k("T"), "Trocar a textura dos modelos 3D"], [k("P"), "Medidor de desempenho"]])}</section>
     </div>

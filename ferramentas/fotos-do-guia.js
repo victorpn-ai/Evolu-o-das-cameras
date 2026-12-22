@@ -52,7 +52,7 @@ const olhar = (p, de, para) => p.evaluate(([de, para]) => {
         loja.irParaCasa();
       });
       await p.waitForTimeout(9000);
-      await p.evaluate(() => { document.getElementById("casa").style.display = "none"; document.getElementById("bolso").style.display = "none"; const c = loja.casa(); c.roda(-1100); for (let i = 0; i < 40; i++) c.andar(.05, { KeyA: i < 5 }); loja.renderer.setPixelRatio(1.5); c.andar(0, {}); loja.renderer.render(c.cena, c.camera); });
+      await p.evaluate(() => { document.getElementById("casa").style.display = "none"; document.getElementById("bolso").style.display = "none"; const c = loja.casa(); c.camera.position.set(-.3, 1.5, 1.5); c.camera.lookAt(.1, 1.25, 0); loja.renderer.setPixelRatio(1.5); loja.renderer.shadowMap.needsUpdate = true; loja.renderer.render(c.cena, c.camera); });
       await foto("casa", 220, 60);
       await p.evaluate(() => { loja.voltarDaCasa(); const C = loja.SAVE.compras; C.splice(3);
         Object.assign(C[1], { inspecionado: false, visita: loja.SAVE.visitas, nota: "C" }); loja.camera.position.set(1.2, 1.6, -5); loja.abrirBalcao(); });

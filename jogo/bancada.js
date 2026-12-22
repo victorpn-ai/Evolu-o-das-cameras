@@ -16,10 +16,10 @@ const nomeDefeito = (id, tipo) => (defeitoDe(tipo, id) || defeitoDe("camera", id
 function el(tag, txt, classe) { const e = document.createElement(tag); if (txt) e.textContent = txt; if (classe) e.className = classe; return e; }
 function botao(txt, acao, dados = {}, classe = "") { const b = el("button", txt, classe); b.type = "button"; b.dataset.acao = acao; Object.assign(b.dataset, dados); return b; }
 
-// x: { avisar(txt, ms), aoMudar(): salva e atualiza a carteira, aoComprarFerramenta(): redesenha a mesa 3D }
+// x: { avisar(txt, ms), aoMudar(): salva e atualiza a carteira, aoComprarFerramenta(): redesenha a mesa 3D, aoFechar(porGesto) }
 export function montarTelaBancada(caixa, s, x) {
   let aba = "bancada", jogo = null;
-  caixa.innerHTML = `<button type="button" class="bn-fechar" title="Fechar (Esc)" aria-label="Fechar a bancada">×</button><div class="bn-miolo"></div>`;
+  caixa.innerHTML = `<button type="button" class="bn-fechar" title="Fechar (B ou Esc)" aria-label="Fechar a bancada">×</button><div class="bn-miolo"></div>`;
   const raiz = caixa.querySelector(".bn-miolo");
   const aberta = () => caixa.classList.contains("ver");
   const i = (c) => s.compras.indexOf(c);
@@ -172,9 +172,11 @@ export function montarTelaBancada(caixa, s, x) {
 
   function desenhar() { topo(); ({ bancada: desenharTrabalhos, ferramentas: desenharFerramentas, online: desenharOnline })[aba](); }
   function abrir(qual = aba) { aba = qual; jogo = null; desenhar(); caixa.classList.add("ver"); caixa.scrollTop = 0; }
-  function fechar() { if (jogo) { sairDoJogo(); return; } caixa.classList.remove("ver"); }
+  // porGesto: o navegador deixa travar o mouse de novo depois de um clique ou tecla, menos o Esc
+  function fechar(porGesto = true) { if (jogo) { sairDoJogo(); return; } caixa.classList.remove("ver"); x.aoFechar?.(porGesto); }
   function tecla(e) {
-    if (e.code === "Escape") { if (!e.repeat) fechar(); }
+    if (e.code === "Escape") { if (!e.repeat) fechar(false); }
+    else if (e.code === "KeyB" && !jogo) { if (!e.repeat) fechar(); }
     else if (jogo && (e.code === "Space" || e.code === "Enter")) { e.preventDefault(); if (!e.repeat) apertar(); }
   }
   caixa.addEventListener("click", e => {

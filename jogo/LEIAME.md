@@ -136,7 +136,8 @@ teste, avaliação e peça vista, e ficam no mesmo save (`vistas`, `inspecoes`, 
 **H** leva para casa (`casa.js`): um quarto com uma estante de 5 prateleiras (cabem 60 peças diferentes) com o que
 você comprou, das mais raras para as comuns, começando na altura dos olhos. Câmera com modelo 3D aparece com ele
 (versão "perto"); as outras, com uma miniatura da forma delas. Cada peça tem etiqueta com nome, raridade, nota e
-quantas você tem. Clique numa peça para ver a ficha; A/D anda de lado, W/S ou a roda aproximam; H volta para a loja.
+quantas você tem. Você anda pelo quarto como na loja (WASD, mouse, Shift, X); clique ou E numa peça mostra a ficha, na mesa abre a bancada
+e no notebook abre a venda online. A roda aproxima o olhar; H volta para a loja. As peças básicas dos modelos ficam em `formas3d.js`.
 Para ir para casa, a sacola precisa estar vazia (pague ou devolva).
 
 ## Pôr uma câmera de verdade (GLB do Meshy ou do Sketchfab)
