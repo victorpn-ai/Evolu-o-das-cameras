@@ -1,0 +1,8 @@
+/* controle da música, ao lado do botão do guia */
+#musica { position: fixed; left: 142px; bottom: 14px; display: flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 8px; background: rgba(0,0,0,.55); color: #d8cfc0; font-size: 13px; }
+#musica button { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+#musica button:hover { color: #fff; }
+#musica button:focus-visible, #musica input:focus-visible { outline: 2px solid #e9b44c; outline-offset: 3px; border-radius: 3px; }
+#musica kbd { padding: 0 5px; border: 1px solid #6b6153; border-radius: 3px; font: 11px ui-monospace, monospace; }
+#musica input { width: 70px; height: 14px; margin: 0; accent-color: #e9b44c; cursor: pointer; }
+#musica.muda input { display: none; }
