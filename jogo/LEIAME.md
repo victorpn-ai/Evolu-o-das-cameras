@@ -13,6 +13,8 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 - `inspecao.js`: os testes que o jogador escolhe, as pistas e o relógio da loja (duração da tarde e minutos de cada teste).
 - `carteira.js`: dinheiro, compras e o save no navegador.
 - `balcao.js`: vender, trocar e consertar (regras, preços e a tela do balcão).
+- `vendedor.js`: o Kenta atrás do balcão (modelo, gestos, cabeça que acompanha você, boca que segue o texto).
+- `conversa.js` e `conversa.css`: o que ele diz e a caixa de diálogo.
 - `guia.js` e `guia.css`: o guia "Como jogar" (tecla G ou botão da entrada), em 8 páginas. Os números das regras vêm de `carteira.js`, `inspecao.js` e `balcao.js`; as fotos de `guia/` saem do jogo com `node ferramentas/fotos-do-guia.js`. Tecla ou regra nova: atualize a página dela.
 - `modelos.js`: lista dos modelos 3D (.glb), ligados à câmera do site pelo id da ficha.
 - `modelos/`: onde ficam os arquivos .glb.
@@ -109,6 +111,19 @@ Peça vendida sai da estante e aparece no álbum como "já foi sua".
 
 Numa simulação de 400 visitas, quem olha 20 peças de junk e revende as 3 melhores lucra uns ¥39 mil por visita (mediana).
 Comprar junk às cegas para revender dá prejuízo médio de uns ¥1,200 por peça.
+
+## O vendedor
+Kenta Mori, neto do dono, fica em pé atrás do balcão. Mire nele e clique (ou **E**) para conversar; as opções se escolhem pelo
+número, ou com W/S e E. Conversar não gasta tempo da tarde. As falas ficam em `conversa.js`:
+- **Chegou alguma coisa boa?** A peça mais rara da vitrine e uma pista por visita sobre uma rara que caiu no junk (só a marca e o canto).
+- **Estou procurando…** Acha no estoque de verdade a mais barata do tipo pedido e a melhor que cabe na carteira, e diz onde estão.
+- **O que me diz da…** Fala da última peça que você pegou e indica uma lente que encaixa nela.
+- Dicas de teste, histórias da loja, e atalhos para pagar e para o balcão de negócios.
+
+Ele não conta defeito nem diz se o preço é bom antes da compra: isso é o jogo. Pechinchar ainda não existe.
+
+O modelo é um avatar da Microsoft Rocketbox (licença MIT, em `modelos/gente/LICENCA.txt`), montado com `ferramentas/vendedor/`.
+Para trocar a pessoa ou os gestos, mude o arquivo e a lista `MOVIMENTOS` em `montar.mjs`.
 
 ## Álbum da coleção e conquistas
 **L** abre o álbum (`album.js`): todas as câmeras e lentes do site por seção da loja, das mais raras para as comuns,

@@ -33,7 +33,7 @@ const olhar = (p, de, para) => p.evaluate(([de, para]) => {
       await p.addStyleTag({ content: "#bolso{display:none}" });
       await olhar(p, [.05, 1.6, -.4], [0, 1.3, -5]); await foto("loja", 220, 60);
       await olhar(p, [1.2, 1.6, -2], [0, .95, -2.6]); await foto("junk", 220, 100);
-      await olhar(p, [1.2, 1.6, -3.7], [1.2, 1.05, -7]); await foto("balcao", 220, 60);
+      await olhar(p, [1.2, 1.6, -3.7], [1.2, 1.05, -7]); await p.waitForFunction(() => loja.vendedor.pronto(), null, { polling: 300 }); await foto("balcao", 220, 60);
     }),
     comLoja(b, async (p, foto) => { // peça na mão, com um teste feito
       await p.evaluate(() => { loja.camera.position.set(1.2, 1.6, -2); loja.camera.lookAt(0, .95, -2.6); loja.pegar(loja.pegaveis.find(x => x.userData.ficha === "a1")); });
