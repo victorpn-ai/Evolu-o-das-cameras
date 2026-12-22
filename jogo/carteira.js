@@ -1,32 +1,44 @@
 // Carteira, sacola e compras do jogador, salvas no navegador (localStorage).
 //
-// O que fica salvo: dinheiro, número de visitas, total gasto e a lista do que você comprou
-// (com a nota, os defeitos, se inspecionou, quanto pagou e quanto vale). A sacola não fica salva:
+// O que fica salvo: dinheiro, número de visitas, total gasto e a lista do que você comprou e
+// que ainda é seu (com a nota, os defeitos, se inspecionou, quanto pagou e quanto vale). A sacola não fica salva:
 // o que não foi pago volta para a prateleira quando você sai da loja.
 //
 // Para começar do zero: abra o jogo com ?zerar=1 no endereço.
 
 const CHAVE = "kameraMori.v1";
 export const DINHEIRO_INICIAL = 80000;
-// Provisório até a etapa 8 (vender e consertar): cada visita nova traz um pouco de dinheiro.
-export const MESADA = 5000;
 
 function vazio() { return { versao: 1, dinheiro: DINHEIRO_INICIAL, visitas: 0, gasto: 0, compras: [] }; }
 
 export function carregar() {
-  if (new URLSearchParams(location.search).has("zerar")) { try { localStorage.removeItem(CHAVE); } catch { } }
+  const url = new URL(location.href);
+  if (url.searchParams.has("zerar")) {
+    try { localStorage.removeItem(CHAVE); } catch { }
+    // tira o ?zerar do endereço, para a próxima visita não apagar tudo de novo
+    url.searchParams.delete("zerar"); try { history.replaceState(null, "", url); } catch { }
+  }
   let d = null;
   try { d = JSON.parse(localStorage.getItem(CHAVE) || "null"); } catch { }
   if (!d || d.versao !== 1) d = vazio();
-  d.visitas++;
-  d.mesada = d.visitas > 1 ? MESADA : 0;
-  d.dinheiro += d.mesada;
+  // Recarregar a página continua a mesma visita (mesmo estoque, menos o que você levou). A visita só vira quando
+  // você vai embora (encerrarVisita) ou abre outra ?semente=.
+  const pedida = parseInt(url.searchParams.get("semente"));
+  if (d.semente == null || d.foiEmbora || (Number.isFinite(pedida) && pedida !== d.semente)) {
+    d.visitas++;
+    d.semente = Number.isFinite(pedida) ? pedida : Math.random() * 2 ** 32 >>> 0;
+    d.negociadas = 0; // quantas peças a loja já comprou de você nesta visita (balcao.js)
+    d.levadas = [];   // peças do estoque desta visita que você já comprou (número do sorteio)
+    delete d.foiEmbora;
+  }
   salvar(d);
   return d;
 }
 
+export function encerrarVisita(d) { d.foiEmbora = true; salvar(d); }
+
 export function salvar(d) {
-  try { const { mesada, ...resto } = d; localStorage.setItem(CHAVE, JSON.stringify(resto)); return true; } catch { return false; }
+  try { localStorage.setItem(CHAVE, JSON.stringify(d)); return true; } catch { return false; }
 }
 
 // Registro de uma peça comprada (só dados simples, para caber no localStorage e servir à coleção da etapa 7).

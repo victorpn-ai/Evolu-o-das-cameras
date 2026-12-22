@@ -45,6 +45,9 @@ const LENTE = [
   D("poeira", "Poeira interna leve", "Alguns pontinhos de poeira por dentro (não aparece na foto).", .96),
 ];
 
+// Acha um defeito pelo id guardado no save (fungo e névoa pesam mais numa lente do que numa câmera).
+export const defeitoDe = (tipo, id) => (tipo === "lente" ? LENTE : [...FILME, ...DIGITAL]).find(d => d.id === id);
+
 const escolhe = (l, aleat) => l[aleat() * l.length | 0];
 
 // Sorteia nota e defeitos de uma peça. tipo: "filme", "digital" ou "lente".

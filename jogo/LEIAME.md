@@ -10,6 +10,8 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 - `jogo.js`: a loja (armários de vidro, ilha no meio, caixotes de junk, balcão, bandeirinhas, papéis, luzes) e o andar em primeira pessoa. Se o navegador não deixar travar o mouse, olha-se arrastando.
 - `estoque.js`: o sorteio do estoque. Lê as câmeras (`dados/cameras.json`) e as lentes do site (`dados/lentes/*.json`), separa por seção e entrega uma peça para cada lugar da loja, com mais chance para as antigas.
 - `achados.js`: nota da etiqueta, defeitos escondidos, valor de verdade e compatibilidade de montagem entre lente e câmera.
+- `carteira.js`: dinheiro, compras e o save no navegador.
+- `balcao.js`: vender, trocar e consertar (regras, preços e a tela do balcão).
 - `modelos.js`: lista dos modelos 3D (.glb), ligados à câmera do site pelo id da ficha.
 - `modelos/`: onde ficam os arquivos .glb.
 - `vendor/`: Three.js r187 (licença MIT em `vendor/LICENSE-three.txt`).
@@ -26,7 +28,7 @@ A cada visita a loja sorteia, entre as câmeras do site, o que vai em cada lugar
 | Parede direita (コンパクト COMPACT) | compactas de filme, digitais e instantâneas |
 | Ilha, lado esquerdo (一眼レフ SLR) | SLRs de filme 35 mm |
 | Ilha, lado direito (動作確認済 TESTED OK) | de tudo; a prateleira com plaquinha vermelha mostra as câmeras com modelo 3D |
-| Caixotes de junk | câmeras e lentes baratas (até US$ 150), por ¥500 a ¥3,000, no estado. 5% de chance de cair uma raridade |
+| Caixotes de junk | câmeras e lentes baratas (até US$ 150), por 20% a 50% do valor de mercado, no estado (`PRECO_JUNK`). 5% de chance de cair uma raridade por ¥500 a ¥3,000 |
 | Vitrine do balcão | as raridades (a partir de US$ 800) e, na prateleira de cima, lentes caras (a partir de US$ 600) |
 
 A fileira da frente de cada armário mistura câmeras e lentes do site, e as lentes em pé no fundo também são do estoque: tudo dá para pegar e inspecionar.
@@ -38,7 +40,8 @@ então a loja tem mais câmera de filme que digital. Os armários de DSLR e mirr
 
 Câmera sem modelo 3D aparece com um modelo provisório da forma dela (SLR, DSLR, mirrorless, telemétrica,
 compacta, médio formato ou TLR), e também dá para pegar e ver a ficha. Quando a câmera ganha um .glb em
-`modelos.js`, ela aparece com o modelo 3D em qualquer lugar onde for sorteada. O preço sai da faixa
+`modelos.js`, ela aparece com o modelo 3D em qualquer lugar onde for sorteada. As câmeras atuais sem preço de usada no site usam 83% do lançamento
+(`LANCAMENTO` em `estoque.js`); a Ur-Leica e a Nikon I são peças de museu e não aparecem à venda. O preço sai da faixa
 "usada hoje" do site convertida em iene. Para repetir um sorteio, abra `jogo/?semente=123`.
 
 ## Achados: estado, defeitos e inspeção
@@ -65,14 +68,31 @@ As raridades da vitrine do balcão ficam trancadas: ao pegar, o vendedor abre a 
 
 Carteira, número de visitas, total gasto e compras ficam salvos no navegador (localStorage, chave `kameraMori.v1`).
 A sacola não fica salva: o que não foi pago volta para a prateleira quando você sai.
-Cada visita nova traz +¥5,000 (`MESADA`, provisório até dar para vender e consertar).
 A ficha avisa quando você já tem aquela câmera ou lente. Para começar do zero, abra `jogo/?zerar=1`.
+
+## Vender, trocar e consertar (balcão)
+Na frente do balcão do fundo, à direita, **V** abre a lista do que é seu (`balcao.js`). As regras ficam no começo do arquivo:
+- **Vender:** a loja paga 60% do valor de verdade se a peça funciona e 45% se tem defeito sério (`PAGA`). O botão pede um segundo clique.
+- **Trocar:** com algo na sacola, dá para usar peças suas como parte do pagamento, e a loja paga 15 pontos a mais (`BONUS_TROCA`).
+  Se a troca valer mais que a sacola, a diferença volta em dinheiro, pelo preço de venda.
+- **Consertar:** cada defeito tem um custo fixo mais uma parte do valor (`CONSERTO`). Paga na hora, fica pronto na próxima visita.
+  Risco no vidro e separação de bálsamo não têm conserto. Junk consertada por inteiro vira 並品.
+- A loja compra 3 peças por visita (`POR_VISITA`), entre vendas e trocas, e não compra de volta no mesmo dia o que vendeu.
+- Peça comprada sem inspecionar precisa da avaliação do vendedor (grátis), que revela os defeitos.
+- Quem fica sem dinheiro e sem nada para vender recebe um adiantamento até ¥5,000 (`MINIMO`).
+
+Em casa, **N** volta outro dia: estoque novo e o que estava na oficina pronto. O botão "Voltar outro dia" da tela de entrada faz o mesmo.
+Recarregar a página continua a mesma visita: mesmo estoque, sem o que você já levou (a semente fica no save).
+Peça vendida sai da estante e aparece no álbum como "já foi sua".
+
+Numa simulação de 400 visitas, quem olha 20 peças de junk e revende as 3 melhores lucra uns ¥39 mil por visita (mediana).
+Comprar junk às cegas para revender dá prejuízo médio de uns ¥1,200 por peça.
 
 ## Álbum da coleção e conquistas
 **L** abre o álbum (`album.js`): todas as câmeras e lentes do site por seção da loja, das mais raras para as comuns,
 com o progresso por nível de raridade. Peça comprada aparece acesa (com a nota e quanto você pagou), peça que você já
 pegou na mão aparece meio apagada ("vista na loja") e o resto bem apagado. Filtros: tudo, só as minhas, faltam.
-As 14 conquistas (primeira compra, garimpeiro, olho clínico, kit completo, lenda...) são conferidas a cada compra,
+As 18 conquistas (primeira compra, garimpeiro, olho clínico, kit completo, lenda...) são conferidas a cada compra,
 inspeção e peça vista, e ficam no mesmo save (`vistas`, `inspecoes`, `conquistas`).
 
 ## Casa: a estante da coleção

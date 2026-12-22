@@ -4,7 +4,7 @@
 // e marca o que você já viu na mão (vistas) e o que comprou. O progresso sai por nível de raridade.
 // As conquistas são conferidas depois de cada compra e inspeção; as novas aparecem num aviso.
 // Tudo fica no mesmo save da carteira (carteira.js).
-import { secao } from "./estoque.js";
+import { secao, MUSEU } from "./estoque.js";
 import { serve, lenteFixa, NOTAS } from "./achados.js";
 import { iene } from "./carteira.js";
 
@@ -38,6 +38,10 @@ export const CONQUISTAS = [
   { id: "decadas", nome: "Viagem no tempo", txt: "Ter câmeras de 5 décadas diferentes.", ok: (s, x) => new Set(cams(s).map(c => x.FICHAS[c.id]?.y).filter(Boolean).map(y => Math.floor(y / 10))).size >= 5 },
   { id: "dez", nome: "Prateleira cheia", txt: "Ter 10 peças diferentes.", ok: (s) => new Set(pecas(s).map(c => c.id)).size >= 10 },
   { id: "trinta", nome: "Colecionador", txt: "Ter 30 peças diferentes.", ok: (s) => new Set(pecas(s).map(c => c.id)).size >= 30 },
+  { id: "venda", nome: "Primeira venda", txt: "Vender uma peça no balcão.", ok: (s) => (s.vendas || 0) >= 1 },
+  { id: "troca", nome: "Negócio fechado", txt: "Dar uma peça na troca por outra.", ok: (s) => (s.trocas || 0) >= 1 },
+  { id: "conserto", nome: "Nova em folha", txt: "Receber 5 peças consertadas da oficina.", ok: (s) => (s.consertadas || 0) >= 5 },
+  { id: "lucro", nome: "Faro de negociante", txt: "Lucrar ¥30,000 numa peça só, já descontado o conserto.", ok: (s) => (s.melhorLucro || 0) >= 30000 },
   { id: "visto100", nome: "Rato de loja", txt: "Pegar na mão 100 peças diferentes.", ok: (s) => (s.vistas || []).length >= 100 },
 ];
 
@@ -54,7 +58,7 @@ function el(tag, txt, classe) { const e = document.createElement(tag); if (txt) 
 // Monta o álbum dentro de "raiz". x: { CATALOGO, LENTES, NIVEL_RR, nomeCamera }. filtro: "tudo" | "tenho" | "falta".
 export function desenharAlbum(raiz, s, x, filtro = "tudo") {
   const tenho = {}; for (const c of s.compras) (tenho[c.id] ||= []).push(c);
-  const vistas = new Set(s.vistas || []);
+  const vistas = new Set(s.vistas || []), tive = new Set(s.tive || []);
   const todas = [
     ...x.CATALOGO.map(c => ({ id: c.id, sec: secao(c), nome: x.nomeCamera(c), ano: c.y, rr: c.rr || 1 })),
     ...Object.values(x.LENTES).map(l => ({ id: l.id, sec: "lentes", nome: l.nome, ano: l.ano, rr: l.rr || 1 })),
@@ -62,7 +66,7 @@ export function desenharAlbum(raiz, s, x, filtro = "tudo") {
   const total = todas.length, n = todas.filter(p => tenho[p.id]).length;
   raiz.replaceChildren();
   const topo = el("div", "", "al-topo");
-  topo.append(el("h2", "Álbum da coleção"), el("div", `${n} de ${total} peças · ${vistas.size} vistas na mão · gasto ${iene(s.gasto || 0)} · ${s.visitas} ${s.visitas === 1 ? "visita" : "visitas"}`, "al-resumo"));
+  topo.append(el("h2", "Álbum da coleção"), el("div", `${n} de ${total} peças · ${vistas.size} vistas na mão · gasto ${iene(s.gasto || 0)}${s.ganho ? ` · recebido ${iene(s.ganho)}` : ""} · ${s.visitas} ${s.visitas === 1 ? "visita" : "visitas"}`, "al-resumo"));
   // progresso por raridade
   const barras = el("div", "", "al-barras");
   for (let r = 1; r <= 5; r++) {
@@ -105,7 +109,9 @@ export function desenharAlbum(raiz, s, x, filtro = "tudo") {
       if (minhas) {
         const m = minhas[minhas.length - 1], nota = NOTAS[m.nota];
         card.append(el("span", (minhas.length > 1 ? `×${minhas.length} · ` : "") + (nota ? nota.jp + " · " : "") + "pagou " + iene(m.pago), "al-info"));
-      } else if (vistas.has(p.id)) card.append(el("span", "vista na loja", "al-info"));
+      } else if (tive.has(p.id)) card.append(el("span", "já foi sua", "al-info"));
+      else if (MUSEU.has(p.id)) card.append(el("span", "peça de museu, não aparece à venda", "al-info"));
+      else if (vistas.has(p.id)) card.append(el("span", "vista na loja", "al-info"));
       card.title = nv ? `${nv.nome}: ${nv.desc}` : "";
       grade.append(card);
     }

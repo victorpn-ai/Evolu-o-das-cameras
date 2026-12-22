@@ -37,10 +37,17 @@ export function forma(c) {
   return s; // slr, dslr, mirrorless
 }
 
+// Câmeras que o site ainda não tem preço de usada (campo usd "—"). As atuais usam o preço de lançamento em dólar
+// (msrp de dados/fichas.json) × 0,83, a razão típica das câmeras de 2023 para cá que têm os dois preços.
+// Quando o site ganhar o preço de usada, é ele que vale.
+const LANCAMENTO = { r6iii: 2799, nz5ii: 1699, hx2d2: 7399, om3: 1999, s1ii: 3199, xe5: 1699, gfx100rf: 4899, a7v: 2899, xhalf: 849, s1rii: 3299, om5ii: 1199, r50v: 649, nzr: 2199 };
+// Peças de museu: sem preço de mercado que sirva para o jogo. Ficam no álbum, mas não aparecem na loja.
+export const MUSEU = new Set(["urleica", "nik1"]);
 // Faixa de preço em dólar do site ("200–400") → [200, 400].
 export function faixaUsd(c) {
   const m = String(c.usd || "").replace(/\./g, "").match(/(\d+)\D+(\d+)/);
-  return m ? [+m[1], +m[2]] : null;
+  if (m) return [+m[1], +m[2]];
+  const l = LANCAMENTO[c.id]; return l ? [l * .83, l * .83] : null;
 }
 // Faixa de preço em dólar de uma lente (campo preco.usd = [min, max]).
 export const faixaLente = (l) => Array.isArray(l.preco?.usd) ? l.preco.usd : null;
@@ -58,6 +65,10 @@ export function tamanhoLente(l) {
   const c = Math.min(.2, Math.max(.03, .025 + (l.peso_g || 300) / 1000 * .1));
   return { r, c };
 }
+// Preço do junk: parte do valor de mercado da peça em bom estado (a etiqueta não conta os defeitos).
+// Nem toda peça barata é bom negócio, então vale inspecionar. A rara que caiu ali por engano sai por ninharia.
+export const PRECO_JUNK = [.2, .5];
+const PRECO_ENGANO = [500, 800, 1000, 1500, 2000, 3000];
 const iene = (v) => "¥" + Math.max(100, Math.round(v / 100) * 100).toLocaleString("en-US");
 
 // O que cada lugar da loja vende. "secoes" vazias = qualquer câmera.
@@ -71,13 +82,13 @@ export const LUGARES = {
   // caixa de junk: as mais baratas (até US$ 150 na ponta de baixo) e comuns ou incomuns, de qualquer seção
   // De vez em quando (5%) uma rara cai no junk por engano: é o achado.
   junk: { secoes: [], filtro: (c) => { const f = faixaUsd(c); return (!f || f[0] <= 150) && (c.rr || 1) <= 2; }, junk: true, surpresa: "junkRara" },
-  junkRara: { secoes: [], filtro: (c) => (c.rr || 1) >= 3, junk: true },
+  junkRara: { secoes: [], filtro: (c) => (c.rr || 1) >= 3, junk: true, engano: true },
   // vitrine do balcão: raras, muito raras e lendárias
   raras: { secoes: [], filtro: (c) => (c.rr || 1) >= 3, raras: true },
   // lentes do site
   lentes: { lentes: true },
   lentesJunk: { lentes: true, filtro: (l) => { const f = faixaLente(l); return !f || f[0] <= 120; }, junk: true, surpresa: "lentesJunkRara" },
-  lentesJunkRara: { lentes: true, filtro: (l) => { const f = faixaLente(l); return f && f[0] >= 400; }, junk: true },
+  lentesJunkRara: { lentes: true, filtro: (l) => { const f = faixaLente(l); return f && f[0] >= 400; }, junk: true, engano: true },
   lentesRaras: { lentes: true, filtro: (l) => { const f = faixaLente(l); return f && f[0] >= 600; }, raras: true },
 };
 
@@ -100,12 +111,13 @@ export function criarEstoque(cameras, semente = Math.random() * 2 ** 32 | 0, len
     return lista[lista.length - 1];
   }
   const usadas = new Set();
+  let numero = 0; // número da peça no sorteio: com a mesma semente, a mesma peça tem o mesmo número
   const filas = {};
   function fila(lugar) {
     if (filas[lugar]) return filas[lugar];
     const regra = LUGARES[lugar] || LUGARES.misto;
     const lista = regra.lentes ? lentes.filter(l => !regra.filtro || regra.filtro(l))
-      : cameras.filter(c => (!regra.secoes.length || regra.secoes.includes(secao(c))) && (!regra.filtro || regra.filtro(c)));
+      : cameras.filter(c => !MUSEU.has(c.id) && (!regra.secoes.length || regra.secoes.includes(secao(c))) && (!regra.filtro || regra.filtro(c)));
     return (filas[lugar] = { regra, lista });
   }
   // Próxima peça para um lugar. Prefere uma que ainda não está na loja, mas repete às vezes
@@ -127,10 +139,11 @@ export function criarEstoque(cameras, semente = Math.random() * 2 ** 32 | 0, len
       : sortearEstado({ tipo: /^Filme/.test(c.s || "") || /Instantâneo|Polaroid|Instax/.test(c.s || "") ? "filme" : "digital", junk: regra.junk, raras: regra.raras, slr: secao(c) === "slr", lenteFixa: lenteFixa(c) }, aleat);
     let preco;
     // o preço varia: a loja erra para mais ou para menos (entre -15% e +20%)
-    if (regra.junk) preco = iene([500, 800, 1000, 1000, 1500, 2000, 3000][aleat() * 7 | 0] * (lente ? 1.5 : 1));
+    if (regra.engano) preco = iene(PRECO_ENGANO[aleat() * PRECO_ENGANO.length | 0]);
+    else if (regra.junk) preco = iene(Math.max(300, base * (PRECO_JUNK[0] + aleat() * (PRECO_JUNK[1] - PRECO_JUNK[0]))));
     else preco = iene(base * { A: 1.15, B: 1, C: .82 }[estado.nota] * (.85 + aleat() * .35));
     const valor = valorReal(base, estado);
-    const peca = { preco, precoNum: +preco.replace(/\D/g, ""), valor, estado, junk: !!regra.junk, vitrine: !!regra.raras };
+    const peca = { n: numero++, preco, precoNum: +preco.replace(/\D/g, ""), valor, estado, junk: !!regra.junk, vitrine: !!regra.raras };
     if (lente) return { ...peca, lente: c, tam: tamanhoLente(c) };
     return { ...peca, camera: c, forma: forma(c) };
   }
