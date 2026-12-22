@@ -65,7 +65,7 @@ export const pesoRaridade = (x) => PESO_RARIDADE[x.rr || 1] ?? 1;
 // Tamanho do modelo provisório de uma lente: raio pelo filtro, comprimento pelo peso.
 export function tamanhoLente(l) {
   const r = Math.min(.05, Math.max(.022, (l.filtro_mm ? l.filtro_mm / 2000 : .026) + .005));
-  const c = Math.min(.2, Math.max(.03, .025 + (l.peso_g || 300) / 1000 * .1));
+  const c = Math.min(.185, Math.max(.03, .025 + (l.peso_g || 300) / 1000 * .1));
   return { r, c };
 }
 // Preço do junk: parte do valor de mercado da peça em bom estado (a etiqueta não conta os defeitos).
