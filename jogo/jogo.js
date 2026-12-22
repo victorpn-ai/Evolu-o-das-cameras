@@ -14,6 +14,7 @@ import { desenharAlbum, conferirConquistas } from "./album.js";
 import { desenharBalcao, buscarNaOficina, socorro, vender, consertar, contaTroca, entregarNaTroca, impedimento, restam } from "./balcao.js";
 import { montarCasa, CABEM } from "./casa.js";
 import { montarGuia } from "./guia.js";
+import { montarEscada } from "./escada.js";
 import { NOTAS, defeitoDe, veredito, serve, lenteFixa } from "./achados.js";
 import { TARDE, hora, testesDe, testesFeitos, anotarTeste, pistasDe, aVista, daTempo, fechou } from "./inspecao.js";
 
@@ -76,12 +77,12 @@ document.body.prepend(renderer.domElement);
 
 const cena = new THREE.Scene();
 const MAT_MIRA = new THREE.MeshBasicMaterial();
-cena.background = new THREE.Color(0x101214);
+renderer.setClearColor(0x101214); // sem fundo próprio: pela porta aparece a cena da rua (escada.js)
 const pmrem = new THREE.PMREMGenerator(renderer);
 cena.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 cena.environmentIntensity = 0.45;
 
-const camera = new THREE.PerspectiveCamera(72, innerWidth / innerHeight, 0.03, 40);
+const camera = new THREE.PerspectiveCamera(72, innerWidth / innerHeight, 0.03, 80);
 camera.position.set(0.05, OLHO, -0.55);
 
 // ---------- texturas desenhadas no código ----------
@@ -213,7 +214,6 @@ const M = {
   luz: new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xf4f8ff, emissiveIntensity: 2.6 }),
   ledArmario: new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xf8fbff, emissiveIntensity: 2.2 }),
   tapeteVerde: new THREE.MeshStandardMaterial({ color: 0x2f6b4a, roughness: .8 }),
-  rua: new THREE.MeshStandardMaterial({ color: 0x252b33, emissive: 0x1e2630, emissiveIntensity: .7 }),
 };
 
 const geoCaixa = new THREE.BoxGeometry(1, 1, 1);
@@ -531,19 +531,20 @@ plano(FUNDO, ALT, M.parede, XE, ALT / 2, -FUNDO / 2, Math.PI / 2);
 plano(FUNDO, ALT, M.parede, XD, ALT / 2, -FUNDO / 2, -Math.PI / 2);
 plano(LARG, ALT, M.parede, 0, ALT / 2, -FUNDO);
 
-// Frente: porta de vidro, rua de noite lá fora e a parede da entrada cheia de papéis.
+// Frente: a porta de vidro que dá para a escada (escada.js) e a parede da entrada cheia de papéis.
+let escada;
 {
   const xp0 = -.4, xp1 = .55;
-  plano(xp1 - xp0, ALT - .25, M.vidro, (xp0 + xp1) / 2, (ALT - .25) / 2, -.01);
+  escada = montarEscada({ cena, renderer, pmrem, M, vao: { x0: xp0, x1: xp1, alto: ALT - .25 } });
   caixa(LARG, .25, .1, 0, ALT - .125, 0, M.branco, false);
   caixa(.05, ALT, .1, xp0, ALT / 2, 0, M.aluminio, false); caixa(.05, ALT, .1, xp1, ALT / 2, 0, M.aluminio, false);
   plano(XD - xp1, ALT - .25, M.parede, (XD + xp1) / 2, (ALT - .25) / 2, -.02, Math.PI);
-  plano(LARG + 6, ALT + 3, M.rua, 0, ALT / 2, 3, Math.PI);
+  plano(xp0 - XE, ALT - .25, M.parede, (XE + xp0) / 2, (ALT - .25) / 2, -.005, Math.PI);
   quadro(placa(["営業時間", ["AM10:30~PM7:30", .7], ["中古カメラ", .6]], { w: 256, h: 256, fundo: "#fbfaf6", cor: "#222" }), .3, .3, 1.0, 1.65, -.03, Math.PI);
   quadro(placa(["CARD OK", ["カード使えます", .6]], { w: 256, h: 128, fundo: "#1f4fa8" }), .26, .13, 1.35, 1.45, -.03, Math.PI);
   quadro(placa(["TAX FREE", ["免税", .8]], { w: 256, h: 128, fundo: "#c3261c" }), .26, .13, 1.62, 1.45, -.03, Math.PI);
   for (let i = 0; i < 6; i++) quadro(papel(i % 2 ? "foto" : "aviso"), .2, .25, .8 + (i % 3) * .3, .95 + (i / 3 | 0) * .32, -.03, Math.PI, raiz, rnd(-.05, .05));
-  solido(XE, XD, -.05, .5);
+  solido(XE, xp0, -.05, .06); solido(xp1, XD, -.05, .06);
 }
 
 // Armários: frente esquerda (de costas para a rua), parede esquerda, fundo, parede direita e a ilha do meio.
@@ -1378,7 +1379,10 @@ addEventListener("keyup", e => { teclas[e.code] = false; });
 addEventListener("blur", () => { for (const k in teclas) teclas[k] = false; });
 
 function livre(x, z) {
-  if (x < XE + RAIO || x > XD - RAIO || z > -RAIO || z < -FUNDO + RAIO) return false;
+  if (z > -RAIO && sacola.length) { avisar("店員「お会計がまだです」 Pague ou devolva o que está na sacola antes de sair (Tab mostra a sacola).", 4000); return false; }
+  if (z > RAIO) return escada.livre(x, z);
+  if (z > -RAIO && !escada.livre(x, z)) return false;
+  if (x < XE + RAIO || x > XD - RAIO || z < -FUNDO + RAIO) return false;
   for (const [a, b, c, d] of solidos) if (x > a - RAIO && x < b + RAIO && z > c - RAIO && z < d + RAIO) return false;
   return true;
 }
@@ -1400,12 +1404,13 @@ function frame() {
       if (livre(p.x, p.z + dz)) p.z += dz;
       passo += vel * 7;
     }
-    camera.position.y = OLHO + Math.sin(passo) * .01;
+    camera.position.y = OLHO + escada.chao(camera.position.z) + Math.sin(passo) * .01;
   }
+  escada.andar(dt, camera.position);
   andarInspecao(agora);
   conferirPerto();
   if (controles.isLocked || arrasto) atualizarMira();
-  renderer.render(cena, camera);
+  escada.desenhar(camera);
   ajustarResolucao(agora);
 }
 // mede ~1 s de quadros; abaixo de ~45/s baixa a resolução, acima de ~58/s sobe de novo
@@ -1432,4 +1437,4 @@ renderer.setAnimationLoop(frame);
 addEventListener("resize", () => { casa?.redimensionar(); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
 // Para testes: window.loja expõe a cena e as funções principais.
-window.loja = { guia, abrirGuia, abrirBalcao, fecharBalcao, novaVisita, troca, irParaCasa, voltarDaCasa, casa: () => casa, SAVE, sacola, porNaSacola, pagar, tirarDaSacola, THREE, cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, pegavelDeItem, testar, testesDe };
+window.loja = { escada, livre, guia, abrirGuia, abrirBalcao, fecharBalcao, novaVisita, troca, irParaCasa, voltarDaCasa, casa: () => casa, SAVE, sacola, porNaSacola, pagar, tirarDaSacola, THREE, cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, pegavelDeItem, testar, testesDe };
