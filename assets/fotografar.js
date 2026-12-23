@@ -6278,7 +6278,7 @@ function legenda(c,r){const P=JG.cam.perfil(B[r.cam]);return[(B[r.cam]?qn(B[r.ca
 function baixa(cv,linhas,nome){
  const w=cv.width,h=cv.height,fs=Math.max(14,Math.round(w/44)),pad=fs,out=document.createElement("canvas");out.width=w;out.height=h+pad*4+fs*linhas.length*1.4;
  const g=out.getContext("2d");g.fillStyle="#f4f1ea";g.fillRect(0,0,out.width,out.height);g.drawImage(cv,0,0);
- g.fillStyle="#7d5f25";g.fillRect(0,h,w,3);g.fillStyle="#16130f";g.font="600 "+fs*1.15+"px Fraunces,Georgia,serif";g.fillText("A Evolução das Câmeras · Fotografar",pad,h+pad*2);
+ g.fillStyle="#7d5f25";g.fillRect(0,h,w,3);g.fillStyle="#16130f";g.font="600 "+fs*1.15+"px Fraunces,Georgia,serif";g.fillText("Minha Câmera · Fotografar",pad,h+pad*2);
  g.font="400 "+fs+"px 'DM Sans',system-ui,sans-serif";linhas.forEach((l,i)=>g.fillText(l,pad,h+pad*3.2+i*fs*1.4));
  out.toBlob(async b=>{if(!b)return;try{const r=await saveFile(nome,b);say(r==="declined"?"Download cancelado":"Foto baixada")}catch(e){say("Não consegui baixar a foto")}},"image/png")}
 function baixarAtual(){const l=S.last;if(!l)return;const{cv}=fotoCanvas(l.o,1200);baixa(cv,legenda(null,{cam:l.x.cam,lente:l.x.lente,o:l.o,cena:l.x.cena,ts:Date.now()}),"fotografar-"+Date.now()+".png")}

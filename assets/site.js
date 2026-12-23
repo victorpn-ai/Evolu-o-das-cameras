@@ -168,7 +168,7 @@ window.tab=function(k,np){
  const ch=k!==window.__ct;window.__ct=k;_tab(k);
  qa(".tab").forEach(b=>b.dataset.tab==k?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
  qa("[role=main]").forEach(e=>e.removeAttribute("role"));const m=$(MAIN[k]);if(m)m.setAttribute("role","main");
- document.title=(k=="tree"?"":((window.TITULOS&&TITULOS[k])||TT[k])+" · ")+"A Evolução das Câmeras";
+ document.title=k=="tree"?"Minha Câmera · compare câmeras, lentes e preços":((window.TITULOS&&TITULOS[k])||TT[k])+" · Minha Câmera";
  if(!np&&ch){try{history.pushState(null,"","#"+enc())}catch(e){}}
 };
 addEventListener("popstate",()=>{if(app.classList.contains("hide"))return;const t=window.tAtual?tAtual():(new URLSearchParams(location.hash.slice(1)).get("t")||"tree");if(TABS[t]&&t!=window.__ct)window.tab(t,true)});
@@ -691,7 +691,7 @@ function showLinkBox(){const d=qs("#wsh-ld");if(d){d.open=true;linkOpen=true}con
 async function copyLink(){if(!WL.items.length)return;const L=linkFor(WL.items);
  if(await copyText(L.url))toast(L.cut?"Link copiado. "+plural(L.cut,"nota ficou","notas ficaram")+" de fora para o link não ficar longo.":"Link da lista copiado");else showLinkBox()}
 async function shareLink(){if(!WL.items.length)return;const L=linkFor(WL.items);
- try{await navigator.share({title:"Minha lista de desejos de câmeras",text:"Minha lista de desejos ("+plural(WL.items.length,"câmera","câmeras")+") em A Evolução das Câmeras",url:L.url})}
+ try{await navigator.share({title:"Minha lista de desejos de câmeras",text:"Minha lista de desejos ("+plural(WL.items.length,"câmera","câmeras")+") em Minha Câmera",url:L.url})}
  catch(e){if(e&&e.name=="AbortError")return;if(await copyText(L.url))toast("Link da lista copiado");else showLinkBox()}}
 function updateLinkBox(){const i=qs("#wsh-lk");if(!i||SH)return;const L=linkFor(WL.items);i.value=L.url;
  const s=qs("#wsh-ln");if(s)s.textContent=L.url.length+" caracteres"+(L.cut?" · "+plural(L.cut,"nota fora","notas fora")+", para o link não ficar longo":"")}
@@ -717,7 +717,7 @@ async function restore(file){
  }catch(e){toast("Esse arquivo não parece um backup da lista de desejos. Escolha o desejos-camera.json.")}}
 function asText(items){const m=MKB[WL.mk],t=totals(items);
  const L=items.map((x,i)=>{const c=B[x.id],r=pm(c,WL.mk);return(i+1)+". "+qn(c)+" ("+c.y+")"+(x.p?" · prioridade "+PN[x.p].toLowerCase():"")+(r?" · "+m.n+": "+prange(c,WL.mk)+(r.conf=="v"?" (visto)":" (estimado)"):"")+(x.n?" · "+x.n:"")});
- return"Minha lista de desejos · A Evolução das Câmeras\n\n"+L.join("\n")+(t.n?"\n\nTotal estimado ("+m.n+"): "+rangeTxt(t):"")+"\n\nAbrir a lista: "+linkFor(WL.items).url}
+ return"Minha lista de desejos · Minha Câmera\n\n"+L.join("\n")+(t.n?"\n\nTotal estimado ("+m.n+"): "+rangeTxt(t):"")+"\n\nAbrir a lista: "+linkFor(WL.items).url}
 async function copyAsText(){if(!WL.items.length)return;if(await copyText(asText(sortedList(WL.items))))toast("Lista copiada como texto");else toast("Não consegui copiar. Tente o backup ou o link.")}
 async function saveCsv(){if(!WL.items.length)return;
  const q=s=>{s=String(s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'},m=MKB[WL.mk];
@@ -940,9 +940,10 @@ $("#home").addEventListener("click",()=>{heroMine();heroCounters()});
  const sh=document.createElement("div");sh.id="more";sh.hidden=true;sh.setAttribute("role","group");sh.setAttribute("aria-label","Mais seções");
  $("#app").append(sh);
  const fill=()=>{sh.innerHTML=sec().map(b=>{const ic=b.querySelector(".ti"),lb=(b.querySelector(".tx")||b).textContent.trim();
-  return '<button type="button" data-more="'+b.dataset.tab+'"'+(window.__ct===b.dataset.tab?' class="on" aria-current="page"':"")+'>'+(ic?ic.outerHTML.replace('class="ti"','class="ic"'):"")+'<span>'+esc(lb)+'</span></button>'}).join("")};
+  return '<button type="button" data-more="'+b.dataset.tab+'"'+(window.__ct===b.dataset.tab?' class="on" aria-current="page"':"")+'>'+(ic?ic.outerHTML.replace('class="ti"','class="ic"'):"")+'<span>'+esc(lb)+'</span></button>'}).join("")+
+  qa("a.tab",tabs).map(a=>'<a href="'+esc(a.getAttribute("href"))+'">'+a.querySelector(".ti").outerHTML.replace('class="ti"','class="ic"')+'<span>'+esc(a.querySelector(".tx").textContent)+'</span></a>').join("")};
  const close=(back)=>{if(sh.hidden)return;sh.hidden=true;mb.setAttribute("aria-expanded","false");if(back)mb.focus()};
- mb.onclick=()=>{if(!sh.hidden){close();return}fill();sh.hidden=false;mb.setAttribute("aria-expanded","true");const f=sh.querySelector("button");if(f)f.focus()};
+ mb.onclick=()=>{if(!sh.hidden){close();return}fill();sh.hidden=false;mb.setAttribute("aria-expanded","true");const f=sh.querySelector("button,a");if(f)f.focus()};
  sh.addEventListener("click",e=>{const b=e.target.closest("[data-more]");if(b){close();window.tab(b.dataset.more)}});
  document.addEventListener("click",e=>{if(!sh.hidden&&!e.target.closest("#more,#more-b"))close()});
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sh.hidden){close(true);e.stopPropagation()}},true);

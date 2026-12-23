@@ -19,7 +19,7 @@ window.tab=function(k,np){
  const ch=k!==window.__ct;window.__ct=k;_tab(k);
  qa(".tab").forEach(b=>b.dataset.tab==k?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
  qa("[role=main]").forEach(e=>e.removeAttribute("role"));const m=$(MAIN[k]);if(m)m.setAttribute("role","main");
- document.title=(k=="tree"?"":((window.TITULOS&&TITULOS[k])||TT[k])+" · ")+"A Evolução das Câmeras";
+ document.title=k=="tree"?"Minha Câmera · compare câmeras, lentes e preços":((window.TITULOS&&TITULOS[k])||TT[k])+" · Minha Câmera";
  if(!np&&ch){try{history.pushState(null,"","#"+enc())}catch(e){}}
 };
 addEventListener("popstate",()=>{if(app.classList.contains("hide"))return;const t=window.tAtual?tAtual():(new URLSearchParams(location.hash.slice(1)).get("t")||"tree");if(TABS[t]&&t!=window.__ct)window.tab(t,true)});

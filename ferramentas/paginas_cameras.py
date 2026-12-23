@@ -214,10 +214,10 @@ class Paginas:
 
     # ---------- página inteira ----------
     def moldura(self, pasta, titulo, desc, corpo, assets, extra=""):
-        pre = "../" * pasta.count("/"); url = self.SITE + pasta; t = titulo + " · A Evolução das Câmeras"
+        pre = "../" * pasta.count("/"); url = self.SITE + pasta; t = titulo + " · Minha Câmera"
         pwa = re.sub(r'(href=")(?!https?:)', r"\g<1>" + pre, self.pwa)
         nav = "".join(f'<a href="{pre}{u}"{" aria-current=page" if u == pasta else ""}>{n}</a>' for u, n in
-                      [("", "Mapa"), ("cameras/", "Câmeras"), ("lista/", "Lista"), ("lentes/", "Lentes"), ("busca/", "Busca ideal"), ("colecao/", "Minha coleção"), ("desejos/", "Desejos")])
+                      [("", "Mapa"), ("cameras/", "Câmeras"), ("lista/", "Lista"), ("lentes/", "Lentes"), ("busca/", "Busca ideal"), ("colecao/", "Minha coleção"), ("desejos/", "Desejos"), ("kamera-mori/", "Jogo")])
         m = (self.R / (SRC + "pagina.html")).read_text(encoding="utf-8")
         for k, v in {"PRE": pre, "TITULO": esc(t), "DESC": esc(desc), "URL": url, "SITE": self.SITE, "NAV": nav, "CSS": assets["camera.css"], "JS": assets["camera.js"],
                      "PWA": pwa, "EXTRA": extra, "CORPO": corpo}.items():   # CORPO por último: o texto das câmeras não passa pelas trocas

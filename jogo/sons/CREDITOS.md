@@ -1,0 +1,24 @@
+# Músicas, vozes e sons: origem e licença
+
+A página de créditos do site (`creditos/`) é montada a partir das tabelas daqui. Som novo de terceiros: acrescente uma linha.
+O que não está nas tabelas foi criado para o jogo pelos programas de `ferramentas/`.
+
+## Instrumentos e vozes
+
+| O que é | Autor | Licença | Endereço |
+| --- | --- | --- | --- |
+| FluidR3 GM, instrumentos das músicas | Frank Wen | MIT | |
+| Kokoro-82M, gerador das vozes | hexgrad | Apache 2.0 | https://huggingface.co/hexgrad/Kokoro-82M |
+| Koniwa, leituras usadas para treinar as vozes japonesas | projeto Koniwa | CC BY | https://github.com/koniwa/koniwa |
+
+## Gravações do OpenGameArt
+
+| O que é | Autor | Licença | Endereço |
+| --- | --- | --- | --- |
+| Vento e rio do parque | Thimras | CC0 | https://opengameart.org/content/park-ambiences |
+| Pássaros | isaiah658 | CC0 | https://opengameart.org/content/ambient-bird-sounds |
+| Cigarras | syncopika | CC0 | https://opengameart.org/content/cicada-sounds |
+| Ondas | RandomMind | CC0 | https://opengameart.org/content/sea-and-river-wave-sounds |
+| Chuva | XeonFolf | CC0 | https://opengameart.org/content/amb-rain-loop-1 |
+| Passos | Fantozzi | CC0 | https://opengameart.org/content/fantozzis-footsteps-grasssand-stone |
+| Estrada, metal e madeira | rubberduck | CC0 | https://opengameart.org/content/100-cc0-sfx-2 |
