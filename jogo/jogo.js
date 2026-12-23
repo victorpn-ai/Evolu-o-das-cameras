@@ -10,6 +10,7 @@ import { RoomEnvironment } from "./vendor/addons/environments/RoomEnvironment.js
 import { MODELOS } from "./modelos.js";
 import { criarEstoque, gerador, faixaIene, forma as formaDe } from "./estoque.js";
 import { PECAS_VISUAIS, criarLotes, malhaSolta, montarCamera, lenteVisual } from "./provisorias.js";
+import * as carga from "./carregamento.js";
 import { carregar, salvar, encerrarVisita, registro, iene as ieneFmt } from "./carteira.js";
 import { desenharAlbum, conferirConquistas } from "./album.js";
 import { desenharBalcao, buscarNaOficina, socorro, vender, consertar, contaTroca, entregarNaTroca, impedimento, restam } from "./balcao.js";
@@ -953,7 +954,7 @@ function linha(rotulo, valor) {
 function el(tag, txt, classe) { const e = document.createElement(tag); if (txt) e.textContent = txt; if (classe) e.className = classe; return e; }
 // a faixa de preço do site em iene, para comparar com a etiqueta
 const emIene = (x) => { const f = faixaIene(x); return f ? ` (${ieneFmt(f[0])}${f[1] > f[0] ? ` a ${ieneFmt(f[1])}` : ""})` : ""; };
-const AVISO_FECHOU = "店員「閉店です」 A loja está fechando. Pague o que quiser levar e volte outro dia (H vai para casa).";
+const AVISO_FECHOU = "店員「閉店です」 A loja está fechando. Pague o que quiser levar e durma em casa para voltar amanhã (H vai para casa).";
 const num = (v) => String(v).replace(".", ",");
 // Última câmera que você pegou: as lentes dizem se servem nela.
 let ultimaCamera = null;
@@ -1172,7 +1173,7 @@ const pertoDoCaixa = () => camera.position.x > .6 && camera.position.z < -4.3;
 const noBalcao = () => SAVE.compras.length > 0 && pertoDoCaixa();
 function atualizarBolso() {
   const t = totalSacola(), falta = t > SAVE.dinheiro;
-  bolso.replaceChildren(el("span", SAVE.livre ? "Modo livre · " : `${hora(SAVE.minutos)} `, fechou(SAVE) ? "falta" : ""), el("span", SAVE.livre ? "" : fechou(SAVE) ? "fechando · " : `(fecha às ${hora(TARDE)}) · `, "fraco"), el("span", "Carteira "), el("b", ieneFmt(SAVE.dinheiro)));
+  bolso.replaceChildren(el("span", `Dia ${SAVE.dia}`, "dia"), " ", el("span", SAVE.livre ? "Modo livre · " : `${hora(SAVE.minutos)} `, fechou(SAVE) ? "falta" : ""), el("span", SAVE.livre ? "" : fechou(SAVE) ? "fechando · " : `(fecha às ${hora(TARDE)}) · `, "fraco"), el("span", "Carteira "), el("b", ieneFmt(SAVE.dinheiro)));
   if (sacola.length) bolso.append(el("span", ` · Sacola ${sacola.length} `), el("b", ieneFmt(t), falta ? "falta" : ""));
   bolso.append(el("span", ` · ${SAVE.compras.length} na coleção`, "fraco"));
   if (!painelSacola.classList.contains("ver")) return;
@@ -1352,9 +1353,13 @@ function abrirGuia(pagina) {
 }
 document.getElementById("ler-guia").addEventListener("click", e => { e.stopPropagation(); abrirGuia("visita"); });
 document.getElementById("abrir-guia").addEventListener("click", e => { e.currentTarget.blur(); abrirGuia(); });
-// Nova visita: a loja sorteia outro estoque e a oficina entrega o que ficou pronto.
-function novaVisita() {
-  if (sacola.length) { avisar("Pague ou devolva o que está na sacola antes de ir embora."); return; }
+// Dormir passa o dia: a loja sorteia outro estoque, e a oficina e os anúncios trazem o que ficou pronto.
+// A página recarrega para montar a loja nova; a tela de carregamento cobre do fechar ao abrir dos olhos.
+async function dormir() {
+  if (passando) return;
+  passando = true; for (const k in teclas) teclas[k] = false;
+  await carga.abrir({ de: { lugar: "cama", marca: `DIA ${SAVE.dia}` }, texto: "Boa noite", detalhe: `Fim do dia ${SAVE.dia}` });
+  await espera(700); // tempo de ler, antes de a página recarregar
   encerrarVisita(SAVE);
   const url = new URL(location.href);
   if (url.searchParams.has("semente")) { url.searchParams.delete("semente"); location.replace(url); } else location.reload();
@@ -1363,26 +1368,46 @@ function novaVisita() {
 let casa = null;
 // Na calçada, depois da escada, dá para ir embora para casa; pela porta de casa você volta para a mesma calçada.
 const naRua = () => !casa && camera.position.z > 5.6;
-const cortina = document.createElement("div"); let passando = false;
-cortina.style.cssText = "position:fixed;inset:0;z-index:4;background:#000;opacity:0;pointer-events:none;transition:opacity .3s";
-document.body.append(cortina);
-// escurece a tela, troca de lugar e clareia
-function passarPelaPorta(trocar) {
+let passando = false;
+// Troca de ambiente com a tela de carregamento por cima: ela só sai quando o lugar novo está pronto para desenhar.
+async function viajar(quadro, trocar) {
   if (passando) return;
   passando = true; for (const k in teclas) teclas[k] = false;
-  cortina.style.opacity = 1;
-  setTimeout(() => { trocar(); setTimeout(() => { cortina.style.opacity = 0; passando = false; }, 120); }, 320);
+  await carga.abrir(quadro);
+  try { trocar(); await aquecer(); }
+  finally { await carga.fechar(); passando = false; }
 }
-function sairDaRua() {
-  if (sacola.length) irParaCasa(); // só avisa que falta pagar
-  else passarPelaPorta(() => irParaCasa({ pelaPorta: true }));
+const espera = (ms) => new Promise(ok => setTimeout(ok, ms));
+// Prepara o ambiente atual por inteiro (modelos baixados, materiais compilados, texturas na placa de vídeo), para
+// nada disso acontecer enquanto você anda. Internet lenta não prende: depois de 8 s entra assim mesmo.
+async function aquecer() {
+  const cenas = casa ? [casa.cena] : [escada.cena, cena], cam = casa ? casa.camera : camera;
+  await Promise.race([espera(8000), Promise.allSettled([...glbs.values()]).then(() => espera(0))]);
+  await Promise.race([espera(8000), Promise.allSettled(cenas.map(c => renderer.compileAsync(c, cam)))]);
+  if (!casa) lotes.atualizar(cam, true);
+  for (const c of cenas) { // desenha uma vez também o que está fora da vista
+    const fora = []; c.traverse(o => { if (o.frustumCulled) { fora.push(o); o.frustumCulled = false; } });
+    atualizarSombras(); renderer.render(c, cam);
+    for (const o of fora) o.frustumCulled = true;
+  }
+  atualizarSombras();
 }
-function sairDeCasa() {
-  passarPelaPorta(() => { voltarDaCasa(); camera.position.set(.08, OLHO + escada.chao(6.3), 6.3); camera.rotation.set(-.12, 0, 0, "YXZ"); });
+const naFita = (lugar) => ({ lugar, marca: `DIA ${SAVE.dia}` });
+const semSacola = () => { if (sacola.length) avisar("Pague ou devolva o que está na sacola antes de ir para casa (Tab mostra a sacola).", 4500); return !sacola.length; };
+function viajarParaCasa(pelaPorta = false) {
+  if (passando || !semSacola()) return;
+  if (!controles.isLocked && !arrasto) travarMouse(); // agora, enquanto a tecla ainda vale como permissão
+  viajar({ de: naFita(pelaPorta ? "rua" : "loja"), para: naFita("casa"), texto: "Indo para casa" }, () => irParaCasa({ pelaPorta }));
+}
+function viajarParaLoja(pelaPorta = false) {
+  viajar({ de: naFita("casa"), para: naFita(pelaPorta ? "rua" : "loja"), texto: "Voltando para a loja" }, () => {
+    voltarDaCasa(); if (!pelaPorta) return;
+    camera.position.set(.08, OLHO + escada.chao(6.3), 6.3); camera.rotation.set(-.12, 0, 0, "YXZ");
+  });
 }
 const casaHud = document.getElementById("casa");
-function irParaCasa({ pelaPorta = false } = {}) {
-  if (sacola.length) { avisar("Pague ou devolva o que está na sacola antes de ir para casa (Tab mostra a sacola).", 4500); return; }
+function irParaCasa({ pelaPorta = false, acordou = false } = {}) {
+  if (!semSacola()) return;
   devolver(); fecharAlbum(); painel.classList.remove("ver");
   const grupos = new Map();
   const naOficina = SAVE.compras.filter(c => c.conserto).length;
@@ -1392,10 +1417,10 @@ function irParaCasa({ pelaPorta = false } = {}) {
     return { ...c, linha2: `${"◆".repeat(c.rr)} ${NOTAS[c.nota]?.jp || ""}${c.n > 1 ? " ×" + c.n : ""}`, cor: nv?.cor || "#888",
       forma: f ? formaDe(f) : "lente", antiga: (f?.y || 2000) < 1988, modelo: f ? COM_MODELO.get(c.id) : null };
   });
-  casa = montarCasa({ pecas, env: cena.environment, ferramentas: SAVE.ferramentas, sombra: atualizarSombras, pelaPorta, abrirModelo: (m) => abrirGlb({ arquivo: m.perto || m.arquivo }).then(obj => { if (obj) normalizar(obj, m.tamanho); return obj; }) });
+  casa = montarCasa({ pecas, env: cena.environment, ferramentas: SAVE.ferramentas, sombra: atualizarSombras, pelaPorta, acordou, abrirModelo: (m) => abrirGlb({ arquivo: m.perto || m.arquivo }).then(obj => { if (obj) normalizar(obj, m.tamanho); return obj; }) });
   // a pé, com os mesmos controles da loja: o mouse passa a girar a câmera da casa
   controles.object = casa.camera; agachado = false; altura = OLHO; alvoCasa = null;
-  entrada.style.display = "none"; dica.classList.remove("ver"); retomarCasa();
+  entrada.style.display = "none"; dica.classList.remove("ver"); retomarCasa(false);
   casaHud.querySelector(".casa-n").textContent = pecas.length ? `${pecas.length} ${pecas.length === 1 ? "peça" : "peças"} na estante` + (pecas.length > CABEM ? ` (cabem ${CABEM}; as mais raras ficam)` : "") : naOficina ? "A estante está vazia" : "A estante está vazia. Compre alguma coisa na loja!";
   if (naOficina) casaHud.querySelector(".casa-n").textContent += ` · ${naOficina} na oficina`;
   casaHud.classList.add("ver");
@@ -1406,7 +1431,7 @@ const bancada = montarTelaBancada(document.getElementById("bancada"), SAVE, {
 });
 // O que está na mira dentro de casa: uma peça da estante, a mesa ou o notebook.
 let alvoCasa = null, fichaDe = null;
-const DICA_CASA = { bancada: "Clique ou E para usar a bancada", online: "Clique ou E para vender online", porta: "Clique ou E para ir à loja · N para ir outro dia (estoque novo)" };
+const DICA_CASA = { bancada: "Clique ou E para usar a bancada", online: "Clique ou E para vender online", porta: "Clique ou E para ir à loja", cama: `Clique ou E para dormir até o dia ${SAVE.dia + 1} (estoque novo na loja)` };
 function mirarNaCasa() {
   alvoCasa = casa.mirar();
   mira.classList.toggle("alvo", !!alvoCasa);
@@ -1415,7 +1440,8 @@ function mirarNaCasa() {
   if (fichaDe && alvoCasa?.peca !== fichaDe) { fichaDe = null; painel.classList.remove("ver"); } // olhou para outro lado
 }
 function acaoNaCasa() {
-  if (alvoCasa?.abre === "porta") { sairDeCasa(); return; }
+  if (alvoCasa?.abre === "porta") { viajarParaLoja(true); return; }
+  if (alvoCasa?.abre === "cama") { dormir(); return; }
   if (alvoCasa?.abre) { abrirBancada(alvoCasa.abre); return; }
   const p = alvoCasa?.peca; if (!p || p === fichaDe) { fichaDe = null; painel.classList.remove("ver"); return; }
   const u = { nome: p.nome, ficha: p.tipo === "camera" ? p.id : undefined, lente: p.tipo === "lente" ? p.id : undefined };
@@ -1437,6 +1463,7 @@ function abrirBancada(aba) {
 function voltarDaCasa() {
   if (!casa) return;
   casa.cena.traverse(o => { o.geometry?.dispose?.(); o.shadow?.dispose?.(); const m = o.material; if (m && !o.userData.glb) { m.map?.dispose?.(); m.emissiveMap?.dispose?.(); m.dispose?.(); } });
+  if (SAVE.acordou) { delete SAVE.acordou; salvar(SAVE); }
   casa = null; casaHud.classList.remove("ver"); painel.classList.remove("ver"); dica.classList.remove("ver");
   controles.object = camera; agachado = false; altura = OLHO; fichaDe = null;
   if (!arrasto && !controles.isLocked) { entrada.style.display = "flex"; } else mira.style.display = "block";
@@ -1449,7 +1476,6 @@ const chegada = [
   noticiasOnline(ONLINE),
   AJUDA && `Você estava sem dinheiro: o dono te adiantou ${ieneFmt(AJUDA)}.`,
 ].filter(Boolean).join(" ");
-if (chegada) setTimeout(() => avisar(chegada, 5000 + chegada.length * 25), 1500);
 const _qa = new THREE.Quaternion(), EIXO_Y = new THREE.Vector3(0, 1, 0), EIXO_X = new THREE.Vector3(1, 0, 0), EIXO_Z = new THREE.Vector3(0, 0, 1);
 function girarNaMao(dx, dy) {
   const m = segurando.p.userData.miolo;
@@ -1477,7 +1503,6 @@ function modoArrasto() {
   arrasto = true; entrada.style.display = "none"; mira.style.display = casa && bancada.aberta() ? "none" : "block"; dica.classList.remove("ver");
   avisar("Segure o botão do mouse e arraste para olhar. WASD para andar. Clique numa câmera para pegar.", 6000);
 }
-document.getElementById("outro-dia").addEventListener("click", e => { e.stopPropagation(); novaVisita(); });
 // Modo livre: sem relógio, para passear e testar à vontade. Vale na hora e fica no save.
 const botaoLivre = document.getElementById("modo-livre");
 const rotuloLivre = () => { botaoLivre.textContent = SAVE.livre ? "Modo livre: ligado (sem relógio)" : "Modo livre: desligado"; };
@@ -1497,7 +1522,7 @@ renderer.domElement.addEventListener("pointerdown", () => { moveu = 0; if (arras
 // clique: com o mouse travado, pega ou devolve; no modo arrastar, só conta se o mouse quase não andou
 // (com o mouse travado, o navegador entrega o clique ao body, não ao canvas)
 addEventListener("pointerup", (e) => {
-  if (e.target !== renderer.domElement && !controles.isLocked) return;
+  if (passando || (e.target !== renderer.domElement && !controles.isLocked)) return;
   if (casa) {
     if (bancada.aberta() || guia.aberto()) return;
     if (!controles.isLocked && !arrasto) travarMouse(); else if (controles.isLocked || moveu < 6) acaoNaCasa();
@@ -1518,6 +1543,7 @@ addEventListener("pointermove", (e) => {
 
 const teclas = {};
 addEventListener("keydown", e => {
+  if (passando || carga.cobre()) { if (e.code === "Tab") e.preventDefault(); return; }
   if (guia.aberto()) { if (!e.repeat || e.code.startsWith("Arrow")) guia.tecla(e); else if (e.code === "Tab") e.preventDefault(); return; }
   if (conversa.aberta()) { if (e.code !== "KeyG") { if (!e.repeat) conversa.tecla(e); else if (e.code === "Tab") e.preventDefault(); return; } conversa.fechar(); }
   if (bancada.aberta() && (bancada.trabalhando() || e.code !== "KeyG")) { bancada.tecla(e); return; }
@@ -1525,9 +1551,9 @@ addEventListener("keydown", e => {
   if (balcaoAberto()) { if (e.code === "KeyV" || e.code === "Escape") fecharBalcao(); return; }
   teclas[e.code] = true;
   if (e.repeat) return;
-  if (e.code === "KeyH") { casa ? voltarDaCasa() : irParaCasa(); return; }
-  if (casa) { if (e.code === "KeyE" && (controles.isLocked || arrasto)) { acaoNaCasa(); return; } if (e.code === "KeyX" && !e.ctrlKey && !e.metaKey) agachado = !agachado; if (e.code === "KeyB") abrirBancada("bancada"); if (e.code === "KeyV") abrirBancada("online"); if (e.code === "KeyN") novaVisita(); if (e.code === "Escape") painel.classList.remove("ver"); if (e.code === "KeyP") alternarMedidor(); return; }
-  if (e.code === "KeyE" && (controles.isLocked || arrasto)) { if (naRua() && !segurando) sairDaRua(); else acao(); }
+  if (e.code === "KeyH") { casa ? viajarParaLoja() : viajarParaCasa(); return; }
+  if (casa) { if (e.code === "KeyE" && (controles.isLocked || arrasto)) { acaoNaCasa(); return; } if (e.code === "KeyX" && !e.ctrlKey && !e.metaKey) agachado = !agachado; if (e.code === "KeyB") abrirBancada("bancada"); if (e.code === "KeyV") abrirBancada("online"); if (e.code === "KeyN") avisar("Para passar o dia, durma: clique na cama da sala.", 4000); if (e.code === "Escape") painel.classList.remove("ver"); if (e.code === "KeyP") alternarMedidor(); return; }
+  if (e.code === "KeyE" && (controles.isLocked || arrasto)) { if (naRua() && !segurando) viajarParaCasa(true); else acao(); }
   if (e.code === "KeyF" && segurando) abrirNoSite();
   if (e.code === "KeyI" && segurando) avisar("Escolha um teste na ficha e aperte o número dele.");
   if (/^Digit[1-9]$/.test(e.code) && segurando) { const est = segurando.p.userData.est; if (est?.estado) testar(testesDe(est)[+e.code.slice(5) - 1]); return; }
@@ -1577,8 +1603,9 @@ function caminhar(cam, livreEm, dt, podeAndar = true) {
 }
 function frame() {
   const agora = performance.now(), dt = Math.min((agora - antes) / 1000, .05); antes = agora;
+  if (carga.cobre()) { qMedidos = 0; inicioMedida = agora; return; } // atrás da tela de carregamento
   if (casa) {
-    if ((controles.isLocked || arrasto) && !bancada.aberta() && !guia.aberto()) { caminhar(casa.camera, casa.livre, passando ? 0 : dt); casa.camera.position.y += casa.chao(casa.camera.position.x, casa.camera.position.z); mirarNaCasa(); }
+    if ((controles.isLocked || arrasto) && !bancada.aberta() && !guia.aberto()) { caminhar(casa.camera, casa.livre, dt); casa.camera.position.y += casa.chao(casa.camera.position.x, casa.camera.position.z); mirarNaCasa(); }
     casa.andar(dt);
     renderer.render(casa.cena, casa.camera); ajustarResolucao(agora); return;
   }
@@ -1613,7 +1640,10 @@ function alternarMedidor() {
   document.body.append(medidor);
 }
 renderer.setAnimationLoop(frame);
+// Fim da montagem: depois de dormir você acorda em casa; nos outros casos, na entrada da loja.
+if (SAVE.acordou) irParaCasa({ acordou: true });
+aquecer().finally(carga.fechar).then(() => { if (chegada) setTimeout(() => avisar(chegada, 5000 + chegada.length * 25), 600); });
 addEventListener("resize", () => { casa?.redimensionar(); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
 // Para testes: window.loja expõe a cena e as funções principais.
-window.loja = { lotes, escada, vendedor, conversa, conversar, falas, guia, abrirGuia, abrirBalcao, fecharBalcao, bancada, abrirBancada, novaVisita, troca, irParaCasa, voltarDaCasa, casa: () => casa, SAVE, sacola, porNaSacola, pagar, tirarDaSacola, THREE, cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, inst, malhasInst, ETIQUETAS, livre, pegavelDeItem, testar, testesDe };
+window.loja = { lotes, escada, vendedor, conversa, conversar, falas, guia, abrirGuia, abrirBalcao, fecharBalcao, bancada, abrirBancada, dormir, aquecer, troca, irParaCasa, voltarDaCasa, casa: () => casa, SAVE, sacola, porNaSacola, pagar, tirarDaSacola, THREE, cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, inst, malhasInst, ETIQUETAS, livre, pegavelDeItem, testar, testesDe };
