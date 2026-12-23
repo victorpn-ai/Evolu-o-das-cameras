@@ -16,7 +16,7 @@ const MARCAS_AVALIAR = [[34, 49], [96, 72]], MARCAS_NEGOCIO = [[31, 80]];
 // três passos, faixa verde na foto da bancada
 const MARCAS_BANCADA = [[56, 25], [71, 41]];
 // marca verde, marca amarela na foto da revelação
-const MARCAS_REVELAR = [[50, 50], [40, 40]];
+const MARCAS_REVELAR = [[57, 39], [18, 32]];
 const pc = (v) => Math.round(v * 100) + "%";
 const k = (...teclas) => teclas.map(t => `<kbd>${t}</kbd>`).join(" ");
 // Foto com marcas numeradas. marcas: [x%, y%] na ordem da legenda.
