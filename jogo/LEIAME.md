@@ -12,17 +12,22 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 - `provisorias.js`: o desenho em código das câmeras (15 formatos) e lentes (5) que ainda não têm modelo 3D. Cada formato tem três níveis de detalhe (longe, meio, perto e na mão), e só entra no desenho o que está à sua frente. Depois de mudar um deles, rode `ferramentas/conferir-provisorias.js`, que confere as medidas e salva uma folha com todos.
 - `achados.js`: nota da etiqueta, defeitos escondidos, valor de verdade e compatibilidade de montagem entre lente e câmera.
 - `inspecao.js`: os testes que o jogador escolhe, as pistas e o relógio da loja (duração da tarde e minutos de cada teste).
+- `carregamento.js` e `carregamento.css`: a tela de carregamento (tira de filme) da abertura, das trocas entre loja, rua e casa e da noite de sono. As fotos de `carga/` saem do jogo com `node ferramentas/fotos-da-carga.js`. Ambiente novo: troque por `viajar(...)`, em `jogo.js`, que só mostra o lugar depois de `aquecer()` preparar tudo.
+- `tutorial.js` e `tutorial.css`: o dia 1 guiado (da primeira conversa até dormir). O passo é deduzido do save, da mão e da sacola, então aceita outra ordem, outra peça e recarregar. Regra nova na compra ou na avaliação: confira `passoAtual()`. Para ver de novo: "Fazer o tutorial" ou "Começar do zero" na entrada.
 - `carteira.js`: dinheiro, compras e o save no navegador.
-- `balcao.js`: vender, trocar e consertar (regras, preços e a tela do balcão).
+- `balcao.js`: vender e trocar (regras, preços e a tela do balcão) e os preços do conserto.
+- `assistencia.js`: avaliação paga e conserto com o Tanaka-san. `tecnica3d.js`: a oficina dele por dentro (a fachada fica em `escada.js`). `pechincha.js`: baixar o preço mostrando defeitos.
 - `escada.js`: o lado de fora da loja (patamar, escada até a calçada e a rua à noite) e a porta de correr. Veja "Lado de fora".
 - `vendedor.js`: o Mori-san atrás do balcão (boneco low poly montado em código, gestos, cabeça que acompanha você, boca que segue o texto).
 - `conversa.js` e `conversa.css`: o que ele diz e a caixa de diálogo.
 - `ferramentas/conferir-atravessados.js` (na raiz do repositório): abre a loja e lista os objetos que se atravessam. Rode depois de mudar móveis, caixotes ou modelos. Cada modelo 3D precisa do campo `medidas` em `modelos.js`, para a loja reservar o espaço dele.
-- `guia.js` e `guia.css`: o guia "Como jogar" (tecla G ou botão da entrada), em 8 páginas. Os números das regras vêm de `carteira.js`, `inspecao.js` e `balcao.js`; as fotos de `guia/` saem do jogo com `node ferramentas/fotos-do-guia.js`. Tecla ou regra nova: atualize a página dela.
+- `guia.js` e `guia.css`: o guia "Como jogar" (tecla G ou botão da entrada), em 11 páginas. Os números das regras vêm de `carteira.js`, `inspecao.js` e `balcao.js`; as fotos de `guia/` saem do jogo com `node ferramentas/fotos-do-guia.js`. Tecla ou regra nova: atualize a página dela.
 - `musica.js` e `musica.css`: a trilha de fundo, a tecla M e o volume (guardados no navegador). A música (`musica/kamera-mori.mp3`) é original: a partitura e a gravação saem de `python3 ferramentas/musica.py`, com os instrumentos FluidR3 GM (de Frank Wen, licença MIT).
 - `sons.js` e `sons/`: a voz do Mori-san e o som dos testes de disparo e de foto, que muda conforme a câmera e o defeito. Tudo sai de `ferramentas/sons.py`: os obturadores são sintetizados e a voz é gerada pelo Kokoro-82M (Apache 2.0), voz `jm_kumo`, treinada com a leitura de "Kumo no ito" do corpus [Koniwa](https://github.com/koniwa/koniwa/blob/master/source/tnc/tnc__kumonoito.txt) (CC BY).
 - `modelos.js`: lista dos modelos 3D (.glb), ligados à câmera do site pelo id da ficha.
+- `marcas.js`: faixas e placas que mostram a área de cada marca nas estantes.
 - `modelos/`: onde ficam os arquivos .glb.
+- `objetos3d.js` e `modelos/casa/`: objetos prontos da casa (escovas, sapatos, plantas, vaso sanitário…), com a posição de cada um. Origem e licença em `modelos/casa/CREDITOS.md`. Um novo: ponha o original e as medidas em `ferramentas/objetos-da-casa.mjs`, rode e adicione uma linha em `LUGARES`.
 - `vendor/`: Three.js r187 (licença MIT em `vendor/LICENSE-three.txt`).
 
 ## Estoque sorteado
@@ -39,6 +44,18 @@ A cada visita a loja sorteia, entre as câmeras do site, o que vai em cada lugar
 | Ilha, lado direito (動作確認済 TESTED OK) | de tudo; a prateleira com plaquinha vermelha mostra as câmeras com modelo 3D |
 | Caixotes de junk | câmeras e lentes baratas (até US$ 150), por 20% a 50% do valor de mercado, no estado (`PRECO_JUNK`). 5% de chance de cair uma raridade por ¥500 a ¥3,000 |
 | Vitrine do balcão | as raridades (a partir de US$ 800) e, na prateleira de cima, lentes caras (a partir de US$ 600) |
+
+### Áreas de cada marca
+Dentro de cada armário (que já é de um tipo só), as peças ficam juntas por marca. `zonas()` em `estoque.js` divide as prateleiras entre as
+marcas conforme o quanto cada uma aparece no sorteio e quantos modelos tem; as pequenas vão para "Outras marcas". No armário do fundo,
+a coluna da esquerda é das telemétricas e a da direita, do médio formato. `marcas.js` desenha a faixa colorida de cada prateleira e a
+placa no começo de cada área (cores e nomes em japonês na lista `MARCAS`). As lentes seguem a marca da área.
+
+### Surpresas nas vitrines
+Números em `SURPRESAS` (`estoque.js`). As raras por engano do junk são à parte.
+- **Etiqueta antiga**: 1,5% das câmeras (e 0,15% das lentes) dos armários têm o preço de anos atrás, de 35% a 55% do mercado. O papel é amarelado, e o Mori-san conta em que canto está uma delas.
+- **Joia**: 1% das câmeras dos armários é muito rara ou lendária, pelo preço de mercado, se a marca da área tiver uma. Somando com o sorteio comum, sai uma lendária nos armários a cada 1 ou 2 visitas (antes, 2 a 3).
+- **Peça do dia** (本日の一品): em 35% das visitas, a vitrine do balcão abre com uma muito rara ou lendária.
 
 A fileira da frente de cada armário mistura câmeras e lentes do site, e as lentes em pé no fundo também são do estoque: tudo dá para pegar e testar.
 Cada peça tem a sua etiqueta, com o nome, a nota em japonês (美品, 良品, 並品, ジャンク) e o preço. As etiquetas são desenhadas em poucas texturas grandes (`montarEtiquetas`).
@@ -74,11 +91,11 @@ Com a peça na mão, a ficha lista os testes que servem para ela, e o número fa
 
 O jogo mostra só a **pista**, sem o nome do defeito, o valor ou um veredito. O jogador compara com a faixa "usada hoje",
 que a ficha mostra também em iene. Couro e borracha soltos aparecem de graça, só de pegar a peça. Câmera que não liga e
-obturador travado escondem o que mais aquele teste mostraria. A resposta vem na avaliação do vendedor, depois da compra:
+obturador travado escondem o que mais aquele teste mostraria. A resposta vem na avaliação do técnico (paga):
 defeitos, valor e se foi achado ou cilada.
 
 **Relógio:** a visita vai das 14:00 às 18:00, e só os testes gastam tempo (dá para uns 20). Depois disso não dá mais para testar,
-mas dá para pagar, negociar e voltar outro dia. A hora e os testes feitos ficam no save, então recarregar a página não devolve
+mas dá para pagar, negociar e ir dormir em casa. A hora e os testes feitos ficam no save, então recarregar a página não devolve
 tempo. O botão **Modo livre** da tela de entrada desliga o relógio.
 
 Fungo, névoa e riscos aparecem desenhados no vidro da lente depois do teste contra a luz. O preço da etiqueta varia de -15% a +20% em cima do valor de mercado.
@@ -99,18 +116,33 @@ Carteira, número de visitas, total gasto e compras ficam salvos no navegador (l
 A sacola não fica salva: o que não foi pago volta para a prateleira quando você sai.
 A ficha avisa quando você já tem aquela câmera ou lente. Para começar do zero, abra `jogo/?zerar=1`.
 
-## Vender, trocar e consertar (balcão)
+## Assistência técnica
+O Tanaka-san tem a oficina dele na rua, na porta ao lado da escada (田中カメラ修理). Suba, chegue perto da porta e aperte **E**. A oficina é uma cena à
+parte (`tecnica3d.js`), e as regras ficam em `assistencia.js`. Ele só atende peça que já é sua: a
+certeza sobre os defeitos vem depois de pagar, e esse é o risco da compra. Lá dentro, clique nele ou aperte **V**; **E** na porta volta para a rua:
+- **Avaliar:** diz os defeitos e o valor. Custa ¥500 mais 5% do que você pagou, até ¥8,000 (`AVALIACAO`). Se faltar dinheiro, ele aceita o que
+  você tiver.
+- **Consertar:** cada defeito tem um custo fixo mais uma parte do valor (`CONSERTO`, em `balcao.js`). Paga na hora, fica pronto na próxima visita.
+  Risco no vidro e separação de bálsamo não têm conserto. Junk consertada por inteiro vira 並品.
+
+## Pechinchar
+Com a peça na sacola, a conversa com o Mori-san tem "Dá para baixar o preço?". As regras ficam no começo de `pechincha.js`:
+- O jogador escolhe o que mostrar entre o que já descobriu (à vista ou pistas dos testes). Mostrar uma pista normal gasta a paciência dele.
+- O desconto é 60% do que o defeito tira do valor (35% no junk), somando no máximo 50% do preço (35% no junk).
+- Insistir dá mais 40% de desconto em metade das vezes. Se falhar, metade do desconto volta. Com 3 mancadas ele para até a próxima visita.
+- Preço combinado, argumentos usados e paciência ficam no save: recarregar não dá outra chance.
+
+## Vender e trocar (balcão)
 Na frente do balcão do fundo, à direita, **V** abre a lista do que é seu (`balcao.js`). As regras ficam no começo do arquivo:
 - **Vender:** a loja paga 60% do valor de verdade se a peça funciona e 45% se tem defeito sério (`PAGA`). O botão pede um segundo clique.
 - **Trocar:** com algo na sacola, dá para usar peças suas como parte do pagamento, e a loja paga 15 pontos a mais (`BONUS_TROCA`).
   Se a troca valer mais que a sacola, a diferença volta em dinheiro, pelo preço de venda.
-- **Consertar:** cada defeito tem um custo fixo mais uma parte do valor (`CONSERTO`). Paga na hora, fica pronto na próxima visita.
-  Risco no vidro e separação de bálsamo não têm conserto. Junk consertada por inteiro vira 並品.
 - A loja compra 3 peças por visita (`POR_VISITA`), entre vendas e trocas, e não compra de volta no mesmo dia o que vendeu.
-- Toda peça comprada precisa da avaliação do vendedor (grátis) antes de vender ou consertar. É ela que revela os defeitos e o valor.
+- Toda peça comprada precisa da avaliação do técnico antes de vender ou consertar. É ela que revela os defeitos e o valor.
 - Quem fica sem dinheiro e sem nada para vender recebe um adiantamento até ¥5,000 (`MINIMO`).
 
-Em casa, **N** volta outro dia: estoque novo e o que estava na oficina pronto. O botão "Voltar outro dia" da tela de entrada faz o mesmo.
+**Dias:** para passar o dia, vá para casa e clique na cama. Você acorda em casa no dia seguinte, com estoque novo na loja, a oficina pronta e o resultado
+dos anúncios. O dia fica em `SAVE.dia`: um inteiro que começa em 1 e só sobe dormindo (`visitas` também sobe, e com `?semente=` sobe sozinho).
 Recarregar a página continua a mesma visita: mesmo estoque, sem o que você já levou (a semente fica no save).
 Peça vendida sai da estante e aparece no álbum como "já foi sua".
 
@@ -125,20 +157,23 @@ número, ou com W/S e E. Conversar não gasta tempo da tarde. As falas ficam em 
 - **O que me diz da…** Fala da última peça que você pegou e indica uma lente que encaixa nela.
 - Dicas de teste, histórias da loja, e atalhos para pagar e para o balcão de negócios.
 
-Ele não conta defeito nem diz se o preço é bom antes da compra: isso é o jogo. Pechinchar ainda não existe.
+Ele não conta defeito nem diz se o preço é bom antes da compra: isso é o jogo.
 
 É um senhor low poly montado em código, sem arquivo de modelo: as cores ficam em `COR` e os gestos em `POSES` (`vendedor.js`).
 
 ## Bancada em casa e venda online
 Em casa, **B** (ou clique na mesa) abre a bancada e **V** (ou clique no notebook) abre a venda online. As regras ficam em `oficina.js`,
 a tela em `bancada.js` e a mesa 3D em `bancada3d.js`.
-- **Testar em casa:** mostra os defeitos que as suas ferramentas alcançam. Se não sobrar nada escondido, vale como a avaliação do vendedor.
+- **Testar em casa:** mostra os defeitos que as suas ferramentas alcançam. Se não sobrar nada escondido, vale como a avaliação do técnico.
 - **Consertar:** 3 passos de mira. Com 2 acertos a peça fica pronta na hora; com nenhum, perde 10% do valor (`ESTRAGO`). O material custa 35% do preço
   da oficina da loja (`MATERIAL`). Cabem 3 consertos por visita (`POR_NOITE`). A experiência alarga a faixa certa.
 - **Ferramentas** (`FERRAMENTAS`): o kit básico vem de graça. As outras vão de ¥5,000 a ¥120,000; o microscópio e a bancada de mestre
   liberam as peças acima de ¥50,000 e de ¥200,000. Cada compra aparece na mesa.
 - **Vender online:** três preços, cada um com a sua chance por visita (`PRECOS`). O site fica com 10% e o envio custa ¥800. Defeito sério que você
   não conhecia volta como devolução e tira 2 pontos de reputação. A reputação aumenta quantos anúncios cabem (de 2 a 5).
+- **Procura na internet** (`demanda.js`): cada câmera e lente tem a sua curva, que muda com os dias. Oscila 7% e às vezes entra em alta (até uns +47%)
+  ou em baixa (até uns −37%) por 5 a 9 dias. Ela multiplica o preço online e mexe na chance de vender; a loja do Mori-san não muda. O preço do anúncio
+  fica o do dia em que ele entrou no ar. A curva é calculada pelo modelo, pelo dia e por um número do save (`mundo`), sem guardar histórico.
 
 Numa simulação de 40 partidas (4 peças de junk boas por visita), quem conserta e vende online junta as ferramentas aos poucos,
 e a última chega por volta da 16ª visita.

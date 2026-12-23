@@ -70,7 +70,7 @@ export function desenharAlbum(raiz, s, x, filtro = "tudo") {
   const total = todas.length, n = todas.filter(p => tenho[p.id]).length;
   raiz.replaceChildren();
   const topo = el("div", "", "al-topo");
-  topo.append(el("h2", "Álbum da coleção"), el("div", `${n} de ${total} peças · ${vistas.size} vistas na mão · gasto ${iene(s.gasto || 0)}${s.ganho ? ` · recebido ${iene(s.ganho)}` : ""} · ${s.visitas} ${s.visitas === 1 ? "visita" : "visitas"}`, "al-resumo"));
+  topo.append(el("h2", "Álbum da coleção"), el("div", `${n} de ${total} peças · ${vistas.size} vistas na mão · gasto ${iene(s.gasto || 0)}${s.ganho ? ` · recebido ${iene(s.ganho)}` : ""} · dia ${s.dia}`, "al-resumo"));
   // progresso por raridade
   const barras = el("div", "", "al-barras");
   for (let r = 1; r <= 5; r++) {
