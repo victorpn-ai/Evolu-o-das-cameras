@@ -1,6 +1,6 @@
 """Grava os sons de ambiente do jogo (jogo/sons/ambiente/*.mp3), usados por jogo/ambiente.js.
 
-Três origens: sintetizados aqui (sinos, trem, cancela, fogos, grilos, pássaros do Japão, relógio), vozes do Kokoro-82M
+Três origens: sintetizados aqui (sinos, trem, cancela, fogos, grilos, pássaros do Japão), vozes do Kokoro-82M
 (a conversa ao fundo da rua e o aviso da estação) e gravações CC0 do OpenGameArt (água, ondas, vento, chuva, cigarras,
 pássaros, estrada, passos). Créditos em jogo/LEIAME.md.
 
@@ -115,10 +115,6 @@ def f_loja():
     x = sum(a * np.sin(2 * np.pi * hz * t + f) for hz, a, f in ((50, .5, 0), (100, 1, 1), (150, .22, 2), (200, .35, .5), (300, .16, 1.2), (400, .08, 2.1), (100.05, .6, 0)))
     ar = passa(ruido(LACO + 2), "low", 420, 1) * 1.1 + passa(ruido(LACO + 2), "band", [900, 2400], 1) * .10
     laco("loja", np.concatenate([x, x[:2 * SR]]) * .32 + ar, -34, taxa="48k")
-
-
-def tique(forca, hz): return forca * sum(a * np.sin(2 * np.pi * hz * k * seg(.05)) * np.exp(-seg(.05) / d) for k, a, d in ((1, 1, .006), (1.63, .6, .004), (2.4, .4, .002)))
-def f_relogio(): laco("relogio", sala(gira([(i, tique(.8 if i % 2 else 1, 2300 if i % 2 else 2050)) for i in range(LACO)]), .3, .3)[:(LACO + 2) * SR], -40, taxa="48k")
 
 
 def f_cidade():
