@@ -22,6 +22,7 @@ import { montarEscada, naPortaDaOficina, SAIDA_DA_OFICINA } from "./escada.js";
 import { montarTecnica } from "./tecnica3d.js";
 import { criarVendedor } from "./vendedor.js";
 import { tocar, pararTeste, tocarTeste } from "./sons.js";
+import * as ambiente from "./ambiente.js";
 import { desenharAssistencia, avaliarMinha, falaLaudo, TECNICO } from "./assistencia.js";
 import { aplicarCombinado } from "./pechincha.js";
 import { montarConversa, criarFalas, NOME as VENDEDOR } from "./conversa.js";
@@ -1715,6 +1716,7 @@ function caminhar(cam, livreEm, dt, podeAndar = true) {
 }
 function frame() {
   const agora = performance.now(), dt = Math.min((agora - antes) / 1000, .05); antes = agora;
+  ambiente.andar({ casa, camera, escada }); // a música e os sons do lugar
   if (carga.cobre()) { qMedidos = 0; inicioMedida = agora; return; } // atrás da tela de carregamento
   if (casa) {
     if ((controles.isLocked || arrasto) && !bancada.aberta() && !balcaoAberto() && !guia.aberto()) { caminhar(casa.camera, casa.livre, dt); casa.camera.position.y += casa.chao(casa.camera.position.x, casa.camera.position.z); mirarNaCasa(); }

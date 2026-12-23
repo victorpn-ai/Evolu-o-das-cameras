@@ -1,0 +1,184 @@
+// O som de cada lugar: qual música toca, os fundos contínuos (cidade, água, relógio...), os sons soltos (sino, trem,
+// pássaro...) e os passos de quem anda. Os arquivos saem de ferramentas/trilhas.py e ferramentas/ambientes.py.
+//
+// jogo.js só chama andar() a cada quadro; o lugar sai da posição do jogador. Os passeios avisam por evento:
+//   dispatchEvent(new CustomEvent("som:lugar", { detail: { lugar, hora, tempo, evento, acontecimento, estacao, camera } })); lugar: null ao sair
+//   dispatchEvent(new CustomEvent("som:efeito", { detail: { nome: "trem" | "cancela" | "fogo" | "estacao", ligado } }))
+// A música obedece ao botão da música; o resto, ao botão "Sons".
+import { tocarMusica, musicaAtual } from "./musica.js";
+import { audio } from "./sons.js";
+
+const LACO = 20, INICIO = .1; // o fundo repete de .1 a 20.1 s: o arquivo tem sobra nas pontas para a emenda não aparecer
+const LOJA = "kamera-mori";
+const PISOS = ["madeira", "tatame", "pedra", "cascalho", "grama", "neve"]; // a ordem em passos.mp3
+const FORCA = { madeira: .28, tatame: .3, pedra: .3, cascalho: .3, grama: .3, neve: .35 };
+
+// soltos: [nomes, volume, espera mínima e máxima em segundos]
+const LUGARES = {
+  loja: { musica: LOJA, fundos: { loja: 1, relogio: .35 }, soltos: [], piso: "madeira" },
+  escada: { musica: LOJA, fundos: { cidade: .35 }, soltos: [], piso: "pedra" }, // a música abafa conforme se sobe (andar)
+  rua: { musica: "rua", fundos: { cidade: .65, multidao: .45 }, soltos: [[["carro-1", "carro-2"], .35, 7, 18], [["semaforo"], .22, 25, 50], [["trem"], .3, 45, 90]], piso: "pedra" },
+  oficina: { musica: "oficina", vol: .85, fundos: { loja: .5, relogio: .8 }, soltos: [[["ferramenta-1", "ferramenta-2", "ferramenta-3"], .25, 6, 18]], piso: "madeira" },
+  casa: { musica: "casa", fundos: { relogio: .5, cidade: .12 }, soltos: [], piso: "tatame", trem: .16 },
+  varanda: { musica: "casa", corte: 750, vol: .55, fundos: { cidade: .7 }, soltos: [[["furin"], .35, 9, 26], [["carro-2"], .12, 15, 40]], piso: "pedra", trem: .6 },
+};
+const PASSEIOS = {
+  parque: { musica: "parque", fundos: { folhas: .7, passaros: .6, agua: .18 }, soltos: [], piso: "cascalho" },
+  santuario: { musica: "santuario", fundos: { folhas: .8, passaros: .25 }, soltos: [[["sino-templo"], .5, 35, 70], [["bambu"], .4, 12, 28]], piso: "pedra" },
+  shibuya: { musica: "shibuya", fundos: { cidade: .8, multidao: .9 }, soltos: [[["semaforo"], .35, 12, 25], [["carro-1", "carro-2"], .4, 5, 14], [["trem"], .3, 40, 80]], piso: "pedra" },
+  rio: { musica: "rio", fundos: { agua: .6, cidade: .3 }, soltos: [[["trem"], .25, 40, 80]], piso: "pedra" },
+  mar: { musica: "mar", fundos: { ondas: .8, vento: .2 }, soltos: [[["tonbi"], .4, 14, 34]], piso: "pedra" },
+};
+const GERAL = { musica: "parque", fundos: { folhas: .6 }, soltos: [], piso: "pedra" }; // passeio que este arquivo não conhece
+
+// O lugar do passeio no dia: hora, tempo, estação (0 primavera a 3 inverno), evento e acontecimento mudam a receita.
+export function receita({ lugar, hora, tempo, evento, acontecimento, estacao }) {
+  const base = PASSEIOS[lugar] || GERAL, r = { ...base, fundos: { ...base.fundos }, soltos: [...base.soltos] }, f = r.fundos;
+  const natureza = "folhas" in f, noite = hora === "noite", neve = tempo === "neve", chuva = tempo === "chuva";
+  if (noite) {
+    r.musica = lugar === "shibuya" ? "rua" : "noite"; delete f.passaros;
+    r.soltos = r.soltos.filter(([n]) => n[0] !== "tonbi");
+    if (lugar !== "shibuya" && !chuva && (estacao === 1 || estacao === 2)) f.grilos = .7;
+  } else if (natureza && !chuva && !neve) {
+    if (estacao === 1) f.cigarras = .55;
+    if (estacao === 0) r.soltos.push([["uguisu"], .4, 9, 24]);
+    if (estacao >= 2 && f.passaros) f.passaros *= .5;
+  }
+  if (chuva) { f.chuva = .7; delete f.passaros; r.soltos = r.soltos.filter(([n]) => n[0] !== "tonbi"); }
+  if (neve) { for (const n in f) f[n] *= .5; f.vento = .5; delete f.passaros; r.piso = "neve"; }
+  else if (estacao === 3 && natureza) f.vento = .3;
+  if (evento === "tori") { r.musica = "festival"; f.multidao = 1; }
+  if (evento === "anonovo") { f.multidao = .6; r.soltos.push([["sino-templo"], .6, 14, 24]); } // as badaladas do Ano-Novo
+  if (evento === "fogos") { f.multidao = .7; r.vol = .5; }
+  if (evento === "sakura" || evento === "momiji" || evento === "luzes") f.multidao = Math.max(f.multidao || 0, .25);
+  if (acontecimento === "musico") { r.vol = .12; r.soltos.push([["violao"], .75, 28, 34]); }
+  if (acontecimento === "noiva") { r.vol = .15; r.soltos.push([["gagaku"], .7, 26, 34]); }
+  if (acontecimento === "tremantigo") r.soltos.push([["trem-antigo"], .7, 35, 60]);
+  return r;
+}
+
+// ---------- tocar ----------
+const pasta = (n) => new URL(`./sons/ambiente/${n}.mp3`, import.meta.url);
+let saida = null; // tudo daqui passa por este volume, que zera com a aba escondida
+const visivel = () => { const a = audio(); if (saida) saida.gain.setTargetAtTime(document.hidden ? 0 : 1, a.ctx.currentTime, .1); };
+document.addEventListener("visibilitychange", visivel);
+function mesa() {
+  const a = audio(); if (!a) return null; // antes do primeiro clique não há som
+  if (!saida) { saida = a.ctx.createGain(); saida.connect(a.saida); visivel(); }
+  return a.ctx;
+}
+const guardados = new Map(); // sons curtos já decodificados
+function abrir(nome, guardar = true) {
+  if (guardados.has(nome)) return guardados.get(nome);
+  const p = fetch(pasta(nome)).then(r => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then(b => audio().ctx.decodeAudioData(b))
+    .catch(e => { console.warn("som não carregou:", nome, e); return null; });
+  if (guardar) guardados.set(nome, p);
+  return p;
+}
+// Um som solto. desde: começa depois desse tanto de segundos; lado: -1 a 1.
+async function soltar(nome, vol = 1, { desde = 0, dura, lado = 0, tom = 1 } = {}) {
+  if (!mesa() || document.hidden) return;
+  const pedido = lugar, a = await abrir(nome), ctx = audio().ctx; if (!a || pedido !== lugar) return; // já saiu dali
+  const f = ctx.createBufferSource(), g = ctx.createGain(), p = ctx.createStereoPanner();
+  f.buffer = a; f.playbackRate.value = tom; g.gain.value = vol; p.pan.value = lado;
+  f.connect(g).connect(p).connect(saida); f.start(0, desde, dura);
+  if (!dura) { const s = { f, g }; tocando.add(s); f.onended = () => tocando.delete(s); }
+}
+const tocando = new Set(); // sons soltos longos no ar: somem quando se muda de lugar
+
+const fundos = new Map(); // nome: { ganho, fonte, vol }
+function ajustarFundos(quais) {
+  const ctx = mesa(); if (!ctx) return;
+  for (const [nome, f] of fundos) if (!(nome in quais)) {
+    fundos.delete(nome); f.ganho.gain.setTargetAtTime(0, ctx.currentTime, .5);
+    setTimeout(() => { f.fim = true; f.fonte?.stop(); f.ganho.disconnect(); }, 2500);
+  }
+  for (const [nome, vol] of Object.entries(quais)) {
+    let f = fundos.get(nome);
+    if (!f) {
+      f = { ganho: ctx.createGain(), fonte: null, vol: 0, fim: false }; f.ganho.gain.value = 0; f.ganho.connect(saida); fundos.set(nome, f);
+      const novo = f;
+      abrir(nome, false).then(a => { // 20 s decodificados ocupam uns 7 MB: não ficam guardados
+        if (!a || novo.fim) return;
+        novo.fonte = ctx.createBufferSource(); novo.fonte.buffer = a; novo.fonte.loop = true; novo.fonte.loopStart = INICIO; novo.fonte.loopEnd = INICIO + LACO;
+        novo.fonte.connect(novo.ganho); novo.fonte.start(0, INICIO + Math.random() * LACO);
+      });
+    }
+    if (f.vol !== vol) { f.vol = vol; f.ganho.gain.setTargetAtTime(vol, ctx.currentTime, .5); }
+  }
+}
+
+// ---------- em que lugar estou ----------
+let lugar = null, atual = null, passeio = null, extras = {}, esperas = [], comSom = false;
+const sorteio = (a, b) => a + Math.random() * (b - a);
+function entrar(nome, r) {
+  const antes = lugar; lugar = nome; atual = r; extras = {};
+  const ctx = audio()?.ctx;
+  if (ctx) for (const s of tocando) { s.g.gain.setTargetAtTime(0, ctx.currentTime, .3); s.f.stop(ctx.currentTime + 1.5); }
+  // o primeiro som solto vem cedo (o do dia, quase na chegada), para o lugar se apresentar
+  esperas = r.soltos.map(([n, , a, b]) => performance.now() / 1000 + (["violao", "gagaku", "trem-antigo"].includes(n[0]) ? 2.5 : sorteio(a * .3, b * .6)));
+  tocarMusica(r.musica, r.corte, r.vol);
+  ajustarFundos(r.fundos);
+  if ((antes === "loja" && nome === "escada") || (antes === "escada" && nome === "loja")) soltar("porta", .4);
+}
+function ondeEstou(casa, camera, escada) {
+  if (casa) return casa.tecnica ? "oficina" : casa.camera.position.x < -2.78 ? "varanda" : "casa";
+  const z = camera.position.z; if (z < .1) return "loja";
+  return escada.chao(z) < escada.chao(99) - .02 ? "escada" : "rua";
+}
+addEventListener("som:lugar", e => {
+  passeio = e.detail?.lugar ? e.detail : null;
+  if (passeio) entrar("passeio:" + passeio.lugar, receita(passeio)); else lugar = null; // andar() acha o lugar no próximo quadro
+});
+addEventListener("som:efeito", e => {
+  const { nome, ligado } = e.detail || {};
+  if (nome === "cancela") { extras = ligado ? { cancela: .35 } : {}; if (atual) ajustarFundos({ ...atual.fundos, ...extras }); }
+  else if (nome === "trem") soltar("trem-perto", .8);
+  else if (nome === "fogo") soltar(`fogo-${1 + Math.floor(Math.random() * 3)}`, sorteio(.6, .9), { lado: sorteio(-.4, .4), tom: sorteio(.9, 1.1) });
+  else if (nome === "estacao") soltar("estacao", .6);
+});
+
+// ---------- passos ----------
+let px = 0, pz = 0, quem = null, andado = 0, pe = 0;
+function passos(cam) {
+  const { x, z } = cam.position, d = Math.hypot(x - px, z - pz); px = x; pz = z;
+  if (cam !== quem || d > .6) { quem = cam; andado = 0; return; } // mudou de ambiente
+  if (d < .0004) { andado = Math.min(andado, .35); return; }
+  if ((andado += d) < .72) return;
+  andado = 0; pe = (pe + 1 + (Math.random() < .3 ? 2 : 0)) % 4; // esquerdo e direito, sem repetir sempre a mesma dupla
+  const i = Math.max(0, PISOS.indexOf(atual.piso));
+  soltar("passos", (FORCA[atual.piso] ?? .3) * sorteio(.75, 1), { desde: (i * 4 + pe) * .5 + .04, dura: .46, lado: pe % 2 ? .12 : -.12, tom: sorteio(.94, 1.06) });
+}
+
+// ---------- o trem da varanda ----------
+let tremZ = null, tremDe = null;
+function ouvirTrem(cena) { // o som dura 13 s e tem o pico no meio, quando o meio do trem (220 m, a 17 m/s) está em frente
+  if (tremDe !== cena) { tremDe = cena; tremZ = null; }
+  const t = cena.getObjectByName("trem"); if (!t) return;
+  const s = (t.position.z + 218) / 17, antes = tremZ; tremZ = s;
+  if (s > 0 && s < 9 && (antes === null || antes <= 0)) soltar("trem", atual.trem, { desde: s });
+}
+
+// Chamado a cada quadro. casa: o ambiente fora da loja (apartamento ou oficina), ou null.
+export function andar({ casa, camera, escada }) {
+  const onde = passeio ? lugar : ondeEstou(casa, camera, escada);
+  if (onde !== lugar) entrar(onde, LUGARES[onde]);
+  if (onde === "escada") { // cada degrau põe mais parede entre você e a música da loja
+    const sobe = Math.round(escada.chao(camera.position.z) / escada.chao(99) * 12) / 12;
+    tocarMusica(LOJA, Math.round(5000 * .1 ** sobe), 1 - .55 * sobe);
+  }
+  if (!comSom && mesa()) { comSom = true; ajustarFundos({ ...atual.fundos, ...extras }); } // o primeiro clique liberou o som
+  if (!comSom) return;
+  const agora = performance.now() / 1000;
+  atual.soltos.forEach(([nomes, vol, a, b], i) => {
+    if (agora < esperas[i]) return;
+    esperas[i] = agora + sorteio(a, b);
+    soltar(nomes[Math.floor(Math.random() * nomes.length)], vol * sorteio(.75, 1), { lado: sorteio(-.6, .6) });
+  });
+  const cam = passeio ? passeio.camera : casa ? casa.camera : camera;
+  if (cam) passos(cam);
+  if (atual.trem) ouvirTrem(casa.cena); else tremDe = null;
+}
+
+// Para testes: window.sonsDoLugar diz o que está tocando.
+window.sonsDoLugar = { receita, estado: () => ({ lugar, musica: musicaAtual(), fundos: [...fundos].map(([n, f]) => [n, f.vol, !!f.fonte]), soltos: tocando.size }) };
