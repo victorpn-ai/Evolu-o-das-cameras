@@ -3,6 +3,7 @@
 // Precisa do Playwright com Chromium. Se mudar o enquadramento, confira os números em cima das fotos (jogo/guia.js).
 const { chromium } = require("playwright"), fs = require("fs"), path = require("path");
 const PASTA = path.join(__dirname, "../jogo/guia/"), W = 1000, H = 640, FOTO = { width: 560, height: 520 };
+const so = process.argv.slice(2); // para refazer só o grupo de uma foto: node ferramentas/fotos-do-guia.js passeio
 
 async function comLoja(b, fazer) {
   const p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1.5 });
@@ -28,14 +29,14 @@ const olhar = (p, de, para) => p.evaluate(([de, para]) => {
 
 (async () => {
   const b = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
-  await Promise.all([
-    comLoja(b, async (p, foto) => {
+  for (const [nomes, fazer] of [ // um grupo por página, um de cada vez
+    ["loja junk balcao", async (p, foto) => {
       await p.addStyleTag({ content: "#bolso{display:none}" });
       await olhar(p, [.05, 1.6, -.4], [0, 1.3, -5]); await foto("loja", 220, 60);
       await olhar(p, [1.2, 1.6, -2], [0, .95, -2.6]); await foto("junk", 220, 100);
       await olhar(p, [1.2, 1.6, -3.7], [1.2, 1.05, -7]); await p.waitForFunction(() => loja.vendedor.pronto(), null, { polling: 300 }); await foto("balcao", 220, 60);
-    }),
-    comLoja(b, async (p, foto) => { // peça na mão, com um teste feito
+    }],
+    ["teste", async (p, foto) => { // peça na mão, com um teste feito
       await p.evaluate(() => { loja.camera.position.set(1.2, 1.6, -2); loja.camera.lookAt(0, .95, -2.6); loja.pegar(loja.pegaveis.find(x => x.userData.ficha === "a1")); });
       await p.waitForTimeout(9000);
       await p.evaluate(() => { const est = loja.pegaveis.find(x => x.userData.ficha === "a1").userData.est; loja.testar(loja.testesDe(est)[0]); });
@@ -43,8 +44,8 @@ const olhar = (p, de, para) => p.evaluate(([de, para]) => {
       await p.evaluate(() => { window.__quadro(); loja.renderer.setPixelRatio(1.5); loja.renderer.render(loja.cena, loja.camera); });
       await p.waitForTimeout(400);
       await foto("teste", W - FOTO.width, 0);
-    }),
-    comLoja(b, async (p, foto) => { // casa e balcão com compras de exemplo
+    }],
+    ["casa negocio assistencia bancada revelar", async (p, foto) => { // casa e balcão com compras de exemplo
       await p.evaluate(() => {
         const S = loja.SAVE, ids = ["a1", "nf1", "nf3", "leicam3", "r28f", "m645", "eos40d", "nz6", "eos3000n", "sureshot80"];
         for (const id of ids) { const c = loja.FICHAS[id]; if (c) S.compras.push({ tipo: "camera", id, nome: (c.n.startsWith(c.b) ? "" : c.b + " ") + c.n, rr: c.rr, pago: 6800, valor: 14500, nota: "B", defeitos: [], inspecionado: true, testes: [], visita: 0 }); }
@@ -83,7 +84,17 @@ const olhar = (p, de, para) => p.evaluate(([de, para]) => {
       });
       await p.waitForTimeout(900);
       await foto("revelar", 30, 24);
-    }),
-  ]);
+    }],
+    ["passeio", async (p, foto) => { // passeio: Hirosaki com as cerejeiras, pelo visor da A-1
+      await p.evaluate(async () => {
+        const l = loja, S = l.SAVE, F = await import("./fotos.js"), compra = { tipo: "camera", id: "a1", nome: "Canon A-1", nota: "A", defeitos: [], inspecionado: true, testes: [], visita: 0, pago: 0, valor: 0 };
+        document.getElementById("bolso").style.display = "none"; S.dia = 5; S.compras.push(compra); F.novoRolo(S, { filme: "cor100", camera: { id: "a1", nome: compra.nome }, compra, poses: 24 });
+        const c = l.passeios.montar({ lugar: "parque", hora: "manha" }, await import("./passeios/parque.js")); await c.pronto; l.renderer.setPixelRatio(1.5);
+        c.camera.position.set(-2.5, c.chao(-2.5, -5.5) + 1.6, -5.5); c.camera.lookAt(-10, 4.6, -30); c.camera.updateMatrixWorld(); c.T = 4; c.erguer(true); c.estado.focal = 35; c.estado.foco = 22; c.estado.travado = true;
+        for (let i = 0; i < 8; i++) { c.andar(0); c.desenhar(l.renderer); }
+      });
+      await foto("passeio", 220, 100);
+    }],
+  ]) if (!so.length || so.some(n => nomes.split(" ").includes(n))) await comLoja(b, fazer);
   await b.close();
 })();
