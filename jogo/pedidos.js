@@ -6,14 +6,14 @@ import { LUGARES, HORAS, eventosDe } from "./passeios/calendario.js";
 const PRAZO = 5, ABERTOS = 3;
 const CLIENTES = ["Revista Tabi", "Café Komorebi", "Sra. Ishikawa", "Editora Kaze", "Pousada Umi", "Sr. Nakamura", "Jornal do Bairro", "Galeria Hikari", "Tanaka-san"];
 const SEMPRE = {
-  parque: ["Ponte vermelha", "Pavilhão", "Pessoa à beira do lago"], santuario: ["Portões vermelhos", "Pagode", "Raposa de pedra", "Salão do santuário"], shibuya: ["Cruzamento de Shibuya", "Pessoa na esquina", "Rua dos letreiros"],
+  parque: ["Ponte vermelha", "Castelo de Hirosaki", "Pavilhão", "Pessoa à beira do lago"], santuario: ["Portões vermelhos", "Pagode", "Cão-leão de pedra", "Salão do santuário"], shibuya: ["Cruzamento de Shibuya", "Pessoa na esquina", "Estátua do Hachikō", "Rua dos letreiros"],
   rio: ["Ponte de ferro", "Torre", "Pescador"], mar: ["Trem verde", "Passagem de nível", "Estudante na cancela"],
 };
 const um = (l, r) => l[r() * l.length | 0];
 // Cria os pedidos que faltam até o dia de hoje e tira os vencidos.
 export function atualizarPedidos(s) {
   s.pedidos ||= { ate: s.dia - 1, lista: [], entregues: 0 }; const P = s.pedidos;
-  P.lista = P.lista.filter(p => s.dia <= p.ate);
+  P.lista = P.lista.filter(p => s.dia <= p.ate); for (const p of P.lista) if (p.assunto === "Raposa de pedra") p.assunto = "Cão-leão de pedra"; // nome antigo, em saves de antes de 23/12
   for (let d = Math.max(P.ate + 1, s.dia - 2); d <= s.dia; d++) {
     if (P.lista.length >= ABERTOS) break;
     const r = gerador(9000 + d * 37), lugar = um(Object.keys(LUGARES), r), p = { id: d, dia: d, ate: d + PRAZO, cliente: um(CLIENTES, r), lugar, nota: 50 + (r() * 4 | 0) * 5 }; let paga = 2400;
