@@ -92,6 +92,8 @@ for (const [id, l] of Object.entries(LUGARES)) l.id = id;
 // As duas estações do dia a dia, no mesmo painel. Ficam fora de LUGARES porque não são passeio: não têm hora, encomenda nem conquista.
 export const CASA = { id: "casa", nome: "Sua casa", jp: "浅草", linha: "G", num: "19", cor: "#ff9500", min: 34, txt: "O seu apartamento em Asakusa, com vista para o Senso-ji. Linha Ginza, direto de Shibuya." };
 export const LOJA = { id: "loja", nome: "Kamera Mori", jp: "渋谷", linha: "G", num: "01", cor: "#ff9500", min: 34, txt: "A loja do Mori-san e a oficina do Tanaka-san, na saída 8b." };
+// O templo perto de casa, onde se reza (templo3d.js e oracao.js). Também não é passeio: dá para ir a qualquer hora. A pé de casa; de trem, da loja.
+export const TEMPLO = { id: "templo", nome: "Sensō-ji", jp: "浅草寺", linha: "G", num: "19", cor: "#b8291d", min: 39, aPe: 5, txt: "O templo mais antigo de Tóquio, a poucos minutos da sua casa em Asakusa. Dá para jogar uma moeda, rezar e tirar um papel da sorte." };
 // O que há num lugar, num dia e numa hora: o que o cenário precisa saber para se montar.
 export function situacao(dia, lugar, hora) {
   const eventos = eventosDe(dia).filter(e => e.lugares.includes(lugar) && (!e.hora || e.hora === hora));

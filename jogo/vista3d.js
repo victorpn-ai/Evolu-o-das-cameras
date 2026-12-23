@@ -2,20 +2,24 @@
 //
 // O apartamento fica no 6º andar, a oeste do Senso-ji: a rua está em y = SOLO e a cidade se estende para -x (leste); +z é o norte.
 // Embaixo, paralela à varanda, corre uma rua de comércio calçada de pedra, com lojinhas de ponta a ponta (RUA). Depois vêm os
-// telhados comuns do bairro e, a uns 170 m, o que dá para ver do templo: o pagode, a ponta do portão Hozomon atrás dele e, para quem se debruça para a
-// esquerda, o telhado do salão entre as árvores. A Skytree fica ao fundo. Posições e tamanhos seguem o mapa de verdade.
+// telhados comuns do bairro e, a uns 165 m, o templo: o pagode, o portão Hozomon atrás dele e, mais à esquerda, o salão entre as
+// árvores. É o mesmo templo da visita, montado por passeios/sensoji.js com a planta de verdade; a Skytree fica ao fundo.
 // Quase tudo é malha única por material, sem luz calculada (as luzes já estão nas cores e nas texturas). Só se mexem as pessoas
 // e as luzes vermelhas dos prédios (andar).
 import * as THREE from "three";
 import { mergeGeometries } from "./vendor/addons/utils/BufferGeometryUtils.js";
 import { gerador } from "./estoque.js";
 import { pintar } from "./formas3d.js";
-import { gente, matriz, telhado, JP, MINCHO } from "./passeios/base.js";
+import { gente, matriz, formas, uvMetros, JP, MINCHO } from "./passeios/base.js";
+import * as SENSOJI from "./passeios/sensoji.js";
 
 const SOLO = -17, RUA = { x0: -18.9, x1: -6.9, lojas: -19.4, fim: 150 }; // a rua segue z; as lojas ficam com a frente em x = lojas, de -fim a fim
-const PAGODE = { x: -165, z: 27 };
-// telhados grandes em volta do pagode: largura em x, largura em z, altura do telhado, x, altura da parede, z
-const ANEXOS = [[26, 34, 8, -132, 4.6, 34], [18, 24, 6, -140, 4, 4.6], [13, 38, 4.4, -152, 4.4, 36.4], [14, 14, 5, -128, 3.6, 66]];
+// A planta do templo vista daqui: o apartamento fica em PLANTA.casa, e tudo gira para o pagode ficar um pouco à esquerda (5,5 graus) e aparecer também de dentro da sala.
+const OLHO = [-3.6, 1.5, 1.6], { casa: CASA, pagode, skytree: TORRE, terreno: TERRENO } = SENSOJI.PLANTA;
+const GIRO = Math.PI + Math.atan2(pagode.z - CASA.z, pagode.x - CASA.x) + 5.5 * Math.PI / 180, DO_TEMPLO = matriz(OLHO[0], SOLO, OLHO[2], 0, GIRO).multiply(matriz(-CASA.x, 0, -CASA.z)), PARA_O_TEMPLO = DO_TEMPLO.clone().invert();
+const daqui = (x, z) => new THREE.Vector3(x, 0, z).applyMatrix4(DO_TEMPLO), PAGODE = daqui(pagode.x, pagode.z);
+// a Skytree, na direção certa e a 300 m daqui em vez de 1,5 km, menor na mesma medida
+const SKYTREE = daqui(TORRE.x, TORRE.z).setY(0); { const d = Math.hypot(SKYTREE.x - OLHO[0], SKYTREE.z - OLHO[2]), k = 300 / d; SKYTREE.set(OLHO[0] + (SKYTREE.x - OLHO[0]) * k, TORRE.alto * k + 15, OLHO[2] + (SKYTREE.z - OLHO[2]) * k); } // y: altura
 
 export function montarVista(cena) {
   const acaso = gerador(0x70c10), rnd = (a, b) => a + acaso() * (b - a), sorteia = (l) => l[acaso() * l.length | 0];
@@ -24,7 +28,7 @@ export function montarVista(cena) {
 
   // ---------- céu com lua e estrelas ----------
   // Esfera inteira em volta da câmera: não há borda para aparecer, para onde quer que se olhe.
-  const R = 300, OLHO = [-3.6, 1.5, 1.6];
+  const R = 300;
   const ceu = pintar(1024, 1024, (g, w, h) => {
     const d = g.createLinearGradient(0, 0, 0, h); [[0, "#060913"], [.25, "#0a1020"], [.34, "#121a30"], [.42, "#232a42"], [.465, "#3d3c4e"], [.49, "#5a4f56"], [.5, "#66564f"], [.52, "#2a2c40"], [1, "#171a28"]].forEach(([p, c]) => d.addColorStop(p, c)); g.fillStyle = d; g.fillRect(0, 0, w, h);
   });
@@ -69,8 +73,9 @@ export function montarVista(cena) {
     const n = Math.min(6, w / 1.5 | 0); if (acaso() < .7) for (let i = 0; i < n; i++) { const b = zc + (i - (n - 1) / 2) * 1.15; bloco(CHEIO, x1 - 1.5, x1 - 1.05, y, y + .85, b - .42, b + .42, 0xa8a59d, .36 * f); }
   }
   // Cada construção reserva o seu terreno, para nenhuma nascer dentro de outra. O templo e a Skytree reservam primeiro.
-  const terrenos = [[-177, -153, 15, 39], [-215, -185, 40, 58], [-181, -135, 99, 143], [-235, -221, 94, 108], ...ANEXOS.map(([ex, ez, , x, , z]) => [x - ex / 2, x + ex / 2, z - ez / 2, z + ez / 2]), [RUA.lojas - 8.5, RUA.x1, -RUA.fim - 6, RUA.fim + 6]];
-  const livre = (x0, x1, z0, z1) => !terrenos.some(([a, b, c, d]) => x0 < b && x1 > a && z0 < d && z1 > c);
+  const terrenos = [[SKYTREE.x - 8, SKYTREE.x + 8, SKYTREE.z - 8, SKYTREE.z + 8], [RUA.lojas - 8.5, RUA.x1, -RUA.fim - 6, RUA.fim + 6]], _t = new THREE.Vector3();
+  const noTemplo = (x, z) => { _t.set(x, 0, z).applyMatrix4(PARA_O_TEMPLO); return _t.x > TERRENO[0] && _t.x < TERRENO[1] && _t.z > TERRENO[2] && _t.z < TERRENO[3]; };
+  const livre = (x0, x1, z0, z1) => !terrenos.some(([a, b, c, d]) => x0 < b && x1 > a && z0 < d && z1 > c) && ![x0, (x0 + x1) / 2, x1].some(x => [z0, (z0 + z1) / 2, z1].some(z => noTemplo(x, z)));
   const reservar = (x, z, w, d) => { const q = [x - d / 2, x + d / 2, z - w / 2, z + w / 2]; return livre(...q) && terrenos.push(q) > 0; };
   const paredes = []; // fachadas viradas para a varanda onde cabe um letreiro
   function predio(x, z, w, d, h, qual) {
@@ -172,17 +177,17 @@ export function montarVista(cena) {
   }
   const postes = []; // luzes das ruazinhas, entre uma quadra e outra
   for (let x = -33.5, i = 0; x > -112; x -= i++ % 2 ? 12.5 : 9.2) for (let z = -165; z < 165; z += rnd(8.4, 10.2)) {
-    const a = rumo(x, z), aberto = a > 1 && a < 30; if (Math.abs(a) > 72 || (x < -96 && a > 0)) continue;
+    const a = rumo(x, z), aberto = a > -3 && a < 38; if (Math.abs(a) > 72) continue;
     const X = x + rnd(-.6, .6); if (acaso() < .5) sobrado(X, z, rnd(6.6, 8), rnd(6.8, 8), rnd(5.4, 7)); else { const h = aberto || acaso() < .7 ? ANDAR * (acaso() < .5 ? 2 : 3) : ANDAR * (4 + (acaso() * 3 | 0)), w = rnd(6.6, 8.4), d = rnd(6.6, 8), cor = sorteia(TONS); if (!reservar(X, z, w, d)) continue; bloco(sorteia([JANELAS, JANELAS, VARANDAS, CORREDOR]), X - d / 2, X + d / 2, SOLO, SOLO + h, z - w / 2, z + w / 2, cor, .72, .5); laje(X - d / 2, X + d / 2, z - w / 2, z + w / 2, SOLO + h, cor, .9); }
     if (i % 2 && acaso() < .55) postes.push([x - 5.6, SOLO + 5.2, z + 4]);
   }
   for (const s of [-1, 1]) for (let d = RUA.fim + 6; d < 215; d += rnd(9, 11)) sobrado(-24 + rnd(-1, 1), s * d, 8, 8, rnd(5.4, 8));
 
   // ---------- a cidade ao fundo ----------
-  // Prédios em arco, mais altos quanto mais longe; do lado do templo eles só começam depois dele.
-  for (const [r0, passo, h0, h1] of [[128, 5.8, 10, 19], [158, 5, 12, 25], [205, 4.2, 15, 30], [238, 3.8, 18, 36], [268, 3.4, 22, 44]]) for (let a = -74; a < 74; a += passo * rnd(.85, 1.2)) {
-    const r = r0 + rnd(-9, 9), t = a * Math.PI / 180, x = OLHO[0] - r * Math.cos(t), z = OLHO[2] + r * Math.sin(t); if (r0 < 200 && a > -9 && a < 52) continue; if (r0 < 230 && a > 5 && a < 19) continue;
-    const alto = acaso() < .12 ? 1.6 : 1, teto = a > 4 && a < 14 ? 30 : a > 20 && a < 28 ? 38 : 99; predio(x, z, rnd(9, 17), rnd(9, 14), Math.min(teto, rnd(h0, h1) * alto));
+  // Prédios em arco, mais altos quanto mais longe; do lado do templo eles só começam depois dele (reservar).
+  for (const [r0, passo, h0, h1] of [[128, 5.8, 10, 19], [158, 5, 12, 25], [205, 4.2, 15, 30], [238, 3.8, 18, 36], [268, 3.4, 22, 44], [302, 3, 24, 46], [334, 2.8, 28, 52]]) for (let a = -74; a < 74; a += passo * rnd(.85, 1.2)) {
+    const r = r0 + rnd(-9, 9), t = a * Math.PI / 180, x = OLHO[0] - r * Math.cos(t), z = OLHO[2] + r * Math.sin(t);
+    const alto = acaso() < .12 ? 1.6 : 1, teto = a > 0 && a < 12 ? 30 : a > 12 && a < 19 ? 40 : 99; predio(x, z, rnd(9, 17), rnd(9, 14), Math.min(teto, rnd(h0, h1) * alto));
   }
   // as laterais: a cidade continua até onde a vista alcança
   for (const s of [-1, 1]) {
@@ -218,49 +223,18 @@ export function montarVista(cena) {
   });
   { const l = []; for (const [x, z, t] of [-118, -86, -58, -34, -13.5, 12.5, 30, 54, 82, 114].map((z, i) => [-8.1, z, 5.6 + i % 3 * .4])) for (const a of [.4, .4 + Math.PI / 2]) l.push(new THREE.PlaneGeometry(t, t).applyMatrix4(matriz(x, SOLO + t / 2, z, 0, a))); poe(new THREE.Mesh(mergeGeometries(l), new THREE.MeshBasicMaterial({ map: salgueiro, alphaTest: .4, side: THREE.DoubleSide, color: new THREE.Color(.62, .6, .55) }))); }
 
-  // ---------- o que se vê do Senso-ji ----------
-  const VERM = 0xc8391c, peca = (w, h, d, x, y, z, cor, luz) => caixa(CHEIO, w, h, d, matriz(x, SOLO + y + h / 2, z), cor, luz); // w em x, d em z
-  // forro do beiral: caibros vermelhos, claros junto à parede (onde ficam os refletores), com as pontas brancas na borda
-  const BEIRAL = tipo(pintar(128, 128, (g, w, h) => { const d = g.createLinearGradient(0, 0, 0, h); [[0, "#5a1a10"], [.3, "#a8351a"], [.75, "#ff7a38"], [1, "#ffb060"]].forEach(([p, c]) => d.addColorStop(p, c)); g.fillStyle = d; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 16) { ret(g, x, 0, 7, h, "rgba(60,10,4,.5)"); ret(g, x + 8, 3, 7, 9, "#f4e3c4"); } ret(g, 0, h * .44, w, 6, "rgba(50,8,4,.6)"); ret(g, 0, h * .7, w, 5, "rgba(80,16,6,.5)"); }, [1, 1])); BEIRAL.m.side = THREE.DoubleSide;
-  // Do beiral (ex × ez) até a parede (px × pz), fundo metros mais embaixo; acompanha as pontas viradas do telhado.
-  function forro(ex, ez, px, pz, fundo, bico, x, y, z, forca) {
-    const N = 10, pos = [], uv = [], ix = []; for (let a = 0; a < 4; a++) { const b = pos.length / 3; for (let j = 0; j < 2; j++) for (let i = 0; i <= N; i++) { const u = i / N * 2 - 1, X = (j ? px : ex) / 2, Z = (j ? pz : ez) / 2, Y = j ? -fundo : Math.abs(u) ** 5 * bico, s = a < 2 ? 1 : -1; pos.push(...(a % 2 ? [s * X, Y, -u * s * Z] : [u * s * X, Y, s * Z])); uv.push(u * (a % 2 ? ez : ex) / 5, 1 - j); } for (let i = 0; i < N; i++) ix.push(b + i, b + N + 1 + i, b + N + 2 + i, b + i, b + N + 2 + i, b + i + 1); }
-    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); g.computeVertexNormals(); g.translate(x, SOLO + y, z); tingir(g, 0xffffff, () => forca, BEIRAL);
-  }
-  // telha escura vista à noite: só a borda pega um pouco da luz de baixo
-  const vestir = (g, y0, h, f) => { const p = g.attributes.position, n = g.attributes.normal, uv = new Float32Array(p.count * 2); for (let i = 0; i < p.count; i++) { const deFrente = Math.abs(n.getX(i)) > Math.abs(n.getZ(i)), a = p.getX(i), b = p.getZ(i); uv.set([(deFrente ? b : a) / 4, (deFrente ? a : b) / 5], i * 2); } g.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); tingir(g, 0xffe8d2, (nx, ny, nz, y) => f * (.55 + nx * .22 - nz * .1) * (1.5 - Math.min(1, (y - y0) / h) * .8), TELHA); };
-  const quatroAguas = (ex, ez, h, x, y, z, op, f) => vestir(telhado(ez, ex, h, op).applyMatrix4(matriz(x, SOLO + y, z, 0, Math.PI / 2)).toNonIndexed(), SOLO + y, h, f);
-  // Irimoya: quatro águas embaixo e duas em cima, com o frontão virado para a varanda. A cumeeira segue x.
-  function irimoya(ex, ez, h, cum, x, y, z, bico, f, luz) {
-    const N = 12, Q = .42, pos = [], q = (a, b, c, d) => pos.push(...a, ...b, ...c, ...a, ...c, ...d), alt = (t) => h * t ** 1.45, meioX = (t) => t < Q ? ex / 2 + (cum / 2 - ex / 2) * t / Q : cum / 2, meioZ = (t) => ez / 2 * (1 - t), sobe = (u, t) => bico * Math.abs(u) ** 5 * Math.max(0, 1 - t / Q) ** 2;
-    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const t0 = j / N, t1 = (j + 1) / N, u0 = i / N * 2 - 1, u1 = (i + 1) / N * 2 - 1; for (const s of [-1, 1]) { const p = (u, t) => [u * s * meioX(t), alt(t) + sobe(u, t), s * meioZ(t)]; q(p(u0, t0), p(u1, t0), p(u1, t1), p(u0, t1)); const a = t0 * Q, b = t1 * Q, r = (u, t) => [s * meioX(t), alt(t) + sobe(u, t), -u * s * meioZ(t)]; q(r(u0, a), r(u1, a), r(u1, b), r(u0, b)); } }
-    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); vestir(g.translate(x, SOLO + y, z), SOLO + y, h, f);
-    const X = x + cum / 2 - .7, face = (enc, dx, cor, k) => { const v = [], b = Q + .02; for (let i = 0; i < N; i++) { const t0 = b + (1 - b) * i / N, t1 = b + (1 - b) * (i + 1) / N, Y = (t) => SOLO + y + alt(b) + (alt(t) - alt(b)) * enc, Z = (t) => meioZ(t) * enc; v.push(X + dx, Y(t0), z + Z(t0), X + dx, Y(t0), z - Z(t0), X + dx, Y(t1), z - Z(t1), X + dx, Y(t0), z + Z(t0), X + dx, Y(t1), z - Z(t1), X + dx, Y(t1), z + Z(t1)); } const o = new THREE.BufferGeometry(); o.setAttribute("position", new THREE.Float32BufferAttribute(v, 3)); o.computeVertexNormals(); tingir(o, cor, () => k * luz); };
-    face(1, 0, VERM, .8); face(.78, .06, 0xe9dcc2, .62); face(.4, .12, VERM, .7); peca(.3, h * .07, ez * .1, X + .2, y + h * .8, z, 0xe0a840, () => luz); // frontão: tábua vermelha, fundo claro e a peça dourada
-    peca(cum + .6, h * .06, .9, x, y + h - .1, z, 0x4a4a50, () => .8 * f); for (const s of [-1, 1]) peca(.9, h * .13, 1.2, x + s * cum / 2, y + h - .1, z, 0x6a6a70, () => .8 * f);
-  }
-  // corpo de madeira: paredes claras com pilares e travessas vermelhas
-  function corpo(w, h, d, x, y, z, vaos, luz) { const q = (nx, ny) => luz * (ny > .3 ? .3 : ny < -.3 ? 1.1 : nx > .4 ? 1 : .8); peca(w, h, d, x, y, z, 0xe9cfa4, q); for (let i = 0; i <= vaos; i++) for (const s of [-1, 1]) { const o = i / vaos - .5; peca(.45, h, .45, x + s * w / 2, y, z + o * d, VERM, q); peca(.45, h, .45, x + o * w, y, z + s * d / 2, VERM, q); } for (const k of [0, .42, .86]) peca(w + .4, h * .13, d + .4, x, y + h * k, z, VERM, q); for (let i = 0; i < vaos; i++) if (i % 2 === (vaos >> 1) % 2) peca(.12, h * .5, d / vaos * .7, x + w / 2 + .12, y + h * .13, z + ((i + .5) / vaos - .5) * d, 0x3a130c, () => luz); }
-  { // pagode de cinco andares, com os 53 m do verdadeiro
-    const { x, z } = PAGODE, S = 5.5; let y = 11.2; corpo(12, 6, 12, x, 4.4, z, 3, .9);
-    for (let k = 0; k < 5; k++) { const ex = 23 - k * 1.05, p = 10.6 - k * .55; if (k) { corpo(p, S - 1.6, p, x, y - S + 1.4, z, 3, 1.15); peca(p + 2.6, .3, p + 2.6, x, y - S + 1.7, z, VERM, () => .9); for (const s of [-1, 1]) { for (const h of [.55, 1]) { peca(.13, .13, p + 2.6, x + s * (p + 2.5) / 2, y - S + 1.7 + h, z, VERM, () => 1.1); peca(p + 2.6, .13, .13, x, y - S + 1.7 + h, z + s * (p + 2.5) / 2, VERM, () => .9); } } }
-      forro(ex - .3, ex - .3, p + .3, p + .3, 1.9, 1, x, y - .1, z, 1.05); quatroAguas(ex, ex, k === 4 ? 4.3 : 2.5, x, y, z, { topo: k === 4 ? .02 : .36, bico: 1, passos: 10 }, .8); if (k < 4) y += S; }
-    y += 4; tingir(new THREE.CylinderGeometry(.16, .3, 14, 8).translate(x, SOLO + y + 6.8, z), 0xe0a840); peca(2, .8, 2, x, y - .3, z, 0xe0a840, () => 1); for (let i = 0; i < 9; i++) tingir(new THREE.TorusGeometry(1.15 - i * .045, .2, 6, 16).rotateX(Math.PI / 2).translate(x, SOLO + y + 2 + i * .88, z), 0xffc45a, (nx, ny) => 1.05 - ny * .25); tingir(new THREE.SphereGeometry(1, 10, 8).scale(.95, 1.5, .95).translate(x, SOLO + y + 11.6, z), 0xffc45a); tingir(new THREE.SphereGeometry(.42, 8, 6).translate(x, SOLO + y + 14, z), 0xffd680); }
-  { // portão Hozomon, visto de lado, quase todo atrás do pagode
-    const x = -200, z = 49; corpo(21, 8, 8.4, x, 0, z, 3, .8); forro(26, 14.5, 21, 8.4, 1.5, .7, x, 9.4, z, .85); quatroAguas(26.3, 14.8, 2.6, x, 9.5, z, { topo: .3, bico: .7, passos: 8 }, .75); corpo(19.5, 3.4, 7.4, x, 10.8, z, 3, .95); forro(27.5, 16.4, 19.8, 7.7, 1.8, 1.1, x, 15.8, z, .95); irimoya(28, 17, 7.4, 21, x, 15.9, z, 1.1, .8, .8); }
-  { // salão principal, à esquerda: só aparece de quem se debruça, com o pé escondido pelas árvores
-    const x = -158, z = 121; corpo(34, 11, 32, x, 2, z, 7, .34); forro(43, 41, 34.4, 32.4, 2.6, 1.7, x, 14.4, z, .4); irimoya(44, 42, 15.4, 29, x, 14.5, z, 1.7, .6, .3); }
-  // telhados grandes e apagados em volta do pagode; é por cima deles que ele aparece
-  for (const [ex, ez, h, x, y, z] of ANEXOS) { peca(ex - 5, y + .4, ez - 5, x, 0, z, 0x6b2114, (nx) => .28 + nx * .14); forro(ex - .3, ez - .3, ex - 4.6, ez - 4.6, .9, .5, x, y - .05, z, .3); quatroAguas(ex, ez, h, x, y, z, { topo: .3, bico: .5, passos: 8 }, .5); }
-  // árvores: copas de várias bolas. As do pátio pegam um pouco da luz do templo; há uns ginkgos amarelos no meio.
+  // ---------- o Senso-ji, com a luz dos refletores ----------
+  const cores = SENSOJI.coresDe(true), lona = (tex) => { const l = tipo(tex); l.m.side = THREE.DoubleSide; return l; }, BRANCO = new THREE.Color(0xffffff), LONAS = { telha: lona(SENSOJI.texTelha(SENSOJI.TELHA)), cobre: lona(SENSOJI.texTelha(SENSOJI.COBRE)), forro: lona(SENSOJI.texForro(true)) };
+  { const M = Object.fromEntries([...Object.entries(cores).map(([n, c]) => [n, { cor: new THREE.Color(c), l: CHEIO }]), ...Object.entries(LONAS).map(([n, l]) => [n, { cor: BRANCO, l }])]); let zona = "";
+    const por = (geo, m, mx = null, { metros = 0 } = {}) => { const g = geo.index ? geo.toNonIndexed() : geo.clone(); if (mx) g.applyMatrix4(mx); if (!g.attributes.normal) g.computeVertexNormals(); if (metros) uvMetros(g, metros); else if (!g.attributes.uv) g.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2)); SENSOJI.iluminar(g, zona, m.cor); m.l.g.push(g.applyMatrix4(DO_TEMPLO)); };
+    SENSOJI.construir({ por, ...formas(por) }, M, { fino: false, zona: (n) => { zona = n; } }); }
+  // árvores: copas de várias bolas, nos mesmos lugares das da visita. Há uns ginkgos amarelos no meio.
   const COPA = new THREE.IcosahedronGeometry(1, 1), arvore = (x, z, r, cor, f) => { const n = 5; for (let i = 0; i < n; i++) { const a = i / n * 6.283 + x, q = i ? r * .55 : 0, y = SOLO + r * (i ? 1.1 : 1.75) + rnd(0, r * .3); tingir(COPA.clone().scale(r * rnd(.6, .8), r * rnd(.55, .75), r * rnd(.6, .8)).rotateY(a).translate(x + Math.cos(a) * q, y, z + Math.sin(a) * q), cor, (nx, ny) => f * (.62 + ny * .24 + nx * .2)); } };
   const VERDES = [0x24382a, 0x2c4230, 0x1f3126, 0x33472f];
-  for (let i = 0; i < 150; i++) { const t = (i % 3 ? rnd(-6, 48) : rnd(-46, 50)) * Math.PI / 180, r = i % 3 === 1 ? rnd(109, 118) : rnd(114, 150), x = OLHO[0] - r * Math.cos(t), z = OLHO[2] + r * Math.sin(t); if (r > 121 && z > -10 && z < 80) continue; const g = i % 9 === 0, copa = rnd(3, z > 78 ? 7 : 4.6), m = copa * 1.1; if (!livre(x - m, x + m, z - m, z + m)) continue; arvore(x, z, copa, g ? 0x8a6a24 : sorteia(VERDES), g ? .8 : .85); }
+  SENSOJI.ARVORES.forEach(({ x, z, e, perene }, i) => { const p = daqui(x, z), g = !perene && i % 12 === 0; arvore(p.x, p.z, 4 * e, g ? 0x7a5e24 : sorteia(VERDES), g ? .6 : .66); });
 
   // ---------- Skytree, do outro lado do rio, com a iluminação quente ----------
-  { const X = -228, Z = 101, H = 114, lon = pintar(256, 1024, (g, w, h) => { ret(g, 0, 0, w, h, "#4a3a24"); g.strokeStyle = "#ffdf9c"; g.lineWidth = 5; for (let y = -64; y < h; y += 32) for (let x = 0; x < w; x += 64) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + 64, y + 64); g.moveTo(x + 64, y); g.lineTo(x, y + 64); g.stroke(); } const d = g.createLinearGradient(0, 0, 0, h); d.addColorStop(0, "rgba(255,236,190,.35)"); d.addColorStop(.6, "rgba(40,30,20,.2)"); d.addColorStop(1, "rgba(24,22,28,.65)"); g.fillStyle = d; g.fillRect(0, 0, w, h); });
-    const parte = (r1, r0, y0, y1, m) => { const c = poe(new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, (y1 - y0) * H, 18, 1), m)); c.position.set(X, SOLO + (y0 + y1) / 2 * H, Z); }, liso = (c) => new THREE.MeshBasicMaterial({ color: c, fog: false }), treli = new THREE.MeshBasicMaterial({ map: lon, fog: false, color: new THREE.Color(.85, .85, .85) });
-    parte(2, 5.6, 0, .55, treli); parte(4.1, 2.4, .55, .583, liso(0x4c4338)); parte(4.3, 4.1, .583, .595, liso(0xffeec4)); parte(3.6, 4.3, .595, .605, liso(0x4c4338)); parte(1.6, 1.8, .605, .7, treli); parte(2.8, 1.8, .7, .722, liso(0x4c4338)); parte(2.9, 2.8, .722, .732, liso(0xffeec4)); parte(1, 1.1, .732, .79, treli); parte(.45, .8, .79, .88, liso(0xd9b878)); parte(.12, .4, .88, 1, liso(0xa8946c)); alertas.push([X, SOLO + H + .5, Z]); }
+  { const { x: X, z: Z, y: H } = SKYTREE, liso = (c) => new THREE.MeshBasicMaterial({ color: c, fog: false }); SENSOJI.skytree((g, m, mx) => poe(new THREE.Mesh(g.applyMatrix4(mx), m)), { trelica: new THREE.MeshBasicMaterial({ map: SENSOJI.texSkytree(true), fog: false, color: new THREE.Color(.85, .85, .85) }), escuro: liso(0x4c4338), luz: liso(0xffeec4), antena: liso(0xc9a870) }, X, SOLO, Z, H); alertas.push([X, SOLO + H + .5, Z]); }
 
   // ---------- brilhos ----------
   const halo = pintar(128, 128, (g) => { const r = g.createRadialGradient(64, 64, 2, 64, 64, 64); r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(.3, "rgba(255,255,255,.35)"); r.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = r; g.fillRect(0, 0, 128, 128); });
@@ -268,7 +242,7 @@ export function montarVista(cena) {
   brilhos(acesas[0], 0xff9a4a, 2.6, .6); brilhos(acesas[1], 0xffc98a, 2.2, .5); brilhos(postes, 0xffd9a0, 5, .7); brilhos([[PAGODE.x + 8, SOLO + 20, PAGODE.z]], 0xff7a3a, 62, .1);
   const vermelhas = brilhos(alertas, 0xff2a20, 4.5, 1);
 
-  for (const l of [...PREDIOS, CHEIO, FACHADA, TELHA, BEIRAL, PLACAS, DUPLO]) { if (!l.g.length) continue; const m = new THREE.Mesh(mergeGeometries(l.g.map(g => { const s = g.index ? g.toNonIndexed() : g; s.clearGroups(); return s; })), l.m); l.g.forEach(g => g.dispose()); poe(m); }
+  for (const l of [...PREDIOS, CHEIO, FACHADA, TELHA, ...Object.values(LONAS), PLACAS, DUPLO]) { if (!l.g.length) continue; const m = new THREE.Mesh(mergeGeometries(l.g.map(g => { const s = g.index ? g.toNonIndexed() : g; s.clearGroups(); return s; })), l.m); l.g.forEach(g => g.dispose()); poe(m); }
 
   // ---------- quem passeia lá embaixo ----------
   const povo = new THREE.Group(); povo.name = "pessoas"; cena.add(povo); moveis.push(povo);

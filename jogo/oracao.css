@@ -1,0 +1,29 @@
+/* A oração (oracao.js): uma carta de papel embaixo, com o templo à vista atrás */
+#oracao { display: none; position: fixed; inset: 0; z-index: 6; align-items: flex-end; justify-content: center; padding: 18px; box-sizing: border-box; color: #2b211a; font: 15px/1.45 system-ui, sans-serif; }
+#oracao.ver { display: flex; }
+.or-olhos { position: absolute; inset: 0; background: #0b0705; opacity: 0; pointer-events: none; }
+.or-carta { position: relative; width: min(640px, 100%); max-height: calc(100vh - 36px); overflow: auto; box-sizing: border-box; padding: 18px 22px 20px; background: #f6efdf; border-top: 5px solid #b8291d; border-radius: 4px; box-shadow: 0 14px 44px #0009; }
+.or-carta.so-gesto { width: min(520px, 100%); text-align: center; }
+.or-carta h2 { margin: 0 34px 4px 0; font-size: 20px; line-height: 1.25; text-wrap: balance; } .so-gesto h2 { margin-left: 34px; }
+.or-carta h2 span { margin-left: 10px; color: #a3261b; font: 600 14px "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; white-space: nowrap; }
+.or-sub, .or-nota { margin: 0 0 12px; } .or-nota { color: #6a5a4b; font-size: 13.5px; margin: 10px 0 0; } .or-efeito { margin: 6px 0 0; font-weight: 650; }
+.or-carta button { font: inherit; color: inherit; cursor: pointer; } .or-carta button:disabled { opacity: .45; cursor: default; }
+.or-carta :is(button, select):focus-visible { outline: 3px solid #1f5f8f; outline-offset: 2px; }
+.or-fechar { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border: 0; background: none; font-size: 24px !important; line-height: 1; }
+.or-pedidos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.or-pedidos button { display: grid; grid-template-columns: auto 1fr; gap: 1px 10px; padding: 10px 12px; text-align: left; background: #fffaf0; border: 1.5px solid #cdbd9f; border-radius: 4px; }
+.or-pedidos button:hover:enabled { border-color: #a3261b; } .or-pedidos button[aria-pressed=true] { border-color: #a3261b; background: #fbe6dc; box-shadow: inset 0 0 0 1px #a3261b; }
+.or-pedidos i { grid-row: span 2; font-style: normal; color: #a3261b; font-weight: 700; } .or-pedidos small { color: #6a5a4b; font-size: 13px; line-height: 1.35; }
+.or-carta label { display: block; margin-top: 10px; font-weight: 600; } .or-carta select { font: inherit; max-width: 100%; padding: 6px 8px; border: 1.5px solid #cdbd9f; border-radius: 4px; background: #fffaf0; color: inherit; }
+.or-moedas { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 14px; margin: 14px 0 4px; }
+.or-moeda { width: 66px; height: 66px; border-radius: 50%; border: 3px solid #0003; padding: 0; font-weight: 800 !important; box-shadow: 0 3px 6px #0004, inset 0 0 0 4px #fff4; transition: transform .12s; } .or-moeda:hover:enabled { transform: translateY(-4px); } .or-moeda:active:enabled { transform: translateY(1px); }
+.m5, .m50 { position: relative; } .m5::after, .m50::after { content: ""; position: absolute; inset: 0; margin: auto; width: 13px; height: 13px; border-radius: 50%; background: #f6efdf; box-shadow: inset 0 1px 3px #0008; } .m5 span, .m50 span { position: relative; top: -19px; font-size: 13px; }
+.or-moeda.m5 { background: #dcb64d; } .or-moeda.m10 { background: #c98556; } .or-moeda.m50, .or-moeda.m100 { background: #cfd2d5; } .or-moeda.m500 { width: 74px; height: 74px; background: #dfcb88; }
+.or-botoes { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 14px; } .or-botoes button { min-height: 42px; padding: 8px 16px; background: #fffaf0; border: 1.5px solid #a8977b; border-radius: 4px; }
+.or-carta .or-forte { background: #a3261b; border: 1.5px solid #a3261b; color: #fff; font-weight: 650; } .or-forte:hover:enabled { background: #871c13; }
+.or-passos { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 8px; margin: 8px 0 14px; padding: 0; list-style: none; font-size: 13px; } .or-passos li { padding: 3px 10px; border: 1px solid #cdbd9f; border-radius: 20px; color: #6a5a4b; } .or-passos .feito { background: #e7dcc4; } .or-passos .agora { border-color: #a3261b; color: #a3261b; font-weight: 700; }
+.or-gesto { position: relative; overflow: hidden; min-height: 50px; padding: 10px 22px; border-radius: 4px; touch-action: none; user-select: none; } .or-gesto kbd { margin-left: 10px; padding: 1px 7px; border: 1px solid #fff9; border-radius: 4px; font: 600 12px system-ui; } .or-gesto em { position: absolute; left: 0; bottom: 0; width: 100%; height: 5px; background: #ffd98a; transform-origin: left; transform: scaleX(var(--p, 0)); }
+.or-papel { width: 190px; margin: 12px auto; padding: 16px 14px; box-sizing: border-box; text-align: center; background: #fffdf6; border: 1.5px solid #a3261b; outline: 1px solid #a3261b; outline-offset: -7px; box-shadow: 0 4px 12px #0003; } .or-papel b { display: block; color: #a3261b; font: 800 38px/1.2 "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; } .or-papel strong { display: block; margin: 2px 0 6px; } .or-papel p { margin: 0; font-size: 13px; line-height: 1.4; }
+.or-papel.novo { animation: or-abre .7s ease-out; transform-origin: top; } @keyframes or-abre { from { transform: scaleY(.04); opacity: .3; } }
+@media (max-width: 560px) { .or-pedidos { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .or-papel.novo { animation: none; } .or-moeda { transition: none; } }

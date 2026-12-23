@@ -30,24 +30,15 @@ export const mat = (color, roughness = .8, metalness = 0, extra = {}) => new THR
 // Aceso: brilha mais do que a tela mostra (forca > 1), e por isso vira disco de luz quando sai de foco.
 export const aceso = (cor, forca = 1, extra = {}) => { const m = new THREE.MeshBasicMaterial({ color: cor, ...extra }); m.color.multiplyScalar(forca); return m; };
 
-// ---------- lotes: junta tudo que é parado e usa o mesmo material numa malha só ----------
-export function criarLotes(cena) {
-  const lotes = new Map();
-  const cubo = new THREE.BoxGeometry(1, 1, 1);
-  // metros: a textura cobre tantos metros do mundo, sem esticar
-  function por(geo, m, mx = null, { metros = 0, cor = null, sombra = true } = {}) {
-    const g = geo.index ? geo.toNonIndexed() : geo.clone(); if (mx) g.applyMatrix4(mx);
-    if (!g.attributes.normal) g.computeVertexNormals();
-    const p = g.attributes.position, n = g.attributes.normal;
-    if (metros) {
-      const uv = new Float32Array(p.count * 2);
-      for (let i = 0; i < p.count; i++) { const ax = Math.abs(n.getX(i)), ay = Math.abs(n.getY(i)), az = Math.abs(n.getZ(i)); const [u, v] = ay > ax && ay > az ? [p.getX(i), p.getZ(i)] : ax > az ? [p.getZ(i), p.getY(i)] : [p.getX(i), p.getY(i)]; uv[i * 2] = u / metros; uv[i * 2 + 1] = v / metros; }
-      g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
-    } else if (!g.attributes.uv) g.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(p.count * 2), 2));
-    if (m.vertexColors && !g.attributes.color) { const c = new THREE.Color(cor ?? 0xffffff), a = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) a.set([c.r, c.g, c.b], i * 3); g.setAttribute("color", new THREE.BufferAttribute(a, 3)); }
-    for (const k of Object.keys(g.attributes)) if (!["position", "normal", "uv", ...(m.vertexColors ? ["color"] : [])].includes(k)) g.deleteAttribute(k);
-    const chave = m.uuid + sombra; if (!lotes.has(chave)) lotes.set(chave, { m, sombra, l: [] }); lotes.get(chave).l.push(g);
-  }
+// A textura cobre tantos metros do mundo, sem esticar: a projeção sai da normal de cada face.
+export function uvMetros(g, metros) {
+  const p = g.attributes.position, n = g.attributes.normal, uv = new Float32Array(p.count * 2);
+  for (let i = 0; i < p.count; i++) { const ax = Math.abs(n.getX(i)), ay = Math.abs(n.getY(i)), az = Math.abs(n.getZ(i)); const [u, v] = ay > ax && ay > az ? [p.getX(i), p.getZ(i)] : ax > az ? [p.getZ(i), p.getY(i)] : [p.getX(i), p.getY(i)]; uv[i * 2] = u / metros; uv[i * 2 + 1] = v / metros; }
+  g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+}
+// As formas mais usadas, para qualquer por(geometria, material, matriz, opções).
+const cubo = new THREE.BoxGeometry(1, 1, 1);
+export function formas(por) {
   const bloco = (x, y, z, w, h, d, m, o = {}) => por(cubo, m, matriz(x, y + h / 2, z, o.rx, o.ry, o.rz, w, h, d), o); // apoiado em y
   const cilindro = (x, y, z, r0, r1, h, m, o = {}) => por(new THREE.CylinderGeometry(r0, r1, h, o.lados || 12), m, matriz(x, y + h / 2, z, o.rx, o.ry, o.rz), o); // r0 em cima
   // barra entre dois pontos
@@ -58,8 +49,25 @@ export function criarLotes(cena) {
   }
   // fio com barriga
   function fio(a, b, barriga, m, r = .012) { const p = []; for (let i = 0; i <= 10; i++) { const t = i / 10; p.push(new THREE.Vector3(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - barriga * 4 * t * (1 - t), a[2] + (b[2] - a[2]) * t)); } por(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p), 12, r, 4), m, null, { sombra: false }); }
+  return { bloco, cilindro, barra, fio };
+}
+
+// ---------- lotes: junta tudo que é parado e usa o mesmo material numa malha só ----------
+export function criarLotes(cena) {
+  const lotes = new Map();
+  // metros: a textura cobre tantos metros do mundo, sem esticar
+  function por(geo, m, mx = null, { metros = 0, cor = null, sombra = true } = {}) {
+    const g = geo.index ? geo.toNonIndexed() : geo.clone(); if (mx) g.applyMatrix4(mx);
+    if (!g.attributes.normal) g.computeVertexNormals();
+    const p = g.attributes.position;
+    if (metros) uvMetros(g, metros);
+    else if (!g.attributes.uv) g.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(p.count * 2), 2));
+    if (m.vertexColors && !g.attributes.color) { const c = new THREE.Color(cor ?? 0xffffff), a = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) a.set([c.r, c.g, c.b], i * 3); g.setAttribute("color", new THREE.BufferAttribute(a, 3)); }
+    for (const k of Object.keys(g.attributes)) if (!["position", "normal", "uv", ...(m.vertexColors ? ["color"] : [])].includes(k)) g.deleteAttribute(k);
+    const chave = m.uuid + sombra; if (!lotes.has(chave)) lotes.set(chave, { m, sombra, l: [] }); lotes.get(chave).l.push(g);
+  }
   function fechar() { for (const { m, sombra, l } of lotes.values()) { const o = new THREE.Mesh(mergeGeometries(l), m); o.castShadow = sombra && !m.isMeshBasicMaterial; o.receiveShadow = true; cena.add(o); l.forEach(g => g.dispose()); } lotes.clear(); }
-  return { por, bloco, cilindro, barra, fio, fechar };
+  return { por, ...formas(por), fechar };
 }
 
 // ---------- céu e luz ----------
@@ -339,7 +347,7 @@ function pinta(g, cor) { g = g.index ? g.toNonIndexed() : g; g.deleteAttribute("
 const geoTorno = (pts, lados = 9) => new THREE.LatheGeometry(pts.map(([a, b]) => new THREE.Vector2(a, b)), lados);
 const geoBola = (x, y, z, a, b = a, c = a, d = 1) => new THREE.IcosahedronGeometry(1, d).applyMatrix4(matriz(x, y, z, 0, 0, 0, a, b, c));
 const tuboEntre = (a, b, r0, r1) => { const va = new THREE.Vector3(...a), vb = new THREE.Vector3(...b), d = vb.clone().sub(va); return new THREE.CylinderGeometry(r1, r0, d.length(), 6).applyMatrix4(new THREE.Matrix4().compose(va.clone().add(vb).multiplyScalar(.5), new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()), new THREE.Vector3(1, 1, 1))); };
-// Geometria de uma pessoa de pé, com os pés em y = 0 e olhando para +z. braco: "solto", "guarda" (segura guarda-chuva), "violao", "foto"
+// Geometria de uma pessoa de pé, com os pés em y = 0 e olhando para +z. braco: "solto", "guarda" (segura guarda-chuva), "violao", "foto", "prece" (mãos juntas)
 export function corpoDe(r, { quimono = false, braco = "solto", pele = PELE[0], pernas = false, guardaChuva = null, cachecol = null } = {}) {
   const l = [], cam = r.camisa;
   if (quimono) {
@@ -349,7 +357,7 @@ export function corpoDe(r, { quimono = false, braco = "solto", pele = PELE[0], p
     l.push(pinta(geoTorno([[.001, .78], [.15, .79], [.165, .95], [.185, 1.15], [.19, 1.28], [.13, 1.38], [.06, 1.42], [.001, 1.43]], 9), cam));
     if (r.saia) l.push(pinta(geoTorno([[.16, .86], [.25, .5], [.23, .5], [.14, .86]], 10), r.calca));
     if (pernas) for (const s of [-1, 1]) l.push(...pernaDe(r, s));
-    const mao = braco === "guarda" ? [[.2, 1.3, 0], [.24, 1.08, .12], [.13, 1.24, .24]] : braco === "foto" ? [[.2, 1.3, 0], [.25, 1.2, .18], [.09, 1.5, .24]] : [[.205, 1.31, 0], [.245, 1.06, -.01], [.23, .84, .06]];
+    const mao = braco === "guarda" ? [[.2, 1.3, 0], [.24, 1.08, .12], [.13, 1.24, .24]] : braco === "foto" ? [[.2, 1.3, 0], [.25, 1.2, .18], [.09, 1.5, .24]] : braco === "prece" ? [[.2, 1.3, 0], [.21, 1.08, .13], [.035, 1.25, .25]] : [[.205, 1.31, 0], [.245, 1.06, -.01], [.23, .84, .06]];
     for (const s of [-1, 1]) { const m = braco === "guarda" && s < 0 ? [[.205, 1.31, 0], [.245, 1.06, -.01], [.23, .84, .06]] : mao; l.push(pinta(tuboEntre([s * m[0][0], ...m[0].slice(1)], [s * m[1][0], ...m[1].slice(1)], .056, .046), cam), pinta(tuboEntre([s * m[1][0], ...m[1].slice(1)], [s * m[2][0], ...m[2].slice(1)], .046, .038), cam), pinta(geoBola(s * m[2][0], m[2][1] - .02, m[2][2], .044, .05, .044, 0), pele)); }
     if (braco === "foto") l.push(pinta(new THREE.BoxGeometry(.15, .1, .05).translate(0, 1.53, .24), 0x17181a));
   }

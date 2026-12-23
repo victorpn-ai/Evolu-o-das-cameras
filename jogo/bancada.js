@@ -10,6 +10,7 @@ import {
 import { situacao, mercado, diaDe, DIAS_NO_GRAFICO } from "./demanda.js";
 import { custoConserto } from "./balcao.js";
 import { jogar } from "./minijogos.js";
+import { escapou, ajuda } from "./sorte.js";
 import { ABERTOS, abertos, enviadas, combina, recusa, pagamento, enviar, desistir, textoDo } from "./compradores.js";
 
 const ABAS = [["bancada", "Bancada"], ["ferramentas", "Ferramentas"], ["online", "Vender online"], ["pedidos", "Pedidos"]];
@@ -55,6 +56,7 @@ export function montarTelaBancada(caixa, s, x) {
     const nv = nivel(s), sobra = restamTrabalhos(s);
     raiz.append(el("p", `Nível ${nv.nome}` + (nv.proximo ? ` (${nv.n} de ${nv.proximo[0]} consertos para ${nv.proximo[1]})` : "") + ` · ${sobra ? `dá para fazer mais ${plural(sobra, "conserto", "consertos")} hoje` : "sem mais consertos hoje"}`, "bn-linha"));
     raiz.append(el("p", `Um erro deixa marca, e a peça perde ${pc(MARCA)} do valor. O segundo erro quebra: ela perde de ${pc(QUEBRA[1])} a ${pc(QUEBRA[3])}, e aquele defeito passa a ser só do Tanaka-san, mais caro. O material é gasto de qualquer jeito. O Tanaka-san cobra mais, mas nunca erra.`, "bl-fraco"));
+    if (ajuda(s, "maos")) raiz.append(el("p", `Você rezou por mãos firmes: cada erro tem ${pc(ajuda(s, "maos"))} de chance de não deixar estrago.`, "bn-linha"));
     if (!s.compras.length) { raiz.append(el("p", "A bancada está vazia. Compre alguma coisa na loja: o junk é ótimo para praticar.")); return; }
     const comTrabalho = s.compras.filter(c => !c.anuncio && !c.conserto && (!c.inspecionado || conhecidos(c).length));
     const fora = s.compras.length - comTrabalho.length, lista = el("div", "", "bl-lista");
@@ -206,6 +208,8 @@ export function montarTelaBancada(caixa, s, x) {
       j.passo < j.passos.length ? novoPasso() : terminar(j);
     };
     if (r !== "erro") { listar(j); j.txt.textContent = r === "otimo" ? "Na mosca." : "Certo."; j.fase = "espera"; setTimeout(() => { if (jogo === j) seguir(); }, 750); return; }
+    // a oração no templo: às vezes o erro não deixa estrago, e o trabalho segue
+    if (escapou(s, "maos")) { j.otimos = -99; /* não quebrou, mas não é serviço impecável */ listar(j); j.txt.className = "bn-dica bn-bom"; j.txt.textContent = `${porque || "Errou."} Por sorte, não ficou marca nenhuma.`; j.fase = "espera"; setTimeout(() => { if (jogo === j) seguir(); }, 1900); return; }
     const como = errarPasso(j.c, j.id, ++j.erros); x.aoMudar(); // o estrago fica salvo na hora
     if (como === "quebrou") { acabar(j, "bl-ruim", `${porque} Quebrou. A peça perdeu ${pc(QUEBRA[TRABALHOS[j.id].dif])} do valor, e agora só o Tanaka-san conserta este defeito, por ${iene(custoConserto(j.c, j.id))}.`); return; }
     listar(j); j.fase = "escolha"; j.seguir = seguir; j.txt.className = "bn-dica bl-ruim";

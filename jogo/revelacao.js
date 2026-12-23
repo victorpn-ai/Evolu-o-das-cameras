@@ -12,6 +12,7 @@
 import { iene } from "./carteira.js";
 import { jogar } from "./minijogos.js";
 import { gerador } from "./estoque.js";
+import { escapou, ajuda } from "./sorte.js";
 import { roloDe, tirarRolo, revelarRolo, anotarFoto, apagarFoto, blobDaFoto, guardarImagem, enderecoDaFoto } from "./fotos.js";
 import { entregarPedidos } from "./pedidos.js";
 import { fotosDoRolo, historiaDo } from "./rolo-achado.js";
@@ -137,6 +138,7 @@ export function montarTelaFotos(caixa, s, x) {
     }
     for (const r of lab) { const card = el("div", "", "bl-card"); card.append(el("b", r.achado ? "Filme esquecido" : r.nome, "bl-nome"), el("div", "No laboratório do bairro. Fica pronto amanhã, depois de dormir.", "bl-fraco")); lista.append(card); }
     if (l.length) raiz.append(el("p", `Em casa sai barato, você vê na hora, e sem nenhum erro a foto ganha ${MESTRE} pontos de nota e a encomenda paga mais. Mas um erro pode perder fotos para sempre. O laboratório cobra mais, não erra e entrega amanhã.`, "bl-fraco"));
+    if (l.length && ajuda(s, "filme")) raiz.append(el("p", `Você rezou por uma boa revelação: cada erro tem ${Math.round(ajuda(s, "filme") * 100)}% de chance de não estragar as fotos.`, "bn-linha"));
     raiz.append(lista);
   }
 
@@ -160,7 +162,8 @@ export function montarTelaFotos(caixa, s, x) {
     const { rolo } = item, velho = !!rolo.achado, dif = velho ? 3 : rolo.formato === "120" ? 1.5 : 2, t = tanque = { item, estado: "etapas", erros: 0, desvio: 0, feitas: MARCAS.map(() => null) };
     s.dinheiro -= QUIMICA; soltar(s, item); x.aoMudar(); // o filme sai da câmera, e a química já foi aberta
     caixa.classList.add("rv-escuro");
-    const amassar = () => { t.erros++; const n = perder(rolo, PERDE.quadro); x.aoMudar(); return "O filme dobrou na espiral. " + perdeu(n); };
+    const SALVO = "Por sorte, nenhuma foto se perdeu."; // a oração no templo (sorte.js)
+    const amassar = () => { t.erros++; if (escapou(s, "filme")) return "O filme dobrou na espiral. " + SALVO; const n = perder(rolo, PERDE.quadro); x.aoMudar(); return "O filme dobrou na espiral. " + perdeu(n); };
     let e = await etapa(t, 0, "No escuro total", velho ? "O filme está seco e quebradiço. Empurre com calma." : "Empurre o filme na espiral com força constante.", { tipo: "firmeza", dif });
     if (!e || !await contar(t, e, "O filme entrou liso na espiral.", amassar)) return;
     if (Math.random() < IMPREVISTO[velho ? "velho" : "novo"]) {
@@ -169,9 +172,9 @@ export function montarTelaFotos(caixa, s, x) {
     }
     const graus = rolo.cor ? 38 : 20;
     e = await etapa(t, 1, "A água", `Filme ${rolo.cor ? "colorido" : "preto e branco"} pede ${graus} graus.`, { tipo: "temperatura", dif, graus });
-    if (!e || !await contar(t, e, "Temperatura certa.", () => { t.erros++; t.desvio = Math.random() < .5 ? -.45 : .45; return t.desvio < 0 ? "A química ficou fria: as fotos vão sair fracas." : "A química ficou quente: vai dar contraste e grão."; })) return;
+    if (!e || !await contar(t, e, "Temperatura certa.", () => { t.erros++; if (escapou(s, "filme")) return "Por sorte, a diferença foi pequena e as fotos não sentem."; t.desvio = Math.random() < .5 ? -.45 : .45; return t.desvio < 0 ? "A química ficou fria: as fotos vão sair fracas." : "A química ficou quente: vai dar contraste e grão."; })) return;
     e = await etapa(t, 2, "Os frascos", `Ordem: ${RECEITA.join(", depois ").toLowerCase()}.`, { tipo: "frascos", dif, receita: RECEITA, sobras: SOBRAS });
-    if (!e || !await contar(t, e, "Na ordem. Agora o relógio.", () => { t.erros++; const n = perder(rolo, fotosNo(rolo) * PERDE.frasco); x.aoMudar(); return "A química errada comeu parte do filme. " + perdeu(n) + " Você lava e recomeça."; })) return;
+    if (!e || !await contar(t, e, "Na ordem. Agora o relógio.", () => { t.erros++; if (escapou(s, "filme")) return SALVO + " Você lava e recomeça."; const n = perder(rolo, fotosNo(rolo) * PERDE.frasco); x.aoMudar(); return "A química errada comeu parte do filme. " + perdeu(n) + " Você lava e recomeça."; })) return;
     abrirRelogio(t);
   }
   function abrirRelogio(t) {

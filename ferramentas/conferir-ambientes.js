@@ -34,7 +34,12 @@ const { chromium } = require("playwright");
   await ver("meio da escada", () => loja.camera.position.set(.08, 2.9, 3));
   await ver("rua", () => loja.camera.position.set(.08, 4.4, 6.3));
   await ver("rua, andando", () => { let i = 0; window.anda = setInterval(() => { loja.camera.position.x = Math.sin(i++ / 20) * .8; }, 33); });
-  await ver("casa", () => { clearInterval(anda); loja.irParaCasa(); });
+  // o aviso sonoro do semáforo tem de acompanhar o boneco verde da rua, num ciclo inteiro
+  const sinal = await p.evaluate(async () => { clearInterval(anda); loja.camera.position.set(4, 4.4, 6.6); const erros = []; let abertos = 0; await new Promise(ok => setTimeout(ok, 1500));
+    for (let i = 0; i < 70; i++) { loja.escada.andar(.5, loja.camera.position); await new Promise(ok => setTimeout(ok, 130)); const luz = loja.escada.sinal().aberto, som = !!sonsDoLugar.estado().aviso; abertos += luz; if (luz !== som) erros.push(`${i}: luz ${luz ? "verde" : "fechada"}, aviso ${som ? "tocando" : "calado"}`); }
+    return { abertos, erros }; });
+  console.log(`semáforo da rua            verde em ${sinal.abertos} de 70 amostras, ${sinal.erros.length} fora de hora`); if (sinal.erros.length || !sinal.abertos) falhas.push("semáforo: " + (sinal.erros.join("; ") || "nunca abriu"));
+  await ver("casa", () => loja.irParaCasa());
   await ver("varanda", () => loja.casa().camera.position.set(-3.4, 1.6, 1.5));
   await ver("oficina", async () => { loja.voltarDaCasa(); loja.viajarParaTecnica(); for (let i = 0; i < 100 && !loja.casa(); i++) await new Promise(r => setTimeout(r, 100)); });
   const passear = (d) => dispatchEvent(new CustomEvent("som:lugar", { detail: d }));

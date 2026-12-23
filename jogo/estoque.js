@@ -119,7 +119,8 @@ export function gerador(semente) {
   return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 }
 
-export function criarEstoque(cameras, semente = Math.random() * 2 ** 32 | 0, lentes = []) {
+// sorte: quantas vezes mais as raras aparecem hoje (a oração no templo, sorte.js; 1 = dia comum).
+export function criarEstoque(cameras, semente = Math.random() * 2 ** 32 | 0, lentes = [], sorte = 1) {
   const aleat = gerador(semente);
   const embaralha = (l) => { l = l.slice(); for (let i = l.length - 1; i > 0; i--) { const j = aleat() * (i + 1) | 0; [l[i], l[j]] = [l[j], l[i]]; } return l; };
   // cada unidade que já está na loja diminui a chance de sair outra igual (1, 1/4, 1/7...): evita repetir, sem deixar
@@ -184,12 +185,12 @@ export function criarEstoque(cameras, semente = Math.random() * 2 ** 32 | 0, len
   // Com uma zona (zonas()), só saem peças da marca dela.
   function tirar(lugar, zona = null) {
     const r0 = LUGARES[lugar];
-    if (r0?.surpresa && aleat() < RARA_NO_JUNK.CHANCE) { const s = tirar(r0.surpresa); if (s) { s.surpresa = true; return s; } }
+    if (r0?.surpresa && aleat() < RARA_NO_JUNK.CHANCE * sorte) { const s = tirar(r0.surpresa); if (s) { s.surpresa = true; return s; } }
     const f = fila(lugar);
     if (!f.lista.length) return null;
     const armario = !f.regra.junk && !f.regra.raras, lista = daZona(lugar, zona);
     // joia: da marca da zona se ela tiver uma, senão a surpresa não acontece
-    const joias = armario && !f.regra.lentes && aleat() < SURPRESAS.JOIA ? lista.filter(c => c.rr >= 4) : [];
+    const joias = armario && !f.regra.lentes && aleat() < SURPRESAS.JOIA * sorte ? lista.filter(c => c.rr >= 4) : [];
     const c = ponderado(joias.length ? joias : lista, f.regra.peso || peso);
     return entregar(c, f.regra, armario && aleat() < (f.regra.lentes ? SURPRESAS.ANTIGA_LENTE : SURPRESAS.ANTIGA));
   }
@@ -220,6 +221,6 @@ export function criarEstoque(cameras, semente = Math.random() * 2 ** 32 | 0, len
     return entregar(c, fila(lugar).regra);
   }
   // peça do dia da vitrine do balcão, ou null nas visitas sem ela
-  const pecaDoDia = () => aleat() < SURPRESAS.DO_DIA ? tirar("doDia") : null;
+  const pecaDoDia = () => aleat() < Math.min(.9, SURPRESAS.DO_DIA * sorte) ? tirar("doDia") : null;
   return { tirar, reservar, zonas, zonaDaMarca, temLente, pecaDoDia, semente, aleat, embaralha };
 }

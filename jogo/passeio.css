@@ -10,7 +10,7 @@
 .es-jr { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 6px; background: var(--verde); color: #fff; font-size: 26px; font-weight: 800; }
 .es-saldo { margin-left: auto; font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; }
 #estacao .es-fechar { width: 40px; height: 40px; border: 0; border-radius: 50%; background: #e6e7e0; font-size: 22px; line-height: 1; cursor: pointer; } .es-caixa.bolsa .es-fechar { position: absolute; right: 12px; top: 10px; } .es-caixa.bolsa .es-bolsa h3 { margin-bottom: 18px; }
-.es-mapa { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); padding: 10px 20px 12px; background: #fff; border-block: 1px solid var(--fio); }
+.es-mapa { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); padding: 10px 20px 12px; background: #fff; border-block: 1px solid var(--fio); }
 .es-mapa::before { content: ""; position: absolute; left: calc(20px + 8%); right: calc(20px + 8%); top: 33px; height: 8px; background: var(--verde); }
 .es-mapa button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 108px; padding: 0 4px 6px; border: 0; background: none; text-align: center; cursor: pointer; }
 .es-num { display: grid; place-items: center; align-content: center; width: 50px; height: 54px; border: 5px solid var(--l); border-radius: 9px; background: #fff; line-height: 1.05; } .es-num b { font-size: 13px; } .es-num i { font-style: normal; font-weight: 800; font-size: 17px; }
