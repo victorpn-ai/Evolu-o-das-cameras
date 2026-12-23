@@ -14,12 +14,13 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 - `inspecao.js`: os testes que o jogador escolhe, as pistas e o relógio da loja (duração da tarde e minutos de cada teste).
 - `carregamento.js` e `carregamento.css`: a tela de carregamento (tira de filme) da abertura, das trocas entre loja, rua e casa e da noite de sono. As fotos de `carga/` saem do jogo com `node ferramentas/fotos-da-carga.js`. Ambiente novo: troque por `viajar(...)`, em `jogo.js`, que só mostra o lugar depois de `aquecer()` preparar tudo.
 - `carteira.js`: dinheiro, compras e o save no navegador.
-- `balcao.js`: vender, trocar e consertar (regras, preços e a tela do balcão).
+- `balcao.js`: vender e trocar (regras, preços e a tela do balcão) e os preços do conserto.
+- `assistencia.js`: o Tanaka-san, a bancada dele, avaliação paga e conserto. `pechincha.js`: baixar o preço mostrando defeitos.
 - `escada.js`: o lado de fora da loja (patamar, escada até a calçada e a rua à noite) e a porta de correr. Veja "Lado de fora".
 - `vendedor.js`: o Mori-san atrás do balcão (boneco low poly montado em código, gestos, cabeça que acompanha você, boca que segue o texto).
 - `conversa.js` e `conversa.css`: o que ele diz e a caixa de diálogo.
 - `ferramentas/conferir-atravessados.js` (na raiz do repositório): abre a loja e lista os objetos que se atravessam. Rode depois de mudar móveis, caixotes ou modelos. Cada modelo 3D precisa do campo `medidas` em `modelos.js`, para a loja reservar o espaço dele.
-- `guia.js` e `guia.css`: o guia "Como jogar" (tecla G ou botão da entrada), em 8 páginas. Os números das regras vêm de `carteira.js`, `inspecao.js` e `balcao.js`; as fotos de `guia/` saem do jogo com `node ferramentas/fotos-do-guia.js`. Tecla ou regra nova: atualize a página dela.
+- `guia.js` e `guia.css`: o guia "Como jogar" (tecla G ou botão da entrada), em 11 páginas. Os números das regras vêm de `carteira.js`, `inspecao.js` e `balcao.js`; as fotos de `guia/` saem do jogo com `node ferramentas/fotos-do-guia.js`. Tecla ou regra nova: atualize a página dela.
 - `musica.js` e `musica.css`: a trilha de fundo, a tecla M e o volume (guardados no navegador). A música (`musica/kamera-mori.mp3`) é original: a partitura e a gravação saem de `python3 ferramentas/musica.py`, com os instrumentos FluidR3 GM (de Frank Wen, licença MIT).
 - `sons.js` e `sons/`: a voz do Mori-san e o som dos testes de disparo e de foto, que muda conforme a câmera e o defeito. Tudo sai de `ferramentas/sons.py`: os obturadores são sintetizados e a voz é gerada pelo Kokoro-82M (Apache 2.0), voz `jm_kumo`, treinada com a leitura de "Kumo no ito" do corpus [Koniwa](https://github.com/koniwa/koniwa/blob/master/source/tnc/tnc__kumonoito.txt) (CC BY).
 - `modelos.js`: lista dos modelos 3D (.glb), ligados à câmera do site pelo id da ficha.
@@ -89,7 +90,7 @@ Com a peça na mão, a ficha lista os testes que servem para ela, e o número fa
 
 O jogo mostra só a **pista**, sem o nome do defeito, o valor ou um veredito. O jogador compara com a faixa "usada hoje",
 que a ficha mostra também em iene. Couro e borracha soltos aparecem de graça, só de pegar a peça. Câmera que não liga e
-obturador travado escondem o que mais aquele teste mostraria. A resposta vem na avaliação do vendedor, depois da compra:
+obturador travado escondem o que mais aquele teste mostraria. A resposta vem na avaliação do técnico (paga):
 defeitos, valor e se foi achado ou cilada.
 
 **Relógio:** a visita vai das 14:00 às 18:00, e só os testes gastam tempo (dá para uns 20). Depois disso não dá mais para testar,
@@ -114,15 +115,27 @@ Carteira, número de visitas, total gasto e compras ficam salvos no navegador (l
 A sacola não fica salva: o que não foi pago volta para a prateleira quando você sai.
 A ficha avisa quando você já tem aquela câmera ou lente. Para começar do zero, abra `jogo/?zerar=1`.
 
-## Vender, trocar e consertar (balcão)
+## Assistência técnica
+O Tanaka-san fica na bancada perto da porta, à direita (`assistencia.js`). Clique nele, ou aperte **V** ali perto:
+- **Avaliar:** diz os defeitos e o valor. Serve para o que está na sacola, antes de pagar, e para o que já é seu. Custa ¥500 mais 5% do
+  preço, até ¥8,000 (`AVALIACAO`). Para peça sua, se faltar dinheiro ele aceita o que você tiver.
+- **Consertar:** cada defeito tem um custo fixo mais uma parte do valor (`CONSERTO`, em `balcao.js`). Paga na hora, fica pronto na próxima visita.
+  Risco no vidro e separação de bálsamo não têm conserto. Junk consertada por inteiro vira 並品.
+
+## Pechinchar
+Com a peça na sacola, a conversa com o Mori-san tem "Dá para baixar o preço?". As regras ficam no começo de `pechincha.js`:
+- O jogador escolhe o que mostrar entre o que já descobriu (à vista, pistas dos testes ou laudo). Mostrar uma pista normal gasta a paciência dele.
+- O desconto é 60% do que o defeito tira do valor (35% no junk), somando no máximo 50% do preço (35% no junk).
+- Insistir dá mais 40% de desconto em metade das vezes (80% com laudo). Se falhar, metade do desconto volta. Com 3 mancadas ele para até a próxima visita.
+- Preço combinado, argumentos usados e paciência ficam no save: recarregar não dá outra chance.
+
+## Vender e trocar (balcão)
 Na frente do balcão do fundo, à direita, **V** abre a lista do que é seu (`balcao.js`). As regras ficam no começo do arquivo:
 - **Vender:** a loja paga 60% do valor de verdade se a peça funciona e 45% se tem defeito sério (`PAGA`). O botão pede um segundo clique.
 - **Trocar:** com algo na sacola, dá para usar peças suas como parte do pagamento, e a loja paga 15 pontos a mais (`BONUS_TROCA`).
   Se a troca valer mais que a sacola, a diferença volta em dinheiro, pelo preço de venda.
-- **Consertar:** cada defeito tem um custo fixo mais uma parte do valor (`CONSERTO`). Paga na hora, fica pronto na próxima visita.
-  Risco no vidro e separação de bálsamo não têm conserto. Junk consertada por inteiro vira 並品.
 - A loja compra 3 peças por visita (`POR_VISITA`), entre vendas e trocas, e não compra de volta no mesmo dia o que vendeu.
-- Toda peça comprada precisa da avaliação do vendedor (grátis) antes de vender ou consertar. É ela que revela os defeitos e o valor.
+- Toda peça comprada precisa da avaliação do técnico antes de vender ou consertar. É ela que revela os defeitos e o valor.
 - Quem fica sem dinheiro e sem nada para vender recebe um adiantamento até ¥5,000 (`MINIMO`).
 
 **Dias:** para passar o dia, vá para casa e clique na cama. Você acorda em casa no dia seguinte, com estoque novo na loja, a oficina pronta e o resultado
@@ -141,14 +154,14 @@ número, ou com W/S e E. Conversar não gasta tempo da tarde. As falas ficam em 
 - **O que me diz da…** Fala da última peça que você pegou e indica uma lente que encaixa nela.
 - Dicas de teste, histórias da loja, e atalhos para pagar e para o balcão de negócios.
 
-Ele não conta defeito nem diz se o preço é bom antes da compra: isso é o jogo. Pechinchar ainda não existe.
+Ele não conta defeito nem diz se o preço é bom antes da compra: isso é o jogo.
 
 É um senhor low poly montado em código, sem arquivo de modelo: as cores ficam em `COR` e os gestos em `POSES` (`vendedor.js`).
 
 ## Bancada em casa e venda online
 Em casa, **B** (ou clique na mesa) abre a bancada e **V** (ou clique no notebook) abre a venda online. As regras ficam em `oficina.js`,
 a tela em `bancada.js` e a mesa 3D em `bancada3d.js`.
-- **Testar em casa:** mostra os defeitos que as suas ferramentas alcançam. Se não sobrar nada escondido, vale como a avaliação do vendedor.
+- **Testar em casa:** mostra os defeitos que as suas ferramentas alcançam. Se não sobrar nada escondido, vale como a avaliação do técnico.
 - **Consertar:** 3 passos de mira. Com 2 acertos a peça fica pronta na hora; com nenhum, perde 10% do valor (`ESTRAGO`). O material custa 35% do preço
   da oficina da loja (`MATERIAL`). Cabem 3 consertos por visita (`POR_NOITE`). A experiência alarga a faixa certa.
 - **Ferramentas** (`FERRAMENTAS`): o kit básico vem de graça. As outras vão de ¥5,000 a ¥120,000; o microscópio e a bancada de mestre

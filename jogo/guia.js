@@ -5,11 +5,13 @@
 import { DINHEIRO_INICIAL, iene } from "./carteira.js";
 import { TARDE, TESTES, hora } from "./inspecao.js";
 import { PAGA, BONUS_TROCA, POR_VISITA, MINIMO } from "./balcao.js";
+import { AVALIACAO } from "./assistencia.js";
+import { PACIENCIA } from "./pechincha.js";
 import { CABEM } from "./casa.js";
 import { POR_NOITE, ACERTOS, ESTRAGO, TAXA, FRETE, TETO } from "./oficina.js";
 
-// avaliar, consertar, vender na foto do balcão
-const MARCAS_NEGOCIO = [[41, 64], [96, 79], [31, 96]];
+// avaliar e consertar na foto da assistência; vender na foto do balcão
+const MARCAS_AVALIAR = [[35, 46], [96, 80]], MARCAS_NEGOCIO = [[31, 80]];
 // três passos, faixa verde na foto da bancada
 const MARCAS_BANCADA = [[56, 25], [71, 41]];
 const pc = (v) => Math.round(v * 100) + "%";
@@ -35,8 +37,8 @@ export const PAGINAS = [
     <ol class="gu-passos">
       <li><b>Garimpe</b>Escolha uma peça nas vitrines ou nos caixotes amarelos.</li>
       <li><b>Teste</b>Cada teste gasta minutos da tarde e mostra uma pista.</li>
-      <li><b>Compre</b>Ponha na sacola e pague no balcão do fundo.</li>
-      <li><b>Peça a avaliação</b>De graça, o vendedor diz os defeitos e quanto a peça vale.</li>
+      <li><b>Peça a avaliação</b>Na dúvida, o Tanaka-san cobra para dizer os defeitos e quanto a peça vale.</li>
+      <li><b>Pechinche e compre</b>Mostre os defeitos ao Mori-san, no balcão do fundo, e pague.</li>
       <li><b>Guarde, conserte ou venda</b>Fique com as preferidas e use as outras para fazer dinheiro.</li>
       <li><b>Durma</b>Em casa, clique na cama. No dia seguinte o estoque é outro e a tarde recomeça.</li>
     </ol></div>
@@ -71,23 +73,40 @@ export const PAGINAS = [
     ${tabela("Câmera de filme", ["luz", "disparo", "abrir", "visor"])}${tabela("Câmera digital", ["foto", "menu"])}${tabela("Lente", ["luz", "aneis", "encaixar"])}</table>
     <p class="gu-nota">O último teste só aparece em lente com foco automático. Couro ou borracha soltos aparecem sem gastar tempo, só de pegar a peça.</p>` },
 
+  { id: "avaliar", nome: "Assistência técnica", corpo: () => `
+    <p class="gu-intro">O Tanaka-san fica na bancada perto da porta. Ponha a peça na sacola com ${k("C")} e clique nele, ou aperte ${k("V")} ali perto.</p>
+    <div class="gu-duas">${foto("assistencia", "A tela da assistência técnica, com uma peça da sacola para avaliar e uma peça do jogador para consertar.", MARCAS_AVALIAR)}
+    <div>${legenda([
+      ["Avaliar", `Mostra os defeitos e o valor de verdade. Custa ${iene(AVALIACAO.fixo)} mais ${pc(AVALIACAO.parte)} do preço, no máximo ${iene(AVALIACAO.teto)}. Serve para peça da loja, antes de pagar, e para as suas.`],
+      ["Consertar", "Só para peça sua já avaliada. Paga na hora e fica pronta na próxima visita, valendo mais. Alguns defeitos não têm conserto."],
+    ])}
+    <p class="gu-solto"><b>Vale a pena?</b> Os testes são de graça, mas gastam a tarde e só dão pistas. A avaliação não gasta tempo e dá certeza.</p></div></div>
+    <p class="gu-nota">Se faltar dinheiro para avaliar uma peça que já é sua, ele aceita o que você tiver.</p>` },
+
+  { id: "pechinchar", nome: "Pechinchar", corpo: () => `
+    <p class="gu-intro">Com a peça na sacola, fale com o Mori-san e escolha “Dá para baixar o preço?”.</p>
+    <ol class="gu-passos">
+      <li><b>Tenha um motivo</b>Vale o que você achou nos testes, o que se vê na peça ou o laudo do Tanaka-san.</li>
+      <li><b>Mostre o defeito</b>Quanto mais sério, maior o desconto. No junk ele baixa menos.</li>
+      <li><b>Insista, se tiver coragem</b>Pode cair mais um pouco. Se ele não gostar, metade do desconto volta. Com laudo, a chance é maior.</li>
+    </ol>
+    <p class="gu-solto"><b>Cuidado com o que mostra.</b> Uma pista pode ser só o funcionamento normal da câmera. Reclamar de coisa normal, ou insistir e errar, irrita o Mori-san. Depois de ${PACIENCIA} vezes, ele não baixa mais nada nesta visita.</p>` },
+
   { id: "comprar", nome: "Comprar", corpo: () => `
     <p class="gu-intro">Primeiro a peça vai para a sacola. Ela só é sua depois de paga no balcão.</p>
     <div class="gu-duas">${foto("balcao", "O balcão no fundo da loja, à direita, com uma vitrine de peças raras embaixo.", [[66, 63], [56, 84], [72, 47]])}
     <div>${legenda([
       ["Balcão", "Fica no fundo da loja, à direita. Chegue perto para pagar."],
       ["Vitrine das raras", "Fica trancada. Clique na peça e o vendedor abre para você."],
-      ["Mori-san, o dono da loja", "Clique nele para conversar. Ele acha peças para você, indica lentes e dá dicas. Não gasta tempo."],
+      ["Mori-san, o dono da loja", "Clique nele para conversar. Ele acha peças para você, indica lentes, dá dicas e aceita pechinchar. Não gasta tempo."],
     ])}
     ${teclas([[k("C"), "Pôr na sacola a peça que está na mão"], [k("Tab"), "Ver a sacola e o total"], [`${k("Tab")} e ${k("1")} a ${k("9")}`, "Tirar uma peça da sacola"], [k("B"), "Pagar, perto do balcão"]])}</div></div>` },
 
-  { id: "vender", nome: "Avaliar, consertar e vender", corpo: () => `
+  { id: "vender", nome: "Vender e trocar", corpo: () => `
     <p class="gu-intro">Perto do balcão, aperte ${k("V")} para ver tudo o que você já comprou.</p>
-    <div class="gu-duas">${foto("negocio", "A tela do balcão com as peças do jogador e os botões de avaliar, consertar e vender.", MARCAS_NEGOCIO)}
+    <div class="gu-duas">${foto("negocio", "A tela do balcão com as peças do jogador e o botão de vender.", MARCAS_NEGOCIO)}
     <div>${legenda([
-      ["Avaliar", "Grátis. Mostra os defeitos e o valor de verdade. É preciso avaliar antes de vender ou consertar."],
-      ["Consertar", "Paga na hora e a peça fica pronta na próxima visita, valendo mais. Alguns defeitos não têm conserto."],
-      ["Vender", `A loja paga ${pc(PAGA.funciona)} do valor se a peça funciona e ${pc(PAGA.defeito)} se o defeito é sério. A venda só abre na visita seguinte à compra.`],
+      ["Vender", `A loja paga ${pc(PAGA.funciona)} do valor se a peça funciona e ${pc(PAGA.defeito)} se o defeito é sério. A venda só abre na visita seguinte à compra, e a peça precisa estar avaliada.`],
     ])}
     <p class="gu-solto"><b>Trocar rende mais.</b> Com algo na sacola, você pode dar peças suas como parte do pagamento, e a loja paga ${pc(BONUS_TROCA)} do valor a mais por elas.</p></div></div>
     <p class="gu-nota">A loja compra até ${POR_VISITA} peças por visita. Se você ficar sem dinheiro e sem o que vender, o dono adianta até ${iene(MINIMO)}.</p>` },
@@ -118,7 +137,8 @@ export const PAGINAS = [
     <div class="gu-colunas">
     <section><h3>Andando</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [k("Shift"), "Andar mais rápido"], [k("X"), "Agachar e levantar"], [`Clique ou ${k("E")}`, "Pegar a peça"], [k("Tab"), "Sacola"], [k("L"), "Álbum da coleção"], [k("H"), "Ir para casa"]])}</section>
     <section><h3>Com a peça na mão</h3>${teclas([["Mouse", "Girar"], ["Roda do mouse", "Aproximar"], [`${k("1")} a ${k("4")}`, "Fazer um teste"], [k("C"), "Pôr na sacola"], [k("F"), "Abrir a ficha no site"], [`Clique ou ${k("E")}`, "Devolver"]])}</section>
-    <section><h3>No balcão</h3>${teclas([["Clique no Mori-san", "Conversar. Escolha a resposta pelo número"], [k("B"), "Pagar a sacola"], [k("V"), "Avaliar, consertar, vender e trocar"]])}</section>
+    <section><h3>No balcão</h3>${teclas([["Clique no Mori-san", "Conversar. Escolha a resposta pelo número"], [k("B"), "Pagar a sacola"], [k("V"), "Vender e trocar"]])}</section>
+    <section><h3>Na assistência</h3>${teclas([[`Clique no Tanaka-san ou ${k("V")}`, "Avaliar e consertar"]])}</section>
     <section><h3>Em casa</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [`Clique ou ${k("E")}`, "Ver a ficha, usar a mesa, o notebook ou a porta"], ["Clique na cama", "Dormir e passar para o dia seguinte"], ["Roda do mouse", "Olhar mais de perto"], [k("B"), "Bancada de trabalho"], [k("V"), "Vender online"], [k("H"), "Voltar para a loja"]])}</section>
     <section><h3>Sempre</h3>${teclas([[k("G"), "Abrir e fechar este guia"], [k("M"), "Ligar e desligar a música"], [k("Esc"), "Pausar"]])}</section>
     <section><h3>Imagem</h3>${teclas([[k("T"), "Trocar a textura dos modelos 3D"], [k("P"), "Medidor de desempenho"]])}</section>

@@ -1,7 +1,7 @@
 // Carteira, sacola e compras do jogador, salvas no navegador (localStorage).
 //
 // O que fica salvo: dinheiro, o dia do jogo, número de visitas, total gasto e a lista do que você comprou e
-// que ainda é seu (com a nota, os defeitos, os testes que você fez, se o vendedor já avaliou, quanto pagou e quanto vale). A sacola não fica salva:
+// que ainda é seu (com a nota, os defeitos, os testes que você fez, se o técnico já avaliou, quanto pagou e quanto vale). A sacola não fica salva:
 // o que não foi pago volta para a prateleira quando você sai da loja.
 //
 // Para começar do zero: abra o jogo com ?zerar=1 no endereço.
@@ -38,6 +38,8 @@ export function carregar() {
     d.levadas = [];   // peças do estoque desta visita que você já comprou (número do sorteio)
     d.minutos = 0;    // quanto da tarde já passou, em minutos (inspecao.js)
     d.testes = {};    // testes feitos nesta visita: número da peça no sorteio → ids dos testes
+    d.laudos = {};    // peças da loja que o técnico avaliou nesta visita (assistencia.js)
+    d.pechinchas = {}; delete d.paciencia; // preços combinados e a paciência do vendedor (pechincha.js)
     delete d.foiEmbora;
   }
   d.minutos ??= 0; d.testes ??= {}; // save de antes do relógio
@@ -52,7 +54,7 @@ export function salvar(d) {
 }
 
 // Registro de uma peça comprada (só dados simples, para caber no localStorage e servir à coleção da etapa 7).
-// "inspecionado" só vira true na avaliação do vendedor: até lá o jogo não conta os defeitos nem o valor.
+// "inspecionado" só vira true na avaliação do técnico (assistencia.js): até lá o jogo não conta os defeitos nem o valor.
 export function registro(est, visita, testes = []) {
   const e = est.estado || {};
   return {

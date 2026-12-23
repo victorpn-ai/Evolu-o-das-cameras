@@ -2,7 +2,7 @@
 //
 // Cada teste gasta minutos da tarde e revela só os defeitos ligados a ele (campo "teste" em achados.js).
 // O jogo mostra a pista e não diz o nome do defeito, o valor nem se é bom negócio: isso só aparece na avaliação
-// do vendedor, depois da compra. No modo livre (SAVE.livre) os testes não gastam tempo e a loja não fecha.
+// paga do técnico (assistencia.js). No modo livre (SAVE.livre) os testes não gastam tempo e a loja não fecha.
 //
 // Tudo o que mexe na dificuldade está aqui em cima: a duração da tarde e o preço de cada teste em minutos.
 export const ABRE = 14 * 60;  // a visita começa às 14:00

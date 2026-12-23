@@ -20,10 +20,12 @@ import { montarGuia } from "./guia.js";
 import { montarEscada } from "./escada.js";
 import { criarVendedor } from "./vendedor.js";
 import { tocar, pararTeste, tocarTeste } from "./sons.js";
+import { criarTecnico, montarBancadaTecnica, desenharAssistencia, avaliarDaLoja, avaliarMinha, falaLaudo, textoLaudo, temLaudo, TECNICO, BANCADA } from "./assistencia.js";
+import { aplicarCombinado } from "./pechincha.js";
 import { montarConversa, criarFalas, NOME as VENDEDOR } from "./conversa.js";
 import { receberOnline } from "./oficina.js";
 import { montarTelaBancada, noticiasOnline } from "./bancada.js";
-import { NOTAS, defeitoDe, veredito, serve, lenteFixa } from "./achados.js";
+import { NOTAS, defeitoDe, serve, lenteFixa } from "./achados.js";
 import { TARDE, hora, testesDe, testesFeitos, anotarTeste, pistasDe, aVista, daTempo, fechou } from "./inspecao.js";
 
 const LARG = 4.8, FUNDO = 7, ALT = 2.3, XE = -LARG / 2, XD = LARG / 2;
@@ -676,10 +678,10 @@ filaCaixotes(-1.36, -.465 - .23, 1.08, Math.PI, .2);
 quadro(placa(["ジャンク", ["JUNK ¥500〜", .6]], { w: 256, h: 160, fundo: "#f2d23c", cor: "#1a1a1a", borda: "#1a1a1a", inclina: -.05 }), .26, .16, XE + .45 + .45, ALT_JUNK - .12, -3.4, Math.PI / 2);
 quadro(placa(["ジャンク", ["現状品 · ¥1,000", .5]], { w: 256, h: 160, fundo: "#f2d23c", cor: "#1a1a1a", borda: "#1a1a1a", inclina: .04 }), .26, .16, .1 + .45, ALT_JUNK - .12, -2.6, Math.PI / 2);
 
-// Lado direito, perto da porta: pilha de caixas de papelão e gaveteiros de plástico transparente.
+// Lado direito, perto da porta: a assistência técnica do Tanaka-san, entre duas pilhas de caixas.
 {
   const x0 = XD - .5;
-  for (let z = -.5; z > -2; z -= .45) {
+  for (const z of [-.5, -1.85]) {
     let y = 0;
     while (y < ALT - .45) {
       const h = rnd(.22, .4), transp = acaso() < .35 && y < 1;
@@ -689,7 +691,8 @@ quadro(placa(["ジャンク", ["現状品 · ¥1,000", .5]], { w: 256, h: 160, f
       y += h + .005;
     }
   }
-  solido(x0 - .02, XD, -2.3, -.3);
+  montarBancadaTecnica({ caixa, quadro, placa, M, parede: XD });
+  solido(BANCADA.x0, XD, -2.3, -.3);
   quadro(placa(["MORI", ["正規販売店", .5]], { w: 256, h: 160, fundo: "#f5d21a", cor: "#111" }), .34, .2, x0 - .01, 1.75, -2.45, -Math.PI / 2);
 }
 
@@ -778,6 +781,7 @@ SINAIS.montar();
 // o que você já comprou nesta visita não volta para a prateleira quando a página recarrega
 const LEVADAS = new Set(SAVE.levadas);
 { const ids = Object.keys(ITENS).filter(id => LEVADAS.has(ITENS[id].n)).map(Number); if (ids.length) { esconderItens(ids); for (const id of ids) delete ITENS[id]; } }
+for (const est of [...Object.values(ITENS), ...DESTAQUES]) aplicarCombinado(SAVE, est); // preços já combinados nesta visita
 atualizarSombras();
 
 // ---------- carregar modelos GLB ----------
@@ -1001,7 +1005,7 @@ const naLoja = () => [...Object.values(ITENS), ...pegaveis.map(p => p.userData.e
 function mostrarFicha(u) {
   const est = u.est, l = u.lente ? LENTES[u.lente] : null, c = l ? {} : (FICHAS[u.ficha] || {});
   q("h2").textContent = l ? l.nome : c.n ? nomeCamera(c) : (u.nome || "Câmera");
-  q(".preco").textContent = !u.preco ? "" : u.junk ? `Junk, no estado: ${u.preco}` : `Preço na loja: ${u.preco}`;
+  q(".preco").textContent = !u.preco ? "" : est?.precoDe ? `Combinado: ${est.preco} (era ${ieneFmt(est.precoDe)})` : u.junk ? `Junk, no estado: ${u.preco}` : `Preço na loja: ${u.preco}`;
   const idPeca = u.lente || u.ficha, tenho = idPeca ? SAVE.compras.filter(x => x.id === idPeca).length : 0;
   q(".tenho").textContent = tenho ? `Na sua coleção: ${tenho === 1 ? "você já tem uma" : `você já tem ${tenho}`}.` : "";
   // raridade: o mesmo selo do site
@@ -1034,6 +1038,7 @@ function mostrarFicha(u) {
     const feitos = testesFeitos(SAVE, est), naMao = segurando?.p.userData === u;
     const pista = (rotulo, txt) => { const d = el("div", "", "pista"); d.append(el("b", rotulo), txt); box.append(d); };
     const vista = aVista(e), testes = testesDe(est);
+    if (temLaudo(SAVE, est)) { box.append(el("h3", "Laudo")); pista(TECNICO, textoLaudo(est)); }
     if (naMao || vista.length || feitos.length) box.append(el("h3", "Testes"));
     for (const t of vista) pista("À vista", t);
     for (const t of testes) if (feitos.includes(t.id)) for (const x of pistasDe(est, t)) pista(t.nome, x);
@@ -1139,9 +1144,10 @@ function atualizarMira() {
   if (!segurando && !naRua()) { // da rua, o raio acharia as peças da loja através do chão
     mirar.setFromCamera(CENTRO, camera);
     // câmeras soltas (.glb ou provisórias já pegas) e as peças instanciadas das câmeras provisórias
-    const alvos = [vendedor.caixa, ...pegaveis.map(p => p.userData.caixa || p), ...["corpo", "topo", "lente"].map(k => malhasInst[k]).filter(Boolean)];
+    const alvos = [vendedor.caixa, tecnico.caixa, ...pegaveis.map(p => p.userData.caixa || p), ...["corpo", "topo", "lente"].map(k => malhasInst[k]).filter(Boolean)];
     for (const hit of mirar.intersectObjects(alvos, true)) {
       if (hit.object === vendedor.caixa) { mirando = { vendedor: true, userData: {} }; break; }
+      if (hit.object === tecnico.caixa) { mirando = { tecnico: true, userData: {} }; break; }
       const k = Object.keys(malhasInst).find(k => malhasInst[k] === hit.object);
       if (k) { const id = inst[k][hit.instanceId]?.id; if (ITENS[id] && !ITENS[id].pivo) { mirando = { item: id, userData: { nome: nomeItem(ITENS[id]), lente: ITENS[id].lente } }; break; } continue; }
       let o = hit.object; while (o && !pegaveis.includes(o)) o = o.parent;
@@ -1152,11 +1158,13 @@ function atualizarMira() {
   if (inspecao) dica.textContent = inspecao.teste.nome + "…";
   else if (segurando) dica.textContent = "Arraste para girar · números testam · C põe na sacola · roda aproxima · F abre no site · clique ou E devolve";
   else if (mirando?.vendedor) dica.textContent = `Clique ou E para falar com ${VENDEDOR}` + (sacola.length ? ` · B paga ${ieneFmt(totalSacola())}` : "") + (noBalcao() ? " · V negocia" : "");
+  else if (mirando?.tecnico) dica.textContent = `Clique ou E para avaliar ou consertar com ${TECNICO}`;
   else if (mirando) dica.textContent = (estDoAlvo(mirando)?.vitrine && !estDoAlvo(mirando).liberada ? `Clique ou E para pedir ao vendedor · ${mirando.userData.nome || "câmera"}` : `Clique ou E para pegar · ${mirando.userData.nome || "câmera"}`) + (noBalcao() ? " · V negocia" : "");
   else if (sacola.length && pertoDoCaixa()) dica.textContent = `B paga ${ieneFmt(totalSacola())} no caixa · V dá peças na troca · Tab mostra a sacola`;
   else if (naRua()) dica.innerHTML = "<kbd>E</kbd> Ir para casa";
-  else if (noBalcao()) dica.textContent = "V vende, troca ou conserta as suas peças";
-  dica.classList.toggle("ver", !!(segurando || mirando || (sacola.length && pertoDoCaixa()) || noBalcao() || naRua()));
+  else if (noBalcao()) dica.textContent = "V vende ou troca as suas peças";
+  else if (pertoDoTecnico()) dica.textContent = `V abre a assistência técnica do ${TECNICO}`;
+  dica.classList.toggle("ver", !!(segurando || mirando || (sacola.length && pertoDoCaixa()) || noBalcao() || naRua() || pertoDoTecnico()));
 }
 function pegar(p) {
   const u = p.userData;
@@ -1193,6 +1201,7 @@ function acao() {
   if (conversa.aberta()) { conversa.avancar(); return; }
   if (segurando) devolver();
   else if (mirando?.vendedor) conversar();
+  else if (mirando?.tecnico) abrirBalcao(true);
   else if (mirando) {
     const est = estDoAlvo(mirando);
     // as raras ficam na vitrine trancada do balcão: o vendedor abre e te entrega
@@ -1206,8 +1215,9 @@ const sacola = []; // { p, est, nome }: peças separadas para pagar; o que não 
 const bolso = document.getElementById("bolso"), painelSacola = document.getElementById("sacola");
 const estDoAlvo = (m) => m?.item !== undefined ? ITENS[m.item] : m?.userData?.est;
 const totalSacola = () => sacola.reduce((t, x) => t + x.est.precoNum, 0);
-// em pé na frente do balcão do fundo, à direita
-const pertoDoCaixa = () => camera.position.x > .6 && camera.position.z < -4.3;
+// na frente do balcão do fundo ou ao lado dele: de onde dá para falar com o Mori-san, dá para pagar e negociar
+const pertoDoCaixa = () => camera.position.z < -4.3 && (camera.position.x > .6 || camera.position.distanceTo(vendedor.rosto) < 2.1);
+const pertoDoTecnico = () => camera.position.z < -.1 && camera.position.x > .5 && camera.position.distanceTo(tecnico.rosto) < 1.5;
 const noBalcao = () => SAVE.compras.length > 0 && pertoDoCaixa();
 function atualizarBolso() {
   const t = totalSacola(), falta = t > SAVE.dinheiro;
@@ -1237,7 +1247,7 @@ function porNaSacola() {
   sacola.push({ p, est, nome: u.nome || nomeItem(est) });
   atualizarSombras(); miraForcada = true;
   const t = totalSacola();
-  avisar(`${u.nome} na sacola (${est.preco}).` + (t > SAVE.dinheiro ? ` Passou da carteira: faltam ${ieneFmt(t - SAVE.dinheiro)}.` : " Pague no balcão do fundo."), 3500);
+  avisar(`${u.nome} na sacola (${est.preco}).` + (t > SAVE.dinheiro ? ` Passou da carteira: faltam ${ieneFmt(t - SAVE.dinheiro)}.` : ` Pague no balcão do fundo, ou leve antes ao ${TECNICO}, perto da porta, para avaliar.`), 4500);
   atualizarBolso();
 }
 function tirarDaSacola(i) {
@@ -1253,7 +1263,7 @@ function pagar(troca = []) {
   const t = totalSacola();
   const conta = contaTroca(troca, t);
   if (conta.pagar > SAVE.dinheiro) { avisar(`Faltam ${ieneFmt(conta.pagar - SAVE.dinheiro)}. Aperte Tab e devolva alguma peça.`, 4500); return; }
-  for (const x of sacola) { SAVE.compras.push({ ...registro(x.est, SAVE.visitas, testesFeitos(SAVE, x.est)), nome: x.nome }); SAVE.levadas.push(x.est.n); cena.remove(x.p); }
+  for (const x of sacola) { const laudo = temLaudo(SAVE, x.est); SAVE.compras.push({ ...registro(x.est, SAVE.visitas, [...testesFeitos(SAVE, x.est), ...laudo ? ["laudo"] : []]), nome: x.nome, inspecionado: laudo }); SAVE.levadas.push(x.est.n); cena.remove(x.p); }
   if (troca.length) entregarNaTroca(SAVE, troca, t);
   SAVE.dinheiro += conta.troco - conta.pagar; SAVE.gasto += t;
   const n = sacola.length; sacola.length = 0; vendedor.gesto("aceno"); tocar("arigatou-gozaimashita", vendedor);
@@ -1294,14 +1304,15 @@ album.addEventListener("click", e => {
   if (f) { filtroAlbum = f; desenharAlbum(albumMiolo, SAVE, { CATALOGO, LENTES, NIVEL_RR, nomeCamera }, filtroAlbum); }
   if (e.target.closest(".al-fechar")) fecharAlbum();
 });
-// ---------- balcão de negócios: vender, trocar e consertar (balcao.js) ----------
+// ---------- balcão de negócios: vender e trocar (balcao.js). A mesma janela serve à assistência técnica (assistencia.js) ----------
 const balcao = document.getElementById("balcao"), balcaoMiolo = balcao.querySelector(".bl-miolo");
 const troca = new Set(); // peças marcadas para dar na troca
-let confirmarVenda = null;
+let confirmarVenda = null, naAssistencia = false;
 const balcaoAberto = () => balcao.classList.contains("ver");
-const desenhaBalcao = () => desenharBalcao(balcaoMiolo, SAVE, { sacola, troca, confirmar: confirmarVenda });
-function abrirBalcao() {
-  if (!pertoDoCaixa()) { avisar("Para vender, trocar ou consertar, vá até o balcão do fundo, à direita."); return; }
+const desenhaBalcao = () => naAssistencia ? desenharAssistencia(balcaoMiolo, SAVE, { sacola }) : desenharBalcao(balcaoMiolo, SAVE, { sacola, troca, confirmar: confirmarVenda });
+function abrirBalcao(tecnica = false) {
+  if (!tecnica && !pertoDoCaixa()) { avisar(`Para vender ou trocar, vá até o balcão do fundo, à direita. Para avaliar ou consertar, fale com o ${TECNICO}, perto da porta.`, 5000); return; }
+  naAssistencia = tecnica; if (tecnica) tecnico.gesto("aceno");
   devolver(); fecharAlbum(); troca.clear(); confirmarVenda = null;
   for (const k in teclas) teclas[k] = false;
   desenhaBalcao(); balcao.scrollTop = 0;
@@ -1322,9 +1333,11 @@ balcao.addEventListener("click", e => {
   confirmarVenda = null;
   if (acao === "avaliar") {
     // a hora da verdade: só aqui o jogo diz o nome dos defeitos, o valor e se foi bom negócio
-    c.inspecionado = true;
-    avisar((c.defeitos?.length ? `O vendedor achou: ${c.defeitos.map(id => defeitoDe(c.tipo, id)?.txt.toLowerCase() || id).join(", ")}.` : "O vendedor não achou nenhum defeito.") + ` Vale ${ieneFmt(c.valor)}, e você pagou ${ieneFmt(c.pago)}. ${veredito(c.pago, c.valor).txt}`, 7000);
+    if (avaliarMinha(SAVE, c) !== null) avisar(falaLaudo((c.defeitos || []).map(id => defeitoDe(c.tipo, id)?.txt || id), c.pago, c.valor, true), 7000);
     setTimeout(conquistas, 7200);
+  } else if (acao === "avaliar-sacola") {
+    const { est } = sacola[+b.dataset.i];
+    if (avaliarDaLoja(SAVE, est) !== null) avisar(falaLaudo(est.estado.defeitos.map(d => d.txt), est.precoNum, est.valor, false), 7000);
   } else if (acao === "vender") {
     if (antesDe !== c) confirmarVenda = c;
     else { conquistas(); const v = vender(SAVE, c); if (v) avisar(`Vendida: ${c.nome} por ${ieneFmt(v)}.`, 4000); }
@@ -1337,14 +1350,14 @@ balcao.addEventListener("click", e => {
     conquistas(); pagar([...troca]);
     if (!sacola.length) troca.clear();
   }
-  if (acao === "avaliar" || acao === "consertar" || (acao === "vender" && antesDe === c)) {
+  if (acao.startsWith("avaliar") || acao === "consertar" || (acao === "vender" && antesDe === c)) {
     if (!salvar(SAVE)) avisar("O navegador não deixou salvar (modo anônimo?). Este negócio some ao fechar.", 5000);
     if (acao === "vender") setTimeout(conquistas, 4200);
   }
   atualizarBolso(); desenhaBalcao();
 });
 // ---------- vendedor (vendedor.js: corpo e gestos; conversa.js: falas e caixa de diálogo) ----------
-const vendedor = criarVendedor({ cena }); atualizarSombras();
+const vendedor = criarVendedor({ cena }), tecnico = criarTecnico({ cena }); atualizarSombras();
 let ultimaPeca = null, cumprimentou = false;
 const conversa = montarConversa({
   aoLetra: (l) => vendedor.falar(l),
@@ -1352,6 +1365,7 @@ const conversa = montarConversa({
 });
 const falas = criarFalas({
   SAVE, sacola, ultima: () => ultimaPeca, gravar: () => salvar(SAVE), pagar: () => pagar(), abrirBalcao: () => { conversa.fechar(); abrirBalcao(); },
+  mudouPreco() { for (const { p, est } of sacola) p.userData.preco = est.preco; salvar(SAVE); atualizarBolso(); },
   // peças à venda agora, com o lugar delas na loja (sem repetir as que têm modelo solto e sem as da sacola)
   pecas: () => {
     const m = new Map(), fora = new Set([...sacola.map(i => i.est.n), ...SAVE.levadas]), v = new THREE.Vector3();
@@ -1367,7 +1381,7 @@ function conversar() {
 }
 const _alvoOlhar = new THREE.Quaternion(), _mOlhar = new THREE.Matrix4();
 function andarVendedor(dt) {
-  vendedor.andar(dt, camera); conversa.andar(dt);
+  vendedor.andar(dt, camera); tecnico.andar(dt, camera); conversa.andar(dt);
   if (conversa.aberta()) { // a câmera vira para o rosto dele, um pouco abaixo para sobrar espaço para a caixa de texto
     _mOlhar.lookAt(camera.position, vendedor.rosto.clone().setY(vendedor.rosto.y - .36), camera.up);
     camera.quaternion.slerp(_alvoOlhar.setFromRotationMatrix(_mOlhar), 1 - Math.exp(-dt * 6));
@@ -1383,7 +1397,7 @@ const guia = montarGuia(document.getElementById("guia"), () => {
   miraForcada = true;
 });
 function abrirGuia(pagina) {
-  pagina ||= bancada.aberta() ? "bancada" : casa || albumAberto() ? "casa" : balcaoAberto() ? "vender" : segurando ? "testar" : pertoDoCaixa() ? (sacola.length ? "comprar" : "vender") : undefined;
+  pagina ||= bancada.aberta() ? "bancada" : casa || albumAberto() ? "casa" : balcaoAberto() ? (naAssistencia ? "avaliar" : "vender") : segurando ? "testar" : pertoDoCaixa() ? (sacola.length ? "comprar" : "vender") : undefined;
   for (const k in teclas) teclas[k] = false;
   guia.abrir(pagina); // antes de soltar o mouse: o "unlock" confere se o guia está aberto
   dica.classList.remove("ver");
@@ -1598,7 +1612,8 @@ addEventListener("keydown", e => {
   if (/^Digit[1-9]$/.test(e.code) && segurando) { const est = segurando.p.userData.est; if (est?.estado) testar(testesDe(est)[+e.code.slice(5) - 1]); return; }
   if (e.code === "KeyC" && segurando) porNaSacola();
   if (e.code === "KeyB") pagar();
-  if (e.code === "KeyV") abrirBalcao();
+  if (e.code === "KeyV") abrirBalcao(pertoDoTecnico());
+  if (segurando && /^Key[WASD]$/.test(e.code)) avisar(`Para andar com esta peça, aperte C: ela vai na sacola, sem pagar ainda. O ${TECNICO}, perto da porta, avalia o que está nela.`, 5000);
   if (e.code === "KeyL") { albumAberto() ? fecharAlbum() : abrirAlbum(); return; }
   if (e.code === "Escape" && albumAberto()) fecharAlbum();
   if (e.code === "Tab") { e.preventDefault(); painelSacola.classList.toggle("ver"); atualizarBolso(); }
@@ -1685,4 +1700,4 @@ aquecer().finally(carga.fechar).then(() => { if (chegada) setTimeout(() => avisa
 addEventListener("resize", () => { casa?.redimensionar(); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
 // Para testes: window.loja expõe a cena e as funções principais.
-window.loja = { lotes, escada, vendedor, conversa, conversar, falas, guia, abrirGuia, abrirBalcao, fecharBalcao, bancada, abrirBancada, dormir, aquecer, troca, irParaCasa, voltarDaCasa, casa: () => casa, SAVE, sacola, porNaSacola, pagar, tirarDaSacola, THREE, cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, inst, malhasInst, ETIQUETAS, livre, pegavelDeItem, testar, testesDe };
+window.loja = { lotes, escada, vendedor, tecnico, conversa, conversar, falas, guia, abrirGuia, abrirBalcao, fecharBalcao, bancada, abrirBancada, dormir, aquecer, troca, irParaCasa, voltarDaCasa, casa: () => casa, SAVE, sacola, porNaSacola, pagar, tirarDaSacola, THREE, cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, inst, malhasInst, ETIQUETAS, livre, pegavelDeItem, testar, testesDe };
