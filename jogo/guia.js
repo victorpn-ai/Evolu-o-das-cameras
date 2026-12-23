@@ -2,7 +2,7 @@
 //
 // Os números das regras (preços, horários, testes) vêm dos arquivos de regras, para o guia não ficar desatualizado.
 // As fotos (guia/*.webp) saem do próprio jogo: ferramentas/fotos-do-guia.js refaz todas.
-import { ANO } from "./passeios/calendario.js";
+import { ANO, LUGARES } from "./passeios/calendario.js";
 import { DINHEIRO_INICIAL, iene } from "./carteira.js";
 import { TARDE, TESTES, hora } from "./inspecao.js";
 import { PAGA, BONUS_TROCA, POR_VISITA, MINIMO } from "./balcao.js";
@@ -129,8 +129,8 @@ export const PAGINAS = [
     <p class="gu-nota">Dá para fazer ${POR_NOITE} consertos por dia. O resultado dos anúncios sai no dia seguinte, depois de dormir.</p>` },
 
   { id: "casa", nome: "Casa e coleção", corpo: () => `
-    <p class="gu-intro">O que você compra e não vende vai para a estante da sua casa.</p>
-    <div class="gu-duas">${foto("casa", "A estante de madeira em casa com as câmeras compradas.")}
+    <p class="gu-intro">Você mora em Asakusa. O que você compra e não vende vai para a estante.</p>
+    <div class="gu-duas">${foto("casa", "A estante de madeira em casa com as câmeras compradas e, pela janela, os telhados de Asakusa.")}
     <div>${teclas([[k("E"), "Na estação da rua: escolher Sua casa. Na porta de casa: ir para a loja ou para um passeio"], [k("H"), "Atalho: vai direto de trem para casa, ou de casa para a loja. Pague ou esvazie a sacola antes"], [k("L"), "Abrir o álbum com todas as câmeras e lentes que existem no jogo"]])}
     <p class="gu-solto"><b>Dormir.</b> Clique na cama da sala para passar o dia. A loja recebe estoque novo e a oficina entrega os consertos. O dia aparece no alto da tela.</p>
     <p class="gu-solto"><b>Raridade.</b> Os losangos na ficha vão de ◆◇◇◇◇ (comum) a ◆◆◆◆◆ (lendária).</p>
@@ -145,12 +145,13 @@ export const PAGINAS = [
       ["Marca amarela: despeje", "Cedo demais, a foto sai apagada. Tarde demais, sai dura e com muito grão."],
     ])}
     <p class="gu-solto"><b>Casa ou laboratório.</b> Em casa a química custa ${iene(QUIMICA)} e você vê na hora. O laboratório do bairro cobra ${iene(LABORATORIO)}, não erra e entrega no dia seguinte.</p>
-    <p class="gu-solto"><b>Filme esquecido.</b> Uma câmera de filme do junk pode vir com um rolo que o dono antigo nunca revelou. Se você abrir a porta dela na loja, vai saber antes, mas a luz queima parte das fotos.</p>
+    <p class="gu-solto"><b>Filme esquecido.</b> Uma câmera de filme do junk pode vir com um rolo que o dono antigo nunca revelou. Se você abrir a porta dela na loja, vai saber antes, mas a luz queima parte das fotos. O primeiro que você achar traz fotos de verdade, de uma viagem ao Japão.</p>
     <p class="gu-solto"><b>Mural.</b> Clique no quadro de cortiça, em cima da cama, para escolher as fotos e o lugar de cada uma. Cabem ${VAGAS}.</p></div></div>` },
 
   { id: "passeios", nome: "Passeios para fotografar", corpo: () => `
     <p class="gu-intro">Aperte ${k("E")} na estação, na calçada da loja, ou na porta de casa. Depois escolha para onde ir com a sua câmera.</p>
-    <div class="gu-duas">${foto("passeio", "O visor de uma câmera apontado para uma ponte vermelha num parque japonês.")}
+    <div class="gu-duas"><div>${foto("passeio", "O visor da Canon A-1 apontado para a ponte vermelha e o castelo do Parque de Hirosaki.")}
+    <p class="gu-solto"><b>Lugares de verdade.</b> ${Object.values(LUGARES).map(l => l.nome).join(", ").replace(/, ([^,]+)$/, " e $1")}. Cada um fica na estação mais próxima dele na vida real.</p></div>
     <div>${teclas([[k("Q"), "Erguer e baixar a câmera"], ["Clique", "Fotografar"], ["Roda do mouse", "Focar, ou zoom quando o foco é automático"], ["Botão direito", "Travar o foco no que está no meio"], [k("T"), "Tripé, para tempos longos"], [k("C"), "Bolsa: trocar câmera, lente e filme"], [k("H"), "Ir embora"]])}
     <p class="gu-solto"><b>Cada câmera, uma foto.</b> Lente, filme, sensor, fotômetro e até os defeitos aparecem no resultado. Sem câmera? A estação vende uma descartável.</p>
     <p class="gu-solto"><b>Filme é surpresa.</b> Na digital e na instantânea você vê na hora. No filme, só depois de revelar.</p>
