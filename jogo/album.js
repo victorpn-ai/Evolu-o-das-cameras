@@ -4,6 +4,7 @@
 // e marca o que você já viu na mão (vistas) e o que comprou. O progresso sai por nível de raridade.
 // As conquistas são conferidas depois de cada compra, teste e avaliação; as novas aparecem num aviso.
 // Tudo fica no mesmo save da carteira (carteira.js).
+import { LUGARES, estacao } from "./passeios/calendario.js";
 import { secao, MUSEU } from "./estoque.js";
 import { serve, lenteFixa, NOTAS } from "./achados.js";
 import { iene } from "./carteira.js";
@@ -18,6 +19,7 @@ const SECOES = [
 // Conquistas: id, nome, como ganhar, e o teste em cima do save (s) e do contexto (x: FICHAS, LENTES).
 const pecas = (s) => s.compras;
 const cams = (s) => s.compras.filter(c => c.tipo === "camera");
+const doPasseio = (s) => (s.fotos || []).filter(f => LUGARES[f.lugar]);
 export const CONQUISTAS = [
   { id: "primeira", nome: "Primeira compra", txt: "Comprar a primeira peça.", ok: (s) => pecas(s).length >= 1 },
   { id: "junk", nome: "Garimpeiro", txt: "Comprar uma peça da caixa de junk.", ok: (s) => pecas(s).some(c => c.junk) },
@@ -46,6 +48,15 @@ export const CONQUISTAS = [
   { id: "bancada", nome: "Mãos na massa", txt: "Consertar 5 peças na sua bancada.", ok: (s) => (s.consertosCasa || 0) >= 5 },
   { id: "oficina", nome: "Oficina completa", txt: "Ter todas as ferramentas da bancada.", ok: (s) => (s.ferramentas || []).length >= FERRAMENTAS.length - 1 },
   { id: "online", nome: "Vendedor de confiança", txt: "Vender 10 peças online.", ok: (s) => (s.online?.vendas || 0) >= 10 },
+  { id: "achadofilme", nome: "Cápsula do tempo", txt: "Revelar um filme esquecido dentro de uma câmera.", ok: (s) => (s.rolos || []).some(r => r.achado && r.estado === "revelado") },
+  { id: "quartoescuro", nome: "Quarto escuro", txt: "Revelar 5 filmes.", ok: (s) => (s.rolos || []).filter(r => r.estado === "revelado").length >= 5 },
+  { id: "mural", nome: "Parede cheia", txt: "Ter 15 fotos no mural de casa.", ok: (s) => (s.fotos || []).filter(f => Number.isInteger(f.mural)).length >= 15 },
+  { id: "passeio", nome: "Fotógrafo de fim de semana", txt: "Fazer a primeira foto num passeio.", ok: (s) => doPasseio(s).length >= 1 },
+  { id: "cincolugares", nome: "Mapa da linha", txt: "Fotografar os cinco lugares dos passeios.", ok: (s) => new Set(doPasseio(s).map(f => f.lugar)).size >= 5 },
+  { id: "estacoes", nome: "Quatro estações", txt: "Fotografar na primavera, no verão, no outono e no inverno.", ok: (s) => new Set(doPasseio(s).map(f => estacao(f.dia))).size >= 4 },
+  { id: "instante", nome: "Lugar certo, hora certa", txt: "Fotografar um acontecimento único.", ok: (s) => doPasseio(s).some(f => f.evento) },
+  { id: "nota90", nome: "Foto de capa", txt: "Fazer uma foto com nota 90 ou mais.", ok: (s) => doPasseio(s).some(f => f.revelada && f.nota >= 90) },
+  { id: "encomendas", nome: "Fotógrafo contratado", txt: "Entregar 5 encomendas de fotos.", ok: (s) => (s.pedidos?.entregues || 0) >= 5 },
   { id: "visto100", nome: "Rato de loja", txt: "Pegar na mão 100 peças diferentes.", ok: (s) => (s.vistas || []).length >= 100 },
 ];
 
