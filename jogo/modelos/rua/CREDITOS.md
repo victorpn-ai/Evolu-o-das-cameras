@@ -1,0 +1,16 @@
+# Objetos da rua: origem e licença
+
+Modelos prontos de terceiros, reduzidos (malha e textura) e postos em metros com `ferramentas/objetos-da-rua.mjs`.
+
+## Mint (CC0 1.0, domínio público)
+
+Do catálogo [mintdotgg/free-3d-models](https://github.com/mintdotgg/free-3d-models), licença [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+Segundo o próprio catálogo, são modelos gerados por IA. Páginas em `https://mint.gg/free-3d-models/<original>`.
+
+| Arquivo | Original |
+| --- | --- |
+| bicicleta.glb | city-commuter-bicycle |
+| moto.glb | delivery-motorcycle-with-box |
+| kei-caminhao.glb | japanese-kei-truck |
+| armario-eletrico.glb | street-electrical-box |
+| cone.glb | orange-traffic-cone |

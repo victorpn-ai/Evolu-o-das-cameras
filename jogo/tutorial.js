@@ -66,7 +66,7 @@ export function criarTutorial(x) {
     const t = s.tutorial, casa = x.casa();
     if (t.comprou == null && s.compras.length > t.n0) { t.comprou = s.visitas; x.salvar(); }
     if (t.comprou != null) {
-      if (s.visitas > t.comprou) return { id: "fim", titulo: `Dia ${s.dia}: agora é com você`, txt: `Hoje a loja tem outro estoque e o ${VENDEDOR} já compra peças suas que o ${TECNICO} avaliou. Em casa, ${k("V")} vende online. O guia fica na tecla ${k("G")}. ${k("Enter")} guarda este bilhete.` };
+      if (s.visitas > t.comprou) return { id: "fim", titulo: `Dia ${s.dia}: agora é com você`, txt: `Hoje a loja tem outro estoque e o ${VENDEDOR} já compra peças suas que o ${TECNICO} avaliou. A estação, na rua, leva aos passeios para fotografar. Em casa, ${k("V")} vende online. O guia fica na tecla ${k("G")}. ${k("Enter")} guarda este bilhete.` };
       const c = s.compras.at(-1), dentro = x.naTecnica();
       if (!casa && c && !c.inspecionado) return { id: "avaliar", titulo: `Peça a análise do ${TECNICO}`,
         txt: x.janela() && dentro ? `Clique em <b>Avaliar</b>. Ele diz todos os defeitos e quanto ela vale de verdade.` : dentro ? `Chegue perto do balcão e clique nele, ou aperte ${k("V")}.` : `A câmera é sua, e só agora ele abre para ver. A oficina fica na rua: saia da loja, suba a escada e entre na porta ao lado com ${k("E")}.`,
@@ -117,7 +117,7 @@ export function criarTutorial(x) {
   function terminar() { s.tutorial = { ativo: false, feito: true }; x.salvar(); mostrar(); }
   let marcado = "", passo = null, conta = 0, destaque = null;
   function mostrar() {
-    passo = ativo() ? passoAtual() : null;
+    passo = ativo() && !x.casa()?.passeio ? passoAtual() : null; // fotografando num passeio, o bilhete espera a volta
     if (passo?.id === "fim" && s.tutorial.comprou != null && !x.casa()) return terminar(); // saiu de casa no dia seguinte
     const chave = passo ? passo.id + passo.titulo + passo.txt : "-";
     const b = passo?.botao ? document.querySelector(passo.botao) : null; // a ficha e o balcão são redesenhados: procura de novo

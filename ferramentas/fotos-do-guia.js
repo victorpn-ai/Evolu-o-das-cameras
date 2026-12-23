@@ -75,6 +75,14 @@ const olhar = (p, de, para) => p.evaluate(([de, para]) => {
       });
       await p.waitForTimeout(300);
       await foto("bancada", 30, 24);
+      await p.evaluate(() => { // a revelação, com o ponteiro na terceira marca verde
+        loja.bancada.trabalhando().fim = true; loja.bancada.fechar(); loja.bancada.fechar();
+        loja.SAVE.rolos = [{ id: "r1", nome: "Filme sem rótulo", formato: "135", cor: true, poses: 6, fotos: [], estado: "usado", origem: "junk", achado: "gato", camera: { id: "a1", nome: "Canon A-1" }, dia: 1 }];
+        loja.abrirFotos("revelar"); document.querySelector("#revelacao [data-acao=tanque]").click();
+        const t = loja.telaFotos.trabalhando(); t.ponteiro.setAttribute("transform", "rotate(187 110 110)"); t.arcos.slice(0, 2).forEach(a => a.classList.add("certo")); t.botao.textContent = "Agitar"; t.txt.textContent = "Certo. O filme agradece.";
+      });
+      await p.waitForTimeout(900);
+      await foto("revelar", 30, 24);
     }),
   ]);
   await b.close();

@@ -2,18 +2,22 @@
 //
 // Os números das regras (preços, horários, testes) vêm dos arquivos de regras, para o guia não ficar desatualizado.
 // As fotos (guia/*.webp) saem do próprio jogo: ferramentas/fotos-do-guia.js refaz todas.
+import { ANO } from "./passeios/calendario.js";
 import { DINHEIRO_INICIAL, iene } from "./carteira.js";
 import { TARDE, TESTES, hora } from "./inspecao.js";
 import { PAGA, BONUS_TROCA, POR_VISITA, MINIMO } from "./balcao.js";
 import { AVALIACAO } from "./assistencia.js";
 import { PACIENCIA } from "./pechincha.js";
 import { CABEM } from "./casa.js";
+import { QUIMICA, LABORATORIO, VAGAS } from "./revelacao.js";
 import { POR_NOITE, ACERTOS, ESTRAGO, TAXA, FRETE, TETO } from "./oficina.js";
 
 // avaliar e consertar na foto da assistência; vender na foto do balcão
 const MARCAS_AVALIAR = [[34, 49], [96, 72]], MARCAS_NEGOCIO = [[31, 80]];
 // três passos, faixa verde na foto da bancada
 const MARCAS_BANCADA = [[56, 25], [71, 41]];
+// marca verde, marca amarela na foto da revelação
+const MARCAS_REVELAR = [[57, 39], [18, 32]];
 const pc = (v) => Math.round(v * 100) + "%";
 const k = (...teclas) => teclas.map(t => `<kbd>${t}</kbd>`).join(" ");
 // Foto com marcas numeradas. marcas: [x%, y%] na ordem da legenda.
@@ -40,7 +44,7 @@ export const PAGINAS = [
       <li><b>Pechinche e compre</b>Mostre os defeitos ao Mori-san, no balcão do fundo, e pague.</li>
       <li><b>Descubra a verdade</b>Na rua, o Tanaka-san cobra para abrir a peça e dizer os defeitos e o valor.</li>
       <li><b>Guarde, conserte ou venda</b>Fique com as preferidas e use as outras para fazer dinheiro.</li>
-      <li><b>Durma</b>Em casa, clique na cama. No dia seguinte o estoque é outro e a tarde recomeça.</li>
+      <li><b>Fotografe e durma</b>Uma vez por dia, a estação da rua leva a um passeio. Em casa, clique na cama: amanhã o estoque é outro e a tarde recomeça.</li>
     </ol></div>
     <p class="gu-nota">Você começa com ${iene(DINHEIRO_INICIAL)}. Dinheiro e coleção ficam salvos neste navegador. Na tela de entrada dá para fazer o tutorial da primeira compra quando quiser.</p>` },
 
@@ -133,18 +137,40 @@ export const PAGINAS = [
     <p class="gu-solto"><b>Conquistas.</b> Ficam no álbum. Cada uma diz o que falta fazer para ganhar.</p>
     <p class="gu-solto"><b>Estante.</b> Cabem ${CABEM} peças diferentes. Clique em uma para rever a ficha.</p></div></div>` },
 
+  { id: "fotos", nome: "Filmes, fotos e mural", corpo: () => `
+    <p class="gu-intro">Em casa, aperte ${k("R")}, ou clique na tábua sobre a banheira, para revelar os seus filmes.</p>
+    <div class="gu-duas">${foto("revelar", "O relógio de revelação na luz vermelha, com quatro marcas verdes e uma amarela.", MARCAS_REVELAR)}
+    <div>${legenda([
+      ["Marca verde: agite", "Aperte espaço quando o ponteiro passar por ela. Falhar deixa manchas na foto."],
+      ["Marca amarela: despeje", "Cedo demais, a foto sai apagada. Tarde demais, sai dura e com muito grão."],
+    ])}
+    <p class="gu-solto"><b>Casa ou laboratório.</b> Em casa a química custa ${iene(QUIMICA)} e você vê na hora. O laboratório do bairro cobra ${iene(LABORATORIO)}, não erra e entrega no dia seguinte.</p>
+    <p class="gu-solto"><b>Filme esquecido.</b> Uma câmera de filme do junk pode vir com um rolo que o dono antigo nunca revelou. Se você abrir a porta dela na loja, vai saber antes, mas a luz queima parte das fotos.</p>
+    <p class="gu-solto"><b>Mural.</b> Clique no quadro de cortiça, em cima da cama, para escolher as fotos e o lugar de cada uma. Cabem ${VAGAS}.</p></div></div>` },
+
+  { id: "passeios", nome: "Passeios para fotografar", corpo: () => `
+    <p class="gu-intro">Na rua da loja, à direita da escada, fica a estação. Aperte ${k("E")} na entrada e escolha para onde ir com a sua câmera.</p>
+    <div class="gu-duas">${foto("passeio", "O visor de uma câmera apontado para uma ponte vermelha num parque japonês.")}
+    <div>${teclas([[k("Q"), "Erguer e baixar a câmera"], ["Clique", "Fotografar"], ["Roda do mouse", "Focar, ou zoom quando o foco é automático"], ["Botão direito", "Travar o foco no que está no meio"], [k("T"), "Tripé, para tempos longos"], [k("C"), "Bolsa: trocar câmera, lente e filme"], [k("H"), "Ir embora"]])}
+    <p class="gu-solto"><b>Cada câmera, uma foto.</b> Lente, filme, sensor, fotômetro e até os defeitos aparecem no resultado. Sem câmera? A estação vende uma descartável.</p>
+    <p class="gu-solto"><b>Filme é surpresa.</b> Na digital e na instantânea você vê na hora. No filme, só depois de revelar.</p>
+    <p class="gu-solto"><b>Dias que não voltam.</b> O ano tem ${ANO} dias, com festas e estações. O painel avisa o que vem aí, e alguns acontecimentos só aparecem uma vez.</p>
+    <p class="gu-solto"><b>Encomendas.</b> Revistas e vizinhos pagam por fotos. O pagamento cai quando a foto certa fica pronta.</p>
+    <p class="gu-solto">É um passeio por dia, e ele não gasta a tarde da loja.</p></div></div>` },
+
   { id: "teclas", nome: "Todas as teclas", corpo: () => `
     <div class="gu-colunas">
     <section><h3>Andando</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [k("Shift"), "Andar mais rápido"], [k("X"), "Agachar e levantar"], [`Clique ou ${k("E")}`, "Pegar a peça"], [k("Tab"), "Sacola"], [k("L"), "Álbum da coleção"], [k("H"), "Ir para casa"]])}</section>
     <section><h3>Com a peça na mão</h3>${teclas([["Mouse", "Girar"], ["Roda do mouse", "Aproximar"], [`${k("1")} a ${k("4")}`, "Fazer um teste"], [k("C"), "Pôr na sacola"], [k("F"), "Abrir a ficha no site"], [`Clique ou ${k("E")}`, "Devolver"]])}</section>
-    <section><h3>No balcão</h3>${teclas([["Clique no Mori-san", "Conversar. Escolha a resposta pelo número"], [k("B"), "Pagar a sacola"], [k("V"), "Vender e trocar"]])}</section>
-    <section><h3>Na assistência</h3>${teclas([[`Clique no Tanaka-san ou ${k("V")}`, "Avaliar e consertar"]])}</section>
-    <section><h3>Em casa</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [`Clique ou ${k("E")}`, "Ver a ficha, usar a mesa, o notebook ou a porta"], ["Clique na cama", "Dormir e passar para o dia seguinte"], ["Roda do mouse", "Olhar mais de perto"], [k("B"), "Bancada de trabalho"], [k("V"), "Vender online"], [k("H"), "Voltar para a loja"]])}</section>
+    <section><h3>No balcão</h3>${teclas([["Clique", "Conversar com o Mori-san. Escolha a resposta pelo número"], [k("B"), "Pagar a sacola"], [k("V"), "Vender e trocar"]])}</section>
+    <section><h3>Na assistência</h3>${teclas([[`Clique ou ${k("V")}`, "Avaliar e consertar com o Tanaka-san"]])}</section>
+    <section><h3>Em casa</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [`Clique ou ${k("E")}`, "Ver a ficha, usar a mesa, o notebook ou a porta"], ["Clique na cama", "Dormir e passar para o dia seguinte"], ["Roda do mouse", "Olhar mais de perto"], [k("B"), "Bancada de trabalho"], [k("V"), "Vender online"], [k("R"), "Filmes, fotos e mural"], [k("H"), "Voltar para a loja"]])}</section>
+    <section><h3>Com a câmera erguida</h3>${teclas([["Clique", "Fotografar"], [k("1", "2"), "Abertura"], [k("3", "4"), "Tempo"], [k("5", "6"), "ISO, na digital"], [k("7"), "Automático ou manual"], [k("-", "="), "Compensar a exposição"], [k("F"), "Flash"], [k("R"), "Câmera em pé"], [`${k("Shift")} e roda`, "Zoom"], [k("Tab"), "Fotos do dia"]])}</section>
     <section><h3>Sempre</h3>${teclas([[k("G"), "Abrir e fechar este guia"], [k("M"), "Ligar e desligar a música"], [k("Esc"), "Pausar"]])}</section>
     <section><h3>Imagem</h3>${teclas([[k("T"), "Trocar a textura dos modelos 3D"], [k("P"), "Medidor de desempenho"]])}</section>
     </div>
     <p class="gu-nota">Tem um modelo 3D em .glb? Arraste o arquivo para a janela e ele aparece em cima do balcão.</p>
-    <p class="gu-nota">Parte dos objetos da casa vem do Google Scanned Objects, © Google Research, licença <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, com malha e textura reduzidas. <a href="modelos/casa/CREDITOS.md" target="_blank" rel="noopener">Lista e créditos dos modelos</a>.</p>` },
+    <p class="gu-nota">Parte dos objetos da casa, da loja e da oficina vem do Google Scanned Objects, © Google Research, licença <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, com malha e textura reduzidas. <a href="modelos/casa/CREDITOS.md" target="_blank" rel="noopener">Lista e créditos dos modelos</a>.</p>` },
 ];
 
 // Monta o guia dentro de "caixa". aoFechar é chamado quando o jogador sai dele.

@@ -8,6 +8,7 @@ import { montarMesa, LUGAR, MESA } from "./bancada3d.js";
 import { montarApartamento, ZF } from "./apartamento.js";
 import { montarVista } from "./vista3d.js";
 import { porObjetos } from "./objetos3d.js";
+import { montarMural, montarLaboratorio } from "./laboratorio3d.js";
 import { mat, caixa, cano, torno, bola, placa, grupo, pintar, madeira, juntar } from "./formas3d.js";
 
 const LARG = 2.6, PRATELEIRAS = [1.86, 1.56, 1.26, .96, .66], VAO = .21, POR_FILEIRA = Math.floor((LARG - .1) / VAO);
@@ -92,9 +93,10 @@ function montarEstante(cena) {
 
 // pecas: [{ id, tipo, nome, rr, n, linha2, cor, forma, antiga, modelo }] (já agrupadas e ordenadas).
 // abrirModelo(modelo) → Promise<Object3D já no tamanho>. ferramentas: ids das que estão na mesa (oficina.js).
+// fotos: as do save que estão no mural (campo mural = espaço).
 // pelaPorta: chega pela entrada do apartamento, e não já na sala. acordou: começa de pé ao lado da cama.
 // sombra(): pede para o jogo refazer as sombras (elas ficam paradas entre uma mudança e outra).
-export function montarCasa({ pecas, env, abrirModelo, ferramentas = [], sombra = () => {}, pelaPorta = false, acordou = false }) {
+export function montarCasa({ pecas, env, abrirModelo, ferramentas = [], fotos = [], sombra = () => {}, pelaPorta = false, acordou = false }) {
   const cena = new THREE.Scene();
   cena.environment = env; cena.environmentIntensity = .32;
   const camera = new THREE.PerspectiveCamera(66, innerWidth / innerHeight, .03, 320);
@@ -102,8 +104,9 @@ export function montarCasa({ pecas, env, abrirModelo, ferramentas = [], sombra =
   const ap = montarApartamento(cena), vista = montarVista(cena);
   vista.moveis.forEach(o => o.removeFromParent()); // o que se mexe lá fora não entra na malha única
   const solidos = [[-LARG / 2 - .05, LARG / 2 + .05, ZF, .17], [LUGAR.x - MESA.larg / 2, LUGAR.x + MESA.larg / 2, ZF, LUGAR.z + MESA.fundo / 2], ...ap.solidos];
+  const mural = montarMural(cena), lab = montarLaboratorio(cena);
   montarEstante(cena); juntar(cena, vista.fora); cena.add(...vista.moveis); sombra();
-  const pronto = porObjetos(cena, sombra);
+  const arrumarMural = (l) => mural.arrumar(l).then(sombra), pronto = Promise.all([porObjetos(cena, sombra), arrumarMural(fotos)]);
   // plaquinha de latão no topo da estante
   placa(cena, .62, .075, 0, 2.18, .02, mat(0xffffff, .4, .3, { map: pintar(992, 120, (g, w, h) => { g.fillStyle = "#c7a55a"; g.fillRect(0, 0, w, h); g.strokeStyle = "#7b6028"; g.lineWidth = 5; g.strokeRect(9, 9, w - 18, h - 18); g.fillStyle = "#2c2210"; g.font = "600 56px system-ui, sans-serif"; g.textAlign = "center"; g.fillText("Minha coleção · 私のカメラ", w / 2, 80); }) }));
 
@@ -133,12 +136,12 @@ export function montarCasa({ pecas, env, abrirModelo, ferramentas = [], sombra =
     const area = new THREE.Mesh(new THREE.BoxGeometry(VAO * .9, .2, .26), new THREE.MeshBasicMaterial({ visible: false }));
     area.position.set(x, y + .09, .01); area.userData.peca = p; cena.add(area); alvos.push(area);
   });
-  // o que está no centro da tela, perto: { peca } ou { abre: "bancada" | "online" | "porta" | "cama" }, ou null
+  // o que está no centro da tela, perto: { peca } ou { abre: "bancada" | "online" | "porta" | "cama" | "revelar" | "mural", foto? }, ou null
   const ray = new THREE.Raycaster(); ray.far = ALCANCE; const CENTRO = new THREE.Vector2();
   function mirar() {
     camera.updateMatrixWorld(); ray.setFromCamera(CENTRO, camera);
-    const u = ray.intersectObjects([...alvos, ...mesa.userData.alvos, ap.porta, ap.cama])[0]?.object.userData;
-    return u?.peca ? { peca: u.peca } : u?.abre ? { abre: u.abre } : null;
+    const u = ray.intersectObjects([...alvos, ...mesa.userData.alvos, ...mural.alvos, lab.alvo, ap.porta, ap.cama])[0]?.object.userData;
+    return u?.peca ? { peca: u.peca } : u?.abre ? { abre: u.abre, foto: u.foto } : null;
   }
   const RAIO = .2;
   function livre(x, z) {
@@ -148,5 +151,5 @@ export function montarCasa({ pecas, env, abrirModelo, ferramentas = [], sombra =
   // roda do mouse: aproxima o olhar, sem andar
   function roda(dy) { camera.fov = Math.max(26, Math.min(66, camera.fov + dy * .03)); camera.updateProjectionMatrix(); }
   function redimensionar() { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
-  return { cena, camera, mirar, livre, chao: ap.chao, andar: vista.andar, arrumarMesa, roda, redimensionar, pronto, lugarDaCama: ap.cama.position.clone().setY(.75), total: pecas.length };
+  return { cena, camera, mirar, livre, chao: ap.chao, andar: vista.andar, arrumarMesa, arrumarMural, roda, redimensionar, pronto, lugarDaCama: ap.cama.position.clone().setY(.75), total: pecas.length };
 }
