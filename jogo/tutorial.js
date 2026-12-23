@@ -71,7 +71,8 @@ export function criarTutorial(x) {
       if (!casa && c && !c.inspecionado) return { id: "avaliar", titulo: `Peça a análise do ${TECNICO}`,
         txt: x.janela() && dentro ? `Clique em <b>Avaliar</b>. Ele diz todos os defeitos e quanto ela vale de verdade.` : dentro ? `Chegue perto do balcão e clique nele, ou aperte ${k("V")}.` : `A câmera é sua, e só agora ele abre para ver. A oficina fica na rua: saia da loja, suba a escada e entre na porta ao lado com ${k("E")}.`,
         onde: x.tecnico.rosto, rotulo: TECNICO, botao: '#balcao [data-acao="avaliar"]' };
-      if (!casa) return { id: "casa", titulo: "Leve a câmera para casa", txt: dentro ? `${x.janela() ? `Leia o laudo e feche com ${k("V")}. ` : ""}Saia pela porta com ${k("E")}. Na rua, aperte ${k("H")} para ir para casa.` : `Aperte ${k("H")}. Se estiver na rua, no alto da escada, ${k("E")} também leva.` };
+      if (!casa) return { id: "casa", titulo: "Leve a câmera para casa", txt: dentro ? `${x.janela() ? `Leia o laudo e feche com ${k("V")}. ` : ""}Saia pela porta com ${k("E")}. Você mora a poucas estações daqui: na rua, entre na estação e escolha <b>Sua casa</b>.` : `Você mora a poucas estações daqui. Vá até a estação, na mesma calçada, entre com ${k("E")} e escolha <b>Sua casa</b>. ${k("H")} faz o caminho direto.`,
+        onde: dentro ? undefined : x.estacao, rotulo: "Estação", botao: "#estacao [data-ir]" };
       const da = c && conhecidos(c).some(d => !impedeTrabalho(s, c, d));
       return { id: "dormir", titulo: "Durma para fechar o dia", txt: `${c?.conserto ? "Ela ficou com o Tanaka-san e volta consertada amanhã." : "Ela já está na estante."}${da ? ` Se quiser, conserte-a antes na bancada (${k("B")}).` : ""} Clique na cama: amanhã a loja tem estoque novo.`, onde: casa.lugarDaCama, rotulo: "Cama" };
     }

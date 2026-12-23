@@ -200,7 +200,8 @@ você comprou, das mais raras para as comuns, começando na altura dos olhos. C�
 (versão "perto"); as outras, com uma miniatura da forma delas. Cada peça tem etiqueta com nome, raridade, nota e
 quantas você tem. Você anda pela casa como na loja (WASD, mouse, Shift, X); clique ou E numa peça mostra a ficha, na mesa abre a bancada
 e no notebook abre a venda online. A roda aproxima o olhar; H volta para a loja. As peças básicas dos modelos ficam em `formas3d.js`.
-Para ir para casa, a sacola precisa estar vazia (pague ou devolva).
+A casa é uma das estações do painel (`CASA` em `passeios/calendario.js`): entra-se na estação da rua e escolhe-se "Sua casa".
+A porta de casa abre o mesmo painel, com a loja no lugar da casa. `H` é o atalho, sem passar pelo painel. A sacola precisa estar vazia (pague ou devolva).
 Também dá para ir a pé: na rua, no alto da escada, E leva para casa; na porta de casa, clique ou E leva de volta à rua.
 Os cômodos, os móveis e as paredes que barram ficam em `apartamento.js` (medidas no topo, `solidos` no fim); a cidade vista
 da varanda, com a torre e o trem, fica em `vista3d.js`.
