@@ -35,10 +35,11 @@ function conferir(FOLGA) {
     if (glb.has(o) || o === loja.camera || o === loja.vendedor?.no || o.isInstancedMesh) return; // o vendedor se mexe e as partes do corpo dele se encaixam
     if (o.isMesh) {
       o.updateWorldMatrix(true, false); const g = o.geometry; g.computeBoundingBox();
-      if (g.index && g.attributes.position.count > 400) return; // atlas de etiquetas: conferido à parte
+      if (g.index && g.attributes.position.count > 400) return;
+      if (!g.parameters && g.boundingBox.getSize(new V()).length() > 1) return; // etiquetas juntas numa malha só: conferidas à parte
       const b = g.boundingBox, h = b.getSize(new V()).multiplyScalar(.5), c = b.getCenter(new V());
       const cor = o.material.color?.getHexString();
-      poe(`${o.userData.nome || (o.geometry.type === "PlaneGeometry" ? "plano" : "móvel")} ${cor}${o.material.map ? " figura" : ""} ${o.scale.toArray().map(x => +x.toFixed(2))} ${g.parameters.width?.toFixed(2)}`, o.parent !== cena ? "g" + o.parent.id : "m" + lista.length, o.matrixWorld, h.toArray(), c.toArray());
+      poe(`${o.userData.nome || (o.geometry.type === "PlaneGeometry" ? "plano" : "móvel")} ${cor}${o.material.map ? " figura" : ""} ${o.scale.toArray().map(x => +x.toFixed(2))} ${g.parameters?.width?.toFixed(2)}`, o.parent !== cena ? "g" + o.parent.id : "m" + lista.length, o.matrixWorld, h.toArray(), c.toArray());
     }
     o.children.forEach(anda);
   };
