@@ -150,12 +150,13 @@ function envelhecer(c, semente, { pb, velado, deVerdade }) {
   const al = gerador(semente), m = document.createElement("canvas"); m.width = W / 2; m.height = H / 2;
   const q = m.getContext("2d"); q.imageSmoothingQuality = "high"; q.drawImage(c, 0, 0, m.width, m.height);
   const x = c.getContext("2d", { willReadFrequently: true }); x.imageSmoothingQuality = "high"; x.globalAlpha = deVerdade ? .25 : .6; x.drawImage(m, 0, 0, W, H); x.globalAlpha = 1;
-  if (velado || al() < .3) { x.save(); x.globalCompositeOperation = "screen"; for (let i = 0; i < (velado ? 3 : 1); i++) { const px = al() < .5 ? 0 : W, py = al() * H, r = (velado ? 330 : 170) * (.7 + al() * .6), d = x.createRadialGradient(px, py, 0, px, py, r); d.addColorStop(0, pb ? "#fff" : "#fff2c0"); d.addColorStop(.35, pb ? "#bbb" : "#ff8a3a"); d.addColorStop(1, "#000"); x.fillStyle = d; x.fillRect(0, 0, W, H); } x.restore(); }
+  if (velado || (al() < .3 && !deVerdade)) { x.save(); x.globalCompositeOperation = "screen"; for (let i = 0; i < (velado ? 3 : 1); i++) { const px = al() < .5 ? 0 : W, py = al() * H, r = (velado ? 330 : 170) * (.7 + al() * .6), d = x.createRadialGradient(px, py, 0, px, py, r); d.addColorStop(0, pb ? "#fff" : "#fff2c0"); d.addColorStop(.35, pb ? "#bbb" : "#ff8a3a"); d.addColorStop(1, "#000"); x.fillStyle = d; x.fillRect(0, 0, W, H); } x.restore(); }
   const im = x.getImageData(0, 0, W, H), p = im.data;
   for (let i = 0, k = 0; i < p.length; i += 4, k++) {
-    const u = (k % W) / W - .5, v = (k / W | 0) / H - .5, vin = 1 - (u * u + v * v) * .85, gr = (al() + al() - 1) * (pb ? 34 : deVerdade ? 15 : 24);
+    const u = (k % W) / W - .5, v = (k / W | 0) / H - .5, vin = 1 - (u * u + v * v) * (deVerdade ? .4 : .85), gr = (al() + al() - 1) * (pb ? 34 : deVerdade ? 15 : 24);
     let r = p[i], gg = p[i + 1], b = p[i + 2]; const l = r * .3 + gg * .59 + b * .11;
     if (pb) { const t = Math.min(255, Math.max(0, ((l / 255 - .5) * 1.12 + .5) * 255 * vin + gr)); r = t * .97 + 9; gg = t * .95 + 7; b = t * .9 + 6; }
+    else if (deVerdade) { r = r * vin * .94 + 12 + gr; gg = gg * vin * .93 + 9 + gr; b = b * vin * .9 + 11 + gr; } // já é filme: só um pouco de tempo por cima
     else { r = (l + (r - l) * .84) * vin * .93 + 25 + gr; gg = (l + (gg - l) * .82) * vin * .9 + 18 + gr; b = (l + (b - l) * .74) * vin * .8 + 27 + gr; }
     p[i] = r; p[i + 1] = gg; p[i + 2] = b;
   }

@@ -31,7 +31,7 @@ export function montar({ cena, renderer, sit }) {
   for (const s of [-1, 1]) L.por(new THREE.BoxGeometry(.34, .5, Math.hypot(Z0 - Z1, ALTO) + .5), mPedra, B.matriz(s * 2, ALTO / 2 + .1, (Z0 + Z1) / 2, Math.atan2(ALTO, Z0 - Z1), 0, 0), { metros: 1.7 });
 
   // ---------- portões ----------
-  const M = { vermelho: B.mat(0xd2401f, .45), preto: B.mat(0x1c1a1a, .5), escuro: B.mat(0x4a2c1e, .75), branco: B.mat(0xf1ece0, .9), ouro: B.mat(0xd0a548, .32, .9), telha: new THREE.MeshStandardMaterial({ color: neve ? 0xf3f7fb : 0x3c4448, roughness: .72, side: THREE.DoubleSide }), neve: B.mat(0xf6f9fc, .9) };
+  const M = { vermelho: B.mat(0xd2401f, .45), preto: B.mat(0x1c1a1a, .5), escuro: B.mat(0x4a2c1e, .75), branco: B.mat(0xf1ece0, .9), ouro: B.mat(0xd0a548, .32, .9), telha: new THREE.MeshStandardMaterial({ color: neve ? 0xf3f7fb : 0x5f6f68, roughness: .72, side: THREE.DoubleSide }), neve: B.mat(0xf6f9fc, .9) };
   B.torii(L, 0, 0, -2.4, 5.4, 0, M);
   B.torii(L, 0, ALTO, Z1 - .9, 3.75, 0, M); // o do alto da escada, que emoldura o Fuji
 
