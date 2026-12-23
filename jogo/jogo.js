@@ -8,7 +8,7 @@ import { GLTFLoader } from "./vendor/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "./vendor/addons/libs/meshopt_decoder.module.js";
 import { RoomEnvironment } from "./vendor/addons/environments/RoomEnvironment.js";
 import { MODELOS } from "./modelos.js";
-import { criarEstoque, gerador, faixaIene, forma as formaDe } from "./estoque.js";
+import { criarEstoque, gerador, faixaIene, MUSEU, forma as formaDe } from "./estoque.js";
 import { PECAS_VISUAIS, criarLotes, malhaSolta, montarCamera, lenteVisual } from "./provisorias.js";
 import * as carga from "./carregamento.js";
 import { carregar, salvar, encerrarVisita, registro, iene as ieneFmt } from "./carteira.js";
@@ -1427,6 +1427,7 @@ function irParaCasa({ pelaPorta = false, acordou = false } = {}) {
 }
 // bancada de trabalho em casa: testar, consertar, ferramentas e venda online (bancada.js e oficina.js)
 const bancada = montarTelaBancada(document.getElementById("bancada"), SAVE, {
+  catalogo: () => [...CATALOGO.filter(c => !MUSEU.has(c.id)).map(c => ({ id: c.id, nome: !c.b || c.b === "URSS" || c.n.includes(c.b) ? c.n : `${c.b} ${c.n}` })), ...Object.values(LENTES)],
   avisar, aoMudar() { conquistas(); atualizarBolso(); }, aoComprarFerramenta() { casa?.arrumarMesa(SAVE.ferramentas); }, aoFechar: retomarCasa,
 });
 // O que está na mira dentro de casa: uma peça da estante, a mesa ou o notebook.

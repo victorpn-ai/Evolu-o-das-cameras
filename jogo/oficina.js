@@ -9,6 +9,7 @@
 import { defeitoDe } from "./achados.js";
 import { gerador } from "./estoque.js";
 import { custoConserto, semDefeito, cem, sair } from "./balcao.js";
+import { demanda, pesoNaChance } from "./demanda.js";
 
 // ---------- ferramentas ----------
 export const POR_NOITE = 3;    // trabalhos por visita
@@ -127,7 +128,7 @@ export function terminarTrabalho(s, c, id, acertos) {
 
 // ---------- venda online ----------
 export const TAXA = .1, FRETE = 800, DEVOLUCAO = 1500; // comissão do site, envio, e o frete de volta numa devolução
-// Preço do anúncio (parte do que a peça parece valer) e a chance de vender até a próxima visita.
+// Preço do anúncio (parte do que a peça parece valer, vezes a demanda do dia) e a chance de vender até a próxima visita.
 export const PRECOS = {
   rapido: { nome: "Vender logo", parte: .75, chance: .85 },
   justo: { nome: "Preço justo", parte: .9, chance: .55 },
@@ -138,13 +139,13 @@ const VAGAS = [[0, 2], [3, 3], [8, 4], [15, 5]]; // pontos → anúncios ao mesm
 export const vagas = (s) => VAGAS.findLast(([p]) => reputacao(s) >= p)[1];
 export const proximaVaga = (s) => VAGAS.find(([p]) => reputacao(s) < p) || null;
 export const anunciadas = (s) => s.compras.filter(c => c.anuncio);
-export const precoOnline = (c, faixa) => cem(pareceValer(c) * PRECOS[faixa].parte);
+export const precoOnline = (s, c, faixa) => cem(pareceValer(c) * PRECOS[faixa].parte * demanda(s, c.id));
 export const liquido = (preco) => Math.round(preco * (1 - TAXA)) - FRETE;
-// Peça com defeito sério conhecido demora mais; boa reputação ajuda.
-export const chance = (s, c, faixa) => Math.min(.95, PRECOS[faixa].chance * (mult(c, conhecidos(c)) >= .85 ? 1 : .6) + Math.min(.15, reputacao(s) * .01));
+// Peça com defeito sério conhecido demora mais; boa reputação e modelo procurado ajudam.
+export const chance = (s, c, faixa) => Math.min(.95, PRECOS[faixa].chance * (mult(c, conhecidos(c)) >= .85 ? 1 : .6) * pesoNaChance(demanda(s, c.id), c.anuncio?.demanda) + Math.min(.15, reputacao(s) * .01));
 export function anunciar(s, c, faixa) {
-  if (c.anuncio || c.conserto || !PRECOS[faixa] || anunciadas(s).length >= vagas(s) || liquido(precoOnline(c, faixa)) <= 0) return false;
-  c.anuncio = { visita: s.visitas, faixa, preco: precoOnline(c, faixa) };
+  if (c.anuncio || c.conserto || !PRECOS[faixa] || anunciadas(s).length >= vagas(s) || liquido(precoOnline(s, c, faixa)) <= 0) return false;
+  c.anuncio = { visita: s.visitas, faixa, preco: precoOnline(s, c, faixa), demanda: demanda(s, c.id) };
   return true;
 }
 export function tirarAnuncio(c) { delete c.anuncio; }
