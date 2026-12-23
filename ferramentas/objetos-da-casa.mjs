@@ -1,0 +1,84 @@
+// Prepara os objetos prontos da casa: lê o original (.obj + texture.png do Google Scanned Objects, ou .glb), põe em pé, no tamanho
+// real (metros), com a base em y = 0 e o centro em x = z = 0, reduz malha e textura e grava em jogo/modelos/casa/.
+// Uso, de uma pasta com os pacotes instalados (npm i @gltf-transform/core @gltf-transform/functions @gltf-transform/extensions meshoptimizer sharp):
+//   node objetos-da-casa.mjs <pasta dos originais> <pasta de saída> [nome ...]
+// Na pasta dos originais: <original>/model.obj e texture.png, ou <original>.glb. Fontes e licenças: jogo/modelos/casa/CREDITOS.md.
+import fs from "node:fs"; import path from "node:path"; import { createRequire } from "node:module"; import { pathToFileURL } from "node:url";
+const pedir = createRequire(path.join(process.cwd(), "x.js")), traz = (n) => import(pathToFileURL(pedir.resolve(n)).href);
+const { Document, NodeIO } = await traz("@gltf-transform/core"), { ALL_EXTENSIONS } = await traz("@gltf-transform/extensions");
+const { weld, simplify, textureCompress, meshopt, prune, dedup, flatten, join, transformMesh, getBounds } = await traz("@gltf-transform/functions");
+const { MeshoptSimplifier, MeshoptEncoder, MeshoptDecoder } = await traz("meshoptimizer"), sharp = (await traz("sharp")).default;
+const [ORIG, SAIDA, ...SO] = process.argv.slice(2);
+
+// altura, largura (x) ou fundo (z) em metros; inclina: giro em x (graus) para endireitar o que veio torto; tri: teto de triângulos; tex: lado da textura
+const G = (original, o) => ({ original, ...o });
+const OBJETOS = {
+  "tenis": G("Timberland_Mens_Earthkeepers_Casco_Bay_Canvas_Oxford", { tri: 5000 }),
+  "sapato": G("Great_Jones_Wingtip", { tri: 5000 }),
+  "frigideira": G("Chefmate_8_Frypan", { tri: 2500 }),
+  "saboneteira": G("Threshold_Bamboo_Ceramic_Soap_Dish", { tri: 2000 }),
+  "toalha": G("Home_Fashions_Washcloth_Olive_Green", { tri: 5000 }),
+  "despertador": G("Crosley_Alarm_Clock_Vintage_Metal", { tri: 4000 }),
+  "bule": G("Threshold_Porcelain_Teapot_White", { tri: 3500 }),
+  "cesto": G("Hefty_Waste_Basket_Decorative_Bronze_85_liter", { tri: 2500 }),
+  "escova": G("bamboo-toothbrush", { altura: .19, tri: 4000, inclina: 35 }),
+  "pasta": G("white-toothpaste-tube", { altura: .15, tri: 3000 }),
+  "pato": G("yellow-rubber-duck", { altura: .075, tri: 4000 }),
+  "papel": G("toilet-paper-roll", { altura: .1, tri: 3000 }),
+  "panela-arroz": G("rice-cooker", { altura: .235, tri: 6000 }),
+  "controle": G("tv-remote-control", { altura: .17, tri: 2500 }),
+  "pantufa": G("gray-wool-slipper", { fundo: .26, tri: 5000 }),
+  "espada": G("potted-snake-plant", { altura: .36, tri: 8000 }),
+  "lirio": G("potted-peace-lily", { altura: .62, tri: 11000, tex: 1024 }),
+  "gato": G("lucky-cat-figurine", { altura: .16, tri: 6000 }),
+  "xampu": G("plastic-shampoo-bottle", { altura: .19, tri: 2500 }),
+  "vaso-sanitario": G("white-porcelain-toilet", { altura: .76, tri: 6000 }),
+};
+
+const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ "meshopt.encoder": MeshoptEncoder, "meshopt.decoder": MeshoptDecoder });
+await Promise.all([MeshoptSimplifier.ready, MeshoptEncoder.ready, MeshoptDecoder.ready]);
+
+// OBJ do Google Scanned Objects: um material só, z para cima, já em metros.
+function lerObj(pasta) {
+  const V = [], U = [], pos = [], uv = [];
+  for (const l of fs.readFileSync(path.join(pasta, "model.obj"), "utf8").split("\n")) {
+    const a = l.trim().split(/\s+/);
+    if (a[0] === "v") V.push([+a[1], +a[3], -a[2]]); else if (a[0] === "vt") U.push([+a[1], 1 - a[2]]);
+    else if (a[0] === "f") for (let i = 2; i < a.length - 1; i++) for (const k of [1, i, i + 1]) { const [v, t] = a[k].split("/"); pos.push(...V[v - 1]); uv.push(...U[t - 1]); }
+  }
+  // normais suaves por posição
+  const N = new Map(), ch = (i) => `${pos[i * 3]},${pos[i * 3 + 1]},${pos[i * 3 + 2]}`, n = pos.length / 3, nor = [];
+  for (let i = 0; i < n; i += 3) {
+    const p = (k, e) => pos[(i + k) * 3 + e], u = [0, 1, 2].map(e => p(1, e) - p(0, e)), w = [0, 1, 2].map(e => p(2, e) - p(0, e));
+    const c = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+    for (let k = 0; k < 3; k++) { const s = N.get(ch(i + k)) || [0, 0, 0]; for (let e = 0; e < 3; e++) s[e] += c[e]; N.set(ch(i + k), s); }
+  }
+  for (let i = 0; i < n; i++) { const s = N.get(ch(i)), l = Math.hypot(...s) || 1; nor.push(s[0] / l, s[1] / l, s[2] / l); }
+  const d = new Document(), b = d.createBuffer(), ac = (t, x) => d.createAccessor().setType(t).setArray(new Float32Array(x)).setBuffer(b);
+  const tex = d.createTexture("cor").setImage(fs.readFileSync(path.join(pasta, "texture.png"))).setMimeType("image/png");
+  const m = d.createMaterial("objeto").setBaseColorTexture(tex).setMetallicFactor(0).setRoughnessFactor(.75);
+  const pr = d.createPrimitive().setMaterial(m).setAttribute("POSITION", ac("VEC3", pos)).setAttribute("NORMAL", ac("VEC3", nor)).setAttribute("TEXCOORD_0", ac("VEC2", uv));
+  d.createScene().addChild(d.createNode("objeto").setMesh(d.createMesh().addPrimitive(pr))); return d;
+}
+
+fs.mkdirSync(SAIDA, { recursive: true });
+for (const [nome, o] of Object.entries(OBJETOS)) {
+  if (SO.length && !SO.includes(nome)) continue;
+  const pasta = path.join(ORIG, o.original), glb = pasta + ".glb", ehObj = fs.existsSync(path.join(pasta, "model.obj"));
+  if (!ehObj && !fs.existsSync(glb)) { console.log("falta o original:", nome); continue; }
+  const d = ehObj ? lerObj(pasta) : await io.read(glb);
+  d.getRoot().listAnimations().forEach(a => a.dispose());
+  await d.transform(flatten(), join());
+  const mexe = (M) => { for (const n of d.getRoot().listNodes()) { const m = n.getMesh(); if (!m) continue; const w = n.getWorldMatrix(), r = new Array(16).fill(0); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) r[i * 4 + j] += M[k * 4 + j] * w[i * 4 + k]; transformMesh(m, r); n.setMatrix([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]); } };
+  if (o.inclina) { const a = o.inclina * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); mexe([1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1]); }
+  const cena = d.getRoot().getDefaultScene() || d.getRoot().listScenes()[0], { min, max } = getBounds(cena), tam = max.map((v, i) => v - min[i]);
+  const e = o.altura ? o.altura / tam[1] : o.largura ? o.largura / tam[0] : o.fundo ? o.fundo / tam[2] : 1;
+  mexe([e, 0, 0, 0, 0, e, 0, 0, 0, 0, e, 0, -(min[0] + max[0]) / 2 * e, -min[1] * e, -(min[2] + max[2]) / 2 * e, 1]);
+  const tri = () => d.getRoot().listMeshes().flatMap(m => m.listPrimitives()).reduce((t, p) => t + (p.getIndices() || p.getAttribute("POSITION")).getCount() / 3, 0);
+  await d.transform(weld());
+  const antes = tri();
+  await d.transform(simplify({ simplifier: MeshoptSimplifier, ratio: Math.min(1, o.tri / antes), error: .004 }), prune(), dedup(),
+    textureCompress({ encoder: sharp, targetFormat: "webp", resize: [o.tex || 512, o.tex || 512], quality: 82 }), meshopt({ encoder: MeshoptEncoder, level: "medium" }));
+  const arq = path.join(SAIDA, nome + ".glb"); await io.write(arq, d);
+  console.log(nome.padEnd(16), tam.map(v => (v * e).toFixed(3)).join(" × "), "m |", antes, "→", tri(), "tri |", (fs.statSync(arq).size / 1024).toFixed(0), "KB");
+}
