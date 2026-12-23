@@ -14,8 +14,9 @@ caixa.innerHTML = `<button type="button" title="Ligar ou desligar a música (M)"
 const botao = caixa.querySelector("button"), volume = caixa.querySelector("input");
 
 let liberada = false; // o jogador já clicou ou apertou uma tecla?
+let baixa = 1, relogio = 0; // a música abaixa enquanto toca uma voz ou um obturador (sons.js)
 function aplicar() {
-  som.volume = gosto.volume ** 2; // o ouvido percebe o volume em curva: ao quadrado, o meio da barra soa como metade
+  som.volume = gosto.volume ** 2 * baixa; // o ouvido percebe o volume em curva: ao quadrado, o meio da barra soa como metade
   caixa.classList.toggle("muda", !gosto.ligada);
   botao.setAttribute("aria-pressed", gosto.ligada);
   botao.querySelector("span").textContent = gosto.ligada ? "Música" : "Música desligada";
@@ -40,5 +41,9 @@ const primeiroGesto = (e) => {
 addEventListener("click", primeiroGesto, true);
 addEventListener("keydown", primeiroGesto, true);
 addEventListener("keydown", e => { if (e.code === "KeyM" && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) alternar(); });
+addEventListener("som-do-jogo", e => {
+  baixa = .35; som.volume = gosto.volume ** 2 * baixa; clearTimeout(relogio);
+  relogio = setTimeout(() => { baixa = 1; som.volume = gosto.volume ** 2; }, e.detail);
+});
 document.addEventListener("visibilitychange", aplicar); // para quando o jogador troca de aba
 aplicar();
