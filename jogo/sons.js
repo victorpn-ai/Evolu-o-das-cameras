@@ -18,6 +18,9 @@ function preparar() {
 }
 addEventListener("click", preparar, true); addEventListener("keydown", preparar, true);
 
+// Para o som de cada lugar (ambiente.js), que passa pelo mesmo botão. Antes do primeiro clique, null.
+export const audio = () => ctx && { ctx, saida };
+
 // Toca um som e devolve a duração em ms (0 se não tocou). quem: o vendedor, para a boca dele acompanhar a voz.
 let fonte = null, boca = 0;
 export function tocar(nome, quem) {
@@ -45,7 +48,7 @@ export function tocarTeste(teste, est) {
 }
 export function pararTeste() { try { doTeste?.stop(); } catch { } doTeste = null; }
 
-const botao = document.createElement("button"); botao.type = "button"; botao.id = "sons"; botao.title = "Ligar ou desligar a voz do vendedor e o som das câmeras";
+const botao = document.createElement("button"); botao.type = "button"; botao.id = "sons"; botao.title = "Ligar ou desligar a voz do vendedor, as câmeras, os passos e o som dos lugares";
 const rotulo = () => { botao.textContent = ligados ? "Sons ligados" : "Sons desligados"; botao.setAttribute("aria-pressed", ligados); };
 botao.addEventListener("click", () => {
   ligados = !ligados; botao.blur(); rotulo(); if (saida) saida.gain.value = ligados ? VOLUME : 0;

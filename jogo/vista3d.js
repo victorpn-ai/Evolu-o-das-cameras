@@ -113,7 +113,7 @@ export function montarVista(cena) {
   // ---------- viaduto e trem ----------
   const XT = -37, YT = -4.6, FIM = 285; bloco(CHEIO, XT - 2, XT + 2, YT - 1, YT, -FIM, FIM, 0x6a6780); for (const s of [-1, 1]) bloco(CHEIO, XT + s * 1.97 - .08, XT + s * 1.97 + .08, YT, YT + .55, -FIM, FIM, 0x7d7a92); for (let z = -276; z < FIM; z += 12) bloco(CHEIO, XT - 1.2, XT + 1.2, SOLO, YT - 1, z - .8, z + .8, 0x55526c);
   for (let z = -270; z < FIM; z += 36) { bloco(CHEIO, XT - 2.2, XT - 2, YT, YT + 5.6, z - .1, z + .1, 0x7d7a92); bloco(CHEIO, XT - 2.2, XT + .3, YT + 5.2, YT + 5.3, z - .05, z + .05, 0x7d7a92); } bloco(CHEIO, XT - .02, XT + .02, YT + 4.72, YT + 4.76, -FIM, FIM, 0x2a2838);
-  const trem = montarYamanote(acaso); trem.position.set(XT, YT, -150); cena.add(trem); moveis.push(trem);
+  const trem = montarYamanote(acaso); trem.position.set(XT, YT, -150); trem.name = "trem"; cena.add(trem); moveis.push(trem);
   const vermelhas = brilhos(alertas, 0xff2a20, 4.5, 1);
 
   for (const l of [...PREDIOS, CHEIO]) { if (!l.g.length) continue; const m = new THREE.Mesh(mergeGeometries(l.g.map(g => { const s = g.index ? g.toNonIndexed() : g; s.clearGroups(); return s; })), l.m); l.g.forEach(g => g.dispose()); poe(m); }
