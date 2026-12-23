@@ -6,6 +6,8 @@
 //
 // Para começar do zero: abra o jogo com ?zerar=1 no endereço.
 
+import { apagarImagens } from "./fotos.js";
+
 const CHAVE = "kameraMori.v1";
 export const DINHEIRO_INICIAL = 80000;
 
@@ -48,7 +50,7 @@ export function carregar() {
 
 export function encerrarVisita(d) { d.foiEmbora = true; salvar(d); }
 
-export function zerar() { try { localStorage.removeItem(CHAVE); } catch { } }
+export function zerar() { try { localStorage.removeItem(CHAVE); } catch { } return apagarImagens(); }
 
 export function salvar(d) {
   try { localStorage.setItem(CHAVE, JSON.stringify(d)); return true; } catch { return false; }

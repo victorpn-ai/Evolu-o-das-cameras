@@ -1399,7 +1399,7 @@ const tutorial = criarTutorial({
   zero.addEventListener("click", e => {
     e.stopPropagation();
     if (!zero.classList.contains("certeza")) { zero.classList.add("certeza"); zero.textContent = "Apagar dinheiro e coleção? Clique de novo"; setTimeout(() => { zero.classList.remove("certeza"); zero.textContent = "Começar do zero"; }, 5000); return; }
-    zerar(); location.reload();
+    Promise.race([zerar(), espera(1500)]).then(() => location.reload());
   });
   rotulo(); new MutationObserver(rotulo).observe(document.getElementById("entrada"), { attributes: true, attributeFilter: ["style"] });
 }
