@@ -131,7 +131,7 @@ export const PAGINAS = [
   { id: "casa", nome: "Casa e coleção", corpo: () => `
     <p class="gu-intro">O que você compra e não vende vai para a estante da sua casa.</p>
     <div class="gu-duas">${foto("casa", "A estante de madeira em casa com as câmeras compradas.")}
-    <div>${teclas([[k("H"), "Ir para casa e voltar. Pague ou esvazie a sacola antes"], [k("E"), "Na rua, no alto da escada: ir para casa. Na porta de casa: ir para a loja"], [k("L"), "Abrir o álbum com todas as câmeras e lentes que existem no jogo"]])}
+    <div>${teclas([[k("E"), "Na estação da rua: escolher Sua casa. Na porta de casa: ir para a loja ou para um passeio"], [k("H"), "Atalho: vai direto de trem para casa, ou de casa para a loja. Pague ou esvazie a sacola antes"], [k("L"), "Abrir o álbum com todas as câmeras e lentes que existem no jogo"]])}
     <p class="gu-solto"><b>Dormir.</b> Clique na cama da sala para passar o dia. A loja recebe estoque novo e a oficina entrega os consertos. O dia aparece no alto da tela.</p>
     <p class="gu-solto"><b>Raridade.</b> Os losangos na ficha vão de ◆◇◇◇◇ (comum) a ◆◆◆◆◆ (lendária).</p>
     <p class="gu-solto"><b>Conquistas.</b> Ficam no álbum. Cada uma diz o que falta fazer para ganhar.</p>
@@ -149,7 +149,7 @@ export const PAGINAS = [
     <p class="gu-solto"><b>Mural.</b> Clique no quadro de cortiça, em cima da cama, para escolher as fotos e o lugar de cada uma. Cabem ${VAGAS}.</p></div></div>` },
 
   { id: "passeios", nome: "Passeios para fotografar", corpo: () => `
-    <p class="gu-intro">Na rua da loja, à direita da escada, fica a estação. Aperte ${k("E")} na entrada e escolha para onde ir com a sua câmera.</p>
+    <p class="gu-intro">Aperte ${k("E")} na estação, na calçada da loja, ou na porta de casa. Depois escolha para onde ir com a sua câmera.</p>
     <div class="gu-duas">${foto("passeio", "O visor de uma câmera apontado para uma ponte vermelha num parque japonês.")}
     <div>${teclas([[k("Q"), "Erguer e baixar a câmera"], ["Clique", "Fotografar"], ["Roda do mouse", "Focar, ou zoom quando o foco é automático"], ["Botão direito", "Travar o foco no que está no meio"], [k("T"), "Tripé, para tempos longos"], [k("C"), "Bolsa: trocar câmera, lente e filme"], [k("H"), "Ir embora"]])}
     <p class="gu-solto"><b>Cada câmera, uma foto.</b> Lente, filme, sensor, fotômetro e até os defeitos aparecem no resultado. Sem câmera? A estação vende uma descartável.</p>
@@ -160,7 +160,7 @@ export const PAGINAS = [
 
   { id: "teclas", nome: "Todas as teclas", corpo: () => `
     <div class="gu-colunas">
-    <section><h3>Andando</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [k("Shift"), "Andar mais rápido"], [k("X"), "Agachar e levantar"], [`Clique ou ${k("E")}`, "Pegar a peça"], [k("Tab"), "Sacola"], [k("L"), "Álbum da coleção"], [k("H"), "Ir para casa"]])}</section>
+    <section><h3>Andando</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [k("Shift"), "Andar mais rápido"], [k("X"), "Agachar e levantar"], [`Clique ou ${k("E")}`, "Pegar a peça"], [k("Tab"), "Sacola"], [k("L"), "Álbum da coleção"], [k("H"), "Atalho para casa, de trem"]])}</section>
     <section><h3>Com a peça na mão</h3>${teclas([["Mouse", "Girar"], ["Roda do mouse", "Aproximar"], [`${k("1")} a ${k("4")}`, "Fazer um teste"], [k("C"), "Pôr na sacola"], [k("F"), "Abrir a ficha no site"], [`Clique ou ${k("E")}`, "Devolver"]])}</section>
     <section><h3>No balcão</h3>${teclas([["Clique", "Conversar com o Mori-san. Escolha a resposta pelo número"], [k("B"), "Pagar a sacola"], [k("V"), "Vender e trocar"]])}</section>
     <section><h3>Na assistência</h3>${teclas([[`Clique ou ${k("V")}`, "Avaliar e consertar com o Tanaka-san"]])}</section>

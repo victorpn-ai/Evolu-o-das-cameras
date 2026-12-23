@@ -17,10 +17,10 @@ const { LUGARES, HORAS } = CAL, efeito = (nome, mais = {}) => dispatchEvent(new 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]), folga = () => new Promise(ok => setTimeout(ok));
 const TEMPO_TXT = { sol: "sol", nuvens: "nuvens", chuva: "chuva", neve: "neve" };
 
-export function criarPasseios({ renderer, SAVE, FICHAS, LENTES, salvar, avisar, aoMudar, embarcar, voltar, livreDoTempo }) {
+export function criarPasseios({ renderer, SAVE, FICHAS, LENTES, salvar, avisar, aoMudar, embarcar, voltar, livreDoTempo, casaPrimeiro }) {
   const painel = document.getElementById("estacao"), hud = document.getElementById("visor");
   const escolha = { lugar: SAVE.ultimoPasseio?.lugar || "parque", hora: SAVE.ultimoPasseio?.hora || "manha", camera: null, lente: null };
-  let atual = null, aoFechar = null;
+  let atual = null, aoFechar = null, trajeto = CAL.CASA, noTrajeto = false; // trajeto: a estação do dia a dia (a casa ou a loja); noTrajeto: é ela que está escolhida
 
   // ---------- equipamento ----------
   const cameras = () => [...SAVE.compras.filter(c => c.tipo === "camera" && !c.conserto && FICHAS[c.id]), ...(SAVE.descartavel ? [SAVE.descartavel] : [])];
@@ -39,9 +39,9 @@ export function criarPasseios({ renderer, SAVE, FICHAS, LENTES, salvar, avisar, 
     const e = CAL.eventosDe(SAVE.dia).filter(x => x.lugares.includes(l.id)), a = CAL.acontecimentoDe(SAVE.dia); return { e, a: a?.lugar === l.id ? a : null };
   }
   function desenhar() {
-    const bolsa = !!atual, p = perfilEscolhido(), L = LUGARES[escolha.lugar], { e, a } = doDia(L), data = CAL.dataDe(SAVE.dia), est = CAL.ESTACOES[CAL.estacao(SAVE.dia)], tempo = CAL.tempoDe(SAVE.dia);
+    const bolsa = !!atual, p = perfilEscolhido(), L = noTrajeto && !bolsa ? trajeto : LUGARES[escolha.lugar], { e, a } = doDia(L), data = CAL.dataDe(SAVE.dia), est = CAL.ESTACOES[CAL.estacao(SAVE.dia)], tempo = CAL.tempoDe(SAVE.dia);
     const cams = cameras(), ls = p && p.compra !== SAVE.descartavel ? lentesPara(p.ficha, SAVE.compras, LENTES) : [];
-    const mapa = `<nav class="es-mapa" aria-label="Destinos">${Object.values(LUGARES).map(l => { const h = doDia(l), n = h.e.length + (h.a ? 1 : 0); return `<button type="button" data-lugar="${l.id}" class="${l.id === L.id ? "aqui" : ""}" style="--l:${l.cor}">${placa(l)}<span class="es-nome"><b>${l.nome}</b><small>${l.jp} · ${l.min} min</small></span>${n ? `<em>${esc((h.e[0] || h.a).nome)}</em>` : ""}</button>`; }).join("")}</nav>`;
+    const mapa = `<nav class="es-mapa" aria-label="Destinos">${[trajeto, ...Object.values(LUGARES)].map(l => { const h = doDia(l), n = h.e.length + (h.a ? 1 : 0); return `<button type="button" data-lugar="${l.id}" class="${l.id === L.id ? "aqui" : ""}" style="--l:${l.cor}">${placa(l)}<span class="es-nome"><b>${l.nome}</b><small>${l.jp} · ${trajeto === CAL.LOJA && l.jp === trajeto.jp ? trajeto.min : l.min} min</small></span>${n ? `<em>${esc((h.e[0] || h.a).nome)}</em>` : ""}</button>`; }).join("")}</nav>`;
     const avisos = [...e.map(x => `<li class="grande"><b>${x.nome}</b> <span>${x.jp}</span><p>${x.txt}${x.hora ? ` Só ${{ manha: "de manhã", tarde: "no fim da tarde", noite: "à noite" }[x.hora]}.` : ""}</p></li>`), a && `<li><b>Hoje, ${{ manha: "de manhã", tarde: "no fim da tarde", noite: "à noite" }[a.hora]}</b><p>${a.txt}</p></li>`].filter(Boolean).join("");
     const horas = `<div class="es-horas" role="group" aria-label="Horário">${Object.entries(HORAS).map(([id, h]) => `<button type="button" data-hora="${id}" class="${id === escolha.hora ? "sim" : ""}"><b>${h.hora}</b><span>${h.nome}</span><small>${h.txt}</small></button>`).join("")}</div>`;
     const filme = !p ? "" : p.tipo === "digital" ? `<p class="es-peq">Digital: ${CARTAO} fotos no cartão por passeio. Você vê cada uma na hora.</p>` : p.tipo === "instantanea" ? `<div class="es-filme"><p>${p.compra.cartucho ? `Cartucho com <b>${p.compra.cartucho}</b> ${p.compra.cartucho === 1 ? "foto" : "fotos"}.` : "Sem cartucho."}</p>${p.compra.cartucho ? "" : `<button type="button" data-cartucho>Cartucho de ${CARTUCHO.fotos} fotos <b>${iene(CARTUCHO.preco)}</b></button>`}</div>`
@@ -54,27 +54,31 @@ export function criarPasseios({ renderer, SAVE, FICHAS, LENTES, salvar, avisar, 
       ${SAVE.descartavel || (cams.length && !bolsa && cams.length > 1) ? "" : `<button type="button" data-descartavel>Comprar descartável <b>${iene(DESCARTAVEL.preco)}</b></button>`}</section>`;
     const pedidos = atualizarPedidos(SAVE), enc = `<section class="es-pedidos"><h3>Encomendas de fotos</h3>${pedidos.length ? `<ul>${pedidos.map(q => `<li><b>${iene(q.paga)}</b><div>${esc(q.cliente)}: ${esc(textoDo(q))}<small>${q.ate === SAVE.dia ? "Último dia" : `Até o dia ${q.ate}`}</small></div></li>`).join("")}</ul>` : `<p class="es-peq">Nenhuma por enquanto. Amanhã deve chegar outra.</p>`}</section>`;
     const prox = CAL.proximos(SAVE.dia).map(x => `<li>${x.em === 1 ? "Amanhã" : `Em ${x.em} dias`}: <b>${x.e.nome}</b>${x.e.lugares.length === 1 ? `, ${LUGARES[x.e.lugares[0]].nome}` : ""}</li>`).join("");
-    const pronto = p && restam(p) > 0, ja = !podeIr();
+    const pronto = p && restam(p) > 0, ja = !podeIr(), emCasa = trajeto === CAL.LOJA;
+    const fazer = `<section><h3>${emCasa ? "Na rua da loja" : "Em casa"}</h3><ul class="es-prox">${(emCasa ? ["Comprar e vender na loja do Mori-san", "Avaliar e consertar com o Tanaka-san"] : ["Dormir e passar o dia", "Ver a coleção na estante", "Consertar e vender online", "Revelar filmes e arrumar o mural"]).map(t => `<li>${t}</li>`).join("")}</ul></section>`;
+    const aviso = noTrajeto ? "Esta viagem não conta como passeio." : ja ? "Você já fez o passeio de hoje. Durma para ir a outro lugar amanhã." : !p ? "Falta uma câmera." : !pronto ? "Falta filme na câmera." : "Um passeio por dia. A tarde da loja não corre enquanto você está fora.";
     painel.innerHTML = bolsa ? `<div class="es-caixa bolsa" role="dialog" aria-label="Bolsa"><button type="button" class="es-fechar" data-fechar aria-label="Fechar">×</button>${equipamento}${enc}<button type="button" class="es-ir" data-fechar>Voltar a fotografar</button></div>`
-      : `<div class="es-caixa" role="dialog" aria-labelledby="es-titulo"><header><span class="es-jr">駅</span><div><h2 id="es-titulo">Passeios para fotografar</h2><p>Dia ${SAVE.dia} · ${data.txt} · ${est[0]} ${est[1]} · ${TEMPO_TXT[tempo]}</p></div><span class="es-saldo">${iene(SAVE.dinheiro)}</span><button type="button" class="es-fechar" data-fechar aria-label="Fechar">×</button></header>
-      ${mapa}<div class="es-corpo"><section class="es-destino" style="--l:${L.cor}"><img src="./carga/${L.id}.webp" alt="" width="960" height="640"><div class="es-placa"><b>${L.jp}</b><span>${L.nome}</span></div><p>${L.txt}</p>${avisos ? `<ul class="es-hoje">${avisos}</ul>` : ""}${horas}</section>
-      <div class="es-lado">${equipamento}${enc}${prox ? `<section><h3>Em breve</h3><ul class="es-prox">${prox}</ul></section>` : ""}</div></div>
-      <footer><p>${ja ? "Você já fez o passeio de hoje. Durma para ir a outro lugar amanhã." : !p ? "Falta uma câmera." : !pronto ? "Falta filme na câmera." : "Um passeio por dia. A tarde da loja não corre enquanto você está fora."}</p><button type="button" class="es-ir" data-ir ${pronto && !ja ? "" : "disabled"}>Embarcar</button></footer></div>`;
+      : `<div class="es-caixa" role="dialog" aria-labelledby="es-titulo"><header><span class="es-jr">駅</span><div><h2 id="es-titulo">${emCasa ? "Estação perto de casa" : "Estação de Shibuya"}</h2><p>Dia ${SAVE.dia} · ${data.txt} · ${est[0]} ${est[1]} · ${TEMPO_TXT[tempo]}</p></div><span class="es-saldo">${iene(SAVE.dinheiro)}</span><button type="button" class="es-fechar" data-fechar aria-label="Fechar">×</button></header>
+      ${mapa}<div class="es-corpo"><section class="es-destino" style="--l:${L.cor}"><img src="./carga/${L.id}.webp" alt="" width="960" height="640"><div class="es-placa"><b>${L.jp}</b><span>${L.nome}</span></div><p>${L.txt}</p>${avisos ? `<ul class="es-hoje">${avisos}</ul>` : ""}${noTrajeto ? "" : horas}</section>
+      <div class="es-lado">${noTrajeto ? fazer : equipamento}${enc}${prox ? `<section><h3>Em breve</h3><ul class="es-prox">${prox}</ul></section>` : ""}</div></div>
+      <footer><p>${aviso}</p><button type="button" class="es-ir" data-ir ${noTrajeto || pronto && !ja ? "" : "disabled"}>${noTrajeto ? emCasa ? "Ir para a loja" : "Ir para casa" : "Embarcar"}</button></footer></div>`;
   }
   const resumoDe = (p) => [p.soAuto ? "Tudo automático" : p.auto ? "Automática e manual" : p.fotometro ? "Manual, com fotômetro" : "Manual, sem fotômetro", p.focoFixo ? "foco fixo" : p.af ? "foco automático" : p.visor === "telemetro" ? "foco por imagem dupla" : p.visor === "slr" ? "foco manual no visor" : "foco pela escala", p.flash && "flash"].filter(Boolean).join(", ") + ".";
   painel.addEventListener("change", ev => { const t = ev.target; if (t.dataset.camera != null) { escolha.camera = cameras()[+t.value]; escolha.lente = null; } if (t.dataset.lente != null) escolha.lente = +t.value < 0 ? null : lentesPara(FICHAS[escolha.camera.id], SAVE.compras, LENTES)[+t.value]; desenhar(); });
   painel.addEventListener("click", ev => {
     const b = ev.target.closest("button"); if (!b || b.disabled) return; const d = b.dataset, p = perfilEscolhido();
     if (d.fechar != null) { fechar(); return; }
-    if (d.lugar) escolha.lugar = d.lugar; if (d.hora) escolha.hora = d.hora;
+    if (d.lugar) { noTrajeto = d.lugar === trajeto.id; if (!noTrajeto) escolha.lugar = d.lugar; } if (d.hora) escolha.hora = d.hora;
     if (d.descartavel != null && pagar(DESCARTAVEL.preco)) { SAVE.descartavel = { tipo: "camera", id: "descartavel", nome: DESCARTAVEL.ficha.n, defeitos: [], inspecionado: true }; novoRolo(SAVE, { filme: "cor400", camera: { id: "descartavel", nome: DESCARTAVEL.ficha.n }, compra: SAVE.descartavel, poses: DESCARTAVEL.poses }); escolha.camera = SAVE.descartavel; }
     if (d.cartucho != null && pagar(CARTUCHO.preco)) p.compra.cartucho = CARTUCHO.fotos;
     if (d.filme) { const f = FILMES[d.filme]; if (pagar(Math.round(f.preco * (p.formato === "120" ? PRECO_120 : 1)))) novoRolo(SAVE, { filme: d.filme, formato: p.formato, camera: { id: p.id, nome: p.nome }, compra: p.compra, poses: p.poses }); }
     if (d.tirar != null) { const r = tirarRolo(SAVE, p.compra); avisar(r ? "Filme guardado na bolsa. Revele em casa." : "Filme sem nenhuma foto: foi para o lixo.", 3000); }
+    if (d.ir != null && noTrajeto) { painel.classList.remove("ver"); embarcar({ lugar: trajeto.id }); return; }
     if (d.ir != null) { SAVE.ultimoPasseio = { lugar: escolha.lugar, hora: escolha.hora, camera: p.compra.id }; if (!livreDoTempo()) SAVE.passeio = SAVE.dia; salvar(); painel.classList.remove("ver"); embarcar({ ...escolha }); return; }
     salvar(); aoMudar(); desenhar(); painel.querySelector(d.lugar ? `[data-lugar="${d.lugar}"]` : d.hora ? `[data-hora="${d.hora}"]` : "[data-ir]:not(:disabled),[data-fechar]")?.focus({ preventScroll: true });
   });
-  function abrir(depois) { aoFechar = depois; if (podeIr() && !atual) { const a = CAL.acontecimentoDe(SAVE.dia), e = CAL.eventosDe(SAVE.dia)[0]; if (e || a) { escolha.lugar = e?.id === "neve" || e?.id === "chuvas" || !e ? a?.lugar || escolha.lugar : e.lugares[0]; escolha.hora = e?.hora || (a && a.lugar === escolha.lugar ? a.hora : escolha.hora); } } salvar(); desenhar(); painel.classList.add("ver"); painel.querySelector("[data-ir]:not(:disabled),[data-fechar]")?.focus({ preventScroll: true }); }
+  // emCasa: aberto na porta do apartamento, onde a estação do dia a dia é a da loja. Já vem escolhido o destino mais provável.
+  function abrir(depois, { emCasa = false } = {}) { aoFechar = depois; trajeto = emCasa ? CAL.LOJA : CAL.CASA; noTrajeto = !atual && (emCasa || !podeIr() || !!casaPrimeiro?.()); if (podeIr() && !atual) { const a = CAL.acontecimentoDe(SAVE.dia), e = CAL.eventosDe(SAVE.dia)[0]; if (e || a) { escolha.lugar = e?.id === "neve" || e?.id === "chuvas" || !e ? a?.lugar || escolha.lugar : e.lugares[0]; escolha.hora = e?.hora || (a && a.lugar === escolha.lugar ? a.hora : escolha.hora); } } salvar(); desenhar(); painel.classList.add("ver"); (painel.querySelector("[data-ir]:not(:disabled)") || painel.querySelector("[data-fechar]"))?.focus({ preventScroll: true }); }
   function fechar() { if (!aberto()) return; painel.classList.remove("ver"); if (atual) atual.trocouEquipamento(); aoFechar?.(); aoFechar = null; }
   const aberto = () => painel.classList.contains("ver");
   const teclaDoPainel = (e) => { if (e.code === "Escape" || (atual && (e.code === "KeyC" || e.code === "Tab"))) { e.preventDefault(); fechar(); } };

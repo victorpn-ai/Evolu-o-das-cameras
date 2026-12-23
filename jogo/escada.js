@@ -9,6 +9,7 @@ import { mergeGeometries } from "./vendor/addons/utils/BufferGeometryUtils.js";
 import { gerador } from "./estoque.js";
 import { miniatura } from "./casa.js";
 import { montarShibuya, PRACA } from "./shibuya.js";
+import { criarVending, MAQUINAS } from "./vending3d.js";
 
 const X0 = -.75, X1 = .9, XPAT = 1.75;             // paredes da escada; o patamar é mais largo à direita
 const ZL = .06, ZE = 1.5;                          // fachada da loja no subsolo; primeiro degrau
@@ -309,24 +310,9 @@ export function montarEscada({ cena, renderer, pmrem, M, vao }) {
   { const x = -1.35, z = 6.0; bloco(x - .24, x + .24, H + .1, H + 1.35, z - .1, z + .1, Q.preto); for (const s of [-.2, .2]) for (const d of [-.09, .09]) por(new THREE.CylinderGeometry(.035, .035, .03, 14), Q.borracha, matriz(x + s, H + .045, z + d, 0, 0, Math.PI / 2)); bloco(x - .22, x + .22, H + .06, H + .11, z - .16, z + .16, Q.ferro);
     const t = aceso(letreiro([["中古カメラ", .75], ["カメラ森", 1.15, "#c3261c"], ["買取・販売", .6], ["B1F ↓", 1]], { w: 384, h: 1000, fundo: "#fbf6e6" }), 1.15);
     chapa(t, .44, 1.2, x, H + .725, z + .102); chapa(t, .44, 1.2, x, H + .725, z - .102, Math.PI); halo(0xffe9b0, 1.6, 2.4, x, H + .75, z, .13); obstaculos.push([x - .25, x + .25, z - .16, z + .16]); }
-  // máquinas de bebida
-  function maquina(x, cor, nome) {
-    const z0 = ZF + .03, z1 = z0 + .68, w = .98, y0 = H + .06, y1 = H + 1.86; const corpo = liso(cor, .35);
-    bloco(x, x + w, y0, y1, z0, z1, corpo); bloco(x + .05, x + w - .05, H, y0, z0 + .04, z1 - .06, Q.preto);
-    const t = textura(tela(512, 512, (g, W, A) => {
-      g.fillStyle = "#f7fbff"; g.fillRect(0, 0, W, A);
-      for (let l = 0; l < 3; l++) for (let c = 0; c < 10; c++) { const px = 14 + c * 49, py = 26 + l * 160, hue = sorteia([0, 20, 45, 120, 200, 220, 280]), lata = l === 2;
-        const gr = g.createLinearGradient(px, 0, px + 36, 0); const cc = (k) => `hsl(${hue},${lata ? 55 : 70}%,${k}%)`; gr.addColorStop(0, cc(28)); gr.addColorStop(.35, cc(62)); gr.addColorStop(1, cc(30));
-        g.fillStyle = gr; g.beginPath(); if (lata) g.roundRect(px, py + 26, 36, 74, 5); else { g.roundRect(px, py + 22, 36, 80, 7); g.roundRect(px + 11, py + 4, 14, 22, 3); } g.fill();
-        g.fillStyle = "rgba(255,255,255,.85)"; g.fillRect(px + 4, py + 52, 28, 20); g.fillStyle = "#222"; g.font = `bold 13px ${FONTE}`; g.fillText(sorteia(["茶", "水", "珈", "爽"]), px + 11, py + 67);
-        g.fillStyle = "#dfe6ea"; g.fillRect(px - 4, py + 104, 44, 24); g.fillStyle = "#222"; g.font = "bold 12px sans-serif"; g.fillText(sorteia(["130", "150", "160"]), px + 6, py + 120); g.fillStyle = l === 2 ? "#e2362b" : "#2a7be0"; g.fillRect(px + 4, py + 130, 28, 9); }
-    }));
-    chapa(aceso(t, 1.3), .84, .82, x + w / 2, H + 1.33, z1 + .003);
-    chapa(aceso(letreiro([[nome]], { w: 512, h: 72, fundo: "#ffffff", cor: "#1b3f8f" }), 1.1), .84, .1, x + w / 2, H + 1.8, z1 + .003);
-    bloco(x + .12, x + w - .3, H + .22, H + .42, z1 - .01, z1 + .012, Q.preto); bloco(x + w - .22, x + w - .08, H + .5, H + .84, z1, z1 + .014, Q.inox); bloco(x + w - .19, x + w - .11, H + .72, H + .728, z1 + .012, z1 + .017, Q.preto);
-    obstaculos.push([x, x + w, z0, z1]);
-  }
-  maquina(3.0, 0xd8dde0, "つめた〜い  あったか〜い"); maquina(5.0, 0xa81f1b, "森のお茶  DRINK");
+  // máquinas de bebida (vending3d.js)
+  { const maquina = criarVending({ por, bloco, matriz, tela, textura, aceso, impresso, liso, Q, FONTE });
+    MAQUINAS.forEach((m, i) => obstaculos.push(maquina({ ...m, x: 3 + i * 2, y: H, z: ZF + .03 }))); }
   portaria();
   halo(0xdfeeff, 2.4, 2.4, 3.5, H + 1.3, ZF + .8, .12);
   // Portaria do 森ビル: atrás da porta de vidro, o corredor e a escada que sobe para o 2º, 3º e 4º andar.
@@ -508,9 +494,12 @@ export function montarEscada({ cena, renderer, pmrem, M, vao }) {
   const fechoEstacao = new THREE.Group(); { const { x0, x1, y, alto } = ESTACAO, xm = (x0 + x1) / 2, p = (mat, w, h, yy, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set(xm, yy, z); fechoEstacao.add(m); };
     p(impresso(textura(tela(512, 256, DENTRO.fechada))), x1 - x0, alto + .05, y + alto / 2, ZF - .12); p(impresso(letreiro([["駅出入口", 1.2], ["まもなく開通", .7]], { w: 512, h: 220, fundo: "#f6f1df", cor: "#1b3f8f" })), 1.3, .56, y + 1.6, ZF - .11); fora.add(fechoEstacao); }
   // janelas do próprio prédio, acima da entrada
-  for (let a = 0; a < 3; a++) for (const x of [-3, -1, 1, 3]) { const y = H + 3.9 + a * 2.9; por(geoPlano, acaso() < .5 ? JAN.acesas[2] : JAN.apagadas[1], matriz(x, y + .75, ZF + .012, 0, 0, 0, 1.5, 1.5, 1)); for (const s of [-.75, 0, .75]) bloco(x + s - .025, x + s + .025, y, y + 1.5, ZF, ZF + .07, Q.caixilho); bloco(x - .8, x + .8, y - .07, y, ZF, ZF + .14, Q.concreto); }
+  for (let a = 0; a < 3; a++) for (const x of [-3, -1, 1, 3]) { const y = H + 3.9 + a * 2.9, comNome = x === (a % 2 ? -1 : 1); por(geoPlano, acaso() < .5 || comNome ? JAN.acesas[2] : JAN.apagadas[1], matriz(x, y + .75, ZF + .012, 0, 0, 0, 1.5, 1.5, 1)); for (const s of [-.75, 0, .75]) bloco(x + s - .025, x + s + .025, y, y + 1.5, ZF, ZF + .07, Q.caixilho); bloco(x - .8, x + .8, y - .07, y, ZF, ZF + .14, Q.concreto); }
 
-  [["喫茶ポプラ", "#ffe2a8"], ["山根税理士事務所", "#eef2ff"], ["麻雀 東風", "#ffd84a"]].forEach(([t, cor], a) => { const cv = tela(1024, 128, (g, w, h) => { g.fillStyle = cor; g.textAlign = "center"; g.textBaseline = "middle"; g.font = `800 92px ${FONTE}`; g.shadowColor = "#000"; g.shadowBlur = 10; g.fillText(t, w / 2, h / 2, w * .96); }); chapa(new THREE.MeshBasicMaterial({ map: textura(cv), transparent: true, depthWrite: false }), 3.4, .425, 0, H + 4.35 + a * 2.9, ZF + .09); });
+  // nome de cada andar em película colada no vidro, metade em cada folha da janela
+  [[["喫茶", "ポプラ"], "#8c1f14", 1], [["山根", "税理士"], "#16356e", -1], [["麻雀", "東風"], "#0c5a34", 1]].forEach(([partes, cor, x], a) => partes.forEach((t, i) => {
+    const cv = tela(256, 128, (g, w, h) => { g.fillStyle = cor; g.textAlign = "center"; g.textBaseline = "middle"; g.font = `800 ${t.length > 2 ? 78 : 96}px ${FONTE}`; g.fillText(t, w / 2, h / 2, w * .94); });
+    chapa(new THREE.MeshBasicMaterial({ map: textura(cv), transparent: true, depthWrite: false }), .66, .33, x + (i ? .375 : -.375), H + 3.9 + a * 2.9 + .98, ZF + .02); }));
 
   // céu de cidade: nunca fica preto, e atrás dos prédios aparecem as torres com luzes vermelhas
   const ceu = new THREE.Mesh(new THREE.CylinderGeometry(66, 66, 64, 48, 1, true), new THREE.MeshBasicMaterial({ side: THREE.BackSide, fog: false, map: textura(tela(4096, 1024, (g, w, h) => {
@@ -564,8 +553,24 @@ export function montarEscada({ cena, renderer, pmrem, M, vao }) {
   // ---------- por quadro ----------
   const caixaVao = new THREE.Box3(new THREE.Vector3(vao.x0, 0, -.05), new THREE.Vector3(vao.x1, vao.alto, .1)), vista = new THREE.Frustum(), _m = new THREE.Matrix4();
   let sombrasProntas = false, tempo = 0;
+  // De fora só se vê da loja o que cabe na porta: a câmera desenha apenas esse pedaço da tela, e o que está fora dele nem é calculado.
+  const _canto = new THREE.Vector3(), _tam = new THREE.Vector2(), _janela = new THREE.Vector4();
+  function desenharLoja(camera) {
+    if (camera.position.z < .6) { renderer.render(cena, camera); return; }
+    let x0 = 1, x1 = -1, y0 = 1, y1 = -1;
+    for (const x of [vao.x0, vao.x1]) for (const y of [0, vao.alto]) for (const z of [-.05, .1]) {
+      _canto.set(x, y, z).applyMatrix4(camera.matrixWorldInverse); if (_canto.z > -camera.near) { renderer.render(cena, camera); return; }
+      _canto.applyMatrix4(camera.projectionMatrix); x0 = Math.min(x0, _canto.x); x1 = Math.max(x1, _canto.x); y0 = Math.min(y0, _canto.y); y1 = Math.max(y1, _canto.y);
+    }
+    const { x: w, y: h } = renderer.getDrawingBufferSize(_tam), pr = renderer.getPixelRatio(); // em pixels inteiros, para casar com a rua
+    const a = Math.max(0, Math.floor((x0 + 1) / 2 * w) - 2), b = Math.min(w, Math.ceil((x1 + 1) / 2 * w) + 2), c = Math.max(0, Math.floor((1 - y1) / 2 * h) - 2), d = Math.min(h, Math.ceil((1 - y0) / 2 * h) + 2);
+    if (b <= a || d <= c) return;
+    renderer.getViewport(_janela); camera.setViewOffset(w, h, a, c, b - a, d - c); renderer.setViewport(a / pr, (h - d) / pr, (b - a) / pr, (d - c) / pr);
+    renderer.render(cena, camera);
+    camera.clearViewOffset(); renderer.setViewport(_janela);
+  }
   return {
-    cena: fora, fechoEstacao, chao, ALTURA: H,
+    cena: fora, fechoEstacao, chao, ALTURA: H, vao,
     livre: (x, z) => (z > ZL + RAIO || abertura > .8) && livre(x, z, vao),
     // abre a porta para quem chega perto e faz a lâmpada velha falhar
     andar(dt, pos) {
@@ -585,7 +590,7 @@ export function montarEscada({ cena, renderer, pmrem, M, vao }) {
         const s = renderer.shadowMap.needsUpdate; renderer.shadowMap.needsUpdate = shibuya.sombrasMudaram() || !sombrasProntas; sombrasProntas = true; // sombras da rua: só no começo e quando chega modelo
         renderer.render(fora, camera); renderer.shadowMap.needsUpdate = s; renderer.autoClear = false;
       }
-      if (lojaVisivel) renderer.render(cena, camera);
+      if (lojaVisivel) desenharLoja(camera);
       renderer.autoClear = true; renderer.info.autoReset = true; // o medidor (P) soma as duas cenas
     },
   };

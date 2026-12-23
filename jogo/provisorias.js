@@ -357,12 +357,14 @@ class Lote {
     for (const im of this.malhas) { im.frustumCulled = false; im.count = 0; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); cena.add(im); }
   }
   // olhar: direção da câmera; abre: cosseno do meio ângulo que ela vê (-1 = tudo em volta)
-  atualizar(olho, olhar, abre) {
+  // vao: a porta da loja { x0, x1, alto } em z = 0, quando se olha da rua; só entra o que aparece por ela
+  atualizar(olho, olhar, abre, vao) {
     const n = [0, 0, 0];
     for (const it of this.itens) {
       if (it.fora) continue;
       const x = it.p.x - olho.x, y = it.p.y - olho.y, z = it.p.z - olho.z, d = Math.sqrt(x * x + y * y + z * z);
       if (d > .5 && x * olhar.x + y * olhar.y + z * olhar.z < d * abre) continue;
+      if (vao) { const t = -it.p.z / (olho.z - it.p.z), px = it.p.x + x * -t, py = it.p.y - y * t; if (px < vao.x0 - .15 || px > vao.x1 + .15 || py > vao.alto + .15) continue; }
       const q = d < this.perto ? 2 : d < MEIO ? 1 : 0; por(this.malhas[q], n[q]++, it.e);
     }
     this.malhas.forEach((im, q) => {
@@ -379,13 +381,13 @@ export function criarLotes(cena) {
     esconder(k, i) { lotes[k].itens[i].fora = sujo = true; },
     // chamado a cada quadro; só trabalha quando você andou uns 8 cm, virou uns 8 graus ou uma peça mudou.
     // sombras: neste quadro as sombras vão ser refeitas, e quem está atrás de você também faz sombra.
-    atualizar(camera, sombras = false) {
+    atualizar(camera, sombras = false, vao = null) {
       olho.setFromMatrixPosition(camera.matrixWorld); camera.getWorldDirection(olhar);
       if (!sujo && sombras === tudo && olho.distanceToSquared(ultOlho) < .0064 && olhar.dot(ultOlhar) > .99) return;
       ultOlho.copy(olho); ultOlhar.copy(olhar); sujo = false; tudo = sombras;
       const v = Math.tan(camera.fov * Math.PI / 360), meio = Math.atan(v * Math.hypot(1, camera.aspect)) + .3; // canto da tela e uma folga
       const abre = sombras ? -1.01 : Math.cos(Math.min(meio, Math.PI));
-      for (const l of Object.values(lotes)) l.atualizar(olho, olhar, abre);
+      const porta = !sombras && olho.z > .3 ? vao : null; for (const l of Object.values(lotes)) l.atualizar(olho, olhar, abre, porta);
     },
   };
 }

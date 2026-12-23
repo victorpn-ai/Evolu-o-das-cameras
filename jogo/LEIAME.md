@@ -17,7 +17,9 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 - `carteira.js`: dinheiro, compras e o save no navegador.
 - `balcao.js`: vender e trocar (regras, preços e a tela do balcão) e os preços do conserto.
 - `assistencia.js`: avaliação paga e conserto com o Tanaka-san. `tecnica3d.js`: a oficina dele por dentro (a fachada fica em `escada.js`). `pechincha.js`: baixar o preço mostrando defeitos.
-- `shibuya.js`: o resto da rua: cruzamento com telões, torre redonda, viaduto e trem, gente, carros, árvores com luzinhas e o reflexo no asfalto. Bicicletas, moto, caminhãozinho, cones e armário elétrico são modelos prontos em `modelos/rua/` (origem em `CREDITOS.md`, preparo em `ferramentas/objetos-da-rua.mjs`, posições em `PRONTOS`).
+- `shibuya.js`: o resto da rua: cruzamento com telões, torre redonda, viaduto e trem, gente, carros, árvores com luzinhas e o reflexo no asfalto. Bicicletas, moto, cones e armário elétrico são modelos prontos em `modelos/rua/` (origem em `CREDITOS.md`, preparo em `ferramentas/objetos-da-rua.mjs`, posições em `PRONTOS`). Os carros seguem `CAMINHOS` (viram nas duas pontas e somem atrás dos prédios) e obedecem ao sinal do cruzamento, que alterna com a gente a pé (`CICLO`).
+- `carros3d.js`: os carros da rua (modelos de `modelos/rua/`) e o sorteio a cada volta; esportivo japonês aparece em uma de cada sete (`CHANCE_JDM`). Carro novo: uma linha em `ferramentas/objetos-da-rua.mjs`, uma em `CREDITOS.md` e uma em `COMUNS` ou `JDM`. O trajeto fica em `shibuya.js`.
+- `vending3d.js`: as máquinas de bebida da calçada, feitas em código. Marca, cor e arte de cada uma em `MAQUINAS`.
 - `fotos.js`: formato das fotos e dos rolos no save, e as imagens (IndexedDB).
 - `rolo-achado.js`: o rolo esquecido nas câmeras de filme do junk (30% de chance, mais 15 pontos a cada compra sem rolo). Cinco histórias de seis fotos, desenhadas em código na revelação. História nova: uma entrada em `HISTORIAS`.
 - `revelacao.js` e `revelacao.css`: revelar em casa (o relógio do tanque) ou no laboratório do bairro, a caixa de fotos e a tela do mural. Preços e tempos no topo.
@@ -200,7 +202,8 @@ você comprou, das mais raras para as comuns, começando na altura dos olhos. C�
 (versão "perto"); as outras, com uma miniatura da forma delas. Cada peça tem etiqueta com nome, raridade, nota e
 quantas você tem. Você anda pela casa como na loja (WASD, mouse, Shift, X); clique ou E numa peça mostra a ficha, na mesa abre a bancada
 e no notebook abre a venda online. A roda aproxima o olhar; H volta para a loja. As peças básicas dos modelos ficam em `formas3d.js`.
-Para ir para casa, a sacola precisa estar vazia (pague ou devolva).
+A casa é uma das estações do painel (`CASA` em `passeios/calendario.js`): entra-se na estação da rua e escolhe-se "Sua casa".
+A porta de casa abre o mesmo painel, com a loja no lugar da casa. `H` é o atalho, sem passar pelo painel. A sacola precisa estar vazia (pague ou devolva).
 Também dá para ir a pé: na rua, no alto da escada, E leva para casa; na porta de casa, clique ou E leva de volta à rua.
 Os cômodos, os móveis e as paredes que barram ficam em `apartamento.js` (medidas no topo, `solidos` no fim); a cidade vista
 da varanda, com a torre e o trem, fica em `vista3d.js`.
@@ -249,7 +252,10 @@ Quem mexer na loja não precisa mexer lá: `jogo.js` só usa `livre` (onde dá p
 
 ## Performance
 - Sombras paradas: calculadas na montagem e quando algo muda (pegar, devolver, modelo novo), não a cada quadro.
-- Modelos 3D em três níveis:
+- Da rua, a loja só desenha o que aparece pela porta (`desenharLoja` em `escada.js` e a opção `vao` em `provisorias.js`).
+- Modelos 3D em quatro níveis:
+  - `modelos/distante/`: para mais de 2,2 m ou vista da rua (~3–20 mil triângulos, textura 256).
+    Sai da versão "longe" com `weld`, `simplify` (3 mil triângulos, erro 0,05), webp e meshopt do gltf-transform.
   - `modelos/longe/`: versão mínima da prateleira vista de longe (~15–35 mil triângulos, textura 512, <0,5 MB).
     Sai da versão "perto" com `optimize --simplify-ratio 0.12 --simplify-error 0.002 --compress meshopt --texture-compress webp --texture-size 512`.
   - `modelos/perto/`: versão comprimida, entra quando você chega a menos de ~1 m (~100–300 mil triângulos, textura 1K).

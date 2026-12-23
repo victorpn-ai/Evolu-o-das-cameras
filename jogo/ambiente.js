@@ -1,4 +1,4 @@
-// O som de cada lugar: qual música toca, os fundos contínuos (cidade, água, relógio...), os sons soltos (sino, trem,
+// O som de cada lugar: qual música toca, os fundos contínuos (cidade, água...), os sons soltos (sino, trem,
 // pássaro...) e os passos de quem anda. Os arquivos saem de ferramentas/trilhas.py e ferramentas/ambientes.py.
 //
 // jogo.js só chama andar() a cada quadro; o lugar sai da posição do jogador. Os passeios avisam por evento:
@@ -15,11 +15,11 @@ const FORCA = { madeira: .28, tatame: .3, pedra: .3, cascalho: .3, grama: .3, ne
 
 // soltos: [nomes, volume, espera mínima e máxima em segundos]
 const LUGARES = {
-  loja: { musica: LOJA, fundos: { loja: 1, relogio: .35 }, soltos: [], piso: "madeira" },
+  loja: { musica: LOJA, fundos: { loja: 1 }, soltos: [], piso: "madeira" },
   escada: { musica: LOJA, fundos: { cidade: .35 }, soltos: [], piso: "pedra" }, // a música abafa conforme se sobe (andar)
   rua: { musica: "rua", fundos: { cidade: .65, multidao: .45 }, soltos: [[["carro-1", "carro-2"], .35, 7, 18], [["semaforo"], .22, 25, 50], [["trem"], .3, 45, 90]], piso: "pedra" },
-  oficina: { musica: "oficina", vol: .85, fundos: { loja: .5, relogio: .8 }, soltos: [[["ferramenta-1", "ferramenta-2", "ferramenta-3"], .25, 6, 18]], piso: "madeira" },
-  casa: { musica: "casa", fundos: { relogio: .5, cidade: .12 }, soltos: [], piso: "tatame", trem: .16 },
+  oficina: { musica: "oficina", vol: .85, fundos: { loja: .5 }, soltos: [[["ferramenta-1", "ferramenta-2", "ferramenta-3"], .25, 6, 18]], piso: "madeira" },
+  casa: { musica: "casa", fundos: { cidade: .12 }, soltos: [], piso: "tatame", trem: .16 },
   varanda: { musica: "casa", corte: 750, vol: .55, fundos: { cidade: .7 }, soltos: [[["furin"], .35, 9, 26], [["carro-2"], .12, 15, 40]], piso: "pedra", trem: .6 },
 };
 const PASSEIOS = {
