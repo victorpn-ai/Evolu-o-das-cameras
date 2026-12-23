@@ -9,6 +9,7 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 - `index.html`: tela de entrada e estilos dos painéis.
 - `jogo.js`: a loja (armários de vidro, ilha no meio, caixotes de junk, balcão, bandeirinhas, papéis, luzes) e o andar em primeira pessoa. Se o navegador não deixar travar o mouse, olha-se arrastando.
 - `estoque.js`: o sorteio do estoque. Lê as câmeras (`dados/cameras.json`) e as lentes do site (`dados/lentes/*.json`), separa por seção e entrega uma peça para cada lugar da loja, com mais chance para as antigas.
+- `provisorias.js`: o desenho em código das câmeras (15 formatos) e lentes (5) que ainda não têm modelo 3D. Cada formato tem três níveis de detalhe (longe, meio, perto e na mão), e só entra no desenho o que está à sua frente. Depois de mudar um deles, rode `ferramentas/conferir-provisorias.js`, que confere as medidas e salva uma folha com todos.
 - `achados.js`: nota da etiqueta, defeitos escondidos, valor de verdade e compatibilidade de montagem entre lente e câmera.
 - `inspecao.js`: os testes que o jogador escolhe, as pistas e o relógio da loja (duração da tarde e minutos de cada teste).
 - `carteira.js`: dinheiro, compras e o save no navegador.
