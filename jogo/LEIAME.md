@@ -13,6 +13,7 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 - `achados.js`: nota da etiqueta, defeitos escondidos, valor de verdade e compatibilidade de montagem entre lente e câmera.
 - `inspecao.js`: os testes que o jogador escolhe, as pistas e o relógio da loja (duração da tarde e minutos de cada teste).
 - `carregamento.js` e `carregamento.css`: a tela de carregamento (tira de filme) da abertura, das trocas entre loja, rua e casa e da noite de sono. As fotos de `carga/` saem do jogo com `node ferramentas/fotos-da-carga.js`. Ambiente novo: troque por `viajar(...)`, em `jogo.js`, que só mostra o lugar depois de `aquecer()` preparar tudo.
+- `tutorial.js` e `tutorial.css`: o dia 1 guiado (da primeira conversa até dormir). O passo é deduzido do save, da mão e da sacola, então aceita outra ordem, outra peça e recarregar. Regra nova na compra ou na avaliação: confira `passoAtual()`. Para ver de novo: "Fazer o tutorial" ou "Começar do zero" na entrada.
 - `carteira.js`: dinheiro, compras e o save no navegador.
 - `balcao.js`: vender e trocar (regras, preços e a tela do balcão) e os preços do conserto.
 - `assistencia.js`: avaliação paga e conserto com o Tanaka-san. `tecnica3d.js`: a oficina dele por dentro (a fachada fica em `escada.js`). `pechincha.js`: baixar o preço mostrando defeitos.

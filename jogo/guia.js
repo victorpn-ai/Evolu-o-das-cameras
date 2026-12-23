@@ -37,12 +37,12 @@ export const PAGINAS = [
     <ol class="gu-passos">
       <li><b>Garimpe</b>Escolha uma peça nas vitrines ou nos caixotes amarelos.</li>
       <li><b>Teste</b>Cada teste gasta minutos da tarde e mostra uma pista.</li>
-      <li><b>Peça a avaliação</b>Na dúvida, o Tanaka-san cobra para dizer os defeitos e quanto a peça vale.</li>
       <li><b>Pechinche e compre</b>Mostre os defeitos ao Mori-san, no balcão do fundo, e pague.</li>
+      <li><b>Descubra a verdade</b>Na rua, o Tanaka-san cobra para abrir a peça e dizer os defeitos e o valor.</li>
       <li><b>Guarde, conserte ou venda</b>Fique com as preferidas e use as outras para fazer dinheiro.</li>
       <li><b>Durma</b>Em casa, clique na cama. No dia seguinte o estoque é outro e a tarde recomeça.</li>
     </ol></div>
-    <p class="gu-nota">Você começa com ${iene(DINHEIRO_INICIAL)}. Dinheiro e coleção ficam salvos neste navegador.</p>` },
+    <p class="gu-nota">Você começa com ${iene(DINHEIRO_INICIAL)}. Dinheiro e coleção ficam salvos neste navegador. Na tela de entrada dá para fazer o tutorial da primeira compra quando quiser.</p>` },
 
   { id: "andar", nome: "Andar e pegar peças", corpo: () => `
     <p class="gu-intro">Aponte o centro da tela para uma peça. Quando o ponto virar um círculo amarelo, clique para pegar.</p>

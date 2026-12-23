@@ -66,14 +66,14 @@ export function criarTutorial(x) {
     const t = s.tutorial, casa = x.casa();
     if (t.comprou == null && s.compras.length > t.n0) { t.comprou = s.visitas; x.salvar(); }
     if (t.comprou != null) {
-      if (s.visitas > t.comprou) return { id: "fim", titulo: `Dia ${s.dia}: agora é com você`, txt: `Hoje a loja tem outro estoque e o ${VENDEDOR} já compra de volta a sua câmera. Em casa, ${k("V")} vende online. O guia fica na tecla ${k("G")}. ${k("Enter")} guarda este bilhete.` };
+      if (s.visitas > t.comprou) return { id: "fim", titulo: `Dia ${s.dia}: agora é com você`, txt: `Hoje a loja tem outro estoque e o ${VENDEDOR} já compra peças suas que o ${TECNICO} avaliou. Em casa, ${k("V")} vende online. O guia fica na tecla ${k("G")}. ${k("Enter")} guarda este bilhete.` };
       const c = s.compras.at(-1), dentro = x.naTecnica();
-      if (!casa && c && !c.inspecionado) return { id: "avaliar", titulo: `Descubra a verdade com o ${TECNICO}`,
+      if (!casa && c && !c.inspecionado) return { id: "avaliar", titulo: `Peça a análise do ${TECNICO}`,
         txt: x.janela() && dentro ? `Clique em <b>Avaliar</b>. Ele diz todos os defeitos e quanto ela vale de verdade.` : dentro ? `Chegue perto do balcão e clique nele, ou aperte ${k("V")}.` : `A câmera é sua, e só agora ele abre para ver. A oficina fica na rua: saia da loja, suba a escada e entre na porta ao lado com ${k("E")}.`,
         onde: x.tecnico.rosto, rotulo: TECNICO, botao: '#balcao [data-acao="avaliar"]' };
       if (!casa) return { id: "casa", titulo: "Leve a câmera para casa", txt: dentro ? `${x.janela() ? `Leia o laudo e feche com ${k("V")}. ` : ""}Saia pela porta com ${k("E")}. Na rua, aperte ${k("H")} para ir para casa.` : `Aperte ${k("H")}. Se estiver na rua, no alto da escada, ${k("E")} também leva.` };
       const da = c && conhecidos(c).some(d => !impedeTrabalho(s, c, d));
-      return { id: "dormir", titulo: "Durma para fechar o dia", txt: `Ela já está na estante.${da ? ` Se quiser, conserte-a antes na bancada (${k("B")}).` : ""} Clique na cama: amanhã a loja tem estoque novo.`, onde: casa.lugarDaCama, rotulo: "Cama" };
+      return { id: "dormir", titulo: "Durma para fechar o dia", txt: `${c?.conserto ? "Ela ficou com o Tanaka-san e volta consertada amanhã." : "Ela já está na estante."}${da ? ` Se quiser, conserte-a antes na bancada (${k("B")}).` : ""} Clique na cama: amanhã a loja tem estoque novo.`, onde: casa.lugarDaCama, rotulo: "Cama" };
     }
     if (casa) return { id: t.falou ? "pegar" : "falar", titulo: "Volte para a loja", txt: `Você ainda não comprou nada. Aperte ${k("H")} para voltar.` };
     if (x.naTecnica()) return { id: t.falou ? "pegar" : "falar", titulo: "Volte para a loja", txt: `O ${TECNICO} só abre câmera que já é sua. Saia pela porta com ${k("E")} e desça a escada.`, onde: x.vendedor.rosto, rotulo: "Saída" };
@@ -89,7 +89,7 @@ export function criarTutorial(x) {
     const mao = x.naMao();
     if (mao?.estado) {
       const teste = testeCerto(mao);
-      if (!testesFeitos(s, mao).includes(teste.id) && daTempo(s, teste)) return { id: "testar", titulo: "Faça a primeira análise",
+      if (!testesFeitos(s, mao).includes(teste.id) && daTempo(s, teste)) return { id: "testar", titulo: "Faça o primeiro teste",
         txt: `Aperte ${k(testesDe(mao).indexOf(teste) + 1)} para <b>${teste.nome.toLowerCase()}</b>. O teste gasta ${s.livre ? "tempo" : `${teste.min} minutos`} da tarde e mostra uma pista na ficha.`, botao: `#ficha [data-teste="${teste.id}"]` };
       return { id: "sacola", titulo: "Ponha na sacola", txt: `A pista está na ficha: o jogo não diz se é defeito. Compare também o preço com “Usada hoje”. Aperte ${k("C")} para levar a câmera ao balcão.` };
     }
@@ -127,7 +127,7 @@ export function criarTutorial(x) {
     const i = passo ? PASSOS.indexOf(passo.id) : -1, novo = passo && !marcado.startsWith(passo.id); marcado = chave;
     bilhete.classList.toggle("ver", !!passo); if (!passo) return;
     bilhete.querySelector(".tu-dia").textContent = i < 0 ? "Tutorial completo" : `Primeira compra · passo ${i + 1} de ${PASSOS.length}`;
-    bilhete.querySelector("h2").textContent = passo.titulo; bilhete.querySelector("p").innerHTML = passo.txt;
+    bilhete.querySelector("h2").textContent = passo.titulo.replace(/-san/g, "\u2011san"); /* não quebra no hífen */ bilhete.querySelector("p").innerHTML = passo.txt;
     bilhete.querySelectorAll(".tu-barra i").forEach((e, j) => e.className = i < 0 || j < i ? "feito" : j === i ? "agora" : "");
     if (novo) bilhete.animate?.([{ transform: "translateY(-8px)", opacity: .3 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "ease-out" });
   }
