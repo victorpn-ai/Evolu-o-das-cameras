@@ -1,8 +1,8 @@
 // O que se vê da varanda do apartamento: Asakusa à noite, em 3D, então a vista muda conforme você anda.
 //
 // O apartamento fica no 6º andar, a oeste do Senso-ji: a rua está em y = SOLO e a cidade se estende para -x (leste); +z é o norte.
-// Embaixo corre uma rua calçada de pedra com casas de madeira, e dela sai uma viela torta (VIELA). Depois vêm os telhados comuns do
-// bairro e, a uns 170 m, o que dá para ver do templo: o pagode, a ponta do portão Hozomon atrás dele e, para quem se debruça para a
+// Embaixo, paralela à varanda, corre uma rua de comércio calçada de pedra, com lojinhas de ponta a ponta (RUA). Depois vêm os
+// telhados comuns do bairro e, a uns 170 m, o que dá para ver do templo: o pagode, a ponta do portão Hozomon atrás dele e, para quem se debruça para a
 // esquerda, o telhado do salão entre as árvores. A Skytree fica ao fundo. Posições e tamanhos seguem o mapa de verdade.
 // Quase tudo é malha única por material, sem luz calculada (as luzes já estão nas cores e nas texturas). Só se mexem as pessoas
 // e as luzes vermelhas dos prédios (andar).
@@ -12,9 +12,7 @@ import { gerador } from "./estoque.js";
 import { pintar } from "./formas3d.js";
 import { gente, matriz, telhado, JP, MINCHO } from "./passeios/base.js";
 
-const SOLO = -17, RUA = { x0: -15.9, x1: -6.9 };
-const VIELA = { x: -15.6, z: -3.5, giro: -.35, meia: 2.7, comp: 46 }; // onde começa, para onde aponta, meia largura e comprimento
-const NA_VIELA = matriz(VIELA.x, SOLO, VIELA.z, 0, VIELA.giro);       // nesse referencial a viela segue por -x
+const SOLO = -17, RUA = { x0: -18.9, x1: -6.9, lojas: -19.4, fim: 150 }; // a rua segue z; as lojas ficam com a frente em x = lojas, de -fim a fim
 const PAGODE = { x: -165, z: 27 };
 
 export function montarVista(cena) {
@@ -110,27 +108,52 @@ export function montarVista(cena) {
   const acesas = [[], []]; // pontos de luz: lanternas de papel e lampiões de chão
   const LANTERNA = new THREE.SphereGeometry(1, 10, 8), lanterna = (x, y, z, r, cor) => { tingir(LANTERNA.clone().scale(r, r * 1.3, r).translate(x, y, z), cor, (a, b) => 1.9 - Math.abs(b) * .9); for (const s of [-1, 1]) bloco(CHEIO, x - r * .5, x + r * .5, y + s * r * 1.3 - .03, y + s * r * 1.3 + .03, z - r * .5, z + r * .5, 0x120c0a); acesas[0].push([x, y, z]); };
   // Casa de w metros com a frente virada para +z do referencial `base`, no chão.
-  function machiya(base, w, f = 1, ponta = 0) { // ponta: o lado (-1 ou 1) que dá para a rua e também tem janelas
+  function machiya(base, w, f = 1) {
     const em = (x, y, z, rx = 0) => base.clone().multiply(matriz(x, y, z, rx)), t = rnd(0, 4) | 0, a = 4 + (rnd(0, 4) | 0), h1 = 2.9, h2 = rnd(2.25, 2.6), y2 = h1 + h2, D = 8, som = (nx, ny) => ny > .5 ? .5 : .75;
     caixa(CHEIO, w - .1, h1, D, em(0, h1 / 2, -D / 2), 0x33231c, som); caixa(CHEIO, w - .1, h2, D - .7, em(0, h1 + h2 / 2, -D / 2 - .35), t % 2 ? 0x57493f : 0x33231c, som);
     painel(t, w - .1, h1, em(0, h1 / 2, .02), 1.1 * f); painel(a, w - .1, h2, em(0, h1 + h2 / 2, -.68), .95 * f);
     agua(w + .1, -.7, h1 + .5, 1.05, h1 - .02, base, 1.05); caixa(CHEIO, w + .1, .07, .07, em(0, h1 - .04, 1.04), 0xc98a4a, () => .55); caixa(CHEIO, w, .1, 1.6, em(0, h1 - .1, .2, .28), 0xa86a38, () => .5); // beiral do térreo, com a luz da rua por baixo
     const meio = -D / 2 - .35, topo = y2 + 2.05; agua(w + .3, meio, topo, .25, y2 - .12, base, .95); agua(w + .3, meio, topo, -D - .8, y2 - .12, base, .6); caixa(CHEIO, w + .34, .26, .34, em(0, topo + .06, meio), 0x3c404c, som); caixa(CHEIO, w + .3, .08, .08, em(0, y2 - .14, .24), 0x8a6040, () => .5);
     for (const s of [-1, 1]) { const e = new THREE.BufferGeometry(), x = s * (w / 2 - .06), v = [[x, y2 - .1, -.7], [x, y2 - .1, -D], [x, topo - .1, meio]]; if (s > 0) v.reverse(); e.setAttribute("position", new THREE.Float32BufferAttribute(v.flat(), 3)); e.computeVertexNormals(); e.applyMatrix4(base); tingir(e, 0x57493f, () => .7); }
-    if (ponta) { const lado = (z, y, dx, rx = 0) => base.clone().multiply(matriz(ponta * (w / 2 + dx), y, z, 0, ponta * Math.PI / 2)).multiply(matriz(0, 0, 0, rx)); painel(2, 7.2, h1, lado(-3.9, h1 / 2, -.02)); painel(5, 6.2, h2, lado(-4.35, h1 + h2 / 2, -.02), .95);
-      agua(7.6, -.1, h1 + .42, 1, h1 - .02, lado(-3.9, 0, 0), 1.05); caixa(CHEIO, 7.6, .07, .07, lado(-3.9, h1 - .04, 1), 0xc98a4a, () => .55); for (const q of [-1.2, -6.6]) { const c = new THREE.Vector3().setFromMatrixPosition(lado(q, 2.1, .7)); lanterna(c.x, c.y, c.z, .21, 0xff5a34); } }
     const p = new THREE.Vector3(w * (t === 1 ? -.4 : .06), 2.15, .75).applyMatrix4(base); lanterna(p.x, p.y, p.z, .21, t % 2 ? 0xff5a34 : 0xffc37a);
     if (acaso() < .7) { const q = em(w * .42, .42, .55), c = new THREE.Vector3().setFromMatrixPosition(q); caixa(CHEIO, .3, .7, .3, q, 0xffd9a0, (nx, ny) => ny > .5 ? .2 : 1.35); caixa(CHEIO, .38, .07, .38, em(w * .42, .8, .55), 0x1a0f0a); acesas[1].push([c.x, c.y, c.z]); } // andon na porta
     else { const v = em(w * .4, .5, .5); tingir(new THREE.IcosahedronGeometry(.42, 1).scale(1, 1.3, 1).applyMatrix4(v), 0x4a6a40, (nx, ny) => .55 + ny * .3); caixa(CHEIO, .5, .36, .4, em(w * .4, .18, .5), 0x3a3d4a, som); }
   }
-  // a viela: casas dos dois lados e uma no fundo, fechando a vista
-  for (const s of [-1, 1]) { const ini = s > 0 ? -.4 : -4.6; for (let x = ini; x > -VIELA.comp;) { const w = rnd(5.8, 7.6); machiya(NA_VIELA.clone().multiply(matriz(x - w / 2, 0, s * (VIELA.meia + .9), 0, s > 0 ? Math.PI : 0)), w, 1, x === ini ? -s : 0); x -= w; } }
-  machiya(NA_VIELA.clone().multiply(matriz(-VIELA.comp - 6.5, 0, 0, 0, Math.PI / 2)), 7.4, 1.1);
-  // a rua de cima
-  for (const s of [-1, 1]) for (let d = s > 0 ? 8.6 : 17.2; d < 66;) { const w = rnd(6, 7.6); machiya(matriz(-16.4, SOLO, s * (d + w / 2), 0, Math.PI / 2), w, .92); d += w; }
+
+  // ---------- a rua de comércio ----------
+  // Placas numa textura só: em cima as deitadas (4 × 4), embaixo as em pé (16 colunas). São palavras comuns, sem marca.
+  const RAMOS = ["そば", "天ぷら", "甘味処", "お茶", "せんべい", "呉服", "寿司", "うなぎ", "人形焼", "酒", "和紙", "扇子", "写真", "だるま", "団子", "金物"], CORES = [["#f6ecd4", "#2a1a14"], ["#8f2a22", "#fff4dc"], ["#22345f", "#fff4dc"], ["#33503f", "#fff4dc"], ["#e9a53c", "#2a1a14"], ["#3a2417", "#ffd98a"]];
+  const PLACAS = tipo(pintar(1024, 1024, (g) => RAMOS.forEach((n, i) => {
+    const [fundo, tinta] = CORES[(i * 5 + (i >> 2)) % 6], x = (i % 4) * 256, y = (i >> 2) * 96; g.textAlign = "center"; g.textBaseline = "middle"; ret(g, x, y, 256, 96, "#1a0f0a"); ret(g, x + 5, y + 5, 246, 86, fundo); g.fillStyle = tinta; g.font = `700 ${Math.min(68, 220 / n.length)}px ${MINCHO}`; g.fillText(n, x + 128, y + 51);
+    ret(g, i * 64, 384, 64, 256, "#1a0f0a"); ret(g, i * 64 + 4, 388, 56, 248, fundo); g.fillStyle = tinta; g.font = `700 ${Math.min(50, 232 / n.length)}px ${JP}`; [...n].forEach((c, k) => g.fillText(c, i * 64 + 32, 386 + 252 * (k + .5) / n.length));
+  }), [1, 1]));
+  function letreiro(i, emPe, w, h, m, forca = 1) { const g = new THREE.PlaneGeometry(w, h), uv = g.attributes.uv; for (let k = 0; k < 4; k++) { const a = uv.getX(k), b = 1 - uv.getY(k); uv.setXY(k, emPe ? (i + a) / 16 : ((i % 4) + a) / 4, 1 - (emPe ? .375 + b * .25 : ((i >> 2) + b) * .09375)); } tingir(g.applyMatrix4(m), 0xffffff, () => forca, PLACAS); }
+  // toldo listrado: tiras alternadas, da parede até d metros para fora
+  function toldo(em, w, y, d, cor) { const n = Math.round(w / .5); for (let i = 0; i < n; i++) { const x = (i + .5) / n * w - w / 2, c = i % 2 ? 0xf0e2c6 : cor; tingir(new THREE.PlaneGeometry(w / n, Math.hypot(d, .5)).applyMatrix4(em(x, y - .25, d / 2, -Math.atan2(d, .5))), c, () => .62); tingir(new THREE.PlaneGeometry(w / n, .22).applyMatrix4(em(x, y - .61, d)), c, () => .8); } }
+  // o que cada loja põe para fora: placa sobre o beiral, placa em pé, bandeiras, bancada com mercadoria e lanternas
+  const LUMINARIA = new THREE.SphereGeometry(1, 7, 5), clareira = [];
+  function vitrine(em, w, i, { alto = 3.55, saia = .8 } = {}) {
+    letreiro(i, false, Math.min(w * .62, 3.6), .95, em(-w * .08, alto, saia, -.22), .9); const s = acaso() < .5 ? 1 : -1; for (const f of [-1, 1]) letreiro(i, true, .56, 2.3, em(s * (w / 2 - .25) + f * .05, alto + 1.1, .75).multiply(matriz(0, 0, 0, 0, f * Math.PI / 2)), .95); caixa(CHEIO, .08, 2.36, .62, em(s * (w / 2 - .25), alto + 1.1, .75), 0x1a0f0a);
+    const cor = sorteia([0xffb45e, 0xff6a3c]); for (let x = -w / 2 + .5; x < w / 2 - .2; x += 1.15) { _p.set(x, 2.5, 1.12).applyMatrix4(em(0, 0, 0)); tingir(LUMINARIA.clone().scale(.17, .23, .17).translate(_p.x, _p.y, _p.z), cor, (a, b) => 1.7 - Math.abs(b) * .7); }
+    if (acaso() < .55) for (const x of [-w * .4, -w * .4 + .75]) { const c = sorteia([0xb3261e, 0x24508a, 0xe9a53c, 0x2f6a4a]); caixa(CHEIO, .04, 2.5, .04, em(x - .24, 1.25, 1.75), 0x2a2020); tingir(new THREE.PlaneGeometry(.46, 1.7).applyMatrix4(em(x, 1.6, 1.75)), c, () => .85, DUPLO); }
+    if (acaso() < .7) { const b = rnd(1.6, 2.6), x = w * .14; caixa(CHEIO, b, .7, .8, em(x, .35, 1.2), 0x5a3a24, (nx, ny) => ny > .5 ? 1 : .6); for (let k = 0; k < b / .4 - 1; k++) for (const z of [1, 1.38]) caixa(CHEIO, .3, .16, .28, em(x - b / 2 + .3 + k * .4, .78, z), sorteia([0xd8a04a, 0xc4472e, 0xefe0c0, 0x5d8a5a, 0x7a4a86, 0xe0b8a0]), (nx, ny) => ny > .5 ? .95 : .6); }
+    _p.set(0, 0, 1.4).applyMatrix4(em(0, 0, 0)); clareira.push(_p.z);
+  }
+  const _p = new THREE.Vector3(), DUPLO = tipo(null); DUPLO.m.side = THREE.DoubleSide;
+  // Predinho de comércio, de laje: loja no térreo com toldo, e escritório ou moradia em cima.
+  function predinho(z, w, andares) {
+    const X = RUA.lojas, d = rnd(7.6, 8.4), h1 = 3.2, h = h1 + ANDAR * andares, cor = sorteia(TONS), base = matriz(X, SOLO, z, 0, Math.PI / 2), em = (x, y, z, rx = 0) => base.clone().multiply(matriz(x, y, z, rx));
+    bloco(CHEIO, X - d, X, SOLO, SOLO + h1, z - w / 2 + .05, z + w / 2 - .05, 0x3a2e26); bloco(sorteia([JANELAS, JANELAS, VARANDAS]), X - d, X, SOLO + h1, SOLO + h, z - w / 2 + .05, z + w / 2 - .05, cor, .85, .5); laje(X - d, X, z - w / 2 + .05, z + w / 2 - .05, SOLO + h, cor, .9);
+    painel(sorteia([1, 3, 3]), w - .2, h1 - .3, em(0, (h1 - .3) / 2, .03), 1.35); toldo(em, w - .4, 3, 1.15, sorteia([0x8f3a30, 0x3a5578, 0x47705a, 0xa8743c])); return em;
+  }
+  // as lojas, coladas uma na outra, de ponta a ponta da rua
+  for (let z = -RUA.fim, i = 0, j = 0; z < RUA.fim; i++) {
+    const w = rnd(5.4, 7.4), c = z + w / 2; j = (j + 1 + (acaso() * 5 | 0)) % 16;
+    if (i % 3 === 1) vitrine(predinho(c, w, acaso() < .55 ? 1 : 2), w, j, { alto: 3.75, saia: .25 }); else { const base = matriz(RUA.lojas, SOLO, c, 0, Math.PI / 2); machiya(base, w, 1.05); vitrine((x, y, z, rx = 0) => base.clone().multiply(matriz(x, y, z, rx)), w, j); }
+    z += w;
+  }
 
   // ---------- o bairro: sobrados e predinhos até o templo ----------
-  const _v = new THREE.Vector3(), DE_VOLTA = NA_VIELA.clone().invert(), naViela = (x, z, folga) => { _v.set(x, SOLO, z).applyMatrix4(DE_VOLTA); return _v.x < 6 && _v.x > -VIELA.comp - 15 - folga && Math.abs(_v.z) < 11 + folga; };
   const rumo = (x, z) => Math.atan2(z - OLHO[2], OLHO[0] - x) * 180 / Math.PI; // em graus; à esquerda de quem olha é positivo
   function sobrado(x, z, w, d, h) {
     bloco(JANELAS, x - d / 2, x + d / 2, SOLO, SOLO + h, z - w / 2, z + w / 2, sorteia(TONS), .68, .5);
@@ -139,12 +162,12 @@ export function montarVista(cena) {
     caixa(CHEIO, a + .74, .2, .3, m.clone().multiply(matriz(0, y + .03, 0)), 0x33353d, () => .8);
   }
   const postes = []; // luzes das ruazinhas, entre uma quadra e outra
-  for (let x = -31, i = 0; x > -112; x -= i++ % 2 ? 12.5 : 9.2) for (let z = -165; z < 165; z += rnd(8.4, 10.2)) {
-    const a = rumo(x, z), aberto = a > 1 && a < 30; if (Math.abs(a) > 72 || naViela(x, z, 4) || (x < -96 && a > 0)) continue;
+  for (let x = -33.5, i = 0; x > -112; x -= i++ % 2 ? 12.5 : 9.2) for (let z = -165; z < 165; z += rnd(8.4, 10.2)) {
+    const a = rumo(x, z), aberto = a > 1 && a < 30; if (Math.abs(a) > 72 || (x < -96 && a > 0)) continue;
     const X = x + rnd(-.6, .6); if (acaso() < .5) sobrado(X, z, rnd(6.6, 8), rnd(6.8, 8), rnd(5.4, 7)); else { const h = aberto || acaso() < .7 ? ANDAR * (acaso() < .5 ? 2 : 3) : ANDAR * (4 + (acaso() * 3 | 0)), w = rnd(6.6, 8.4), d = rnd(6.6, 8), cor = sorteia(TONS); bloco(sorteia([JANELAS, JANELAS, VARANDAS, CORREDOR]), X - d / 2, X + d / 2, SOLO, SOLO + h, z - w / 2, z + w / 2, cor, .72, .5); laje(X - d / 2, X + d / 2, z - w / 2, z + w / 2, SOLO + h, cor, .9); }
     if (i % 2 && acaso() < .55) postes.push([x - 5.6, SOLO + 5.2, z + 4]);
   }
-  for (const s of [-1, 1]) for (let d = 71; d < 215; d += rnd(9, 11)) sobrado(-21 + rnd(-1, 1), s * d, 8, 8, rnd(5.4, 8));
+  for (const s of [-1, 1]) for (let d = RUA.fim + 6; d < 215; d += rnd(9, 11)) sobrado(-24 + rnd(-1, 1), s * d, 8, 8, rnd(5.4, 8));
 
   // ---------- a cidade ao fundo ----------
   // Prédios em arco, mais altos quanto mais longe; do lado do templo eles só começam depois dele.
@@ -173,20 +196,18 @@ export function montarVista(cena) {
     g.globalCompositeOperation = "lighter"; for (const [x, y, r] of luzes) { const d = g.createRadialGradient(x * w, y * h, 2, x * w, y * h, r * w / comp); d.addColorStop(0, "rgba(255,160,70,.5)"); d.addColorStop(1, "rgba(255,150,60,0)"); g.fillStyle = d; g.fillRect(0, 0, w, h); }
   });
   const chaoDe = (tex, w, h, m) => { const o = poe(new THREE.Mesh(new THREE.PlaneGeometry(w, h).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: tex }))); o.applyMatrix4(m); return o; };
-  const larg = (VIELA.meia + .95) * 2, comp = VIELA.comp + 6.4, luzes = acesas.flat().map(([x, y, z]) => new THREE.Vector3(x, y, z).applyMatrix4(DE_VOLTA)).filter(p => Math.abs(p.z) < larg / 2 + .4 && p.x < 0 && p.x > -comp);
-  chaoDe(pedras(comp, larg, true, luzes.map(p => [(p.x + comp) / comp, p.z / larg + .5, 3])), comp, larg, NA_VIELA.clone().multiply(matriz(-comp / 2 + .6, .02, 0)));
-  chaoDe(pedras(136, 9, false, [...Array(20)].map((_, i) => [i / 19.5 + .01, i % 2 ? .95 : .06, 5])), 136, RUA.x1 - RUA.x0, matriz((RUA.x0 + RUA.x1) / 2, SOLO, 0, 0, Math.PI / 2));
-  chaoDe(pedras(26, 6, false, [[.3, .8, 5], [.72, .75, 5]]), 26, 6, matriz(RUA.x0 - 2.6, SOLO - .01, -4.5, 0, Math.PI / 2)); // o recuo na boca da viela
-  bloco(CHEIO, RUA.x1, -5, SOLO, SOLO + .12, -72, 72, 0x4a474e, 1.2); // calçada do prédio
-  for (const s of [-1, 1]) bloco(CHEIO, RUA.x0, RUA.x1, SOLO - .05, SOLO, s > 0 ? 68 : -228, s > 0 ? 228 : -68, 0x35333f, 1.6);
-  for (let z = -72; z < 78; z += 7.5) { const x = -7.3; bloco(CHEIO, x - .06, x + .06, SOLO, SOLO + 3.1, z - .06, z + .06, 0x2a2430); bloco(CHEIO, x - .2, x + .2, SOLO + 3.1, SOLO + 3.65, z - .2, z + .2, 0xffd9a0, 1.5); bloco(CHEIO, x - .28, x + .28, SOLO + 3.65, SOLO + 3.74, z - .28, z + .28, 0x1a1418); acesas[1].push([x, SOLO + 3.4, z]); } // lampiões, sem fios nem postes
+  // O mesmo trecho de 136 m se repete três vezes; por isso os lampiões ficam a cada 8 m.
+  const TRECHO = 136, calcada = pedras(TRECHO, 12, true, [...[...Array(17)].map((_, i) => [(i + .5) / 17, .95, 4]), ...clareira.filter(z => Math.abs(z) < TRECHO / 2).map(z => [.5 - z / TRECHO, .07, 4.6])]);
+  for (const k of [-1, 0, 1]) chaoDe(calcada, TRECHO, RUA.x1 - RUA.x0, matriz((RUA.x0 + RUA.x1) / 2, SOLO, k * TRECHO, 0, Math.PI / 2));
+  bloco(CHEIO, RUA.lojas - .1, RUA.x0, SOLO - .05, SOLO, -204, 204, 0x4a3a34, 1.2); bloco(CHEIO, RUA.x1, -3.2, SOLO, SOLO + .12, -204, 204, 0x4a474e, 1.2); bloco(JANELAS, -3.3, 5, SOLO, -.7, -16, 16, 0xf3e4cf, .8, .4); // soleira das lojas, calçada e os andares de baixo do nosso prédio
+  for (let z = -200; z < 204; z += 8) { const x = -7.3; bloco(CHEIO, x - .06, x + .06, SOLO, SOLO + 3.1, z - .06, z + .06, 0x2a2430); bloco(CHEIO, x - .2, x + .2, SOLO + 3.1, SOLO + 3.65, z - .2, z + .2, 0xffd9a0, 1.5); bloco(CHEIO, x - .28, x + .28, SOLO + 3.65, SOLO + 3.74, z - .28, z + .28, 0x1a1418); acesas[1].push([x, SOLO + 3.4, z]); } // lampiões, sem fios nem postes
 
   // ---------- salgueiros ----------
   const salgueiro = pintar(512, 512, (g, w, h) => {
     g.clearRect(0, 0, w, h); g.lineCap = "round"; g.strokeStyle = "#2a1c14"; for (const [l, x, y] of [[20, 262, 200], [9, 190, 130], [9, 330, 120]]) { g.lineWidth = l; g.beginPath(); g.moveTo(256, 512); g.quadraticCurveTo(246, 330, x, y); g.stroke(); }
     for (let i = 0; i < 210; i++) { const a = rnd(-1, 1), x0 = 256 + a * 150, y0 = 60 + a * a * 90 + rnd(-24, 40), c = rnd(120, 300) * (1 - a * a * .25), x1 = x0 + a * rnd(20, 70); g.strokeStyle = `hsl(${rnd(78, 104)},${rnd(26, 42)}%,${rnd(16, 40)}%)`; g.lineWidth = rnd(1.6, 3.6); g.beginPath(); g.moveTo(256 + a * 60, y0 + 20); g.quadraticCurveTo(x1, y0 - 24, x1, Math.min(490, y0 + c)); g.stroke(); }
   });
-  { const l = []; for (const [x, z, t] of [[-16.9, 7.4, 6.2], [-14.6, -15.6, 5.8], [-8.2, -10.5, 6], [-8.2, 13.5, 6.4], [-14.6, 24, 6], [-14.6, -29, 6.2], [-38, -9.6, 4.8], [-56.4, -16.2, 5.4]]) for (const a of [.4, .4 + Math.PI / 2]) l.push(new THREE.PlaneGeometry(t, t).applyMatrix4(matriz(x, SOLO + t / 2, z, 0, a))); poe(new THREE.Mesh(mergeGeometries(l), new THREE.MeshBasicMaterial({ map: salgueiro, alphaTest: .4, side: THREE.DoubleSide, color: new THREE.Color(.62, .6, .55) }))); }
+  { const l = []; for (const [x, z, t] of [-118, -86, -58, -34, -13.5, 12.5, 30, 54, 82, 114].map((z, i) => [-8.1, z, 5.6 + i % 3 * .4])) for (const a of [.4, .4 + Math.PI / 2]) l.push(new THREE.PlaneGeometry(t, t).applyMatrix4(matriz(x, SOLO + t / 2, z, 0, a))); poe(new THREE.Mesh(mergeGeometries(l), new THREE.MeshBasicMaterial({ map: salgueiro, alphaTest: .4, side: THREE.DoubleSide, color: new THREE.Color(.62, .6, .55) }))); }
 
   // ---------- o que se vê do Senso-ji ----------
   const VERM = 0xc8391c, peca = (w, h, d, x, y, z, cor, luz) => caixa(CHEIO, w, h, d, matriz(x, SOLO + y + h / 2, z), cor, luz); // w em x, d em z
@@ -238,11 +259,11 @@ export function montarVista(cena) {
   brilhos(acesas[0], 0xff9a4a, 2.6, .6); brilhos(acesas[1], 0xffc98a, 2.2, .5); brilhos(postes, 0xffd9a0, 5, .7); brilhos([[PAGODE.x + 8, SOLO + 20, PAGODE.z]], 0xff7a3a, 62, .1);
   const vermelhas = brilhos(alertas, 0xff2a20, 4.5, 1);
 
-  for (const l of [...PREDIOS, CHEIO, FACHADA, TELHA, BEIRAL]) { if (!l.g.length) continue; const m = new THREE.Mesh(mergeGeometries(l.g.map(g => { const s = g.index ? g.toNonIndexed() : g; s.clearGroups(); return s; })), l.m); l.g.forEach(g => g.dispose()); poe(m); }
+  for (const l of [...PREDIOS, CHEIO, FACHADA, TELHA, BEIRAL, PLACAS, DUPLO]) { if (!l.g.length) continue; const m = new THREE.Mesh(mergeGeometries(l.g.map(g => { const s = g.index ? g.toNonIndexed() : g; s.clearGroups(); return s; })), l.m); l.g.forEach(g => g.dispose()); poe(m); }
 
   // ---------- quem passeia lá embaixo ----------
   const povo = new THREE.Group(); povo.name = "pessoas"; cena.add(povo); moveis.push(povo);
-  const ponta = new THREE.Vector3(-VIELA.comp - 4, 0, 0).applyMatrix4(NA_VIELA), passeantes = gente(povo, [{ pts: [[ponta.x, ponta.z], [-13, VIELA.z + .9]], n: 9, larg: 1.7, vel: .8 }, { pts: [[-12, -58], [-12, 58]], n: 9, larg: 1.8, vel: .9 }], { chao: () => SOLO, semente: 14, quimonos: .4 });
+  const passeantes = gente(povo, [{ pts: [[-15.9, -92], [-15.9, 92]], n: 32, larg: 1, vel: .7 }, { pts: [[-11.6, -92], [-11.6, 92]], n: 16, larg: 1.8, vel: .95 }], { chao: () => SOLO, semente: 14, quimonos: .4 });
   povo.traverse(o => { o.castShadow = o.receiveShadow = false; });
 
   let t = 0;
