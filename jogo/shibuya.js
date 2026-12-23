@@ -8,6 +8,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "./vendor/addons/utils/BufferGeometryUtils.js";
 import { GLTFLoader } from "./vendor/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "./vendor/addons/libs/meshopt_decoder.module.js";
+import { novoCarro } from "./carros3d.js";
 
 export const PRACA = 21.3;          // a partir deste x a rua se abre no cruzamento
 const VIADUTO = [-31, -26.4];       // x do viaduto
@@ -114,7 +115,7 @@ export function montarShibuya({ fora, f, Q, H, ZF, ZMEIO, ZLA, ZP, obstaculos })
     const p = new THREE.Points(g, new THREE.PointsMaterial({ map: luz, size: .085, color: 0xffe2b0, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); p.userData.refletir = true; fora.add(p); }
 
   // ---------- modelos prontos (modelos/rua, origem em CREDITOS.md) ----------
-  // Chegam depois da rua pronta; sem o arquivo, o objeto só não aparece (e o caminhãozinho continua sendo o carro branco).
+  // Chegam depois da rua pronta; sem o arquivo, o objeto só não aparece.
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder); let sombrasVelhas = false;
   const abrir = (nome) => loader.loadAsync(new URL(`./modelos/rua/${nome}.glb`, import.meta.url).href).then(g => g.scene, () => null);
   // [x, z, giro, largura e fundo do obstáculo na calçada, cor que tinge o modelo]
@@ -172,31 +173,9 @@ export function montarShibuya({ fora, f, Q, H, ZF, ZMEIO, ZLA, ZP, obstaculos })
   { const c = new THREE.Color(); gente.forEach((p, i) => { I.perna.setColorAt(i * 2, c.set(p.calca)); I.perna.setColorAt(i * 2 + 1, c); }); }
 
   // ---------- carros ----------
-  function carro(cor, taxi) {
-    const g = new THREE.Group(), lata = liso(cor, .22, .35), vidro = liso(0x10151f, .08, .4), s = new THREE.Shape();
-    s.moveTo(-2.1, .32); s.lineTo(2.08, .32); s.quadraticCurveTo(2.2, .34, 2.18, .62); s.quadraticCurveTo(2.1, .86, 1.5, .94); s.lineTo(1.12, .97); s.lineTo(.55, 1.5); s.quadraticCurveTo(.3, 1.6, -.4, 1.62); s.lineTo(-1.5, 1.58); s.quadraticCurveTo(-1.85, 1.52, -2.02, 1.0); s.quadraticCurveTo(-2.18, .8, -2.1, .32);
-    const c = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 1.52, bevelEnabled: true, bevelSize: .06, bevelThickness: .07, bevelSegments: 3, curveSegments: 10 }).translate(0, 0, -.76), lata); g.add(c);
-    const v = new THREE.Shape(); v.moveTo(-1.72, 1.0); v.lineTo(.98, 1.0); v.lineTo(.5, 1.46); v.lineTo(-.4, 1.54); v.lineTo(-1.52, 1.5); v.closePath();
-    const jan = new THREE.Mesh(new THREE.ExtrudeGeometry(v, { depth: 1.69, bevelEnabled: false }).translate(0, 0, -.845), vidro); g.add(jan);
-    const para = new THREE.Mesh(new THREE.PlaneGeometry(1.34, .72), vidro); para.position.set(.9, 1.25, 0); para.rotation.set(0, Math.PI / 2, 0); para.rotateX(-.82); g.add(para);
-    const col = new THREE.Mesh(junta([-.42, .02].map(x => new THREE.BoxGeometry(.07, .56, 1.7).translate(x, 1.26, 0))), lata); g.add(col);
-    const rodas = [-1.32, 1.32].map(x => { const r = new THREE.Mesh(junta([-.76, .76].map(z => new THREE.CylinderGeometry(.32, .32, .2, 24).rotateX(Math.PI / 2).translate(0, 0, z))), Q.borracha); r.position.set(x, .32, 0); const a = new THREE.Mesh(junta([-.87, .87].map(z => new THREE.CylinderGeometry(.19, .19, .01, 6).rotateX(Math.PI / 2).translate(0, 0, z))), Q.inox); r.add(a); g.add(r); return r; });
-    const lum = (x, ys, w, h, cor3) => { const m = new THREE.Mesh(junta([-.58, .58].map(z => new THREE.BoxGeometry(.05, h, w).translate(x, ys, z))), new THREE.MeshBasicMaterial({ color: new THREE.Color(...cor3) })); g.add(m); };
-    lum(2.2, .7, .3, .13, [2.6, 2.5, 2.1]); lum(-2.13, .85, .2, .2, [1.9, .1, .06]);
-    if (taxi) { const l = new THREE.Mesh(new THREE.BoxGeometry(.18, .14, .5), aceso(letreiro([["タクシー"]], { w: 256, h: 80, fundo: "#fff4cf", cor: "#1b3f8f" }), 1.3)); l.position.set(-.1, 1.74, 0); g.add(l); }
-    const clarao = new THREE.Mesh(new THREE.PlaneGeometry(6, 3), new THREE.MeshBasicMaterial({ map: f.texHalo, color: 0xfff0cf, transparent: true, opacity: .3, blending: THREE.AdditiveBlending, depthWrite: false })); clarao.rotation.x = -Math.PI / 2; clarao.position.set(4.6, .012, 0); g.add(clarao);
-    const breu = new THREE.Mesh(new THREE.PlaneGeometry(5, 2.3), new THREE.MeshBasicMaterial({ map: f.texHalo, color: 0x000000, transparent: true, opacity: .75, depthWrite: false })); breu.rotation.x = -Math.PI / 2; breu.position.y = .008; g.add(breu);
-    g.userData.rodas = rodas; g.visible = false; fora.add(g); return g;
-  }
-  const carros = [[carro(0x2f5596, true), 1, 8.7, 0, 13], [carro(0xe4e6e8, false), -1, 11.2, 6, 17], [carro(0xc9641e, true), -1, 11.2, 14.5, 17]].map(([g, s, z, atraso, ciclo]) => ({ g, s, z, atraso, ciclo }));
+  // Lataria, luzes e sorteio dos modelos em carros3d.js; aqui fica só o caminho.
+  const carros = [[1, 8.7, 0, 13], [-1, 11.2, 6, 17], [-1, 11.2, 14.5, 17]].map(([s, z, atraso, ciclo]) => ({ ...novoCarro({ fora, texHalo: f.texHalo }), s, z, atraso, ciclo }));
   carros.forEach(c => { c.g.position.set(0, RUA, c.z); c.g.rotation.y = c.s > 0 ? 0 : Math.PI; });
-
-  // o carro branco vira um caminhãozinho kei: some a lataria, ficam as rodas (escondidas), o clarão no chão e as lanternas
-  abrir("kei-caminhao").then(modelo => { if (!modelo) return; const g = carros[1].g;
-    for (const o of g.children) if (!o.material.transparent) o.visible = false;
-    modelo.rotation.y = Math.PI / 2; modelo.traverse(m => { if (m.isMesh) m.receiveShadow = true; }); g.add(modelo);
-    for (const [x, y, w, h, c] of [[1.62, .8, .17, .15, [2.6, 2.5, 2.1]], [-1.64, .62, .1, .12, [1.9, .1, .06]]]) for (const z of [-.58, .58]) { const l = new THREE.Mesh(new THREE.BoxGeometry(.03, h, w), new THREE.MeshBasicMaterial({ color: new THREE.Color(...c) })); l.position.set(x, y, z); g.add(l); }
-  });
 
   let tempo = 3;
   andarGente(.01);
@@ -217,7 +196,7 @@ export function montarShibuya({ fora, f, Q, H, ZF, ZMEIO, ZLA, ZP, obstaculos })
     andar(dt) {
       tempo += dt; andarGente(dt);
       for (const t of teloes) { const q = Math.floor((tempo + t.atraso) / 7) % 4; if (q !== t.quadro) { t.quadro = q; t.t.offset.y = q * .25; } }
-      for (const c of carros) { const k = (tempo + c.atraso) % c.ciclo, x = -46 + k * 9.5; c.g.visible = x < 46; if (c.g.visible) { c.g.position.x = c.s * x; for (const r of c.g.userData.rodas) r.rotation.z -= 9.5 * dt / .32; } }
+      for (const c of carros) { const k = (tempo + c.atraso) % c.ciclo, x = -46 + k * 9.5; const some = x >= 46; if (some && c.g.visible) c.trocar(); c.g.visible = !some; if (c.g.visible) { c.g.position.x = c.s * x; for (const r of c.g.userData.rodas) r.rotation.z -= 9.5 * dt / .32; } }
       const k = (tempo + 20) % 34, z = 62 - k * 13; trem.visible = z > -90; trem.position.z = z;
     },
   };

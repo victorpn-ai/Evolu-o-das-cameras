@@ -9,6 +9,7 @@ import { mergeGeometries } from "./vendor/addons/utils/BufferGeometryUtils.js";
 import { gerador } from "./estoque.js";
 import { miniatura } from "./casa.js";
 import { montarShibuya, PRACA } from "./shibuya.js";
+import { criarVending, MAQUINAS } from "./vending3d.js";
 
 const X0 = -.75, X1 = .9, XPAT = 1.75;             // paredes da escada; o patamar é mais largo à direita
 const ZL = .06, ZE = 1.5;                          // fachada da loja no subsolo; primeiro degrau
@@ -309,24 +310,9 @@ export function montarEscada({ cena, renderer, pmrem, M, vao }) {
   { const x = -1.35, z = 6.0; bloco(x - .24, x + .24, H + .1, H + 1.35, z - .1, z + .1, Q.preto); for (const s of [-.2, .2]) for (const d of [-.09, .09]) por(new THREE.CylinderGeometry(.035, .035, .03, 14), Q.borracha, matriz(x + s, H + .045, z + d, 0, 0, Math.PI / 2)); bloco(x - .22, x + .22, H + .06, H + .11, z - .16, z + .16, Q.ferro);
     const t = aceso(letreiro([["中古カメラ", .75], ["カメラ森", 1.15, "#c3261c"], ["買取・販売", .6], ["B1F ↓", 1]], { w: 384, h: 1000, fundo: "#fbf6e6" }), 1.15);
     chapa(t, .44, 1.2, x, H + .725, z + .102); chapa(t, .44, 1.2, x, H + .725, z - .102, Math.PI); halo(0xffe9b0, 1.6, 2.4, x, H + .75, z, .13); obstaculos.push([x - .25, x + .25, z - .16, z + .16]); }
-  // máquinas de bebida
-  function maquina(x, cor, nome) {
-    const z0 = ZF + .03, z1 = z0 + .68, w = .98, y0 = H + .06, y1 = H + 1.86; const corpo = liso(cor, .35);
-    bloco(x, x + w, y0, y1, z0, z1, corpo); bloco(x + .05, x + w - .05, H, y0, z0 + .04, z1 - .06, Q.preto);
-    const t = textura(tela(512, 512, (g, W, A) => {
-      g.fillStyle = "#f7fbff"; g.fillRect(0, 0, W, A);
-      for (let l = 0; l < 3; l++) for (let c = 0; c < 10; c++) { const px = 14 + c * 49, py = 26 + l * 160, hue = sorteia([0, 20, 45, 120, 200, 220, 280]), lata = l === 2;
-        const gr = g.createLinearGradient(px, 0, px + 36, 0); const cc = (k) => `hsl(${hue},${lata ? 55 : 70}%,${k}%)`; gr.addColorStop(0, cc(28)); gr.addColorStop(.35, cc(62)); gr.addColorStop(1, cc(30));
-        g.fillStyle = gr; g.beginPath(); if (lata) g.roundRect(px, py + 26, 36, 74, 5); else { g.roundRect(px, py + 22, 36, 80, 7); g.roundRect(px + 11, py + 4, 14, 22, 3); } g.fill();
-        g.fillStyle = "rgba(255,255,255,.85)"; g.fillRect(px + 4, py + 52, 28, 20); g.fillStyle = "#222"; g.font = `bold 13px ${FONTE}`; g.fillText(sorteia(["茶", "水", "珈", "爽"]), px + 11, py + 67);
-        g.fillStyle = "#dfe6ea"; g.fillRect(px - 4, py + 104, 44, 24); g.fillStyle = "#222"; g.font = "bold 12px sans-serif"; g.fillText(sorteia(["130", "150", "160"]), px + 6, py + 120); g.fillStyle = l === 2 ? "#e2362b" : "#2a7be0"; g.fillRect(px + 4, py + 130, 28, 9); }
-    }));
-    chapa(aceso(t, 1.3), .84, .82, x + w / 2, H + 1.33, z1 + .003);
-    chapa(aceso(letreiro([[nome]], { w: 512, h: 72, fundo: "#ffffff", cor: "#1b3f8f" }), 1.1), .84, .1, x + w / 2, H + 1.8, z1 + .003);
-    bloco(x + .12, x + w - .3, H + .22, H + .42, z1 - .01, z1 + .012, Q.preto); bloco(x + w - .22, x + w - .08, H + .5, H + .84, z1, z1 + .014, Q.inox); bloco(x + w - .19, x + w - .11, H + .72, H + .728, z1 + .012, z1 + .017, Q.preto);
-    obstaculos.push([x, x + w, z0, z1]);
-  }
-  maquina(3.0, 0xd8dde0, "つめた〜い  あったか〜い"); maquina(5.0, 0xa81f1b, "森のお茶  DRINK");
+  // máquinas de bebida (vending3d.js)
+  { const maquina = criarVending({ por, bloco, matriz, tela, textura, aceso, impresso, liso, Q, FONTE });
+    MAQUINAS.forEach((m, i) => obstaculos.push(maquina({ ...m, x: 3 + i * 2, y: H, z: ZF + .03 }))); }
   portaria();
   halo(0xdfeeff, 2.4, 2.4, 3.5, H + 1.3, ZF + .8, .12);
   // Portaria do 森ビル: atrás da porta de vidro, o corredor e a escada que sobe para o 2º, 3º e 4º andar.

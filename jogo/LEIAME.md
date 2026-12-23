@@ -17,7 +17,9 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 - `carteira.js`: dinheiro, compras e o save no navegador.
 - `balcao.js`: vender e trocar (regras, preços e a tela do balcão) e os preços do conserto.
 - `assistencia.js`: avaliação paga e conserto com o Tanaka-san. `tecnica3d.js`: a oficina dele por dentro (a fachada fica em `escada.js`). `pechincha.js`: baixar o preço mostrando defeitos.
-- `shibuya.js`: o resto da rua: cruzamento com telões, torre redonda, viaduto e trem, gente, carros, árvores com luzinhas e o reflexo no asfalto. Bicicletas, moto, caminhãozinho, cones e armário elétrico são modelos prontos em `modelos/rua/` (origem em `CREDITOS.md`, preparo em `ferramentas/objetos-da-rua.mjs`, posições em `PRONTOS`).
+- `shibuya.js`: o resto da rua: cruzamento com telões, torre redonda, viaduto e trem, gente, carros, árvores com luzinhas e o reflexo no asfalto. Bicicletas, moto, cones e armário elétrico são modelos prontos em `modelos/rua/` (origem em `CREDITOS.md`, preparo em `ferramentas/objetos-da-rua.mjs`, posições em `PRONTOS`).
+- `carros3d.js`: os carros da rua (modelos de `modelos/rua/`) e o sorteio a cada volta; esportivo japonês aparece em uma de cada sete (`CHANCE_JDM`). Carro novo: uma linha em `ferramentas/objetos-da-rua.mjs`, uma em `CREDITOS.md` e uma em `COMUNS` ou `JDM`. O trajeto fica em `shibuya.js`.
+- `vending3d.js`: as máquinas de bebida da calçada, feitas em código. Marca, cor e arte de cada uma em `MAQUINAS`.
 - `fotos.js`: formato das fotos e dos rolos no save, e as imagens (IndexedDB).
 - `rolo-achado.js`: o rolo esquecido nas câmeras de filme do junk (30% de chance, mais 15 pontos a cada compra sem rolo). Cinco histórias de seis fotos, desenhadas em código na revelação. História nova: uma entrada em `HISTORIAS`.
 - `revelacao.js` e `revelacao.css`: revelar em casa (o relógio do tanque) ou no laboratório do bairro, a caixa de fotos e a tela do mural. Preços e tempos no topo.

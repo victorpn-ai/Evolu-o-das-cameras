@@ -14,3 +14,16 @@ Segundo o próprio catálogo, são modelos gerados por IA. Páginas em `https://
 | kei-caminhao.glb | japanese-kei-truck |
 | armario-eletrico.glb | street-electrical-box |
 | cone.glb | orange-traffic-cone |
+| taxi.glb | white-taxi-sedan |
+| kei-van.glb | compact-boxy-minivan |
+| hibrido.glb | hybrid-hatchback-car |
+| seda-preto.glb | black-sedan-car |
+| perua.glb | 1980s-boxy-station-wagon |
+| hatch.glb | 1990s-compact-hatchback |
+| viatura.glb | japanese-style-police-car |
+| cupe-70.glb | 1970s-japanese-coupe |
+| farol-escamoteavel.glb | 1990s-pop-up-headlight-car |
+| gt-90.glb | 1990s-supercar |
+| gt-asa.glb | jdm-tuner-sports-car |
+| rali.glb | rally-sedan |
+| drift.glb | widebody-drift-car |

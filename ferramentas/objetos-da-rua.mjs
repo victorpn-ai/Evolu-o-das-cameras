@@ -9,25 +9,41 @@ const { weld, simplify, textureCompress, meshopt, prune, dedup, flatten, join, t
 const { MeshoptSimplifier, MeshoptEncoder, MeshoptDecoder } = await traz("meshoptimizer"), sharp = (await traz("sharp")).default;
 const [ORIG, SAIDA, ...SO] = process.argv.slice(2);
 
-// [original, altura em metros, teto de triângulos, lado da textura]
+// [original, altura em metros ou [largura, altura, comprimento], teto de triângulos, lado da textura, { saturation, brightness } para mudar a cor]
 const OBJETOS = {
   "kei-caminhao": ["japanese-kei-truck", 1.78, 8000, 1024],
   "bicicleta": ["city-commuter-bicycle", 1.08, 7000, 512],
   "moto": ["delivery-motorcycle-with-box", 1.32, 8000, 1024],
   "armario-eletrico": ["street-electrical-box", 1.15, 3000, 512],
   "cone": ["orange-traffic-cone", .7, 2000, 512],
+  // carros do dia a dia (carros3d.js)
+  "taxi": ["white-taxi-sedan", [1.7, 1.56, 4.6], 6000, 1024],
+  "kei-van": ["compact-boxy-minivan", [1.6, 1.88, 3.3], 6000, 1024],
+  "hibrido": ["hybrid-hatchback-car", [1.8, 1.5, 4], 6000, 1024, { saturation: .08, brightness: 1.45 }],
+  "seda-preto": ["black-sedan-car", [1.88, 1.47, 4.8], 6000, 1024],
+  "perua": ["1980s-boxy-station-wagon", [1.8, 1.5, 4.65], 6000, 1024],
+  "hatch": ["1990s-compact-hatchback", [1.72, 1.42, 3.85], 6000, 1024],
+  "viatura": ["japanese-style-police-car", [1.83, 1.6, 4.75], 6000, 1024],
+  // esportivos japoneses, mais raros
+  "cupe-70": ["1970s-japanese-coupe", [1.6, 1.36, 4.1], 6000, 1024],
+  "farol-escamoteavel": ["1990s-pop-up-headlight-car", [1.84, 1.25, 4.4], 6000, 1024],
+  "gt-90": ["1990s-supercar", [1.86, 1.23, 4.5], 6000, 1024],
+  "gt-asa": ["jdm-tuner-sports-car", [1.92, 1.42, 4.7], 6000, 1024],
+  "rali": ["rally-sedan", [1.8, 1.45, 4.4], 6000, 1024],
+  "drift": ["widebody-drift-car", [1.88, 1.29, 4.5], 6000, 1024],
 };
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ "meshopt.encoder": MeshoptEncoder, "meshopt.decoder": MeshoptDecoder });
 await Promise.all([MeshoptSimplifier.ready, MeshoptEncoder.ready, MeshoptDecoder.ready]);
 fs.mkdirSync(SAIDA, { recursive: true });
-for (const [nome, [original, altura, maxTri, lado]] of Object.entries(OBJETOS)) {
+for (const [nome, [original, altura, maxTri, lado, cor]] of Object.entries(OBJETOS)) {
   if (SO.length && !SO.includes(nome)) continue;
   const d = await io.read(path.join(ORIG, original + ".glb")); d.getRoot().listAnimations().forEach(a => a.dispose());
   await d.transform(flatten(), join());
-  const cena = d.getRoot().getDefaultScene() || d.getRoot().listScenes()[0], { min, max } = getBounds(cena), tam = max.map((v, i) => v - min[i]), u = altura / tam[1];
+  const cena = d.getRoot().getDefaultScene() || d.getRoot().listScenes()[0], { min, max } = getBounds(cena), tam = max.map((v, i) => v - min[i]), u = Array.isArray(altura) ? altura.map((v, i) => v / tam[i]) : Array(3).fill(altura / tam[1]);
+  if (cor) for (const t of d.getRoot().listMaterials().map(m => m.getBaseColorTexture()).filter(Boolean)) t.setImage(await sharp(t.getImage()).modulate(cor).png().toBuffer()).setMimeType("image/png");
   // aplica a posição de cada nó e a escala direto na malha
   for (const n of d.getRoot().listNodes()) {
-    const m = n.getMesh(); if (!m) continue; const w = n.getWorldMatrix(), M = [u, 0, 0, 0, 0, u, 0, 0, 0, 0, u, 0, -(min[0] + max[0]) / 2 * u, -min[1] * u, -(min[2] + max[2]) / 2 * u, 1], r = new Array(16).fill(0);
+    const m = n.getMesh(); if (!m) continue; const w = n.getWorldMatrix(), M = [u[0], 0, 0, 0, 0, u[1], 0, 0, 0, 0, u[2], 0, -(min[0] + max[0]) / 2 * u[0], -min[1] * u[1], -(min[2] + max[2]) / 2 * u[2], 1], r = new Array(16).fill(0);
     for (let c = 0; c < 4; c++) for (let l = 0; l < 4; l++) for (let k = 0; k < 4; k++) r[c * 4 + l] += M[k * 4 + l] * w[c * 4 + k];
     transformMesh(m, r); n.setMatrix([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
   }
@@ -36,5 +52,5 @@ for (const [nome, [original, altura, maxTri, lado]] of Object.entries(OBJETOS)) 
   await d.transform(simplify({ simplifier: MeshoptSimplifier, ratio: Math.min(1, maxTri / antes), error: .004 }), prune(), dedup(),
     textureCompress({ encoder: sharp, targetFormat: "webp", resize: [lado, lado], quality: 82 }), meshopt({ encoder: MeshoptEncoder, level: "medium" }));
   const arq = path.join(SAIDA, nome + ".glb"); await io.write(arq, d);
-  console.log(nome.padEnd(16), tam.map(v => (v * u).toFixed(2)).join(" × "), "m |", antes, "→", tri(), "tri |", (fs.statSync(arq).size / 1024).toFixed(0), "KB");
+  console.log(nome.padEnd(16), tam.map((v, i) => (v * u[i]).toFixed(2)).join(" × "), "m |", antes, "→", tri(), "tri |", (fs.statSync(arq).size / 1024).toFixed(0), "KB");
 }
