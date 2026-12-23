@@ -267,7 +267,7 @@ export function montar({ cena, renderer, sit }) {
   const dens = noite || tarde ? 1.2 : 1, nn = (n) => Math.round(n * dens * (chuva ? .85 : 1)), fixos = []; if (sit.acontecimento === "musico") fixos.push(olha(5.6, 23.2, 8.4, 22), olha(6.4, 20.4, 8.4, 22), olha(9.8, 19.9, 8.4, 22), olha(11.2, 21, 8.4, 22)); parados.push(...fixos); for (const [x, z] of parados) obst.push([x, z, .3]);
   const povo = B.gente(cena, [
     travessia("SE", "NO", Z.diag, nn(66)), travessia("SE", "NE", Z.leste, nn(34)), travessia("SO", "O", Z.oeste, nn(24)), travessia("NO", "NE", [[4.4, -13.6], [19.6, -13.6], 3], nn(24)), travessia("SE", "SO", Z.sul, nn(24)),
-    { n: parados.length, pose: (t, i) => ({ x: parados[i][0], z: parados[i][1], giro: parados[i][2] + sin(t * .3 + i * 2) * .12, d: 0, anda: 0 }) },
+    { n: parados.length, parado: true, pose: (t, i) => ({ x: parados[i][0], z: parados[i][1], giro: parados[i][2] + sin(t * .3 + i * 2) * .12, d: 0, anda: 0 }) },
     { pts: [gai(9, 0), gai(140, 0)], n: nn(36), larg: 2.1 }, { pts: [[-42, -12.7], [-98, -12.7]], n: nn(12), larg: .5 }, { pts: [[-42, 12.7], [-98, 12.7]], n: nn(12), larg: .5 }, { pts: [[1.6, -24], [1.6, -280]], n: nn(16), larg: .5 }, { pts: [[22.6, -32], [22.6, -280]], n: nn(16), larg: .4 },
     { pts: [[33, -12.7], [170, -12.7]], n: nn(16), larg: .5 }, { pts: [[40, 12.9], [170, 12.9]], n: nn(14), larg: .4 }, { pts: [[-25.6, 30], [-25.6, 180]], n: nn(12), larg: .3 }, { pts: [[-9, 60], [-9, 180]], n: nn(8), larg: .5, },
   ], { chao, semente: 21, chuva, neve, quimonos: .1 });

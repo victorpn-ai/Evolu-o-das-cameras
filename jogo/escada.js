@@ -575,11 +575,12 @@ export function montarEscada({ cena, renderer, pmrem, M, vao }) {
     cena: fora, fechoEstacao, chao, ALTURA: H, vao, obstaculos, sinal: shibuya.sinal,
     livre: (x, z) => (z > ZL + RAIO || abertura > .8) && livre(x, z, vao),
     // abre a porta para quem chega perto e faz a lâmpada velha falhar
-    andar(dt, pos) {
-      const perto = Math.abs(pos.z) < 1.15 && Math.abs(pos.x - (vao.x0 + vao.x1) / 2) < 1 && pos.y < 2.2;
+    // olhar: para onde o jogador olha; outro: há mais alguém na porta
+    andar(dt, pos, olhar, outro = false) {
+      const perto = outro || Math.abs(pos.z) < 1.15 && Math.abs(pos.x - (vao.x0 + vao.x1) / 2) < 1 && pos.y < 2.2;
       abertura = Math.max(0, Math.min(1, abertura + (perto ? 1 : -1) * dt * 1.7));
       porta.position.x = (larg - .06) * abertura * abertura * (3 - 2 * abertura);
-      if (pos.z > -2.5) shibuya.andar(dt, pos); // do fundo da loja a rua não se vê
+      if (pos.z > -2.5) shibuya.andar(dt, pos, olhar); // do fundo da loja a rua não se vê
       tempo += dt; const f = tempo % 11; luzPisca.color.copy(Q.luz.color).multiplyScalar(f > 9.6 && Math.sin(f * 47) > .1 ? .25 : 1);
     },
     // a rua primeiro, a loja por cima, com a mesma profundidade: uma cobre a outra pela porta

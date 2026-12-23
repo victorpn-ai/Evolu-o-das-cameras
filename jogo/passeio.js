@@ -12,13 +12,14 @@ import { atualizarPedidos, entregarPedidos, textoDo } from "./pedidos.js";
 import { iene } from "./carteira.js";
 import { valendo, efeitoDe } from "./sorte.js";
 import { tocar } from "./sons.js";
+import { criarPapo } from "./papo.js";
 
 export const CARTUCHO = { fotos: 10, preco: 900 }, CARTAO = 60; // instantânea: fotos por cartucho; digital: fotos por passeio
 const { LUGARES, HORAS } = CAL, efeito = (nome, mais = {}) => dispatchEvent(new CustomEvent("som:efeito", { detail: { nome, ...mais } }));
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]), folga = () => new Promise(ok => setTimeout(ok));
 const TEMPO_TXT = { sol: "sol", nuvens: "nuvens", chuva: "chuva", neve: "neve" };
 
-export function criarPasseios({ renderer, SAVE, FICHAS, LENTES, salvar, avisar, aoMudar, embarcar, voltar, livreDoTempo, casaPrimeiro, rezar }) {
+export function criarPasseios({ renderer, SAVE, FICHAS, LENTES, salvar, avisar, aoMudar, embarcar, voltar, livreDoTempo, casaPrimeiro, rezar, conversar, conversando = () => false }) {
   const painel = document.getElementById("estacao"), hud = document.getElementById("visor");
   const escolha = { lugar: SAVE.ultimoPasseio?.lugar || "parque", hora: SAVE.ultimoPasseio?.hora || "manha", camera: null, lente: null };
   let atual = null, aoFechar = null, trajeto = CAL.CASA, noTrajeto = null; // trajeto: a estação do dia a dia (a casa ou a loja); noTrajeto: ela ou o templo, se um deles está escolhido
@@ -154,17 +155,25 @@ export function criarPasseios({ renderer, SAVE, FICHAS, LENTES, salvar, avisar, 
       if (sit.eventos.includes("fogos") && T > tFogo) { tFogo = T + .9 + Math.random() * 1.2; efeito("fogo"); }
     }
     const naSaida = () => Math.hypot(camera.position.x - lugar.saida[0], camera.position.z - lugar.saida[2]) < 1.7;
+    // a gente do lugar: reage a você, conversa e posa para retrato
+    const povo = cena.userData.povo || [], _d = new THREE.Vector3(), RETRATO = 45, marco = lugar.assuntos.find(a => !a.longe && !a.retrato);
+    const jog = () => { camera.getWorldDirection(_d); return { x: camera.position.x, y: camera.position.y, z: camera.position.z, dx: _d.x, dz: _d.z, erguida, abre: P ? Math.atan((E.retrato ? P.h : P.w) / 2 / E.focal) : .4, mira: marco && [marco.p[0], marco.p[2]] }; };
+    const alguem = () => { const j = jog(); for (const g of povo) { const p = g.alcance(j); if (p) return p; } return null; };
+    const posando = []; // [pessoa, assunto da foto]
+    const papo = criarPapo({ SAVE, lugar: idLugar, hora, camera: () => P && { nome: P.nome, ano: P.ano, tipo: P.tipo },
+      posar(p) { p.posa = T + RETRATO; const a = { nome: "Retrato na rua", p: [p.x, p.y + 1.3 * p.alt, p.z], r: .7 * p.alt, retrato: true }; lugar.assuntos.push(a); posando.push([p, a]); } });
     const naCaixa = () => !!rezar && !!lugar.naCaixa?.(camera.position.x, camera.position.z);
     document.body.classList.add("no-passeio"); lugar.posicionar(T); preparar(perfilEscolhido());
     dispatchEvent(new CustomEvent("som:lugar", { detail: { lugar: idLugar, hora, tempo: sit.tempo, evento: sit.eventos[0] || null, acontecimento: sit.acontecimento, estacao: sit.estacao, camera, sinal: () => lugar.sinal?.(T) } }));
     atual = {
-      passeio: true, rito: idLugar, cena, camera, lugar, sit, disparo, estado: E, digitais: 0, feitas, pronto: Promise.resolve(lugar.pronto), chao: lugar.chao, livre: (x, z) => lugar.livre(x, z), mirar: () => null, lugarNome: L.nome,
+      passeio: true, rito: idLugar, cena, camera, lugar, sit, disparo, estado: E, digitais: 0, feitas, pronto: Promise.resolve(lugar.pronto), chao: lugar.chao, livre: (x, z) => lugar.livre(x, z) && !povo.some(g => g.barra(x, z, camera.position.x, camera.position.z)), mirar: () => null, alguem, papo, lugarNome: L.nome,
       get ritmo() { return erguida ? .5 : 1.75; }, get parado() { return expondo || (erguida && E.tripe); }, get erguida() { return erguida; }, get expondo() { return expondo; }, get perfil() { return P; }, get T() { return T; }, set T(v) { T = v; },
       titulo: () => [sit.titulo, `${HORAS[hora].nome}, ${CAL.dataDe(SAVE.dia).txt}`].filter(Boolean).join(" · "),
-      dica: () => expondo ? "" : erguida ? "" : naCaixa() ? "<kbd>E</kbd> Rezar · <kbd>Q</kbd> ou clique ergue a câmera" : naSaida() ? lugar.volta ? `<kbd>E</kbd> ${lugar.volta}` : lugar.ponto ? "<kbd>E</kbd> Pegar o ônibus e voltar para Shibuya" : "<kbd>E</kbd> Voltar para Shibuya de trem" : "<kbd>Q</kbd> ou clique ergue a câmera · <kbd>C</kbd> bolsa · <kbd>Tab</kbd> fotos · <kbd>H</kbd> vai embora",
+      dica: () => expondo || erguida || conversando() ? "" : alguem() ? "<kbd>E</kbd> Conversar · <kbd>Q</kbd> ou clique ergue a câmera" : naCaixa() ? "<kbd>E</kbd> Rezar · <kbd>Q</kbd> ou clique ergue a câmera" : naSaida() ? lugar.volta ? `<kbd>E</kbd> ${lugar.volta}` : lugar.ponto ? "<kbd>E</kbd> Pegar o ônibus e voltar para Shibuya" : "<kbd>E</kbd> Voltar para Shibuya de trem" : "<kbd>Q</kbd> ou clique ergue a câmera · <kbd>C</kbd> bolsa · <kbd>Tab</kbd> fotos · <kbd>H</kbd> vai embora",
       andar(dt) {
         if (expondo) return; T += dt; agora.setFromQuaternion(camera.quaternion); let dy = agora.y - ultimo.y; if (dy > Math.PI) dy -= 2 * Math.PI; if (dy < -Math.PI) dy += 2 * Math.PI; const k = Math.min(1, dt * 10); if (dt > 0) { guinada += (dy / dt - guinada) * k; arfagem += ((agora.x - ultimo.x) / dt - arfagem) * k; } ultimo.copy(agora);
         const r = lugar.recolher?.(camera.position.x, camera.position.z, T); if (r) { camera.position.x = r.x; camera.position.z = r.z; avisar(lugar.trem ? "O trem está vindo: você voltou para trás da cancela." : "O sinal abriu para os carros: você voltou para a calçada.", 3500); }
+        const j = jog(); for (const g of povo) g.reagir(T, j, lugar.livre); for (const [p, a] of posando) { a.some = !(T < p.posa); a.p = [p.x, p.y + 1.3 * p.alt, p.z]; }
         TEMPO.value = T; lugar.posicionar(T); barulhos();
       },
       desenhar(renderizador) {
@@ -183,7 +192,7 @@ export function criarPasseios({ renderer, SAVE, FICHAS, LENTES, salvar, avisar, 
         if (focar) { if (P.af) E.travado = true; const dura = P.defeitos.has("foco") ? .35 : 1; E.foco = Math.min(200, Math.max(P.lente.minFoco, E.foco * Math.exp(-d * .0011 * dura))); } else if (zoom) { E.focal = Math.min(P.lente.fmax, Math.max(P.lente.fmin, E.focal * Math.exp(-d * .001))); }
       },
       tecla(e) {
-        const c = e.code; if (expondo) return; if (c === "KeyQ") { erguer(); return; } if (c === "Tab") { fotosDeHoje(); return; } if (c === "KeyE" && !erguida && naCaixa()) { rezar(); return; } if (c === "KeyE" && !erguida && naSaida()) { voltar(); return; }
+        const c = e.code; if (expondo || conversando()) return; if (c === "KeyQ") { erguer(); return; } if (c === "Tab") { fotosDeHoje(); return; } if (c === "KeyE" && !erguida && conversar) { const p = alguem(); if (p) { conversar(p, papo); return; } } if (c === "KeyE" && !erguida && naCaixa()) { rezar(); return; } if (c === "KeyE" && !erguida && naSaida()) { voltar(); return; }
         if (!erguida || !P) return; if (c === "KeyR") { E.retrato = !E.retrato; moldura(); return; } if (c === "KeyT") { E.tripe = !E.tripe; dizer(E.tripe ? "No tripé: pode demorar o quanto quiser, mas não dá para andar." : "Na mão.", 2400); return; }
         if (c === "KeyF") { if (!P.flash) dizer("Esta câmera não tem flash.", 2000); else E.flash = !E.flash; return; }
         const d = { Digit1: ["n", -1], Digit2: ["n", 1], Digit3: ["t", -1], Digit4: ["t", 1], Digit5: ["iso", -1], Digit6: ["iso", 1] }[c]; if (P.soAuto && (d || c === "Digit7" || c === "Minus" || c === "Equal")) { dizer("Nesta câmera, tudo isso é automático.", 2200); return; }

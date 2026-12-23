@@ -5,11 +5,10 @@
 // brilha é material aceso, para não pesar. O que se mexe fica em andar(dt); o resto entra nos lotes de escada.js.
 // Marcas, lojas e anúncios são inventados.
 import * as THREE from "three";
-import { mergeGeometries } from "./vendor/addons/utils/BufferGeometryUtils.js";
 import { GLTFLoader } from "./vendor/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "./vendor/addons/libs/meshopt_decoder.module.js";
 import { novoCarro } from "./carros3d.js";
-import { gente as multidao } from "./passeios/base.js";
+import { gente as multidao } from "./gente.js";
 
 export const PRACA = 21.3;          // a partir deste x a rua se abre no cruzamento
 const VIADUTO = [-31, -26.4];       // x do viaduto
@@ -150,18 +149,9 @@ export function montarShibuya({ fora, f, Q, H, ZF, ZMEIO, ZLA, ZP, obstaculos })
   }
 
   // ---------- gente ----------
-  // Cada parte do corpo é uma malha repetida; as pernas balançam. Uns andam na calçada de lá, a maioria atravessa o cruzamento.
-  const torno = (pts, n = 14) => new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(...p)), n);
-  const junta = (gs) => mergeGeometries(gs.map(g => g.index ? g.toNonIndexed() : g));
-  const braco = (s) => new THREE.CapsuleGeometry(.05, .5, 3, 8).rotateZ(s * .1).translate(s * .235, 1.13, .02);
-  const PARTES = {
-    casaco: junta([torno([[0, .72], [.2, .72], [.215, .8], [.185, 1.05], [.2, 1.28], [.185, 1.4], [.09, 1.47], [0, 1.48]]).scale(1.05, 1, .72), braco(-1), braco(1)]),
-    cachecol: new THREE.TorusGeometry(.078, .036, 8, 14).rotateX(Math.PI / 2).translate(0, 1.485, .008),
-    pele: junta([new THREE.SphereGeometry(.1, 14, 12).scale(.86, 1.12, .95).translate(0, 1.62, .012), new THREE.SphereGeometry(.035, 8, 6).translate(-.262, .84, .03), new THREE.SphereGeometry(.035, 8, 6).translate(.262, .84, .03)]),
-    cabelo: junta([new THREE.SphereGeometry(.116, 16, 12).scale(.9, 1.1, .95).translate(0, 1.64, -.032)]),
-    perna: junta([new THREE.CylinderGeometry(.078, .055, .72, 10).translate(0, -.38, 0), new THREE.BoxGeometry(.085, .07, .23).translate(0, -.77, .04)]),
-  };
-  const gente = [], CASACOS = [0x20242c, 0x2c3a52, 0x5b4a3a, 0x8a7a62, 0x6d2430, 0x3f4a3c, 0xb9ad98, 0x17181b, 0x47506a, 0x94502f];
+  // O corpo e o jeito (desviar, olhar, mexer no celular) vêm de gente.js; aqui fica por onde cada um anda.
+  // Uns andam na calçada de lá, a maioria atravessa o cruzamento.
+  const gente = [];
   for (let i = 0; i < 13; i++) { const s = i % 2 ? 1 : -1; gente.push({ eixo: "x", s, x: rnd(-25, 20), z: ZLA + (s > 0 ? rnd(.95, 1.05) : rnd(.62, .72)) + .05, de: -26, ate: 21 }); }
   // no cruzamento, quatro esquinas: esperam o sinal, atravessam todos juntos e param em outra (veja sinal)
   const ESQUINAS = [[19.7, 21, 5.7, 6.6, H], [19.9, 21, 12.8, 13.7, H], [31.9, 32.7, 12.4, 16, RUA], [32.2, 33.4, 3.4, 6, RUA]];
@@ -174,45 +164,37 @@ export function montarShibuya({ fora, f, Q, H, ZF, ZMEIO, ZLA, ZP, obstaculos })
     pts.push(fim); let c = 0; const trechos = pts.slice(1).map((q, i) => { const [x, z] = pts[i], l = Math.hypot(q[0] - x, q[1] - z); c += l; return { x, z, dx: (q[0] - x) / l, dz: (q[1] - z) / l, l }; });
     p.ida = { trechos, c, s: 0, v: Math.max(p.v, c / 11.5), para, fim }; // ninguém fica no meio da rua quando abre para os carros
   }
-  const corpo = (geo, cores, n = gente.length) => { const m = new THREE.InstancedMesh(geo, liso(0xffffff, .85), n), c = new THREE.Color(); for (let i = 0; i < n; i++) m.setColorAt(i, c.set(cores(i % gente.length))); m.frustumCulled = false; m.userData.movel = true; fora.add(m); return m; };
-  gente.forEach(p => Object.assign(p, { v: rnd(.95, 1.5), alt: rnd(.93, 1.06), fase: rnd(0, 6), casaco: sorteia(CASACOS), pele: sorteia([0xe2b48f, 0xd9a680, 0xcf9a74]), cabelo: sorteia([0x17120f, 0x1f1813, 0x2c1f17, 0x6b4a30]), lenco: sorteia([0x9c2f2b, 0xd8cdb4, 0x2c4a6b, 0x20242c]), calca: sorteia([0x16181d, 0x232a3a, 0x3a342f]) }));
-  const I = { casaco: corpo(PARTES.casaco, i => gente[i].casaco), lenco: corpo(PARTES.cachecol, i => gente[i].lenco), pele: corpo(PARTES.pele, i => gente[i].pele), cabelo: corpo(PARTES.cabelo, i => gente[i].cabelo), perna: corpo(PARTES.perna, i => gente[i].calca, gente.length * 2) };
-  const _b = new THREE.Matrix4(), _p = new THREE.Matrix4(), D = Math.SQRT1_2;
+  gente.forEach(p => Object.assign(p, { v: rnd(.95, 1.5), fase: rnd(0, 6), y: H, esc: 1, anda: 1 }));
   function andarGente(dt) {
-    gente.forEach((p, i) => {
-      let y = H, e = p.alt, anda = 1;
+    gente.forEach((p) => {
+      let y = H, e = 1, anda = 1;
       if (p.eixo === "x") {
-        p.x += p.s * p.v * dt; if (p.x > p.ate) p.x = p.de; else if (p.x < p.de) p.x = p.ate; p.fase += p.v * dt * 4.6;
+        p.x += p.s * p.v * dt; if (p.x > p.ate) p.x = p.de; else if (p.x < p.de) p.x = p.ate; p.fase += p.v * dt;
         p.giro = p.s * Math.PI / 2; e *= Math.max(.001, Math.min(1, (p.ate - p.x) / .5, (p.x - p.de) / .5));
       } else {
         const ciclo = Math.floor(tempo / CICLO), t = tempo % CICLO;
         if (!p.ida && p.volta !== ciclo && t > p.atraso && t < 3) { p.volta = ciclo; atravessar(p); }
         const i = p.ida; anda = i ? 1 : 0;
         if (i) {
-          i.s = Math.min(i.c, i.s + i.v * dt); p.fase += i.v * dt * 4.6; let r = i.s, k = 0; while (k < i.trechos.length - 1 && r > i.trechos[k].l) r -= i.trechos[k++].l;
+          i.s = Math.min(i.c, i.s + i.v * dt); p.fase += i.v * dt; let r = i.s, k = 0; while (k < i.trechos.length - 1 && r > i.trechos[k].l) r -= i.trechos[k++].l;
           const q = i.trechos[k]; p.x = q.x + q.dx * r; p.z = q.z + q.dz * r; p.giro = Math.atan2(q.dx, q.dz);
           if (i.s >= i.c) { p.esq = i.para; p.ida = null; p.giro = Math.atan2(27 - p.x, 10 - p.z) + Math.sin(p.fase) * .5; }
         }
         y = p.x < PRACA && (p.z < ZMEIO || p.z > ZLA - .15) ? H : RUA;
       }
-      _b.copy(matriz(p.x, y + anda * Math.abs(Math.sin(p.fase)) * .025, p.z, 0, p.giro, 0, e, e, e));
-      for (const n of ["casaco", "lenco", "pele", "cabelo"]) I[n].setMatrixAt(i, _b);
-      for (const s of [0, 1]) I.perna.setMatrixAt(i * 2 + s, _p.multiplyMatrices(_b, matriz(s ? .085 : -.085, .82, 0, anda * Math.sin(p.fase + s * Math.PI) * .42)));
+      p.y = y; p.esc = e; p.anda = anda;
     });
-    for (const m of Object.values(I)) m.instanceMatrix.needsUpdate = true;
   }
   // Na faixa em frente à loja, cada um tem a sua raia: atravessa num ciclo e volta no outro. Quem encontra o jogador no caminho dá a volta nele.
   const daFaixa = new THREE.Group(); fora.add(daFaixa); // sem sombra, como o resto da gente: as sombras da rua são paradas
   const RAIAS = [[4.95, 1.2, .5], [5.6, 1.35, 1.5], [6.28, 1.15, .9], [6.95, 1.28, .3]], jogador = { x: 0, z: 0 }; // x, velocidade, atraso
-  const naFaixa = multidao(daFaixa, [{ n: RAIAS.length, pose(t, i) {
+  const daRua = { n: gente.length, pose: (t, i) => { const p = gente[i]; return { x: p.x, z: p.z, y: p.y, esc: p.esc, giro: p.giro, d: p.fase, anda: p.anda }; } };
+  const povo = multidao(daFaixa, [daRua, { n: RAIAS.length, pose(t, i) {
     const [raia, v, atraso] = RAIAS[i], n = Math.floor(t / CICLO), s = (n + i) % 2 ? -1 : 1, perto = ZMEIO - .3 - (i % 3) * .09, longe = ZLA + .2 + (i % 2) * .07, L = longe - perto; // s: 1 vai para lá, -1 vem para cá
     const andou = Math.max(0, Math.min(L, (t - n * CICLO - atraso) * v)), chegou = Math.max(0, Math.min(1, (t - n * CICLO - atraso - L / v - .4) / 1.1)); // chegou: meia-volta, para esperar o próximo
     const z = s > 0 ? perto + andou : longe - andou, dz = z - jogador.z, dx = raia - jogador.x, folga = Math.sqrt(Math.max(0, .42 - dz * dz));
     return { x: Math.abs(dx) < folga ? jogador.x + (dx < 0 ? -folga : folga) : raia, z, giro: (s > 0 ? 0 : Math.PI) + chegou * Math.PI + Math.sin(i * 2.7) * .12, d: andou, anda: andou > 0 && andou < L ? 1 : 0 };
-  } }], { chao: (x, z) => z > ZMEIO && z < ZLA - .15 ? RUA : H, semente: 4 });
-  daFaixa.traverse(o => { o.castShadow = false; });
-  // as cores das pernas vêm em pares
-  { const c = new THREE.Color(); gente.forEach((p, i) => { I.perna.setColorAt(i * 2, c.set(p.calca)); I.perna.setColorAt(i * 2 + 1, c); }); }
+  } }], { chao: (x, z) => z > ZMEIO && z < ZLA - .15 ? RUA : H, semente: 4, sombra: false });
 
   // ---------- carros ----------
   // Lataria, luzes e sorteio dos modelos em carros3d.js; aqui fica só o caminho.
@@ -280,8 +262,9 @@ export function montarShibuya({ fora, f, Q, H, ZF, ZMEIO, ZLA, ZP, obstaculos })
     },
     // o aviso sonoro dos semáforos: só com o boneco verde aceso, sem piscar. x, z, raio: de onde ele sai
     sinal: () => ({ aberto: tempo % CICLO < PISCA, x: 6, z: 10, raio: 3 }),
-    andar(dt, pos) {
-      tempo += dt; andarGente(dt); acenderSinal(); jogador.x = pos.x; jogador.z = pos.z; naFaixa.posicionar(tempo);
+    // pos: de quem joga; olhar: para onde ele olha
+    andar(dt, pos, olhar) {
+      tempo += dt; andarGente(dt); acenderSinal(); jogador.x = pos.x; jogador.z = pos.z; povo.reagir(tempo, { x: pos.x, y: pos.y, z: pos.z, dx: olhar?.x || 0, dz: olhar?.z || 1 }); povo.posicionar(tempo);
       for (const t of teloes) { const q = Math.floor((tempo + t.atraso) / 7) % 4; if (q !== t.quadro) { t.quadro = q; t.t.offset.y = q * .25; } }
       andarCarros(dt);
       const k = (tempo + 20) % 34, z = 62 - k * 13; trem.visible = z > -90; trem.position.z = z;
