@@ -13,8 +13,8 @@ import { criarProntos } from "./prontos.js";
 import { onibus } from "./chegada.js";
 import { gerador } from "../estoque.js";
 
-// Ciclo do sinal, em segundos: de 1 a 21 atravessa a gente, para todos os lados; de 25 a 36, os carros da avenida; de 38 a 47, os das outras ruas.
-const CICLO = 48, PED = 1, AVENIDA = 25, OUTRAS = 38, FIM_CARROS = 47;
+// Ciclo do sinal, em segundos: de 1 a 21 atravessa a gente, para todos os lados (o boneco verde pisca, sem o aviso sonoro, a partir de PISCA); de 25 a 36, os carros da avenida; de 38 a 47, os das outras ruas.
+const CICLO = 48, PED = 1, PISCA = 17, FECHA = 21, AVENIDA = 25, OUTRAS = 38, FIM_CARROS = 47;
 const NS = { a: 4, b: 20 }, SUL = { a: -24, b: -11 }, AV = 10; // Kōen-dōri entre x = a e b; a rua da saída oeste; meia largura da avenida
 const HACHIKO = { x: 2, z: 35 }, ENTRADA = { x: 40, z: 28 }, TREM = { x: 21.6, z: 50.6, g: -2.35 };
 const { sin, cos, hypot, atan2, max, min, floor, abs, PI } = Math;
@@ -202,7 +202,7 @@ export function montar({ cena, renderer, sit }) {
   const braco = (x, z, dx, dz, frente, grupo, nome) => { const c = 5.2, ex = x + dx * c, ez = z + dz * c; L.cilindro(x, .14, z, .1, .14, 7, mFerro); L.barra([x, 6.7, z], [ex, 6.9, ez], .07, mFerro); const [fx, fz] = frente, w = fz ? 1.3 : .26, d = fz ? .26 : 1.3; L.bloco(ex, 6.2, ez, w, .46, d, mFerro); [["g", -1], ["y", 0], ["r", 1]].forEach(([k, i]) => lente(k + grupo, ex + (fz ? i * .4 * fz : fx * .12), 6.43, ez + (fx ? -i * .4 * fx : fz * .12))); if (nome) L.por(new THREE.PlaneGeometry(1.9, .84), mNome, B.matriz(ex - dx * .1, 7.45, ez + fz * .1 - dz * .1, 0, atan2(fx, fz), 0), { sombra: false }); obst.push([x, z, .22]); };
   braco(21, -11, -1, 0, [0, -1], 1, true); braco(-10.2, 19.6, -1, 0, [0, 1], 1); braco(-34.6, -11, 0, 1, [-1, 0], 0); braco(30, 11, 0, -1, [1, 0], 0, true); braco(-25, 11, 1, 0, [0, 1], 1, true); braco(3, -11.2, 1, 0, [0, -1], 1);
   for (const [x, z, a, b] of [[3.4, 10.5, 0, -1], [-7.6, 10.9, 0, -1], [27.8, 10.9, 0, -1], [27.8, -10.9, 0, 1], [-9.6, -10.5, 0, 1], [-20.6, -10.9, 0, 1], [-32.4, 10.9, 0, -1], [-25.4, -10.9, 0, 1], [3.1, -17.7, 1, 0], [20.9, -17.7, -1, 0], [-24.9, 18.6, 1, 0]]) { L.cilindro(x, .14, z, .055, .07, 3.3, mFerro); L.bloco(x, 2.5, z, a ? .24 : .42, .86, a ? .42 : .24, mFerro); lente("pr", x + a * .12, 3.14, z + b * .12, .27); lente("pg", x + a * .12, 2.74, z + b * .12, .27); obst.push([x, z, .16]); }
-  { const cor = { g: 0x18e0b0, y: 0xffb020, r: 0xff2a18, p: 0 }, est = (k, c) => { const n = +k[1]; if (k === "pg") return c > PED - 1 && c < 17 || c >= 17 && c < 21 && floor(c * 3) % 2 > 0; if (k === "pr") return c >= 21 || c < PED - 1; const [a, b] = n ? [OUTRAS, FIM_CARROS] : [AVENIDA, OUTRAS - 1], v = c > a - .4 && c < b - 2, am = c >= b - 2 && c < b; return k[0] === "g" ? v : k[0] === "y" ? am : !v && !am; };
+  { const cor = { g: 0x18e0b0, y: 0xffb020, r: 0xff2a18, p: 0 }, est = (k, c) => { const n = +k[1]; if (k === "pg") return c > PED - 1 && c < PISCA || c >= PISCA && c < FECHA && floor(c * 3) % 2 > 0; if (k === "pr") return c >= FECHA || c < PED - 1; const [a, b] = n ? [OUTRAS, FIM_CARROS] : [AVENIDA, OUTRAS - 1], v = c > a - .4 && c < b - 2, am = c >= b - 2 && c < b; return k[0] === "g" ? v : k[0] === "y" ? am : !v && !am; };
     for (const [k, l] of Object.entries(lentes)) { const o = new THREE.InstancedMesh(new THREE.SphereGeometry(.5, 12, 8), new THREE.MeshBasicMaterial(), l.length), base = new THREE.Color(k === "pg" ? cor.g : k === "pr" ? cor.r : cor[k[0]]); l.forEach(([x, y, z, w], i) => o.setMatrixAt(i, B.matriz(x, y, z, 0, 0, 0, w, w, w))); cena.add(o); anim.push(t => o.material.color.copy(base).multiplyScalar(est(k, t % CICLO) ? 4 : .13)); } }
   // grades baixas na beira das calçadas, com as passagens abertas nas faixas
   const grade = (a, b) => { const c = hypot(b[0] - a[0], b[1] - a[1]), n = max(1, Math.round(c / 1.6)); for (let i = 0; i <= n; i++) { const x = a[0] + (b[0] - a[0]) * i / n, z = a[1] + (b[1] - a[1]) * i / n; L.cilindro(x, .1, z, .035, .035, .84, mGuia); obst.push([x, z, .16]); if (i < n) { obst.push([x + (b[0] - a[0]) / n / 2, z + (b[1] - a[1]) / n / 2, .5]); } } for (const h of [.5, .9]) L.barra([a[0], h, a[1]], [b[0], h, b[1]], .024, mGuia); };
@@ -290,6 +290,8 @@ export function montar({ cena, renderer, sit }) {
     pronto: P.pronto(), portas: [...PORTAS.map(([x, z]) => [x, z]), [40, 26.5], [40, 29.5]], ceu, ev: ceu.ev, inicio: { x: 35.4, z: 26, giro: 1.02 }, saida: [38.6, 0, 28], volta: "Entrar na estação e voltar para a rua da loja", assuntos, espelhos, chao,
     alcancar: [["Estátua do Hachikō", 5.4, 34.4], ["Cruzamento", -6, 0], ["Center-gai", ...gai(58, 0)], ["Esquina do telão", 0, -12.4], ["Kōen-dōri", 1.6, -60], ["Esquina nordeste", 22.4, -58], ["Dōgenzaka", -70, -12.6], ["Prédio de esquina", -26, 40], ["Trem verde", 17, 46.8], ["Mapa", 9, 52.6]],
     posicionar(t) { povo.posicionar(t); for (const f of anim) f(t); },
+    // o aviso sonoro dos semáforos: só com o boneco verde aceso, sem piscar. x, z, raio: de onde ele sai
+    sinal(t) { const c = t % CICLO; return { aberto: c > PED - 1 && c < PISCA, x: -3, z: 0, raio: 18 }; },
     // quem ficou no meio da rua quando o sinal fecha volta para a calçada mais perto
     recolher(x, z, t) { if (!naRua(x, z) || !vezDosCarros(t)) return null; const [a, b] = seguros.reduce((m, p) => hypot(p[0] - x, p[1] - z) < hypot(m[0] - x, m[1] - z) ? p : m); return { x: a, z: b }; },
     livre(x, z, r = .25) {

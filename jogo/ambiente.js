@@ -2,8 +2,10 @@
 // pássaro...) e os passos de quem anda. Os arquivos saem de ferramentas/trilhas.py e ferramentas/ambientes.py.
 //
 // jogo.js só chama andar() a cada quadro; o lugar sai da posição do jogador. Os passeios avisam por evento:
-//   dispatchEvent(new CustomEvent("som:lugar", { detail: { lugar, hora, tempo, evento, acontecimento, estacao, camera } })); lugar: null ao sair
+//   dispatchEvent(new CustomEvent("som:lugar", { detail: { lugar, hora, tempo, evento, acontecimento, estacao, camera, sinal } })); lugar: null ao sair
 //   dispatchEvent(new CustomEvent("som:efeito", { detail: { nome: "trem" | "cancela" | "fogo" | "estacao" | "sino", ligado } }))
+// sinal(): opcional, o aviso sonoro dos semáforos agora: { aberto, x, z, raio }. Ele só toca com o sinal aberto para os pedestres,
+// por isso não entra em "soltos": quem manda é a luz (escada.sinal() na rua da loja).
 // A música obedece ao botão da música; o resto, ao botão "Sons".
 import { tocarMusica, musicaAtual } from "./musica.js";
 import { audio } from "./sons.js";
@@ -16,10 +18,12 @@ const FORCA = { madeira: .28, tatame: .3, pedra: .3, cascalho: .3, grama: .3, ne
 // soltos: [nomes, volume, espera mínima e máxima em segundos, corte em Hz (opcional: abafa)]
 // Os carros soam em outra rua, atrás dos prédios: baixos e abafados, porque nem sempre há um passando na frente do jogador.
 const CARRO_LONGE = 420;
+// Aviso sonoro dos semáforos: o trecho que se repete cabe um número inteiro de chamados, para o ritmo não tropeçar na emenda.
+const CUCO = { nome: "semaforo-1", vol: .32, laco: 4.5 }, PINTINHO = { nome: "semaforo-2", vol: .24, laco: 5.04 };
 const LUGARES = {
   loja: { musica: LOJA, fundos: { loja: 1 }, soltos: [], piso: "madeira" },
-  escada: { musica: LOJA, fundos: { cidade: .35 }, soltos: [], piso: "pedra" }, // a música abafa conforme se sobe (andar)
-  rua: { musica: "rua", fundos: { cidade: .4, multidao: .45 }, soltos: [[["carro-1", "carro-2"], .13, 14, 34, CARRO_LONGE], [["semaforo-1", "semaforo-2"], .22, 25, 50], [["trem"], .3, 45, 90]], piso: "pedra" },
+  escada: { musica: LOJA, fundos: { cidade: .35 }, soltos: [], sinal: PINTINHO, piso: "pedra" }, // a música abafa conforme se sobe (andar)
+  rua: { musica: "rua", fundos: { cidade: .4, multidao: .45 }, sinal: PINTINHO, soltos: [[["carro-1", "carro-2"], .13, 14, 34, CARRO_LONGE], [["trem"], .3, 45, 90]], piso: "pedra" },
   oficina: { musica: "oficina", vol: .85, fundos: { loja: .5 }, soltos: [[["ferramenta-1", "ferramenta-2", "ferramenta-3"], .25, 6, 18]], piso: "madeira" },
   casa: { musica: "casa", fundos: { cidade: .06 }, soltos: [[["sino-templo"], .1, 90, 200, 700]], piso: "tatame" },
   varanda: { musica: "casa", corte: 750, vol: .55, fundos: { cidade: .22, folhas: .25 }, soltos: [[["furin"], .35, 9, 26], [["sino-templo"], .3, 45, 110]], piso: "pedra" },
@@ -28,7 +32,7 @@ const PASSEIOS = {
   parque: { musica: "parque", fundos: { folhas: .7, passaros: .6, agua: .18 }, soltos: [], piso: "cascalho" },
   templo: { musica: "santuario", vol: .7, fundos: { folhas: .3, multidao: .4 }, soltos: [[["sino-templo"], .45, 40, 80]], piso: "pedra" },
   santuario: { musica: "santuario", fundos: { folhas: .8, passaros: .25 }, soltos: [[["sino-templo"], .5, 35, 70], [["bambu"], .4, 12, 28]], piso: "pedra" },
-  shibuya: { musica: "shibuya", fundos: { cidade: .5, multidao: .9 }, soltos: [[["semaforo-1", "semaforo-2"], .35, 12, 25], [["carro-1", "carro-2"], .15, 12, 30, CARRO_LONGE], [["trem"], .3, 40, 80]], piso: "pedra" },
+  shibuya: { musica: "shibuya", fundos: { cidade: .5, multidao: .9 }, sinal: CUCO, soltos: [[["carro-1", "carro-2"], .15, 12, 30, CARRO_LONGE], [["trem"], .3, 40, 80]], piso: "pedra" },
   rio: { musica: "rio", fundos: { agua: .6, cidade: .3 }, soltos: [[["trem"], .25, 40, 80]], piso: "pedra" },
   mar: { musica: "mar", fundos: { ondas: .8, vento: .2 }, soltos: [[["tonbi"], .4, 14, 34]], piso: "pedra" },
 };
@@ -112,6 +116,24 @@ function ajustarFundos(quais) {
   }
 }
 
+// O aviso dos semáforos: s é o que sinal() devolveu, r a gravação do lugar. Some com a distância e vem do lado de onde está a faixa.
+let aviso = null; // o que está tocando: { nome, f, g, p }
+function avisarPedestres(r, s, cam, abafa = 1) {
+  const nome = r && s?.aberto && cam && !document.hidden ? r.nome : null, ctx = audio().ctx;
+  if (aviso && aviso.nome !== nome) { const { f, g } = aviso; g?.gain.setTargetAtTime(0, ctx.currentTime, .04); f?.stop(ctx.currentTime + .4); aviso = null; }
+  if (!nome) return;
+  if (!aviso) {
+    const novo = aviso = { nome };
+    abrir(nome).then(a => { if (!a || aviso !== novo) return; // fechou enquanto carregava
+      const f = novo.f = ctx.createBufferSource(), g = novo.g = ctx.createGain(), p = novo.p = ctx.createStereoPanner();
+      f.buffer = a; f.loop = true; f.loopStart = INICIO; f.loopEnd = INICIO + r.laco; g.gain.value = 0; f.connect(g).connect(p).connect(saida); f.start(0, INICIO); });
+  }
+  if (!aviso.g) return;
+  const dx = s.x - cam.position.x, dz = s.z - cam.position.z, d = Math.hypot(dx, dz), longe = Math.max(0, d - s.raio) / 14, e = cam.matrixWorld.elements;
+  aviso.g.gain.setTargetAtTime(r.vol * abafa / (1 + longe * longe), ctx.currentTime, .06);
+  aviso.p.pan.setTargetAtTime(d > s.raio ? (dx * e[0] + dz * e[2]) / d * .6 : 0, ctx.currentTime, .1);
+}
+
 // ---------- em que lugar estou ----------
 let lugar = null, atual = null, passeio = null, extras = {}, esperas = [], comSom = false;
 const sorteio = (a, b) => a + Math.random() * (b - a);
@@ -173,7 +195,8 @@ export function andar({ casa, camera, escada }) {
   });
   const cam = passeio ? passeio.camera : casa ? casa.camera : camera;
   if (cam) passos(cam);
+  avisarPedestres(atual.sinal, passeio ? passeio.sinal?.() : escada.sinal(), cam, onde === "escada" ? (escada.chao(camera.position.z) / escada.chao(99)) ** 2 : 1);
 }
 
 // Para testes: window.sonsDoLugar diz o que está tocando.
-window.sonsDoLugar = { receita, estado: () => ({ lugar, musica: musicaAtual(), fundos: [...fundos].map(([n, f]) => [n, f.vol, !!f.fonte]), soltos: tocando.size }) };
+window.sonsDoLugar = { receita, estado: () => ({ lugar, musica: musicaAtual(), fundos: [...fundos].map(([n, f]) => [n, f.vol, !!f.fonte]), soltos: tocando.size, aviso: aviso?.g ? { nome: aviso.nome, vol: aviso.g.gain.value, lado: aviso.p.pan.value } : null }) };

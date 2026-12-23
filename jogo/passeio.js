@@ -156,7 +156,7 @@ export function criarPasseios({ renderer, SAVE, FICHAS, LENTES, salvar, avisar, 
     const naSaida = () => Math.hypot(camera.position.x - lugar.saida[0], camera.position.z - lugar.saida[2]) < 1.7;
     const naCaixa = () => !!rezar && !!lugar.naCaixa?.(camera.position.x, camera.position.z);
     document.body.classList.add("no-passeio"); lugar.posicionar(T); preparar(perfilEscolhido());
-    dispatchEvent(new CustomEvent("som:lugar", { detail: { lugar: idLugar, hora, tempo: sit.tempo, evento: sit.eventos[0] || null, acontecimento: sit.acontecimento, estacao: sit.estacao, camera } }));
+    dispatchEvent(new CustomEvent("som:lugar", { detail: { lugar: idLugar, hora, tempo: sit.tempo, evento: sit.eventos[0] || null, acontecimento: sit.acontecimento, estacao: sit.estacao, camera, sinal: () => lugar.sinal?.(T) } }));
     atual = {
       passeio: true, rito: idLugar, cena, camera, lugar, sit, disparo, estado: E, digitais: 0, feitas, pronto: Promise.resolve(lugar.pronto), chao: lugar.chao, livre: (x, z) => lugar.livre(x, z), mirar: () => null, lugarNome: L.nome,
       get ritmo() { return erguida ? .5 : 1.75; }, get parado() { return expondo || (erguida && E.tripe); }, get erguida() { return erguida; }, get expondo() { return expondo; }, get perfil() { return P; }, get T() { return T; }, set T(v) { T = v; },

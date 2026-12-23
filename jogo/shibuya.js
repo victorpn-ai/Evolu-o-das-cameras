@@ -9,6 +9,7 @@ import { mergeGeometries } from "./vendor/addons/utils/BufferGeometryUtils.js";
 import { GLTFLoader } from "./vendor/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "./vendor/addons/libs/meshopt_decoder.module.js";
 import { novoCarro } from "./carros3d.js";
+import { gente as multidao } from "./passeios/base.js";
 
 export const PRACA = 21.3;          // a partir deste x a rua se abre no cruzamento
 const VIADUTO = [-31, -26.4];       // x do viaduto
@@ -95,11 +96,13 @@ export function montarShibuya({ fora, f, Q, H, ZF, ZMEIO, ZLA, ZP, obstaculos })
   for (let i = 0; i < 4; i++) { const v = new THREE.Mesh(new THREE.BoxGeometry(2.7, 2.9, 14.6), [mTrem, mTrem, mTeto, mTeto, mTeto, mTeto]); v.position.set((V0 + V1) / 2, vb + 2.9, i * 15); trem.add(v); }
   trem.visible = false; fora.add(trem);
 
-  // ---------- semáforos do cruzamento de pedestres: vermelhos, por isso ninguém atravessa ----------
-  for (const [x, z, s] of [[7.85, ZLA + .45, -1], [4.25, ZMEIO - .4, 1], [7.85, ZMEIO - .4, 1]]) {
-    cano([x, H, z], [x, H + 3.3, z], .05, Q.ferro, 12); bloco(x - .17, x + .17, H + 2.35, H + 3.05, z + (s < 0 ? -.3 : .06), z + (s < 0 ? -.06 : .3), Q.preto);
-    const zc = z + s * .302, vermelho = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, .22, .12) });
-    const b = new THREE.Mesh(new THREE.CircleGeometry(.05, 16), vermelho), c = new THREE.Mesh(new THREE.PlaneGeometry(.09, .17), vermelho); b.position.set(x, H + 2.92, zc); c.position.set(x, H + 2.77, zc); for (const o of [b, c]) { o.rotation.y = s < 0 ? Math.PI : 0; fora.add(o); } halo(0xff3a20, .7, .7, x, H + 2.85, zc, .35);
+  // ---------- semáforos de pedestres ----------
+  // [x, z, giro]: três na faixa em frente à loja e dois nas esquinas de lá do cruzamento. Em cima o vermelho, embaixo o verde (veja acenderSinal).
+  const mPare = new THREE.MeshBasicMaterial(), mSiga = new THREE.MeshBasicMaterial(), brilhos = [];
+  for (const [x, z, g] of [[7.85, ZLA + .45, Math.PI], [4.25, ZMEIO - .4, 0], [7.85, ZMEIO - .4, 0], [33.1, 6.5, -Math.PI / 2], [32.6, 11.9, -Math.PI / 2]]) {
+    const xc = x + Math.sin(g) * .302, zc = z + Math.cos(g) * .302, figura = (geo, m, y) => { const o = new THREE.Mesh(geo, m); o.position.set(xc, H + y, zc); o.rotation.y = g; fora.add(o); };
+    cano([x, x > PRACA ? RUA : H, z], [x, H + 3.3, z], .05, Q.ferro, 12); bloco(-.17, .17, 2.35, 3.05, .06, .3, Q.preto, matriz(x, H, z, 0, g));
+    for (const [m, y, cor, siga] of [[mPare, 2.8, 0xff3a20, false], [mSiga, 2.45, 0x30ffb0, true]]) { figura(new THREE.CircleGeometry(.045, 16), m, y + .125); figura(new THREE.PlaneGeometry(siga ? .13 : .085, .15), m, y); brilhos.push([halo(cor, .7, .7, xc, H + y + .05, zc, .35), siga]); }
   }
 
   // ---------- árvores de inverno com luzinhas ----------
@@ -138,8 +141,13 @@ export function montarShibuya({ fora, f, Q, H, ZF, ZMEIO, ZLA, ZP, obstaculos })
   for (const x of [-12.85, 12.2]) { for (const y of [.42, .82]) chapa(zebra, 1.8, .2, x, H + y, ZF + 1, Math.PI / 2); for (const z of [ZF + .15, ZF + 1, ZF + 1.85]) { cano([x, H + .95, z], [x - .22, H, z], .018, Q.branco, 8); cano([x, H + .95, z], [x + .22, H, z], .018, Q.branco, 8); }
     const p = impresso(letreiro([["歩道工事中", 1], ["ご迷惑をおかけします", .5]], { w: 512, h: 256, fundo: "#f6f1df", cor: "#1b3f8f" })); p.side = THREE.DoubleSide; chapa(p, .8, .4, x + (x < 0 ? .03 : -.03), H + 1.2, ZF + 1, x < 0 ? Math.PI / 2 : -Math.PI / 2); }
 
-  // Sinal do cruzamento, em segundos de cada ciclo: primeiro atravessa a gente, depois passam os carros.
-  const CICLO = 34; let tempo = 0;
+  // Sinal, em segundos de cada ciclo, igual no cruzamento e na faixa em frente à loja: até PISCA o boneco está verde e toca o
+  // aviso sonoro (ambiente.js), até FECHA ele pisca, sem som, e depois passam os carros, nos segundos que estão em CAMINHOS.
+  const CICLO = 34, PISCA = 10.5, FECHA = 14; let tempo = 0;
+  function acenderSinal() {
+    const t = tempo % CICLO, siga = t < PISCA || (t < FECHA && Math.floor(t * 3) % 2 > 0), pare = t >= FECHA;
+    mPare.color.setRGB(1, .03, .01).multiplyScalar(pare ? 1 : .06); mSiga.color.setRGB(0, .62, .3).multiplyScalar(siga ? 1 : .06); for (const [h, s] of brilhos) h.visible = s ? siga : pare;
+  }
 
   // ---------- gente ----------
   // Cada parte do corpo é uma malha repetida; as pernas balançam. Uns andam na calçada de lá, a maioria atravessa o cruzamento.
@@ -193,6 +201,16 @@ export function montarShibuya({ fora, f, Q, H, ZF, ZMEIO, ZLA, ZP, obstaculos })
     });
     for (const m of Object.values(I)) m.instanceMatrix.needsUpdate = true;
   }
+  // Na faixa em frente à loja, cada um tem a sua raia: atravessa num ciclo e volta no outro. Quem encontra o jogador no caminho dá a volta nele.
+  const daFaixa = new THREE.Group(); fora.add(daFaixa); // sem sombra, como o resto da gente: as sombras da rua são paradas
+  const RAIAS = [[4.95, 1.2, .5], [5.6, 1.35, 1.5], [6.28, 1.15, .9], [6.95, 1.28, .3]], jogador = { x: 0, z: 0 }; // x, velocidade, atraso
+  const naFaixa = multidao(daFaixa, [{ n: RAIAS.length, pose(t, i) {
+    const [raia, v, atraso] = RAIAS[i], n = Math.floor(t / CICLO), s = (n + i) % 2 ? -1 : 1, perto = ZMEIO - .3 - (i % 3) * .09, longe = ZLA + .2 + (i % 2) * .07, L = longe - perto; // s: 1 vai para lá, -1 vem para cá
+    const andou = Math.max(0, Math.min(L, (t - n * CICLO - atraso) * v)), chegou = Math.max(0, Math.min(1, (t - n * CICLO - atraso - L / v - .4) / 1.1)); // chegou: meia-volta, para esperar o próximo
+    const z = s > 0 ? perto + andou : longe - andou, dz = z - jogador.z, dx = raia - jogador.x, folga = Math.sqrt(Math.max(0, .42 - dz * dz));
+    return { x: Math.abs(dx) < folga ? jogador.x + (dx < 0 ? -folga : folga) : raia, z, giro: (s > 0 ? 0 : Math.PI) + chegou * Math.PI + Math.sin(i * 2.7) * .12, d: andou, anda: andou > 0 && andou < L ? 1 : 0 };
+  } }], { chao: (x, z) => z > ZMEIO && z < ZLA - .15 ? RUA : H, semente: 4 });
+  daFaixa.traverse(o => { o.castShadow = false; });
   // as cores das pernas vêm em pares
   { const c = new THREE.Color(); gente.forEach((p, i) => { I.perna.setColorAt(i * 2, c.set(p.calca)); I.perna.setColorAt(i * 2 + 1, c); }); }
 
@@ -203,12 +221,12 @@ export function montarShibuya({ fora, f, Q, H, ZF, ZMEIO, ZLA, ZP, obstaculos })
 
   // ---------- trajeto dos carros ----------
   // Mão inglesa. Todo caminho começa e acaba atrás de um prédio, fora da vista de quem está na calçada, e vira nas duas pontas da rua.
-  // Cada um é uma lista de pontos; [x, z, raio] arredonda a esquina. sinal: onde o carro para e em que segundos do ciclo pode seguir.
+  // Cada um é uma lista de pontos; [x, z, raio] arredonda a esquina. sinais: onde o carro para e em que segundos do ciclo pode seguir, na ordem do caminho.
   const CAMINHOS = [
-    { pts: [[-49.5, -3], [-49.5, 8.7, 3.3], [25, 8.7, 3.3], [25, -4.8]], sinal: [18.3, 8.7, 16, 28] },    // vem do viaduto e dobra à esquerda no cruzamento
-    { pts: [[25, 21.6], [25, 11.2, 3.3], [-50.6, 11.2, 3.3], [-50.6, 21]], sinal: [25, 20.3, 16, 20] },   // vem do sul do cruzamento
-    { pts: [[29.3, -4.8], [29.3, 11.2, 6], [-50.6, 11.2, 3.3], [-50.6, 21]], sinal: [29.3, -.3, 22, 27.5] }, // vem do norte
-  ].map(({ pts, sinal }) => {
+    { pts: [[-49.5, -3], [-49.5, 8.7, 3.3], [25, 8.7, 3.3], [25, -4.8]], sinais: [[1.1, 8.7, 15.5, 31.5], [18.3, 8.7, 16, 28]] },    // vem do viaduto e dobra à esquerda no cruzamento
+    { pts: [[25, 21.6], [25, 11.2, 3.3], [-50.6, 11.2, 3.3], [-50.6, 21]], sinais: [[25, 20.3, 16, 20], [10.9, 11.2, 15.5, 31.5]] },   // vem do sul do cruzamento
+    { pts: [[29.3, -4.8], [29.3, 11.2, 6], [-50.6, 11.2, 3.3], [-50.6, 21]], sinais: [[29.3, -.3, 22, 27.5], [10.9, 11.2, 15.5, 31.5]] }, // vem do norte
+  ].map(({ pts, sinais }) => {
     const curva = new THREE.CurvePath(), v = (p) => new THREE.Vector3(p[0], 0, p[1]); let de = v(pts[0]);
     for (let i = 1; i < pts.length; i++) {
       const p = v(pts[i]), r = pts[i][2]; if (!r) { curva.add(new THREE.LineCurve3(de, p)); break; }
@@ -219,9 +237,9 @@ export function montarShibuya({ fora, f, Q, H, ZF, ZMEIO, ZLA, ZP, obstaculos })
     // velocidade em cada ponto: 9 m/s na reta, 4,4 nas curvas, freando e acelerando aos poucos
     const vel = P.map((p, i) => { const a = P[Math.max(0, i - 2)], b = P[Math.min(n, i + 2)]; return Math.abs((p.x - a.x) * (b.z - p.z) - (p.z - a.z) * (b.x - p.x)) > .01 ? 4.4 : 9; });
     for (let i = n - 1; i >= 0; i--) vel[i] = Math.min(vel[i], Math.sqrt(vel[i + 1] ** 2 + 5 * passo)); for (let i = 1; i <= n; i++) vel[i] = Math.min(vel[i], Math.sqrt(vel[i - 1] ** 2 + 4 * passo));
-    let para = 0, menor = 1e9; P.forEach((p, i) => { const d = Math.hypot(p.x - sinal[0], p.z - sinal[1]); if (d < menor) { menor = d; para = i * passo; } });
+    const paradas = sinais.map(([x, z, abre, fecha]) => { let em = 0, menor = 1e9; P.forEach((p, i) => { const d = Math.hypot(p.x - x, p.z - z); if (d < menor) { menor = d; em = i * passo; } }); return { em, abre, fecha }; });
     const em = (s, alvo) => { const k = Math.max(0, Math.min(n - 1e-6, s / passo)), i = Math.floor(k); return alvo.lerpVectors(P[i], P[i + 1], k - i); };
-    return { L, em, para, verde: [sinal[2], sinal[3]], vel: (s) => vel[Math.max(0, Math.min(n, Math.round(s / passo)))] };
+    return { L, em, paradas, vel: (s) => vel[Math.max(0, Math.min(n, Math.round(s / passo)))] };
   });
   const VOLTAS = [[0], [1, 0], [2, 1]], EIXO = 1.3, _t = new THREE.Vector3(), _d = new THREE.Vector3(); // que caminhos cada carro alterna; meia distância entre eixos
   function porNoCaminho(c) { // as rodas da frente e as de trás seguem o caminho; o carro vai entre elas
@@ -233,10 +251,10 @@ export function montarShibuya({ fora, f, Q, H, ZF, ZMEIO, ZLA, ZP, obstaculos })
         c.espera -= dt; if (c.espera > 0) continue;
         c.caminho = CAMINHOS[VOLTAS[carros.indexOf(c) % 3][c.vez % VOLTAS[carros.indexOf(c) % 3].length]]; c.s = EIXO; c.v = c.caminho.vel(EIXO);
         porNoCaminho(c); if (carros.some(o => o !== c && o.g.visible && o.g.position.distanceTo(c.g.position) < 9)) { c.espera = 1; continue; }
-        c.vez++; c.trocar?.(); c.g.visible = true; if (c.caminho.para - c.s < 6) c.v = 0; // nasce parado no sinal
+        c.vez++; c.trocar?.(); c.g.visible = true; if (c.caminho.paradas[0].em - c.s < 6) c.v = 0; // nasce parado no sinal
       }
-      const { caminho: k, g } = c, t = tempo % CICLO, falta = k.para - c.s, fechado = !(t > k.verde[0] && t < k.verde[1]); let alvo = k.vel(c.s + .5);
-      if (fechado && falta > -.2 && c.v ** 2 / 9 < falta + .4) alvo = Math.min(alvo, Math.sqrt(5 * Math.max(0, falta)));
+      const { caminho: k, g } = c, t = tempo % CICLO; let alvo = k.vel(c.s + .5);
+      for (const { em, abre, fecha } of k.paradas) { const falta = em - c.s; if ((t < abre || t > fecha) && falta > -.2 && c.v ** 2 / 9 < falta + .4) alvo = Math.min(alvo, Math.sqrt(5 * Math.max(0, falta))); }
       const ux = Math.cos(g.rotation.y), uz = -Math.sin(g.rotation.y); // quem está logo à frente, na mesma direção
       for (const o of carros) { if (o === c || !o.g.visible) continue; const x = o.g.position.x - g.position.x, z = o.g.position.z - g.position.z, frente = x * ux + z * uz; if (frente > 0 && frente < 26 && Math.abs(x * uz - z * ux) < 1.7) alvo = Math.min(alvo, Math.sqrt(5 * Math.max(0, frente - (c.g.userData.comprimento + o.g.userData.comprimento || 8.8) / 2 - 1))); }
       c.v = alvo > c.v ? Math.min(alvo, c.v + 2.4 * dt) : Math.max(alvo, c.v - 9 * dt); if (c.v < .03) c.v = 0;
@@ -245,7 +263,7 @@ export function montarShibuya({ fora, f, Q, H, ZF, ZMEIO, ZLA, ZP, obstaculos })
     }
   }
 
-  andarGente(.01);
+  andarGente(.01); acenderSinal();
   return {
     asfalto,
     // true uma vez quando chega modelo novo: as sombras paradas da rua precisam ser refeitas
@@ -260,8 +278,10 @@ export function montarShibuya({ fora, f, Q, H, ZF, ZMEIO, ZLA, ZP, obstaculos })
       }
       fora.add(g);
     },
-    andar(dt) {
-      tempo += dt; andarGente(dt);
+    // o aviso sonoro dos semáforos: só com o boneco verde aceso, sem piscar. x, z, raio: de onde ele sai
+    sinal: () => ({ aberto: tempo % CICLO < PISCA, x: 6, z: 10, raio: 3 }),
+    andar(dt, pos) {
+      tempo += dt; andarGente(dt); acenderSinal(); jogador.x = pos.x; jogador.z = pos.z; naFaixa.posicionar(tempo);
       for (const t of teloes) { const q = Math.floor((tempo + t.atraso) / 7) % 4; if (q !== t.quadro) { t.quadro = q; t.t.offset.y = q * .25; } }
       andarCarros(dt);
       const k = (tempo + 20) % 34, z = 62 - k * 13; trem.visible = z > -90; trem.position.z = z;
