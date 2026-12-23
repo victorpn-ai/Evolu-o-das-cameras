@@ -121,7 +121,8 @@ export const PAGINAS = [
     <section><h3>Sempre</h3>${teclas([[k("G"), "Abrir e fechar este guia"], [k("M"), "Ligar e desligar a música"], [k("Esc"), "Pausar"]])}</section>
     <section><h3>Imagem</h3>${teclas([[k("T"), "Trocar a textura dos modelos 3D"], [k("P"), "Medidor de desempenho"]])}</section>
     </div>
-    <p class="gu-nota">Tem um modelo 3D em .glb? Arraste o arquivo para a janela e ele aparece em cima do balcão.</p>` },
+    <p class="gu-nota">Tem um modelo 3D em .glb? Arraste o arquivo para a janela e ele aparece em cima do balcão.</p>
+    <p class="gu-nota">Parte dos objetos da casa vem do Google Scanned Objects, © Google Research, licença <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, com malha e textura reduzidas. <a href="modelos/casa/CREDITOS.md" target="_blank" rel="noopener">Lista e créditos dos modelos</a>.</p>` },
 ];
 
 // Monta o guia dentro de "caixa". aoFechar é chamado quando o jogador sai dele.
