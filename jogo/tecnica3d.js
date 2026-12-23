@@ -7,6 +7,7 @@
 import * as THREE from "three";
 import { criarVendedor } from "./vendedor.js";
 import { miniatura } from "./casa.js";
+import { porObjetos, OFICINA } from "./objetos3d.js";
 import { mat, caixa, cano, torno, bola, cabo, placa, grupo, muro, pintar, madeira, juntar } from "./formas3d.js";
 
 const XE = -1.8, XD = 1.8, FUNDO = -4.3, TETO = 2.55;
@@ -64,10 +65,9 @@ export function montarTecnica({ env, sombra = () => {} }) {
   for (let i = 0; i < 3; i++) { const n = quadro(escrito(256, 420, "#27476b", [["修理屋"[i], 1]], "#f3ead2"), lp / 3 - .02, .44, PORTA[0] + lp / 6 + i * lp / 3, 1.83, .06); n.material.side = THREE.DoubleSide; }
   quadro(escrito(256, 128, "#f6f1df", [["営業中", 1.3], ["ABERTO", .7]], "#b3221a", "#b3221a"), .24, .12, xp + .02, 1.45, -.076, Math.PI);
   caixa(cena, .8, .012, .5, xp, 0, -.42, mat(0x3b3a38, 1), .004); // capacho
-  // na soleira da vitrine: rádio velho, planta e câmeras prontas
+  // na soleira da vitrine: câmeras prontas para retirar
   const peitoril = caixa(cena, JAN[1] - JAN[0] + .1, .03, .3, (JAN[0] + JAN[1]) / 2, .72, -.2, MAD, .004);
   ["tlr", "rf", "medio", "slr"].forEach((f, i) => { const m = miniatura(f, i !== 3); m.position.set(-1.25 + i * .3, .75, -.2); m.rotation.y = Math.PI + (i - 1.5) * -.12; cena.add(m); });
-  { cano(cena, .06, .045, .1, .08, .75, -.2, mat(0xb06a45, .8), 24); for (let i = 0; i < 9; i++) { const a = i * 2.4, f = cabo(cena, [[.08, .84, -.2], [.08 + Math.cos(a) * .05, .95 + (i % 3) * .03, -.2 + Math.sin(a) * .05], [.08 + Math.cos(a) * .12, .93 + (i % 4) * .035, -.2 + Math.sin(a) * .1]], .006, mat(0x4b7a44, .8), 8); f.scale.y = 1; } }
 
   // ---------- balcão ----------
   const B = BALCAO, xb = (B.x0 + B.x1) / 2, zb = (B.z0 + B.z1) / 2, lb = B.x1 - B.x0;
@@ -81,21 +81,13 @@ export function montarTecnica({ env, sombra = () => {} }) {
   [[.012, .008], [.02, .004], [.016, .01], [.026, .005], [.01, .012]].forEach(([r, h], i) => cano(cena, r, r, h, .43 + (i % 3) * .05, y0 + .005, zb - .08 + (i / 3 | 0) * .06, i % 2 ? LATAO : ACO, 24));
   for (let i = 0; i < 5; i++) { const g = grupo(cena, .06 + i * .018, y0 + .01, zb + .03, 0), h = cano(g, .0018, .0018, .075, 0, 0, 0, ACO, 8), c = cano(g, .0042, .0042, .05, 0, .075, 0, [VERM, LATAO, PRETO, ACO, OPTICO][i], 12); g.rotation.x = -Math.PI / 2; h.castShadow = c.castShadow = false; }
   caixa(cena, .16, .012, .1, .5, y0, zb + .16, ACO, .004);
-  // campainha e bloco de recibos do lado do cliente
-  torno(cena, [[0, 0], [.04, 0], [.042, .008], [.036, .02], [.02, .034], [.005, .038], [.005, .048], [0, .048]], -.55, y0, zb + .12, LATAO);
+  // bloco de recibos do lado do cliente
   caixa(cena, .15, .012, .21, -.82, y0, zb + .06, PAPEL, .001); { const p = caixa(cena, .008, .008, .14, -.72, y0 + .012, zb + .06, PRETO, .003); p.rotation.y = .4; }
-  // luminária de braço com lupa
-  { const x = 1.1, z = zb - .08; cano(cena, .07, .075, .02, x, y0, z, PRETO); cabo(cena, [[x, y0 + .02, z], [x + .03, y0 + .22, z], [x - .02, y0 + .4, z]], .008, ACO, 12); cabo(cena, [[x - .02, y0 + .4, z], [x - .16, y0 + .5, z + .02], [x - .3, y0 + .46, z + .05]], .008, ACO, 12);
-    const a = torno(cena, [[.055, 0], [.085, 0], [.09, .02], [.085, .035], [.055, .035]], x - .37, y0 + .43, z + .05, PRETO); a.rotation.z = .12; const v = cano(cena, .055, .055, .006, x - .37, y0 + .44, z + .05, VIDRO); v.castShadow = false; }
-  // caixa registradora antiga, à direita
-  { const g = grupo(cena, 1.42, y0, zb, 0); caixa(g, .36, .1, .34, 0, 0, 0, mat(0x5b3a22, .5), .01); caixa(g, .32, .16, .24, 0, .1, -.03, VERM, .03); const t = caixa(g, .28, .02, .16, 0, .19, .1, PRETO, .006); t.rotation.x = .45; for (let i = 0; i < 15; i++) { const b = cano(g, .011, .011, .012, -.1 + (i % 5) * .05, .222 - (i / 5 | 0) * .018, .06 + (i / 5 | 0) * .04, i % 4 ? PAPEL : LATAO, 12); b.rotation.x = .45; } caixa(g, .2, .07, .04, 0, .26, -.08, LATAO, .006); }
 
   // ---------- atrás do balcão: painel de ferramentas, bancada e prateleiras ----------
   const furos = pintar(1024, 512, (g, w, h) => { g.fillStyle = "#5f7f77"; g.fillRect(0, 0, w, h); g.fillStyle = "#33463f"; for (let y = 16; y < h; y += 32) for (let x = 16; x < w; x += 32) { g.beginPath(); g.arc(x, y, 3.4, 0, 7); g.fill(); } });
   caixa(cena, 1.7, .78, .02, .3, 1.2, FUNDO + .02, mat(0xffffff, .8, 0, { map: furos }), 0);
   const zf = FUNDO + .045, ferro = (x, y, f) => f(grupo(cena, x, y, zf));
-  for (let i = 0; i < 9; i++) ferro(-.42 + i * .07, 1.74, g => { caixa(g, .012, .07 + i % 3 * .015, .012, 0, 0, 0, [VERM, LATAO, OPTICO][i % 3], .004); cano(g, .003, .003, .1 + (i % 4) * .02, 0, -.1 - (i % 4) * .02, 0, ACO, 8); });
-  for (let i = 0; i < 4; i++) ferro(.34 + i * .13, 1.66, g => { for (const s of [-1, 1]) { const c = caixa(g, .014, .13, .01, s * .016, -.1, 0, [VERM, PRETO, mat(0x2c5d8f, .5), PRETO][i], .004); c.rotation.z = s * .12; const p = caixa(g, .012, .055, .01, s * .005, .03, 0, ACO, .002); p.rotation.z = s * -.08; } bola(g, .009, 0, .028, 0, ACO); });
   for (let i = 0; i < 4; i++) ferro(-.38 + i * .17, 1.38, g => { const a = new THREE.Mesh(new THREE.TorusGeometry(.03 + i * .008, .007, 10, 32), i % 2 ? ACO : LATAO); a.castShadow = true; g.add(a); }); // anéis e chaves de lente
   ferro(.52, 1.36, g => { caixa(g, .26, .018, .008, 0, 0, 0, ACO, .001); for (const x of [-.1, -.02]) caixa(g, .012, .06, .008, x, -.05, 0, ACO, .001); }); // paquímetro
   ferro(.92, 1.38, g => { caixa(g, .02, .16, .015, 0, -.08, 0, MAD, .004); caixa(g, .07, .026, .024, 0, .08, 0, ACO, .003); });
@@ -104,8 +96,6 @@ export function montarTecnica({ env, sombra = () => {} }) {
   for (let l = 0; l < 3; l++) for (let c = 0; c < 2; c++) { caixa(cena, .42, .24, .02, 1.05 + c * .45, .06 + l * .26, FUNDO + .42, MAD, .004); bola(cena, .014, 1.05 + c * .45, .18 + l * .26, FUNDO + .44, LATAO); }
   { const g = grupo(cena, -.35, .88, FUNDO + .24); caixa(g, .42, .03, .07, 0, 0, 0, ACO, .006); caixa(g, .08, .12, .08, -.15, .03, 0, mat(0x3f6d62, .45, .2), .012); caixa(g, .06, .08, .06, .15, .03, 0, mat(0x3f6d62, .45, .2), .01); const e = cano(g, .012, .012, .2, 0, 0, 0, ACO); e.rotation.z = Math.PI / 2; e.position.set(0, .09, 0); const d = cano(g, .032, .032, .02, 0, 0, 0, LATAO); d.rotation.z = Math.PI / 2; d.position.set(-.1, .09, 0); }
   { const g = grupo(cena, .95, .88, FUNDO + .22); caixa(g, .5, .025, .12, 0, 0, 0, PRETO, .006); for (const x of [-.14, .12]) caixa(g, .03, .1, .05, x, .025, 0, ACO, .004); const t = cano(g, .04, .04, .4, 0, 0, 0, mat(0x2d2f34, .35, .3)); t.rotation.z = Math.PI / 2; t.position.set(0, .16, 0); const o = cano(g, .052, .046, .07, 0, 0, 0, ACO); o.rotation.z = Math.PI / 2; o.position.set(-.22, .16, 0); } // colimador
-  // rádio que só pega uma estação
-  { const g = grupo(cena, 1.5, .88, FUNDO + .2); caixa(g, .28, .17, .1, 0, 0, 0, VERM, .014); caixa(g, .12, .12, .006, -.06, .025, .05, PRETO, .003); caixa(g, .08, .03, .006, .075, .1, .05, PAPEL, .002); for (const x of [.055, .1]) { const b = cano(g, .012, .012, .012, 0, 0, 0, LATAO); b.rotation.x = Math.PI / 2; b.position.set(x, .055, .055); } cabo(g, [[.12, .17, -.03], [.2, .4, -.03]], .003, ACO, 4); }
   // prateleiras altas com as câmeras que esperam conserto, cada uma com a sua etiqueta amarela
   const FORMAS = ["slr", "tlr", "compacta", "rf", "medio", "dslr", "slr", "lente", "rf", "compacta", "slr", "medio"];
   const TAG = mat(0xf2d23c, .9);
@@ -118,8 +108,7 @@ export function montarTecnica({ env, sombra = () => {} }) {
     for (let l = 0; l < 7; l++) for (let c = 0; c < 9; c++) { const z = z0 + .075 + c * .1375, y = 1.075 + l * .124; caixa(cena, .012, .105, .12, x - .114, y, z, CLARA, .003); const e = placa(cena, .05, .025, x - .121, y + .07, z, RT); e.rotation.y = -Math.PI / 2; bola(cena, .007, x - .125, y + .028, z, LATAO); } }
 
   // ---------- lado do cliente ----------
-  // esquerda: banco de espera e, na parede, uma câmera em vista explodida dentro de uma moldura funda
-  caixa(cena, .36, .05, 1.15, XE + .24, .42, -1.05, mat(0x7a3b2e, .7), .02); for (const z of [-1.52, -.58]) caixa(cena, .32, .42, .04, XE + .24, 0, z, MAD, .004);
+  // esquerda: na parede, uma câmera em vista explodida dentro de uma moldura funda
   { const g = grupo(cena, XE + .05, 1.6, -1.05, Math.PI / 2); caixa(g, 1.25, .56, .02, 0, -.28, -.02, mat(0xf2ecdc, .95), 0); for (const [w, h, x, y] of [[1.31, .04, 0, .27], [1.31, .04, 0, -.31], [.04, .62, -.635, -.31], [.04, .62, .635, -.31]]) caixa(g, w, h, .09, x, y, .02, MAD, .003);
     const p = (geo, m, x, y, rx = Math.PI / 2) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, .03); o.rotation.x = rx; o.castShadow = o.receiveShadow = true; g.add(o); };
     caixa(g, .2, .09, .03, -.42, -.03, .01, mat(0x151516, .9), .008); caixa(g, .2, .035, .035, -.42, .11, .01, ACO, .006); caixa(g, .2, .02, .035, -.42, -.13, .01, ACO, .004); caixa(g, .05, .03, .03, -.42, .165, .01, ACO, .004);
@@ -147,6 +136,7 @@ export function montarTecnica({ env, sombra = () => {} }) {
   const tecnico = criarVendedor({ cena, lugar: TANAKA, cores: CORES, avental: ["修理", "TANAKA"], visual: "tecnico" });
   peitoril.receiveShadow = true;
   juntar(cena, [tecnico.no]); sombra();
+  const pronto = porObjetos(cena, sombra, OFICINA); // caixa registradora, telefone, rádio, microscópio, ferramentas, banco, planta…
 
   // ---------- o que dá para mirar e onde dá para pisar ----------
   const alvo = (w, h, d, x, y, z, abre) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshBasicMaterial({ visible: false })); o.position.set(x, y, z); o.userData.abre = abre; cena.add(o); return o; };
@@ -157,7 +147,7 @@ export function montarTecnica({ env, sombra = () => {} }) {
   const RAIO = .2, solidos = [[XE, XD, FUNDO, B.z1], [XE, XE + .42, -1.63, -.47], [XD - .32, XD, -1.93, -.77], [JAN[0] - .05, JAN[1] + .05, -.35, 0]];
   const livre = (x, z) => x > XE + RAIO && x < XD - RAIO && z < -.1 - RAIO && !solidos.some(([a, b, c, d]) => x > a - RAIO && x < b + RAIO && z > c - RAIO && z < d + RAIO);
   return {
-    tecnica: true, cena, camera, mirar, livre, chao: () => 0, tecnico, lugarDaPorta: new THREE.Vector3(1, 1.5, 0),
+    tecnica: true, cena, camera, pronto, mirar, livre, chao: () => 0, tecnico, lugarDaPorta: new THREE.Vector3(1, 1.5, 0),
     andar: (dt) => tecnico.andar(dt, camera),
     roda(dy) { camera.fov = Math.max(26, Math.min(68, camera.fov + dy * .03)); camera.updateProjectionMatrix(); },
     redimensionar() { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); },

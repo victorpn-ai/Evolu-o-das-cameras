@@ -22,6 +22,7 @@ import { montarEscada, naPortaDaOficina, SAIDA_DA_OFICINA, ESTACAO, naPortaDaEst
 import { montarEstacao } from "./estacao3d.js";
 import { criarPasseios } from "./passeio.js";
 import { montarTecnica } from "./tecnica3d.js";
+import { porObjetos, LOJA } from "./objetos3d.js";
 import { criarVendedor } from "./vendedor.js";
 import { tocar, pararTeste, tocarTeste } from "./sons.js";
 import { desenharAssistencia, avaliarMinha, falaLaudo, TECNICO } from "./assistencia.js";
@@ -651,6 +652,7 @@ let escada;
   quadro(placa(["TAX FREE", ["免税", .8]], { w: 256, h: 128, fundo: "#c3261c" }), .26, .13, 1.62, 1.45, -.03, Math.PI);
   for (let i = 0; i < 6; i++) quadro(papel(i % 2 ? "foto" : "aviso"), .2, .25, .8 + (i % 3) * .3, .9 + (i / 3 | 0) * .3, -.03, Math.PI, raiz, rnd(-.05, .05));
   solido(XE, xp0, -.05, .06); solido(xp1, XD, -.05, .06);
+  solido(1.6, 1.84, -.34, 0); solido(.66, .87, -.3, 0); // extintor e porta-guarda-chuva (objetos3d.js)
 }
 
 // Armários: frente esquerda (de costas para a rua), parede esquerda, fundo, parede direita e a ilha do meio.
@@ -726,7 +728,6 @@ quadro(placa(["ジャンク", ["現状品 · ¥1,000", .5]], { w: 256, h: 160, f
   emFila(.352, z0 - .13, .15, m => { const d = doDia; doDia = null; return d ? camera35(m, d.forma, d) : cameraDoEstoque(m, "raras"); }, (id, x) => etiquetaPreco(b, x, .368, z0 - .06, .032, ITENS[id]));
   emFila(.609, zc + .1, .2, m => lenteSolta(m, false, ESTOQUE?.tirar("lentesRaras")));
   caixa(.45, .004, .32, 1.35, .982, zc + .04, M.tapeteVerde, false);
-  caixa(.3, .13, .26, 2.05, 1.045, zc - .05, M.fundoArmario);
   for (let i = 0; i < 7; i++) { const p = quadro(papel("aviso"), .16, .21, rnd(1.1, 1.75), .988 + i * .0015, zc + rnd(-.12, .12)); p.rotation.set(-Math.PI / 2, 0, rnd(6.28)); }
   for (let i = 0; i < 4; i++) vaga("balcao", new THREE.Vector3(1.15 + i * .15, .98, zc + .14), Math.PI + rnd(-.3, .3));
   solido(x0, XD, -FUNDO, z0);
@@ -789,6 +790,8 @@ const LEVADAS = new Set(SAVE.levadas);
 { const ids = Object.keys(ITENS).filter(id => LEVADAS.has(ITENS[id].n)).map(Number); if (ids.length) { esconderItens(ids); for (const id of ids) delete ITENS[id]; } }
 for (const est of [...Object.values(ITENS), ...DESTAQUES]) aplicarCombinado(SAVE, est); // preços já combinados nesta visita
 atualizarSombras();
+
+const objetosDaLoja = porObjetos(cena, atualizarSombras, LOJA); // caixa registradora, telefone, extintor…
 
 // ---------- carregar modelos GLB ----------
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder); // os .glb vêm compactados com meshopt
@@ -1475,7 +1478,7 @@ const espera = (ms) => new Promise(ok => setTimeout(ok, ms));
 // nada disso acontecer enquanto você anda. Internet lenta não prende: depois de 8 s entra assim mesmo.
 async function aquecer() {
   const cenas = casa ? [casa.cena] : [escada.cena, cena], cam = casa ? casa.camera : camera;
-  await Promise.race([espera(8000), Promise.allSettled([...glbs.values(), casa?.pronto]).then(() => espera(0))]);
+  await Promise.race([espera(8000), Promise.allSettled([...glbs.values(), casa ? casa.pronto : objetosDaLoja]).then(() => espera(0))]);
   await Promise.race([espera(8000), Promise.allSettled(cenas.map(c => renderer.compileAsync(c, cam)))]);
   if (!casa) lotes.atualizar(cam, true);
   for (const c of cenas) { // desenha uma vez também o que está fora da vista
