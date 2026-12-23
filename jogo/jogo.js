@@ -11,7 +11,7 @@ import { MODELOS } from "./modelos.js";
 import { criarEstoque, gerador, faixaIene, MUSEU, marcaDe, forma as formaDe } from "./estoque.js";
 import { criarSinais } from "./marcas.js";
 import { PECAS_VISUAIS, criarLotes, malhaSolta, montarCamera, lenteVisual } from "./provisorias.js";
-import { criarTutorial } from "./tutorial.js";
+import { criarTutorial, prepararPrimeira } from "./tutorial.js";
 import * as carga from "./carregamento.js";
 import { carregar, salvar, zerar, encerrarVisita, registro, iene as ieneFmt } from "./carteira.js";
 import { desenharAlbum, conferirConquistas } from "./album.js";
@@ -77,6 +77,7 @@ const DESTAQUES = ESTOQUE ? ESTOQUE.embaralha([...COM_MODELO.keys()]).slice(0, 1
 { // as da mesma marca ficam lado a lado
   const ordem = [...new Set(DESTAQUES.map(d => marcaDe(d.camera)))]; DESTAQUES.sort((a, b) => ordem.indexOf(marcaDe(a.camera)) - ordem.indexOf(marcaDe(b.camera)));
 }
+prepararPrimeira(SAVE, DESTAQUES); // no tutorial, a Canon A-1 é a primeira compra
 const nomeCamera = (c) => !c ? "" : (c.n || "").startsWith(c.b || "\u0000") ? c.n : `${c.b || ""} ${c.n || ""}`.trim();
 const nomeItem = (it) => it?.lente ? it.lente.nome : nomeCamera(it?.camera);
 
@@ -230,6 +231,7 @@ const M = {
   aluminio: new THREE.MeshStandardMaterial({ color: 0xc3c6ca, metalness: .85, roughness: .32 }),
   cinza: new THREE.MeshStandardMaterial({ color: 0x8b8e92, roughness: .6, metalness: .3 }),
   branco: new THREE.MeshStandardMaterial({ color: 0xf1efe9, roughness: .7 }),
+  preto: new THREE.MeshStandardMaterial({ color: 0x1b1b1d, roughness: .5 }),
   madeira: new THREE.MeshStandardMaterial({ color: 0xc9a46a, roughness: .55 }),
   vidro: new THREE.MeshStandardMaterial({ color: 0xe6f2f0, roughness: .03, transparent: true, opacity: .1, depthWrite: false, side: THREE.DoubleSide, envMapIntensity: 2.2 }),
   fundoArmario: new THREE.MeshStandardMaterial({ color: 0x2a2b2d, roughness: .8 }),
@@ -675,9 +677,12 @@ armario(-.35, -1.6, 0, .9, { alt: 1.85, prof: .35, topo: false }); // ponta da i
 
 // Placas grandes: faixa amarela de liquidação e a placa oval da loja, como nas fotos.
 quadro(placa(["Kamera Mori SALE", ["中古カメラ · レンズ · 特価", .4, .02]], { w: 1024, h: 200, fundo: "#f5d21a", cor: "#111", faixas: [[.8, .06, "#2a5fb0"], [.9, .05, "#2a5fb0"]] }), 2.3, .4, XE + .48, ALT - .2, -2.2, Math.PI / 2);
-{
-  const oval = new THREE.Mesh(new THREE.PlaneGeometry(.75, .3), matTex(placa(["MORI"], { w: 512, h: 200, fundo: "#f5d21a", cor: "#111", oval: true }), .25, true));
-  oval.position.set(-.35, 2.02, -1.41); cena.add(oval);
+{ // luminoso oval de duas faces, em pé no topo da ponta da ilha: caixa com aro, dois pés e a base aparafusada no armário
+  const L = .72, A = .27, z = -1.6, y = 1.907 + A / 2, face = matTex(placa(["MORI"], { w: 512, h: 192, fundo: "#f5d21a", cor: "#111", oval: true }), .3, true);
+  const casco = new THREE.Mesh(new THREE.CylinderGeometry(.5, .5, .07, 64).rotateX(Math.PI / 2), M.preto); casco.scale.set(L, A, 1); casco.position.set(-.35, y, z); casco.castShadow = true; cena.add(casco);
+  for (const s of [-1, 1]) plano(L - .005, A - .005, face, -.35, y, z + s * .0365, s > 0 ? 0 : Math.PI);
+  caixa(.4, .012, .14, -.35, 1.871, z, M.preto); for (const s of [-1, 1]) caixa(.026, .07, .04, -.35 + s * .13, 1.912, z, M.preto);
+  NO_ALTO.push(new THREE.Box3().setFromCenterAndSize(new THREE.Vector3(-.35, y, z), new THREE.Vector3(L + .06, A + .06, .3)));
 }
 
 // Caixotes de junk no chão, encostados nos armários (deixam o corredor bem apertado).

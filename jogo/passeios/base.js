@@ -361,13 +361,15 @@ export function pessoa(cena, x, y, z, giro, roupa, opcoes = {}) {
 }
 export const roupa = (i) => ROUPAS[i % ROUPAS.length];
 // Multidão que anda. caminhos: [{ pts: [[x, z], ...], n, vel?, larg? }]: vai e volta pela linha. chao(x, z) dá a altura.
+// pose(t, i): opcional no caminho, para quem tem roteiro próprio (pts é dispensado); devolve { x, z, giro, d: metros andados, anda: 0 a 1 }.
 // passo(t): opcional, transforma o tempo em distância andada (por exemplo, para esperar o sinal abrir).
 export function gente(cena, caminhos, { chao = () => 0, semente = 1, chuva = false, neve = false, quimonos = 0, passo = null } = {}) {
   const r = gerador(semente * 313), rnd = (a, b) => a + r() * (b - a), tipos = 10, grupos = Array.from({ length: tipos }, () => []);
   const GC = [0x23262e, 0x8fb7d9, 0xc94a4a, 0xf2f2ee, 0x2f5a52, 0xe0b040];
   for (const c of caminhos) {
+    if (c.pose) { for (let i = 0; i < c.n; i++) grupos[r() * tipos | 0].push({ pose: c.pose, i, alt: rnd(.92, 1.06) }); continue; }
     const pts = c.pts.map(([x, z]) => new THREE.Vector2(x, z)), segs = []; let total = 0; for (let i = 1; i < pts.length; i++) { const d = pts[i].distanceTo(pts[i - 1]); segs.push([total, d, pts[i - 1], pts[i]]); total += d; }
-    for (let i = 0; i < c.n; i++) grupos[r() * tipos | 0].push({ segs, total, onde: c.onde, sorte: r(), fase: r() * total * 2, vel: (c.vel || 1.15) * rnd(.82, 1.2), lado: rnd(-1, 1) * (c.larg ?? .8), alt: rnd(.92, 1.06) });
+    for (let i = 0; i < c.n; i++) grupos[r() * tipos | 0].push({ segs, total, sorte: r(), fase: r() * total * 2, vel: (c.vel || 1.15) * rnd(.82, 1.2), lado: rnd(-1, 1) * (c.larg ?? .8), alt: rnd(.92, 1.06) });
   }
   const mt = MATGENTE(), lotes = [];
   grupos.forEach((g, k) => {
@@ -380,14 +382,17 @@ export function gente(cena, caminhos, { chao = () => 0, semente = 1, chuva = fal
   const M = new THREE.Matrix4(), B = new THREE.Matrix4();
   function posicionar(t) {
     for (const { g, corpo, pernas } of lotes) {
-      g.forEach((p, i) => {
-        // onde(t, sorte): para quem espera o sinal; devolve [parte do caminho de 0 a 1, se está indo, se está andando]
-        const w = p.onde?.(t, p.sorte), d = w ? w[0] * p.total * (w[1] ? 1 : -1) + p.fase : (passo ? passo(t) : t) * p.vel + p.fase, volta = d % (p.total * 2), indo = w ? w[1] : volta < p.total, s = w ? w[0] * p.total : indo ? volta : p.total * 2 - volta;
-        const seg = p.segs.find(([a, b]) => s <= a + b) || p.segs[p.segs.length - 1], k = (s - seg[0]) / seg[1], dx = seg[3].x - seg[2].x, dz = seg[3].y - seg[2].y, c = Math.hypot(dx, dz);
-        const x = seg[2].x + dx * k - dz / c * p.lado, z = seg[2].y + dz * k + dx / c * p.lado, giro = Math.atan2(dx, dz) + (indo ? 0 : Math.PI), f = d * 4.4 / p.alt;
-        const anda = w ? +w[2] : passo ? Math.min(1, (passo(t + .1) - passo(t - .1)) / .2) : 1;
+      const por = (i, p, x, z, giro, f, anda) => {
         M.copy(matriz(x, chao(x, z) + Math.abs(Math.sin(f)) * .025 * anda, z, 0, giro, 0, p.alt)); corpo.setMatrixAt(i, M);
         pernas.forEach((o, j) => { B.copy(M).multiply(matriz(0, .82, 0, Math.sin(f + j * Math.PI) * .42 * anda, 0, 0)); o.setMatrixAt(i, B); });
+      };
+      g.forEach((p, i) => {
+        if (p.pose) { const q = p.pose(t, p.i); return por(i, p, q.x, q.z, q.giro, q.d * 4.4 / p.alt, q.anda); }
+        const d = (passo ? passo(t) : t) * p.vel + p.fase, volta = d % (p.total * 2), indo = volta < p.total, s = indo ? volta : p.total * 2 - volta;
+        const seg = p.segs.find(([a, b]) => s <= a + b) || p.segs[p.segs.length - 1], k = (s - seg[0]) / seg[1], dx = seg[3].x - seg[2].x, dz = seg[3].y - seg[2].y, c = Math.hypot(dx, dz);
+        const x = seg[2].x + dx * k - dz / c * p.lado, z = seg[2].y + dz * k + dx / c * p.lado, giro = Math.atan2(dx, dz) + (indo ? 0 : Math.PI), f = d * 4.4 / p.alt;
+        const anda = passo ? Math.min(1, (passo(t + .1) - passo(t - .1)) / .2) : 1;
+        por(i, p, x, z, giro, f, anda);
       });
       corpo.instanceMatrix.needsUpdate = true; pernas.forEach(o => { o.instanceMatrix.needsUpdate = true; });
     }

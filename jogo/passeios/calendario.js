@@ -87,8 +87,8 @@ export const LUGARES = {
 };
 for (const [id, l] of Object.entries(LUGARES)) l.id = id;
 // As duas estações do dia a dia, no mesmo painel. Ficam fora de LUGARES porque não são passeio: não têm hora, encomenda nem conquista.
-export const CASA = { id: "casa", nome: "Sua casa", jp: "坂の上", linha: "JY", num: "12", cor: "#80c241", min: 9, txt: "O seu apartamento, a nove minutos da loja." };
-export const LOJA = { id: "loja", nome: "Kamera Mori", jp: "渋谷", linha: "JY", num: "20", cor: "#80c241", min: 9, txt: "A loja do Mori-san e a oficina do Tanaka-san, na saída 8b." };
+export const CASA = { id: "casa", nome: "Sua casa", jp: "浅草", linha: "G", num: "19", cor: "#ff9500", min: 34, txt: "O seu apartamento em Asakusa, com vista para o Senso-ji. Linha Ginza, direto de Shibuya." };
+export const LOJA = { id: "loja", nome: "Kamera Mori", jp: "渋谷", linha: "G", num: "01", cor: "#ff9500", min: 34, txt: "A loja do Mori-san e a oficina do Tanaka-san, na saída 8b." };
 // O que há num lugar, num dia e numa hora: o que o cenário precisa saber para se montar.
 export function situacao(dia, lugar, hora) {
   const eventos = eventosDe(dia).filter(e => e.lugares.includes(lugar) && (!e.hora || e.hora === hora));

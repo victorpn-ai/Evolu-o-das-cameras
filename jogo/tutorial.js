@@ -6,7 +6,8 @@
 //
 // Começa sozinho em jogo novo. Na tela de entrada dá para pular, ou para fazer de novo num jogo já começado.
 import * as THREE from "three";
-import { secao } from "./estoque.js";
+import { secao, faixaIene } from "./estoque.js";
+import { defeitoDe, valorReal } from "./achados.js";
 import { testesDe, testesFeitos, daTempo } from "./inspecao.js";
 import { custoAvaliacao, TECNICO } from "./assistencia.js";
 import { argumentos, paciencia, PARTE } from "./pechincha.js";
@@ -26,10 +27,24 @@ export function comecarTutorial(s) { s.tutorial = { ativo: true, n0: s.compras.l
 // O teste que mostra o defeito da peça, ou o primeiro da lista se ela não tem defeito que apareça em teste.
 export const testeCerto = (est) => { const ts = testesDe(est); return ts.find(t => est.estado.defeitos.some(d => d.teste === t.id)) || ts[0]; };
 
-// A câmera que o Mori-san separou: SLR de filme dos armários, barata, com um defeito só, e a que sai mais em conta depois do
+// A primeira câmera é sempre a Canon A-1: foi a que o dono do site comprou numa loja como esta, no Japão.
+// Ela já está nos destaques da loja (tem modelo 3D); aqui ganha preço de iniciante e um defeito só, fácil de achar: a espuma desfeita.
+// Vale para a visita inteira (s.primeira), mesmo recarregando a página. Chamar antes de montar etiquetas e modelos.
+export const PRIMEIRA = "a1";
+const PRECO_PRIMEIRA = 23000;
+export function prepararPrimeira(s, destaques) {
+  const est = destaques.find(d => d.camera?.id === PRIMEIRA); if (!est) return;
+  const t = s.tutorial, comeca = !t ? jogoNovo(s) : t.ativo && t.comprou == null && s.compras.length <= t.n0 && t.visita !== s.visitas;
+  if (s.primeira !== s.visitas) { if (!comeca) return; s.primeira = s.visitas; }
+  const [a, b] = faixaIene(est.camera) || [PRECO_PRIMEIRA, PRECO_PRIMEIRA], estado = { nota: "B", defeitos: [defeitoDe("filme", "vedacao")] };
+  Object.assign(est, { estado, antiga: false, precoNum: PRECO_PRIMEIRA, preco: "¥" + PRECO_PRIMEIRA.toLocaleString("en-US"), valor: valorReal((a + b) / 2, estado) });
+}
+
+// A câmera que o Mori-san separou: a A-1, se está à venda e cabe na carteira. Senão, SLR de filme dos armários, barata, com um defeito só, e a que sai mais em conta depois do
 // desconto por ele, para a primeira compra não ser um mau negócio. Se não houver, afrouxa a regra.
 export function escolherPeca(s, pecas) {
   const cabe = (e) => e.precoNum + custoAvaliacao(e.precoNum) <= s.dinheiro;
+  const a1 = pecas.find(({ est: e }) => e.camera?.id === PRIMEIRA && cabe(e)); if (a1) return a1.est;
   const base = pecas.filter(({ est: e }) => e.camera && !e.junk && !e.vitrine && cabe(e) && e.estado?.defeitos.length === 1 && e.estado.defeitos[0].teste);
   const regras = [
     ({ est: e, y }) => secao(e.camera) === "slr" && DIDATICOS.includes(e.estado.defeitos[0].id) && e.precoNum >= PRECO[0] && e.precoNum <= PRECO[1] && y > .8 && y < 1.6,
@@ -59,7 +74,7 @@ export function criarTutorial(x) {
     separada = pecas.find(p => p.est.n === t.peca) || null;
     return separada;
   }
-  const nome = (est) => est.lente ? est.lente.nome : (est.camera.n || "").startsWith(est.camera.b) ? est.camera.n : `${est.camera.b} ${est.camera.n}`;
+  const nome = (est) => est.lente ? est.lente.nome : ((est.camera.n || "").startsWith(est.camera.b) ? est.camera.n : `${est.camera.b} ${est.camera.n}`).replace(/-/g, "\u2011"); // o hífen de "A-1" não quebra a linha
 
   // O passo de agora: { id, titulo, txt, onde?: Vector3, rotulo?, botao?: seletor do botão a destacar }
   function passoAtual() {
@@ -71,7 +86,7 @@ export function criarTutorial(x) {
       if (!casa && c && !c.inspecionado) return { id: "avaliar", titulo: `Peça a análise do ${TECNICO}`,
         txt: x.janela() && dentro ? `Clique em <b>Avaliar</b>. Ele diz todos os defeitos e quanto ela vale de verdade.` : dentro ? `Chegue perto do balcão e clique nele, ou aperte ${k("V")}.` : `A câmera é sua, e só agora ele abre para ver. A oficina fica na rua: saia da loja, suba a escada e entre na porta ao lado com ${k("E")}.`,
         onde: x.tecnico.rosto, rotulo: TECNICO, botao: '#balcao [data-acao="avaliar"]' };
-      if (!casa) return { id: "casa", titulo: "Leve a câmera para casa", txt: dentro ? `${x.janela() ? `Leia o laudo e feche com ${k("V")}. ` : ""}Saia pela porta com ${k("E")}. Você mora a poucas estações daqui: na rua, entre na estação e escolha <b>Sua casa</b>.` : `Você mora a poucas estações daqui. Vá até a estação, na mesma calçada, entre com ${k("E")} e escolha <b>Sua casa</b>. ${k("H")} faz o caminho direto.`,
+      if (!casa) return { id: "casa", titulo: "Leve a câmera para casa", txt: dentro ? `${x.janela() ? `Leia o laudo e feche com ${k("V")}. ` : ""}Saia pela porta com ${k("E")}. Você mora em Asakusa, direto pela linha Ginza: na rua, entre na estação e escolha <b>Sua casa</b>.` : `Você mora em Asakusa, direto pela linha Ginza. Vá até a estação, na mesma calçada, entre com ${k("E")} e escolha <b>Sua casa</b>. ${k("H")} faz o caminho direto.`,
         onde: dentro ? undefined : x.estacao, rotulo: "Estação", botao: "#estacao [data-ir]" };
       const da = c && conhecidos(c).some(d => !impedeTrabalho(s, c, d));
       return { id: "dormir", titulo: "Durma para fechar o dia", txt: `${c?.conserto ? "Ela ficou com o Tanaka-san e volta consertada amanhã." : "Ela já está na estante."}${da ? ` Se quiser, conserte-a antes na bancada (${k("B")}).` : ""} Clique na cama: amanhã a loja tem estoque novo.`, onde: casa.lugarDaCama, rotulo: "Cama" };
@@ -106,7 +121,7 @@ export function criarTutorial(x) {
     const missao = () => {
       ouvir();
       const p = separada;
-      return { txt: p ? `Separei uma para você treinar: a ${nome(p.est)}, ${ondeFica(p)}, por ${p.est.preco}. Alguma coisa nela me incomoda. Pegue e teste. Se achar defeito, volte aqui que a gente conversa sobre o preço. Certeza mesmo, só com o Tanaka, na rua, e ele só abre depois de paga.`
+      return { txt: p ? `Separei uma para você treinar: a ${nome(p.est)}, ${ondeFica(p)}, por ${p.est.preco}.${p.est.camera?.id === PRIMEIRA ? " Outro dia um viajante do Brasil levou uma igual e saiu sorrindo." : ""} Alguma coisa nela me incomoda. Pegue e teste. Se achar defeito, volte aqui que a gente conversa sobre o preço. Certeza mesmo, só com o Tanaka, na rua, e ele só abre depois de paga.`
         : "Escolha uma câmera dos armários, e teste. Se achar defeito, volte aqui que a gente conversa sobre o preço. Certeza mesmo, só com o Tanaka, na rua, e ele só abre depois de paga.", opcoes: [["Vou lá ver", null]] };
     };
     return { txt: "いらっしゃいませ! Bem-vindo à Kamera Mori. Eu sou o Mori, o dono. Primeira vez comprando câmera usada?", opcoes: [

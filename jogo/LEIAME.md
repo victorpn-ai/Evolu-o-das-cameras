@@ -13,7 +13,7 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 - `achados.js`: nota da etiqueta, defeitos escondidos, valor de verdade e compatibilidade de montagem entre lente e câmera.
 - `inspecao.js`: os testes que o jogador escolhe, as pistas e o relógio da loja (duração da tarde e minutos de cada teste).
 - `carregamento.js` e `carregamento.css`: a tela de carregamento (tira de filme) da abertura, das trocas entre loja, rua e casa e da noite de sono. As fotos de `carga/` saem do jogo com `node ferramentas/fotos-da-carga.js`. Ambiente novo: troque por `viajar(...)`, em `jogo.js`, que só mostra o lugar depois de `aquecer()` preparar tudo.
-- `tutorial.js` e `tutorial.css`: o dia 1 guiado (da primeira conversa até dormir). O passo é deduzido do save, da mão e da sacola, então aceita outra ordem, outra peça e recarregar. Regra nova na compra ou na avaliação: confira `passoAtual()`. Para ver de novo: "Fazer o tutorial" ou "Começar do zero" na entrada.
+- `tutorial.js` e `tutorial.css`: o dia 1 guiado (da primeira conversa até dormir). O passo é deduzido do save, da mão e da sacola, então aceita outra ordem, outra peça e recarregar. A primeira câmera é a Canon A-1 (`prepararPrimeira`), com preço e defeito fixos na visita do tutorial. Regra nova na compra ou na avaliação: confira `passoAtual()`. Para ver de novo: "Fazer o tutorial" ou "Começar do zero" na entrada.
 - `carteira.js`: dinheiro, compras e o save no navegador.
 - `balcao.js`: vender e trocar (regras, preços e a tela do balcão) e os preços do conserto.
 - `assistencia.js`: avaliação paga e conserto com o Tanaka-san. `tecnica3d.js`: a oficina dele por dentro (a fachada fica em `escada.js`). `pechincha.js`: baixar o preço mostrando defeitos.
@@ -21,7 +21,7 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 - `carros3d.js`: os carros da rua (modelos de `modelos/rua/`) e o sorteio a cada volta; esportivo japonês aparece em uma de cada sete (`CHANCE_JDM`). Carro novo: uma linha em `ferramentas/objetos-da-rua.mjs`, uma em `CREDITOS.md` e uma em `COMUNS` ou `JDM`. O trajeto fica em `shibuya.js`.
 - `vending3d.js`: as máquinas de bebida da calçada, feitas em código. Marca, cor e arte de cada uma em `MAQUINAS`.
 - `fotos.js`: formato das fotos e dos rolos no save, e as imagens (IndexedDB).
-- `rolo-achado.js`: o rolo esquecido nas câmeras de filme do junk (30% de chance, mais 15 pontos a cada compra sem rolo). Cinco histórias de seis fotos, desenhadas em código na revelação. História nova: uma entrada em `HISTORIAS`.
+- `rolo-achado.js`: o rolo esquecido nas câmeras de filme do junk (30% de chance, mais 15 pontos a cada compra sem rolo). Cinco histórias de seis fotos, desenhadas em código na revelação. História nova: uma entrada em `HISTORIAS`. O rolo do Japão (`rolos/japao.js`) usa fotos de verdade e é o primeiro que o jogador acha; para pôr fotos, `ferramentas/fotos-do-rolo.py` tira os metadados e acerta o tamanho.
 - `revelacao.js` e `revelacao.css`: revelar em casa (o relógio do tanque) ou no laboratório do bairro, a caixa de fotos e a tela do mural. Preços e tempos no topo.
 - `laboratorio3d.js`: o mural da sala e o laboratório sobre a banheira. Se os móveis mudarem, ajuste `MURAL` e `BANHEIRA`.
 - `passeio.js` e `passeio.css`: os passeios para fotografar (painel da estação, câmera na mão, visor e ajustes). `estacao3d.js`: a entrada da estação na rua. Veja "Passeios para fotografar".
@@ -206,7 +206,7 @@ A casa é uma das estações do painel (`CASA` em `passeios/calendario.js`): ent
 A porta de casa abre o mesmo painel, com a loja no lugar da casa. `H` é o atalho, sem passar pelo painel. A sacola precisa estar vazia (pague ou devolva).
 Também dá para ir a pé: na rua, no alto da escada, E leva para casa; na porta de casa, clique ou E leva de volta à rua.
 Os cômodos, os móveis e as paredes que barram ficam em `apartamento.js` (medidas no topo, `solidos` no fim); a cidade vista
-da varanda, com a torre e o trem, fica em `vista3d.js`.
+da varanda fica em `vista3d.js`: a casa é em Asakusa, com uma rua de pedra e casas de madeira em frente (`VIELA`), uma parte do Senso-ji no fim dela e a Skytree ao longe.
 
 ## Pôr uma câmera de verdade (GLB do Meshy ou do Sketchfab)
 1. Copie o arquivo para `jogo/modelos/` (nome sem espaço, ex.: `canon-ae1.glb`).
