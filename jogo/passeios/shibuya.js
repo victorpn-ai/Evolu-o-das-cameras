@@ -114,26 +114,29 @@ export function montar({ cena, renderer, sit }) {
   // Lugares de espera de cada esquina, a 66 cm uns dos outros: cada pessoa tem o seu e ninguém se atravessa.
   for (const e of Object.values(ESQ)) { e.vagas = []; for (let x = e.x[0]; x <= e.x[1]; x += .66) for (let z = e.z[0]; z <= e.z[1]; z += .66) e.vagas.push([x + rnd(-.11, .11), z + rnd(-.11, .11)]); }
   const vaga = (e, x, z) => { let k = 0, m = 1e9; ESQ[e].vagas.forEach(([a, b], i) => { const d = Math.hypot(a - x, (b - z) * 1.6) + rnd(0, 1.6); if (d < m) { m = d; k = i; } }); return ESQ[e].vagas.splice(k, 1)[0]; };
+  // Do lado da estação à esquerda, o caminho até a porta contorna a estátua do Hachikō e o canteiro, por um lado ou pelo outro.
+  const contorno = (e) => { if (e !== "SO") return []; const x = acaso() < .5 ? rnd(-15.2, -13.7) : rnd(-8.2, -7); return [[x, 4.4], [x, .2]]; };
   // a, b: esquinas; pa, pb: onde a faixa começa e acaba, no meio dela; larg: meia largura
   const travessia = (a, b, pa, pb, larg, n) => {
     const gente = Array.from({ length: n }, () => {
       const lado = rnd(-larg, larg), dx = pb[0] - pa[0], dz = pb[1] - pa[1], c = Math.hypot(dx, dz), em = (p) => [p[0] - dz / c * lado, p[1] + dx / c * lado], A = em(pa), Z = em(pb);
-      return { va: vaga(a, ...A), vb: vaga(b, ...Z), A, Z, da: um(ESQ[a].portas), db: um(ESQ[b].portas), espera: rnd(1.5, 9), atraso: rnd(0, 2.6), vel: rnd(1.25, 1.55), sorte: acaso(), giro: rnd(-.35, .35) };
+      return { va: vaga(a, ...A), vb: vaga(b, ...Z), A, Z, da: um(ESQ[a].portas), db: um(ESQ[b].portas), ma: contorno(a), mb: contorno(b), espera: rnd(1.5, 9), atraso: rnd(0, 2.6), vel: rnd(1.25, 1.55), sorte: acaso(), giro: rnd(-.35, .35) };
     });
     // roteiro de uma viagem: porta, vaga, começo da faixa, fim da faixa, porta
     const rota = (p, ida) => {
-      const l = ida ? [p.da, p.va, p.A, p.Z, p.db] : [p.db, p.vb, p.Z, p.A, p.da], d = [0]; for (let i = 1; i < l.length; i++) d.push(d[i - 1] + Math.hypot(l[i][0] - l[i - 1][0], l[i][1] - l[i - 1][1]));
-      const sai = PED + p.atraso, rua = d[3] - d[1], v = Math.max(p.vel * 1.1, rua / (CARROS - 3.2 - sai)); // todos na calçada antes de abrir para os carros
-      return { l, d, sai, v, chega: sai - p.espera - d[1] / p.vel, fim: sai + rua / v };
+      const l = ida ? [p.da, ...p.ma, p.va, p.A, p.Z, ...p.mb.toReversed(), p.db] : [p.db, ...p.mb, p.vb, p.Z, p.A, ...p.ma.toReversed(), p.da], e = 1 + (ida ? p.ma : p.mb).length, d = [0]; // e: a vaga de espera
+      for (let i = 1; i < l.length; i++) d.push(d[i - 1] + Math.hypot(l[i][0] - l[i - 1][0], l[i][1] - l[i - 1][1]));
+      const sai = PED + p.atraso, rua = d[e + 2] - d[e], v = Math.max(p.vel * 1.1, rua / (CARROS - 3.2 - sai)); // todos na calçada antes de abrir para os carros
+      return { l, d, e, sai, v, chega: sai - p.espera - d[e] / p.vel, fim: sai + rua / v };
     };
     for (const p of gente) p.rotas = [rota(p, true), rota(p, false)];
     const pose = (t, i) => {
       const p = gente[i]; let n = Math.floor(t / CICLO), c = t - n * CICLO; const qual = (n) => p.rotas[Math.sin((n + 1) * 12.9898 + p.sorte * 78.233) > 0 ? 0 : 1];
       let r = qual(n), prox = qual(n + 1); if (c - CICLO > prox.chega) { r = prox; c -= CICLO; } // já é a chegada para o próximo sinal
-      const s = c < r.sai ? Math.min(r.d[1], Math.max(0, c - r.chega) * p.vel) : c < r.fim ? r.d[1] + (c - r.sai) * r.v : Math.min(r.d[4], r.d[3] + (c - r.fim) * p.vel);
-      const parado = c < r.sai && s >= r.d[1]; let k = 0; while (k < 3 && s > r.d[k + 1]) k++;
-      const u = (s - r.d[k]) / (r.d[k + 1] - r.d[k] || 1), [x0, z0] = r.l[k], [x1, z1] = r.l[k + 1];
-      return { x: x0 + (x1 - x0) * u, z: z0 + (z1 - z0) * u, giro: parado ? Math.atan2(r.l[3][0] - r.l[1][0], r.l[3][1] - r.l[1][1]) + p.giro : Math.atan2(x1 - x0, z1 - z0), d: s, anda: parado || s <= 0 || s >= r.d[4] ? 0 : 1 };
+      const { l, d, e } = r, u0 = d.length - 1, s = c < r.sai ? Math.min(d[e], Math.max(0, c - r.chega) * p.vel) : c < r.fim ? d[e] + (c - r.sai) * r.v : Math.min(d[u0], d[e + 2] + (c - r.fim) * p.vel);
+      const parado = c < r.sai && s >= d[e]; let k = 0; while (k < u0 - 1 && s > d[k + 1]) k++;
+      const u = (s - d[k]) / (d[k + 1] - d[k] || 1), [x0, z0] = l[k], [x1, z1] = l[k + 1];
+      return { x: x0 + (x1 - x0) * u, z: z0 + (z1 - z0) * u, giro: parado ? Math.atan2(l[e + 2][0] - l[e][0], l[e + 2][1] - l[e][1]) + p.giro : Math.atan2(x1 - x0, z1 - z0), d: s, anda: parado || s <= 0 || s >= d[u0] ? 0 : 1 };
     };
     return { n, pose };
   };
@@ -141,7 +144,7 @@ export function montar({ cena, renderer, sit }) {
   const povo = B.gente(cena, [
     travessia("SO", "NO", [-10, -4.9], [-10, -23.1], 1.9, nn(18)), travessia("SE", "NE", [10, -4.9], [10, -23.1], 1.9, nn(18)), travessia("NO", "NE", [-7.7, -25.4], [7.7, -25.4], 1.7, nn(12)),
     travessia("SO", "NE", [-7.4, -4.9], [7.9, -23.1], 1.8, nn(18)), travessia("SE", "NO", [7.4, -4.9], [-7.9, -23.1], 1.8, nn(18)),
-    { pts: [[-42, -27.4], [-11, -27.4], [-10.4, -95]], n: nn(20), larg: .5 }, { pts: [[42, -27.4], [11, -27.4], [10.4, -95]], n: nn(20), larg: .5 }, { pts: [[-34, 4.2], [34, 4.2]], n: nn(18), larg: 1.2 },
+    { pts: [[-42, -26.6], [-11, -26.6], [-10.4, -95]], n: nn(20), larg: .5 }, { pts: [[42, -26.6], [11, -26.6], [10.4, -95]], n: nn(20), larg: .5 }, { pts: [[-34, 5.3], [34, 5.3]], n: nn(18), larg: 1.2 },
   ], { chao, semente: 21, chuva, neve, quimonos: .1 });
   if (chuva) B.caindo(cena, "chuva", { n: 3000, centro: [0, 0, -10] }).claridade(noite ? .4 : .8); if (neve) B.caindo(cena, "neve", { n: 3000, centro: [0, 0, -10] }).claridade(noite ? .5 : 1);
   const retrato = B.pessoa(cena, 2.7, .14, -2.9, .1, { camisa: 0xe0b23c, calca: 0x2b2e3a, cabelo: 0x17110d }, { braco: chuva ? "guarda" : "solto", guardaChuva: chuva ? 0xe8e4f0 : null, cachecol: sit.estacao === 3 ? 0x7a2f3a : null });
