@@ -65,3 +65,8 @@ footer{margin-top:60px;padding-top:16px;padding-bottom:calc(24px + env(safe-area
 #modal{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:16px;background:rgba(10,8,6,.6)}.mc{background:var(--cd);border-radius:14px;padding:16px;max-width:900px;width:100%;max-height:90vh;overflow:auto}.mh{display:flex;justify-content:space-between;align-items:center;gap:12px}.mh b{font:600 21px/1.2 var(--fd)}
 @media(max-width:600px){body>header,main,footer{padding-left:16px;padding-right:16px}section{margin-top:36px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* página do jogo (kamera-mori/) e créditos: ferramentas/paginas_extras.py */
+.topo.jg{align-items:center}.cap,.fts img{display:block;width:100%;height:auto;border-radius:12px}
+.obra{padding:20px 22px;border:1px solid var(--brass);border-radius:12px;background:var(--cd)}.obra h2{margin-bottom:8px}.obra p{margin:0;max-width:68ch}
+.fts{display:grid;gap:22px 18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.fts figure{margin:0}.fts figcaption{margin-top:8px;font-size:14px;color:var(--mu)}
+section h3{margin:22px 0 4px;font:600 18px/1.25 var(--fd)}section>p{max-width:68ch}.cod{font-size:14.5px}
