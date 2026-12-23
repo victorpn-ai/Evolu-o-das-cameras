@@ -1,4 +1,4 @@
-# Objetos da casa: origem e licença
+# Objetos da casa, da loja e da oficina: origem e licença
 
 Modelos prontos de terceiros, reduzidos (malha e textura) com `ferramentas/objetos-da-casa.mjs`. As duas licenças permitem usar num site aberto.
 
@@ -55,3 +55,23 @@ Segundo o próprio catálogo, são modelos gerados por IA. Páginas em `https://
 | manete.glb | white-game-controller |
 | banco.glb | three-legged-wooden-stool |
 | porta-guarda-chuva.glb | umbrella-stand |
+| caixa-registradora.glb | retail-cash-register |
+| calculadora.glb | pocket-calculator |
+| fita.glb | desktop-tape-dispenser |
+| telefone.glb | office-desk-phone |
+| extintor.glb | fire-extinguisher |
+| camera-teto.glb | dome-security-camera |
+| radio.glb | vintage-wooden-radio |
+| telefone-disco.glb | vintage-rotary-telephone |
+| campainha.glb | silver-desk-bell |
+| luminaria.glb | desk-lamp |
+| banco-espera.glb | wooden-bench |
+| planta.glb | potted-cast-iron-plant |
+| microscopio.glb | stereo-dissecting-microscope |
+| multimetro.glb | digital-multimeter |
+| alicate.glb | combination-pliers |
+| alicate-bico.glb | needle-nose-pliers |
+| chave-fenda.glb | flathead-screwdriver |
+| furadeira.glb | manual-hand-drill |
+| caixa-ferramentas.glb | red-metal-toolbox |
+| morsa.glb | bench-vise |

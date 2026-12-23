@@ -27,7 +27,7 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 - `modelos.js`: lista dos modelos 3D (.glb), ligados à câmera do site pelo id da ficha.
 - `marcas.js`: faixas e placas que mostram a área de cada marca nas estantes.
 - `modelos/`: onde ficam os arquivos .glb.
-- `objetos3d.js` e `modelos/casa/`: objetos prontos da casa (cama, banheira, pia, geladeira, sapatos, plantas…), com a posição de cada um. Origem e licença em `modelos/casa/CREDITOS.md`. Um novo: ponha o original e as medidas em `ferramentas/objetos-da-casa.mjs`, rode e adicione uma linha em `LUGARES`.
+- `objetos3d.js` e `modelos/casa/`: objetos prontos da casa, da loja e da oficina (caixa registradora, telefone, cama, banheira, pia, geladeira, sapatos, plantas…), com a posição de cada um. Origem e licença em `modelos/casa/CREDITOS.md`. Um novo: ponha o original e as medidas em `ferramentas/objetos-da-casa.mjs`, rode e adicione uma linha em `LUGARES`.
 - `vendor/`: Three.js r187 (licença MIT em `vendor/LICENSE-three.txt`).
 
 ## Estoque sorteado

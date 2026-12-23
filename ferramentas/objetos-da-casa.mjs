@@ -1,4 +1,4 @@
-// Prepara os objetos prontos da casa: lê o original (.obj + texture.png do Google Scanned Objects, ou .glb), põe em pé, no tamanho
+// Prepara os objetos prontos da casa, da loja e da oficina: lê o original (.obj + texture.png do Google Scanned Objects, ou .glb), põe em pé, no tamanho
 // real (metros), com a base em y = 0 e o centro em x = z = 0, reduz malha e textura e grava em jogo/modelos/casa/.
 // Uso, de uma pasta com os pacotes instalados (npm i @gltf-transform/core @gltf-transform/functions @gltf-transform/extensions meshoptimizer sharp):
 //   node objetos-da-casa.mjs <pasta dos originais> <pasta de saída> [nome ...]
@@ -50,6 +50,28 @@ const OBJETOS = {
   "manete": G("white-game-controller", { largura: .155, tri: 4000 }),
   "banco": G("three-legged-wooden-stool", { altura: .46, tri: 4000 }),
   "porta-guarda-chuva": G("umbrella-stand", { altura: .48, tri: 2000 }),
+  // loja
+  "caixa-registradora": G("retail-cash-register", { largura: .34, tri: 7000, tex: 1024 }),
+  "calculadora": G("pocket-calculator", { altura: .16, tri: 2500 }),
+  "fita": G("desktop-tape-dispenser", { altura: .07, tri: 2500 }),
+  "telefone": G("office-desk-phone", { largura: .23, tri: 4500 }),
+  "extintor": G("fire-extinguisher", { altura: .5, tri: 4000 }),
+  "camera-teto": G("dome-security-camera", { largura: .15, tri: 1500 }),
+  // oficina
+  "radio": G("vintage-wooden-radio", { altura: .25, tri: 4000 }),
+  "telefone-disco": G("vintage-rotary-telephone", { largura: .24, tri: 6000 }),
+  "campainha": G("silver-desk-bell", { largura: .085, tri: 2500 }),
+  "luminaria": G("desk-lamp", { altura: .44, tri: 6000 }),
+  "banco-espera": G("wooden-bench", { medidas: [1.15, .45, .36], tri: 2500 }),
+  "planta": G("potted-cast-iron-plant", { altura: .42, tri: 7000 }),
+  "microscopio": G("stereo-dissecting-microscope", { altura: .4, tri: 6000 }),
+  "multimetro": G("digital-multimeter", { altura: .19, tri: 4000 }),
+  "alicate": G("combination-pliers", { altura: .18, tri: 2000 }),
+  "alicate-bico": G("needle-nose-pliers", { altura: .18, tri: 2000 }),
+  "chave-fenda": G("flathead-screwdriver", { fundo: .2, tri: 1500 }),
+  "furadeira": G("manual-hand-drill", { altura: .28, tri: 5000 }),
+  "caixa-ferramentas": G("red-metal-toolbox", { largura: .4, tri: 5000 }),
+  "morsa": G("bench-vise", { largura: .24, tri: 5000 }),
 };
 
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ "meshopt.encoder": MeshoptEncoder, "meshopt.decoder": MeshoptDecoder });
