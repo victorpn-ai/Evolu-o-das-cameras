@@ -100,6 +100,7 @@ export const PAGINAS = [
     ])}
     <p class="gu-solto"><b>Ferramentas.</b> O kit básico resolve o simples. Compre as outras para consertar mais defeitos e para mexer em peças acima de ${iene(TETO)}.</p>
     <p class="gu-solto"><b>Vender online.</b> Aperte ${k("V")} em casa. Paga mais que a loja, mas pode demorar. O site fica com ${pc(TAXA)} e o envio custa ${iene(FRETE)}.</p>
+    <p class="gu-solto"><b>Procura na internet.</b> Cada modelo entra em alta ou em baixa por alguns dias, e o preço acompanha. O notebook mostra os destaques do dia.</p>
     <p class="gu-solto"><b>Teste antes de anunciar.</b> Se o comprador achar um defeito sério que você não viu, ele devolve a peça e a sua reputação cai.</p></div></div>
     <p class="gu-nota">Dá para fazer ${POR_NOITE} consertos por visita. O resultado dos anúncios sai quando você volta à loja em outro dia.</p>` },
 

@@ -139,6 +139,9 @@ a tela em `bancada.js` e a mesa 3D em `bancada3d.js`.
   liberam as peças acima de ¥50,000 e de ¥200,000. Cada compra aparece na mesa.
 - **Vender online:** três preços, cada um com a sua chance por visita (`PRECOS`). O site fica com 10% e o envio custa ¥800. Defeito sério que você
   não conhecia volta como devolução e tira 2 pontos de reputação. A reputação aumenta quantos anúncios cabem (de 2 a 5).
+- **Procura na internet** (`demanda.js`): cada câmera e lente tem a sua curva, que muda com os dias. Oscila 7% e às vezes entra em alta (até uns +47%)
+  ou em baixa (até uns −37%) por 5 a 9 dias. Ela multiplica o preço online e mexe na chance de vender; a loja do Mori-san não muda. O preço do anúncio
+  fica o do dia em que ele entrou no ar. A curva é calculada pelo modelo, pelo dia e por um número do save (`mundo`), sem guardar histórico.
 
 Numa simulação de 40 partidas (4 peças de junk boas por visita), quem conserta e vende online junta as ferramentas aos poucos,
 e a última chega por volta da 16ª visita.
