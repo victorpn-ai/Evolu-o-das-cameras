@@ -18,7 +18,7 @@ const MARCAS_AVALIAR = [[34, 49], [96, 72]], MARCAS_NEGOCIO = [[31, 80]];
 // passos, faixa verde na foto da bancada
 const MARCAS_BANCADA = [[53, 20], [72, 57]];
 // o que procura, quanto paga na foto dos pedidos
-const MARCAS_PEDIDOS = [[88, 54], [78, 62]];
+const MARCAS_PEDIDOS = [[88, 54], [88, 62]];
 // marca verde, marca amarela na foto da revelação
 const MARCAS_REVELAR = [[57, 39], [18, 32]];
 const pc = (v) => Math.round(v * 100) + "%";
