@@ -1097,7 +1097,7 @@ function atualizarMira() {
   if (!segurando && !miraForcada && camera.position.distanceToSquared(_ultPos) < 1e-6 && Math.abs(camera.quaternion.dot(_ultQ)) > .999999) return;
   _ultPos.copy(camera.position); _ultQ.copy(camera.quaternion); miraForcada = false;
   mirando = null;
-  if (!segurando) {
+  if (!segurando && !naRua()) { // da rua, o raio acharia as peças da loja através do chão
     mirar.setFromCamera(CENTRO, camera);
     // câmeras soltas (.glb ou provisórias já pegas) e as peças instanciadas das câmeras provisórias
     const alvos = [vendedor.caixa, ...pegaveis.map(p => p.userData.caixa || p), ...["corpo", "topo", "lente"].map(k => malhasInst[k]).filter(Boolean)];
@@ -1115,8 +1115,9 @@ function atualizarMira() {
   else if (mirando?.vendedor) dica.textContent = `Clique ou E para falar com ${VENDEDOR}` + (sacola.length ? ` · B paga ${ieneFmt(totalSacola())}` : "") + (noBalcao() ? " · V negocia" : "");
   else if (mirando) dica.textContent = (estDoAlvo(mirando)?.vitrine && !estDoAlvo(mirando).liberada ? `Clique ou E para pedir ao vendedor · ${mirando.userData.nome || "câmera"}` : `Clique ou E para pegar · ${mirando.userData.nome || "câmera"}`) + (noBalcao() ? " · V negocia" : "");
   else if (sacola.length && pertoDoCaixa()) dica.textContent = `B paga ${ieneFmt(totalSacola())} no caixa · V dá peças na troca · Tab mostra a sacola`;
+  else if (naRua()) dica.innerHTML = "<kbd>E</kbd> Ir para casa";
   else if (noBalcao()) dica.textContent = "V vende, troca ou conserta as suas peças";
-  dica.classList.toggle("ver", !!(segurando || mirando || (sacola.length && pertoDoCaixa()) || noBalcao()));
+  dica.classList.toggle("ver", !!(segurando || mirando || (sacola.length && pertoDoCaixa()) || noBalcao() || naRua()));
 }
 function pegar(p) {
   const u = p.userData;
@@ -1360,8 +1361,27 @@ function novaVisita() {
 }
 // ---------- casa: a estante com as suas compras (casa.js) ----------
 let casa = null;
+// Na calçada, depois da escada, dá para ir embora para casa; pela porta de casa você volta para a mesma calçada.
+const naRua = () => !casa && camera.position.z > 5.6;
+const cortina = document.createElement("div"); let passando = false;
+cortina.style.cssText = "position:fixed;inset:0;z-index:4;background:#000;opacity:0;pointer-events:none;transition:opacity .3s";
+document.body.append(cortina);
+// escurece a tela, troca de lugar e clareia
+function passarPelaPorta(trocar) {
+  if (passando) return;
+  passando = true; for (const k in teclas) teclas[k] = false;
+  cortina.style.opacity = 1;
+  setTimeout(() => { trocar(); setTimeout(() => { cortina.style.opacity = 0; passando = false; }, 120); }, 320);
+}
+function sairDaRua() {
+  if (sacola.length) irParaCasa(); // só avisa que falta pagar
+  else passarPelaPorta(() => irParaCasa({ pelaPorta: true }));
+}
+function sairDeCasa() {
+  passarPelaPorta(() => { voltarDaCasa(); camera.position.set(.08, OLHO + escada.chao(6.3), 6.3); camera.rotation.set(-.12, 0, 0, "YXZ"); });
+}
 const casaHud = document.getElementById("casa");
-function irParaCasa() {
+function irParaCasa({ pelaPorta = false } = {}) {
   if (sacola.length) { avisar("Pague ou devolva o que está na sacola antes de ir para casa (Tab mostra a sacola).", 4500); return; }
   devolver(); fecharAlbum(); painel.classList.remove("ver");
   const grupos = new Map();
@@ -1372,7 +1392,7 @@ function irParaCasa() {
     return { ...c, linha2: `${"◆".repeat(c.rr)} ${NOTAS[c.nota]?.jp || ""}${c.n > 1 ? " ×" + c.n : ""}`, cor: nv?.cor || "#888",
       forma: f ? formaDe(f) : "lente", antiga: (f?.y || 2000) < 1988, modelo: f ? COM_MODELO.get(c.id) : null };
   });
-  casa = montarCasa({ pecas, env: cena.environment, ferramentas: SAVE.ferramentas, sombra: atualizarSombras, abrirModelo: (m) => abrirGlb({ arquivo: m.perto || m.arquivo }).then(obj => { if (obj) normalizar(obj, m.tamanho); return obj; }) });
+  casa = montarCasa({ pecas, env: cena.environment, ferramentas: SAVE.ferramentas, sombra: atualizarSombras, pelaPorta, abrirModelo: (m) => abrirGlb({ arquivo: m.perto || m.arquivo }).then(obj => { if (obj) normalizar(obj, m.tamanho); return obj; }) });
   // a pé, com os mesmos controles da loja: o mouse passa a girar a câmera da casa
   controles.object = casa.camera; agachado = false; altura = OLHO; alvoCasa = null;
   entrada.style.display = "none"; dica.classList.remove("ver"); retomarCasa();
@@ -1386,7 +1406,7 @@ const bancada = montarTelaBancada(document.getElementById("bancada"), SAVE, {
 });
 // O que está na mira dentro de casa: uma peça da estante, a mesa ou o notebook.
 let alvoCasa = null, fichaDe = null;
-const DICA_CASA = { bancada: "Clique ou E para usar a bancada", online: "Clique ou E para vender online" };
+const DICA_CASA = { bancada: "Clique ou E para usar a bancada", online: "Clique ou E para vender online", porta: "Clique ou E para ir à loja · N para ir outro dia (estoque novo)" };
 function mirarNaCasa() {
   alvoCasa = casa.mirar();
   mira.classList.toggle("alvo", !!alvoCasa);
@@ -1395,6 +1415,7 @@ function mirarNaCasa() {
   if (fichaDe && alvoCasa?.peca !== fichaDe) { fichaDe = null; painel.classList.remove("ver"); } // olhou para outro lado
 }
 function acaoNaCasa() {
+  if (alvoCasa?.abre === "porta") { sairDeCasa(); return; }
   if (alvoCasa?.abre) { abrirBancada(alvoCasa.abre); return; }
   const p = alvoCasa?.peca; if (!p || p === fichaDe) { fichaDe = null; painel.classList.remove("ver"); return; }
   const u = { nome: p.nome, ficha: p.tipo === "camera" ? p.id : undefined, lente: p.tipo === "lente" ? p.id : undefined };
@@ -1506,7 +1527,7 @@ addEventListener("keydown", e => {
   if (e.repeat) return;
   if (e.code === "KeyH") { casa ? voltarDaCasa() : irParaCasa(); return; }
   if (casa) { if (e.code === "KeyE" && (controles.isLocked || arrasto)) { acaoNaCasa(); return; } if (e.code === "KeyX" && !e.ctrlKey && !e.metaKey) agachado = !agachado; if (e.code === "KeyB") abrirBancada("bancada"); if (e.code === "KeyV") abrirBancada("online"); if (e.code === "KeyN") novaVisita(); if (e.code === "Escape") painel.classList.remove("ver"); if (e.code === "KeyP") alternarMedidor(); return; }
-  if (e.code === "KeyE" && (controles.isLocked || arrasto)) acao();
+  if (e.code === "KeyE" && (controles.isLocked || arrasto)) { if (naRua() && !segurando) sairDaRua(); else acao(); }
   if (e.code === "KeyF" && segurando) abrirNoSite();
   if (e.code === "KeyI" && segurando) avisar("Escolha um teste na ficha e aperte o número dele.");
   if (/^Digit[1-9]$/.test(e.code) && segurando) { const est = segurando.p.userData.est; if (est?.estado) testar(testesDe(est)[+e.code.slice(5) - 1]); return; }
@@ -1557,7 +1578,8 @@ function caminhar(cam, livreEm, dt, podeAndar = true) {
 function frame() {
   const agora = performance.now(), dt = Math.min((agora - antes) / 1000, .05); antes = agora;
   if (casa) {
-    if ((controles.isLocked || arrasto) && !bancada.aberta() && !guia.aberto()) { caminhar(casa.camera, casa.livre, dt); mirarNaCasa(); }
+    if ((controles.isLocked || arrasto) && !bancada.aberta() && !guia.aberto()) { caminhar(casa.camera, casa.livre, passando ? 0 : dt); casa.camera.position.y += casa.chao(casa.camera.position.x, casa.camera.position.z); mirarNaCasa(); }
+    casa.andar(dt);
     renderer.render(casa.cena, casa.camera); ajustarResolucao(agora); return;
   }
   if (controles.isLocked || arrasto) { caminhar(camera, livre, dt, !segurando && !conversa.aberta()); camera.position.y += escada.chao(camera.position.z); } // lá fora, o chão sobe com a escada
