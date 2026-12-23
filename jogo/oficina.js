@@ -2,19 +2,25 @@
 //
 // - Você começa com o kit básico, que conserta coisas simples. Cada ferramenta comprada abre novos defeitos,
 //   e duas delas abrem as peças caras (TETO).
-// - Um trabalho tem 3 passos de mira (bancada.js). Acertou 2 ou 3: consertada. Acertou 1: nada muda.
-//   Errou os 3: a peça perde valor. O material é gasto de qualquer jeito.
-// - Em casa sai bem mais barato que na oficina da loja, mas tem risco e cabem poucos trabalhos por noite.
+// - Um trabalho tem de 3 a 5 passos, de quatro tipos (minijogos.js), conforme a dificuldade do defeito.
+//   O 1º erro deixa marca (a peça perde MARCA do valor) e o 2º quebra: ela perde QUEBRA, e aquele defeito passa a ser
+//   só do Tanaka-san, mais caro. Depois de um erro dá para parar, com o material perdido.
+// - No meio do trabalho pode surgir um imprevisto (IMPREVISTO), que é um passo a mais, difícil.
+// - Em casa sai bem mais barato que com o Tanaka-san e na hora, mas ele nunca erra. Cabem poucos trabalhos por noite.
 // - Online paga mais que a loja, mas pode demorar, tem taxa e frete, e defeito que você não contou volta como devolução.
 import { defeitoDe } from "./achados.js";
 import { gerador } from "./estoque.js";
 import { custoConserto, semDefeito, cem, sair } from "./balcao.js";
 import { demanda, pesoNaChance } from "./demanda.js";
+import { enviadas, recusa } from "./compradores.js";
 
 // ---------- ferramentas ----------
 export const POR_NOITE = 3;    // trabalhos por dia
-const MATERIAL = .35;          // parte do preço da oficina da loja que você gasta em material
-export const ESTRAGO = .1;     // quanto do valor se perde ao errar os 3 passos
+const MATERIAL = .3;           // parte do preço do Tanaka-san que você gasta em material
+export const MARCA = .08;      // quanto do valor se perde no primeiro erro
+export const QUEBRA = [0, .1, .2, .3];           // e no segundo, por dificuldade
+export const IMPREVISTO = [0, .08, .18, .3];     // chance de imprevisto, por dificuldade; cada nível seu tira 3 pontos
+export const CAPRICHO = .05;   // quanto a peça ganha se o conserto sai impecável
 // conserta: defeitos que ela resolve. acha: defeitos que ela mostra no teste em casa (além dos que conserta).
 // teto: valor da peça (sem defeito) até onde dá para mexer com ela.
 export const FERRAMENTAS = [
@@ -58,30 +64,36 @@ export function testarEmCasa(s, c) {
 export const podeTestar = (s, c) => !c.inspecionado && !c.anuncio && !c.conserto && c.testadaCom !== (s.ferramentas || []).length;
 
 // ---------- conserto em casa ----------
-// Dificuldade (1 a 3) e os 3 passos de cada conserto.
-const T = (dif, ...passos) => ({ dif, passos });
+// Dificuldade (1 a 3) e os passos de cada conserto: [tipo do minijogo, texto].
+const M = "mira", F = "firmeza", O = "ordem", S = "sintonia";
+const T = (dif, ...passos) => ({ dif, passos: passos.map(([tipo, txt]) => ({ tipo, txt })) });
 export const TRABALHOS = {
-  couro: T(1, "Descolar a ponta solta", "Passar a cola fina", "Assentar o couro sem bolha"),
-  borracha: T(1, "Limpar a cola velha", "Aplicar a fita nova", "Encaixar a borracha"),
-  vedacao: T(1, "Raspar a espuma desfeita", "Cortar a tira nova", "Colar no trilho da porta"),
-  pilha: T(1, "Soltar a crosta dos contatos", "Limpar com álcool", "Lixar de leve até brilhar"),
-  sensor: T(2, "Soprar a poeira solta", "Passar a espátula num só sentido", "Secar sem deixar marca"),
-  poeira: T(1, "Soltar o anel da frente", "Soprar entre os vidros", "Fechar o anel"),
-  foco: T(2, "Abrir o anel de foco", "Trocar a graxa velha", "Alinhar a rosca na volta"),
-  fungo: T(2, "Tirar o grupo de vidros", "Limpar o fungo sem riscar", "Remontar os vidros na ordem"),
-  nevoa: T(2, "Tirar o grupo de vidros", "Tirar a película leitosa", "Remontar os vidros na ordem"),
-  fotometro: T(2, "Achar o fio sem contato", "Soldar o fio novo", "Acertar a leitura de luz"),
-  cartao: T(2, "Abrir a tampa sem forçar", "Desentortar os pinos", "Encaixar o cabo de volta"),
-  tela: T(2, "Aquecer e soltar a tela", "Trocar o painel", "Prender o cabo chato"),
-  liga: T(3, "Descarregar o flash com cuidado", "Achar o fusível queimado", "Soldar o fusível novo"),
-  lentas: T(2, "Chegar ao trem de engrenagens", "Limpar o óleo endurecido", "Ajustar a mola de 1 segundo"),
-  obturador: T(3, "Soltar a cortina presa", "Limpar os trilhos", "Acertar a tensão das molas"),
-  disparos: T(3, "Desmontar a caixa do espelho", "Trocar o conjunto do obturador", "Acertar os tempos"),
-  prisma: T(3, "Tirar a tampa do prisma", "Trocar o prisma", "Alinhar a imagem do visor"),
-  oleo: T(3, "Chegar às lâminas", "Desengordurar uma por uma", "Remontar o diafragma"),
-  af: T(3, "Abrir sem romper o cabo", "Trocar o motor de foco", "Calibrar no colimador"),
+  couro: T(1, [M, "Descolar a ponta solta"], [F, "Passar a cola fina"], [F, "Assentar o couro sem bolha"]),
+  borracha: T(1, [F, "Limpar a cola velha"], [M, "Aplicar a fita nova"], [F, "Encaixar a borracha"]),
+  vedacao: T(1, [F, "Raspar a espuma desfeita"], [M, "Cortar a tira nova"], [F, "Colar no trilho da porta"]),
+  pilha: T(1, [M, "Soltar a crosta dos contatos"], [F, "Limpar com álcool"], [F, "Lixar de leve até brilhar"]),
+  poeira: T(1, [O, "Soltar os parafusos do anel, na ordem"], [F, "Soprar entre os vidros"], [M, "Fechar o anel"]),
+  sensor: T(2, [M, "Travar o espelho levantado"], [F, "Soprar a poeira solta"], [F, "Passar a espátula num só sentido"], [M, "Secar sem deixar marca"]),
+  foco: T(2, [O, "Soltar os parafusos do anel de foco"], [F, "Tirar a graxa velha"], [M, "Entrar com a rosca no ponto certo"], [S, "Acertar o infinito"]),
+  fungo: T(2, [O, "Tirar os vidros, guardando a ordem"], [F, "Limpar o fungo sem riscar"], [O, "Remontar os vidros na ordem"], [S, "Alinhar a imagem"]),
+  nevoa: T(2, [O, "Tirar os vidros, guardando a ordem"], [F, "Tirar a película leitosa"], [O, "Remontar os vidros na ordem"], [S, "Alinhar a imagem"]),
+  fotometro: T(2, [O, "Abrir a tampa de cima"], [M, "Achar o fio sem contato"], [F, "Soldar o fio novo"], [S, "Acertar a leitura de luz"]),
+  cartao: T(2, [O, "Abrir a tampa sem forçar"], [F, "Desentortar os pinos"], [M, "Encaixar o cabo de volta"], [O, "Fechar os parafusos na ordem"]),
+  tela: T(2, [F, "Aquecer e soltar a tela"], [O, "Soltar os parafusos do painel"], [M, "Prender o cabo chato"], [F, "Colar a tela nova"]),
+  lentas: T(2, [O, "Chegar ao trem de engrenagens"], [F, "Limpar o óleo endurecido"], [M, "Soltar a mola no ponto certo"], [S, "Ajustar o tempo de 1 segundo"]),
+  liga: T(3, [O, "Abrir o corpo na ordem"], [F, "Descarregar o flash com cuidado"], [M, "Achar o fusível queimado"], [F, "Soldar o fusível novo"], [O, "Fechar tudo na ordem"]),
+  obturador: T(3, [O, "Abrir a caixa do espelho"], [M, "Soltar a cortina presa"], [F, "Limpar os trilhos"], [M, "Prender a mola"], [S, "Acertar a tensão das molas"]),
+  disparos: T(3, [O, "Desmontar a caixa do espelho"], [F, "Tirar o obturador gasto"], [M, "Encaixar o conjunto novo"], [O, "Remontar na ordem"], [S, "Acertar os tempos"]),
+  prisma: T(3, [O, "Tirar a tampa do prisma"], [F, "Soltar o prisma manchado"], [M, "Assentar o prisma novo"], [S, "Alinhar a imagem do visor"], [O, "Fechar os parafusos na ordem"]),
+  oleo: T(3, [O, "Chegar às lâminas"], [F, "Desengordurar uma por uma"], [M, "Encaixar a primeira lâmina"], [O, "Remontar o diafragma na ordem"], [S, "Alinhar a imagem"]),
+  af: T(3, [O, "Abrir sem romper o cabo"], [M, "Soltar o motor queimado"], [F, "Soldar o motor novo"], [O, "Fechar o cilindro na ordem"], [S, "Calibrar no colimador"]),
 };
-export const ACERTOS = 2; // de 3, para o conserto dar certo
+// O que pode acontecer no meio de um trabalho. É um passo a mais, sempre da dificuldade 3.
+export const IMPREVISTOS = [
+  { tipo: M, txt: "Um parafuso espanou! Pegue a fenda no ponto certo" },
+  { tipo: F, txt: "Uma mola quer saltar! Segure sem apertar demais" },
+  { tipo: O, txt: "As peças caíram na mesa! Ponha de volta na ordem" },
+];
 const NIVEIS = [[0, "Curioso"], [5, "Aprendiz"], [15, "Técnico"], [35, "Mestre"]];
 export function nivel(s) {
   const n = s.consertosCasa || 0, i = NIVEIS.findLastIndex(([min]) => n >= min);
@@ -90,13 +102,15 @@ export function nivel(s) {
 const semNada = (c) => (c.valor || 0) / mult(c, c.defeitos || []); // valor sem defeito nenhum
 export const material = (c, id) => { const v = custoConserto(c, id); return v === null ? null : cem(v * MATERIAL); };
 export const restamTrabalhos = (s) => s.noite?.visita === s.visitas ? Math.max(0, POR_NOITE - s.noite.feitos) : POR_NOITE;
-// Largura da área certa na barra (0 a 1): defeito difícil e peça cara encolhem, experiência alarga.
-export const larguraAlvo = (s, c, id) => Math.max(.08, [0, .24, .18, .13][TRABALHOS[id].dif] - (semNada(c) > TETO ? .03 : 0) + nivel(s).i * .02);
+// Dificuldade real dos passos: peça cara pede mão mais firme (meio ponto a mais).
+export const dificuldade = (s, c, id) => TRABALHOS[id].dif + (semNada(c) > TETO ? .5 : 0);
+export const riscoDeImprevisto = (s, id) => Math.max(.03, IMPREVISTO[TRABALHOS[id].dif] - nivel(s).i * .03);
 // Por que não dá para fazer este conserto em casa agora. { txt, ferramenta? } ou null se dá.
 export function impedeTrabalho(s, c, id) {
   if (c.conserto) return { txt: "A peça está na oficina da loja." };
   if (c.anuncio) return { txt: "Tire o anúncio antes de mexer na peça." };
   if (!TRABALHOS[id] || material(c, id) === null) return { txt: "Sem conserto." };
+  if (c.quebrados?.includes(id)) return { txt: "Quebrou na sua mão: agora só o Tanaka-san resolve." };
   const f = FERRAMENTAS.find(f => f.conserta.includes(id));
   if (!tem(s, f.id)) return { txt: `Precisa de: ${f.nome}.`, ferramenta: f.id };
   if (semNada(c) > tetoDe(s)) { const g = FERRAMENTAS.find(g => g.teto >= semNada(c)); return { txt: `Peça valiosa. Precisa de: ${g.nome}.`, ferramenta: g.id }; }
@@ -113,17 +127,21 @@ export function comecarTrabalho(s, c, id) {
   s.noite.feitos++;
   return v;
 }
-export function terminarTrabalho(s, c, id, acertos) {
-  if (acertos >= ACERTOS) {
-    // junk que ficou sem defeito sobe de nota (semDefeito), então a peça passa a ter avaliação completa
-    Object.assign(c, semDefeito(c, id));
-    if (!c.defeitos.length) c.inspecionado = true;
-    s.consertosCasa = (s.consertosCasa || 0) + 1;
-    return "ok";
-  }
-  if (acertos) return "nada";
-  c.valor = cem(c.valor * (1 - ESTRAGO));
-  return "estrago";
+// Um passo errado. erros: quantos já foram neste trabalho, contando este. O estrago vale na hora (quem chama salva),
+// então fechar a página não desfaz. Devolve "marca" ou "quebrou" (o trabalho acabou).
+export function errarPasso(c, id, erros) {
+  const quebrou = erros >= 2;
+  c.valor = cem(c.valor * (1 - (quebrou ? QUEBRA[TRABALHOS[id].dif] : MARCA)));
+  if (quebrou) (c.quebrados ||= []).push(id); else c.marcas = (c.marcas || 0) + 1;
+  return quebrou ? "quebrou" : "marca";
+}
+// Chegou ao fim. impecavel: nenhum erro e pelo menos metade dos passos na mosca.
+export function terminarTrabalho(s, c, id, impecavel = false) {
+  // junk que ficou sem defeito sobe de nota (semDefeito), então a peça passa a ter avaliação completa
+  Object.assign(c, semDefeito(c, id));
+  if (impecavel) c.valor = cem(c.valor * (1 + CAPRICHO));
+  if (!c.defeitos.length) c.inspecionado = true;
+  s.consertosCasa = (s.consertosCasa || 0) + 1;
 }
 
 // ---------- venda online ----------
@@ -138,7 +156,7 @@ export const reputacao = (s) => s.online?.pontos || 0;
 const VAGAS = [[0, 2], [3, 3], [8, 4], [15, 5]]; // pontos → anúncios ao mesmo tempo
 export const vagas = (s) => VAGAS.findLast(([p]) => reputacao(s) >= p)[1];
 export const proximaVaga = (s) => VAGAS.find(([p]) => reputacao(s) < p) || null;
-export const anunciadas = (s) => s.compras.filter(c => c.anuncio);
+export const anunciadas = (s) => s.compras.filter(c => c.anuncio && !c.anuncio.pedido); // sem contar o que foi para um pedido (compradores.js)
 export const precoOnline = (s, c, faixa) => cem(pareceValer(c) * PRECOS[faixa].parte * demanda(s, c.id));
 export const liquido = (preco) => Math.round(preco * (1 - TAXA)) - FRETE;
 // Peça com defeito sério conhecido demora mais; boa reputação e modelo procurado ajudam.
@@ -151,7 +169,18 @@ export function anunciar(s, c, faixa) {
 export function tirarAnuncio(c) { delete c.anuncio; }
 // No começo da visita: vê o que aconteceu com cada anúncio. Usa a semente da visita, então recarregar não muda o resultado.
 export function receberOnline(s) {
-  const aleat = gerador(s.semente ^ 0x2f6e2b1), r = { vendidas: [], devolvidas: [], recebido: 0 };
+  const aleat = gerador(s.semente ^ 0x2f6e2b1), r = { vendidas: [], devolvidas: [], entregues: [], recusadas: [], recebido: 0 };
+  for (const c of enviadas(s)) {
+    if (c.anuncio.visita >= s.visitas) continue;
+    const { pedido, preco } = c.anuncio; delete c.anuncio;
+    s.online ||= { pontos: 0, vendas: 0 };
+    if (recusa(pedido, c.tipo, c.defeitos || [])) {
+      c.inspecionado = true; s.online.pontos = Math.max(0, s.online.pontos - 2); s.dinheiro = Math.max(0, s.dinheiro - DEVOLUCAO);
+      r.recusadas.push(c); continue;
+    }
+    sair(s, c, preco, false); s.dinheiro += preco; s.online.pontos += 2; s.compradores.feitos = (s.compradores.feitos || 0) + 1;
+    r.entregues.push(c); r.recebido += preco;
+  }
   for (const c of anunciadas(s)) {
     if (c.anuncio.visita >= s.visitas) continue;
     c.anuncio.visita = s.visitas;

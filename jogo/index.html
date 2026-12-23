@@ -95,6 +95,9 @@
   #balcao button[data-acao] { padding: 5px 12px; border-radius: 999px; border: 1px solid #6b6153; background: #2a251f; color: #f3ece0; font: inherit; font-size: 13px; cursor: pointer; }
   #balcao button[data-acao]:hover:not(:disabled) { border-color: #e9b44c; } #balcao button[data-acao]:disabled { opacity: .4; cursor: default; }
   #balcao button.bl-forte { background: #e9b44c; border-color: #e9b44c; color: #1b1610; font-weight: 600; }
+  #celular { position: fixed; left: 18px; bottom: 18px; z-index: 3; width: 270px; max-height: 70vh; overflow: auto; box-sizing: border-box; padding: 26px 16px 18px; border: 7px solid #0b0b0d; border-radius: 26px; background: #f5f2ec; color: #26221d; font-size: 13.5px; line-height: 1.4; box-shadow: 0 10px 34px rgba(0,0,0,.6); display: none; pointer-events: none; }
+  #celular.ver { display: block; } #celular h3 { margin: 0 0 8px; font-size: 16px; } #celular p { margin: 8px 0 0; } #celular .fraco { color: #746b5e; } .ce-pedido { display: grid; gap: 2px; padding: 9px 0; border-top: 1px solid #d9d2c5; }
+  #ficha .do-pedido { margin: 8px 0; padding: 7px 10px; border-left: 3px solid #f5d21a; background: rgba(245,210,26,.12); }
   #casa { position: fixed; left: 14px; top: 42px; max-width: 200px; padding: 10px 14px; border-radius: 10px; background: rgba(0,0,0,.6); font-size: 14px; line-height: 1.7; display: none; pointer-events: none; }
   #casa.ver { display: block; } #casa b { color: #e9b44c; } #casa .fraco { color: #b9ae9d; font-size: 13px; }
   #casa kbd { padding: 0 5px; border: 1px solid #6b6153; border-radius: 3px; font: 11px ui-monospace, monospace; }
@@ -133,7 +136,8 @@
 <div id="musica"></div>
 <div id="bolso"></div>
 <aside id="sacola"></aside>
-<div id="casa"><b>Casa</b> · <span class="casa-n"></span><br><span class="fraco"><kbd>B</kbd> Bancada<br><kbd>V</kbd> Vender online<br><kbd>R</kbd> Filmes e mural<br><kbd>H</kbd> Voltar à loja<br>Clique na cama para dormir</span></div>
+<aside id="celular" aria-label="Pedidos da internet"></aside>
+<div id="casa"><b>Casa</b> · <span class="casa-n"></span><br><span class="fraco"><kbd>B</kbd> Bancada<br><kbd>V</kbd> Vender online<br><kbd>O</kbd> Pedidos da internet<br><kbd>R</kbd> Filmes e mural<br><kbd>H</kbd> Voltar à loja<br>Clique na cama para dormir</span></div>
 <section id="balcao"><button class="al-fechar" title="Fechar (V ou Esc)">×</button><div class="bl-miolo"></div></section>
 <section id="bancada" aria-label="Oficina em casa"></section>
 <div id="visor" aria-hidden="true"><div class="vi-quadro"><div class="vi-moldura"></div><div class="vi-ponto"></div></div><div class="vi-aviso"></div><div class="vi-dados"></div><div class="vi-ajuda"><kbd>clique</kbd> foto · <kbd>roda</kbd> foco ou zoom · <kbd>1</kbd><kbd>2</kbd> abertura · <kbd>3</kbd><kbd>4</kbd> tempo · <kbd>5</kbd><kbd>6</kbd> ISO · <kbd>7</kbd> auto ou manual · <kbd>T</kbd> tripé · <kbd>F</kbd> flash · <kbd>R</kbd> em pé · <kbd>Q</kbd> baixa a câmera</div></div>

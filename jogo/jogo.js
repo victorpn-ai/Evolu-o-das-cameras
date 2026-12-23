@@ -31,6 +31,7 @@ import { aplicarCombinado } from "./pechincha.js";
 import { montarConversa, criarFalas, NOME as VENDEDOR } from "./conversa.js";
 import { receberOnline } from "./oficina.js";
 import { montarTelaBancada, noticiasOnline } from "./bancada.js";
+import { atualizarPedidosOnline, abertos as pedidosAbertos, combina, textoDo as textoDoPedido } from "./compradores.js";
 import { montarTelaFotos, buscarNoLaboratorio, noMural, legendaDe } from "./revelacao.js";
 import { temRolo, acharRolo, PISTA as PISTA_ROLO } from "./rolo-achado.js";
 import { NOTAS, defeitoDe, serve, lenteFixa } from "./achados.js";
@@ -69,6 +70,8 @@ for (const c of CATALOGO) c.rr = RARIDADE.cameras?.[c.id] || 1;
 for (const l of Object.values(LENTES)) l.rr = RARIDADE.lentes?.[l.id] || 1;
 const NIVEL_RR = (n) => RARIDADE.niveis?.find(x => x.n === n);
 const ESTOQUE = CATALOGO.length ? criarEstoque(CATALOGO, SAVE.semente, Object.values(LENTES)) : null;
+// pedidos de compradores da internet (compradores.js): os que chegaram hoje
+const PEDIDOS_NOVOS = CATALOGO.length ? atualizarPedidosOnline(SAVE, { cameras: CATALOGO, lentes: Object.values(LENTES) }) : []; salvar(SAVE);
 // câmeras que já têm modelo 3D (modelos.js), pelo id da ficha
 const COM_MODELO = new Map(MODELOS.filter(m => m.ficha).map(m => [m.ficha, m]));
 // Os destaques do dono (3 prateleiras abaixo da plaquinha vermelha, 12 vagas) mostram câmeras que já têm modelo 3D.
@@ -1050,6 +1053,7 @@ function mostrarFicha(u) {
   }
   // testes: o que já se vê, as pistas encontradas e o que ainda dá para testar. Sem nome de defeito, valor ou veredito.
   const box = q(".inspecao"); box.replaceChildren();
+  for (const p of pedidosAbertos(SAVE)) if (combina(p, l || c)) box.append(el("div", `Pedido da internet: ${textoDoPedido(p)}. Paga até ${ieneFmt(p.limite)}.`, "do-pedido"));
   if (e) {
     const feitos = testesFeitos(SAVE, est), naMao = segurando?.p.userData === u;
     const pista = (rotulo, txt) => { const d = el("div", "", "pista"); d.append(el("b", rotulo), txt); box.append(d); };
@@ -1238,6 +1242,7 @@ function atualizarBolso() {
   bolso.replaceChildren(el("span", `Dia ${SAVE.dia}`, "dia"), " ", el("span", SAVE.livre ? "Modo livre · " : `${hora(SAVE.minutos)} `, fechou(SAVE) ? "falta" : ""), el("span", SAVE.livre ? "" : fechou(SAVE) ? "fechando · " : `(fecha às ${hora(TARDE)}) · `, "fraco"), el("span", "Carteira "), el("b", ieneFmt(SAVE.dinheiro)));
   if (sacola.length) bolso.append(el("span", ` · Sacola ${sacola.length} `), el("b", ieneFmt(t), falta ? "falta" : ""));
   bolso.append(el("span", ` · ${SAVE.compras.length} na coleção`, "fraco"));
+  const np = pedidosAbertos(SAVE).length; if (np) bolso.append(el("span", ` · ${np} ${np === 1 ? "pedido" : "pedidos"} (O)`, "fraco"));
   if (!painelSacola.classList.contains("ver")) return;
   const lista = el("ol");
   sacola.forEach((x, i) => { const li = el("li"); li.append(el("kbd", String(i + 1)), " " + x.nome + " ", el("b", x.est.preco)); lista.append(li); });
@@ -1502,7 +1507,7 @@ const chegarNaEstacao = () => { const x = (ESTACAO.x0 + ESTACAO.x1) / 2, z = EST
 const somDoTrem = () => dispatchEvent(new CustomEvent("som:efeito", { detail: { nome: "estacao" } }));
 // Para casa se vai de trem, pela estação da rua (passeio.js). A tecla H faz o mesmo caminho sem passar pelo painel.
 function viajarParaCasa() {
-  if (passando || !semSacola()) return;
+  if (passando || !semSacola()) return; celular.classList.remove("ver");
   if (!controles.isLocked && !arrasto) travarMouse(); // agora, enquanto a tecla ainda vale como permissão
   somDoTrem(); viajar({ de: naFita(naRua() ? "estacao" : "loja"), para: naFita("casa"), texto: "Indo para casa", detalhe: `${ESTACAO_CASA.jp} · ${ESTACAO_CASA.min} minutos de trem` }, () => irParaCasa({ pelaPorta: true }));
 }
@@ -1571,9 +1576,20 @@ function irParaCasa({ pelaPorta = false, acordou = false } = {}) {
   if (naOficina) casaHud.querySelector(".casa-n").textContent += ` · ${naOficina} na oficina`;
   casaHud.classList.add("ver");
 }
+// O celular, na loja: a lista dos pedidos da internet, para lembrar o que procurar. O envio é feito em casa.
+const celular = document.getElementById("celular");
+function alternarCelular() {
+  if (celular.classList.toggle("ver")) {
+    const l = pedidosAbertos(SAVE); celular.replaceChildren(el("h3", "Pedidos da internet"));
+    if (!l.length) celular.append(el("p", "Nenhum pedido aberto. Quase todo dia chega um novo."));
+    for (const p of l) { const d = el("div", "", "ce-pedido"), n = p.ate - SAVE.dia; d.append(el("b", textoDoPedido(p)), el("span", `Paga ${Math.round(p.paga * 100)}% do valor, até ${ieneFmt(p.limite)}`), el("span", n ? `Mais ${n} ${n === 1 ? "dia" : "dias"}` : "Último dia", "fraco"), el("span", p.quem, "fraco")); celular.append(d); }
+    celular.append(el("p", "A ficha avisa quando a peça na sua mão serve. Envie de casa, no notebook. O fecha.", "fraco"));
+  }
+}
 // bancada de trabalho em casa: testar, consertar, ferramentas e venda online (bancada.js e oficina.js)
 const bancada = montarTelaBancada(document.getElementById("bancada"), SAVE, {
   catalogo: () => [...CATALOGO.filter(c => !MUSEU.has(c.id)).map(c => ({ id: c.id, nome: !c.b || c.b === "URSS" || c.n.includes(c.b) ? c.n : `${c.b} ${c.n}` })), ...Object.values(LENTES)],
+  ficha: (c) => c.tipo === "lente" ? LENTES[c.id] : FICHAS[c.id],
   avisar, aoMudar() { conquistas(); atualizarBolso(); }, aoComprarFerramenta() { casa?.arrumarMesa(SAVE.ferramentas); }, aoFechar: retomarCasa,
 });
 // filmes, fotos e mural (revelacao.js)
@@ -1633,6 +1649,7 @@ const chegada = [
   DO_LABORATORIO.length && `O laboratório entregou ${DO_LABORATORIO.length === 1 ? "o seu filme" : `${DO_LABORATORIO.length} filmes`}: aperte R em casa para ver as fotos.`,
   PRONTAS.length && `A oficina entregou: ${PRONTAS.map(c => c.nome).join(", ")}.`,
   noticiasOnline(ONLINE),
+  PEDIDOS_NOVOS.length && `Pedido novo na internet: ${PEDIDOS_NOVOS.map(textoDoPedido).join("; ")}. Aperte O para ver.`,
   AJUDA && `Você estava sem dinheiro: o dono te adiantou ${ieneFmt(AJUDA)}.`,
 ].filter(Boolean).join(" ");
 const _qa = new THREE.Quaternion(), EIXO_Y = new THREE.Vector3(0, 1, 0), EIXO_X = new THREE.Vector3(1, 0, 0), EIXO_Z = new THREE.Vector3(0, 0, 1);
@@ -1734,12 +1751,13 @@ addEventListener("keydown", e => {
     return;
   }
   if (e.code === "KeyH") { casa ? viajarParaLoja() : viajarParaCasa(); return; }
-  if (casa) { if (e.code === "KeyE" && (controles.isLocked || arrasto)) { acaoNaCasa(); return; } if (e.code === "KeyX" && !e.ctrlKey && !e.metaKey) agachado = !agachado; if (e.code === "KeyB") abrirBancada("bancada"); if (e.code === "KeyV") abrirBancada("online"); if (e.code === "KeyR" && !e.ctrlKey && !e.metaKey) abrirFotos(); if (e.code === "KeyN") avisar("Para passar o dia, durma: clique na cama da sala.", 4000); if (e.code === "Escape") painel.classList.remove("ver"); if (e.code === "KeyP") alternarMedidor(); return; }
+  if (casa) { if (e.code === "KeyE" && (controles.isLocked || arrasto)) { acaoNaCasa(); return; } if (e.code === "KeyX" && !e.ctrlKey && !e.metaKey) agachado = !agachado; if (e.code === "KeyB") abrirBancada("bancada"); if (e.code === "KeyV") abrirBancada("online"); if (e.code === "KeyO") abrirBancada("pedidos"); if (e.code === "KeyR" && !e.ctrlKey && !e.metaKey) abrirFotos(); if (e.code === "KeyN") avisar("Para passar o dia, durma: clique na cama da sala.", 4000); if (e.code === "Escape") painel.classList.remove("ver"); if (e.code === "KeyP") alternarMedidor(); return; }
   if (e.code === "KeyE" && (controles.isLocked || arrasto)) { acao(); }
   if (e.code === "KeyF" && segurando) abrirNoSite();
   if (e.code === "KeyI" && segurando) avisar("Escolha um teste na ficha e aperte o número dele.");
   if (/^Digit[1-9]$/.test(e.code) && segurando) { const est = segurando.p.userData.est; if (est?.estado) testar(testesDe(est)[+e.code.slice(5) - 1]); return; }
   if (e.code === "KeyC" && segurando) porNaSacola();
+  if (e.code === "KeyO") alternarCelular();
   if (e.code === "KeyB") pagar();
   if (e.code === "KeyV") abrirBalcao();
   if (segurando && /^Key[WASD]$/.test(e.code)) avisar(`Para andar com esta peça, aperte C: ela vai na sacola, sem pagar ainda.`, 5000);

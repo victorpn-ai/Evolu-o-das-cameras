@@ -21,6 +21,8 @@ export const CONSERTO = {
   liga: [4000, .2], cartao: [2500, .1], borracha: [800, 0], oleo: [2000, .08], foco: [1500, .05], af: [3500, .15], poeira: [1000, .01],
 };
 
+export const QUEBRADA = 1.5; // quanto o conserto encarece se a peça quebrou na sua bancada (oficina.js)
+
 export const cem = (v) => Math.max(100, Math.round(v / 100) * 100);
 const sobra = (c) => (c.defeitos || []).reduce((m, id) => m * (defeitoDe(c.tipo, id)?.mult ?? 1), 1);
 export const funciona = (c) => sobra(c) >= LEVE;
@@ -28,18 +30,19 @@ export const emDinheiro = (c) => cem((c.valor || 0) * (funciona(c) ? PAGA.funcio
 export const naTroca = (c) => cem((c.valor || 0) * ((funciona(c) ? PAGA.funciona : PAGA.defeito) + BONUS_TROCA));
 export function custoConserto(c, id) {
   const r = CONSERTO[id]; if (!r) return null;
-  return cem(r[0] + (c.valor || 0) / sobra(c) * r[1]);
+  return cem((r[0] + (c.valor || 0) / sobra(c) * r[1]) * (c.quebrados?.includes(id) ? QUEBRADA : 1));
 }
 // Quanto a peça passa a valer sem esse defeito. Junk consertada por inteiro sai do junk e vira 並品.
 export function semDefeito(c, id) {
   const defeitos = c.defeitos.filter(d => d !== id);
   const promove = c.nota === "J" && !defeitos.length;
-  return { defeitos, nota: promove ? "C" : c.nota, valor: cem(c.valor / (defeitoDe(c.tipo, id)?.mult ?? 1) * (promove ? NOTAS.C.mult / NOTAS.J.mult : 1)) };
+  return { defeitos, quebrados: (c.quebrados || []).filter(d => d !== id), nota: promove ? "C" : c.nota, valor: cem(c.valor / (defeitoDe(c.tipo, id)?.mult ?? 1) * (promove ? NOTAS.C.mult / NOTAS.J.mult : 1)) };
 }
 
 // Por que a loja não compra esta peça agora (texto) ou null se compra.
 export function impedimento(c, s) {
   if (c.conserto) return "Na oficina: fica pronta amanhã.";
+  if (c.anuncio?.pedido) return "Enviada para um comprador da internet: a resposta chega amanhã.";
   if (c.anuncio) return "Anunciada online: tire o anúncio em casa para negociar aqui.";
   if (c.visita === s.visitas) return "Comprada hoje: a loja só compra de volta a partir de amanhã.";
   if (!c.inspecionado) return "Ainda não avaliada: o Mori-san só compra peça com laudo. Leve ao Tanaka-san, na rua, ao lado da escada.";

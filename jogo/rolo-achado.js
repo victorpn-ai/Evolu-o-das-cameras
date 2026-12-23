@@ -30,7 +30,7 @@ export function acharRolo(s, est, nome, abriu) {
 }
 // Uma história que o jogador ainda não viu e que não seja mais velha que a câmera; quando acabam, repete a mais antiga dele.
 function escolher(s, ano) {
-  const vezes = (h) => (s.rolos || []).filter(r => r.achado === h.id).length;
+  const vezes = (h) => (s.rolos || []).filter(r => r.achado === h.id && !r.perdidas).length; // rolo que perdeu fotos na revelação pode aparecer de novo
   if (JAPAO.fotos.length && !vezes(JAPAO)) return JAPAO;
   const l = HISTORIAS.filter(h => h.ano >= ano), menos = Math.min(...(l.length ? l : HISTORIAS).map(vezes));
   const op = (l.length ? l : HISTORIAS).filter(h => vezes(h) === menos);
