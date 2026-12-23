@@ -13,7 +13,7 @@ export const NOTAS = {
 };
 
 // Defeitos. teste: qual teste mostra a pista (inspecao.js; null = dá para ver só de pegar na mão);
-// txt: o nome do defeito, que só o vendedor diz, na avaliação depois da compra; pista: o que o jogador vê no teste,
+// txt: o nome do defeito, que só o técnico diz, na avaliação paga (assistencia.js); pista: o que o jogador vê no teste,
 // sem o nome do defeito; mult: quanto sobra do valor; vis: marca desenhada no vidro da lente.
 const D = (id, teste, txt, pista, mult, extra = {}) => ({ id, teste, txt, pista, mult, ...extra });
 const FILME = [

@@ -38,7 +38,7 @@ export function comprarFerramenta(s, id) {
 }
 
 // ---------- o que você sabe sobre a peça ----------
-// Depois da avaliação do vendedor (inspecionado) você sabe tudo. Antes, só o que o teste em casa mostrou (sabidos).
+// Depois da avaliação do técnico (inspecionado) você sabe tudo. Antes, só o que o teste em casa mostrou (sabidos).
 export const conhecidos = (c) => (c.defeitos || []).filter(d => c.inspecionado || c.sabidos?.includes(d));
 const ocultos = (c) => (c.defeitos || []).filter(d => !conhecidos(c).includes(d));
 const mult = (c, ids) => ids.reduce((m, d) => m * (defeitoDe(c.tipo, d)?.mult ?? 1), 1);

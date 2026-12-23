@@ -1,4 +1,5 @@
 // O seu Mori, dono da loja, atrás do balcão: o corpo, os gestos, o olhar e a boca. O que ele diz está em conversa.js.
+// O Tanaka-san da assistência (assistencia.js) é o mesmo boneco com outras cores e outro visual: boné, lupa e sem bigode.
 //
 // É um boneco low poly montado aqui mesmo, sem arquivo de modelo: poucas faces, sem alisar (flatShading) e cores chapadas.
 // Os gestos são poses (POSES): cada quadro anda um pouco da pose atual para a pedida.
@@ -11,8 +12,8 @@ const VE = 3.6;                            // a partir desta distância ele acom
 const BOCA = {}; for (const [ls, m] of [["aáàâã", [1, 1]], ["eéêií", [1.2, .5]], ["oóôõuú", [.65, .9]]]) for (const l of ls) BOCA[l] = m;
 
 const COR = { pele: 0xd0946c, rosado: 0xcf7560, cabelo: 0xe6e4de, camisa: 0xa4583a, gola: 0xded8ca, avental: 0x2c4a6b, calca: 0x6b5a48, sapato: 0x3a2a20, oculos: 0x3b2618, olho: 0x1d1612, boca: 0x6e2b28, amarelo: "#f5d21a" };
-const mats = {};
-const mat = (cor) => mats[cor] ||= new THREE.MeshStandardMaterial({ color: COR[cor], roughness: .9, flatShading: true });
+const mats = {}; let cores = COR; // cores do boneco que está sendo montado
+const mat = (cor) => mats[cores[cor]] ||= new THREE.MeshStandardMaterial({ color: cores[cor], roughness: .9, flatShading: true });
 // bola facetada, achatada ou esticada
 function bola(pai, cor, x, y, z, rx, ry = rx, rz = rx, det = 1) {
   const m = new THREE.Mesh(new THREE.IcosahedronGeometry(1, det), mat(cor)); m.position.set(x, y, z); m.scale.set(rx, ry, rz); m.castShadow = true; pai.add(m); return m;
@@ -23,15 +24,16 @@ function tubo(pai, cor, r0, r1, alt, x, y, z, lados = 7) { // r0 em cima, r1 emb
 const grupo = (pai, x, y, z) => { const g = new THREE.Group(); g.position.set(x, y, z); pai.add(g); return g; };
 const torno = (pts, ...arco) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), ...arco);
 
-function texAvental() {
+function texAvental([jp, nome]) {
   const c = document.createElement("canvas"); c.width = 512; c.height = 512; const g = c.getContext("2d");
-  g.fillStyle = "#2c4a6b"; g.fillRect(0, 0, 512, 512); g.fillStyle = COR.amarelo; g.textAlign = "center";
-  g.font = "bold 76px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans CJK JP', sans-serif"; g.fillText("カメラ森", 256, 128);
-  g.font = "bold 34px system-ui, sans-serif"; g.fillText("KAMERA MORI", 256, 176);
+  g.fillStyle = "#" + cores.avental.toString(16).padStart(6, "0"); g.fillRect(0, 0, 512, 512); g.fillStyle = COR.amarelo; g.textAlign = "center";
+  g.font = "bold 76px 'Yu Gothic', 'Hiragino Sans', 'Noto Sans CJK JP', sans-serif"; g.fillText(jp, 256, 128);
+  g.font = "bold 34px system-ui, sans-serif"; g.fillText(nome, 256, 176);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 
-function montar(no) {
+function montar(no, avental, visual) {
+  const tecnico = visual === "tecnico";
   // pernas (quase sempre atrás do balcão)
   for (const l of [-1, 1]) { tubo(no, "calca", .1, .075, .52, l * .095, .58, 0); bola(no, "sapato", l * .1, .045, .04, .075, .05, .125); }
   const tronco = grupo(no, 0, .55, 0); // a reverência dobra aqui
@@ -39,7 +41,7 @@ function montar(no) {
   const camisa = new THREE.Mesh(torno(corpo, 10), mat("camisa")); camisa.scale.z = .86; camisa.castShadow = true; tronco.add(camisa);
   // avental: a mesma forma, um pouco maior, só na frente
   const frente = corpo.slice(1, 6).map(([r, y]) => [r + .012, y]); frente[0][1] = -.16; frente[0][0] = .2;
-  const av = new THREE.Mesh(torno(frente, 8, -1.15, 2.3), new THREE.MeshStandardMaterial({ map: texAvental(), roughness: .95, flatShading: true, side: THREE.DoubleSide }));
+  const av = new THREE.Mesh(torno(frente, 8, -1.15, 2.3), new THREE.MeshStandardMaterial({ map: texAvental(avental), roughness: .95, flatShading: true, side: THREE.DoubleSide }));
   av.scale.z = .88; tronco.add(av);
   for (const l of [-1, 1]) { const a = tubo(tronco, "avental", .014, .014, .17, l * .085, .7, .082, 5); a.rotation.set(-.62, 0, l * .12); }
   // gola
@@ -56,9 +58,14 @@ function montar(no) {
     // cabelo branco só dos lados e atrás
     for (const [x, y, z, r] of [[.178, .27, -.035, .052], [.182, .215, -.075, .056], [.165, .15, -.095, .05], [.12, .24, -.135, .068], [.1, .15, -.14, .06], [.04, .2, -.165, .066]]) bola(cabeca, "cabelo", l * x, y, z, r, r * .95, r, 0).rotation.set(x * 9, y * 7, z * 5);
     const s = bola(cabeca, "cabelo", l * .075, .295, .158, .042, .015, .018); s.rotation.z = l * -.22; s.name = "sobrancelha";
-    const b = bola(cabeca, "cabelo", l * .036, .118, .185, .046, .02, .022); b.rotation.z = l * -.32; // bigode
+    if (!tecnico) { const b = bola(cabeca, "cabelo", l * .036, .118, .185, .046, .02, .022); b.rotation.z = l * -.32; } // bigode
   }
   bola(cabeca, "rosado", 0, .165, .2, .03, .026, .03);                       // nariz
+  if (tecnico) { // boné virado para a frente e a lupa de relojoeiro levantada na aba
+    const copa = new THREE.Mesh(new THREE.SphereGeometry(.2, 9, 4, 0, Math.PI * 2, 0, Math.PI / 2), mat("avental")); copa.position.set(0, .285, -.012); copa.scale.set(1, .72, 1); copa.castShadow = true; cabeca.add(copa);
+    const aba = tubo(cabeca, "avental", .125, .13, .014, 0, .305, .15, 9); aba.scale.z = .8; aba.rotation.x = .12;
+    const lupa = tubo(cabeca, "oculos", .026, .034, .05, .07, .36, .2, 8); lupa.rotation.x = 1.1;
+  }
   // óculos redondos
   const aros = grupo(cabeca, 0, .215, .186);
   for (const l of [-1, 1]) {
@@ -96,12 +103,14 @@ const POSES = {
 };
 const DURA = { aceno: 1.5, tchau: 2.4 };
 
-export function criarVendedor({ cena }) {
-  const no = new THREE.Group(); no.position.set(LUGAR.x, 0, LUGAR.z); cena.add(no);
+// giro: para onde o corpo olha (0 = para a porta). cores: as que mudam em relação a COR.
+export function criarVendedor({ cena, lugar = LUGAR, giro: frente = 0, cores: trocas = {}, avental = ["カメラ森", "KAMERA MORI"], visual = "dono" }) {
+  cores = { ...COR, ...trocas };
+  const no = new THREE.Group(); no.position.set(lugar.x, 0, lugar.z); no.rotation.y = frente; cena.add(no);
   // caixa invisível para a mira
   const caixa = new THREE.Mesh(new THREE.BoxGeometry(.6, 1.65, .4)); caixa.position.y = .82; caixa.visible = false; no.add(caixa);
-  const c = montar(no); no.updateMatrixWorld(true);
-  const rosto = new THREE.Vector3(LUGAR.x, OLHOS, LUGAR.z), _p = new THREE.Vector3();
+  const c = montar(no, avental, visual); no.updateMatrixWorld(true);
+  const rosto = new THREE.Vector3(lugar.x, OLHOS, lugar.z), _p = new THREE.Vector3();
   let gestoAtual = null, t0 = 0, relogio = 0, falando = false, letra = "", proximaPiscada = 2, giro = 0, inclina = 0, sorriso = 0, animo = 0;
   const abre = [1, 0], pose = { dobra: 0, e: [...DESCANSO], d: [...DESCANSO] };
 
@@ -124,7 +133,7 @@ export function criarVendedor({ cena }) {
     }
     // cabeça acompanha você quando está perto; longe, olha a loja devagar
     _p.copy(camera.position).sub(rosto); const longe = Math.hypot(_p.x, _p.z), perto = longe < VE, lim = THREE.MathUtils.clamp;
-    const y = perto ? lim(Math.atan2(_p.x, _p.z), -1, 1) : .5 * Math.sin(relogio * .35), x = perto ? lim(-Math.atan2(_p.y, longe), -.3, .3) : .1;
+    const y = perto ? lim(THREE.MathUtils.euclideanModulo(Math.atan2(_p.x, _p.z) - frente + Math.PI, Math.PI * 2) - Math.PI, -1, 1) : .5 * Math.sin(relogio * .35), x = perto ? lim(-Math.atan2(_p.y, longe), -.3, .3) : .1;
     giro += (y - giro) * vai(5); inclina += (x - inclina) * vai(5);
     c.cabeca.rotation.set(inclina - pose.dobra * .3 + animo * .05 * Math.sin(relogio * 4.2), giro, animo * .06 * Math.sin(relogio * 1.9), "YXZ");
     // olhos: pisca, e fecha sorrindo quando você está perto e ele não está falando

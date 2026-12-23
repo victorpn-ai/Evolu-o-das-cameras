@@ -59,6 +59,14 @@ const olhar = (p, de, para) => p.evaluate(([de, para]) => {
       await p.setViewportSize({ width: 620, height: 560 });
       await p.waitForTimeout(300);
       await foto("negocio", 30, 24);
+      await p.evaluate(() => { // assistência: uma peça da loja na sacola e uma sua com defeito
+        loja.fecharBalcao(); loja.SAVE.compras.splice(1);
+        const [id] = Object.entries(loja.ITENS).find(([, e]) => e.camera && !e.junk && !e.vitrine && e.precoNum > 15000 && e.precoNum < 40000);
+        loja.pegar(loja.pegavelDeItem(+id)); loja.porNaSacola(); loja.camera.position.set(.95, 1.6, -1.38); loja.abrirBalcao(true);
+      });
+      await p.waitForTimeout(300);
+      await foto("assistencia", 30, 24);
+      await p.evaluate(() => { loja.tirarDaSacola(0); loja.fecharBalcao(); });
       await p.evaluate(() => { // um conserto pela metade, com o ponteiro dentro da faixa
         loja.fecharBalcao(); loja.irParaCasa(); loja.abrirBancada("bancada"); document.querySelector("#bancada [data-id=vedacao]").click();
         const j = loja.bancada.trabalhando(); j.passos.children[0].className = "certo"; j.passos.children[1].className = "agora";

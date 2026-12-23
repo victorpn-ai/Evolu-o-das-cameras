@@ -2,11 +2,13 @@
 //
 // Ele fala do que existe de verdade na loja: procura no estoque da visita, diz onde está e quanto custa.
 // Regra da casa: antes da compra ele não conta defeito nem diz se o preço é bom. Isso continua sendo o jogo.
-// Pechinchar não existe aqui (é uma etapa futura).
+// A pechincha fica em pechincha.js, e a avaliação é com o Tanaka-san (assistencia.js).
 import { serve, lenteFixa } from "./achados.js";
 import { secao } from "./estoque.js";
 import { testesDe, testesFeitos, fechou, hora, TARDE } from "./inspecao.js";
 import { iene } from "./carteira.js";
+import { falasDePechincha } from "./pechincha.js";
+import { AVALIACAO } from "./assistencia.js";
 
 export const NOME = "Mori-san";
 const nomeDe = (est) => est.lente ? est.lente.nome : est.camera ? ((est.camera.n || "").startsWith(est.camera.b) ? est.camera.n : `${est.camera.b} ${est.camera.n}`) : "essa peça";
@@ -61,14 +63,19 @@ export function criarFalas(x) {
   const menu = (txt) => {
     const u = x.ultima(), op = [];
     if (x.sacola.length) op.push([`Quero pagar (${iene(x.sacola.reduce((t, i) => t + i.est.precoNum, 0))})`, () => { x.pagar(); return null; }]);
+    if (x.sacola.length) op.push(["Dá para baixar o preço?", () => pechincha.comecar()]);
     op.push(["Chegou alguma coisa boa?", novidades], ["Estou procurando…", procurar]);
     if (u) op.push([`O que me diz da ${nomeDe(u)}?`, () => sobre(u)]);
-    op.push(["Como eu sei se uma peça presta?", dica], ["Me conta da loja", historia]);
-    if (x.SAVE.compras.length) op.push(["Quero vender ou consertar uma peça", () => { x.abrirBalcao(); return null; }]);
+    op.push(["Como eu sei se uma peça presta?", dica], ["Pode avaliar uma peça para mim?", avaliacao]);
+    if (!x.sacola.length) op.push(["Me conta da loja", historia]); // com a sacola cheia entram outras duas, e as teclas só vão até 9
+    if (x.SAVE.compras.length) op.push(["Quero vender uma peça", () => { x.abrirBalcao(); return null; }]);
     op.push(["Até mais", null]);
     return { txt, opcoes: op };
   };
   const volta = (txt) => ({ txt, opcoes: [["Outra coisa…", () => menu("Diga.")], ["Obrigado, até mais", null]] });
+
+  const pechincha = falasDePechincha(x, volta);
+  const avaliacao = () => volta(`Eu só vendo. Quem abre e diz a verdade é o Tanaka, na bancada perto da porta. Ponha a peça na sacola e leve até ele, nem precisa pagar antes. Ele cobra ${iene(AVALIACAO.fixo)} mais ${AVALIACAO.parte * 100}% do preço, e conserta também.`);
 
   function comecar() {
     const primeira = !m.vezes++, hoje = m.visita === x.SAVE.visitas; m.visita = x.SAVE.visitas;
@@ -109,9 +116,9 @@ export function criarFalas(x) {
     const texto = (l ? l.resumo : c?.d) || "Dessa eu sei pouco. E olha que estou aqui desde 1974.";
     const curto = texto.length > 230 ? (texto.slice(0, 230).match(/^.*[.!?](?=\s)/s)?.[0] || texto.slice(0, 225).replace(/\s+\S*$/, "") + "…") : texto; // só as primeiras frases
     const ano = l?.ano || c?.y;
-    const fim = comprada ? "Essa já é sua. No balcão eu faço a avaliação de graça."
+    const fim = comprada ? "Essa já é sua. Se quiser saber tudo dela, o Tanaka avalia."
       : est.junk ? "Essa é junk: vai no estado, sem garantia nenhuma."
-      : !feitos ? "Se ela funciona? Só abro para avaliar depois da compra, é regra da casa. Mas testar, pode à vontade."
+      : !feitos ? "Se ela funciona? Teste à vontade. Ou leve ao Tanaka, que ele abre e faz um laudo."
       : feitos < total ? "Vi que você já testou alguma coisa. Falta um pouco ainda, hein?" : "Você já fez todos os testes. Agora sabe tanto quanto eu.";
     const r = volta(`${ano ? `É de ${ano}. ` : ""}${curto} ${fim}`);
     if (c && !lenteFixa(c)) r.opcoes.unshift(["Que lente serve nela?", () => lentePara(c)]);

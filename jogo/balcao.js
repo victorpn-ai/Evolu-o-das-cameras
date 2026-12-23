@@ -1,4 +1,5 @@
-// Balcão de negócios (etapa 8): vender, dar na troca e mandar consertar o que você já comprou.
+// Balcão de negócios (etapa 8): vender e dar na troca o que você já comprou. As regras do conserto também ficam aqui,
+// mas quem avalia e conserta é a assistência técnica (assistencia.js).
 //
 // Regras, todas aqui em cima para dar para ajustar num lugar só:
 // - A loja paga uma parte do valor de verdade: mais se a peça funciona, menos se tem defeito sério.
@@ -41,7 +42,7 @@ export function impedimento(c, s) {
   if (c.conserto) return "Na oficina: fica pronta na próxima visita.";
   if (c.anuncio) return "Anunciada online: tire o anúncio em casa para negociar aqui.";
   if (c.visita === s.visitas) return "Comprada hoje: a loja só compra de volta a partir da próxima visita.";
-  if (!c.inspecionado) return "Ainda não avaliada: peça a avaliação para saber o que você comprou e quanto vale.";
+  if (!c.inspecionado) return "Ainda não avaliada: o Mori-san só compra peça com laudo. Leve ao Tanaka-san, na bancada perto da porta.";
   return null;
 }
 export const restam = (s) => Math.max(0, POR_VISITA - (s.negociadas || 0));
@@ -106,7 +107,7 @@ export function desenharBalcao(raiz, s, x) {
   raiz.replaceChildren(el("h2", "Balcão · 買取"));
   const compra = restam(s);
   raiz.append(el("div", `Carteira ${iene(s.dinheiro)} · ${compra ? `a loja ainda compra ${compra} ${compra === 1 ? "peça" : "peças"} nesta visita` : "a loja não compra mais nada nesta visita"}`, "bl-resumo"));
-  raiz.append(el("div", `Peça que funciona sai por ${PAGA.funciona * 100}% do valor; com defeito sério, por ${PAGA.defeito * 100}%. Na troca, a loja paga mais. O conserto fica pronto na próxima visita.`, "bl-fraco"));
+  raiz.append(el("div", `Peça que funciona sai por ${PAGA.funciona * 100}% do valor; com defeito sério, por ${PAGA.defeito * 100}%. Na troca, a loja paga mais. Avaliação e conserto são com o Tanaka-san, perto da porta.`, "bl-fraco"));
   if (x.sacola.length) {
     const cx = el("div", "", "bl-sacola"), conta = contaTroca([...x.troca], total);
     cx.append(el("b", `Na sacola: ${x.sacola.map(i => i.nome).join(", ")} · ${iene(total)}`));
@@ -124,16 +125,12 @@ export function desenharBalcao(raiz, s, x) {
     card.append(el("b", c.nome, "bl-nome"), el("div", [nota && `${nota.jp} ${nota.pt}`, `pagou ${iene(c.pago)}` + (c.consertos ? ` + ${iene(c.consertos)} de conserto` : ""), c.inspecionado && `vale ${iene(c.valor)}`].filter(Boolean).join(" · "), "bl-fraco"));
     const imp = impedimento(c, s);
     if (c.inspecionado) for (const id of c.defeitos || []) {
-      const d = defeitoDe(c.tipo, id), custo = custoConserto(c, id), l = el("div", "", "bl-defeito");
-      const nome = el("span", d?.txt || id); if (d) nome.append(el("div", d.pista, "bl-fraco")); l.append(nome); // liga a pista ao nome do defeito
+      const l = el("div", "", "bl-defeito"); l.append(el("span", defeitoDe(c.tipo, id)?.txt || id));
       if (c.conserto?.defeitos.includes(id)) l.append(el("i", "na oficina"));
-      else if (custo === null) l.append(el("i", "sem conserto"));
-      else { const b = botao(`Consertar ${iene(custo)}`, "consertar", { i, id }); b.disabled = custo > s.dinheiro || !!c.anuncio || x.troca.has(c); b.title = `Depois do conserto vale ${iene(semDefeito(c, id).valor)}`; l.append(el("i", `passa a valer ${iene(semDefeito(c, id).valor)}`), b); }
       card.append(l);
     }
     if (imp) card.append(el("div", imp, "bl-fraco"));
     const bs = el("div", "", "bl-botoes");
-    if (!c.inspecionado) bs.append(botao("Pedir avaliação (grátis)", "avaliar", { i }));
     if (!imp) {
       const v = botao(x.confirmar === c ? `Confirmar a venda por ${iene(emDinheiro(c))}` : `Vender ${iene(emDinheiro(c))}`, "vender", { i }, x.confirmar === c ? "bl-forte" : "");
       v.disabled = livres <= 0 || x.troca.has(c); bs.append(v);

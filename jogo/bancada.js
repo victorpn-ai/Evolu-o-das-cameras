@@ -60,7 +60,7 @@ export function montarTelaBancada(caixa, s, x) {
       }
       if (!c.inspecionado) {
         const pode = podeTestar(s, c), bs = el("div", "", "bl-botoes");
-        card.append(el("div", pode ? "Ainda não testada em casa." : "Algo ainda parece errado, mas falta ferramenta para descobrir. O vendedor da loja avalia de graça.", "bl-fraco bn-obs"));
+        card.append(el("div", pode ? "Ainda não testada em casa." : "Algo ainda parece errado, mas falta ferramenta para descobrir. O Tanaka-san, na loja, avalia por um valor.", "bl-fraco bn-obs"));
         if (pode) { bs.append(botao("Testar com o que tenho", "testar", { i: i(c) })); card.append(bs); }
       }
       lista.append(card);
@@ -105,7 +105,7 @@ export function montarTelaBancada(caixa, s, x) {
     for (const c of livres) {
       const card = cartao(c, valor(c)), sabe = conhecidos(c), bs = el("div", "", "bn-precos");
       if (sabe.length) card.append(el("div", `No anúncio: ${sabe.map(d => nomeDefeito(d, c.tipo).toLowerCase()).join(", ")}.`, "bl-fraco"));
-      if (!c.inspecionado) card.append(el("div", "Pode ter defeito escondido. Teste na bancada ou peça a avaliação da loja antes de anunciar.", "bl-ruim bn-obs"));
+      if (!c.inspecionado) card.append(el("div", "Pode ter defeito escondido. Teste na bancada ou leve ao Tanaka-san antes de anunciar.", "bl-ruim bn-obs"));
       if (liquido(precoOnline(c, "alto")) <= 0) card.append(el("div", "Vale tão pouco que o envio come o lucro.", "bl-fraco"));
       else {
         for (const [id, p] of Object.entries(PRECOS)) {
