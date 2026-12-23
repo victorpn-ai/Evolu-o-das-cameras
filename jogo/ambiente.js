@@ -3,7 +3,7 @@
 //
 // jogo.js só chama andar() a cada quadro; o lugar sai da posição do jogador. Os passeios avisam por evento:
 //   dispatchEvent(new CustomEvent("som:lugar", { detail: { lugar, hora, tempo, evento, acontecimento, estacao, camera } })); lugar: null ao sair
-//   dispatchEvent(new CustomEvent("som:efeito", { detail: { nome: "trem" | "cancela" | "fogo" | "estacao", ligado } }))
+//   dispatchEvent(new CustomEvent("som:efeito", { detail: { nome: "trem" | "cancela" | "fogo" | "estacao" | "sino", ligado } }))
 // A música obedece ao botão da música; o resto, ao botão "Sons".
 import { tocarMusica, musicaAtual } from "./musica.js";
 import { audio } from "./sons.js";
@@ -26,6 +26,7 @@ const LUGARES = {
 };
 const PASSEIOS = {
   parque: { musica: "parque", fundos: { folhas: .7, passaros: .6, agua: .18 }, soltos: [], piso: "cascalho" },
+  templo: { musica: "santuario", vol: .7, fundos: { folhas: .3, multidao: .4 }, soltos: [[["sino-templo"], .45, 40, 80]], piso: "pedra" },
   santuario: { musica: "santuario", fundos: { folhas: .8, passaros: .25 }, soltos: [[["sino-templo"], .5, 35, 70], [["bambu"], .4, 12, 28]], piso: "pedra" },
   shibuya: { musica: "shibuya", fundos: { cidade: .5, multidao: .9 }, soltos: [[["semaforo-1", "semaforo-2"], .35, 12, 25], [["carro-1", "carro-2"], .15, 12, 30, CARRO_LONGE], [["trem"], .3, 40, 80]], piso: "pedra" },
   rio: { musica: "rio", fundos: { agua: .6, cidade: .3 }, soltos: [[["trem"], .25, 40, 80]], piso: "pedra" },
@@ -139,6 +140,7 @@ addEventListener("som:efeito", e => {
   else if (nome === "trem") soltar("trem-perto", .8);
   else if (nome === "fogo") soltar(`fogo-${1 + Math.floor(Math.random() * 3)}`, sorteio(.6, .9), { lado: sorteio(-.4, .4), tom: sorteio(.9, 1.1) });
   else if (nome === "estacao") soltar("estacao", .6);
+  else if (nome === "sino") soltar("sino-templo", .6);
 });
 
 // ---------- passos ----------

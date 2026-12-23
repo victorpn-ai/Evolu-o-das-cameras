@@ -7,6 +7,7 @@
 // Para começar do zero: abra o jogo com ?zerar=1 no endereço.
 
 import { apagarImagens } from "./fotos.js";
+import { ajuda } from "./sorte.js";
 
 const CHAVE = "kameraMori.v1";
 export const DINHEIRO_INICIAL = 80000;
@@ -41,6 +42,7 @@ export function carregar() {
     d.minutos = 0;    // quanto da tarde já passou, em minutos (inspecao.js)
     d.testes = {};    // testes feitos nesta visita: número da peça no sorteio → ids dos testes
     d.pechinchas = {}; delete d.paciencia; // preços combinados e a paciência do vendedor (pechincha.js)
+    d.sorteDaLoja = 1 + ajuda(d, "achado"); // guardada, para recarregar a página dar a mesma loja mesmo depois de outra oração
     delete d.foiEmbora;
   }
   d.minutos ??= 0; d.testes ??= {}; // save de antes do relógio

@@ -5,6 +5,7 @@
 // - Nada disso fica guardado dia a dia: a curva sai do modelo, do dia e de um número do save (mundo),
 //   então recarregar a página dá sempre o mesmo resultado.
 import { gerador } from "./estoque.js";
+import { valendo, ajuda } from "./sorte.js";
 
 const OSCILA = .07;            // oscilação normal, para mais ou para menos
 const CICLO = 12;              // a cada tantos dias, cada modelo pode ter uma onda
@@ -37,10 +38,12 @@ function onda(chave, dia) {
   return { tipo, tamanho: auge * Math.sin(Math.PI * (t + 1) / (dura + 1)), motivo: MOTIVOS[tipo][r() * MOTIVOS[tipo].length | 0] };
 }
 
+// A oração no templo (sorte.js) por uma peça sua: mais gente procura por ela.
+const pedida = (s, id, dia) => valendo(s, dia)?.alvo === id ? ajuda(s, "procura", dia) : 0;
 // Demanda de um modelo (id da câmera ou lente): 1 = normal, 1.3 = paga 30% a mais.
 export function demanda(s, id, dia = diaDe(s)) {
   const chave = `${mundoDe(s)}:${id}`, o = onda(chave, dia);
-  const v = 1 + (gerador(mistura(`${chave}:dia:${dia}`))() * 2 - 1) * OSCILA + (o ? (o.tipo === "alta" ? 1 : -1) * o.tamanho : 0);
+  const v = 1 + (gerador(mistura(`${chave}:dia:${dia}`))() * 2 - 1) * OSCILA + (o ? (o.tipo === "alta" ? 1 : -1) * o.tamanho : 0) + pedida(s, id, dia);
   return Math.round(v * 100) / 100;
 }
 // Para a tela: a demanda de hoje, os últimos dias e o motivo, se estiver em alta ou em baixa.
@@ -48,7 +51,7 @@ export const DIAS_NO_GRAFICO = 8;
 export function situacao(s, id) {
   const hoje = diaDe(s), dias = Array.from({ length: DIAS_NO_GRAFICO }, (_, i) => demanda(s, id, hoje - DIAS_NO_GRAFICO + 1 + i));
   const v = dias.at(-1), tipo = v >= EM_ALTA ? "alta" : v <= EM_BAIXA ? "baixa" : "normal", o = onda(`${mundoDe(s)}:${id}`, hoje);
-  return { v, dias, tipo, motivo: tipo !== "normal" && o?.tipo === tipo ? o.motivo : "" };
+  return { v, dias, tipo, motivo: tipo !== "normal" && o?.tipo === tipo ? o.motivo : tipo !== "baixa" && pedida(s, id, hoje) ? "Você rezou por ela." : "" };
 }
 // O que mais subiu e o que mais caiu hoje. lista: [{ id, nome }].
 export function mercado(s, lista, n = 5) {

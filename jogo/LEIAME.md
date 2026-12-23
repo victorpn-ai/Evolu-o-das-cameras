@@ -28,6 +28,7 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 - `laboratorio3d.js`: o mural da sala e o laboratório sobre a banheira. Se os móveis mudarem, ajuste `MURAL` e `BANHEIRA`.
 - `passeio.js` e `passeio.css`: os passeios para fotografar (painel da estação, câmera na mão, visor e ajustes). `estacao3d.js`: a entrada da estação na rua. Veja "Passeios para fotografar".
 - `camera-foto.js`: o que cada câmera do site sabe fazer (visor, lente, fotômetro, tempos, flash). `disparo.js`: a foto em si, com foco, tremor, grão e defeitos, e a nota. `pedidos.js`: as encomendas.
+- `sorte.js`: as regras da oração, sem tela (pedidos, papéis, gestos). `oracao.js` e `oracao.css`: a tela dela, igual no Sensō-ji e no santuário. `templo3d.js`: o Sensō-ji (`passeios/templo.js`) como ambiente, a pé de casa ou pela estação da rua.
 - `passeios/`: um arquivo por lugar, `base.js` (céu, água, plantas, gente, luz), `chegada.js` (rua com ponto de ônibus, casas, cidade ao longe e serras em volta), `prontos.js` (carros, bicicletas, motos, cones e máquinas de bebida prontos, os mesmos da rua da loja; quem usa devolve `pronto: prontos.pronto()` para o carregamento esperar), `cidade.js` (prédios, vitrines, letreiros e filas de prédios de Shibuya) e `calendario.js` (estações, festas, clima e acontecimentos).
 - `ambientacao.js`: o que dá profundidade ao interior da loja: chão de vinil, caixotes e cestos vazados, caixas de papelão, bandeiras de pano, mural de fotos, o depósito atrás do balcão e a sombra dos cantos (`sombrear`, calculada uma vez com os volumes de `solido`). Usa sorteio próprio, para não mexer no da loja.
 - `conveniencia.js`: a loja de conveniência アオゾラ (AOZORA, marca inventada) na calçada, que se vê pelo vidro mas não abre. Lugar em `CONVENIENCIA`, em `escada.js`.
@@ -284,3 +285,11 @@ Quem mexer na loja não precisa mexer lá: `jogo.js` só usa `livre` (onde dá p
 
 ## Testar no computador
 Na pasta do repositório: `python3 -m http.server`, depois abra http://localhost:8000/jogo/
+
+## Rezar por sorte
+
+- Um pedido por dia, no Sensō-ji ou no salão do santuário Arakurayama, valendo três dias (`DURA`). Um novo toma o lugar do antigo.
+- Pedidos em `PEDIDOS` (`sorte.js`): raras na loja (só a partir do dia seguinte, com o estoque novo; `SAVE.sorteDaLoja` guarda o valor para recarregar dar a mesma loja), erro no conserto ou na revelação que às vezes não estraga nada, e procura online de uma peça sua.
+- Regra de respeito, a manter: a moeda é oferta e o valor não muda a ajuda; dá para rezar sem dinheiro; nenhum papel tira nada; nada é garantido; nenhuma divindade aparece ou fala. No templo budista, mãos juntas e sem palmas; no santuário xintoísta, duas reverências, duas palmas, o pedido e uma reverência (`RITOS`).
+- As proporções dos papéis do templo são as do Sensō-ji; as do santuário são inventadas.
+- O templo não é passeio: não gasta o dia e não tem fotos.

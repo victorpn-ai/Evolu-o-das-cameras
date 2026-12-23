@@ -339,7 +339,7 @@ function pinta(g, cor) { g = g.index ? g.toNonIndexed() : g; g.deleteAttribute("
 const geoTorno = (pts, lados = 9) => new THREE.LatheGeometry(pts.map(([a, b]) => new THREE.Vector2(a, b)), lados);
 const geoBola = (x, y, z, a, b = a, c = a, d = 1) => new THREE.IcosahedronGeometry(1, d).applyMatrix4(matriz(x, y, z, 0, 0, 0, a, b, c));
 const tuboEntre = (a, b, r0, r1) => { const va = new THREE.Vector3(...a), vb = new THREE.Vector3(...b), d = vb.clone().sub(va); return new THREE.CylinderGeometry(r1, r0, d.length(), 6).applyMatrix4(new THREE.Matrix4().compose(va.clone().add(vb).multiplyScalar(.5), new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()), new THREE.Vector3(1, 1, 1))); };
-// Geometria de uma pessoa de pé, com os pés em y = 0 e olhando para +z. braco: "solto", "guarda" (segura guarda-chuva), "violao", "foto"
+// Geometria de uma pessoa de pé, com os pés em y = 0 e olhando para +z. braco: "solto", "guarda" (segura guarda-chuva), "violao", "foto", "prece" (mãos juntas)
 export function corpoDe(r, { quimono = false, braco = "solto", pele = PELE[0], pernas = false, guardaChuva = null, cachecol = null } = {}) {
   const l = [], cam = r.camisa;
   if (quimono) {
@@ -349,7 +349,7 @@ export function corpoDe(r, { quimono = false, braco = "solto", pele = PELE[0], p
     l.push(pinta(geoTorno([[.001, .78], [.15, .79], [.165, .95], [.185, 1.15], [.19, 1.28], [.13, 1.38], [.06, 1.42], [.001, 1.43]], 9), cam));
     if (r.saia) l.push(pinta(geoTorno([[.16, .86], [.25, .5], [.23, .5], [.14, .86]], 10), r.calca));
     if (pernas) for (const s of [-1, 1]) l.push(...pernaDe(r, s));
-    const mao = braco === "guarda" ? [[.2, 1.3, 0], [.24, 1.08, .12], [.13, 1.24, .24]] : braco === "foto" ? [[.2, 1.3, 0], [.25, 1.2, .18], [.09, 1.5, .24]] : [[.205, 1.31, 0], [.245, 1.06, -.01], [.23, .84, .06]];
+    const mao = braco === "guarda" ? [[.2, 1.3, 0], [.24, 1.08, .12], [.13, 1.24, .24]] : braco === "foto" ? [[.2, 1.3, 0], [.25, 1.2, .18], [.09, 1.5, .24]] : braco === "prece" ? [[.2, 1.3, 0], [.21, 1.08, .13], [.035, 1.25, .25]] : [[.205, 1.31, 0], [.245, 1.06, -.01], [.23, .84, .06]];
     for (const s of [-1, 1]) { const m = braco === "guarda" && s < 0 ? [[.205, 1.31, 0], [.245, 1.06, -.01], [.23, .84, .06]] : mao; l.push(pinta(tuboEntre([s * m[0][0], ...m[0].slice(1)], [s * m[1][0], ...m[1].slice(1)], .056, .046), cam), pinta(tuboEntre([s * m[1][0], ...m[1].slice(1)], [s * m[2][0], ...m[2].slice(1)], .046, .038), cam), pinta(geoBola(s * m[2][0], m[2][1] - .02, m[2][2], .044, .05, .044, 0), pele)); }
     if (braco === "foto") l.push(pinta(new THREE.BoxGeometry(.15, .1, .05).translate(0, 1.53, .24), 0x17181a));
   }
