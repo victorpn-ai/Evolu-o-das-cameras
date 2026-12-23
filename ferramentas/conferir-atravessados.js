@@ -16,7 +16,7 @@ function conferir(FOLGA) {
   };
   let solto = 0;
   const T = (x, y, z, sx, sy, sz) => new THREE.Matrix4().compose(new V(x, y, z), new THREE.Quaternion(), new V(sx, sy, sz));
-  for (const [k, l] of Object.entries(inst)) l.forEach((it, i) => {
+  for (const [k, l] of Object.entries(inst)) if (!k.startsWith("v_")) l.forEach((it, i) => {
     // peça escondida (um modelo 3D entrou no lugar) não conta
     const mi = new THREE.Matrix4(); loja.malhasInst[k].getMatrixAt(i, mi); if (Math.abs(mi.determinant()) < 1e-15) return;
     const dono = it.id >= 0 ? "i" + it.id : "s" + solto++;

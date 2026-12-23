@@ -53,7 +53,7 @@ export const PAGINAS = [
     ${teclas([[k("W", "A", "S", "D"), "Andar"], ["Mouse", "Olhar. Com uma peça na mão, gira a peça"], [k("Shift"), "Andar mais rápido"], [k("X"), "Agachar e levantar, para ver as prateleiras de baixo"], [`Clique ou ${k("E")}`, "Pegar e devolver"], ["Roda do mouse", "Aproximar a peça da mão"]])}</div></div>` },
 
   { id: "testar", nome: "Testar antes de comprar", corpo: () => `
-    <p class="gu-intro">Com a peça na mão, a ficha abre à direita. Aperte o número do teste que quiser fazer.</p>
+    <p class="gu-intro">Com a peça na mão, a ficha abre à direita. Aperte o número do teste que quiser fazer. No disparo, escute: o som também é pista.</p>
     <div class="gu-duas">${foto("teste", "Uma Canon A-1 na mão com a ficha aberta: preço, testes e faixa de preço de usada.", [[25.5, 4.5], [27.5, 31], [27.5, 48], [27.5, 63], [27.5, 96]])}
     <div>${legenda([
       ["Relógio", `A loja abre às ${hora(0)} e fecha às ${hora(TARDE)}. Só os testes gastam tempo.`],
