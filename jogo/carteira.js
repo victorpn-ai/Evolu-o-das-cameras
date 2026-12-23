@@ -20,7 +20,7 @@ export function salvo() {
 export function carregar() {
   const url = new URL(location.href);
   if (url.searchParams.has("zerar")) {
-    try { localStorage.removeItem(CHAVE); } catch { }
+    zerar();
     // tira o ?zerar do endereço, para a próxima visita não apagar tudo de novo
     url.searchParams.delete("zerar"); try { history.replaceState(null, "", url); } catch { }
   }
@@ -48,6 +48,8 @@ export function carregar() {
 }
 
 export function encerrarVisita(d) { d.foiEmbora = true; salvar(d); }
+
+export function zerar() { try { localStorage.removeItem(CHAVE); } catch { } }
 
 export function salvar(d) {
   try { localStorage.setItem(CHAVE, JSON.stringify(d)); return true; } catch { return false; }

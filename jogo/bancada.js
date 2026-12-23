@@ -50,7 +50,7 @@ export function montarTelaBancada(caixa, s, x) {
 
   function desenharTrabalhos() {
     const nv = nivel(s), sobra = restamTrabalhos(s);
-    raiz.append(el("p", `Nível ${nv.nome}` + (nv.proximo ? ` (${nv.n} de ${nv.proximo[0]} consertos para ${nv.proximo[1]})` : "") + ` · ${sobra ? `dá para fazer mais ${plural(sobra, "conserto", "consertos")} nesta visita` : "sem mais consertos nesta visita"}`, "bn-linha"));
+    raiz.append(el("p", `Nível ${nv.nome}` + (nv.proximo ? ` (${nv.n} de ${nv.proximo[0]} consertos para ${nv.proximo[1]})` : "") + ` · ${sobra ? `dá para fazer mais ${plural(sobra, "conserto", "consertos")} hoje` : "sem mais consertos hoje"}`, "bn-linha"));
     raiz.append(el("p", `Cada conserto tem 3 passos. Acerte ${ACERTOS} para dar certo. Se errar os 3, a peça perde ${pc(ESTRAGO)} do valor. O material é gasto de qualquer jeito.`, "bl-fraco"));
     if (!s.compras.length) { raiz.append(el("p", "A bancada está vazia. Compre alguma coisa na loja: o junk é ótimo para praticar.")); return; }
     const comTrabalho = s.compras.filter(c => !c.anuncio && !c.conserto && (!c.inspecionado || conhecidos(c).length));
@@ -116,7 +116,7 @@ export function montarTelaBancada(caixa, s, x) {
   function desenharOnline() {
     const no = anunciadas(s), v = vagas(s), prox = proximaVaga(s);
     raiz.append(el("p", `${no.length} de ${v} anúncios no ar · ${plural(reputacao(s), "ponto", "pontos")} de reputação` + (prox ? ` (com ${prox[0]}, cabem ${prox[1]} anúncios)` : ""), "bn-linha"));
-    raiz.append(el("p", `O resultado sai quando você volta à loja em outro dia. O site fica com ${pc(TAXA)} e o envio custa ${iene(FRETE)}. A procura de cada modelo muda com os dias e puxa o preço junto. Os defeitos que você conhece vão no anúncio. Se o comprador achar um defeito sério que você não viu, ele devolve a peça e a sua reputação cai.`, "bl-fraco"));
+    raiz.append(el("p", `O resultado sai no dia seguinte, depois de dormir. O site fica com ${pc(TAXA)} e o envio custa ${iene(FRETE)}. A procura de cada modelo muda com os dias e puxa o preço junto. Os defeitos que você conhece vão no anúncio. Se o comprador achar um defeito sério que você não viu, ele devolve a peça e a sua reputação cai.`, "bl-fraco"));
     raiz.append(quadroDoMercado());
     if (!s.compras.length) { raiz.append(el("p", "Você ainda não tem nada para anunciar.")); return; }
     const lista = el("div", "", "bl-lista"), livres = s.compras.filter(c => !c.anuncio && !c.conserto).reverse();
@@ -124,7 +124,7 @@ export function montarTelaBancada(caixa, s, x) {
       const card = cartao(c, valor(c)); card.classList.add("bn-noar");
       const bs = el("div", "", "bl-botoes");
       bs.append(el("span", `No ar por ${iene(c.anuncio.preco)}. Você recebe ${iene(liquido(c.anuncio.preco))}.`), botao("Tirar o anúncio", "tirar", { i: i(c) }));
-      card.append(linhaDemanda(s, c), bs, el("div", `Hoje, ${pc(chance(s, c, c.anuncio.faixa))} de chance por visita. O preço é o do dia em que você anunciou.`, "bl-fraco")); lista.append(card);
+      card.append(linhaDemanda(s, c), bs, el("div", `Hoje, ${pc(chance(s, c, c.anuncio.faixa))} de chance por dia. O preço é o do dia em que você anunciou.`, "bl-fraco")); lista.append(card);
     }
     for (const c of livres) {
       const card = cartao(c, valor(c)), sabe = conhecidos(c), bs = el("div", "", "bn-precos");
@@ -135,7 +135,7 @@ export function montarTelaBancada(caixa, s, x) {
       else {
         for (const [id, p] of Object.entries(PRECOS)) {
           const preco = precoOnline(s, c, id), b = botao("", "anunciar", { i: i(c), faixa: id });
-          b.append(el("b", p.nome), el("span", `${iene(preco)}, você recebe ${iene(Math.max(0, liquido(preco)))}`), el("span", `${pc(chance(s, c, id))} de chance por visita`));
+          b.append(el("b", p.nome), el("span", `${iene(preco)}, você recebe ${iene(Math.max(0, liquido(preco)))}`), el("span", `${pc(chance(s, c, id))} de chance por dia`));
           b.disabled = no.length >= v || liquido(preco) <= 0; bs.append(b);
         }
         card.append(bs);

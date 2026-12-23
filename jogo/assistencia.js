@@ -4,7 +4,7 @@
 // - Ele avalia o que está na sacola (antes de você pagar) e o que já é seu. Diz os defeitos e o valor de verdade.
 // - A avaliação custa uma parte fixa mais uma parte do preço da peça, até um teto (AVALIACAO).
 // - Peça já comprada: se faltar dinheiro, ele aceita o que você tiver. Sem isso, quem zerou a carteira não poderia vender nada.
-// - O laudo de uma peça da loja vale até o fim da visita (SAVE.laudos), e com ele a pechincha dá mais certo (pechincha.js).
+// - O laudo de uma peça da loja vale até o fim do dia (SAVE.laudos), e com ele a pechincha dá mais certo (pechincha.js).
 import { NOTAS, defeitoDe, veredito } from "./achados.js";
 import { iene } from "./carteira.js";
 import { cem, custoConserto, semDefeito } from "./balcao.js";
@@ -39,7 +39,7 @@ const etiquetaNota = (id) => NOTAS[id] && `${NOTAS[id].jp} ${NOTAS[id].pt}`;
 // x: { sacola: [{nome, est}] }
 export function desenharAssistencia(raiz, s, x) {
   raiz.replaceChildren(el("h2", "Assistência técnica · 修理"), el("div", `Carteira ${iene(s.dinheiro)}`, "bl-resumo"));
-  raiz.append(el("div", `${TECNICO} abre a peça e diz tudo: os defeitos e quanto ela vale. Cobra ${iene(AVALIACAO.fixo)} mais ${AVALIACAO.parte * 100}% do preço, no máximo ${iene(AVALIACAO.teto)}. O conserto fica pronto na próxima visita.`, "bl-fraco"));
+  raiz.append(el("div", `${TECNICO} abre a peça e diz tudo: os defeitos e quanto ela vale. Cobra ${iene(AVALIACAO.fixo)} mais ${AVALIACAO.parte * 100}% do preço, no máximo ${iene(AVALIACAO.teto)}. O conserto fica pronto no dia seguinte.`, "bl-fraco"));
   if (!x.sacola.length && !s.compras.length) { raiz.append(el("p", "Você não trouxe nada. Pegue uma peça na loja, aperte C para pôr na sacola e volte aqui.")); return; }
 
   if (x.sacola.length) {

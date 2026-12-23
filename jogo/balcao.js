@@ -5,7 +5,7 @@
 // - A loja paga uma parte do valor de verdade: mais se a peça funciona, menos se tem defeito sério.
 // - Na troca (abatendo da sacola) ela paga um pouco mais que em dinheiro.
 // - Compra poucas peças por visita, e não compra de volta no mesmo dia o que acabou de vender.
-// - O conserto é pago na hora e fica pronto na próxima visita. Risco no vidro e bálsamo não têm conserto.
+// - O conserto é pago na hora e fica pronto no dia seguinte. Risco no vidro e bálsamo não têm conserto.
 import { NOTAS, defeitoDe } from "./achados.js";
 import { iene } from "./carteira.js";
 
@@ -39,9 +39,9 @@ export function semDefeito(c, id) {
 
 // Por que a loja não compra esta peça agora (texto) ou null se compra.
 export function impedimento(c, s) {
-  if (c.conserto) return "Na oficina: fica pronta na próxima visita.";
+  if (c.conserto) return "Na oficina: fica pronta amanhã.";
   if (c.anuncio) return "Anunciada online: tire o anúncio em casa para negociar aqui.";
-  if (c.visita === s.visitas) return "Comprada hoje: a loja só compra de volta a partir da próxima visita.";
+  if (c.visita === s.visitas) return "Comprada hoje: a loja só compra de volta a partir de amanhã.";
   if (!c.inspecionado) return "Ainda não avaliada: o Mori-san só compra peça com laudo. Leve ao Tanaka-san, na bancada perto da porta.";
   return null;
 }
@@ -106,7 +106,7 @@ export function desenharBalcao(raiz, s, x) {
   const total = x.sacola.reduce((t, i) => t + i.est.precoNum, 0), livres = restam(s) - x.troca.size;
   raiz.replaceChildren(el("h2", "Balcão · 買取"));
   const compra = restam(s);
-  raiz.append(el("div", `Carteira ${iene(s.dinheiro)} · ${compra ? `a loja ainda compra ${compra} ${compra === 1 ? "peça" : "peças"} nesta visita` : "a loja não compra mais nada nesta visita"}`, "bl-resumo"));
+  raiz.append(el("div", `Carteira ${iene(s.dinheiro)} · ${compra ? `a loja ainda compra ${compra} ${compra === 1 ? "peça" : "peças"} hoje` : "a loja não compra mais nada hoje"}`, "bl-resumo"));
   raiz.append(el("div", `Peça que funciona sai por ${PAGA.funciona * 100}% do valor; com defeito sério, por ${PAGA.defeito * 100}%. Na troca, a loja paga mais. Avaliação e conserto são com o Tanaka-san, perto da porta.`, "bl-fraco"));
   if (x.sacola.length) {
     const cx = el("div", "", "bl-sacola"), conta = contaTroca([...x.troca], total);

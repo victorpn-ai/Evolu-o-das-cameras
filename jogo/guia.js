@@ -31,7 +31,7 @@ const PROCURE = {
 const tabela = (titulo, ids) => `<tbody><tr><th colspan="3" scope="colgroup">${titulo}</th></tr>${ids.map(id => `<tr><td>${TESTES[id].nome}</td><td>${PROCURE[id]}</td><td>${TESTES[id].min} min</td></tr>`).join("")}</tbody>`;
 
 export const PAGINAS = [
-  { id: "visita", nome: "Uma visita à loja", corpo: () => `
+  { id: "visita", nome: "Um dia de jogo", corpo: () => `
     <p class="gu-intro">Câmera usada pode esconder defeito. Descubra o que presta antes de pagar, e monte a sua coleção sem ficar sem dinheiro.</p>
     <div class="gu-duas">${foto("loja", "A loja vista da porta: armários de vidro cheios de câmeras, caixotes amarelos e o balcão no fundo.")}
     <ol class="gu-passos">
@@ -78,7 +78,7 @@ export const PAGINAS = [
     <div class="gu-duas">${foto("assistencia", "A tela da assistência técnica, com uma peça da sacola para avaliar e uma peça do jogador para consertar.", MARCAS_AVALIAR)}
     <div>${legenda([
       ["Avaliar", `Mostra os defeitos e o valor de verdade. Custa ${iene(AVALIACAO.fixo)} mais ${pc(AVALIACAO.parte)} do preço, no máximo ${iene(AVALIACAO.teto)}. Serve para peça da loja, antes de pagar, e para as suas.`],
-      ["Consertar", "Só para peça sua já avaliada. Paga na hora e fica pronta na próxima visita, valendo mais. Alguns defeitos não têm conserto."],
+      ["Consertar", "Só para peça sua já avaliada. Paga na hora e fica pronta no dia seguinte, valendo mais. Alguns defeitos não têm conserto."],
     ])}
     <p class="gu-solto"><b>Vale a pena?</b> Os testes são de graça, mas gastam a tarde e só dão pistas. A avaliação não gasta tempo e dá certeza.</p></div></div>
     <p class="gu-nota">Se faltar dinheiro para avaliar uma peça que já é sua, ele aceita o que você tiver.</p>` },
@@ -90,7 +90,7 @@ export const PAGINAS = [
       <li><b>Mostre o defeito</b>Quanto mais sério, maior o desconto. No junk ele baixa menos.</li>
       <li><b>Insista, se tiver coragem</b>Pode cair mais um pouco. Se ele não gostar, metade do desconto volta. Com laudo, a chance é maior.</li>
     </ol>
-    <p class="gu-solto"><b>Cuidado com o que mostra.</b> Uma pista pode ser só o funcionamento normal da câmera. Reclamar de coisa normal, ou insistir e errar, irrita o Mori-san. Depois de ${PACIENCIA} vezes, ele não baixa mais nada nesta visita.</p>` },
+    <p class="gu-solto"><b>Cuidado com o que mostra.</b> Uma pista pode ser só o funcionamento normal da câmera. Reclamar de coisa normal, ou insistir e errar, irrita o Mori-san. Depois de ${PACIENCIA} vezes, ele não baixa mais nada naquele dia.</p>` },
 
   { id: "comprar", nome: "Comprar", corpo: () => `
     <p class="gu-intro">Primeiro a peça vai para a sacola. Ela só é sua depois de paga no balcão.</p>
@@ -106,10 +106,10 @@ export const PAGINAS = [
     <p class="gu-intro">Perto do balcão, aperte ${k("V")} para ver tudo o que você já comprou.</p>
     <div class="gu-duas">${foto("negocio", "A tela do balcão com as peças do jogador e o botão de vender.", MARCAS_NEGOCIO)}
     <div>${legenda([
-      ["Vender", `A loja paga ${pc(PAGA.funciona)} do valor se a peça funciona e ${pc(PAGA.defeito)} se o defeito é sério. A venda só abre na visita seguinte à compra, e a peça precisa estar avaliada.`],
+      ["Vender", `A loja paga ${pc(PAGA.funciona)} do valor se a peça funciona e ${pc(PAGA.defeito)} se o defeito é sério. A venda só abre no dia seguinte à compra, e a peça precisa estar avaliada.`],
     ])}
     <p class="gu-solto"><b>Trocar rende mais.</b> Com algo na sacola, você pode dar peças suas como parte do pagamento, e a loja paga ${pc(BONUS_TROCA)} do valor a mais por elas.</p></div></div>
-    <p class="gu-nota">A loja compra até ${POR_VISITA} peças por visita. Se você ficar sem dinheiro e sem o que vender, o dono adianta até ${iene(MINIMO)}.</p>` },
+    <p class="gu-nota">A loja compra até ${POR_VISITA} peças por dia. Se você ficar sem dinheiro e sem o que vender, o dono adianta até ${iene(MINIMO)}.</p>` },
 
   { id: "bancada", nome: "Consertar e vender em casa", corpo: () => `
     <p class="gu-intro">Em casa, aperte ${k("B")} ou clique na mesa de trabalho. Sai mais barato que a oficina da loja, mas pode dar errado.</p>
@@ -122,7 +122,7 @@ export const PAGINAS = [
     <p class="gu-solto"><b>Vender online.</b> Aperte ${k("V")} em casa. Paga mais que a loja, mas pode demorar. O site fica com ${pc(TAXA)} e o envio custa ${iene(FRETE)}.</p>
     <p class="gu-solto"><b>Procura na internet.</b> Cada modelo entra em alta ou em baixa por alguns dias, e o preço acompanha. O notebook mostra os destaques do dia.</p>
     <p class="gu-solto"><b>Teste antes de anunciar.</b> Se o comprador achar um defeito sério que você não viu, ele devolve a peça e a sua reputação cai.</p></div></div>
-    <p class="gu-nota">Dá para fazer ${POR_NOITE} consertos por visita. O resultado dos anúncios sai no dia seguinte, depois de dormir.</p>` },
+    <p class="gu-nota">Dá para fazer ${POR_NOITE} consertos por dia. O resultado dos anúncios sai no dia seguinte, depois de dormir.</p>` },
 
   { id: "casa", nome: "Casa e coleção", corpo: () => `
     <p class="gu-intro">O que você compra e não vende vai para a estante da sua casa.</p>

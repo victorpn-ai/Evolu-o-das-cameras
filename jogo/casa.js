@@ -103,7 +103,7 @@ export function montarCasa({ pecas, env, abrirModelo, ferramentas = [], sombra =
   vista.moveis.forEach(o => o.removeFromParent()); // o que se mexe lá fora não entra na malha única
   const solidos = [[-LARG / 2 - .05, LARG / 2 + .05, ZF, .17], [LUGAR.x - MESA.larg / 2, LUGAR.x + MESA.larg / 2, ZF, LUGAR.z + MESA.fundo / 2], ...ap.solidos];
   montarEstante(cena); juntar(cena, vista.fora); cena.add(...vista.moveis); sombra();
-  porObjetos(cena, sombra);
+  const pronto = porObjetos(cena, sombra);
   // plaquinha de latão no topo da estante
   placa(cena, .62, .075, 0, 2.18, .02, mat(0xffffff, .4, .3, { map: pintar(992, 120, (g, w, h) => { g.fillStyle = "#c7a55a"; g.fillRect(0, 0, w, h); g.strokeStyle = "#7b6028"; g.lineWidth = 5; g.strokeRect(9, 9, w - 18, h - 18); g.fillStyle = "#2c2210"; g.font = "600 56px system-ui, sans-serif"; g.textAlign = "center"; g.fillText("Minha coleção · 私のカメラ", w / 2, 80); }) }));
 
@@ -148,5 +148,5 @@ export function montarCasa({ pecas, env, abrirModelo, ferramentas = [], sombra =
   // roda do mouse: aproxima o olhar, sem andar
   function roda(dy) { camera.fov = Math.max(26, Math.min(66, camera.fov + dy * .03)); camera.updateProjectionMatrix(); }
   function redimensionar() { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
-  return { cena, camera, mirar, livre, chao: ap.chao, andar: vista.andar, arrumarMesa, roda, redimensionar, total: pecas.length };
+  return { cena, camera, mirar, livre, chao: ap.chao, andar: vista.andar, arrumarMesa, roda, redimensionar, pronto, lugarDaCama: ap.cama.position.clone().setY(.75), total: pecas.length };
 }

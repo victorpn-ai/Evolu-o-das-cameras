@@ -11,8 +11,9 @@ import { MODELOS } from "./modelos.js";
 import { criarEstoque, gerador, faixaIene, MUSEU, marcaDe, forma as formaDe } from "./estoque.js";
 import { criarSinais } from "./marcas.js";
 import { PECAS_VISUAIS, criarLotes, malhaSolta, montarCamera, lenteVisual } from "./provisorias.js";
+import { criarTutorial } from "./tutorial.js";
 import * as carga from "./carregamento.js";
-import { carregar, salvar, encerrarVisita, registro, iene as ieneFmt } from "./carteira.js";
+import { carregar, salvar, zerar, encerrarVisita, registro, iene as ieneFmt } from "./carteira.js";
 import { desenharAlbum, conferirConquistas } from "./album.js";
 import { desenharBalcao, buscarNaOficina, socorro, vender, consertar, contaTroca, entregarNaTroca, impedimento, restam } from "./balcao.js";
 import { montarCasa, CABEM } from "./casa.js";
@@ -1044,7 +1045,7 @@ function mostrarFicha(u) {
     for (const t of testes) if (feitos.includes(t.id)) for (const x of pistasDe(est, t)) pista(t.nome, x);
     if (naMao) testes.forEach((t, i) => {
       if (feitos.includes(t.id)) return;
-      const b = el("button", "", "teste"); b.append(el("kbd", String(i + 1)), " " + t.nome, el("i", SAVE.livre ? "" : `${t.min} min`));
+      const b = el("button", "", "teste"); b.dataset.teste = t.id; b.append(el("kbd", String(i + 1)), " " + t.nome, el("i", SAVE.livre ? "" : `${t.min} min`));
       b.disabled = !!inspecao || !daTempo(SAVE, t); b.addEventListener("click", () => testar(t)); box.append(b);
     });
     else if (!feitos.length) box.append(el("div", "Você ainda não testou esta peça.", "fraco"));
@@ -1343,7 +1344,7 @@ balcao.addEventListener("click", e => {
     else { conquistas(); const v = vender(SAVE, c); if (v) avisar(`Vendida: ${c.nome} por ${ieneFmt(v)}.`, 4000); }
   } else if (acao === "consertar") {
     const v = consertar(SAVE, c, b.dataset.id);
-    if (v) avisar(`${c.nome} foi para a oficina (${ieneFmt(v)}). Fica pronta na próxima visita.`, 4000);
+    if (v) avisar(`${c.nome} foi para a oficina (${ieneFmt(v)}). Fica pronta amanhã.`, 4000);
   } else if (acao === "trocar") {
     if (troca.has(c)) troca.delete(c); else if (!impedimento(c, SAVE) && troca.size < restam(SAVE)) troca.add(c);
   } else if (acao === "fechar-troca") {
@@ -1364,16 +1365,46 @@ const conversa = montarConversa({
   aoFechar: (despediu) => { if (despediu) { vendedor.gesto("tchau"); tocar("arigatou", vendedor); } controles.enabled = !segurando; miraForcada = true; if (controles.isLocked || arrasto) mira.style.display = "block"; },
 });
 const falas = criarFalas({
+  tutorial: () => tutorial.fala(),
   SAVE, sacola, ultima: () => ultimaPeca, gravar: () => salvar(SAVE), pagar: () => pagar(), abrirBalcao: () => { conversa.fechar(); abrirBalcao(); },
   mudouPreco() { for (const { p, est } of sacola) p.userData.preco = est.preco; salvar(SAVE); atualizarBolso(); },
   // peças à venda agora, com o lugar delas na loja (sem repetir as que têm modelo solto e sem as da sacola)
-  pecas: () => {
-    const m = new Map(), fora = new Set([...sacola.map(i => i.est.n), ...SAVE.levadas]), v = new THREE.Vector3();
-    for (const it of Object.values(ITENS)) if (!fora.has(it.n) && it.precoNum) { v.setFromMatrixPosition(it.base); m.set(it.n, { est: it, x: v.x, z: v.z }); }
-    for (const p of pegaveis) { const e = p.userData.est; if (e?.precoNum && !fora.has(e.n) && !m.has(e.n)) m.set(e.n, { est: e, x: p.position.x, z: p.position.z }); }
-    return [...m.values()];
-  },
+  pecas: () => pecasAVenda(),
 });
+function pecasAVenda() {
+  const m = new Map(), fora = new Set([...sacola.map(i => i.est.n), ...SAVE.levadas]), v = new THREE.Vector3();
+  for (const it of Object.values(ITENS)) if (!fora.has(it.n) && it.precoNum) { v.setFromMatrixPosition(it.base); m.set(it.n, { est: it, x: v.x, y: v.y, z: v.z }); }
+  for (const p of pegaveis) { const e = p.userData.est; if (e?.precoNum && !fora.has(e.n) && !m.has(e.n)) m.set(e.n, { est: e, x: p.position.x, y: p.position.y, z: p.position.z }); }
+  return [...m.values()];
+}
+// ---------- tutorial do dia 1 (tutorial.js) ----------
+const tutorial = criarTutorial({
+  SAVE, sacola, vendedor, tecnico, salvar: () => salvar(SAVE), casa: () => casa, janela: balcaoAberto,
+  pecas: () => pecasAVenda(), naMao: () => segurando?.p.userData.est || null,
+  lugarDaPeca(n) {
+    const p = pegaveis.find(p => p.userData.est?.n === n); if (p) return p.position.clone().setY(p.position.y + (p.userData.alt || .08));
+    const it = Object.values(ITENS).find(i => i.n === n); if (!it) return null;
+    const v = new THREE.Vector3().setFromMatrixPosition(it.base); v.y += .09; return v;
+  },
+  livre: () => (controles.isLocked || arrasto) && !conversa.aberta() && !guia.aberto() && !balcaoAberto() && !albumAberto() && !bancada.aberta(),
+});
+{
+  const faixa = document.querySelector("#entrada .primeiro-dia"), b = document.getElementById("comecar-tutorial"), zero = document.getElementById("do-zero");
+  const rotulo = () => {
+    b.textContent = tutorial.ativo() ? "Pular o tutorial" : "Fazer o tutorial";
+    faixa.textContent = !tutorial.ativo() || SAVE.tutorial.falou ? "" : `É o seu primeiro dia: o ${VENDEDOR} espera você no balcão do fundo.`;
+    zero.hidden = SAVE.dia <= 1 && !SAVE.compras.length;
+  };
+  b.addEventListener("click", e => { e.stopPropagation(); tutorial.ativo() ? tutorial.terminar() : tutorial.recomecar(); rotulo(); });
+  // apaga o save: pede um segundo clique
+  zero.addEventListener("click", e => {
+    e.stopPropagation();
+    if (!zero.classList.contains("certeza")) { zero.classList.add("certeza"); zero.textContent = "Apagar dinheiro e coleção? Clique de novo"; return; }
+    zerar(); location.reload();
+  });
+  zero.addEventListener("pointerleave", () => { zero.classList.remove("certeza"); zero.textContent = "Começar do zero"; });
+  rotulo(); new MutationObserver(rotulo).observe(document.getElementById("entrada"), { attributes: true, attributeFilter: ["style"] });
+}
 function conversar() {
   for (const k in teclas) teclas[k] = false;
   controles.enabled = false; mira.style.display = "none"; dica.classList.remove("ver"); painel.classList.remove("ver"); painelSacola.classList.remove("ver");
@@ -1434,7 +1465,7 @@ const espera = (ms) => new Promise(ok => setTimeout(ok, ms));
 // nada disso acontecer enquanto você anda. Internet lenta não prende: depois de 8 s entra assim mesmo.
 async function aquecer() {
   const cenas = casa ? [casa.cena] : [escada.cena, cena], cam = casa ? casa.camera : camera;
-  await Promise.race([espera(8000), Promise.allSettled([...glbs.values()]).then(() => espera(0))]);
+  await Promise.race([espera(8000), Promise.allSettled([...glbs.values(), casa?.pronto]).then(() => espera(0))]);
   await Promise.race([espera(8000), Promise.allSettled(cenas.map(c => renderer.compileAsync(c, cam)))]);
   if (!casa) lotes.atualizar(cam, true);
   for (const c of cenas) { // desenha uma vez também o que está fora da vista
@@ -1597,6 +1628,7 @@ addEventListener("pointermove", (e) => {
 const teclas = {};
 addEventListener("keydown", e => {
   if (passando || carga.cobre()) { if (e.code === "Tab") e.preventDefault(); return; }
+  if (!conversa.aberta() && !guia.aberto() && !balcaoAberto() && !bancada.aberta() && tutorial.tecla(e)) return;
   if (guia.aberto()) { if (!e.repeat || e.code.startsWith("Arrow")) guia.tecla(e); else if (e.code === "Tab") e.preventDefault(); return; }
   if (conversa.aberta()) { if (e.code !== "KeyG") { if (!e.repeat) conversa.tecla(e); else if (e.code === "Tab") e.preventDefault(); return; } conversa.fechar(); }
   if (bancada.aberta() && (bancada.trabalhando() || e.code !== "KeyG")) { bancada.tecla(e); return; }
@@ -1660,7 +1692,7 @@ function frame() {
   if (carga.cobre()) { qMedidos = 0; inicioMedida = agora; return; } // atrás da tela de carregamento
   if (casa) {
     if ((controles.isLocked || arrasto) && !bancada.aberta() && !guia.aberto()) { caminhar(casa.camera, casa.livre, dt); casa.camera.position.y += casa.chao(casa.camera.position.x, casa.camera.position.z); mirarNaCasa(); }
-    casa.andar(dt);
+    casa.andar(dt); tutorial.andar(casa.camera);
     renderer.render(casa.cena, casa.camera); ajustarResolucao(agora); return;
   }
   if (controles.isLocked || arrasto) { caminhar(camera, livre, dt, !segurando && !conversa.aberta()); camera.position.y += escada.chao(camera.position.z); } // lá fora, o chão sobe com a escada
@@ -1669,6 +1701,7 @@ function frame() {
   conferirPerto();
   andarVendedor(dt);
   if ((controles.isLocked || arrasto) && !conversa.aberta()) atualizarMira();
+  tutorial.andar(camera);
   lotes.atualizar(camera, renderer.shadowMap.needsUpdate);
   escada.desenhar(camera);
   ajustarResolucao(agora);
@@ -1700,4 +1733,4 @@ aquecer().finally(carga.fechar).then(() => { if (chegada) setTimeout(() => avisa
 addEventListener("resize", () => { casa?.redimensionar(); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
 // Para testes: window.loja expõe a cena e as funções principais.
-window.loja = { lotes, escada, vendedor, tecnico, conversa, conversar, falas, guia, abrirGuia, abrirBalcao, fecharBalcao, bancada, abrirBancada, dormir, aquecer, troca, irParaCasa, voltarDaCasa, casa: () => casa, SAVE, sacola, porNaSacola, pagar, tirarDaSacola, THREE, cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, inst, malhasInst, ETIQUETAS, livre, pegavelDeItem, testar, testesDe };
+window.loja = { tutorial, frame, pecasAVenda, lotes, escada, vendedor, tecnico, conversa, conversar, falas, guia, abrirGuia, abrirBalcao, fecharBalcao, bancada, abrirBancada, dormir, aquecer, troca, irParaCasa, voltarDaCasa, casa: () => casa, SAVE, sacola, porNaSacola, pagar, tirarDaSacola, THREE, cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, inst, malhasInst, ETIQUETAS, livre, pegavelDeItem, testar, testesDe };

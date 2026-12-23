@@ -80,6 +80,7 @@ export function criarFalas(x) {
   function comecar() {
     const primeira = !m.vezes++, hoje = m.visita === x.SAVE.visitas; m.visita = x.SAVE.visitas;
     let t;
+    const guiada = x.tutorial?.(); if (guiada) { x.gravar?.(); return guiada; } // dia 1 (tutorial.js)
     if (primeira) t = "いらっしゃいませ! Bem-vindo à Kamera Mori. Eu sou o Mori, o dono. Pode mexer em tudo com calma, só não derrube a pilha de caixas. O que você procura?";
     else if (x.sacola.length) t = x.sacola.length === 1 ? `Vai levar a ${x.sacola[0].nome}? Boa companhia para a volta de trem.` : `Sacola com ${x.sacola.length} peças! Quer fechar ou ainda vai olhar?`;
     else if (fechou(x.SAVE)) t = "Já estou quase baixando a porta. Se quiser levar alguma coisa, ainda dá tempo de pagar.";
