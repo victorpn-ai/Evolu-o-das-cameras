@@ -6,3 +6,4 @@
 #musica kbd { padding: 0 5px; border: 1px solid #6b6153; border-radius: 3px; font: 11px ui-monospace, monospace; }
 #musica input { width: 70px; height: 14px; margin: 0; accent-color: #e9b44c; cursor: pointer; }
 #musica.muda input { display: none; }
+#musica #sons { padding-left: 10px; border-left: 1px solid #6b6153; }
