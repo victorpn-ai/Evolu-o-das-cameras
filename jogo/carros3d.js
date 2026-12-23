@@ -28,7 +28,7 @@ export const CHANCE_JDM = .14; // mais ou menos um a cada sete carros
 export const CARROS = { ...COMUNS, ...JDM };
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), cache = new Map();
-const abrir = (nome) => { if (!cache.has(nome)) cache.set(nome, loader.loadAsync(new URL(`./modelos/rua/${nome}.glb`, import.meta.url).href).then(g => g.scene, () => { cache.delete(nome); return null; })); return cache.get(nome); };
+export const abrir = (nome) => { if (!cache.has(nome)) cache.set(nome, loader.loadAsync(new URL(`./modelos/rua/${nome}.glb`, import.meta.url).href).then(g => g.scene, () => { cache.delete(nome); return null; })); return cache.get(nome); };
 
 const naRua = new Set(); // modelos rodando ou já escolhidos: não passam dois iguais ao mesmo tempo
 export function sortear(sorte = Math.random) {

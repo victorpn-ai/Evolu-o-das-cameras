@@ -53,7 +53,7 @@ export const ACONTECIMENTOS = {
   noiva: { nome: "Casamento tradicional", lugar: "santuario", hora: "tarde", txt: "Noiva de branco sob um guarda-sol vermelho." },
   raposa: { nome: "Raposa no santuário", lugar: "santuario", hora: "manha", txt: "Uma raposa de verdade ao pé do grande portão." },
   musico: { nome: "Músico de rua", lugar: "shibuya", hora: "noite", txt: "Um violonista na esquina, com a caixa aberta." },
-  classico: { nome: "Carro clássico vermelho", lugar: "shibuya", hora: "tarde", txt: "Um cupê dos anos 60 parado no cruzamento." },
+  classico: { nome: "Carro clássico vermelho", lugar: "shibuya", hora: "tarde", txt: "Um cupê dos anos 70 parado no cruzamento." },
   yakatabune: { nome: "Barcos com lanternas", lugar: "rio", hora: "noite", txt: "Os yakatabune saem para jantar no rio." },
   dirigivel: { nome: "Dirigível sobre o rio", lugar: "rio", hora: "manha", txt: "Passa devagar sobre a outra margem." },
   tremantigo: { nome: "Trem antigo", lugar: "mar", hora: "tarde", txt: "O trem de 1931 volta aos trilhos por um dia." },

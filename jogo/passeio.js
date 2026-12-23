@@ -89,7 +89,7 @@ export function criarPasseios({ renderer, SAVE, FICHAS, LENTES, salvar, avisar, 
     const sit = CAL.situacao(SAVE.dia, idLugar, hora), L = LUGARES[idLugar], cena = new THREE.Scene(), camera = new THREE.PerspectiveCamera(66, innerWidth / innerHeight, .06, 2500);
     const lugar = modulo.montar({ cena, renderer, sit }), disparo = criarDisparo({ renderer, lugar, cena, camera });
     camera.position.set(lugar.inicio.x, 1.6, lugar.inicio.z); camera.rotation.set(0, lugar.inicio.giro, 0, "YXZ");
-    if (!lugar.ponto) { // a placa da estação, onde o passeio termina; onde há ponto de ônibus, ele faz esse papel
+    if (!lugar.ponto && !lugar.volta) { // a placa da estação, onde o passeio termina; onde há ponto de ônibus, ele faz esse papel
       const [x, , z] = lugar.saida, y = lugar.chao(x + 1.3, z), g = new THREE.Group(), m = new THREE.Mesh(new THREE.BoxGeometry(1.1, .5, .05), [0, 0, 0, 0, 1, 1].map(k => k ? new THREE.MeshBasicMaterial({ map: letreiro([`${L.estacao || L.jp}駅`, `${L.linha} ${L.num}`], { w: 512, h: 232, fundo: "#ffffff", cor: "#17301f", borda: L.cor }) }) : mat(0x444a4e, .6))), p = new THREE.Mesh(new THREE.CylinderGeometry(.035, .035, 2.5, 10), mat(0x444a4e, .5, .4)); m.position.set(0, 2.3, .06); p.position.y = 1.25; g.add(m, p); g.position.set(x + 1.3, y, z - .2); g.rotation.y = Math.PI + .3; cena.add(g); }
     let T = Math.random() * 20 + 4, erguida = false, expondo = false, quadros = 0, guinada = 0, arfagem = 0, ultimo = new THREE.Euler(0, 0, 0, "YXZ"), agora = new THREE.Euler(0, 0, 0, "YXZ"), aviso = "", avisoAte = 0;
     const E = { focal: 50, foco: 4, n: null, t: null, iso: null, comp: 0, manual: false, tripe: false, flash: false, retrato: false, travado: false, exp: { n: 5.6, t: 1 / 125, iso: 100 } }, feitas = []; let P = null;
@@ -156,10 +156,10 @@ export function criarPasseios({ renderer, SAVE, FICHAS, LENTES, salvar, avisar, 
     document.body.classList.add("no-passeio"); lugar.posicionar(T); preparar(perfilEscolhido());
     dispatchEvent(new CustomEvent("som:lugar", { detail: { lugar: idLugar, hora, tempo: sit.tempo, evento: sit.eventos[0] || null, acontecimento: sit.acontecimento, estacao: sit.estacao, camera } }));
     atual = {
-      passeio: true, cena, camera, lugar, sit, disparo, estado: E, digitais: 0, feitas, pronto: Promise.resolve(), chao: lugar.chao, livre: (x, z) => lugar.livre(x, z), mirar: () => null, lugarNome: L.nome,
+      passeio: true, cena, camera, lugar, sit, disparo, estado: E, digitais: 0, feitas, pronto: Promise.resolve(lugar.pronto), chao: lugar.chao, livre: (x, z) => lugar.livre(x, z), mirar: () => null, lugarNome: L.nome,
       get ritmo() { return erguida ? .5 : 1.75; }, get parado() { return expondo || (erguida && E.tripe); }, get erguida() { return erguida; }, get expondo() { return expondo; }, get perfil() { return P; }, get T() { return T; }, set T(v) { T = v; },
       titulo: () => [sit.titulo, `${HORAS[hora].nome}, ${CAL.dataDe(SAVE.dia).txt}`].filter(Boolean).join(" · "),
-      dica: () => expondo ? "" : erguida ? "" : naSaida() ? lugar.ponto ? "<kbd>E</kbd> Pegar o ônibus e voltar para Shibuya" : "<kbd>E</kbd> Voltar para Shibuya de trem" : "<kbd>Q</kbd> ou clique ergue a câmera · <kbd>C</kbd> bolsa · <kbd>Tab</kbd> fotos · <kbd>H</kbd> vai embora",
+      dica: () => expondo ? "" : erguida ? "" : naSaida() ? lugar.volta ? `<kbd>E</kbd> ${lugar.volta}` : lugar.ponto ? "<kbd>E</kbd> Pegar o ônibus e voltar para Shibuya" : "<kbd>E</kbd> Voltar para Shibuya de trem" : "<kbd>Q</kbd> ou clique ergue a câmera · <kbd>C</kbd> bolsa · <kbd>Tab</kbd> fotos · <kbd>H</kbd> vai embora",
       andar(dt) {
         if (expondo) return; T += dt; agora.setFromQuaternion(camera.quaternion); let dy = agora.y - ultimo.y; if (dy > Math.PI) dy -= 2 * Math.PI; if (dy < -Math.PI) dy += 2 * Math.PI; const k = Math.min(1, dt * 10); if (dt > 0) { guinada += (dy / dt - guinada) * k; arfagem += ((agora.x - ultimo.x) / dt - arfagem) * k; } ultimo.copy(agora);
         const r = lugar.recolher?.(camera.position.x, camera.position.z, T); if (r) { camera.position.x = r.x; camera.position.z = r.z; avisar(lugar.trem ? "O trem está vindo: você voltou para trás da cancela." : "O sinal abriu para os carros: você voltou para a calçada.", 3500); }

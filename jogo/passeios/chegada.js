@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import * as B from "./base.js";
 import { gerador } from "../estoque.js";
+import { COMUNS } from "./prontos.js";
 
 // Um ciclo de trânsito. O ônibus fica no ponto até 26, sai, e o seguinte chega em 60 (ou seja, 0).
 export const CICLO = 60;
@@ -78,7 +79,7 @@ export function edificio(L, M, r, x, y, z, w, d, an, loja) {
 }
 
 // ---------- ônibus: olha para +x, rodas em y = 0, portas do lado da calçada (-z) ----------
-function onibus({ noite, destino, cor }) {
+export function onibus({ noite, destino, cor }) {
   const g = new THREE.Group(), L = B.criarLotes(g), br = B.mat(0xf1efe8, .4, .05), fx = B.mat(cor, .45, .05), pr = B.mat(0x17191b, .7), vid = noite ? B.aceso(0xffe9c4, 1.35) : B.mat(0x1f2a31, .1, .5), C = 10.4, W = 2.4;
   const secao = new THREE.Shape(); secao.moveTo(-W / 2, .34); secao.lineTo(-W / 2, 2.75); secao.quadraticCurveTo(-W / 2, 3.02, -W / 2 + .28, 3.04); secao.lineTo(W / 2 - .28, 3.04); secao.quadraticCurveTo(W / 2, 3.02, W / 2, 2.75); secao.lineTo(W / 2, .34);
   L.por(new THREE.ExtrudeGeometry(secao, { depth: C, bevelEnabled: false }).translate(0, 0, -C / 2).rotateY(Math.PI / 2), br);
@@ -94,7 +95,7 @@ function onibus({ noite, destino, cor }) {
 // ---------- a rua: corre ao longo de x; z0 é a beira da calçada do lado do passeio, e +z se afasta dele ----------
 // ponto: { x, nome, romaji }; destino: o que o ônibus mostra; estilo: "sobrados" ou "predios"; cruz: x onde outra rua atravessa.
 export const LARGURA = 11.6; // calçada 2,6 + pista 6,6 + calçada 2,4: as casas começam aqui
-export function rua({ cena, L, M, anim, noite, neve, chuva, y = 0, z0, ponto, destino, cor = 0x2f7d6a, estilo = "sobrados", cruz = null, semente = 19, alcance = 72, comprida = 420, obst = null, calcada = null }) {
+export function rua({ cena, L, M, anim, noite, neve, chuva, y = 0, z0, ponto, destino, cor = 0x2f7d6a, estilo = "sobrados", cruz = null, semente = 19, alcance = 72, comprida = 420, obst = null, calcada = null, prontos, maquinas = [ponto.x + 3.2, ponto.x + 4.25] }) {
   const r = gerador(semente), rnd = (a, b) => a + r() * (b - a);
   const mAsf = new THREE.MeshStandardMaterial({ map: B.chaoTex(neve ? "#b9c1c9" : chuva ? "#3a3d41" : "#5d5f63", neve ? ["#e2e8ee", "#969ea6"] : ["#6e7074", "#4b4d51", "#78797d"], rnd), roughness: chuva ? .45 : .94 }), mFx = B.mat(0xe4e3dc, .8), mGuia = new THREE.MeshStandardMaterial({ map: B.chaoTex(neve ? "#d5dce3" : "#a19d94", ["#b8b4ab", "#878379"], rnd), roughness: .93 }), mTatil = B.mat(0xe0b52c, .8), mFer = B.mat(0x5e6468, .5, .5), mPoste = B.mat(0xa8a59d, .9), mFio = B.mat(0x1c1c1e, .8);
   const mCalc = calcada || new THREE.MeshStandardMaterial({ map: B.textura(B.tela(256, 256, (g) => { for (let j = 0; j < 8; j++) for (let i = 0; i < 4; i++) { const v = (neve ? 222 : 158) + rnd(-12, 12); g.fillStyle = `rgb(${v},${v - 5},${v - 13})`; g.fillRect(((i + (j % 2) / 2) * 64) % 256 + 1, j * 32 + 1, 62, 30); if (j % 2 && i === 3) g.fillRect(0, j * 32 + 1, 31, 30); } }), true), roughness: .92 });
@@ -112,7 +113,10 @@ export function rua({ cena, L, M, anim, noite, neve, chuva, y = 0, z0, ponto, de
   // o ônibus: parado quando o jogador chega; depois sai, e outro chega
   { const o = onibus({ noite, destino, cor }), x0 = px - 1.9; cena.add(o); anim.push(t => { const c = t % CICLO, s = c < 26 ? 0 : c < 40 ? .62 * (c - 26) ** 2 : c < 47 ? null : -.62 * (CICLO - c) ** 2; o.visible = s !== null; o.position.set(x0 + (s ?? 0), y - .12 + (c < 26 ? Math.sin(t * 31) * .0025 : 0), z0 + 4.05); }); }
   // carros: só cruzam a outra rua com o sinal deles aberto (de 44 a 58 do ciclo)
-  const cores = [0xe9e6dc, 0x7fb2a8, 0x9aa3ab, 0x2f5d9a, 0xc8543c]; [[-1, 45], [-1, 49], [-1, 55], [1, 41.5], [1, 43.4]].forEach(([s, quando], i) => { const g = new THREE.Group(), LL = B.criarLotes(g); B.carro(LL, 0, 0, 0, s * Math.PI / 2, ["kei", "van", "sedan", "taxi", "kei"][i], i === 3 ? 0xf2b705 : cores[i], { noite }); LL.fechar(); cena.add(g); const onde = cruz ?? px; anim.push(t => { let c = (t - quando) % CICLO; if (c < 0) c += CICLO; if (c > CICLO / 2) c -= CICLO; const x = onde + s * c * 9.5; g.position.set(x, y - .12, z0 + (s > 0 ? 4.2 : 7.6)); g.visible = Math.abs(x) < 185; }); });
+  [[-1, 45], [-1, 49], [-1, 55], [1, 41.5], [1, 43.4]].forEach(([s, quando], i) => { const g = prontos.carro(COMUNS[(i * 2 + semente) % COMUNS.length], i === 4 ? { cor: 0xd8e6ea } : {}); g.rotation.y = s * Math.PI / 2; const onde = cruz ?? px; anim.push(t => { let c = (t - quando) % CICLO; if (c < 0) c += CICLO; if (c > CICLO / 2) c -= CICLO; const x = onde + s * c * 9.5; g.position.set(x, y - .12, z0 + (s > 0 ? 4.2 : 7.6)); g.visible = Math.abs(x) < 185; }); });
+  // coisas da calçada: máquinas de bebida perto do ponto; do outro lado, mais duas, bicicletas, uma moto de entrega e o armário da luz
+  prontos.maquinas([...maquinas.map((x, i) => [x, y, z0 + .5, 0, i]), [px - 6.2, y, zp + 9.05, Math.PI, 1], [px - 5.15, y, zp + 9.05, Math.PI, 0]]); for (const x of maquinas) obst?.push([x - .25, z0 + .5, .42], [x + .25, z0 + .5, .42]);
+  prontos.por("bicicleta", [[px + 1.5, y, zp + 9.05, 1.5], [px + 2.1, y, zp + 9.05, 1.62, 0xffb9a0], [px - 13, y, zp + 9.05, 1.7, 0xbfe0ff], [px + 15.4, y, zp + 9.05, -1.5]]); prontos.por("moto", [[px + 8.2, y, zp + 9.05, 1.62]]); prontos.por("armario-eletrico", [[px - 9.4, y, zp + 9.05, Math.PI]]);
 
   // postes e fios do outro lado
   const ph = z0 + 9.75, postes = []; for (let i = -4; i <= 4; i++) { const x = i * 24 + 6; if (cruz !== null && Math.abs(x - cruz) < 7) continue; postes.push(x); L.cilindro(x, y, ph, .12, .17, 8.4, mPoste); for (const h of [7.2, 7.8]) L.bloco(x, y + h, ph, .08, .08, 1.5, mFer); L.cilindro(x, y + 6, ph + .32, .2, .2, .75, mPoste); L.barra([x, y + 5.4, ph], [x, y + 5.7, ph - 1.5], .03, mFer); L.bloco(x, y + 5.62, ph - 1.6, .18, .09, .5, B.aceso(0xfff0d8, noite ? 7 : .9)); }

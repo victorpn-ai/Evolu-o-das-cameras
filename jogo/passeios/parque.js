@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import * as B from "./base.js";
 import * as C from "./chegada.js";
+import { criarProntos } from "./prontos.js";
 import { gerador } from "../estoque.js";
 
 const Y_AGUA = -.42;
@@ -35,6 +36,7 @@ export function montar({ cena, renderer, sit }) {
   const tem = (id) => sit.eventos.includes(id), neve = sit.tempo === "neve", est = sit.estacao;
   const ceu = B.ceuELuz(cena, renderer, { hora: sit.hora, tempo: sit.tempo, giro: sit.hora === "tarde" ? -38 : 72, alcance: 34, centro: [0, 0, -14], nevoa: .004 });
   const { noite } = ceu, L = B.criarLotes(cena), espera = [], anim = [];
+  const prontos = criarProntos(cena, { noite: sit.hora === "noite" });
 
   // ---------- chão ----------
   const arco = (x) => { const t = Math.abs(x) / (PONTE.x1 - 1.5); return t >= 1 ? 0 : PONTE.alto * Math.pow(Math.cos(t * Math.PI / 2), 1.25); };
@@ -138,7 +140,7 @@ export function montar({ cena, renderer, sit }) {
   // a entrada: muro baixo de pedra com cerca viva, dois pilares com o nome e a rua
   { const pil = new THREE.MeshStandardMaterial({ map: B.letreiro(["弘前公園"], { w: 128, h: 512, fundo: "#8b8880", cor: "#1c1b19", emPe: true, fonte: B.MINCHO }), roughness: .9 }); for (const s of [-1, 1]) { L.bloco(s * 2.5, 0, RUA - .5, .72, 2.3, .72, mPedra, { metros: 1.4 }); L.bloco(s * 2.5, 2.3, RUA - .5, .9, .16, .9, mPedra, { metros: 1.4 }); L.bloco(s * 33, 0, RUA - .5, 60, .62, .5, mPedra, { metros: 1.4 }); } for (const g of [0, Math.PI]) L.por(new THREE.PlaneGeometry(.44, 1.75), pil, B.matriz(-2.5, 1.2, RUA - .5, 0, g, 0).multiply(B.matriz(0, 0, .368)));
     const viva = neve ? ["#f2f6fa", "#dfe8f0"] : est === 3 ? ["#5d6b45", "#4d5b3a"] : ["#476b33", "#527539", "#3f6130"]; B.mata(cena, Array.from({ length: 150 }, (_, i) => { const s = i % 2 ? 1 : -1; return [s * (3.6 + (i >> 1) * .8), .82, RUA - .52, rnd(.5, .62)]; }), viva, 58); }
-  const daRua = []; const R = C.rua({ cena, L, M: C.materiais({ noite, neve, rnd }), anim, noite, neve, chuva: sit.tempo === "chuva", z0: RUA, ponto: { x: 6.4, nome: "弘前公園前", romaji: "Hirosaki Park" }, destino: "中央弘前駅", cor: 0xb5342b, semente: 23, obst: daRua });
+  const daRua = []; const R = C.rua({ cena, L, prontos, M: C.materiais({ noite, neve, rnd }), anim, noite, neve, chuva: sit.tempo === "chuva", z0: RUA, ponto: { x: 6.4, nome: "弘前公園前", romaji: "Hirosaki Park" }, destino: "中央弘前駅", cor: 0xb5342b, semente: 23, obst: daRua });
   // arbustos podados
   const arb = Array.from({ length: 34 }, () => { const a = rnd(0, 6.283), m = margem(a) * 1.45, x = CX + Math.cos(a) * RX * m, z = CZ + Math.sin(a) * RZ * m; return [x, solo(x, z) + .1, z, rnd(.4, .8)]; }).filter(([x, , z]) => !noCaminho(x, z, .8) && Math.hypot(x - PAV.x, z - PAV.z) > 3.4 && !LANT.some(l => Math.hypot(x - l[0], z - l[1]) < 1.3) && !BANCOS.some(b => Math.hypot(x - b[0], z - b[1]) < 1.7) && !(z < MURO.z + 1.5 && x > MURO.x - 1.5)); B.mata(cena, arb, neve ? ["#f2f6fa"] : est === 3 ? ["#5d6b45", "#4d5b3a"] : ["#476b33", "#5a7d3c", "#c25a80"], 31);
 
@@ -158,7 +160,7 @@ export function montar({ cena, renderer, sit }) {
   // ---------- gente ----------
   const chao = (x, z) => naPonte(x, z) ? arco(x) + .02 : noPier(x, z) ? .1 : solo(x, z);
   const volta = (a0, a1, k) => { const l = []; for (let i = 0; i <= 14; i++) { const a = a0 + (a1 - a0) * i / 14, m = margem(a) * k; l.push([CX + Math.cos(a) * RX * m, CZ + Math.sin(a) * RZ * m]); } return l; };
-  const povo = B.gente(cena, [{ pts: [[-18, -17], [18, -17]], n: noite ? 4 : 7, larg: .7, vel: .7 }, { pts: volta(.27, 1.2, 1.24), n: 4, larg: .6, vel: .8 }, { pts: volta(1.95, 2.98, 1.24), n: 5, larg: .6, vel: .8 }, { pts: volta(3.3, 3.9, 1.24), n: 4, larg: .6 }, { pts: volta(5.8, 6.2, 1.24), n: 3, larg: .6 }, { pts: [[4.6, -38.4], [44, -38.4]], n: 7, larg: .7 }, { pts: [[14.5, -30.9], [32, -30.6], [60, -29.3]], n: 4, larg: .5 }, { pts: [[0, 11], [0, -2.5]], n: 3, larg: 1, vel: .8 }, { pts: [[-30, RUA + .9], [30, RUA + .9]], n: 4, larg: .4 }, { pts: [[-40, RUA + 10.8], [40, RUA + 10.8]], n: 6, larg: .3 }], { chao, semente: 4, chuva: sit.tempo === "chuva", neve, quimonos: tem("sakura") ? .3 : 0 });
+  const povo = B.gente(cena, [{ pts: [[-18, -17], [18, -17]], n: noite ? 4 : 7, larg: .7, vel: .7 }, { pts: volta(.27, 1.2, 1.24), n: 4, larg: .6, vel: .8 }, { pts: volta(1.95, 2.98, 1.24), n: 5, larg: .6, vel: .8 }, { pts: volta(3.3, 3.9, 1.24), n: 4, larg: .6 }, { pts: volta(5.8, 6.2, 1.24), n: 3, larg: .6 }, { pts: [[4.6, -38.4], [44, -38.4]], n: 7, larg: .7 }, { pts: [[14.5, -30.9], [32, -30.6], [60, -29.3]], n: 4, larg: .5 }, { pts: [[0, 11], [0, -2.5]], n: 3, larg: 1, vel: .8 }, { pts: [[-30, RUA + 1.4], [30, RUA + 1.4]], n: 4, larg: .22 }, { pts: [[-40, RUA + 10.32], [40, RUA + 10.32]], n: 6, larg: .16 }], { chao, semente: 4, chuva: sit.tempo === "chuva", neve, quimonos: tem("sakura") ? .3 : 0 });
   const obst = [[PAV.x, PAV.z, 2.5], ...BANCOS.map(([x, z]) => [x, z, .9]), ...LANT.map(([x, z]) => [x, z, .4]), ...[...beira, ...pinhos, ...fundo].map(([x, , z]) => [x, z, .55]), ...arb.map(([x, , z, e]) => [x, z, e]), ...daRua];
   // alguém parado para retrato: namorada(o) de casaco, na beira do lago
   const modelo = B.pessoa(cena, -1.35, solo(-1.35, -5.3), -5.3, .25, { camisa: tem("momiji") ? 0xe9dcc4 : 0xc8433a, calca: 0x2c3550, cabelo: 0x17110d }, { braco: sit.tempo === "chuva" ? "guarda" : "solto", guardaChuva: sit.tempo === "chuva" ? 0xd8b04a : null, cachecol: est === 3 ? 0x3d6a8a : null });
@@ -197,7 +199,7 @@ export function montar({ cena, renderer, sit }) {
       }` })); o.frustumCulled = false; cena.add(o); assuntos.unshift({ nome: "Vaga-lumes", p: [0, .8, -9], r: 4, unico: true, luz: true }); }
 
   return {
-    ceu, ev: ceu.ev, inicio: { x: .7, z: RUA + 1.2, giro: .05 }, ponto: true, assuntos, espelhos: [agua], espera, chao,
+    pronto: prontos.pronto(), ceu, ev: ceu.ev, inicio: { x: .7, z: RUA + 1.2, giro: .05 }, ponto: true, assuntos, espelhos: [agua], espera, chao,
     saida: R.saida,
     posicionar(t) { povo.posicionar(t); for (const f of anim) f(t); },
     livre(x, z, r = .25) {

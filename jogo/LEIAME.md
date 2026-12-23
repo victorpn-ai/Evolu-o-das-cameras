@@ -26,7 +26,7 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 - `laboratorio3d.js`: o mural da sala e o laboratório sobre a banheira. Se os móveis mudarem, ajuste `MURAL` e `BANHEIRA`.
 - `passeio.js` e `passeio.css`: os passeios para fotografar (painel da estação, câmera na mão, visor e ajustes). `estacao3d.js`: a entrada da estação na rua. Veja "Passeios para fotografar".
 - `camera-foto.js`: o que cada câmera do site sabe fazer (visor, lente, fotômetro, tempos, flash). `disparo.js`: a foto em si, com foco, tremor, grão e defeitos, e a nota. `pedidos.js`: as encomendas.
-- `passeios/`: um arquivo por lugar, `base.js` (céu, água, plantas, gente, luz) `chegada.js` (rua com ponto de ônibus, casas, cidade ao longe e serras em volta) e `calendario.js` (estações, festas, clima e acontecimentos).
+- `passeios/`: um arquivo por lugar, `base.js` (céu, água, plantas, gente, luz), `chegada.js` (rua com ponto de ônibus, casas, cidade ao longe e serras em volta), `prontos.js` (carros, bicicletas, motos, cones e máquinas de bebida prontos, os mesmos da rua da loja; quem usa devolve `pronto: prontos.pronto()` para o carregamento esperar), `cidade.js` (prédios, vitrines, letreiros e filas de prédios de Shibuya) e `calendario.js` (estações, festas, clima e acontecimentos).
 - `escada.js`: o lado de fora da loja (patamar, escada até a calçada e a rua à noite) e a porta de correr. Veja "Lado de fora".
 - `vendedor.js`: o Mori-san atrás do balcão (boneco low poly montado em código, gestos, cabeça que acompanha você, boca que segue o texto).
 - `conversa.js` e `conversa.css`: o que ele diz e a caixa de diálogo.
@@ -255,8 +255,8 @@ Quem mexer na loja não precisa mexer lá: `jogo.js` só usa `livre` (onde dá p
 - A foto é a cena desenhada várias vezes (`fotografar`): cada passada muda um pouco o instante e o ponto da lente. Daí saem o fundo desfocado, o rastro de quem anda e o tremor. Depois entram exposição, cor do filme ou do sensor, grão, vinheta e os defeitos da peça.
 - Foto de filme só aparece depois de revelada (`revelacao.js`). Digital e instantânea aparecem na hora.
 - Nota (`julgar`): assunto no quadro e visível, nitidez, luz, tremor e enquadramento. Encomendas são entregues sozinhas quando a foto que serve fica pronta.
-- Lugar novo: um arquivo em `passeios/` com `montar({ cena, renderer, sit })`, uma linha em `LUGARES` e um quadro em `ferramentas/fotos-dos-passeios.json`. O que se mexe deve depender só do instante recebido em `posicionar(t)`, porque a foto volta e avança no tempo. Quem chega começa no ponto de ônibus (`rua` em `chegada.js`, `ponto: true` no retorno); Shibuya ainda usa a placa da estação.
-- Depois de mexer num lugar, rode `node ferramentas/conferir-passeios.js parque rio`: acusa gente andando por dentro de objetos, coisas que o jogador atravessa e saída inalcançável.
+- Lugar novo: um arquivo em `passeios/` com `montar({ cena, renderer, sit })`, uma linha em `LUGARES` e um quadro em `ferramentas/fotos-dos-passeios.json`. O que se mexe deve depender só do instante recebido em `posicionar(t)`, porque a foto volta e avança no tempo. Quem chega começa no ponto de ônibus (`rua` em `chegada.js`, `ponto: true` no retorno); em Shibuya se chega pela entrada da estação (`volta` é o texto da dica na `saida`). A planta de Shibuya está no topo de `passeios/shibuya.js`: -z é o norte, com o prédio do telão a noroeste e a praça da Hachikō a sudeste; o sinal segue `CICLO`.
+- Depois de mexer num lugar, rode `node ferramentas/conferir-passeios.js parque rio`: anda como o jogador, em passos de 4 cm, e acusa gente andando por dentro de objetos, coisas que o jogador atravessa, saída inalcançável e pontos de `alcancar` aonde não se chega. `portas` diz onde a gente entra num prédio e some.
 
 ## Performance
 - Sombras paradas: calculadas na montagem e quando algo muda (pegar, devolver, modelo novo), não a cada quadro.

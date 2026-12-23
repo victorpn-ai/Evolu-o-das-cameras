@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import * as B from "./base.js";
 import * as C from "./chegada.js";
+import { criarProntos } from "./prontos.js";
 import { gerador } from "../estoque.js";
 
 // O pátio de baixo (z > -6), a escada (de -6 a -20) e o pátio de cima. O pagode fica depois do mirante, na encosta que desce.
@@ -14,6 +15,7 @@ export function montar({ cena, renderer, sit }) {
   const tem = (id) => sit.eventos.includes(id), neve = sit.tempo === "neve", est = sit.estacao, feira = tem("tori"), ano = tem("anonovo");
   const ceu = B.ceuELuz(cena, renderer, { hora: sit.hora, tempo: sit.tempo, giro: sit.hora === "tarde" ? -62 : 118, alcance: 36, centro: [0, 2, -20], nevoa: .0028, mudar: ano ? { alto: 0x4f77b8, meio: 0xd9b39a, hor: 0xffd6a0, sol: 0xffc07a, alt: 14, f: 4.2 } : {} });
   const { noite } = ceu, L = B.criarLotes(cena);
+  const prontos = criarProntos(cena, { noite: sit.hora === "noite" });
   const rampa = (z) => ALTO * THREE.MathUtils.clamp((Z0 - z) / (Z0 - Z1), 0, 1);
   const degrau = (z) => { const k = (Z0 - z) / (Z0 - Z1) * DEG; return ALTO * THREE.MathUtils.clamp(Math.ceil(k), 0, DEG) / DEG; };
   // morro dos lados da escada; no alto, o pátio plano; atrás dele a encosta desce para o vale
@@ -97,7 +99,7 @@ export function montar({ cena, renderer, sit }) {
   B.arvores(cena, [[10.6, -54, 1.5], [13, -50, 1.35], [2.2, -57, 1.15], [16.5, -57, 1.6]].map(([x, z, e]) => [x, solo(x, z), z, e]), { forma: "pinho", folha: neve ? "neve" : "pinho", semente: 27, moldes: 2, luzPropria: lp });
   if (!neve) B.capim(cena, 5000, [-9, 9, -8, 8], solo, (x, z) => Math.abs(x) > 2.3, est === 3 ? ["#94875f", "#7b7250"] : ["#5d7f3a", "#4f6b38", "#7a8f4e"], { alto: .13 });
   // ---------- a chegada: rua do bairro, muro de pedra com a placa do santuário, casas e o morro coberto de mata ----------
-  const anim = [], daRua = [], R = C.rua({ cena, L, M: C.materiais({ noite, neve, rnd }), anim, noite, neve, chuva: sit.tempo === "chuva", z0: RUA, ponto: { x: 5.4, nome: "浅間神社前", romaji: "Sengen Shrine" }, destino: "下吉田駅", cor: 0x1d5fa8, semente: 61, obst: daRua });
+  const anim = [], daRua = [], R = C.rua({ cena, L, prontos, M: C.materiais({ noite, neve, rnd }), anim, noite, neve, chuva: sit.tempo === "chuva", z0: RUA, ponto: { x: 5.4, nome: "浅間神社前", romaji: "Sengen Shrine" }, destino: "下吉田駅", cor: 0x1d5fa8, semente: 61, obst: daRua });
   { for (const s of [-1, 1]) { L.bloco(s * 33, 0, RUA - .5, 61, .8, .5, mPedra, { metros: 1.7 }); L.bloco(s * 2.35, 0, RUA - .5, .5, 1.5, .5, mPedraE, { metros: 1.7 }); }
     const mNome = new THREE.MeshStandardMaterial({ map: B.letreiro(["新倉富士浅間神社"], { w: 128, h: 640, fundo: "#a39e93", cor: "#1c1b19", emPe: true, fonte: B.MINCHO }), roughness: .9 }); L.bloco(-3.2, 0, RUA - .55, .62, 3.1, .5, mPedra, { metros: 1.7 }); for (const g of [0, Math.PI]) L.por(new THREE.PlaneGeometry(.5, 2.5), mNome, B.matriz(-3.2, 1.7, RUA - .55, 0, g, 0).multiply(B.matriz(0, 0, .256)));
     const mv = neve ? ["#e6edf4", "#d5dfe8"] : tem("momiji") ? ["#a86a38", "#8a4a2c", "#5d6135", "#c07a3a"] : est === 3 ? ["#6b6650", "#565844", "#4d5b42"] : est === 2 ? ["#8f7a3f", "#5d6b3a", "#a3803f"] : ["#4d6b45", "#5f7f52", "#3d5a3f"], morro = (x, z) => 7 + Math.max(0, Math.abs(x) - 55) * .22 * THREE.MathUtils.smoothstep(-z, -12, 25);
@@ -142,10 +144,10 @@ export function montar({ cena, renderer, sit }) {
 
   // ---------- gente ----------
   const chao = (x, z) => solo(x, z), cheio = feira || ano;
-  const povo = B.gente(cena, [{ pts: [[0, RUA], [0, -4], [0, -20], [0, -28]], n: cheio ? 30 : noite ? 5 : 9, larg: 1, vel: cheio ? .6 : .85 }, { pts: [[-2.6, -28.6], [8.4, -28.6]], n: cheio ? 12 : 5, larg: 1.6, vel: .7 }, { pts: [[-10.2, -23.1], [-3, -23], [0, -21.6]], n: 5, larg: .4, vel: .7 }, { pts: [[-34, RUA + .9], [34, RUA + .9]], n: 4, larg: .4 }, { pts: [[-40, RUA + 10.8], [40, RUA + 10.8]], n: 5, larg: .3 }], { chao, semente: 9, chuva: sit.tempo === "chuva", neve, quimonos: ano ? .7 : feira ? .35 : .15 });
+  const povo = B.gente(cena, [{ pts: [[0, RUA], [0, -4], [0, -20], [0, -28]], n: cheio ? 30 : noite ? 5 : 9, larg: 1, vel: cheio ? .6 : .85 }, { pts: [[-2.6, -28.6], [8.4, -28.6]], n: cheio ? 12 : 5, larg: 1.6, vel: .7 }, { pts: [[-10.2, -23.1], [-3, -23], [0, -21.6]], n: 5, larg: .4, vel: .7 }, { pts: [[-34, RUA + 1.4], [34, RUA + 1.4]], n: 4, larg: .22 }, { pts: [[-40, RUA + 10.32], [40, RUA + 10.32]], n: 5, larg: .16 }], { chao, semente: 9, chuva: sit.tempo === "chuva", neve, quimonos: ano ? .7 : feira ? .35 : .15 });
   if (tem("sakura")) B.caindo(cena, "petala", { n: 700 }).claridade(noite ? .16 : 1); if (tem("momiji")) B.caindo(cena, "folha", { n: 200 }).claridade(noite ? .12 : 1); if (neve) B.caindo(cena, "neve", { n: 2600 }).claridade(noite ? .3 : 1); if (sit.tempo === "chuva") B.caindo(cena, "chuva", { n: 2600 }).claridade(noite ? .25 : .8);
 
-  const obst = [[-2.55, -4.3, .5], [2.55, -4.3, .5], [6.2, -23.4, 1.45], [2.75, Z0 + .7, .25], [-2.75, Z0 + .7, .4], [-2.9, -21.4, .4], [2.9, -21.4, .4], [-12.7, -24.6, .7], [-7.7, -24.6, .7], [-3.1, 1.6, .45], [3.1, 1.6, .45], [-3.1, 5, .45], [3.1, 5, .45], ...[...lados.map(([x, , z], i) => [i % 3 ? x : x * 1.35, 0, z]), ...longe].map(([x, , z]) => [x, z, .6]), ...daRua];
+  const obst = [[-2.2, -5.2, .2], [-2.55, -4.3, .64], [2.55, -4.3, .64], [6.2, -23.4, 1.45], [2.75, Z0 + .7, .25], [-2.75, Z0 + .7, .4], [-2.9, -21.4, .4], [2.9, -21.4, .4], [-12.7, -24.6, .7], [-7.7, -24.6, .7], [-3.1, 1.6, .45], [3.1, 1.6, .45], [-3.1, 5, .45], [3.1, 5, .45], ...[...lados.map(([x, , z], i) => [i % 3 ? x : x * 1.35, 0, z]), ...longe].map(([x, , z]) => [x, z, .6]), ...daRua];
   if (sit.acontecimento === "noiva") { // casal à frente do grande portão
     const nx = -.75, nz = -.2, b = solo(nx, nz); B.pessoa(cena, nx, b, nz, .12, { camisa: 0xfbfaf6, faixa: 0xf1ece0, cabelo: 0xfbfaf6 }, { quimono: true, braco: "solto" }); B.pessoa(cena, nx + .72, b, nz + .05, -.12, { camisa: 0x1b1b20, faixa: 0xd9d6cc, cabelo: 0x120f0d }, { quimono: true });
     B.pessoa(cena, nx - .15, b, nz - .8, .05, { camisa: 0xb5281f, faixa: 0xf2efe4, cabelo: 0x120f0d }, { quimono: true }); L.barra([nx - .35, b + .9, nz - .55], [nx + .1, b + 2.75, nz - .3], .018, M.escuro); const gs = B.mat(0xc22a1f, .65, 0, { side: THREE.DoubleSide }); L.por(new THREE.ConeGeometry(1.05, .42, 20, 1, true), gs, B.matriz(nx + .12, b + 2.62, nz - .28, .08, 0, -.12));
@@ -157,7 +159,7 @@ export function montar({ cena, renderer, sit }) {
   L.fechar();
 
   return {
-    ceu, ev: feira ? 5.6 : ceu.ev, inicio: { x: .4, z: RUA + 1.2, giro: .03 }, ponto: true, saida: R.saida, assuntos, espelhos: [], chao,
+    pronto: prontos.pronto(), ceu, ev: feira ? 5.6 : ceu.ev, inicio: { x: .4, z: RUA + 1.2, giro: .03 }, ponto: true, saida: R.saida, assuntos, espelhos: [], chao,
     posicionar(t) { povo.posicionar(t); for (const f of anim) f(t); },
     livre(x, z, r = .25) {
       if (z > RUA - 1.2) { if (z < RUA + .3 ? Math.abs(x) > 2 - r : Math.abs(x) > 15 || z > RUA + 2.45 - r) return false; return !daRua.some(([a, b, k]) => Math.hypot(x - a, z - b) < k + r * .5); }

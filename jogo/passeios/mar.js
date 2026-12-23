@@ -4,6 +4,7 @@
 import * as THREE from "three";
 import * as B from "./base.js";
 import * as C from "./chegada.js";
+import { criarProntos, COMUNS } from "./prontos.js";
 import { gerador } from "../estoque.js";
 
 // Um trem a cada 40 segundos: a cancela desce no 9, o trem passa por volta do 17 e a cancela sobe no 25.
@@ -16,6 +17,7 @@ export function montar({ cena, renderer, sit }) {
   const chuva = sit.tempo === "chuva", neve = sit.tempo === "neve", antigo = sit.acontecimento === "tremantigo", lua = sit.acontecimento === "lua";
   const ceu = B.ceuELuz(cena, renderer, { hora: sit.hora, tempo: sit.tempo, giro: sit.hora === "tarde" ? 34 : sit.hora === "noite" ? -14 : -52, alcance: 34, centro: [0, 0, -9], nevoa: .0011, lua: lua ? { alt: 8.5, giro: -5, raio: .052 } : null, mudar: sit.hora === "tarde" ? { alt: 10, hor: 0xffb46a, meio: 0xe39a86 } : lua ? { meio: 0x1c2450, hor: 0x4a4468, amb: .5, ev: 5 } : {} });
   const { noite } = ceu, L = B.criarLotes(cena), anim = [];
+  const prontos = criarProntos(cena, { noite: sit.hora === "noite" });
   B.carro.limpar();
   const chaoY = (z) => z > RUA ? ALTO : z > -5 ? (z + 5) * .115 : 0; // a rua desce para o mar
   const chao = (x, z) => chaoY(z) + (Math.abs(x) > 2.7 && z > -5 && z < RUA ? .1 : 0) + (Math.abs(z - ZT) < 1.4 ? .03 : 0);
@@ -54,11 +56,9 @@ export function montar({ cena, renderer, sit }) {
   const mPoste = B.mat(0xa8a59d, .9), mFio = B.mat(0x1c1c1e, .8), postes = [[-3.95, 12], [-3.95, -.5], [3.95, 6]]; for (const [x, z] of postes) { const y = chaoY(z); L.cilindro(x, y, z, .11, .16, 7.6, mPoste); for (const h of [6.5, 7.1]) L.bloco(x, y + h, z, 1.5, .08, .08, mFer); L.cilindro(x + .3, y + 5.5, z, .2, .2, .7, mPoste); L.bloco(x - Math.sign(x) * .5, y + 4.8, z, .9, .07, .16, mPoste); L.bloco(x - Math.sign(x) * .9, y + 4.72, z, .4, .08, .18, B.aceso(0xfff0d8, noite ? 7 : .9)); }
   for (const o of [-.6, 0, .6]) for (const h of [6.6, 7.2]) { L.fio([-3.95 + o, chaoY(12) + h, 12], [-3.95 + o, chaoY(-.5) + h, -.5], .45, mFio); L.fio([-3.95 + o, chaoY(-.5) + h, -.5], [3.4 + o, 7, ZT - 1.6], .4, mFio, .01); } L.fio([-3.95, chaoY(-.5) + 6, -.5], [6, 5.2, .5], .3, mFio); L.fio([3.95, chaoY(6) + 6.4, 6], [-3.95, chaoY(-.5) + 6.2, -.5], .5, mFio);
   for (let i = -12; i <= 12; i++) { const x = i * 24 + 9; L.cilindro(x, 0, ZT - 1.75, .09, .12, 6.4, mFer); L.barra([x, 5.9, ZT - 1.75], [x, 5.7, ZT + .3], .04, mFer); } L.barra([-300, 5.12, ZT], [300, 5.12, ZT], .014, mFio); L.barra([-300, 5.75, ZT], [300, 5.75, ZT], .012, mFio);
-  { // máquina de bebidas e bicicleta
-    const x = 3.72, z = 1.4, y = chaoY(z) + .1; L.bloco(x, y, z, .7, 1.82, 1.1, B.mat(0xd3332b, .35)); const t = B.textura(B.tela(256, 384, (g) => { g.fillStyle = "#eaf4fa"; g.fillRect(0, 0, 256, 384); for (let j = 0; j < 3; j++) for (let i = 0; i < 7; i++) { g.fillStyle = um(["#d8342c", "#2f6fb8", "#3d8a57", "#f0b030", "#5a3a22", "#fff"]); g.fillRect(14 + i * 34, 22 + j * 82, 22, 52); g.fillStyle = "#222"; g.fillRect(14 + i * 34, 80 + j * 82, 22, 8); } g.fillStyle = "#c8261f"; g.fillRect(0, 268, 256, 116); g.fillStyle = "#fff"; g.font = `900 40px ${B.JP}`; g.fillText("つめたい", 40, 320); g.fillStyle = "#222"; g.fillRect(50, 336, 156, 34); })); L.por(new THREE.PlaneGeometry(1, 1.72), new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(1, 1, 1).multiplyScalar(noite ? 1.8 : .95) }), B.matriz(x - .36, y + .92, z, 0, -Math.PI / 2, 0), { sombra: false });
-    const bx = -3.55, bz = -2.1, by = chaoY(bz) + .1, mb = B.mat(0x3f8a8a, .4, .2), G = B.matriz(bx, by, bz, .0, .12, .14), P = (g, m, mx) => L.por(g, m, G.clone().multiply(mx)), tb = (a, b, r, m) => { const va = new THREE.Vector3(...a), d = new THREE.Vector3(...b).sub(va); P(new THREE.CylinderGeometry(r, r, d.length(), 8), m, new THREE.Matrix4().compose(va.clone().addScaledVector(d, .5), new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()), new THREE.Vector3(1, 1, 1))); }; for (const z2 of [-.52, .52]) { P(new THREE.TorusGeometry(.32, .018, 8, 32).rotateY(Math.PI / 2), mPr, B.matriz(0, .33, z2)); for (let i = 0; i < 8; i++) P(new THREE.CylinderGeometry(.002, .002, .62, 3), mAco, B.matriz(0, .33, z2, i * .39, 0, 0)); } tb([0, .33, .52], [0, .78, .02 + .1], .015, mb); tb([0, .3, .06], [0, .8, .14], .016, mb); tb([0, .3, .06], [0, .72, -.36], .016, mb); tb([0, .33, .52], [0, .3, .06], .014, mb); tb([0, .33, -.52], [0, .98, -.36], .017, mb); tb([-.27, 1.02, -.26], [.27, 1.02, -.26], .012, mAco); P(new THREE.BoxGeometry(.16, .06, .25), mPr, B.matriz(0, .88, .16)); P(new THREE.BoxGeometry(.34, .24, .26), B.mat(0xb08a52, .9), B.matriz(0, .86, -.56)); }
+  prontos.maquinas([[3.72, chaoY(1.4) + .1, 1.4, -Math.PI / 2, 1]]); prontos.por("bicicleta", [[-3.55, chaoY(-2.1) + .1, -2.1, .12]]);
   // ---------- a chegada: rua de cima, casas pela encosta, a escola no alto do morro e a costa dos dois lados ----------
-  const daRua = [], R = C.rua({ cena, L, M: C.materiais({ noite, neve, rnd }), anim, noite, neve, chuva, y: ALTO, z0: RUA, ponto: { x: 6.6, nome: "鎌倉高校前", romaji: "Kamakurakokomae" }, destino: "藤沢駅", cor: 0x00865b, semente: 77, obst: daRua });
+  const daRua = [], R = C.rua({ cena, L, prontos, M: C.materiais({ noite, neve, rnd }), anim, noite, neve, chuva, y: ALTO, z0: RUA, ponto: { x: 6.6, nome: "鎌倉高校前", romaji: "Kamakurakokomae" }, destino: "藤沢駅", cor: 0x00865b, semente: 77, obst: daRua });
   { const v = neve ? ["#e6edf4", "#d5dfe8"] : sit.estacao === 2 ? ["#8f7a3f", "#5d6b3a", "#7d7040"] : sit.estacao === 3 ? ["#5d6b45", "#4d5b3a", "#6b6a4c"] : ["#476b33", "#5a7d3c", "#3c5e2c"], mMorro = new THREE.MeshStandardMaterial({ map: B.chaoTex(neve ? "#e3e9ef" : "#6b7f4c", neve ? ["#fff", "#c9d3dd"] : ["#7d8f58", "#55683c"], rnd), roughness: .97 });
     const morro = (x, z) => ALTO + 30 * THREE.MathUtils.smoothstep(z, R.zf + 9, 150) * (.72 + .28 * Math.sin(x * .017 + 1)) - .1; B.terreno(cena, mMorro, [-460, 460, R.zf - .6, 220], 90, 40, morro, 6); C.moldura(L, [-460, 460, -21, 220], ALTO - .3, mMorro, { lados: "xX", longe: 900 });
     C.casinhas(cena, 330, (r) => { const x = (r() - .5) * 620, z = R.zf + 16 + Math.pow(r(), 1.3) * 90; return (x % 26 + 26) % 26 < 4.5 || Math.hypot(x - 26, z - 74) < 34 ? null : [x, morro(x, z), z]; }, { noite, neve, semente: 78 });
@@ -69,7 +69,7 @@ export function montar({ cena, renderer, sit }) {
     for (const s of [-1, 1]) B.mata(cena, Array.from({ length: 90 }, () => { const a = rnd(0, 1), q = rnd(0, 1); return [s * (400 + a * 330), 4 + (1 - Math.abs(q - .4)) * 26 * (.4 + a), 120 - q * (s < 0 ? 230 : 165), rnd(14, 26)]; }), v, 81 + s);
     C.serras(cena, ceu, [{ raio: 1500, alt: 170, cor: neve ? 0xb9c8da : 0x5d7ba0, ar: .55, falha: (a) => THREE.MathUtils.smoothstep(Math.sin(a), .02, .3) }]); }
   // mureta, placa da praia, carros da estrada
-  for (const [i, s] of [[0, 1], [1, 1], [2, -1], [3, -1], [4, 1]]) { const g = new THREE.Group(), LL = B.criarLotes(g); B.carro(LL, 0, 0, 0, s * Math.PI / 2, um(["kei", "van", "sedan", "cupe"]), um([0xe9e6dc, 0x7fb2a8, 0xc8543c, 0x9aa3ab, 0x2f5d9a]), { noite }); LL.fechar(); cena.add(g); const f = i * 61 + rnd(0, 20), v = rnd(9, 12); anim.push(t => { const x = ((t * v + f) % 600) - 300; g.position.set(s * x, 0, s > 0 ? -13.4 : -17); }); }
+  for (const [i, s] of [[0, 1], [1, 1], [2, -1], [3, -1], [4, 1]]) { const g = prontos.carro(["hibrido", "kei-caminhao", "farol-escamoteavel", "kei-van", "perua"][i]); g.rotation.y = s * Math.PI / 2; const f = i * 61 + rnd(0, 20), v = rnd(9, 12); anim.push(t => { const x = ((t * v + f) % 600) - 300; g.position.set(s * x, 0, s > 0 ? -13.4 : -17); }); }
 
   // ---------- ilha, farol, montanhas ----------
   const IX = 330, IZ = -258; B.mata(cena, Array.from({ length: 46 }, () => { const a = rnd(0, 6.28), d = Math.sqrt(acaso()); return [IX + Math.cos(a) * d * 58, -2 + (1 - d * d) * 21, IZ + Math.sin(a) * d * 26, rnd(9, 16)]; }), neve ? ["#dfe7ee", "#c7d2dc"] : sit.estacao === 2 ? ["#8a6a38", "#5d6135", "#4d6b45"] : ["#3d5a3f", "#4d6b45", "#35503a"], 71);
@@ -88,7 +88,7 @@ export function montar({ cena, renderer, sit }) {
 
   // ---------- gente ----------
   const obst = [...daRua, ...postes.map(([x, z]) => [x, z, .45]), [-3.7, -5.9, .5], [3.72, 1.4, .7], [-3.55, -2.1, .7]];
-  const povo = B.gente(cena, [{ pts: [[-60, -20], [60, -20]], n: 9, larg: .4, vel: .9 }, { pts: [[-3.2, RUA + .8], [-3.25, 3], [-3.1, -1.2]], n: noite ? 1 : 2, larg: .1, vel: .8 }, { pts: [[-34, RUA + .9], [34, RUA + .9]], n: 4, larg: .4 }, { pts: [[-40, RUA + 10.8], [40, RUA + 10.8]], n: 5, larg: .3 }], { chao: (x, z) => z < -19 ? .1 : chao(x, z), semente: 33, chuva, neve });
+  const povo = B.gente(cena, [{ pts: [[-60, -20], [60, -20]], n: 9, larg: .4, vel: .9 }, { pts: [[-3.2, RUA + .8], [-3.25, 3], [-3.1, -1.2]], n: noite ? 1 : 2, larg: .1, vel: .8 }, { pts: [[-34, RUA + 1.4], [34, RUA + 1.4]], n: 4, larg: .22 }, { pts: [[-40, RUA + 10.32], [40, RUA + 10.32]], n: 5, larg: .16 }], { chao: (x, z) => z < -19 ? .1 : chao(x, z), semente: 33, chuva, neve });
   const aluna = [2.1, -5.1]; B.pessoa(cena, aluna[0], .02, aluna[1], 2.75, { camisa: 0xf2f0ea, calca: 0x2b3550, cabelo: 0x17110d, saia: true }, { braco: chuva ? "guarda" : "solto", guardaChuva: chuva ? 0x8fb7d9 : null, cachecol: sit.estacao === 3 ? 0xb5342b : null }); obst.push([...aluna, .4]);
   if (chuva) B.caindo(cena, "chuva", { n: 2800, centro: [0, -.2, -10] }).claridade(noite ? .3 : .8); if (neve) B.caindo(cena, "neve", { n: 3000, centro: [0, -.2, -10] }).claridade(noite ? .35 : 1);
   L.fechar();
@@ -96,7 +96,7 @@ export function montar({ cena, renderer, sit }) {
   const assuntos = [alvoTrem, { nome: "Passagem de nível", p: [-3.5, 2.6, ZT + 3.1], r: .9 }, { nome: "Ilha e farol", p: [IX, 14, IZ], r: 50, longe: true }, { nome: "Estudante na cancela", p: [aluna[0], 1.4, aluna[1]], r: .7, retrato: true }, { nome: "Mar", p: [0, -2, -120], r: 20, longe: true }, { nome: "Estação à beira-mar", p: [56, 2.4, ZT + 3], r: 8 }]; if (!ceu.fechado && !noite) assuntos.push({ nome: "Monte Fuji", p: [1400, 70, -520], r: 110, longe: true });
   if (lua) { const v = ceu.u.lua.value; assuntos.unshift({ nome: "Lua cheia", p: [v.x * 900, v.y * 900 + 1.6, v.z * 900], r: 48, unico: true, longe: true }); }
   return {
-    ceu, ev: ceu.ev, inicio: { x: -.2, z: RUA + 1.1, giro: 0 }, ponto: true, saida: R.saida, assuntos, espelhos: [mar], chao,
+    pronto: prontos.pronto(), ceu, ev: ceu.ev, inicio: { x: -.2, z: RUA + 1.1, giro: 0 }, ponto: true, saida: R.saida, assuntos, espelhos: [mar], chao,
     posicionar(t) { povo.posicionar(t); for (const f of anim) f(t); },
     trem: { CICLO, DESCE, SOBE, TREM },
     recolher(x, z, t) { const c = t % CICLO; return c > DESCE + 3.5 && c < SOBE && Math.abs(z - ZT) < 2.3 ? { x: THREE.MathUtils.clamp(x, -2.2, 2.2), z: ZT + 3.6 } : null; },
