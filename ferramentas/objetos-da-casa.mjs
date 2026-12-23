@@ -10,7 +10,7 @@ const { weld, simplify, textureCompress, meshopt, prune, dedup, flatten, join, t
 const { MeshoptSimplifier, MeshoptEncoder, MeshoptDecoder } = await traz("meshoptimizer"), sharp = (await traz("sharp")).default;
 const [ORIG, SAIDA, ...SO] = process.argv.slice(2);
 
-// altura, largura (x) ou fundo (z) em metros; inclina: giro em x (graus) para endireitar o que veio torto; tri: teto de triângulos; tex: lado da textura
+// altura, largura (x) ou fundo (z) em metros, ou medidas [x, y, z] para ajustar cada lado; inclina: giro em x (graus) para endireitar o que veio torto; tri: teto de triângulos; tex: lado da textura; erro: quanto a malha pode se afastar do original
 const G = (original, o) => ({ original, ...o });
 const OBJETOS = {
   "tenis": G("Timberland_Mens_Earthkeepers_Casco_Bay_Canvas_Oxford", { tri: 5000 }),
@@ -19,20 +19,37 @@ const OBJETOS = {
   "saboneteira": G("Threshold_Bamboo_Ceramic_Soap_Dish", { tri: 2000 }),
   "toalha": G("Home_Fashions_Washcloth_Olive_Green", { tri: 5000 }),
   "despertador": G("Crosley_Alarm_Clock_Vintage_Metal", { tri: 4000 }),
-  "bule": G("Threshold_Porcelain_Teapot_White", { tri: 3500 }),
   "cesto": G("Hefty_Waste_Basket_Decorative_Bronze_85_liter", { tri: 2500 }),
   "escova": G("bamboo-toothbrush", { altura: .19, tri: 4000, inclina: 35 }),
   "pasta": G("white-toothpaste-tube", { altura: .15, tri: 3000 }),
   "pato": G("yellow-rubber-duck", { altura: .075, tri: 4000 }),
   "papel": G("toilet-paper-roll", { altura: .1, tri: 3000 }),
   "panela-arroz": G("rice-cooker", { altura: .235, tri: 6000 }),
-  "controle": G("tv-remote-control", { altura: .17, tri: 2500 }),
+  "controle": G("tv-remote-control", { medidas: [.046, .17, .02], tri: 2500 }),
   "pantufa": G("gray-wool-slipper", { fundo: .26, tri: 5000 }),
   "espada": G("potted-snake-plant", { altura: .36, tri: 8000 }),
   "lirio": G("potted-peace-lily", { altura: .62, tri: 11000, tex: 1024 }),
   "gato": G("lucky-cat-figurine", { altura: .16, tri: 6000 }),
   "xampu": G("plastic-shampoo-bottle", { altura: .19, tri: 2500 }),
   "vaso-sanitario": G("white-porcelain-toilet", { altura: .76, tri: 6000 }),
+  "cama": G("single-metal-bed-frame", { medidas: [1.15, .94, 1.9], tri: 12000, tex: 1024 }),
+  "banheira": G("modern-freestanding-bathtub", { medidas: [1.38, .54, .72], tri: 6000 }),
+  "pia-banheiro": G("wooden-bathroom-vanity", { medidas: [.72, 1, .44], tri: 7000 }),
+  "banquinho": G("wooden-bath-stool", { medidas: [.28, .24, .24], tri: 2500 }),
+  "escova-vaso": G("toilet-brush-holder", { altura: .38, tri: 2500 }),
+  "cesto-roupa": G("wicker-laundry-basket", { altura: .4, tri: 4000 }),
+  "lavadora": G("front-load-washing-machine", { altura: .85, tri: 6000 }),
+  "ar": G("wall-air-conditioner", { largura: .78, tri: 2500 }),
+  "tripe": G("camera-tripod", { altura: 1.25, tri: 9000 }),
+  "geladeira": G("white-top-freezer-refrigerator", { medidas: [.56, 1.42, .55], tri: 5000 }),
+  "micro-ondas": G("countertop-microwave-oven", { largura: .46, tri: 4000 }),
+  "escorredor": G("dish-drying-rack", { largura: .38, tri: 8000 }),
+  "chaleira-ferro": G("japanese-cast-iron-teapot", { altura: .165, tri: 5000 }),
+  "movel-tv": G("tv-stand-cabinet", { medidas: [1.2, .34, .33], tri: 5000 }),
+  "videogame": G("home-game-console", { largura: .22, tri: 2500, erro: .02 }),
+  "manete": G("white-game-controller", { largura: .155, tri: 4000 }),
+  "banco": G("three-legged-wooden-stool", { altura: .46, tri: 4000 }),
+  "porta-guarda-chuva": G("umbrella-stand", { altura: .48, tri: 2000 }),
 };
 
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ "meshopt.encoder": MeshoptEncoder, "meshopt.decoder": MeshoptDecoder });
@@ -72,13 +89,13 @@ for (const [nome, o] of Object.entries(OBJETOS)) {
   const mexe = (M) => { for (const n of d.getRoot().listNodes()) { const m = n.getMesh(); if (!m) continue; const w = n.getWorldMatrix(), r = new Array(16).fill(0); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) r[i * 4 + j] += M[k * 4 + j] * w[i * 4 + k]; transformMesh(m, r); n.setMatrix([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]); } };
   if (o.inclina) { const a = o.inclina * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); mexe([1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1]); }
   const cena = d.getRoot().getDefaultScene() || d.getRoot().listScenes()[0], { min, max } = getBounds(cena), tam = max.map((v, i) => v - min[i]);
-  const e = o.altura ? o.altura / tam[1] : o.largura ? o.largura / tam[0] : o.fundo ? o.fundo / tam[2] : 1;
-  mexe([e, 0, 0, 0, 0, e, 0, 0, 0, 0, e, 0, -(min[0] + max[0]) / 2 * e, -min[1] * e, -(min[2] + max[2]) / 2 * e, 1]);
+  const u = o.altura ? o.altura / tam[1] : o.largura ? o.largura / tam[0] : o.fundo ? o.fundo / tam[2] : 1, e = o.medidas ? o.medidas.map((v, i) => v / tam[i]) : [u, u, u];
+  mexe([e[0], 0, 0, 0, 0, e[1], 0, 0, 0, 0, e[2], 0, -(min[0] + max[0]) / 2 * e[0], -min[1] * e[1], -(min[2] + max[2]) / 2 * e[2], 1]);
   const tri = () => d.getRoot().listMeshes().flatMap(m => m.listPrimitives()).reduce((t, p) => t + (p.getIndices() || p.getAttribute("POSITION")).getCount() / 3, 0);
   await d.transform(weld());
   const antes = tri();
-  await d.transform(simplify({ simplifier: MeshoptSimplifier, ratio: Math.min(1, o.tri / antes), error: .004 }), prune(), dedup(),
+  await d.transform(simplify({ simplifier: MeshoptSimplifier, ratio: Math.min(1, o.tri / antes), error: o.erro || .004 }), prune(), dedup(),
     textureCompress({ encoder: sharp, targetFormat: "webp", resize: [o.tex || 512, o.tex || 512], quality: 82 }), meshopt({ encoder: MeshoptEncoder, level: "medium" }));
   const arq = path.join(SAIDA, nome + ".glb"); await io.write(arq, d);
-  console.log(nome.padEnd(16), tam.map(v => (v * e).toFixed(3)).join(" × "), "m |", antes, "→", tri(), "tri |", (fs.statSync(arq).size / 1024).toFixed(0), "KB");
+  console.log(nome.padEnd(16), tam.map((v, i) => (v * e[i]).toFixed(3)).join(" × "), "m |", antes, "→", tri(), "tri |", (fs.statSync(arq).size / 1024).toFixed(0), "KB");
 }

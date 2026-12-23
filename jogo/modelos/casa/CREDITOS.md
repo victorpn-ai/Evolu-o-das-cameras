@@ -16,7 +16,6 @@ Mudanças: menos triângulos, textura de 512 px, eixo e posição.
 | saboneteira.glb | Threshold_Bamboo_Ceramic_Soap_Dish |
 | toalha.glb | Home_Fashions_Washcloth_Olive_Green |
 | despertador.glb | Crosley_Alarm_Clock_Vintage_Metal |
-| bule.glb | Threshold_Porcelain_Teapot_White |
 | cesto.glb | Hefty_Waste_Basket_Decorative_Bronze_85_liter |
 
 ## Mint (CC0 1.0, domínio público)
@@ -38,3 +37,21 @@ Segundo o próprio catálogo, são modelos gerados por IA. Páginas em `https://
 | espada.glb | potted-snake-plant |
 | lirio.glb | potted-peace-lily |
 | gato.glb | lucky-cat-figurine |
+| cama.glb | single-metal-bed-frame |
+| banheira.glb | modern-freestanding-bathtub |
+| pia-banheiro.glb | wooden-bathroom-vanity |
+| banquinho.glb | wooden-bath-stool |
+| escova-vaso.glb | toilet-brush-holder |
+| cesto-roupa.glb | wicker-laundry-basket |
+| lavadora.glb | front-load-washing-machine |
+| ar.glb | wall-air-conditioner |
+| tripe.glb | camera-tripod |
+| geladeira.glb | white-top-freezer-refrigerator |
+| micro-ondas.glb | countertop-microwave-oven |
+| escorredor.glb | dish-drying-rack |
+| chaleira-ferro.glb | japanese-cast-iron-teapot |
+| movel-tv.glb | tv-stand-cabinet |
+| videogame.glb | home-game-console |
+| manete.glb | white-game-controller |
+| banco.glb | three-legged-wooden-stool |
+| porta-guarda-chuva.glb | umbrella-stand |
