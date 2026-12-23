@@ -117,6 +117,8 @@ def montar(aba, pasta, titulo, desc, assets):
         h = re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*', lambda m: m.group(1) + esc_attr(t), h)
         h = re.sub(r'(<meta (?:property="og:description"|name="twitter:description") content=")[^"]*', lambda m: m.group(1) + esc_attr(desc), h)
     h += f'<link rel="canonical" href="{url}">'
+    if aba == "tree" and not UNICO:   # prova ao Google Search Console que o site é do Victor: não apagar
+        h = '<meta name="google-site-verification" content="Lw0B6gUZGYB3WVkKzY9N-eWOtyoisGlYthYR4eaPjls">' + h
     pg = rd("src/paginas.js").replace("@@PAGINAS@@", json.dumps({p[0]: p[1] for p in PAGINAS})).replace("@@TITULOS@@", json.dumps({p[0]: p[2] for p in PAGINAS}, ensure_ascii=False))
     if not UNICO:  # no arquivo único as abas continuam no "#t=…"
         h = f'<script data-raiz="{pre}">{pg}</script>' + h
