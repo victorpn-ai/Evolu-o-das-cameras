@@ -2,7 +2,6 @@
 //
 // Para pôr fotos: python3 ferramentas/fotos-do-rolo.py pasta-das-fotos
 // O script tira os metadados (lugar, data, aparelho), acerta o tamanho e grava jogo/rolos/japao-1.webp, japao-2.webp…
-    ["Shibuya outra vez, agora acesa.", "japao-12.webp"],
 // Depois, uma linha aqui por foto: ["legenda curta", "japao-1.webp"].
 export const JAPAO = {
   id: "japao", ano: 2026, cor: true, titulo: "Uma viagem ao Japão",
