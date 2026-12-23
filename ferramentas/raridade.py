@@ -47,6 +47,8 @@ AJUSTES = {
     "brownie2": 2, "vpk": 2, "argusc3": 1, "spotmatic": 1, "land95": 2,
     "nf2": 2, "nf3": 2, "nfm2": 2, "a1": 2, "f1": 2, "nf1": 2, "nf4": 2, "nf5": 2, "ql17": 2,
     "ft": 2, "p": 2, "canonvt": 2, "rb67": 2, "rb67p": 2, "gw690": 2, "sq": 2, "om4": 2,
+    # Câmeras incluídas com os modelos 3D prontos (23/12/2026)
+    "4000d": 1, "ql19": 2, "x300": 1, "ph2": 2, "spotf": 2, "mamc330": 3, "yt4": 3, "kiev60": 3, "holga120": 1,
     # Pioneiras digitais que quase ninguém guardou
     "dscf1": 2, "fs1pro": 2,
 }

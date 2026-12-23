@@ -123,7 +123,7 @@ export function montarShibuya({ fora, f, Q, H, ZF, ZMEIO, ZLA, ZP, obstaculos })
     "bicicleta": [[-5.5, ZMEIO - .5, 1.64, 1.5, .4], [-6.95, ZMEIO - .56, 1.5, 1.5, .4, 0xffb9a0]],
     "moto": [[-3.0, ZMEIO - .52, 1.62, 1.6, .4]],
     "armario-eletrico": [[10.45, ZMEIO - .5, Math.PI, .85, .7]],
-    "cone": [[-7.75, ZF + .5, .3], [-7.8, ZF + 1.65, 1.1], [11.85, ZF + .45, .7], [11.9, ZF + 1.6, 0]],
+    "cone": [[-12.5, ZF + .5, .3], [-12.55, ZF + 1.65, 1.1], [11.85, ZF + .45, .7], [11.9, ZF + 1.6, 0]],
   };
   for (const [nome, lugares] of Object.entries(PRONTOS)) {
     for (const [x, z, , l, p] of lugares) if (l) obstaculos.push([x - l / 2, x + l / 2, z - p / 2, z + p / 2]);
@@ -135,7 +135,7 @@ export function montarShibuya({ fora, f, Q, H, ZF, ZMEIO, ZLA, ZP, obstaculos })
   // ---------- fim da calçada em obras ----------
   const zebra = impresso(textura(tela(512, 96, (g, w, h) => { g.fillStyle = "#f2c81c"; g.fillRect(0, 0, w, h); g.fillStyle = "#1a1a1a"; for (let x = -100; x < w; x += 90) { g.beginPath(); g.moveTo(x, h); g.lineTo(x + 45, h); g.lineTo(x + 100, 0); g.lineTo(x + 55, 0); g.fill(); } })));
   zebra.side = THREE.DoubleSide;
-  for (const x of [-8.1, 12.2]) { for (const y of [.42, .82]) chapa(zebra, 1.8, .2, x, H + y, ZF + 1, Math.PI / 2); for (const z of [ZF + .15, ZF + 1, ZF + 1.85]) { cano([x, H + .95, z], [x - .22, H, z], .018, Q.branco, 8); cano([x, H + .95, z], [x + .22, H, z], .018, Q.branco, 8); }
+  for (const x of [-12.85, 12.2]) { for (const y of [.42, .82]) chapa(zebra, 1.8, .2, x, H + y, ZF + 1, Math.PI / 2); for (const z of [ZF + .15, ZF + 1, ZF + 1.85]) { cano([x, H + .95, z], [x - .22, H, z], .018, Q.branco, 8); cano([x, H + .95, z], [x + .22, H, z], .018, Q.branco, 8); }
     const p = impresso(letreiro([["歩道工事中", 1], ["ご迷惑をおかけします", .5]], { w: 512, h: 256, fundo: "#f6f1df", cor: "#1b3f8f" })); p.side = THREE.DoubleSide; chapa(p, .8, .4, x + (x < 0 ? .03 : -.03), H + 1.2, ZF + 1, x < 0 ? Math.PI / 2 : -Math.PI / 2); }
 
   // Sinal do cruzamento, em segundos de cada ciclo: primeiro atravessa a gente, depois passam os carros.

@@ -22,8 +22,6 @@
 .bn-passos { display: grid; gap: 8px; margin: 22px 0; padding: 0 0 0 24px; font-size: 17px; color: #8a8174; }
 .bn-passos .agora { color: #f3ece0; font-weight: 600; } .bn-passos .certo { color: #8fdca8; } .bn-passos .errado { color: #ff9b8a; }
 .bn-passos .certo::after { content: " ✓"; } .bn-passos .errado::after { content: " ✗"; }
-.bn-barra { position: relative; height: 46px; border-radius: 6px; background: #2f5d4a repeating-linear-gradient(90deg, transparent 0 calc(5% - 1px), rgba(255,255,255,.12) calc(5% - 1px) 5%); background-color: #26352e; overflow: hidden; }
-.bn-barra i { position: absolute; top: 0; bottom: 0; background: #58c98a; } .bn-barra b { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: #fff; box-shadow: 0 0 0 1px #000; }
 .bn-agora { display: block; margin: 20px auto 12px; padding: 12px 40px; border: 0; border-radius: 999px; background: #e9b44c; color: #1b1610; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
 #bancada .bn-dica { min-height: 3em; text-align: center; font-size: 15px; color: #d8cfc0; } #bancada .bn-dica.bn-bom { color: #8fdca8; } #bancada .bn-dica.bl-ruim { color: #ff9b8a; }
 #dica kbd { margin-right: 5px; padding: 1px 8px; border-radius: 4px; background: #f5d21a; color: #1b1610; font: 700 14px system-ui, sans-serif; }
@@ -34,3 +32,26 @@
 .bn-demanda { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 7px; color: #b9ae9d; } .bn-demanda > b { font-weight: 600; }
 .bn-demanda svg { width: 80px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; } .bn-demanda .meio { stroke: #6b6153; stroke-width: 1; stroke-dasharray: 2 3; } .bn-demanda circle { fill: currentColor; stroke: none; }
 .bn-demanda.alta svg { color: #8fdca8; } .bn-demanda.baixa svg { color: #ff9b8a; }
+/* o conserto, passo a passo */
+.bn-passos .capricho::after { content: " ✓ na mosca"; } .bn-passos .imprevisto { color: #ffb45e; }
+.bn-area { max-width: 620px; margin: 0 auto; } #bancada .bn-escolha { justify-content: center; } #bancada .bn-escolha button { padding: 9px 20px; font-size: 15px; }
+.bn-pedido { border-left: 3px solid #e9b44c; } .bn-pedido .bl-defeito span { color: #f3ece0; }
+/* minijogos (minijogos.js), na bancada e no laboratório */
+.mj-como { max-width: 520px; margin: 0 auto 12px !important; text-align: center; color: #d8cfc0; } .mj-como kbd { padding: 1px 7px; border: 1px solid currentColor; border-radius: 4px; font: inherit; font-size: 12px; }
+.mj-area { min-height: 120px; display: grid; align-content: center; justify-items: center; transition: opacity .2s; } .mj-area.espera { opacity: .45; pointer-events: none; }
+.mj-botoes { display: flex; justify-content: center; gap: 12px; } .mj-botoes .bn-agora { margin: 16px 0 8px; touch-action: none; user-select: none; } .mj-botoes .bn-agora:disabled { opacity: .35; }
+.mj-barra { position: relative; width: 100%; height: 52px; border-radius: 8px; overflow: hidden; background: repeating-linear-gradient(90deg, transparent 0 calc(5% - 1px), rgba(255,255,255,.1) calc(5% - 1px) 5%), #26352e; }
+.mj-barra .alvo { position: absolute; top: 0; bottom: 0; background: #4aa877; } .mj-barra .alvo i { position: absolute; left: 27.5%; right: 27.5%; top: 0; bottom: 0; background: #a8ffca; }
+.mj-barra b { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: #fff; box-shadow: 0 0 0 1px #000; }
+.mj-forca::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 3.5%; background: #d2452f; } .mj-forca b { width: 8px; margin-left: -4px; border-radius: 3px; } .mj-forca.fora .alvo { background: #6f8f3d; }
+.mj-feito { width: 100%; max-width: 420px; height: 8px; margin-top: 12px; border-radius: 4px; background: rgba(255,255,255,.12); overflow: hidden; } .mj-feito i { display: block; height: 100%; width: 0; background: #8fdca8; } .mj-feito .ruim { background: #ff9b8a; }
+.mj-anel, .mj-visor { width: min(280px, 40vh); height: auto; } .parafuso circle { fill: #5b544c; stroke: #211d19; stroke-width: 2; } .parafuso path { stroke: #211d19; stroke-width: 4; stroke-linecap: round; } .parafuso text { fill: #d8cfc0; font: 600 13px system-ui, sans-serif; text-anchor: middle; }
+.parafuso.pode { cursor: pointer; } .parafuso.pode:hover circle { stroke: #e9b44c; } .parafuso.acesa circle { fill: #ffd76a; stroke: #fff2c4; } .parafuso.feita circle { fill: #4aa877; } .parafuso.errada circle { fill: #d2452f; }
+.mj-visor .aro { fill: none; stroke: #57504a; stroke-width: 7; } .mj-visor .aro.certo { stroke: #58c98a; }
+.mj-termo { width: 100%; text-align: center; } .mj-termo svg { width: 100%; max-width: 460px; } .mj-termo output { display: block; font-size: 24px; font-variant-numeric: tabular-nums; } .mj-termo text { fill: currentColor; font: 12px system-ui, sans-serif; text-anchor: middle; } .mj-termo path { stroke: currentColor; }
+.mj-termo .tubo { fill: rgba(255,255,255,.12); } .mj-termo .alvo { fill: #4aa877; opacity: .75; } .mj-termo .liquido { fill: #ff8a6b; } .mj-termo .liquido.certo { fill: #c8ffdd; }
+.mj-mesa { position: relative; width: min(520px, 100%); height: 170px; margin: 20px auto 0; } .mj-frasco { position: absolute; left: 0; top: 0; width: calc(100% / var(--n)); height: 160px; padding: 0; border: 0; background: none; color: #ffe9df; font: inherit; }
+.mj-frasco i { position: absolute; left: 50%; top: 24px; width: 74px; height: 106px; margin-left: -37px; border-radius: 12px 12px 8px 8px; background: linear-gradient(90deg, #2a0d08, #8a4a24 35%, #3a140a); transition: filter .3s; } .mj-frasco i::before { content: ""; position: absolute; left: 24px; top: -20px; width: 26px; height: 22px; border-radius: 4px 4px 0 0; background: #1c0a07; }
+.mj-frasco b { position: absolute; left: 50%; top: 62px; width: 74px; margin-left: -37px; padding: 5px 0; background: #f0e4cf; color: #3a1a10; font-size: 11.5px; transition: opacity .25s; } .mj-frasco span { position: absolute; bottom: 4px; left: 0; right: 0; opacity: 0; font-weight: 600; }
+.mj-mesa.apagada .mj-frasco b { opacity: 0; } .mj-mesa.apagada .mj-frasco i { filter: brightness(.55); } .mj-mesa.pode .mj-frasco { cursor: pointer; } .mj-mesa.pode .mj-frasco span { opacity: 1; } .mj-mesa.pode .mj-frasco:hover i { filter: brightness(.9); }
+.mj-frasco.feita i, .mj-mesa.apagada .mj-frasco.feita i { filter: hue-rotate(80deg) brightness(1.1); } .mj-frasco.errada i { outline: 3px solid #ff6b52; outline-offset: 3px; }

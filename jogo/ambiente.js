@@ -19,7 +19,7 @@ const CARRO_LONGE = 420;
 const LUGARES = {
   loja: { musica: LOJA, fundos: { loja: 1 }, soltos: [], piso: "madeira" },
   escada: { musica: LOJA, fundos: { cidade: .35 }, soltos: [], piso: "pedra" }, // a música abafa conforme se sobe (andar)
-  rua: { musica: "rua", fundos: { cidade: .4, multidao: .45 }, soltos: [[["carro-1", "carro-2"], .13, 14, 34, CARRO_LONGE], [["semaforo"], .22, 25, 50], [["trem"], .3, 45, 90]], piso: "pedra" },
+  rua: { musica: "rua", fundos: { cidade: .4, multidao: .45 }, soltos: [[["carro-1", "carro-2"], .13, 14, 34, CARRO_LONGE], [["semaforo-1", "semaforo-2"], .22, 25, 50], [["trem"], .3, 45, 90]], piso: "pedra" },
   oficina: { musica: "oficina", vol: .85, fundos: { loja: .5 }, soltos: [[["ferramenta-1", "ferramenta-2", "ferramenta-3"], .25, 6, 18]], piso: "madeira" },
   casa: { musica: "casa", fundos: { cidade: .06 }, soltos: [[["sino-templo"], .1, 90, 200, 700]], piso: "tatame" },
   varanda: { musica: "casa", corte: 750, vol: .55, fundos: { cidade: .22, folhas: .25 }, soltos: [[["furin"], .35, 9, 26], [["sino-templo"], .3, 45, 110]], piso: "pedra" },
@@ -27,7 +27,7 @@ const LUGARES = {
 const PASSEIOS = {
   parque: { musica: "parque", fundos: { folhas: .7, passaros: .6, agua: .18 }, soltos: [], piso: "cascalho" },
   santuario: { musica: "santuario", fundos: { folhas: .8, passaros: .25 }, soltos: [[["sino-templo"], .5, 35, 70], [["bambu"], .4, 12, 28]], piso: "pedra" },
-  shibuya: { musica: "shibuya", fundos: { cidade: .5, multidao: .9 }, soltos: [[["semaforo"], .35, 12, 25], [["carro-1", "carro-2"], .15, 12, 30, CARRO_LONGE], [["trem"], .3, 40, 80]], piso: "pedra" },
+  shibuya: { musica: "shibuya", fundos: { cidade: .5, multidao: .9 }, soltos: [[["semaforo-1", "semaforo-2"], .35, 12, 25], [["carro-1", "carro-2"], .15, 12, 30, CARRO_LONGE], [["trem"], .3, 40, 80]], piso: "pedra" },
   rio: { musica: "rio", fundos: { agua: .6, cidade: .3 }, soltos: [[["trem"], .25, 40, 80]], piso: "pedra" },
   mar: { musica: "mar", fundos: { ondas: .8, vento: .2 }, soltos: [[["tonbi"], .4, 14, 34]], piso: "pedra" },
 };
