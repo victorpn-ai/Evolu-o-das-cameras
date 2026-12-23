@@ -206,7 +206,7 @@ A casa é uma das estações do painel (`CASA` em `passeios/calendario.js`): ent
 A porta de casa abre o mesmo painel, com a loja no lugar da casa. `H` é o atalho, sem passar pelo painel. A sacola precisa estar vazia (pague ou devolva).
 Também dá para ir a pé: na rua, no alto da escada, E leva para casa; na porta de casa, clique ou E leva de volta à rua.
 Os cômodos, os móveis e as paredes que barram ficam em `apartamento.js` (medidas no topo, `solidos` no fim); a cidade vista
-da varanda fica em `vista3d.js`: a casa é em Asakusa, com uma rua de pedra e casas de madeira em frente (`VIELA`), uma parte do Senso-ji no fim dela e a Skytree ao longe.
+da varanda fica em `vista3d.js`: a casa é em Asakusa, no 6º andar, com uma rua de pedra embaixo e uma viela de casas de madeira (`VIELA`). O Senso-ji fica a uns 170 m, atrás dos telhados do bairro: aparecem o pagode (`PAGODE`), a ponta do portão e, à esquerda, o telhado do salão. A Skytree fica ao longe.
 
 ## Pôr uma câmera de verdade (GLB do Meshy ou do Sketchfab)
 1. Copie o arquivo para `jogo/modelos/` (nome sem espaço, ex.: `canon-ae1.glb`).
