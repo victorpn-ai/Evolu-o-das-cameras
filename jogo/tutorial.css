@@ -9,6 +9,7 @@
 /* com a janela da assistência ou do balcão aberta, o bilhete vai para baixo dela */
 #tutorial.embaixo { left: 50%; top: auto; bottom: 14px; z-index: 6; width: min(640px, 92vw); margin-left: max(-320px, -46vw); }
 .com-tutorial #balcao { bottom: 178px; }
+.tutorial-embaixo #aviso { bottom: 186px; }
 .com-tutorial #casa { top: auto; bottom: 62px; }
 .tu-aqui { outline: 3px solid #f5d21a !important; outline-offset: 2px; }
 #alfinete { position: fixed; left: 0; top: 0; width: 0; height: 0; pointer-events: none; visibility: hidden; }

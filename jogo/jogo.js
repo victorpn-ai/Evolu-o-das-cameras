@@ -1391,17 +1391,16 @@ const tutorial = criarTutorial({
   const faixa = document.querySelector("#entrada .primeiro-dia"), b = document.getElementById("comecar-tutorial"), zero = document.getElementById("do-zero");
   const rotulo = () => {
     b.textContent = tutorial.ativo() ? "Pular o tutorial" : "Fazer o tutorial";
-    faixa.textContent = !tutorial.ativo() || SAVE.tutorial.falou ? "" : `É o seu primeiro dia: o ${VENDEDOR} espera você no balcão do fundo.`;
+    faixa.textContent = !tutorial.ativo() || SAVE.tutorial.falou ? "" : `${SAVE.dia <= 1 ? "É o seu primeiro dia: o" : "O"} ${VENDEDOR} espera você no balcão do fundo.`;
     zero.hidden = SAVE.dia <= 1 && !SAVE.compras.length;
   };
   b.addEventListener("click", e => { e.stopPropagation(); tutorial.ativo() ? tutorial.terminar() : tutorial.recomecar(); rotulo(); });
   // apaga o save: pede um segundo clique
   zero.addEventListener("click", e => {
     e.stopPropagation();
-    if (!zero.classList.contains("certeza")) { zero.classList.add("certeza"); zero.textContent = "Apagar dinheiro e coleção? Clique de novo"; return; }
+    if (!zero.classList.contains("certeza")) { zero.classList.add("certeza"); zero.textContent = "Apagar dinheiro e coleção? Clique de novo"; setTimeout(() => { zero.classList.remove("certeza"); zero.textContent = "Começar do zero"; }, 5000); return; }
     zerar(); location.reload();
   });
-  zero.addEventListener("pointerleave", () => { zero.classList.remove("certeza"); zero.textContent = "Começar do zero"; });
   rotulo(); new MutationObserver(rotulo).observe(document.getElementById("entrada"), { attributes: true, attributeFilter: ["style"] });
 }
 function conversar() {
