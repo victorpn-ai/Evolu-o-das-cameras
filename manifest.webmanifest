@@ -1,6 +1,6 @@
 {
-  "name": "A Evolução das Câmeras",
-  "short_name": "Câmeras",
+  "name": "Minha Câmera",
+  "short_name": "Minha Câmera",
   "description": "Compare câmeras de todas as marcas: ficha técnica, preços de nova e de usada, lentes e busca guiada.",
   "lang": "pt-BR",
   "start_url": "./",
