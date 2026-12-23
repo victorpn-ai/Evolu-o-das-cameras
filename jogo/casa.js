@@ -91,13 +91,13 @@ function montarEstante(cena) {
 
 // pecas: [{ id, tipo, nome, rr, n, linha2, cor, forma, antiga, modelo }] (já agrupadas e ordenadas).
 // abrirModelo(modelo) → Promise<Object3D já no tamanho>. ferramentas: ids das que estão na mesa (oficina.js).
-// pelaPorta: chega pela entrada do apartamento, e não já na sala.
+// pelaPorta: chega pela entrada do apartamento, e não já na sala. acordou: começa de pé ao lado da cama.
 // sombra(): pede para o jogo refazer as sombras (elas ficam paradas entre uma mudança e outra).
-export function montarCasa({ pecas, env, abrirModelo, ferramentas = [], sombra = () => {}, pelaPorta = false }) {
+export function montarCasa({ pecas, env, abrirModelo, ferramentas = [], sombra = () => {}, pelaPorta = false, acordou = false }) {
   const cena = new THREE.Scene();
   cena.environment = env; cena.environmentIntensity = .32;
   const camera = new THREE.PerspectiveCamera(66, innerWidth / innerHeight, .03, 320);
-  if (pelaPorta) { camera.position.set(2.2, 1.6, 6.1); camera.lookAt(2.1, 1.5, 0); } else { camera.position.set(1.3, 1.6, 2.6); camera.lookAt(.8, 1.3, 0); }
+  if (acordou) { camera.position.set(-1.2, 1.6, 1.85); camera.lookAt(.5, 1.25, -.3); } else if (pelaPorta) { camera.position.set(2.2, 1.6, 6.1); camera.lookAt(2.1, 1.5, 0); } else { camera.position.set(1.3, 1.6, 2.6); camera.lookAt(.8, 1.3, 0); }
   const ap = montarApartamento(cena), vista = montarVista(cena);
   vista.moveis.forEach(o => o.removeFromParent()); // o que se mexe lá fora não entra na malha única
   const solidos = [[-LARG / 2 - .05, LARG / 2 + .05, ZF, .17], [LUGAR.x - MESA.larg / 2, LUGAR.x + MESA.larg / 2, ZF, LUGAR.z + MESA.fundo / 2], ...ap.solidos];
@@ -131,11 +131,11 @@ export function montarCasa({ pecas, env, abrirModelo, ferramentas = [], sombra =
     const area = new THREE.Mesh(new THREE.BoxGeometry(VAO * .9, .2, .26), new THREE.MeshBasicMaterial({ visible: false }));
     area.position.set(x, y + .09, .01); area.userData.peca = p; cena.add(area); alvos.push(area);
   });
-  // o que está no centro da tela, perto: { peca } ou { abre: "bancada" | "online" | "porta" }, ou null
+  // o que está no centro da tela, perto: { peca } ou { abre: "bancada" | "online" | "porta" | "cama" }, ou null
   const ray = new THREE.Raycaster(); ray.far = ALCANCE; const CENTRO = new THREE.Vector2();
   function mirar() {
     camera.updateMatrixWorld(); ray.setFromCamera(CENTRO, camera);
-    const u = ray.intersectObjects([...alvos, ...mesa.userData.alvos, ap.porta])[0]?.object.userData;
+    const u = ray.intersectObjects([...alvos, ...mesa.userData.alvos, ap.porta, ap.cama])[0]?.object.userData;
     return u?.peca ? { peca: u.peca } : u?.abre ? { abre: u.abre } : null;
   }
   const RAIO = .2;
