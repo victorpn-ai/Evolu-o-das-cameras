@@ -1,6 +1,6 @@
 // Carteira, sacola e compras do jogador, salvas no navegador (localStorage).
 //
-// O que fica salvo: dinheiro, número de visitas, total gasto e a lista do que você comprou e
+// O que fica salvo: dinheiro, o dia do jogo, número de visitas, total gasto e a lista do que você comprou e
 // que ainda é seu (com a nota, os defeitos, os testes que você fez, se o técnico já avaliou, quanto pagou e quanto vale). A sacola não fica salva:
 // o que não foi pago volta para a prateleira quando você sai da loja.
 //
@@ -9,7 +9,13 @@
 const CHAVE = "kameraMori.v1";
 export const DINHEIRO_INICIAL = 80000;
 
-function vazio() { return { versao: 1, dinheiro: DINHEIRO_INICIAL, visitas: 0, gasto: 0, compras: [] }; }
+function vazio() { return { versao: 1, dinheiro: DINHEIRO_INICIAL, dia: 0, visitas: 0, gasto: 0, compras: [] }; }
+
+// O save como está no navegador, sem mexer nele (null se não há).
+export function salvo() {
+  if (new URL(location.href).searchParams.has("zerar")) return null;
+  try { const d = JSON.parse(localStorage.getItem(CHAVE) || "null"); return d?.versao === 1 ? d : null; } catch { return null; }
+}
 
 export function carregar() {
   const url = new URL(location.href);
@@ -18,13 +24,14 @@ export function carregar() {
     // tira o ?zerar do endereço, para a próxima visita não apagar tudo de novo
     url.searchParams.delete("zerar"); try { history.replaceState(null, "", url); } catch { }
   }
-  let d = null;
-  try { d = JSON.parse(localStorage.getItem(CHAVE) || "null"); } catch { }
-  if (!d || d.versao !== 1) d = vazio();
+  const d = salvo() || vazio();
+  d.dia ??= d.visitas; // save de antes do contador de dias
   // Recarregar a página continua a mesma visita (mesmo estoque, menos o que você levou). A visita só vira quando
-  // você vai embora (encerrarVisita) ou abre outra ?semente=.
+  // você dorme (encerrarVisita) ou abre outra ?semente=. O dia só sobe dormindo: é um inteiro que nunca volta atrás.
   const pedida = parseInt(url.searchParams.get("semente"));
   if (d.semente == null || d.foiEmbora || (Number.isFinite(pedida) && pedida !== d.semente)) {
+    if (!d.dia || d.foiEmbora) d.dia++;
+    if (d.foiEmbora) d.acordou = true; // o jogo começa em casa, ao lado da cama, até você sair
     d.visitas++;
     d.semente = Number.isFinite(pedida) ? pedida : Math.random() * 2 ** 32 >>> 0;
     d.negociadas = 0; // quantas peças a loja já comprou de você nesta visita (balcao.js)

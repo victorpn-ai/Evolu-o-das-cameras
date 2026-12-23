@@ -15,7 +15,7 @@
   #entrada .jp { margin: 0 0 18px; color: #e9b44c; font-size: 15px; letter-spacing: .3em; }
   #entrada p { margin: 8px 0; line-height: 1.5; color: #d8cfc0; }
   #entrada .botao { display: inline-block; margin-top: 16px; padding: 10px 22px; border-radius: 999px; background: #e9b44c; color: #1b1610; font-weight: 600; }
-  #outro-dia, #modo-livre { margin-top: 12px; padding: 6px 14px; border-radius: 999px; border: 1px solid #6b6153; background: transparent; color: #d8cfc0; font: inherit; font-size: 13px; cursor: pointer; } #outro-dia:hover, #modo-livre:hover { border-color: #e9b44c; }
+  #modo-livre { margin-top: 12px; padding: 6px 14px; border-radius: 999px; border: 1px solid #6b6153; background: transparent; color: #d8cfc0; font: inherit; font-size: 13px; cursor: pointer; } #modo-livre:hover { border-color: #e9b44c; }
   #ler-guia { margin: 16px 0 0 6px; padding: 9px 21px; border-radius: 999px; border: 1px solid #e9b44c; background: transparent; color: #e9b44c; font: inherit; font-weight: 600; cursor: pointer; } #ler-guia:hover { background: rgba(233,180,76,.14); }
   #mira.alvo { width: 14px; height: 14px; margin: -7px 0 0 -7px; background: transparent; border: 2px solid #f5d21a; }
   #dica { position: fixed; left: 50%; bottom: 64px; transform: translateX(-50%); padding: 5px 12px; border-radius: 6px; background: rgba(0,0,0,.55); font-size: 14px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
@@ -54,7 +54,7 @@
   #ficha .tenho { margin: -8px 0 12px; font-size: 13px; color: #8fdca8; }
   #ficha .tenho:empty { display: none; }
   #bolso { position: fixed; top: 10px; right: 14px; padding: 5px 12px; border-radius: 8px; background: rgba(0,0,0,.55); font-size: 14px; pointer-events: none; }
-  #bolso b { color: #f5d21a; } #bolso .falta { color: #ff9b8a; } #bolso .fraco { color: #9d9283; }
+  #bolso b { color: #f5d21a; } #bolso .dia { margin-right: 8px; padding-right: 9px; border-right: 1px solid #6b6153; color: #f3ece0; font-weight: 600; } #bolso .falta { color: #ff9b8a; } #bolso .fraco { color: #9d9283; }
   #sacola { position: fixed; top: 46px; right: 14px; width: min(320px, 36vw); max-height: 70vh; overflow: auto; padding: 12px 16px; border-radius: 10px; background: rgba(18,16,14,.92); border: 1px solid rgba(255,220,160,.22); font-size: 14px; display: none; }
   #sacola.ver { display: block; }
   #sacola h3 { margin: 4px 0 8px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #e9b44c; }
@@ -105,11 +105,13 @@
 <link rel="stylesheet" href="./musica.css">
 <link rel="stylesheet" href="./conversa.css">
 <link rel="stylesheet" href="./bancada.css">
+<link rel="stylesheet" href="./carregamento.css">
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.min.js" } }
 </script>
 </head>
 <body>
+<div id="carga" class="ver" role="status"></div>
 <div id="mira"></div>
 <div id="entrada">
   <div class="caixa">
@@ -117,7 +119,7 @@
     <div class="jp">カメラ森 · 中古カメラ</div>
     <p>Uma loja apertada de câmeras e lentes usadas. Garimpe as prateleiras, teste as peças antes de pagar e monte a sua coleção.</p>
     <div class="principais"><span class="botao">Clique para entrar</span> <button id="ler-guia" type="button">Como jogar</button></div>
-    <div><button id="outro-dia" title="Termina esta visita: estoque novo, e a oficina entrega os consertos">Voltar outro dia (estoque novo)</button> <button id="modo-livre" title="No modo livre os testes não gastam tempo e a loja não fecha"></button></div>
+    <div><button id="modo-livre" title="No modo livre os testes não gastam tempo e a loja não fecha"></button></div>
   </div>
 </div>
 <div id="dica"></div>
@@ -127,12 +129,13 @@
 <div id="musica"></div>
 <div id="bolso"></div>
 <aside id="sacola"></aside>
-<div id="casa"><b>Casa</b> · <span class="casa-n"></span><br><span class="fraco"><kbd>B</kbd> Bancada<br><kbd>V</kbd> Vender online<br><kbd>H</kbd> Voltar à loja<br><kbd>N</kbd> Outro dia, estoque novo</span></div>
+<div id="casa"><b>Casa</b> · <span class="casa-n"></span><br><span class="fraco"><kbd>B</kbd> Bancada<br><kbd>V</kbd> Vender online<br><kbd>H</kbd> Voltar à loja<br>Clique na cama para dormir</span></div>
 <section id="balcao"><button class="al-fechar" title="Fechar (V ou Esc)">×</button><div class="bl-miolo"></div></section>
 <section id="bancada" aria-label="Oficina em casa"></section>
 <section id="album"><button class="al-fechar" title="Fechar (L ou Esc)">×</button><div class="al-miolo"></div></section>
 <section id="guia" role="dialog" aria-modal="true" aria-labelledby="gu-titulo"></section>
 <a id="voltar" href="../">← voltar ao site</a>
+<script type="module" src="./carregamento.js"></script>
 <script type="module" src="./jogo.js"></script>
 <script type="module" src="./musica.js"></script>
 <script type="module" src="./sons.js"></script>

@@ -12,6 +12,7 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 - `provisorias.js`: o desenho em código das câmeras (15 formatos) e lentes (5) que ainda não têm modelo 3D. Cada formato tem três níveis de detalhe (longe, meio, perto e na mão), e só entra no desenho o que está à sua frente. Depois de mudar um deles, rode `ferramentas/conferir-provisorias.js`, que confere as medidas e salva uma folha com todos.
 - `achados.js`: nota da etiqueta, defeitos escondidos, valor de verdade e compatibilidade de montagem entre lente e câmera.
 - `inspecao.js`: os testes que o jogador escolhe, as pistas e o relógio da loja (duração da tarde e minutos de cada teste).
+- `carregamento.js` e `carregamento.css`: a tela de carregamento (tira de filme) da abertura, das trocas entre loja, rua e casa e da noite de sono. As fotos de `carga/` saem do jogo com `node ferramentas/fotos-da-carga.js`. Ambiente novo: troque por `viajar(...)`, em `jogo.js`, que só mostra o lugar depois de `aquecer()` preparar tudo.
 - `carteira.js`: dinheiro, compras e o save no navegador.
 - `balcao.js`: vender e trocar (regras, preços e a tela do balcão) e os preços do conserto.
 - `assistencia.js`: o Tanaka-san, a bancada dele, avaliação paga e conserto. `pechincha.js`: baixar o preço mostrando defeitos.
@@ -79,7 +80,7 @@ obturador travado escondem o que mais aquele teste mostraria. A resposta vem na 
 defeitos, valor e se foi achado ou cilada.
 
 **Relógio:** a visita vai das 14:00 às 18:00, e só os testes gastam tempo (dá para uns 20). Depois disso não dá mais para testar,
-mas dá para pagar, negociar e voltar outro dia. A hora e os testes feitos ficam no save, então recarregar a página não devolve
+mas dá para pagar, negociar e ir dormir em casa. A hora e os testes feitos ficam no save, então recarregar a página não devolve
 tempo. O botão **Modo livre** da tela de entrada desliga o relógio.
 
 Fungo, névoa e riscos aparecem desenhados no vidro da lente depois do teste contra a luz. O preço da etiqueta varia de -15% a +20% em cima do valor de mercado.
@@ -123,7 +124,8 @@ Na frente do balcão do fundo, à direita, **V** abre a lista do que é seu (`ba
 - Toda peça comprada precisa da avaliação do técnico antes de vender ou consertar. É ela que revela os defeitos e o valor.
 - Quem fica sem dinheiro e sem nada para vender recebe um adiantamento até ¥5,000 (`MINIMO`).
 
-Em casa, **N** volta outro dia: estoque novo e o que estava na oficina pronto. O botão "Voltar outro dia" da tela de entrada faz o mesmo.
+**Dias:** para passar o dia, vá para casa e clique na cama. Você acorda em casa no dia seguinte, com estoque novo na loja, a oficina pronta e o resultado
+dos anúncios. O dia fica em `SAVE.dia`: um inteiro que começa em 1 e só sobe dormindo (`visitas` também sobe, e com `?semente=` sobe sozinho).
 Recarregar a página continua a mesma visita: mesmo estoque, sem o que você já levou (a semente fica no save).
 Peça vendida sai da estante e aparece no álbum como "já foi sua".
 

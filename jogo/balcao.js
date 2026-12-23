@@ -42,7 +42,7 @@ export function impedimento(c, s) {
   if (c.conserto) return "Na oficina: fica pronta na próxima visita.";
   if (c.anuncio) return "Anunciada online: tire o anúncio em casa para negociar aqui.";
   if (c.visita === s.visitas) return "Comprada hoje: a loja só compra de volta a partir da próxima visita.";
-  if (!c.inspecionado) return "Ainda não avaliada: o Mori-san só compra peça com laudo. Leve ao Tanaka-san, na bancada perto da porta.";
+  if (!c.inspecionado) return "Ainda não avaliada: o Mori-san só compra peça com laudo. Leve ao Tanaka-san, na rua, ao lado da escada.";
   return null;
 }
 export const restam = (s) => Math.max(0, POR_VISITA - (s.negociadas || 0));
@@ -107,7 +107,7 @@ export function desenharBalcao(raiz, s, x) {
   raiz.replaceChildren(el("h2", "Balcão · 買取"));
   const compra = restam(s);
   raiz.append(el("div", `Carteira ${iene(s.dinheiro)} · ${compra ? `a loja ainda compra ${compra} ${compra === 1 ? "peça" : "peças"} nesta visita` : "a loja não compra mais nada nesta visita"}`, "bl-resumo"));
-  raiz.append(el("div", `Peça que funciona sai por ${PAGA.funciona * 100}% do valor; com defeito sério, por ${PAGA.defeito * 100}%. Na troca, a loja paga mais. Avaliação e conserto são com o Tanaka-san, perto da porta.`, "bl-fraco"));
+  raiz.append(el("div", `Peça que funciona sai por ${PAGA.funciona * 100}% do valor; com defeito sério, por ${PAGA.defeito * 100}%. Na troca, a loja paga mais. Avaliação e conserto são com o Tanaka-san, na rua, ao lado da escada.`, "bl-fraco"));
   if (x.sacola.length) {
     const cx = el("div", "", "bl-sacola"), conta = contaTroca([...x.troca], total);
     cx.append(el("b", `Na sacola: ${x.sacola.map(i => i.nome).join(", ")} · ${iene(total)}`));

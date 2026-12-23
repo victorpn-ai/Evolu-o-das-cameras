@@ -67,7 +67,7 @@ export function falasDePechincha(x, volta) {
     const as = argumentos(s, i.est), ja = !!s.pechinchas?.[i.est.n];
     if (!as.length) {
       if (ja) return volta(`Da ${i.nome}, ${i.est.preco} é o meu último preço.`);
-      return volta(temLaudo(s, i.est) ? `O laudo do Tanaka diz que a ${i.nome} está perfeita. Se alguma coisa, eu devia era cobrar mais.` : `Baixar por quê? Me mostre um problema na ${i.nome} e a gente conversa. Faça os testes com ela na mão, ou peça um laudo ao Tanaka, perto da porta.`);
+      return volta(temLaudo(s, i.est) ? `O laudo do Tanaka diz que a ${i.nome} está perfeita. Se alguma coisa, eu devia era cobrar mais.` : `Baixar por quê? Me mostre um problema na ${i.nome} e a gente conversa. Faça os testes com ela na mão, ou peça um laudo ao Tanaka, aqui em cima, na rua.`);
     }
     return { txt: txt || `${i.nome}, ${i.est.preco}. ${i.est.junk ? "É junk, o preço já conta com defeito. Mas diga" : "E por que eu deveria baixar? Diga"}: o que você achou de errado?`, opcoes: [...as.slice(0, 8).map(a => [a.txt, () => usar(i, a)]), sair] };
   }

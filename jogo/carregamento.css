@@ -1,0 +1,20 @@
+/* Tela de carregamento (carregamento.js): tira de filme de 35 mm, 8 furos por quadro. Só transform e opacity se mexem. */
+#carga { pointer-events: none; --quadro: min(56vw, 78vh, 760px); --furo: calc(var(--quadro) / 8);
+  position: fixed; inset: 0; z-index: 8; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 5vh;
+  background: #0b0a09; color: #f3ece0; cursor: default; opacity: 0; visibility: hidden; transition: opacity .26s, visibility 0s .26s; }
+#carga.ver { pointer-events: auto; opacity: 1; visibility: visible; transition: opacity .26s; }
+/* o 4º quadro (o primeiro com foto) começa no meio da tela */
+#carga .cg-tira { display: flex; flex: none; width: max-content; margin-left: calc(50vw - var(--quadro) * 3.5); will-change: transform; background: #2a1d15; }
+#carga .cg-quadro { position: relative; box-sizing: border-box; width: var(--quadro); padding: calc(var(--furo) * .92) calc(var(--furo) * .12); }
+#carga .cg-quadro::before, #carga .cg-quadro::after { content: ""; position: absolute; left: 0; right: 0; height: calc(var(--furo) * .42);
+  background: linear-gradient(90deg, transparent 24%, #0b0a09 24% 76%, transparent 76%) 0 0 / var(--furo) 100%; }
+#carga .cg-quadro::before { top: calc(var(--furo) * .4); }
+#carga .cg-quadro::after { bottom: calc(var(--furo) * .4); }
+#carga .cg-quadro i { display: block; aspect-ratio: 3 / 2; border-radius: 3px; background: #150f0b center / cover; }
+#carga .cg-quadro small { position: absolute; left: calc(var(--furo) * .5); bottom: calc(var(--furo) * .05); font: 700 calc(var(--furo) * .24)/1.2 ui-monospace, Consolas, monospace; letter-spacing: .06em; color: #e9b44c; }
+#carga .cg-texto { flex: none; text-align: center; }
+#carga b { display: block; font-size: clamp(26px, 4.4vh, 42px); line-height: 1.15; letter-spacing: -.01em; }
+#carga span { display: block; min-height: 1.5em; margin-top: 6px; color: #b9ae9d; font-size: 16px; animation: cg-respira 1.5s ease-in-out infinite alternate; }
+#carga.parou span { animation: none; color: #ff9b8a; }
+@keyframes cg-respira { from { opacity: 1; } to { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { #carga span { animation: none; } }

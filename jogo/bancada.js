@@ -60,7 +60,7 @@ export function montarTelaBancada(caixa, s, x) {
       }
       if (!c.inspecionado) {
         const pode = podeTestar(s, c), bs = el("div", "", "bl-botoes");
-        card.append(el("div", pode ? "Ainda não testada em casa." : "Algo ainda parece errado, mas falta ferramenta para descobrir. O Tanaka-san, na loja, avalia por um valor.", "bl-fraco bn-obs"));
+        card.append(el("div", pode ? "Ainda não testada em casa." : "Algo ainda parece errado, mas falta ferramenta para descobrir. O Tanaka-san, na rua da loja, avalia por um valor.", "bl-fraco bn-obs"));
         if (pode) { bs.append(botao("Testar com o que tenho", "testar", { i: i(c) })); card.append(bs); }
       }
       lista.append(card);

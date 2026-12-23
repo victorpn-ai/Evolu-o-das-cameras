@@ -50,7 +50,7 @@ const HISTORIAS = [
   "Minha esposa diz que eu devia arrumar a loja. Arrumei em 2009. Não achei mais nada por um mês.",
   "Eu uso a mesma Mamiya 645 há quarenta anos. Ela pesa cada vez mais, ou sou eu que estou ficando velho.",
   "Os caixotes amarelos eram para ser provisórios. Isso foi em 1981.",
-  "O pessoal da oficina é o seu Tanaka e um rádio que só pega uma estação. Ele conserta quase tudo. Vidro riscado, não.",
+  "O pessoal da oficina aqui de cima é o seu Tanaka e um rádio que só pega uma estação. Ele conserta quase tudo. Vidro riscado, não.",
 ];
 
 // ---------- o que ele diz ----------
@@ -75,7 +75,7 @@ export function criarFalas(x) {
   const volta = (txt) => ({ txt, opcoes: [["Outra coisa…", () => menu("Diga.")], ["Obrigado, até mais", null]] });
 
   const pechincha = falasDePechincha(x, volta);
-  const avaliacao = () => volta(`Eu só vendo. Quem abre e diz a verdade é o Tanaka, na bancada perto da porta. Ponha a peça na sacola e leve até ele, nem precisa pagar antes. Ele cobra ${iene(AVALIACAO.fixo)} mais ${AVALIACAO.parte * 100}% do preço, e conserta também.`);
+  const avaliacao = () => volta(`Eu só vendo. Quem abre e diz a verdade é o Tanaka. A oficina dele é na rua, logo ao lado da nossa escada. Ponha a peça na sacola e leve até lá, nem precisa pagar antes: eu confio em você. Ele cobra ${iene(AVALIACAO.fixo)} mais ${AVALIACAO.parte * 100}% do preço, e conserta também.`);
 
   function comecar() {
     const primeira = !m.vezes++, hoje = m.visita === x.SAVE.visitas; m.visita = x.SAVE.visitas;

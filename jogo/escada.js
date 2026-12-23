@@ -7,6 +7,7 @@
 import * as THREE from "three";
 import { mergeGeometries } from "./vendor/addons/utils/BufferGeometryUtils.js";
 import { gerador } from "./estoque.js";
+import { miniatura } from "./casa.js";
 
 const X0 = -.75, X1 = .9, XPAT = 1.75;             // paredes da escada; o patamar é mais largo à direita
 const ZL = .06, ZE = 1.5;                          // fachada da loja no subsolo; primeiro degrau
@@ -15,6 +16,10 @@ const H = DEGRAUS * ESPELHO, ZT = ZE + (DEGRAUS - 1) * PISO; // altura da rua; �
 const ZF = ZT + .35, VERGA = H + 2.3;              // fachada do prédio na rua; alto da entrada
 const ZMEIO = 7.4, ZLA = 12.6, ZP = 14;            // meio-fio, calçada de lá, prédios de lá
 const RAIO = .2;
+const OF = { x0: -3.9, x1: -1.7, janela: [-3.78, -2.68], porta: [-2.56, -1.8], alto: 2.12 };  // a oficina do Tanaka-san, no térreo
+// na calçada, em frente à porta da oficina
+export const naPortaDaOficina = (p) => p.z > ZF && p.z < ZF + 1.15 && p.x > OF.porta[0] - .35 && p.x < OF.porta[1] + .35;
+export const SAIDA_DA_OFICINA = { x: (OF.porta[0] + OF.porta[1]) / 2, z: ZF + .75 };
 const FONTE = `"Hiragino Sans","Yu Gothic","Noto Sans JP","Segoe UI",sans-serif`;
 const MINCHO = `"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif`;
 
@@ -289,14 +294,14 @@ export function montarEscada({ cena, renderer, pmrem, M, vao }) {
 
   // ---------- entrada na rua ----------
   // fachada do próprio prédio, com a moldura de granito em volta da escada
-  frente(-4.6, X0, H, H + 11, ZF, 1, Q.fachada); frente(X1, 4.6, H, H + 11, ZF, 1, Q.fachada); frente(X0, X1, VERGA, H + 11, ZF, 1, Q.fachada);
+  frente(-4.6, OF.x0, H, H + 11, ZF, 1, Q.fachada); frente(OF.x1, X0, H, H + 11, ZF, 1, Q.fachada); frente(OF.x0, OF.x1, H + 2.5, H + 11, ZF, 1, Q.fachada); frente(X1, 4.6, H, H + 11, ZF, 1, Q.fachada); frente(X0, X1, VERGA, H + 11, ZF, 1, Q.fachada);
   for (const [a, b] of [[X0 - .16, X0], [X1, X1 + .16]]) bloco(a, b, H, VERGA + .16, ZF - .01, ZF + .05, Q.granito);
   bloco(X0 - .16, X1 + .16, VERGA, VERGA + .16, ZF - .01, ZF + .05, Q.granito);
   bloco(X0 - .3, X1 + .3, VERGA + .2, VERGA + .72, ZF, ZF + .2, Q.preto);
   chapa(aceso(letreiro([["カメラ森", 1.3], ["中古カメラ・レンズ 地下1階", .6]], { w: 1024, h: 256, fundo: "#f5d21a", cor: "#15120c" }), 1.2), 2.17, .46, (X0 + X1) / 2, VERGA + .46, ZF + .203);
   // quadro dos inquilinos, na parede da escada perto da rua
   { const z = 4.55, y = chao(z) + 1.62; bloco(X0, X0 + .05, y - .36, y + .36, z - .25, z + .25, Q.preto);
-    chapa(aceso(letreiro([["4F  麻雀 東風"], ["3F  山根税理士事務所"], ["2F  喫茶 ポプラ"], ["1F  森ビル 管理室"], ["B1  カメラ森", 1.15, "#c3261c"]], { w: 512, h: 736, fundo: "#f1ecdc" }), .85), .46, .68, X0 + .053, y, z, Math.PI / 2); }
+    chapa(aceso(letreiro([["4F  麻雀 東風"], ["3F  山根税理士事務所"], ["2F  喫茶 ポプラ"], ["1F  田中カメラ修理"], ["B1  カメラ森", 1.15, "#c3261c"]], { w: 512, h: 736, fundo: "#f1ecdc" }), .85), .46, .68, X0 + .053, y, z, Math.PI / 2); }
   // placa luminosa de pé na calçada
   { const x = -1.35, z = 6.0; bloco(x - .24, x + .24, H + .1, H + 1.35, z - .1, z + .1, Q.preto); for (const s of [-.2, .2]) for (const d of [-.09, .09]) por(new THREE.CylinderGeometry(.035, .035, .03, 14), Q.borracha, matriz(x + s, H + .045, z + d, 0, 0, Math.PI / 2)); bloco(x - .22, x + .22, H + .06, H + .11, z - .16, z + .16, Q.ferro);
     const t = aceso(letreiro([["中古カメラ", .75], ["カメラ森", 1.15, "#c3261c"], ["買取・販売", .6], ["B1F ↓", 1]], { w: 384, h: 1000, fundo: "#fbf6e6" }), 1.15);
@@ -320,8 +325,29 @@ export function montarEscada({ cena, renderer, pmrem, M, vao }) {
   }
   maquina(1.5, 0xd8dde0, "つめた〜い  あったか〜い"); maquina(2.52, 0xa81f1b, "森のお茶  DRINK");
   halo(0xdfeeff, 3.4, 2.6, 2.5, H + 1.3, ZF + .8, .12);
-  bloco(-3.9, -1.7, H + .1, H + 2.5, ZF - .02, ZF + .03, Q.ferro); for (let y = H + .15; y < H + 2.45; y += .075) por(new THREE.CylinderGeometry(.02, .02, 2.16, 8), Q.tubo, matriz(-2.8, y, ZF + .03, 0, 0, Math.PI / 2)); // porta de enrolar
-  chapa(impresso(letreiro([["貸店舗", 1.2], ["森ビル管理", .5]], { w: 400, h: 280, fundo: "#f6f1df", cor: "#b3221a" })), .5, .35, -2.8, H + 1.5, ZF + .055);
+  // a oficina do Tanaka-san: vitrine funda com luz quente, porta de correr de madeira, noren e letreiro
+  { const { x0, x1, janela: [j0, j1], porta: [p0, p1], alto } = OF, z0 = ZF - .55, zv = ZF - .04, mad = liso(0x5b3b24, .55), clara = liso(0x9a6b3f, .5), xp = (p0 + p1) / 2, xj = (j0 + j1) / 2;
+    bloco(x0, x1, H, H + .02, z0, ZF + .1, Q.granito); bloco(x0, x1, H + 2.42, H + 2.5, z0, ZF, mad); bloco(x0, x1, H, H + 2.5, z0 - .03, z0, liso(0xe2c793, .9));   // piso, teto e fundo
+    for (const [a, b] of [[x0, j0], [j1, p0], [p1, x1]]) bloco(a, b, H, H + 2.5, ZF - .1, ZF + .03, mad);                                                          // colunas
+    bloco(x0, x1, H + alto, H + 2.5, ZF - .1, ZF + .03, mad); bloco(j0, j1, H, H + .62, ZF - .1, ZF + .02, Q.fachada2); bloco(j0 - .02, j1 + .02, H + .62, H + .66, z0, ZF + .06, clara); bloco(p0 - .06, p0 - .03, H, H + alto, z0, ZF - .1, mad);
+    bloco(xj - .012, xj + .012, H + .66, H + alto, zv - .015, zv + .015, clara); bloco(j0, j1, H + 1.72, H + 1.745, zv - .015, zv + .015, clara);
+    bloco(j0 + .03, j1 - .03, H + 1.18, H + 1.2, z0, z0 + .22, clara); bloco(j0 + .1, j1 - .1, H + 2.38, H + 2.41, z0 + .2, z0 + .26, Q.luzQuente);
+    // câmeras consertadas, em dois andares
+    [["slr", 1], ["tlr", 1], ["rf", 1], ["medio", 0]].forEach(([f, v], i) => { const m = miniatura(f, !!v); m.position.set(j0 + .16 + i * .26, H + .66, ZF - .24); m.rotation.y = (i - 1.5) * .15; fora.add(m); });
+    [["rf", 1], ["lente", 0], ["compacta", 0], ["slr", 0]].forEach(([f, v], i) => { const m = miniatura(f, !!v); m.position.set(j0 + .16 + i * .26, H + 1.2, z0 + .11); m.rotation.y = (1.5 - i) * .12; fora.add(m); });
+    chapa(liso(0x9fb6c8, .05, .3, { transparent: true, opacity: .14, depthWrite: false }), j1 - j0, alto - .66, xj, H + (alto + .66) / 2, zv);
+    // porta: moldura, ripas e vidro leitoso aceso por dentro
+    for (const x of [p0 + .035, p1 - .035]) bloco(x - .035, x + .035, H + .02, H + alto, zv - .02, zv + .02, clara); for (const [y, h] of [[.02, .42], [1.0, .05], [alto - .08, .08]]) bloco(p0, p1, H + y, H + y + h, zv - .018, zv + .018, clara);
+    for (const x of [xp - .12, xp + .12]) bloco(x - .007, x + .007, H + .44, H + alto - .08, zv - .012, zv + .012, clara);
+    chapa(aceso(textura(tela(128, 256, (g, w, h) => { const d = g.createLinearGradient(0, 0, 0, h); d.addColorStop(0, "#ffe2a6"); d.addColorStop(1, "#c98f4e"); g.fillStyle = d; g.fillRect(0, 0, w, h); })), .95), p1 - p0 - .1, alto - .5, xp, H + .42 + (alto - .5) / 2, zv - .005);
+    bloco(p1 - .06, p1 - .03, H + .95, H + 1.2, zv + .02, zv + .035, Q.preto);
+    cano([p0 - .03, H + 2.06, ZF + .07], [p1 + .03, H + 2.06, ZF + .07], .011, clara, 8);
+    ["修", "理", "屋"].forEach((l, i) => { const w = (p1 - p0) / 3; const n = chapa(impresso(letreiro([[l]], { w: 200, h: 340, fundo: "#27476b", cor: "#f3ead2" })), w - .015, .4, p0 + w * (i + .5), H + 1.85, ZF + .075, 0, .03 * (i - 1)); n.material.side = THREE.DoubleSide; });
+    chapa(impresso(letreiro([["営業中", 1.2], ["ABERTO", .7]], { w: 256, h: 140, fundo: "#f6f1df", cor: "#b3221a", borda: "#b3221a" })), .24, .13, xp, H + 1.3, zv + .021);
+    // letreiro grande, placa saindo da parede e um quadro com os preços
+    bloco(x0, x1, H + 2.54, H + 3.02, ZF, ZF + .16, mad); chapa(aceso(letreiro([["田中カメラ修理", 1.3], ["ASSISTÊNCIA TÉCNICA", .7]], { w: 1024, h: 232, fundo: "#f3ead2", cor: "#1e3c5c" }), 1.1), x1 - x0 - .08, .42, (x0 + x1) / 2, H + 2.78, ZF + .163);
+    { const x = x1 + .16, y = H + 2.7, t = aceso(letreiro("修理", { w: 200, h: 400, emPe: true, fundo: "#27476b", cor: "#fff3cf" }), 1.2); bloco(x - .05, x + .05, y - .02, y + .72, ZF + .1, ZF + .48, Q.preto); cano([x, y + .35, ZF], [x, y + .35, ZF + .1], .02, Q.ferro, 8); chapa(t, .35, .7, x - .052, y + .35, ZF + .29, -Math.PI / 2); chapa(t, .35, .7, x + .052, y + .35, ZF + .29, Math.PI / 2); }
+    halo(0xffd9a0, 3, 2.4, (x0 + x1) / 2, H + 1.5, ZF + .25, .1); }
 
   // ---------- rua ----------
   bloco(X0 - 6, X1 + 6, H - .3, H, ZF, ZMEIO - .15, Q.calcada); bloco(-42, X0 - 6, H - .3, H, ZF, ZMEIO - .15, Q.calcada); bloco(X1 + 6, 42, H - .3, H, ZF, ZMEIO - .15, Q.calcada);
@@ -458,6 +484,7 @@ export function montarEscada({ cena, renderer, pmrem, M, vao }) {
   ponto(0xff8a62, 42, .9, H + 4.2, ZP - 1.4, 0, true);         // letreiros do outro lado: entram pela boca da escada
   ponto(0x7f9dff, 18, -6, H + 6, ZP - 2.5, 26);
   ponto(0xe6f1ff, 4, 2.5, H + 1.4, ZF + 1.2, 5);                // máquinas de bebida
+  ponto(0xffcf8c, 3.2, -3.2, H + 2.2, ZF - .2, 4); ponto(0xffd9a0, 2.4, -2.5, H + 2.3, ZF + .7, 4);      // a oficina do Tanaka-san
   const poste = new THREE.SpotLight(0xffd9a0, 90, 0, 1.1, .6, 2); poste.position.set(-4.1, H + 5.45, zPoste + 1.6); poste.target.position.set(-.6, H, 6.2);
   poste.castShadow = true; poste.shadow.mapSize.set(1024, 1024); poste.shadow.bias = -.001; poste.shadow.camera.near = .3; fora.add(poste, poste.target);
   const daLoja = new THREE.SpotLight(0xf3f7ff, 7, 5, 1.15, .7, 2); daLoja.position.set((vao.x0 + vao.x1) / 2, 1.75, -.7); daLoja.target.position.set(.1, .3, 1.6); // a loja iluminando o patamar

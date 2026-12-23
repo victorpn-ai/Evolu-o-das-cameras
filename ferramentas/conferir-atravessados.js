@@ -32,7 +32,7 @@ function conferir(FOLGA) {
   const glb = new Set(); for (const p of pegaveis) { glb.add(p); const c = p.userData.caixa; if (!c) continue; c.updateWorldMatrix(true, false); const g = c.geometry.parameters; poe("glb " + p.userData.ficha, "g" + lista.length, c.matrixWorld, [g.width / 2, g.height / 2, g.depth / 2]); }
   // peças dos móveis (aço, vidro, madeira) se encaixam de propósito: só contam contra o resto
   const anda = (o) => {
-    if (glb.has(o) || o === loja.camera || o === loja.vendedor?.no || o === loja.tecnico?.no || o.isInstancedMesh) return; // o vendedor se mexe e as partes do corpo dele se encaixam
+    if (glb.has(o) || o === loja.camera || o === loja.vendedor?.no || o.isInstancedMesh) return; // o vendedor se mexe e as partes do corpo dele se encaixam
     if (o.isMesh) {
       o.updateWorldMatrix(true, false); const g = o.geometry; g.computeBoundingBox();
       if (g.index && g.attributes.position.count > 400) return;

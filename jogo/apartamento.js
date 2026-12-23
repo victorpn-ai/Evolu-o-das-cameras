@@ -190,5 +190,8 @@ export function montarApartamento(cena) {
   // o piso desce na entrada e na varanda; a descida é uma rampa curta para a vista não pular
   const rampa = (v, a, b) => Math.max(0, Math.min(1, (v - a) / (b - a)));
   const chao = (x, z) => -DEGRAU * rampa(z, ZG - .1, ZG + .15) - .06 * rampa(-x, -XE, -XE + .2);
-  return { solidos, dentro, chao, porta };
+  // área que a mira pega para dormir (o futon inteiro)
+  const cama = new THREE.Mesh(new THREE.BoxGeometry(FX1 - FX0, .45, ZP - FZ0), new THREE.MeshBasicMaterial({ visible: false }));
+  cama.position.set(XM, .225, (FZ0 + ZP) / 2); cama.userData.abre = "cama"; cena.add(cama);
+  return { solidos, dentro, chao, porta, cama };
 }
