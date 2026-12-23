@@ -4,15 +4,15 @@ import * as THREE from "three";
 import { TEMPO } from "./passeios/base.js";
 import { situacao, CASA, LOJA } from "./passeios/calendario.js";
 
-// hora: "manha" ou "tarde"; de: "casa" ou "loja", para onde se volta
+// hora: "manha", "tarde" ou "noite"; de: "casa" ou "loja", para onde se volta
 export function montarTemplo({ renderer, dia, hora, de }, modulo) {
   const sit = situacao(dia, "templo", hora), cena = new THREE.Scene(), camera = new THREE.PerspectiveCamera(66, innerWidth / innerHeight, .06, 2500), lugar = modulo.montar({ cena, renderer, sit });
   camera.position.set(lugar.inicio.x, 1.6, lugar.inicio.z); camera.rotation.set(0, lugar.inicio.giro, 0, "YXZ");
   let T = 4, quadros = 0; lugar.posicionar(T);
   dispatchEvent(new CustomEvent("som:lugar", { detail: { lugar: "templo", hora, tempo: sit.tempo, evento: null, acontecimento: null, estacao: sit.estacao, camera } }));
-  const naSaida = () => camera.position.z > 15.4, naCaixa = () => lugar.naCaixa(camera.position.x, camera.position.z);
+  const naSaida = () => lugar.naSaida(camera.position.x, camera.position.z), naCaixa = () => lugar.naCaixa(camera.position.x, camera.position.z);
   return {
-    templo: true, rito: "templo", de, cena, camera, lugar, ritmo: 1.6, pronto: lugar.pronto, chao: lugar.chao, livre: (x, z) => lugar.livre(x, z),
+    templo: true, rito: "templo", de, cena, camera, lugar, ritmo: 2.2, pronto: lugar.pronto, chao: lugar.chao, livre: (x, z) => lugar.livre(x, z),
     mirar: () => naCaixa() ? { abre: "rezar" } : naSaida() ? { abre: "saidaDoTemplo" } : null,
     dicas: { rezar: "Clique ou E para rezar", saidaDoTemplo: `Clique ou E para voltar para ${de === "casa" ? CASA.nome.toLowerCase() : `a ${LOJA.nome}`}` },
     andar(dt) { T += dt; TEMPO.value = T; lugar.posicionar(T); },

@@ -95,7 +95,7 @@ def pagina_creditos(P, assets):
 <p><b>{link("https://github.com/mintdotgg/free-3d-models", "Mint")}</b>, licença {link("https://creativecommons.org/publicdomain/zero/1.0/", "CC0 1.0")}. {len(mint)} modelos, gerados por IA segundo o próprio catálogo.</p>
 <details><summary>Ver os {len(mint)} modelos</summary><ul class="ll cod">{nomes(mint, lambda n: link("https://mint.gg/free-3d-models/" + n, n.replace("-", " ")))}</ul></details></section>
 <section><h2>Músicas e sons do jogo</h2><p>As músicas são originais, escritas para o jogo. Os sons que não estão nesta lista também foram criados para ele.</p>{sons}</section>
-<section><h2>Fotos e lugares</h2><p>As fotos do rolo esquecido são do autor do site, tiradas no Japão. Os cenários dos passeios são versões simplificadas de lugares reais; a loja, a oficina e as pessoas são inventadas.</p></section>
+<section><h2>Fotos e lugares</h2><p>As fotos do rolo esquecido são do autor do site, tiradas no Japão. Os cenários dos passeios são versões simplificadas de lugares reais. A planta do Sensō-ji (posição dos prédios e das árvores) vem do {link("https://www.openstreetmap.org/copyright", "OpenStreetMap")}, © colaboradores do OpenStreetMap, licença ODbL, por meio do {link("https://overturemaps.org", "Overture Maps")}. A loja, a oficina e as pessoas são inventadas.</p></section>
 <section><h2>Marcas</h2><p>Os nomes e as marcas das câmeras pertencem aos seus donos. O site e o jogo não têm ligação com os fabricantes nem com as lojas citadas.</p></section>'''
     return "creditos/", P.moldura("creditos/", "Créditos", "Autores e licenças das fotos, modelos 3D, músicas e sons usados no site Minha Câmera e no jogo Kamera Mori.", corpo, assets, ld)
 

@@ -212,7 +212,7 @@ A casa é uma das estações do painel (`CASA` em `passeios/calendario.js`): ent
 A porta de casa abre o mesmo painel, com a loja no lugar da casa. `H` é o atalho, sem passar pelo painel. A sacola precisa estar vazia (pague ou devolva).
 Também dá para ir a pé: na rua, no alto da escada, E leva para casa; na porta de casa, clique ou E leva de volta à rua.
 Os cômodos, os móveis e as paredes que barram ficam em `apartamento.js` (medidas no topo, `solidos` no fim); a cidade vista
-da varanda fica em `vista3d.js`: a casa é em Asakusa, no 6º andar, com uma rua de comércio embaixo, paralela à varanda (`RUA`; as placas das lojas ficam em `RAMOS`). O Senso-ji fica a uns 170 m, atrás dos telhados do bairro: aparecem o pagode (`PAGODE`), a ponta do portão e, à esquerda, o telhado do salão. A Skytree fica ao longe.
+da varanda fica em `vista3d.js`: a casa é em Asakusa, no 6º andar, com uma rua de comércio embaixo, paralela à varanda (`RUA`; as placas das lojas ficam em `RAMOS`). O Sensō-ji fica a uns 165 m, atrás dos telhados do bairro: o pagode, o portão atrás dele e, à esquerda, o salão entre as árvores. É o templo de `passeios/sensoji.js`, o mesmo da visita, girado e posto no lugar por `DO_TEMPLO`; dentro do terreno dele (`PLANTA.terreno`) nada mais é construído. A Skytree fica ao longe.
 
 ## Pôr uma câmera de verdade (GLB do Meshy ou do Sketchfab)
 1. Copie o arquivo para `jogo/modelos/` (nome sem espaço, ex.: `canon-ae1.glb`).
@@ -293,3 +293,6 @@ Na pasta do repositório: `python3 -m http.server`, depois abra http://localhost
 - Regra de respeito, a manter: a moeda é oferta e o valor não muda a ajuda; dá para rezar sem dinheiro; nenhum papel tira nada; nada é garantido; nenhuma divindade aparece ou fala. No templo budista, mãos juntas e sem palmas; no santuário xintoísta, duas reverências, duas palmas, o pedido e uma reverência (`RITOS`).
 - As proporções dos papéis do templo são as do Sensō-ji; as do santuário são inventadas.
 - O templo não é passeio: não gasta o dia e não tem fotos.
+- **Um Sensō-ji só.** Prédios, árvores, cores e a luz da noite ficam em `passeios/sensoji.js` e servem à visita (`passeios/templo.js`) e à vista da varanda (`vista3d.js`). Para mudar o templo, mude ali; nunca faça outra versão em um dos dois. `templo.js` tem só o que se vê de perto: escadaria, frente e interior do salão, balcões, fonte, chão e gente.
+- `PLANTA`, `CASAS` e `ARVORES` seguem a planta de verdade, do OpenStreetMap (© colaboradores do OpenStreetMap, ODbL, via Overture Maps; está em Créditos). Simplificações: cerca viva no limite do pátio, Skytree mais perto e menor na mesma medida, bairro em volta inventado.
+- De casa chega-se à noite, porque da varanda já é noite; da loja, à hora do dia. Dá para trocar no painel da estação (`horaTemplo`, em `passeio.js`). À noite a luz dos refletores vem pintada em cada ponto (`iluminar`), sem lâmpada a mais. O salão de verdade fecha às 17h; no jogo fica aberto para que se possa rezar.

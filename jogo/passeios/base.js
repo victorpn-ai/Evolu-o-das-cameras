@@ -30,24 +30,15 @@ export const mat = (color, roughness = .8, metalness = 0, extra = {}) => new THR
 // Aceso: brilha mais do que a tela mostra (forca > 1), e por isso vira disco de luz quando sai de foco.
 export const aceso = (cor, forca = 1, extra = {}) => { const m = new THREE.MeshBasicMaterial({ color: cor, ...extra }); m.color.multiplyScalar(forca); return m; };
 
-// ---------- lotes: junta tudo que é parado e usa o mesmo material numa malha só ----------
-export function criarLotes(cena) {
-  const lotes = new Map();
-  const cubo = new THREE.BoxGeometry(1, 1, 1);
-  // metros: a textura cobre tantos metros do mundo, sem esticar
-  function por(geo, m, mx = null, { metros = 0, cor = null, sombra = true } = {}) {
-    const g = geo.index ? geo.toNonIndexed() : geo.clone(); if (mx) g.applyMatrix4(mx);
-    if (!g.attributes.normal) g.computeVertexNormals();
-    const p = g.attributes.position, n = g.attributes.normal;
-    if (metros) {
-      const uv = new Float32Array(p.count * 2);
-      for (let i = 0; i < p.count; i++) { const ax = Math.abs(n.getX(i)), ay = Math.abs(n.getY(i)), az = Math.abs(n.getZ(i)); const [u, v] = ay > ax && ay > az ? [p.getX(i), p.getZ(i)] : ax > az ? [p.getZ(i), p.getY(i)] : [p.getX(i), p.getY(i)]; uv[i * 2] = u / metros; uv[i * 2 + 1] = v / metros; }
-      g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
-    } else if (!g.attributes.uv) g.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(p.count * 2), 2));
-    if (m.vertexColors && !g.attributes.color) { const c = new THREE.Color(cor ?? 0xffffff), a = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) a.set([c.r, c.g, c.b], i * 3); g.setAttribute("color", new THREE.BufferAttribute(a, 3)); }
-    for (const k of Object.keys(g.attributes)) if (!["position", "normal", "uv", ...(m.vertexColors ? ["color"] : [])].includes(k)) g.deleteAttribute(k);
-    const chave = m.uuid + sombra; if (!lotes.has(chave)) lotes.set(chave, { m, sombra, l: [] }); lotes.get(chave).l.push(g);
-  }
+// A textura cobre tantos metros do mundo, sem esticar: a projeção sai da normal de cada face.
+export function uvMetros(g, metros) {
+  const p = g.attributes.position, n = g.attributes.normal, uv = new Float32Array(p.count * 2);
+  for (let i = 0; i < p.count; i++) { const ax = Math.abs(n.getX(i)), ay = Math.abs(n.getY(i)), az = Math.abs(n.getZ(i)); const [u, v] = ay > ax && ay > az ? [p.getX(i), p.getZ(i)] : ax > az ? [p.getZ(i), p.getY(i)] : [p.getX(i), p.getY(i)]; uv[i * 2] = u / metros; uv[i * 2 + 1] = v / metros; }
+  g.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+}
+// As formas mais usadas, para qualquer por(geometria, material, matriz, opções).
+const cubo = new THREE.BoxGeometry(1, 1, 1);
+export function formas(por) {
   const bloco = (x, y, z, w, h, d, m, o = {}) => por(cubo, m, matriz(x, y + h / 2, z, o.rx, o.ry, o.rz, w, h, d), o); // apoiado em y
   const cilindro = (x, y, z, r0, r1, h, m, o = {}) => por(new THREE.CylinderGeometry(r0, r1, h, o.lados || 12), m, matriz(x, y + h / 2, z, o.rx, o.ry, o.rz), o); // r0 em cima
   // barra entre dois pontos
@@ -58,8 +49,25 @@ export function criarLotes(cena) {
   }
   // fio com barriga
   function fio(a, b, barriga, m, r = .012) { const p = []; for (let i = 0; i <= 10; i++) { const t = i / 10; p.push(new THREE.Vector3(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - barriga * 4 * t * (1 - t), a[2] + (b[2] - a[2]) * t)); } por(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p), 12, r, 4), m, null, { sombra: false }); }
+  return { bloco, cilindro, barra, fio };
+}
+
+// ---------- lotes: junta tudo que é parado e usa o mesmo material numa malha só ----------
+export function criarLotes(cena) {
+  const lotes = new Map();
+  // metros: a textura cobre tantos metros do mundo, sem esticar
+  function por(geo, m, mx = null, { metros = 0, cor = null, sombra = true } = {}) {
+    const g = geo.index ? geo.toNonIndexed() : geo.clone(); if (mx) g.applyMatrix4(mx);
+    if (!g.attributes.normal) g.computeVertexNormals();
+    const p = g.attributes.position;
+    if (metros) uvMetros(g, metros);
+    else if (!g.attributes.uv) g.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(p.count * 2), 2));
+    if (m.vertexColors && !g.attributes.color) { const c = new THREE.Color(cor ?? 0xffffff), a = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) a.set([c.r, c.g, c.b], i * 3); g.setAttribute("color", new THREE.BufferAttribute(a, 3)); }
+    for (const k of Object.keys(g.attributes)) if (!["position", "normal", "uv", ...(m.vertexColors ? ["color"] : [])].includes(k)) g.deleteAttribute(k);
+    const chave = m.uuid + sombra; if (!lotes.has(chave)) lotes.set(chave, { m, sombra, l: [] }); lotes.get(chave).l.push(g);
+  }
   function fechar() { for (const { m, sombra, l } of lotes.values()) { const o = new THREE.Mesh(mergeGeometries(l), m); o.castShadow = sombra && !m.isMeshBasicMaterial; o.receiveShadow = true; cena.add(o); l.forEach(g => g.dispose()); } lotes.clear(); }
-  return { por, bloco, cilindro, barra, fio, fechar };
+  return { por, ...formas(por), fechar };
 }
 
 // ---------- céu e luz ----------

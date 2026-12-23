@@ -1546,7 +1546,7 @@ const passeios = criarPasseios({ renderer, SAVE, FICHAS, LENTES, avisar, salvar:
     if (passando) return;
     if (aonde.lugar === "casa") { viajarParaCasa(); return; }
     if (aonde.lugar === "loja") { if (!controles.isLocked && !arrasto) travarMouse(); viajarParaLoja(true); return; }
-    if (aonde.lugar === "templo") { viajarParaTemplo(); return; }
+    if (aonde.lugar === "templo") { viajarParaTemplo(aonde.hora); return; }
     const L = LUGARES_PASSEIO[aonde.lugar], trem = import(`./passeios/${aonde.lugar}.js`); trem.catch(() => { });
     if (!controles.isLocked && !arrasto) travarMouse();
     passando = true; for (const k in teclas) teclas[k] = false; await carga.abrir({ de: naFita(casa ? "casa" : "estacao"), para: naFita(aonde.lugar), texto: L.nome, detalhe: `${L.estacao} · ${duracao(L.min)} de trem` });
@@ -1567,14 +1567,14 @@ function voltarDoPasseio() {
   }).then(() => { if (recado) avisar(recado, 9000); });
 }
 // O Sensō-ji (templo3d.js): a pé de casa ou de trem da rua da loja, e se volta para onde se saiu.
-async function viajarParaTemplo() {
+async function viajarParaTemplo(hora = casa ? "noite" : SAVE.minutos ? "tarde" : "manha") {
   if (passando) return; const de = casa ? "casa" : "loja", aPe = de === "casa", modulo = import("./passeios/templo.js"); modulo.catch(() => { });
   if (!controles.isLocked && !arrasto) travarMouse(); if (!aPe) somDoTrem();
   passando = true; for (const k in teclas) teclas[k] = false;
   await carga.abrir({ de: naFita(aPe ? "casa" : "estacao"), para: naFita("templo"), texto: TEMPLO.nome, detalhe: `${TEMPLO.jp} · ${aPe ? `${TEMPLO.aPe} minutos a pé` : `${TEMPLO.min} minutos de trem`}` });
   try {
     const m = await modulo; if (casa) { voltarDaCasa(); entrada.style.display = "none"; } painel.classList.remove("ver"); painelSacola.classList.remove("ver");
-    casa = montarTemplo({ renderer, dia: SAVE.dia, hora: SAVE.minutos ? "tarde" : "manha", de }, m); controles.object = casa.camera; agachado = false; altura = OLHO; alvoCasa = null; dica.classList.remove("ver"); retomarCasa(false);
+    casa = montarTemplo({ renderer, dia: SAVE.dia, hora, de }, m); controles.object = casa.camera; agachado = false; altura = OLHO; alvoCasa = null; dica.classList.remove("ver"); retomarCasa(false);
     await aquecer(); setTimeout(() => { if (casa?.templo && !oracao.aberta()) avisar("A caixa de ofertas fica no alto da escada, dentro do salão.", 5000); }, 900);
   } catch (e) { console.error(e); avisar("O caminho está fechado. Tente de novo.", 4000); if (casa?.templo) { casa.encerrar(); voltarDaCasa(); } }
   finally { await carga.fechar(); passando = false; }
