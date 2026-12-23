@@ -215,6 +215,8 @@ da varanda fica em `vista3d.js`: a casa é em Asakusa, no 6º andar, com uma rua
 
 Quando você mira numa câmera ou lente aparece a dica; clique ou aperte E para pegar. Arrastar o mouse gira, os números testam, a roda aproxima, F abre a câmera no site, clique ou E devolve. Esc com a câmera na mão deixa a ficha aberta para clicar no link. T alterna entre a textura original do Meshy e a simplificada. A ficha vem de `dados/cameras.json` (o mesmo arquivo do site), pelo id em `ficha`.
 
+As câmeras prontas do Sketchfab passam por `ferramentas/cameras-prontas.mjs` (uma linha em `CAMERAS`), que separa a câmera da cena, endireita e grava as quatro versões. Use só modelos CC BY ou CC0 e anote o autor no catálogo.
+
 Veja o [checklist de qualidade](CHECKLIST-MESHY.md) e o [catálogo de modelos](modelos/CATALOGO.md). Os modelos atuais vieram do Meshy (imagem para 3D, ~30 créditos cada) e foram compactados **sem perder geometria** com
 `npx @gltf-transform/cli optimize entrada.glb saida.glb --simplify false --compress meshopt --texture-compress webp --texture-size 4096 --instance false --flatten false`
 (de 50–120 MB para 8–20 MB cada). **Não use `--simplify`**: em 19/12 vimos que reduzir a malha (sobrava 7%)

@@ -73,7 +73,7 @@ const ESTOQUE = CATALOGO.length ? criarEstoque(CATALOGO, SAVE.semente, Object.va
 const COM_MODELO = new Map(MODELOS.filter(m => m.ficha).map(m => [m.ficha, m]));
 // Os destaques do dono (3 prateleiras abaixo da plaquinha vermelha, 12 vagas) mostram câmeras que já têm modelo 3D.
 // Com até 12 modelos, todos aparecem em toda visita; com mais, o sorteio escolhe 12.
-const DESTAQUES = ESTOQUE ? ESTOQUE.embaralha([...COM_MODELO.keys()]).slice(0, 12).map(id => ESTOQUE.reservar(id)).filter(Boolean) : [];
+const DESTAQUES = ESTOQUE ? ESTOQUE.embaralha([...COM_MODELO.keys()].filter(id => (COM_MODELO.get(id).medidas?.[1] ?? 0) < .2)).slice(0, 12).map(id => ESTOQUE.reservar(id)).filter(Boolean) : [];
 { // as da mesma marca ficam lado a lado
   const ordem = [...new Set(DESTAQUES.map(d => marcaDe(d.camera)))]; DESTAQUES.sort((a, b) => ordem.indexOf(marcaDe(a.camera)) - ordem.indexOf(marcaDe(b.camera)));
 }
@@ -595,6 +595,8 @@ function armario(cx, cz, giro, larg, { alt = 1.95, prof = .45, prat = alt > 1.9 
       const est = cameras && (acaso() < cameras || (zona && !ESTOQUE.temLente(zona))) ? (ESTOQUE?.tirar(estoque, zona) || { forma: sorteia(["slr", "slr", "rf", "compacta"]) }) : null;
       const estL = est ? null : ESTOQUE?.tirar("lentes", zona);
       let p = medir(b => est ? camera35(b, est.forma, est.camera ? est : null) : lenteSolta(b, false, estL)), ry = rnd(-.1, .1), cx = girada(p.cx, ry);
+      // câmera com modelo 3D mais alta que o vão (a C330, de capuz aberto) não vai para a prateleira
+      if (p.modelo && p.cx.max.y > passoPrat - .02) { p.tirar(); continue; }
       // lente comprida demais para a prateleira fica em pé
       if (!est && cx.max.z - cx.min.z > frenteMax - zt - .04) { p.tirar(); p = medir(b => lenteSolta(b, true, estL, estL?.tam ?? { r: .035, c: .1 })); cx = girada(p.cx, ry); }
       const l = cx.max.x - cx.min.x;
