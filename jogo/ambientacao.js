@@ -124,7 +124,7 @@ export function sombrear({ LARG, FUNDO, ALT, volumes, chao, forro, paredes }) {
   const sala = [[-X - .3, -X, 0, ALT, -FUNDO, 0], [X, X + .3, 0, ALT, -FUNDO, 0], [-X, X, 0, ALT, -FUNDO - .3, -FUNDO], [-X, X, 0, ALT, 0, .3], [-X, X, -.3, 0, -FUNDO, 0], [-X, X, ALT, ALT + .3, -FUNDO, 0]];
   function mapa(malha, w, h, ponto, n) { // ponto(u, v): do canto de baixo à esquerda da figura
     const nx = Math.round(w / .075), ny = Math.round(h / .075), c = document.createElement("canvas"); c.width = nx; c.height = ny; const g = c.getContext("2d"), im = g.createImageData(nx, ny), cx = [...volumes, ...sala];
-    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const [x, y, z] = ponto((i + .5) / nx, 1 - (j + .5) / ny), k = Math.pow(ceuAberto(cx, x, y, z, ...n, 1.15, RAIOS), 1.35) * 255, q = (j * nx + i) * 4; im.data[q] = im.data[q + 1] = im.data[q + 2] = k; im.data[q + 3] = 255; }
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { /* nunca escurece de todo: a luz rebate nas frestas */ const [x, y, z] = ponto((i + .5) / nx, 1 - (j + .5) / ny), k = Math.pow(ceuAberto(cx, x, y, z, ...n, 1.15, RAIOS), 1.35) * 175 + 80, q = (j * nx + i) * 4; im.data[q] = im.data[q + 1] = im.data[q + 2] = k; im.data[q + 3] = 255; }
     g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); const m = malha.material = malha.material.clone(); m.aoMap = t; m.aoMapIntensity = 1; // usa o mesmo uv da peça, sem a repetição da textura
   }
   mapa(chao, LARG, FUNDO, (u, v) => [-X + u * LARG, .004, -FUNDO + (1 - v) * FUNDO], [0, 1, 0]);

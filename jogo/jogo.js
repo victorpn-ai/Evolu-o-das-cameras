@@ -765,9 +765,10 @@ quadro(placa(["ジャンク", ["現状品 · ¥1,000", .5]], { w: 256, h: 160, f
   }
   for (const [x, z] of [[-.4, -1.0], [1.4, -4.6]]) { const d = new THREE.Mesh(new THREE.CylinderGeometry(.06, .07, .035, 20), M.branco); d.position.set(x, ALT - .018, z); cena.add(d); }
   const pts = [[-.2, -1.2, true], [-1.3, -3.4, true], [.9, -3.6, false], [-.3, -5.8, true], [1.7, -6.0, false]];
+  // A luz de verdade vem dos tubos compridos: a sombra de cada ponto é parcial e de borda macia, senão a parede atrás das pilhas fica preta e serrilhada.
   for (const [x, z, sombra] of pts) {
     const l = new THREE.PointLight(0xf6f7ff, 3.0, 0, 2); l.position.set(x, ALT - .12, z);
-    if (sombra) { l.castShadow = true; l.shadow.mapSize.set(512, 512); l.shadow.bias = -.003; l.shadow.camera.near = .05; l.shadow.camera.far = 7; }
+    if (sombra) { l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.radius = 8; l.shadow.intensity = .5; l.shadow.bias = -.003; l.shadow.camera.near = .05; l.shadow.camera.far = 7; }
     cena.add(l);
   }
   cena.add(new THREE.HemisphereLight(0xf4f7ff, 0x5a564e, 1.05));
