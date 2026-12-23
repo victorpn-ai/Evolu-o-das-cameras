@@ -3,14 +3,16 @@ import { NOTAS, defeitoDe } from "./achados.js";
 import { iene } from "./carteira.js";
 import { semDefeito } from "./balcao.js";
 import {
-  FERRAMENTAS, ESTRAGO, ACERTOS, TETO, TRABALHOS, PRECOS, TAXA, FRETE, tem, comprarFerramenta, conhecidos, pareceValer, podeTestar, testarEmCasa,
-  nivel, material, restamTrabalhos, larguraAlvo, impedeTrabalho, comecarTrabalho, terminarTrabalho,
+  FERRAMENTAS, MARCA, QUEBRA, IMPREVISTOS, TETO, TRABALHOS, PRECOS, TAXA, FRETE, tem, comprarFerramenta, conhecidos, pareceValer, podeTestar, testarEmCasa,
+  nivel, material, restamTrabalhos, dificuldade, riscoDeImprevisto, impedeTrabalho, comecarTrabalho, errarPasso, terminarTrabalho,
   reputacao, vagas, proximaVaga, anunciadas, precoOnline, liquido, chance, anunciar, tirarAnuncio,
 } from "./oficina.js";
-import { situacao, mercado, DIAS_NO_GRAFICO } from "./demanda.js";
+import { situacao, mercado, diaDe, DIAS_NO_GRAFICO } from "./demanda.js";
+import { custoConserto } from "./balcao.js";
+import { jogar } from "./minijogos.js";
+import { ABERTOS, abertos, enviadas, combina, recusa, pagamento, enviar, desistir, textoDo } from "./compradores.js";
 
-const ABAS = [["bancada", "Bancada"], ["ferramentas", "Ferramentas"], ["online", "Vender online"]];
-const IDA_E_VOLTA = [0, 2200, 1900, 1600]; // tempo do ponteiro na barra, em ms, por dificuldade
+const ABAS = [["bancada", "Bancada"], ["ferramentas", "Ferramentas"], ["online", "Vender online"], ["pedidos", "Pedidos"]];
 const pc = (v) => Math.round(v * 100) + "%";
 const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 const nomeDefeito = (id, tipo) => (defeitoDe(tipo, id) || defeitoDe("camera", id) || defeitoDe("lente", id))?.txt || id;
@@ -28,7 +30,7 @@ function linhaDemanda(s, c) {
   return l;
 }
 
-// x: { catalogo(): [{ id, nome }] de tudo o que existe, avisar(txt, ms), aoMudar(): salva e atualiza a carteira, aoComprarFerramenta(): redesenha a mesa 3D, aoFechar(porGesto) }
+// x: { catalogo(): [{ id, nome }] de tudo o que existe, ficha(c): a câmera ou lente do site de uma compra, avisar(txt, ms), aoMudar(): salva e atualiza a carteira, aoComprarFerramenta(): redesenha a mesa 3D, aoFechar(porGesto) }
 export function montarTelaBancada(caixa, s, x) {
   let aba = "bancada", jogo = null;
   caixa.innerHTML = `<button type="button" class="bn-fechar" title="Fechar (B ou Esc)" aria-label="Fechar a bancada">×</button><div class="bn-miolo"></div>`;
@@ -38,12 +40,13 @@ export function montarTelaBancada(caixa, s, x) {
 
   function topo() {
     const abas = el("div", "", "bn-abas");
-    for (const [id, nome] of ABAS) { const b = botao(nome, "aba", { aba: id }, id === aba ? "ativa" : ""); if (id === aba) b.setAttribute("aria-current", "page"); abas.append(b); }
+    for (const [id, nome] of ABAS) { const b = botao(nome + (id === "pedidos" && abertos(s).length ? ` (${abertos(s).length})` : ""), "aba", { aba: id }, id === aba ? "ativa" : ""); if (id === aba) b.setAttribute("aria-current", "page"); abas.append(b); }
     raiz.replaceChildren(el("h2", "Oficina em casa · 作業台"), el("div", `Carteira ${iene(s.dinheiro)}`, "bl-resumo"), abas);
   }
   function cartao(c, info) {
     const card = el("div", "", "bl-card"), nota = NOTAS[c.nota];
     card.append(el("b", c.nome, "bl-nome"), el("div", [nota && `${nota.jp} ${nota.pt}`, `pagou ${iene(c.pago)}` + (c.consertos ? ` + ${iene(c.consertos)} de conserto` : ""), info].filter(Boolean).join(" · "), "bl-fraco"));
+    if (c.marcas) card.append(el("div", `${plural(c.marcas, "marca", "marcas")} de conserto feito em casa.`, "bl-fraco"));
     return card;
   }
   const valor = (c) => c.inspecionado ? `vale ${iene(c.valor)}` : `parece valer ${iene(pareceValer(c))}`;
@@ -51,7 +54,7 @@ export function montarTelaBancada(caixa, s, x) {
   function desenharTrabalhos() {
     const nv = nivel(s), sobra = restamTrabalhos(s);
     raiz.append(el("p", `Nível ${nv.nome}` + (nv.proximo ? ` (${nv.n} de ${nv.proximo[0]} consertos para ${nv.proximo[1]})` : "") + ` · ${sobra ? `dá para fazer mais ${plural(sobra, "conserto", "consertos")} hoje` : "sem mais consertos hoje"}`, "bn-linha"));
-    raiz.append(el("p", `Cada conserto tem 3 passos. Acerte ${ACERTOS} para dar certo. Se errar os 3, a peça perde ${pc(ESTRAGO)} do valor. O material é gasto de qualquer jeito.`, "bl-fraco"));
+    raiz.append(el("p", `Um erro deixa marca, e a peça perde ${pc(MARCA)} do valor. O segundo erro quebra: ela perde de ${pc(QUEBRA[1])} a ${pc(QUEBRA[3])}, e aquele defeito passa a ser só do Tanaka-san, mais caro. O material é gasto de qualquer jeito. O Tanaka-san cobra mais, mas nunca erra.`, "bl-fraco"));
     if (!s.compras.length) { raiz.append(el("p", "A bancada está vazia. Compre alguma coisa na loja: o junk é ótimo para praticar.")); return; }
     const comTrabalho = s.compras.filter(c => !c.anuncio && !c.conserto && (!c.inspecionado || conhecidos(c).length));
     const fora = s.compras.length - comTrabalho.length, lista = el("div", "", "bl-lista");
@@ -65,7 +68,7 @@ export function montarTelaBancada(caixa, s, x) {
           if (imp.ferramenta) l.append(botao("Ver ferramenta", "aba", { aba: "ferramentas" }));
         } else {
           const depois = semDefeito(c, id);
-          if (c.inspecionado) l.append(el("i", `passa a valer ${iene(depois.valor)}`)); else l.append(el("i", ["", "fácil", "médio", "difícil"][TRABALHOS[id].dif]));
+          l.append(el("i", `${["", "fácil", "médio", "difícil"][TRABALHOS[id].dif]}, ${TRABALHOS[id].passos.length} passos` + (c.inspecionado ? `. Passa a valer ${iene(depois.valor)}. Tanaka-san: ${iene(custoConserto(c, id))}` : "")));
           l.append(botao(`Consertar, material ${iene(material(c, id))}`, "consertar", { i: i(c), id }, "bl-forte"));
         }
         card.append(l);
@@ -145,70 +148,97 @@ export function montarTelaBancada(caixa, s, x) {
     raiz.append(lista);
   }
 
-  // ---------- o conserto: parar o ponteiro na área certa, 3 vezes ----------
+  // ---------- pedidos de compradores (compradores.js) ----------
+  function desenharPedidos() {
+    const l = abertos(s), fora = enviadas(s), hoje = diaDe(s);
+    raiz.append(el("p", `${l.length} de ${ABERTOS} pedidos abertos · ${plural(s.compradores?.feitos || 0, "entregue", "entregues")}`, "bn-linha"));
+    raiz.append(el("p", "Gente da internet procurando uma peça. Ache na loja, conserte se precisar e envie: paga acima do valor, sem taxa nem frete, e a resposta chega amanhã. Se o comprador achar um defeito que ele não aceita e você não viu, a peça volta e a sua reputação cai.", "bl-fraco"));
+    if (!l.length && !fora.length) { raiz.append(el("p", "Nenhum pedido hoje. Quase todo dia chega um novo.")); return; }
+    const lista = el("div", "", "bl-lista");
+    for (const c of fora) {
+      const card = cartao(c, valor(c)), bs = el("div", "", "bl-botoes"); card.classList.add("bn-noar");
+      bs.append(el("span", `Enviada para ${c.anuncio.pedido.quem}, por ${iene(c.anuncio.preco)}.`), botao("Desistir do envio", "desistir", { i: i(c) })); card.append(bs); lista.append(card);
+    }
+    for (const p of l) {
+      const card = el("div", "", "bl-card bn-pedido"), resta = p.ate - hoje;
+      card.append(el("b", textoDo(p), "bl-nome"), el("div", `${p.quem}: “${p.motivo}”`, "bl-fraco"), el("div", `Paga ${pc(p.paga)} do valor da peça, até ${iene(p.limite)}. ${resta ? `Prazo: mais ${plural(resta, "dia", "dias")}.` : "Último dia."}`, resta ? "bn-serve" : "bn-serve bl-ruim"));
+      const servem = s.compras.filter(c => !c.anuncio && !c.conserto && combina(p, x.ficha(c)));
+      for (const c of servem) {
+        const linha = el("div", "", "bl-defeito"), nao = recusa(p, c.tipo, conhecidos(c)); linha.append(el("span", `${c.nome}, ${valor(c)}`));
+        if (nao) linha.append(el("i", `Ele não aceita com ${conhecidos(c).map(d => nomeDefeito(d, c.tipo).toLowerCase()).join(", ")}.`));
+        else if (p.estado === "restauro" && !c.inspecionado) linha.append(el("i", "Ele quer a lista completa de defeitos: teste na bancada ou leve ao Tanaka-san."));
+        else {
+          if (!c.inspecionado) linha.append(el("i", "Pode ter defeito escondido.", "bl-ruim"));
+          linha.append(botao(`Enviar por ${iene(pagamento(p, pareceValer(c)))}`, "enviar", { i: i(c), pedido: p.id }, "bl-forte"));
+        }
+        card.append(linha);
+      }
+      if (!servem.length) card.append(el("div", "Você ainda não tem nenhuma peça assim.", "bl-fraco bn-obs"));
+      lista.append(card);
+    }
+    raiz.append(lista);
+  }
+
+  // ---------- o conserto: um minijogo por passo (minijogos.js) ----------
   function abrirJogo(c, id) {
-    const t = TRABALHOS[id];
-    jogo = { c, id, t, passo: 0, acertos: 0, largura: larguraAlvo(s, c, id), parado: true };
-    raiz.replaceChildren(el("h2", nomeDefeito(id, c.tipo)), el("div", c.nome, "bl-resumo"));
-    const passos = el("ol", "", "bn-passos"); for (const p of t.passos) passos.append(el("li", p));
-    const barra = el("div", "", "bn-barra"); barra.append(el("i"), el("b"));
-    const b = el("button", "Agora", "bn-agora"); b.type = "button";
-    b.addEventListener("pointerdown", e => { e.preventDefault(); apertar(); });
-    const txt = el("p", "", "bn-dica"); txt.setAttribute("aria-live", "polite");
-    raiz.append(passos, barra, b, txt);
-    Object.assign(jogo, { passos, alvo: barra.children[0], ponteiro: barra.children[1], botao: b, txt });
+    const t = TRABALHOS[id], passos = t.passos.slice(), risco = riscoDeImprevisto(s, id);
+    // o imprevisto, se vier, entra depois de um passo sorteado
+    const quando = Math.random() < risco ? 1 + Math.floor(Math.random() * (passos.length - 1)) : -1;
+    jogo = { c, id, passos, quando, passo: 0, erros: 0, otimos: 0, feitos: [], fase: "passo" };
+    raiz.replaceChildren(el("h2", nomeDefeito(id, c.tipo)), el("div", `${c.nome} · ${["", "fácil", "médio", "difícil"][t.dif]} · ${pc(risco)} de chance de imprevisto`, "bl-resumo"));
+    const lista = el("ol", "", "bn-passos"), area = el("div", "", "bn-area"), txt = el("p", "", "bn-dica"), bs = el("div", "", "bl-botoes bn-escolha"); txt.setAttribute("aria-live", "polite");
+    raiz.append(lista, area, txt, bs); Object.assign(jogo, { lista, area, txt, bs });
     caixa.scrollTop = 0; novoPasso();
   }
-  function novoPasso() {
-    const j = jogo;
-    j.inicio = Math.random() * (1 - j.largura - .1) + .05;
-    j.alvo.style.left = j.inicio * 100 + "%"; j.alvo.style.width = j.largura * 100 + "%";
-    j.passos.children[j.passo].className = "agora";
-    j.txt.textContent = "Aperte espaço (ou clique em Agora) quando o ponteiro estiver na faixa verde.";
-    j.t0 = performance.now(); j.parado = false;
-    const andar = () => { if (jogo !== j || j.parado) return; j.ponteiro.style.left = onde(j) * 100 + "%"; requestAnimationFrame(andar); };
-    andar();
+  function listar(j) {
+    j.lista.replaceChildren(...j.passos.map((p, n) => { const li = el("li", p.txt, n < j.feitos.length ? { otimo: "certo capricho", bom: "certo", erro: "errado" }[j.feitos[n]] : n === j.passo && !j.fim ? "agora" : ""); if (p.imprevisto) li.classList.add("imprevisto"); return li; }));
   }
-  const onde = (j) => { const f = (performance.now() - j.t0) / IDA_E_VOLTA[j.t.dif] % 1; return f < .5 ? f * 2 : 2 - f * 2; };
-  function apertar() {
-    const j = jogo; if (!j) return;
-    if (j.fim) { sairDoJogo(); return; }
-    if (j.parado) return;
-    j.parado = true;
-    const p = onde(j), ok = p >= j.inicio && p <= j.inicio + j.largura;
-    j.ponteiro.style.left = p * 100 + "%";
-    j.passos.children[j.passo].className = ok ? "certo" : "errado";
-    if (ok) j.acertos++;
-    j.txt.textContent = ok ? "Certo." : p < j.inicio === (performance.now() - j.t0) / IDA_E_VOLTA[j.t.dif] % 1 < .5 ? "Cedo demais." : "Tarde demais.";
-    j.passo++;
-    setTimeout(() => { if (jogo === j) j.passo < 3 ? novoPasso() : terminar(j); }, 700);
+  function novoPasso() {
+    const j = jogo, p = j.passos[j.passo]; j.fase = "passo"; j.bs.replaceChildren(); j.txt.className = "bn-dica"; listar(j);
+    j.txt.textContent = p.imprevisto ? "Imprevisto! Um passo a mais, difícil." : j.erros ? "Outro erro quebra a peça." : "";
+    j.mini = jogar(j.area, { tipo: p.tipo, dif: p.imprevisto ? 3 : dificuldade(s, j.c, j.id), nivel: nivel(s).i });
+    j.mini.fim.then(({ r, porque }) => { if (jogo === j) resolver(j, r, porque); });
+  }
+  function resolver(j, r, porque) {
+    j.feitos.push(r); j.passo++; if (r === "otimo") j.otimos++;
+    const seguir = () => {
+      if (j.passo === j.quando) { j.quando = -1; j.passos.splice(j.passo, 0, { ...IMPREVISTOS[Math.random() * IMPREVISTOS.length | 0], imprevisto: true }); }
+      j.passo < j.passos.length ? novoPasso() : terminar(j);
+    };
+    if (r !== "erro") { listar(j); j.txt.textContent = r === "otimo" ? "Na mosca." : "Certo."; j.fase = "espera"; setTimeout(() => { if (jogo === j) seguir(); }, 750); return; }
+    const como = errarPasso(j.c, j.id, ++j.erros); x.aoMudar(); // o estrago fica salvo na hora
+    if (como === "quebrou") { acabar(j, "bl-ruim", `${porque} Quebrou. A peça perdeu ${pc(QUEBRA[TRABALHOS[j.id].dif])} do valor, e agora só o Tanaka-san conserta este defeito, por ${iene(custoConserto(j.c, j.id))}.`); return; }
+    listar(j); j.fase = "escolha"; j.seguir = seguir; j.txt.className = "bn-dica bl-ruim";
+    const falta = j.passos.length - j.passo;
+    j.txt.textContent = `${porque || "Errou."} Ficou uma marca: a peça perdeu ${pc(MARCA)} do valor. ` + (falta ? `${falta === 1 ? "Falta 1 passo" : `Faltam ${falta} passos`}, e outro erro quebra de vez.` : "");
+    if (!falta) { j.bs.replaceChildren(); setTimeout(() => { if (jogo === j) seguir(); }, 1600); j.fase = "espera"; return; }
+    j.bs.replaceChildren(botao("Continuar", "seguir", {}, "bl-forte"), botao("Parar aqui", "parar"));
   }
   function terminar(j) {
-    const antes = nivel(s).i, r = terminarTrabalho(s, j.c, j.id, j.acertos);
-    j.fim = true; x.aoMudar();
-    j.txt.className = "bn-dica " + (r === "ok" ? "bn-bom" : r === "estrago" ? "bl-ruim" : "");
-    j.txt.textContent = r === "ok" ? `Consertada! ${j.c.inspecionado ? `Agora vale ${iene(j.c.valor)}.` : ""}` + (nivel(s).i > antes ? ` Você subiu para ${nivel(s).nome}: a faixa verde ficou maior.` : "")
-      : r === "nada" ? "Não ficou bom, mas a peça está como antes. Dá para tentar de novo com material novo."
-      : `A chave escapou e deixou marcas. A peça perdeu ${pc(ESTRAGO)} do valor.`;
-    j.botao.textContent = "Voltar à bancada";
+    const antes = nivel(s).i, impecavel = !j.erros && j.otimos * 2 >= j.passos.length;
+    terminarTrabalho(s, j.c, j.id, impecavel); x.aoMudar();
+    acabar(j, "bn-bom", `${impecavel ? "Serviço impecável, melhor que o de fábrica!" : j.erros ? "Consertada, com uma marca de ferramenta." : "Consertada!"}${j.c.inspecionado ? ` Agora vale ${iene(j.c.valor)}.` : ""}` + (nivel(s).i > antes ? ` Você subiu para ${nivel(s).nome}: os passos ficaram mais fáceis.` : ""));
   }
-  // sair no meio conta os passos que faltavam como errados: o material já foi gasto
-  function sairDoJogo() { const j = jogo; if (j && !j.fim) terminar(j); jogo = null; desenhar(); }
+  function acabar(j, classe, txt) { j.fim = true; j.fase = "fim"; listar(j); j.txt.className = "bn-dica " + classe; j.txt.textContent = txt; j.bs.replaceChildren(botao("Voltar à bancada", "parar", {}, "bl-forte")); }
+  // parar no meio: a peça fica como está (com a marca, se houve erro), e o material já foi gasto
+  function sairDoJogo() { jogo?.mini?.cancelar(); jogo = null; desenhar(); }
 
-  function desenhar() { topo(); ({ bancada: desenharTrabalhos, ferramentas: desenharFerramentas, online: desenharOnline })[aba](); }
+  function desenhar() { topo(); ({ bancada: desenharTrabalhos, ferramentas: desenharFerramentas, online: desenharOnline, pedidos: desenharPedidos })[aba](); }
   function abrir(qual = aba) { aba = qual; jogo = null; desenhar(); caixa.classList.add("ver"); caixa.scrollTop = 0; }
   // porGesto: o navegador deixa travar o mouse de novo depois de um clique ou tecla, menos o Esc
   function fechar(porGesto = true) { if (jogo) { sairDoJogo(); return; } caixa.classList.remove("ver"); x.aoFechar?.(porGesto); }
   function tecla(e) {
     if (e.code === "Escape") { if (!e.repeat) fechar(false); }
     else if (e.code === "KeyB" && !jogo) { if (!e.repeat) fechar(); }
-    else if (jogo && (e.code === "Space" || e.code === "Enter")) { e.preventDefault(); if (!e.repeat) apertar(); }
+    else if (jogo && (e.code === "Space" || e.code === "Enter")) { e.preventDefault(); if (e.repeat) return; if (jogo.fase === "escolha") jogo.seguir(); else if (jogo.fase === "fim") sairDoJogo(); }
   }
   caixa.addEventListener("click", e => {
     if (e.target.closest(".bn-fechar")) { fechar(); return; }
     const b = e.target.closest("button[data-acao]"); if (!b) return;
     const c = s.compras[+b.dataset.i], { acao, id } = b.dataset;
     if (acao === "aba") { aba = b.dataset.aba; desenhar(); caixa.scrollTop = 0; return; }
+    if (acao === "parar") { sairDoJogo(); return; }
+    if (acao === "seguir") { if (jogo?.fase === "escolha") jogo.seguir(); return; }
     if (acao === "consertar") { if (comecarTrabalho(s, c, id)) { x.aoMudar(); abrirJogo(c, id); } return; }
     if (acao === "testar") {
       const r = testarEmCasa(s, c);
@@ -217,6 +247,8 @@ export function montarTelaBancada(caixa, s, x) {
       if (comprarFerramenta(s, id)) { x.avisar(`${FERRAMENTAS.find(f => f.id === id).nome} na sua bancada.`); x.aoComprarFerramenta?.(); }
     } else if (acao === "anunciar") { if (anunciar(s, c, b.dataset.faixa)) x.avisar(`${c.nome} está no ar por ${iene(c.anuncio.preco)}.`); }
     else if (acao === "tirar") tirarAnuncio(c);
+    else if (acao === "desistir") desistir(s, c);
+    else if (acao === "enviar") { const p = abertos(s).find(p => p.id === +b.dataset.pedido); if (p && enviar(s, c, p, pareceValer(c))) x.avisar(`${c.nome} foi para ${p.quem}. A resposta chega amanhã, depois de dormir.`, 4500); }
     x.aoMudar(); desenhar();
   });
   return { abrir, fechar, aberta, tecla, trabalhando: () => jogo };
@@ -224,6 +256,9 @@ export function montarTelaBancada(caixa, s, x) {
 
 // Frase para o começo da visita, com o que aconteceu nos anúncios. r: o que receberOnline (oficina.js) devolveu.
 export const noticiasOnline = (r) => [
-  r.vendidas.length && `Vendeu online: ${r.vendidas.map(c => c.nome).join(", ")} (${iene(r.recebido)}).`,
+  r.vendidas.length && `Vendeu online: ${r.vendidas.map(c => c.nome).join(", ")}.`,
+  r.entregues.length && `Pedido entregue: ${r.entregues.map(c => c.nome).join(", ")}. O comprador pagou e gostou.`,
+  r.recusadas.length && `O comprador recusou e devolveu, com defeito que você não viu: ${r.recusadas.map(c => c.nome).join(", ")}.`,
   r.devolvidas.length && `Devolvida pelo comprador, com defeito que não estava no anúncio: ${r.devolvidas.map(c => c.nome).join(", ")}.`,
+  r.recebido && `Você recebeu ${iene(r.recebido)} pela internet.`,
 ].filter(Boolean).join(" ");

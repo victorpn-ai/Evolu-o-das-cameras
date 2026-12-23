@@ -48,6 +48,7 @@ export const CONQUISTAS = [
   { id: "bancada", nome: "Mãos na massa", txt: "Consertar 5 peças na sua bancada.", ok: (s) => (s.consertosCasa || 0) >= 5 },
   { id: "oficina", nome: "Oficina completa", txt: "Ter todas as ferramentas da bancada.", ok: (s) => (s.ferramentas || []).length >= FERRAMENTAS.length - 1 },
   { id: "online", nome: "Vendedor de confiança", txt: "Vender 10 peças online.", ok: (s) => (s.online?.vendas || 0) >= 10 },
+  { id: "pedidos", nome: "Caçador de encomenda", txt: "Entregar 5 pedidos de compradores da internet.", ok: (s) => (s.compradores?.feitos || 0) >= 5 },
   { id: "achadofilme", nome: "Cápsula do tempo", txt: "Revelar um filme esquecido dentro de uma câmera.", ok: (s) => (s.rolos || []).some(r => r.achado && r.estado === "revelado") },
   { id: "quartoescuro", nome: "Quarto escuro", txt: "Revelar 5 filmes.", ok: (s) => (s.rolos || []).filter(r => r.estado === "revelado").length >= 5 },
   { id: "mural", nome: "Parede cheia", txt: "Ter 15 fotos no mural de casa.", ok: (s) => (s.fotos || []).filter(f => Number.isInteger(f.mural)).length >= 15 },

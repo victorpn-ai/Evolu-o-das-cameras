@@ -4,6 +4,7 @@ import { gerador } from "./estoque.js";
 import { LUGARES, HORAS, eventosDe } from "./passeios/calendario.js";
 
 const PRAZO = 5, ABERTOS = 3;
+const CAPRICHO = .3; // a mais por foto de filme revelada em casa sem nenhum erro (revelacao.js)
 const CLIENTES = ["Revista Tabi", "Café Komorebi", "Sra. Ishikawa", "Editora Kaze", "Pousada Umi", "Sr. Nakamura", "Jornal do Bairro", "Galeria Hikari", "Tanaka-san"];
 const SEMPRE = {
   parque: ["Ponte vermelha", "Castelo de Hirosaki", "Pavilhão", "Pessoa à beira do lago"], santuario: ["Portões vermelhos", "Pagode", "Cão-leão de pedra", "Salão do santuário"], shibuya: ["Cruzamento de Shibuya", "Pessoa na esquina", "Estátua do Hachikō", "Rua dos letreiros"],
@@ -32,7 +33,7 @@ const serve = (f, p) => f.revelada && !f.pedido && f.dia >= p.dia && f.lugar ===
 // Entrega as fotos que servem e paga. Pode ser chamada quantas vezes quiser; quem chama salva o save.
 export function entregarPedidos(s) {
   if (!s.pedidos) return []; const feitos = [];
-  for (const p of [...s.pedidos.lista]) { const f = (s.fotos || []).filter(f => serve(f, p)).sort((a, b) => b.nota - a.nota)[0]; if (!f) continue; f.pedido = p.id; s.dinheiro += p.paga; s.pedidos.entregues = (s.pedidos.entregues || 0) + 1; s.pedidos.lista = s.pedidos.lista.filter(x => x !== p); feitos.push({ pedido: p, foto: f }); }
+  for (const p of [...s.pedidos.lista]) { const f = (s.fotos || []).filter(f => serve(f, p)).sort((a, b) => b.nota - a.nota)[0]; if (!f) continue; f.pedido = p.id; if (f.mestre) p.paga = Math.round(p.paga * (1 + CAPRICHO) / 100) * 100; s.dinheiro += p.paga; s.pedidos.entregues = (s.pedidos.entregues || 0) + 1; s.pedidos.lista = s.pedidos.lista.filter(x => x !== p); feitos.push({ pedido: p, foto: f }); }
   if (feitos.length) globalThis.dispatchEvent?.(new CustomEvent("pedidos:pagos", { detail: { feitos } })); // o jogo avisa na tela
   return feitos;
 }

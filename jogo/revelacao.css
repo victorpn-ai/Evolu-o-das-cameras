@@ -47,3 +47,6 @@
 .rv-vaga img { max-width: 100%; max-height: 100%; min-height: 0; width: auto; height: auto; box-sizing: border-box; padding: 5px; background: #f6f2e8; box-shadow: 0 3px 7px rgba(40,20,5,.5); transform: rotate(var(--giro)); }
 .rv-vaga.vazia { border: 2px dashed rgba(80,45,15,.45); border-radius: 3px; color: #6b4020; font-size: 22px; } .rv-vaga:hover { filter: brightness(1.08); } .rv-vaga.escolhida { outline: 3px solid #f5d21a; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .rv-tanque.mexe, .rv-tanque.lava { animation: none; } .rv-quadro img, .rv-quadro span { transition: none; } }
+/* as etapas antes do relógio */
+.rv-etapas { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px; margin: 12px 0 4px; padding: 0 0 0 18px; color: #a8483a; font-size: 14px; } .rv-etapas .agora { color: #ffe0d6; font-weight: 600; } .rv-etapas .feita { color: #ff9a86; }
+#revelacao.rv-escuro .mj-como { color: #ffb3a2; } .rv-escuro .bn-dica.rv-ruim { color: #ffd76a; } .rv-escuro .mj-barra { background-color: #2a0a06; } .rv-escuro .mj-feito i { background: #ffb3a2; } .rv-escuro .mj-feito .ruim { background: #ffd76a; }

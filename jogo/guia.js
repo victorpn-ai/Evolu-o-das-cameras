@@ -10,7 +10,7 @@ import { AVALIACAO } from "./assistencia.js";
 import { PACIENCIA } from "./pechincha.js";
 import { CABEM } from "./casa.js";
 import { QUIMICA, LABORATORIO, VAGAS } from "./revelacao.js";
-import { POR_NOITE, ACERTOS, ESTRAGO, TAXA, FRETE, TETO } from "./oficina.js";
+import { POR_NOITE, MARCA, QUEBRA, TAXA, FRETE, TETO } from "./oficina.js";
 
 // avaliar e consertar na foto da assistência; vender na foto do balcão
 const MARCAS_AVALIAR = [[34, 49], [96, 72]], MARCAS_NEGOCIO = [[31, 80]];
@@ -119,7 +119,7 @@ export const PAGINAS = [
     <p class="gu-intro">Em casa, aperte ${k("B")} ou clique na mesa de trabalho. Sai mais barato que a oficina da loja, mas pode dar errado.</p>
     <div class="gu-duas">${foto("bancada", "Um conserto em andamento: os três passos e a barra com a faixa verde.", MARCAS_BANCADA)}
     <div>${legenda([
-      ["Três passos", `Acerte ${ACERTOS} e a peça fica consertada. Se errar os 3, ela perde ${pc(ESTRAGO)} do valor.`],
+      ["De 3 a 5 passos", `Um erro deixa marca, e a peça perde ${pc(MARCA)} do valor. O segundo quebra: ela perde até ${pc(QUEBRA[3])}, e só o Tanaka-san resolve.`],
       ["Faixa verde", "Aperte espaço quando o ponteiro passar por ela. Defeito difícil e peça cara encolhem a faixa. Experiência alarga."],
     ])}
     <p class="gu-solto"><b>Ferramentas.</b> O kit básico resolve o simples. Compre as outras para consertar mais defeitos e para mexer em peças acima de ${iene(TETO)}.</p>

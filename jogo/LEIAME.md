@@ -20,9 +20,11 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 - `shibuya.js`: o resto da rua: cruzamento com telões, torre redonda, viaduto e trem, gente, carros, árvores com luzinhas e o reflexo no asfalto. Bicicletas, moto, cones e armário elétrico são modelos prontos em `modelos/rua/` (origem em `CREDITOS.md`, preparo em `ferramentas/objetos-da-rua.mjs`, posições em `PRONTOS`). Os carros seguem `CAMINHOS` (viram nas duas pontas e somem atrás dos prédios) e obedecem ao sinal do cruzamento, que alterna com a gente a pé (`CICLO`).
 - `carros3d.js`: os carros da rua (modelos de `modelos/rua/`) e o sorteio a cada volta; esportivo japonês aparece em uma de cada sete (`CHANCE_JDM`). Carro novo: uma linha em `ferramentas/objetos-da-rua.mjs`, uma em `CREDITOS.md` e uma em `COMUNS` ou `JDM`. O trajeto fica em `shibuya.js`.
 - `vending3d.js`: as máquinas de bebida da calçada, feitas em código. Marca, cor e arte de cada uma em `MAQUINAS`.
+- `minijogos.js`: os minijogos de mão da bancada e do laboratório. A regra (`REGRAS`) roda sem tela, para medir a dificuldade.
+- `compradores.js`: os pedidos de compradores da internet.
 - `fotos.js`: formato das fotos e dos rolos no save, e as imagens (IndexedDB).
 - `rolo-achado.js`: o rolo esquecido nas câmeras de filme do junk (30% de chance, mais 15 pontos a cada compra sem rolo). Cinco histórias de seis fotos, desenhadas em código na revelação. História nova: uma entrada em `HISTORIAS`. O rolo do Japão (`rolos/japao.js`) usa fotos de verdade e é o primeiro que o jogador acha; para pôr fotos, `ferramentas/fotos-do-rolo.py` tira os metadados e acerta o tamanho.
-- `revelacao.js` e `revelacao.css`: revelar em casa (o relógio do tanque) ou no laboratório do bairro, a caixa de fotos e a tela do mural. Preços e tempos no topo.
+- `revelacao.js` e `revelacao.css`: revelar em casa (enrolar, temperatura, frascos e o relógio do tanque; erro pode perder fotos, `PERDE`) ou no laboratório do bairro, a caixa de fotos e a tela do mural. Preços e tempos no topo.
 - `laboratorio3d.js`: o mural da sala e o laboratório sobre a banheira. Se os móveis mudarem, ajuste `MURAL` e `BANHEIRA`.
 - `passeio.js` e `passeio.css`: os passeios para fotografar (painel da estação, câmera na mão, visor e ajustes). `estacao3d.js`: a entrada da estação na rua. Veja "Passeios para fotografar".
 - `camera-foto.js`: o que cada câmera do site sabe fazer (visor, lente, fotômetro, tempos, flash). `disparo.js`: a foto em si, com foco, tremor, grão e defeitos, e a nota. `pedidos.js`: as encomendas.
@@ -56,7 +58,7 @@ A cada visita a loja sorteia, entre as câmeras do site, o que vai em cada lugar
 | Parede direita (コンパクト COMPACT) | compactas de filme, digitais e instantâneas |
 | Ilha, lado esquerdo (一眼レフ SLR) | SLRs de filme 35 mm |
 | Ilha, lado direito (動作確認済 TESTED OK) | de tudo; a prateleira com plaquinha vermelha mostra as câmeras com modelo 3D |
-| Caixotes de junk | câmeras e lentes baratas (até US$ 150), por 20% a 50% do valor de mercado, no estado (`PRECO_JUNK`). 5% de chance de cair uma raridade por ¥500 a ¥3,000 |
+| Caixotes de junk | câmeras e lentes baratas (até US$ 150), por 20% a 50% do valor de mercado, no estado (`PRECO_JUNK`). Em cerca de metade dos dias cai uma rara, por 15% a 35% do valor, ou quase de graça (`RARA_NO_JUNK`) |
 | Vitrine do balcão | as raridades (a partir de US$ 800) e, na prateleira de cima, lentes caras (a partir de US$ 600) |
 
 ### Áreas de cada marca
@@ -179,8 +181,8 @@ Ele não conta defeito nem diz se o preço é bom antes da compra: isso é o jog
 Em casa, **B** (ou clique na mesa) abre a bancada e **V** (ou clique no notebook) abre a venda online. As regras ficam em `oficina.js`,
 a tela em `bancada.js` e a mesa 3D em `bancada3d.js`.
 - **Testar em casa:** mostra os defeitos que as suas ferramentas alcançam. Se não sobrar nada escondido, vale como a avaliação do técnico.
-- **Consertar:** 3 passos de mira. Com 2 acertos a peça fica pronta na hora; com nenhum, perde 10% do valor (`ESTRAGO`). O material custa 35% do preço
-  da oficina da loja (`MATERIAL`). Cabem 3 consertos por visita (`POR_NOITE`). A experiência alarga a faixa certa.
+- **Consertar:** de 3 a 5 passos por defeito (`TRABALHOS`), cada um um minijogo de `minijogos.js`: mira, firmeza, ordem ou sintonia. O 1º erro tira 8% do valor (`MARCA`) e dá para parar; o 2º quebra a peça (10% a 30%, `QUEBRA`), e aquele defeito passa a ser só do Tanaka-san, 50% mais caro (`QUEBRADA`, em `balcao.js`). Pode surgir um imprevisto (`IMPREVISTO`), que é um passo a mais. Sem erro e com capricho, a peça ganha 5%. O material custa 30% do preço do Tanaka-san. O estrago é salvo na hora: recarregar não desfaz.
+- **Pedidos da internet** (`compradores.js`): compradores procuram uma peça (um modelo, uma marca, uma década, um encaixe de lente) com prazo de 3 a 5 dias. Lista no notebook (aba Pedidos, ou **O** em casa) e no celular, na loja (**O**). A resposta vem no dia seguinte; defeito que o comprador não aceita faz a peça voltar.
 - **Ferramentas** (`FERRAMENTAS`): o kit básico vem de graça. As outras vão de ¥5,000 a ¥120,000; o microscópio e a bancada de mestre
   liberam as peças acima de ¥50,000 e de ¥200,000. Cada compra aparece na mesa.
 - **Vender online:** três preços, cada um com a sua chance por visita (`PRECOS`). O site fica com 10% e o envio custa ¥800. Defeito sério que você
