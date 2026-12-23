@@ -856,14 +856,14 @@ function trocarTexturas() {
 }
 // Ajusta o modelo para o tamanho pedido, apoia no chão da vaga e coloca na cena.
 // Estrutura: pivo (fica na vaga, origem embaixo) > miolo (centro do modelo, é o que gira na mão) > obj.
-function colocarModelo(obj, { lugar = "balcao", vaga: vagaDada = null, tamanho = .14, giro = 0, nome, preco, ficha, junk = false, est = null, perto = null, completo = null, semEtiqueta = false } = {}) {
+function colocarModelo(obj, { lugar = "balcao", vaga: vagaDada = null, tamanho = .14, giro = 0, nome, preco, ficha, junk = false, est = null, distante = null, perto = null, completo = null, semEtiqueta = false } = {}) {
   const lista = VAGAS[lugar] || VAGAS.balcao;
   const v = vagaDada || lista.find(v => v.livre) || lista[0];
   if (!v) return;
   v.livre = false;
   if (v.ids.length) { esconderItens(v.ids); for (const id of v.ids) delete ITENS[id]; }
   const alt = normalizar(obj, tamanho);
-  // LOD: de longe aparece a versão mínima; chegando perto, a comprimida (veja trazerPerto).
+  // LOD: a mais de 2,2 m, a distante; mais perto, a mínima; chegando perto, a comprimida (veja trazerPerto).
   // A completa (milhões de triângulos) só entra quando a câmera está na sua mão (veja pegar).
   const lod = new THREE.LOD(); lod.addLevel(obj, 0);
   const miolo = new THREE.Group(); miolo.position.y = alt / 2; miolo.add(lod);
@@ -878,6 +878,7 @@ function colocarModelo(obj, { lugar = "balcao", vaga: vagaDada = null, tamanho =
   if (!semEtiqueta && (nome || preco)) { const e = etiqueta(nome, preco, est); e.position.set(0, .001, tamanho * .55).applyEuler(pivo.rotation).add(pivo.position); e.rotation.y = pivo.rotation.y; e.rotation.order = "YXZ"; cena.add(e); }
   pivo.userData = { nome, preco, ficha, junk, est, tamanho, alt, miolo, lod, caixa: caixaMira, perto: perto || null, completo: completo || null, giroBase: miolo.quaternion.clone() };
   cena.add(pivo); pegaveis.push(pivo);
+  if (distante) abrirGlb({ arquivo: distante }).then(leve => { if (!leve) return; normalizar(leve, tamanho); acabamento(leve, est); lod.addLevel(leve, 2.2); });
   atualizarSombras();
   return pivo;
 }
@@ -940,7 +941,7 @@ function abrirGlb(item) {
 // e a completa (item.arquivo) só na mão.
 function porModelo(est, item, vaga) {
   const leve = item.longe ? { arquivo: item.longe } : item;
-  abrirGlb(leve).then(obj => obj && colocarModelo(obj, { ...item, vaga, nome: nomeCamera(est.camera), preco: est.preco, ficha: est.camera.id, junk: est.junk, est, semEtiqueta: true, perto: item.longe ? item.perto : null, completo: item.longe ? item.arquivo : null }));
+  abrirGlb(leve).then(obj => obj && colocarModelo(obj, { ...item, vaga, nome: nomeCamera(est.camera), preco: est.preco, ficha: est.camera.id, junk: est.junk, est, semEtiqueta: true, distante: item.distante, perto: item.longe ? item.perto : null, completo: item.longe ? item.arquivo : null }));
 }
 // destaques do dono: as câmeras com modelo 3D, nas vagas da prateleira com a plaquinha
 DESTAQUES.forEach((est, i) => {
@@ -1788,7 +1789,7 @@ function frame() {
   andarVendedor(dt);
   if ((controles.isLocked || arrasto) && !conversa.aberta()) atualizarMira();
   tutorial.andar(camera);
-  lotes.atualizar(camera, renderer.shadowMap.needsUpdate);
+  lotes.atualizar(camera, renderer.shadowMap.needsUpdate, escada.vao);
   escada.desenhar(camera);
   ajustarResolucao(agora);
 }
