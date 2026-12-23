@@ -44,7 +44,7 @@ export const PAGINAS = [
       <li><b>Pechinche e compre</b>Mostre os defeitos ao Mori-san, no balcão do fundo, e pague.</li>
       <li><b>Descubra a verdade</b>Na rua, o Tanaka-san cobra para abrir a peça e dizer os defeitos e o valor.</li>
       <li><b>Guarde, conserte ou venda</b>Fique com as preferidas e use as outras para fazer dinheiro.</li>
-      <li><b>Durma</b>Em casa, clique na cama. No dia seguinte o estoque é outro e a tarde recomeça.</li>
+      <li><b>Fotografe e durma</b>Uma vez por dia, a estação da rua leva a um passeio. Em casa, clique na cama: amanhã o estoque é outro e a tarde recomeça.</li>
     </ol></div>
     <p class="gu-nota">Você começa com ${iene(DINHEIRO_INICIAL)}. Dinheiro e coleção ficam salvos neste navegador. Na tela de entrada dá para fazer o tutorial da primeira compra quando quiser.</p>` },
 
@@ -162,8 +162,8 @@ export const PAGINAS = [
     <div class="gu-colunas">
     <section><h3>Andando</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [k("Shift"), "Andar mais rápido"], [k("X"), "Agachar e levantar"], [`Clique ou ${k("E")}`, "Pegar a peça"], [k("Tab"), "Sacola"], [k("L"), "Álbum da coleção"], [k("H"), "Ir para casa"]])}</section>
     <section><h3>Com a peça na mão</h3>${teclas([["Mouse", "Girar"], ["Roda do mouse", "Aproximar"], [`${k("1")} a ${k("4")}`, "Fazer um teste"], [k("C"), "Pôr na sacola"], [k("F"), "Abrir a ficha no site"], [`Clique ou ${k("E")}`, "Devolver"]])}</section>
-    <section><h3>No balcão</h3>${teclas([["Clique no Mori-san", "Conversar. Escolha a resposta pelo número"], [k("B"), "Pagar a sacola"], [k("V"), "Vender e trocar"]])}</section>
-    <section><h3>Na assistência</h3>${teclas([[`Clique no Tanaka-san ou ${k("V")}`, "Avaliar e consertar"]])}</section>
+    <section><h3>No balcão</h3>${teclas([["Clique", "Conversar com o Mori-san. Escolha a resposta pelo número"], [k("B"), "Pagar a sacola"], [k("V"), "Vender e trocar"]])}</section>
+    <section><h3>Na assistência</h3>${teclas([[`Clique ou ${k("V")}`, "Avaliar e consertar com o Tanaka-san"]])}</section>
     <section><h3>Em casa</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [`Clique ou ${k("E")}`, "Ver a ficha, usar a mesa, o notebook ou a porta"], ["Clique na cama", "Dormir e passar para o dia seguinte"], ["Roda do mouse", "Olhar mais de perto"], [k("B"), "Bancada de trabalho"], [k("V"), "Vender online"], [k("R"), "Filmes, fotos e mural"], [k("H"), "Voltar para a loja"]])}</section>
     <section><h3>Com a câmera erguida</h3>${teclas([["Clique", "Fotografar"], [k("1", "2"), "Abertura"], [k("3", "4"), "Tempo"], [k("5", "6"), "ISO, na digital"], [k("7"), "Automático ou manual"], [k("-", "="), "Compensar a exposição"], [k("F"), "Flash"], [k("R"), "Câmera em pé"], [`${k("Shift")} e roda`, "Zoom"], [k("Tab"), "Fotos do dia"]])}</section>
     <section><h3>Sempre</h3>${teclas([[k("G"), "Abrir e fechar este guia"], [k("M"), "Ligar e desligar a música"], [k("Esc"), "Pausar"]])}</section>
