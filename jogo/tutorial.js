@@ -9,7 +9,7 @@ import * as THREE from "three";
 import { secao } from "./estoque.js";
 import { testesDe, testesFeitos, daTempo } from "./inspecao.js";
 import { temLaudo, custoAvaliacao, TECNICO } from "./assistencia.js";
-import { argumentos, paciencia } from "./pechincha.js";
+import { argumentos, paciencia, PARTE } from "./pechincha.js";
 import { impedeTrabalho, conhecidos } from "./oficina.js";
 import { ondeFica, NOME as VENDEDOR } from "./conversa.js";
 import { iene } from "./carteira.js";
@@ -26,7 +26,8 @@ export function comecarTutorial(s) { s.tutorial = { ativo: true, n0: s.compras.l
 // O teste que mostra o defeito da peça, ou o primeiro da lista se ela não tem defeito que apareça em teste.
 export const testeCerto = (est) => { const ts = testesDe(est); return ts.find(t => est.estado.defeitos.some(d => d.teste === t.id)) || ts[0]; };
 
-// A câmera que o Mori-san separou: SLR de filme dos armários, barata e com um defeito só. Se não houver, afrouxa a regra.
+// A câmera que o Mori-san separou: SLR de filme dos armários, barata, com um defeito só, e a que sai mais em conta depois do
+// desconto por ele, para a primeira compra não ser um mau negócio. Se não houver, afrouxa a regra.
 export function escolherPeca(s, pecas) {
   const cabe = (e) => e.precoNum + custoAvaliacao(e.precoNum) <= s.dinheiro;
   const base = pecas.filter(({ est: e }) => e.camera && !e.junk && !e.vitrine && cabe(e) && e.estado?.defeitos.length === 1 && e.estado.defeitos[0].teste);
@@ -35,7 +36,8 @@ export function escolherPeca(s, pecas) {
     ({ est: e, y }) => secao(e.camera) === "slr" && e.precoNum <= PRECO[1] && y > .6 && y < 1.7,
     ({ est: e }) => !e.digital && e.precoNum <= PRECO[1], () => true,
   ];
-  for (const r of regras) { const l = base.filter(r); if (l.length) return l.reduce((a, b) => b.est.valor / b.est.precoNum > a.est.valor / a.est.precoNum ? b : a).est; }
+  const conta = ({ est: e }) => e.valor / (e.precoNum * (1 - (1 - e.estado.defeitos[0].mult) * PARTE.normal));
+  for (const r of regras) { const l = base.filter(r); if (l.length) return l.reduce((a, b) => conta(b) > conta(a) ? b : a).est; }
   return null;
 }
 
@@ -118,7 +120,7 @@ export function criarTutorial(x) {
     const chave = passo ? passo.id + passo.titulo + passo.txt : "-";
     const b = passo?.botao ? document.querySelector(passo.botao) : null; // a ficha e o balcão são redesenhados: procura de novo
     if (b !== destaque) { destaque?.classList.remove("tu-aqui"); b?.classList.add("tu-aqui"); destaque = b; }
-    bilhete.classList.toggle("embaixo", x.janela()); document.body.classList.toggle("com-tutorial", !!passo);
+    bilhete.classList.toggle("embaixo", x.janela()); document.body.classList.toggle("com-tutorial", !!passo); document.body.classList.toggle("tutorial-embaixo", !!passo && x.janela());
     if (chave === marcado) return;
     const i = passo ? PASSOS.indexOf(passo.id) : -1, novo = passo && !marcado.startsWith(passo.id); marcado = chave;
     bilhete.classList.toggle("ver", !!passo); if (!passo) return;
