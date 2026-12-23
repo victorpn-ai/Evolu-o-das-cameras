@@ -8,6 +8,7 @@
 import { iene } from "./carteira.js";
 import { gerador } from "./estoque.js";
 import { roloDe, tirarRolo, revelarRolo, anotarFoto, apagarFoto, blobDaFoto, guardarImagem, enderecoDaFoto } from "./fotos.js";
+import { entregarPedidos } from "./pedidos.js";
 import { fotosDoRolo, historiaDo } from "./rolo-achado.js";
 
 export const QUIMICA = 600, LABORATORIO = 1500;  // por rolo
@@ -45,6 +46,7 @@ export async function revelar(s, rolo, { tempo = 0, manchas = 0 } = {}) {
   }
   if (Math.abs(tempo) > .05 || manchas > .05) for (const id of rolo.fotos) { const b = await blobDaFoto(id); if (b) await guardarImagem(id, await marcar(b, tempo, manchas, +id.slice(1))); }
   revelarRolo(s, rolo);
+  return entregarPedidos(s); // encomendas de fotos pagas agora (pedidos.js)
 }
 const emBlob = (c) => new Promise(ok => c.toBlob(ok, "image/jpeg", .88));
 async function marcar(blob, tempo, manchas, semente) {

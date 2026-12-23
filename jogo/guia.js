@@ -2,6 +2,7 @@
 //
 // Os números das regras (preços, horários, testes) vêm dos arquivos de regras, para o guia não ficar desatualizado.
 // As fotos (guia/*.webp) saem do próprio jogo: ferramentas/fotos-do-guia.js refaz todas.
+import { ANO } from "./passeios/calendario.js";
 import { DINHEIRO_INICIAL, iene } from "./carteira.js";
 import { TARDE, TESTES, hora } from "./inspecao.js";
 import { PAGA, BONUS_TROCA, POR_VISITA, MINIMO } from "./balcao.js";
@@ -147,6 +148,16 @@ export const PAGINAS = [
     <p class="gu-solto"><b>Filme esquecido.</b> Uma câmera de filme do junk pode vir com um rolo que o dono antigo nunca revelou. Se você abrir a porta dela na loja, vai saber antes, mas a luz queima parte das fotos.</p>
     <p class="gu-solto"><b>Mural.</b> Clique no quadro de cortiça, em cima da cama, para escolher as fotos e o lugar de cada uma. Cabem ${VAGAS}.</p></div></div>` },
 
+  { id: "passeios", nome: "Passeios para fotografar", corpo: () => `
+    <p class="gu-intro">Na rua da loja, à direita da escada, fica a estação. Aperte ${k("E")} na entrada e escolha para onde ir com a sua câmera.</p>
+    <div class="gu-duas">${foto("passeio", "O visor de uma câmera apontado para uma ponte vermelha num parque japonês.")}
+    <div>${teclas([[k("Q"), "Erguer e baixar a câmera"], ["Clique", "Fotografar"], ["Roda do mouse", "Focar, ou zoom quando o foco é automático"], ["Botão direito", "Travar o foco no que está no meio"], [k("T"), "Tripé, para tempos longos"], [k("C"), "Bolsa: trocar câmera, lente e filme"], [k("H"), "Ir embora"]])}
+    <p class="gu-solto"><b>Cada câmera, uma foto.</b> Lente, filme, sensor, fotômetro e até os defeitos aparecem no resultado. Sem câmera? A estação vende uma descartável.</p>
+    <p class="gu-solto"><b>Filme é surpresa.</b> Na digital e na instantânea você vê na hora. No filme, só depois de revelar.</p>
+    <p class="gu-solto"><b>Dias que não voltam.</b> O ano tem ${ANO} dias, com festas e estações. O painel avisa o que vem aí, e alguns acontecimentos só aparecem uma vez.</p>
+    <p class="gu-solto"><b>Encomendas.</b> Revistas e vizinhos pagam por fotos. O pagamento cai quando a foto certa fica pronta.</p>
+    <p class="gu-solto">É um passeio por dia, e ele não gasta a tarde da loja.</p></div></div>` },
+
   { id: "teclas", nome: "Todas as teclas", corpo: () => `
     <div class="gu-colunas">
     <section><h3>Andando</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [k("Shift"), "Andar mais rápido"], [k("X"), "Agachar e levantar"], [`Clique ou ${k("E")}`, "Pegar a peça"], [k("Tab"), "Sacola"], [k("L"), "Álbum da coleção"], [k("H"), "Ir para casa"]])}</section>
@@ -154,6 +165,7 @@ export const PAGINAS = [
     <section><h3>No balcão</h3>${teclas([["Clique no Mori-san", "Conversar. Escolha a resposta pelo número"], [k("B"), "Pagar a sacola"], [k("V"), "Vender e trocar"]])}</section>
     <section><h3>Na assistência</h3>${teclas([[`Clique no Tanaka-san ou ${k("V")}`, "Avaliar e consertar"]])}</section>
     <section><h3>Em casa</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [`Clique ou ${k("E")}`, "Ver a ficha, usar a mesa, o notebook ou a porta"], ["Clique na cama", "Dormir e passar para o dia seguinte"], ["Roda do mouse", "Olhar mais de perto"], [k("B"), "Bancada de trabalho"], [k("V"), "Vender online"], [k("R"), "Filmes, fotos e mural"], [k("H"), "Voltar para a loja"]])}</section>
+    <section><h3>Com a câmera erguida</h3>${teclas([["Clique", "Fotografar"], [k("1", "2"), "Abertura"], [k("3", "4"), "Tempo"], [k("5", "6"), "ISO, na digital"], [k("7"), "Automático ou manual"], [k("-", "="), "Compensar a exposição"], [k("F"), "Flash"], [k("R"), "Câmera em pé"], [`${k("Shift")} e roda`, "Zoom"], [k("Tab"), "Fotos do dia"]])}</section>
     <section><h3>Sempre</h3>${teclas([[k("G"), "Abrir e fechar este guia"], [k("M"), "Ligar e desligar a música"], [k("Esc"), "Pausar"]])}</section>
     <section><h3>Imagem</h3>${teclas([[k("T"), "Trocar a textura dos modelos 3D"], [k("P"), "Medidor de desempenho"]])}</section>
     </div>

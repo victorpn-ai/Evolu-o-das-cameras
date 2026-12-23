@@ -6,7 +6,7 @@
 // As fotos (carga/*.webp) saem do próprio jogo: ferramentas/fotos-da-carga.js refaz todas.
 import { salvo } from "./carteira.js";
 
-const LUGARES = ["rua", "loja", "casa", "cama", "tecnica"], VIRGENS = 3; // quadros sem foto de cada lado, para a tira passar da borda da tela
+const LUGARES = ["rua", "loja", "casa", "cama", "tecnica", "estacao", "parque", "santuario", "shibuya", "rio", "mar"], VIRGENS = 3; // quadros sem foto de cada lado, para a tira passar da borda da tela
 const MINIMO = 1000, FADE = 260;                              // ms: tempo mínimo na tela, para não piscar, e a transição
 const foto = (l) => new URL(`./carga/${l}.webp`, import.meta.url).href;
 const espera = (ms) => new Promise(ok => setTimeout(ok, ms));
