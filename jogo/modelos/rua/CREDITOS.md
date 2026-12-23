@@ -14,6 +14,9 @@ Segundo o próprio catálogo, são modelos gerados por IA. Páginas em `https://
 | kei-caminhao.glb | japanese-kei-truck |
 | armario-eletrico.glb | street-electrical-box |
 | cone.glb | orange-traffic-cone |
+| lanterna-de-pedra.glb | stone-pagoda-lantern |
+| pedra.glb | mossy-boulder |
+| banco-de-praca.glb | slatted-park-bench |
 | taxi.glb | white-taxi-sedan |
 | kei-van.glb | compact-boxy-minivan |
 | hibrido.glb | hybrid-hatchback-car |
