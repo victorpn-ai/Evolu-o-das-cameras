@@ -9,9 +9,9 @@
 #guia article:focus { outline: none; }
 
 #guia .gu-indice { padding: 28px 0 20px; background: var(--amarelo); overflow: auto; }
-#guia .gu-indice h2 { margin: 0 22px 30px; font-size: 38px; line-height: .98; letter-spacing: -.035em; }
+#guia .gu-indice h2 { margin: 0 22px 20px; font-size: 38px; line-height: .98; letter-spacing: -.035em; }
 #guia .gu-indice ol { margin: 0; padding: 0; list-style: none; }
-#guia .gu-indice button { display: block; width: 100%; padding: 9px 22px; border: 0; background: none; text-align: left; line-height: 1.25; }
+#guia .gu-indice button { display: block; width: 100%; padding: 7.5px 22px; border: 0; background: none; text-align: left; line-height: 1.25; }
 #guia .gu-indice button:hover { background: rgba(0,0,0,.08); }
 #guia .gu-indice button[aria-current] { background: var(--papel); font-weight: 700; }
 
@@ -43,6 +43,7 @@
 #guia .gu-tab thead th { color: var(--cinza); }
 #guia .gu-tab tbody th { padding-top: 11px; border-bottom: 2px solid var(--tinta); font-weight: 700; }
 #guia .gu-tab td:last-child, #guia .gu-tab thead th:last-child { padding-right: 0; text-align: right; white-space: nowrap; }
+#guia .gu-tab.gu-frases { margin-top: 18px; } #guia .gu-tab.gu-frases :is(td, thead th):last-child { text-align: left; white-space: normal; }
 #guia .gu-colunas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 28px; margin-top: 18px; }
 #guia .gu-colunas .gu-teclas div { grid-template-columns: 108px 1fr; gap: 8px; }
 #guia .gu-colunas dt { white-space: nowrap; } #guia .gu-colunas kbd { padding: 1px 4px; }
