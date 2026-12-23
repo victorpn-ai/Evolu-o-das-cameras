@@ -2,7 +2,7 @@
 
 Três origens: sintetizados aqui (sinos, trem, cancela, fogos, grilos, pássaros do Japão), vozes do Kokoro-82M
 (a conversa ao fundo da rua e o aviso da estação) e gravações CC0 do OpenGameArt (água, ondas, vento, chuva, cigarras,
-pássaros, estrada, passos). Créditos em jogo/LEIAME.md.
+pássaros, estrada, passos) e do freesound (o sinal dos semáforos). Créditos em jogo/LEIAME.md.
 
 Precisa de: ffmpeg, fluidsynth, fluid-soundfont-gm  e  pip install numpy scipy mido  (vozes: kokoro-onnx pyopenjtalk)
 Uso, na raiz do repositório: python3 ferramentas/ambientes.py [--gravacoes PASTA] [--kokoro PASTA] [nome ...]
@@ -18,11 +18,12 @@ SAIDA = Path(__file__).resolve().parent.parent / "jogo/sons/ambiente"
 SR = 44100
 LACO = 20        # segundos de cada fundo contínuo; ambiente.js usa o mesmo número
 SOBRA = .15      # o laço grava um pouco a mais nas pontas, porque o mp3 desloca o começo do som
-GRAVACOES = {    # nome aqui: arquivo em opengameart.org/sites/default/files (todos CC0)
+GRAVACOES = {    # nome aqui: arquivo em opengameart.org/sites/default/files (todos CC0), fora o semáforo
     "folhas": "park_ambience_wind.wav", "passaros": "birds-isaiah658_0.ogg", "cigarras": "082526-cicadasounds2_0.ogg", "agua": "park_ambience_river.wav",
     "ondas": "VistulaShort_0.mp3", "chuva": "amb_rain_loop_1.ogg", "estrada": "sfx_100_v2/sfx100v2_loop_highway.ogg",
     "madeira": "sfx_100_v2/sfx100v2_footstep_wood_0{}.ogg", "pedra": "Fantozzi-footsteps/ogg/Fantozzi-Stone{}.ogg", "areia": "Fantozzi-footsteps/ogg/Fantozzi-Sand{}.ogg",
     "metal": "sfx_100_v2/sfx100v2_metal_0{}.ogg",
+    "semaforo": "semaforo-{}.mp3",  # freesound.org: 1 = prévia de 98154 (hrhk, CC0), 2 = prévia de 162144 (MrAuralization, CC BY 4.0)
 }
 sorte = np.random.default_rng(1974)
 args = None
@@ -267,13 +268,11 @@ def s_tremantigo():
 
 
 def s_semaforo():
-    """Sinal de pedestres de Tóquio: "piyo, piyo" e "kakkō" de um lado e do outro da rua."""
-    def pio(a, b, d, f=1):
-        t = seg(d)
-        return f * np.sin(2 * np.pi * np.cumsum(np.interp(t, [0, d * .35, d], [a, b, a * .82])) / SR) * np.sin(np.pi * t / d) ** .6
-    ev = []
-    for i in range(4): ev += [(i * 1.5 + .05, pio(2500, 3300, .11)), (i * 1.5 + .2, pio(2500, 3300, .11)), (i * 1.5 + .8, pio(2500, 3300, .11, .3)), (i * 1.5 + .95, pio(2500, 3300, .11, .3))]
-    solto("semaforo", sala(montar(6.2, ev), 1.0, .3), .4)
+    """Sinais de pedestres gravados no Japão: "kakkō" (o cuco, em Miyoshi) e "piyo" (o pintinho, em Quioto). Sai só o ronco dos carros da gravação."""
+    for n, (de, dura, hz) in enumerate(((.12, 5.9, 750), (16.05, 5.65, 1500)), 1):
+        x = passa(ler("semaforo", n, de=de, dura=dura), "high", hz, 4)
+        x[:400] *= np.linspace(0, 1, 400); x[-4000:] *= np.linspace(1, 0, 4000)
+        solto(f"semaforo-{n}", x, .4)
 
 
 def s_carros():
@@ -381,7 +380,7 @@ def s_gagaku():
 
 
 TODOS = {n: f for n, f in list(globals().items()) if n[:2] in ("f_", "s_")}
-DE_GRAVACAO = {"f_cidade", "f_folhas", "f_passaros", "f_cigarras", "f_agua", "f_chuva", "f_ondas", "s_ferramentas", "s_passos"}
+DE_GRAVACAO = {"f_cidade", "f_folhas", "f_passaros", "f_cigarras", "f_agua", "f_chuva", "f_ondas", "s_ferramentas", "s_passos", "s_semaforo"}
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()

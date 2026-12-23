@@ -27,3 +27,7 @@ Segundo o próprio catálogo, são modelos gerados por IA. Páginas em `https://
 | gt-asa.glb | jdm-tuner-sports-car |
 | rali.glb | rally-sedan |
 | drift.glb | widebody-drift-car |
+| caixa-eletronico.glb | atm-machine |
+| copiadora.glb | office-photocopier |
+| freezer.glb | chest-freezer |
+| lixeiras.glb | public-recycling-bin-station |

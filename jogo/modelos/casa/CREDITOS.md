@@ -75,3 +75,9 @@ Segundo o próprio catálogo, são modelos gerados por IA. Páginas em `https://
 | furadeira.glb | manual-hand-drill |
 | caixa-ferramentas.glb | red-metal-toolbox |
 | morsa.glb | bench-vise |
+| caixa-aberta.glb | open-cardboard-box |
+| ventilador.glb | electric-table-fan |
+| escada-dobravel.glb | step-ladder |
+| relogio-parede.glb | round-classroom-wall-clock |
+| rosas.glb | pink-rose-bouquet |
+| alcool.glb | lotion-pump-bottle |
