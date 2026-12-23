@@ -1,18 +1,18 @@
-// Casa: o quarto com a estante do que você comprou e a mesa de trabalho (bancada3d.js).
+// Casa: o apartamento (apartamento.js) com a estante do que você comprou, a mesa de trabalho (bancada3d.js) e a vista (vista3d.js).
 //
 // É uma cena à parte, montada a cada vez que você vai para casa (tecla H). Você anda por ela como na loja: o jogo.js
 // move "camera" e pergunta a livre() onde dá para pisar. Cada peça diferente que você comprou ganha um lugar, das mais
 // raras (em cima) para as comuns. Câmera com modelo 3D aparece com ele; as outras, com uma miniatura da forma delas.
 import * as THREE from "three";
 import { montarMesa, LUGAR, MESA } from "./bancada3d.js";
-import { mat, caixa, cano, torno, bola, cabo, placa, grupo, pintar, madeira, juntar } from "./formas3d.js";
+import { montarApartamento, ZF } from "./apartamento.js";
+import { montarVista } from "./vista3d.js";
+import { mat, caixa, cano, torno, bola, placa, grupo, pintar, madeira, juntar } from "./formas3d.js";
 
-const LARG = 2.6, PRATELEIRAS = [1.86, 1.5, 1.14, .78, .42], VAO = .21, POR_FILEIRA = Math.floor((LARG - .1) / VAO);
+const LARG = 2.6, PRATELEIRAS = [1.86, 1.56, 1.26, .96, .66], VAO = .21, POR_FILEIRA = Math.floor((LARG - .1) / VAO);
 export const CABEM = POR_FILEIRA * PRATELEIRAS.length;
 // enche primeiro a prateleira na altura dos olhos, depois a de cima, a de baixo, a do topo e a do chão
 const ORDEM = [1, 2, 0, 3, 4];
-// o quarto: paredes em x = XE e XD, fundo em ZF (onde ficam a estante e a mesa) e porta em ZP
-const XE = -2.75, XD = 2.95, ZF = -.3, ZP = 3.25, TETO = 2.5;
 const ALCANCE = 2.2; // até que distância a mira pega uma peça ou a mesa
 
 function etiquetaTex(nome, linha2, cor) {
@@ -73,94 +73,16 @@ function montarMiniatura(forma, antiga = false) {
   return g;
 }
 
-// ---------- o quarto ----------
-function montarQuarto(cena, sombra) {
-  const larg = XD - XE, fundo = ZP - ZF, cx = (XE + XD) / 2, cz = (ZF + ZP) / 2;
-  const reboco = pintar(512, 512, (g, w, h) => { g.fillStyle = "#e9e2d3"; g.fillRect(0, 0, w, h); for (let i = 0; i < 9000; i++) { g.fillStyle = Math.random() < .5 ? "rgba(120,100,70,.05)" : "rgba(255,255,255,.09)"; g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 3, 1 + Math.random() * 2); } }, [4, 2]);
-  const PAREDE = mat(0xffffff, .95, 0, { map: reboco }), BRANCO = mat(0xf1ede3, .6), MADEIRA = mat(0xffffff, .5, 0, { map: madeira([27, 40, 40]) }), TECIDO = mat(0xcfc7b4, 1), ESCURO = mat(0x222326, .6, .2), ACO = mat(0xbfc2c5, .3, .9);
-  const muro = (w, h, x, y, z, ry, m = PAREDE) => { const p = placa(cena, w, h, x, y, z, m); p.rotation.y = ry; return p; };
-  muro(larg, TETO, cx, TETO / 2, ZF, 0); muro(larg, TETO, cx, TETO / 2, ZP, Math.PI); muro(fundo, TETO, XD, TETO / 2, cz, -Math.PI / 2);
-  // parede da janela em pedaços, com o vão da janela aberto
-  const J = { z0: 1.0, z1: 2.5, y0: .86, y1: 2.08 }, naEsq = (z0, z1, y0, y1) => muro(z1 - z0, y1 - y0, XE, (y0 + y1) / 2, (z0 + z1) / 2, Math.PI / 2);
-  naEsq(ZF, J.z0, 0, TETO); naEsq(J.z1, ZP, 0, TETO); naEsq(J.z0, J.z1, 0, J.y0); naEsq(J.z0, J.z1, J.y1, TETO);
-  const chao = placa(cena, larg, fundo, cx, 0, cz, mat(0xffffff, .42, 0, { map: madeira([26, 38, 37], [2, 2], 6) })); chao.rotation.x = -Math.PI / 2;
-  const teto = placa(cena, larg, fundo, cx, TETO, cz, mat(0xf0ebdf, 1)); teto.rotation.x = Math.PI / 2;
-  // rodapé e moldura do teto
-  for (const [h, y] of [[.075, 0], [.045, TETO - .045]]) { caixa(cena, larg, h, .014, cx, y, ZF + .007, BRANCO, 0); caixa(cena, larg, h, .014, cx, y, ZP - .007, BRANCO, 0); for (const x of [XE + .007, XD - .007]) caixa(cena, .014, h, fundo, x, y, cz, BRANCO, 0); }
-
-  // janela: cidade à noite, caixilho de alumínio e cortinas
-  const cidade = pintar(1024, 832, (g, w, h) => {
-    const ceu = g.createLinearGradient(0, 0, 0, h); ceu.addColorStop(0, "#1a2352"); ceu.addColorStop(.45, "#4a3f74"); ceu.addColorStop(1, "#c07a6c"); g.fillStyle = ceu; g.fillRect(0, 0, w, h);
-    for (let c = 0; c < 3; c++) for (let x = -20; x < w;) { const l = 60 + Math.random() * 90, y = h * ([.3, .48, .68][c] + Math.random() * .18), a = h - y; g.fillStyle = ["#1d2145", "#141833", "#0c0f20"][c]; g.fillRect(x, y, l, a); for (let jy = y + 12; jy < h; jy += 17) for (let jx = x + 9; jx < x + l - 10; jx += 15) if (Math.random() < .24) { g.fillStyle = ["#ffd98a", "#ffe9bf", "#a9d3ff"][Math.random() * 3 | 0]; g.globalAlpha = .4 + Math.random() * .6; g.fillRect(jx, jy, 7, 9); g.globalAlpha = 1; } x += l + Math.random() * 12; }
-    for (const [x, y, txt, cor] of [[690, 430, "カメラ", "#ff5a7a"], [180, 520, "喫茶", "#57e0d0"], [470, 560, "酒場", "#ffb03a"]]) { g.save(); g.shadowColor = g.fillStyle = cor; g.shadowBlur = 26; g.font = "700 44px sans-serif"; [...txt].forEach((l, i) => g.fillText(l, x, y + i * 50)); g.restore(); }
-  });
-  const vista = muro(3.4, 2.7, XE - .7, 1.5, (J.z0 + J.z1) / 2, Math.PI / 2, new THREE.MeshBasicMaterial({ map: cidade })); vista.receiveShadow = false;
-  const mz = (J.z0 + J.z1) / 2, lj = J.z1 - J.z0, aj = J.y1 - J.y0;
-  for (const y of [J.y0 - .02, J.y1 - .02]) caixa(cena, .12, .04, lj + .08, XE - .03, y, mz, ACO, .004); for (const z of [J.z0, mz, J.z1]) caixa(cena, .05, aj, .035, XE - .04, J.y0, z, ACO, .004);
-  caixa(cena, .2, .03, lj + .16, XE + .06, J.y0 - .035, mz, MADEIRA, .006);
-  const vidro = muro(lj, aj, XE - .045, (J.y0 + J.y1) / 2, mz, Math.PI / 2, mat(0x9fb6c8, .04, .2, { transparent: true, opacity: .13 })); vidro.castShadow = vidro.receiveShadow = false;
-  const varao = cano(cena, .011, .011, lj + .7, XE + .1, J.y1 + .1 - (lj + .7) / 2, mz, ACO); varao.rotation.x = Math.PI / 2; varao.position.y = J.y1 + .1; for (const s of [-1, 1]) bola(cena, .02, XE + .1, J.y1 + .1, mz + s * (lj / 2 + .36), ACO);
-  for (const s of [-1, 1]) { // cortina franzida
-    const L = .42, geo = new THREE.PlaneGeometry(L, 1.5, 60, 1), p = geo.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin((p.getX(i) / L + .5) * Math.PI * 14) * .022 * (p.getY(i) < 0 ? 1.25 : .8)); geo.computeVertexNormals();
-    const c = new THREE.Mesh(geo, mat(0x7d8f86, 1, 0, { side: THREE.DoubleSide })); c.rotation.y = Math.PI / 2; c.position.set(XE + .1, J.y1 + .09 - .75, mz + s * (lj / 2 + .1)); c.castShadow = c.receiveShadow = true; cena.add(c);
-  }
-  // cama baixa debaixo da janela
-  const cama = grupo(cena, XE + .56, 0, 2.18); caixa(cama, 1.04, .2, 2.04, 0, 0, 0, MADEIRA, .008); caixa(cama, .98, .17, 1.96, 0, .2, 0, mat(0xefebe2, 1), .05);
-  caixa(cama, 1.03, .09, 1.36, 0, .33, .3, mat(0x4f6478, 1), .042); caixa(cama, 1.04, .1, .24, 0, .34, -.42, mat(0xe7e2d6, 1), .045); const tr = caixa(cama, .58, .12, .34, 0, .365, -.75, mat(0xf6f3ec, 1), .058); tr.rotation.x = .12;
-  // tapete e mesinha com fotos e um livro
-  const tap = pintar(1024, 700, (g, w, h) => { g.fillStyle = "#b9ab92"; g.fillRect(0, 0, w, h); g.strokeStyle = "#7c3f33"; g.lineWidth = 16; g.strokeRect(34, 34, w - 68, h - 68); g.lineWidth = 4; g.strokeRect(62, 62, w - 124, h - 124); for (let i = 0; i < 26000; i++) { g.fillStyle = Math.random() < .5 ? "rgba(60,45,30,.09)" : "rgba(255,248,230,.1)"; g.fillRect(Math.random() * w, Math.random() * h, 3, 1); } });
-  caixa(cena, 2.0, .01, 1.36, .45, 0, 1.75, TECIDO, .004); const tt = placa(cena, 1.98, 1.34, .45, .0105, 1.75, mat(0xffffff, 1, 0, { map: tap })); tt.rotation.x = -Math.PI / 2;
-  // luminária redonda de papel no teto
-  cano(cena, .05, .05, .02, .5, TETO - .02, 1.5, BRANCO); cano(cena, .003, .003, .16, .5, TETO - .18, 1.5, ESCURO, 8);
-  const papel = bola(cena, .19, .5, TETO - .33, 1.5, new THREE.MeshBasicMaterial({ color: 0xffeccb })); papel.scale.y = .8; papel.castShadow = false; for (let i = -4; i <= 4; i++) { const y = i * .033, r = .19 * Math.sqrt(Math.max(0, 1 - (y / .152) ** 2)); const a = new THREE.Mesh(new THREE.TorusGeometry(r + .001, .0014, 6, 48), mat(0xc9a778, .9)); a.rotation.x = Math.PI / 2; a.position.set(.5, TETO - .33 + y, 1.5); cena.add(a); }
-  // porta e o que tem em volta
-  const porta = grupo(cena, 2.1, 0, ZP - .02, Math.PI); caixa(porta, .92, 2.08, .05, 0, 0, 0, BRANCO, .004); caixa(porta, .8, 2.0, .05, 0, .01, .012, MADEIRA, .006); for (const [y, h] of [[.18, .7], [1.02, .8]]) caixa(porta, .56, h, .012, 0, y, .034, MADEIRA, .005);
-  cano(porta, .024, .024, .01, .32, .985, .042, ACO).rotation.x = Math.PI / 2; const mac = cano(porta, .009, .009, .1, .28, .94, .072, ACO, 20); mac.rotation.z = Math.PI / 2;
-  caixa(cena, .08, .12, .012, 1.5, 1.14, ZP - .006, BRANCO, .003);
-  const gan = grupo(cena, .55, 1.66, ZP - .02, Math.PI); caixa(gan, .7, .09, .022, 0, 0, 0, MADEIRA, .005); for (let i = 0; i < 4; i++) cabo(gan, [[-.26 + i * .173, .05, .01], [-.26 + i * .173, .04, .05], [-.26 + i * .173, .01, .06], [-.26 + i * .173, .015, .085]], .005, ACO, 14);
-  // bolsa de câmera pendurada
-  const bol = grupo(gan, -.087, -.52, .1); caixa(bol, .26, .18, .11, 0, 0, 0, mat(0x5c5236, .95), .022); caixa(bol, .27, .1, .118, 0, .09, .002, mat(0x6b5f3f, .95), .02); caixa(bol, .03, .05, .01, 0, .075, .062, mat(0x4a2d1a, .7), .003); cabo(bol, [[-.12, .17, 0], [-.07, .4, -.03], [0, .53, -.04], [.07, .4, -.03], [.12, .17, 0]], .008, mat(0x3a3324, .95));
-  // estante baixa de livros na parede direita, com planta
-  const bx = grupo(cena, XD - .16, 0, 1.55, -Math.PI / 2); for (const x of [-.45, .45]) caixa(bx, .022, .78, .28, x, 0, 0, MADEIRA, .003); for (const y of [.04, .4, .77]) caixa(bx, .92, .022, .28, 0, y, 0, MADEIRA, .003); placa(bx, .9, .74, 0, .4, -.136, mat(0x4d3826, .9));
-  const lombadas = [0x8c2f2a, 0x2d4a63, 0xd8cfb8, 0x39583f, 0xc0862c, 0x26272b, 0xb9b2a2, 0x6b3d55]; for (const y of [.062, .422]) for (let x = -.42, i = 0; x < (y < .1 ? .4 : .16); i++) { const l = .016 + (i * 7 % 5) * .005, h = .2 + (i * 5 % 7) * .014; const liv = caixa(bx, l, h, .19, x + l / 2, y, .01, mat(lombadas[(i * 3 + (y > .1)) % 8], .8), .002); caixa(liv, l * .6, .012, .002, 0, h * .24, .096, mat(0xe9dfc4, .7), 0); x += l + .002; }
-  for (let i = 0; i < 3; i++) caixa(bx, .13, .055, .13, .31 - (i % 2) * .008, .422 + i * .056, .02, [mat(0xe2b33a, .7), mat(0x3e7a4d, .7), mat(0xe2b33a, .7)][i], .004); // caixas de filme
-  const vaso = grupo(bx, -.27, .792, 0); torno(vaso, [[0, 0], [.05, 0], [.068, .1], [.072, .11], [.064, .11], [.06, .09], [0, .088]], 0, 0, 0, mat(0xb8674a, .85));
-  const FOLHA = mat(0x3f7146, .65, 0, { side: THREE.DoubleSide }), fg = new THREE.PlaneGeometry(.055, .16, 4, 8), fp = fg.attributes.position; for (let i = 0; i < fp.count; i++) { const v = (fp.getY(i) + .08) / .16; fp.setX(i, fp.getX(i) * Math.sin(Math.PI * Math.min(1, v * .93 + .07)) ** .8); fp.setZ(i, -v * v * .07 + Math.abs(fp.getX(i)) * .35); fp.setY(i, v * .16); } fg.computeVertexNormals();
-  for (let i = 0; i < 17; i++) { const a = i * 2.4, f = new THREE.Mesh(fg, FOLHA); f.position.set(Math.cos(a) * .018, .09 + i * .004, Math.sin(a) * .018); f.rotation.set(0, Math.PI / 2 - a, 0); f.rotateX(1.05 - i * .055); f.scale.setScalar(.9 + (i % 4) * .15); f.castShadow = true; vaso.add(f); }
-  // quadros: fotos em preto e branco tiradas "pelas suas câmeras"
-  const foto = (tipo) => pintar(420, 300, (g, w, h) => {
-    const c = g.createLinearGradient(0, 0, 0, h); c.addColorStop(0, tipo === 1 ? "#d9d9d6" : "#8f8f8d"); c.addColorStop(1, "#f0efec"); g.fillStyle = c; g.fillRect(0, 0, w, h);
-    if (tipo === 0) { g.fillStyle = "#f7f7f4"; g.beginPath(); g.arc(300, 85, 34, 0, 7); g.fill(); for (const [x, a, k] of [[210, 170, "#6d6d6b"], [90, 120, "#4d4d4c"], [360, 110, "#3d3d3c"]]) { g.fillStyle = k; g.beginPath(); g.moveTo(x - a * 1.7, h); g.lineTo(x, h - a); g.lineTo(x + a * 1.7, h); g.fill(); } }
-    else if (tipo === 1) { g.fillStyle = "#3b3b3a"; g.beginPath(); g.moveTo(0, h); g.lineTo(185, 130); g.lineTo(235, 130); g.lineTo(w, h); g.fill(); g.fillStyle = "#1d1d1d"; g.fillRect(0, 20, 95, 260); g.fillRect(325, 0, 95, 280); g.fillRect(200, 122, 9, 40); g.beginPath(); g.arc(204, 116, 7, 0, 7); g.fill(); g.strokeStyle = "#222"; g.lineWidth = 2; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(90, 40 + i * 9); g.quadraticCurveTo(210, 74 + i * 9, 330, 30 + i * 9); g.stroke(); } }
-    else { g.fillStyle = "#2a2a2a"; g.fillRect(0, 205, w, 95); g.fillStyle = "#575756"; g.fillRect(60, 95, 300, 115); g.fillStyle = "#e9e9e4"; for (let i = 0; i < 5; i++) g.fillRect(80 + i * 55, 118, 40, 38); g.fillStyle = "#111"; for (const x of [115, 305]) { g.beginPath(); g.arc(x, 212, 17, 0, 7); g.fill(); } }
-  });
-  const quadro = (pai, x, y, z, tipo, l = .42) => { const q = grupo(pai, x, y, z); caixa(q, l, l * .76, .02, 0, 0, .01, ESCURO, .003); placa(q, l - .03, l * .76 - .03, 0, l * .38, .0206, BRANCO); placa(q, l * .7, l * .5, 0, l * .38, .0212, mat(0xffffff, .5, 0, { map: foto(tipo) })); return q; };
-  quadro(bx, -.24, 1.2, -.155, 0); quadro(bx, .24, 1.2, -.155, 1); quadro(cena, 0, 0, 0, 2, .5).position.set(-2.05, 1.42, ZF);
-  // canto da esquerda: tripé com câmera
-  const tri = grupo(cena, -2.12, 0, .22, .7); for (let i = 0; i < 3; i++) { const a = i * 2.094; cabo(tri, [[Math.cos(a) * .3, .01, Math.sin(a) * .3], [Math.cos(a) * .03, .98, Math.sin(a) * .03]], .011, ESCURO, 1); cabo(tri, [[Math.cos(a) * .175, .46, Math.sin(a) * .175], [Math.cos(a) * .03, .98, Math.sin(a) * .03]], .0145, ACO, 1); bola(tri, .016, Math.cos(a) * .3, .016, Math.sin(a) * .3, ESCURO); }
-  cano(tri, .04, .034, .05, 0, .95, 0, ESCURO); cano(tri, .012, .012, .2, 0, .98, 0, ACO); caixa(tri, .07, .05, .06, 0, 1.16, 0, ESCURO, .01); cabo(tri, [[0, 1.18, -.03], [.03, 1.14, -.2]], .006, ESCURO, 1); caixa(tri, .07, .01, .06, 0, 1.21, 0, ACO, .002); const naTripe = miniatura("medio", true); naTripe.position.y = 1.22; naTripe.scale.setScalar(1.25); tri.add(naTripe);
-  // ar-condicionado
-  const ar = grupo(cena, XE + .11, 2.26, .3, Math.PI / 2); caixa(ar, .78, .2, .2, 0, 0, 0, BRANCO, .03); caixa(ar, .7, .02, .05, 0, .006, .085, ESCURO, .004);
-  // banquinho encaixado debaixo da mesa
-  const ban = grupo(cena, LUGAR.x - .2, 0, LUGAR.z + .3); torno(ban, [[0, .43], [.15, .43], [.165, .445], [.165, .46], [.15, .475], [0, .478]], 0, 0, 0, MADEIRA); for (let i = 0; i < 4; i++) { const a = i * 1.571 + .785; cabo(ban, [[Math.cos(a) * .16, 0, Math.sin(a) * .16], [Math.cos(a) * .11, .44, Math.sin(a) * .11]], .014, MADEIRA, 1); }
-
-  // luz: a luminária do teto (com sombra), a claridade geral e o azul da janela
-  cena.add(new THREE.HemisphereLight(0xfff1dc, 0x5b4632, .75));
-  const sol = new THREE.PointLight(0xffe2b8, 5.2, 9, 1.5); sol.position.set(.5, TETO - .36, 1.5); sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024); sol.shadow.bias = -.002; sol.shadow.normalBias = .015; sol.shadow.camera.near = .25; sol.shadow.radius = 3; cena.add(sol);
-  const noite = new THREE.PointLight(0x7f9dff, 1.1, 3.2, 1.8); noite.position.set(XE + .3, 1.5, mz); cena.add(noite);
-  sombra();
-  // onde não dá para pisar: [x0, x1, z0, z1]
-  return [[XE, XE + 1.08, 1.16, ZP], [XD - .3, XD, 1.08, 2.02], [-2.45, -1.8, -.1, .5]];
-}
-
 function montarEstante(cena) {
   const mad = mat(0xffffff, .42, 0, { map: madeira([24, 42, 30]) }), P = .3;
   const tabua = (w, h, d, x, y, z) => caixa(cena, w, h, d, x, y, z, mad, .004);
   tabua(LARG + .06, .09, P - .03, 0, 0, -.01); tabua(LARG + .1, .034, P + .03, 0, 2.1, .008); tabua(LARG, .024, P, 0, .09, 0);
   for (const y of PRATELEIRAS) tabua(LARG, .024, P - .015, 0, y - .024, -.004);
   for (const s of [-1, 1]) tabua(.032, 2.1, P, s * (LARG / 2 + .016), 0, 0);
+  // armário fechado embaixo: a prateleira mais baixa fica numa altura boa de ver e alcançar
+  for (let i = 0; i < 4; i++) { const w = LARG / 4, x = -LARG / 2 + w * (i + .5); tabua(w - .006, .523, .02, x, .115, P / 2 - .012); caixa(cena, .1, .012, .014, x, .56, P / 2 + .004, mat(0xb08a45, .35, .85), .004); }
   // o fundo é iluminado por uma fita de LED embaixo de cada tábua: clarão em cima que some para baixo
-  const topos = [2.1, ...PRATELEIRAS.map(y => y - .024)], bases = [...PRATELEIRAS, .114];
+  const topos = [2.1, ...PRATELEIRAS.slice(0, -1).map(y => y - .024)], bases = [...PRATELEIRAS];
   const brilho = pintar(8, 256, (g, w, h) => { const d = g.createLinearGradient(0, 0, 0, h); d.addColorStop(0, "#ffd9a0"); d.addColorStop(.3, "#a8763f"); d.addColorStop(.75, "#4b3018"); d.addColorStop(1, "#2a1a0c"); g.fillStyle = d; g.fillRect(0, 0, w, h); });
   const FUNDO = mat(0x5a3f28, .8, 0, { emissive: 0xffffff, emissiveMap: brilho, emissiveIntensity: .42 }), LED = new THREE.MeshBasicMaterial({ color: 0xffe6bd });
   topos.forEach((t, i) => { placa(cena, LARG, t - bases[i], 0, (t + bases[i]) / 2, -.14, FUNDO); const f = caixa(cena, LARG - .04, .005, .008, 0, t - .006, .118, LED, 0); f.castShadow = f.receiveShadow = false; });
@@ -169,15 +91,17 @@ function montarEstante(cena) {
 
 // pecas: [{ id, tipo, nome, rr, n, linha2, cor, forma, antiga, modelo }] (já agrupadas e ordenadas).
 // abrirModelo(modelo) → Promise<Object3D já no tamanho>. ferramentas: ids das que estão na mesa (oficina.js).
+// pelaPorta: chega pela entrada do apartamento, e não já na sala.
 // sombra(): pede para o jogo refazer as sombras (elas ficam paradas entre uma mudança e outra).
-export function montarCasa({ pecas, env, abrirModelo, ferramentas = [], sombra = () => {} }) {
+export function montarCasa({ pecas, env, abrirModelo, ferramentas = [], sombra = () => {}, pelaPorta = false }) {
   const cena = new THREE.Scene();
-  cena.background = new THREE.Color(0x0b0d18);
   cena.environment = env; cena.environmentIntensity = .32;
-  const camera = new THREE.PerspectiveCamera(66, innerWidth / innerHeight, .03, 20);
-  camera.position.set(1.15, 1.6, 2.55); camera.lookAt(.72, 1.25, 0);
-  const solidos = [[-LARG / 2 - .05, LARG / 2 + .05, ZF, .17], [LUGAR.x - MESA.larg / 2, LUGAR.x + MESA.larg / 2, ZF, LUGAR.z + MESA.fundo / 2], ...montarQuarto(cena, sombra)];
-  montarEstante(cena); juntar(cena);
+  const camera = new THREE.PerspectiveCamera(66, innerWidth / innerHeight, .03, 320);
+  if (pelaPorta) { camera.position.set(2.2, 1.6, 6.1); camera.lookAt(2.1, 1.5, 0); } else { camera.position.set(1.3, 1.6, 2.6); camera.lookAt(.8, 1.3, 0); }
+  const ap = montarApartamento(cena), vista = montarVista(cena);
+  vista.moveis.forEach(o => o.removeFromParent()); // o que se mexe lá fora não entra na malha única
+  const solidos = [[-LARG / 2 - .05, LARG / 2 + .05, ZF, .17], [LUGAR.x - MESA.larg / 2, LUGAR.x + MESA.larg / 2, ZF, LUGAR.z + MESA.fundo / 2], ...ap.solidos];
+  montarEstante(cena); juntar(cena, vista.fora); cena.add(...vista.moveis); sombra();
   // plaquinha de latão no topo da estante
   placa(cena, .62, .075, 0, 2.18, .02, mat(0xffffff, .4, .3, { map: pintar(992, 120, (g, w, h) => { g.fillStyle = "#c7a55a"; g.fillRect(0, 0, w, h); g.strokeStyle = "#7b6028"; g.lineWidth = 5; g.strokeRect(9, 9, w - 18, h - 18); g.fillStyle = "#2c2210"; g.font = "600 56px system-ui, sans-serif"; g.textAlign = "center"; g.fillText("Minha coleção · 私のカメラ", w / 2, 80); }) }));
 
@@ -207,20 +131,20 @@ export function montarCasa({ pecas, env, abrirModelo, ferramentas = [], sombra =
     const area = new THREE.Mesh(new THREE.BoxGeometry(VAO * .9, .2, .26), new THREE.MeshBasicMaterial({ visible: false }));
     area.position.set(x, y + .09, .01); area.userData.peca = p; cena.add(area); alvos.push(area);
   });
-  // o que está no centro da tela, perto: { peca } ou { abre: "bancada" | "online" }, ou null
+  // o que está no centro da tela, perto: { peca } ou { abre: "bancada" | "online" | "porta" }, ou null
   const ray = new THREE.Raycaster(); ray.far = ALCANCE; const CENTRO = new THREE.Vector2();
   function mirar() {
     camera.updateMatrixWorld(); ray.setFromCamera(CENTRO, camera);
-    const u = ray.intersectObjects([...alvos, ...mesa.userData.alvos])[0]?.object.userData;
+    const u = ray.intersectObjects([...alvos, ...mesa.userData.alvos, ap.porta])[0]?.object.userData;
     return u?.peca ? { peca: u.peca } : u?.abre ? { abre: u.abre } : null;
   }
   const RAIO = .2;
   function livre(x, z) {
-    if (x < XE + RAIO || x > XD - RAIO || z < ZF + RAIO || z > ZP - RAIO) return false;
+    if (!ap.dentro(x, z, RAIO)) return false;
     return !solidos.some(([a, b, c, d]) => x > a - RAIO && x < b + RAIO && z > c - RAIO && z < d + RAIO);
   }
   // roda do mouse: aproxima o olhar, sem andar
   function roda(dy) { camera.fov = Math.max(26, Math.min(66, camera.fov + dy * .03)); camera.updateProjectionMatrix(); }
   function redimensionar() { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
-  return { cena, camera, mirar, livre, arrumarMesa, roda, redimensionar, total: pecas.length };
+  return { cena, camera, mirar, livre, chao: ap.chao, andar: vista.andar, arrumarMesa, roda, redimensionar, total: pecas.length };
 }
