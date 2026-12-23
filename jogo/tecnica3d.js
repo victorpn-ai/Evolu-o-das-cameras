@@ -157,7 +157,7 @@ export function montarTecnica({ env, sombra = () => {} }) {
   const RAIO = .2, solidos = [[XE, XD, FUNDO, B.z1], [XE, XE + .42, -1.63, -.47], [XD - .32, XD, -1.93, -.77], [JAN[0] - .05, JAN[1] + .05, -.35, 0]];
   const livre = (x, z) => x > XE + RAIO && x < XD - RAIO && z < -.1 - RAIO && !solidos.some(([a, b, c, d]) => x > a - RAIO && x < b + RAIO && z > c - RAIO && z < d + RAIO);
   return {
-    tecnica: true, cena, camera, mirar, livre, chao: () => 0, tecnico,
+    tecnica: true, cena, camera, mirar, livre, chao: () => 0, tecnico, lugarDaPorta: new THREE.Vector3(1, 1.5, 0),
     andar: (dt) => tecnico.andar(dt, camera),
     roda(dy) { camera.fov = Math.max(26, Math.min(68, camera.fov + dy * .03)); camera.updateProjectionMatrix(); },
     redimensionar() { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); },

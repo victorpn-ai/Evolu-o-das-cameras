@@ -1,7 +1,7 @@
 // Pechinchar com o Mori-san: você mostra um defeito que achou, e ele baixa o preço conforme o tamanho do problema.
 //
 // Regras, para ajustar num lugar só:
-// - Só vale para peça na sacola, e só com o que você já descobriu: o que está à vista, as pistas dos testes ou o laudo do Tanaka-san.
+// - Só vale para peça na sacola, e só com o que você já descobriu: o que está à vista e as pistas dos testes.
 // - O jogador escolhe o que mostrar. Mostrar uma coisa normal como se fosse defeito gasta a paciência dele.
 // - O desconto é uma parte do que aquele defeito tira do valor (PARTE). No junk é menor: o preço já conta com defeito.
 // - Dá para insistir uma vez por defeito: se colar, desce mais (INSISTIR); se não, metade do desconto volta para o preço.
@@ -10,12 +10,11 @@ import { gerador } from "./estoque.js";
 import { cem } from "./balcao.js";
 import { iene } from "./carteira.js";
 import { testesDe, testesFeitos, pistasDe, aVista } from "./inspecao.js";
-import { temLaudo } from "./assistencia.js";
 
 export const PACIENCIA = 3;                         // quantas mancadas ele aguenta por visita
 export const PARTE = { normal: .6, junk: .35 };     // parte da perda de valor que vira desconto
 export const MAXIMO = { normal: .5, junk: .35 };    // desconto total de uma peça
-export const INSISTIR = { mais: 1.4, chance: .5, comLaudo: .8 };
+export const INSISTIR = { mais: 1.4, chance: .5 };
 
 const tipo = (est) => est.junk ? "junk" : "normal";
 export const paciencia = (s) => s.paciencia ?? PACIENCIA;
@@ -28,8 +27,7 @@ export function aplicarCombinado(s, est) {
 // O que dá para mostrar a ele nesta peça: [{ txt, defeito }], com defeito null quando a pista é de coisa normal.
 export function argumentos(s, est) {
   const usados = s.pechinchas?.[est.n]?.usados || [], defeitos = est.estado.defeitos;
-  const l = temLaudo(s, est) ? defeitos.map(d => ({ txt: d.txt, defeito: d }))
-    : [...new Set([...aVista(est.estado), ...testesDe(est).filter(t => testesFeitos(s, est).includes(t.id)).flatMap(t => pistasDe(est, t))])].map(txt => ({ txt, defeito: defeitos.find(d => d.pista === txt) || null }));
+  const l = [...new Set([...aVista(est.estado), ...testesDe(est).filter(t => testesFeitos(s, est).includes(t.id)).flatMap(t => pistasDe(est, t))])].map(txt => ({ txt, defeito: defeitos.find(d => d.pista === txt) || null }));
   return l.filter(a => !usados.includes(a.defeito?.id || a.txt));
 }
 const limitar = (est, p, v) => Math.max(cem(p.de * (1 - MAXIMO[tipo(est)])), cem(v));
@@ -45,7 +43,7 @@ export function mostrar(s, est, a) {
 }
 export function insistir(s, est, { antes, mais }) {
   const p = s.pechinchas[est.n], sorte = gerador((s.semente ^ Math.imul(est.n + 1, 0x9e3779b1) ^ p.usados.length * 7919) >>> 0)();
-  const colou = sorte < (temLaudo(s, est) ? INSISTIR.comLaudo : INSISTIR.chance);
+  const colou = sorte < INSISTIR.chance;
   if (colou) p.por = mais; else { p.por = Math.min(antes, cem((antes + p.por) / 2)); s.paciencia = paciencia(s) - 1; }
   if (p.por === p.de) { delete est.precoDe; est.precoNum = p.de; est.preco = iene(p.de); }
   aplicarCombinado(s, est);
@@ -67,7 +65,7 @@ export function falasDePechincha(x, volta) {
     const as = argumentos(s, i.est), ja = !!s.pechinchas?.[i.est.n];
     if (!as.length) {
       if (ja) return volta(`Da ${i.nome}, ${i.est.preco} é o meu último preço.`);
-      return volta(temLaudo(s, i.est) ? `O laudo do Tanaka diz que a ${i.nome} está perfeita. Se alguma coisa, eu devia era cobrar mais.` : `Baixar por quê? Me mostre um problema na ${i.nome} e a gente conversa. Faça os testes com ela na mão, ou peça um laudo ao Tanaka, aqui em cima, na rua.`);
+      return volta(`Baixar por quê? Me mostre um problema na ${i.nome} e a gente conversa. Faça os testes com ela na mão e volte com o que achar.`);
     }
     return { txt: txt || `${i.nome}, ${i.est.preco}. ${i.est.junk ? "É junk, o preço já conta com defeito. Mas diga" : "E por que eu deveria baixar? Diga"}: o que você achou de errado?`, opcoes: [...as.slice(0, 8).map(a => [a.txt, () => usar(i, a)]), sair] };
   }

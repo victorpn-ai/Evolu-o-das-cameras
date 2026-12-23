@@ -27,5 +27,8 @@ const PASTA = path.join(__dirname, "../jogo/carga/"), W = 960, H = 640;
   await p.evaluate(async () => { loja.irParaCasa(); await loja.aquecer(); });
   await foto("casa", [2.3, 1.6, 2.7], [-.9, 1.0, .5]);
   await foto("cama", [-.15, 1.55, 1.15], [-1.95, .3, 2.85], .4); // luz baixa: hora de dormir
+  await p.evaluate(async () => { loja.voltarDaCasa(); await loja.aquecer(); loja.viajarParaTecnica(); });
+  await p.waitForFunction(() => loja.casa()?.tecnica && !document.getElementById("carga").classList.contains("ver"), null, { polling: 200, timeout: 60000 });
+  await foto("tecnica", [.95, 1.6, -.5], [0, 1.25, -3]);
   await b.close();
 })();

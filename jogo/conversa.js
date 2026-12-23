@@ -75,11 +75,12 @@ export function criarFalas(x) {
   const volta = (txt) => ({ txt, opcoes: [["Outra coisa…", () => menu("Diga.")], ["Obrigado, até mais", null]] });
 
   const pechincha = falasDePechincha(x, volta);
-  const avaliacao = () => volta(`Eu só vendo. Quem abre e diz a verdade é o Tanaka. A oficina dele é na rua, logo ao lado da nossa escada. Ponha a peça na sacola e leve até lá, nem precisa pagar antes: eu confio em você. Ele cobra ${iene(AVALIACAO.fixo)} mais ${AVALIACAO.parte * 100}% do preço, e conserta também.`);
+  const avaliacao = () => volta(`Eu só vendo. Quem abre e diz a verdade é o Tanaka. A oficina dele é na rua, logo ao lado da nossa escada. Mas ele só abre câmera de quem já é dono: primeiro você paga aqui, depois leva até lá. Antes disso, é teste e olho. Ele cobra ${iene(AVALIACAO.fixo)} mais ${AVALIACAO.parte * 100}% do preço, e conserta também.`);
 
   function comecar() {
     const primeira = !m.vezes++, hoje = m.visita === x.SAVE.visitas; m.visita = x.SAVE.visitas;
     let t;
+    const guiada = x.tutorial?.(); if (guiada) { x.gravar?.(); return guiada; } // dia 1 (tutorial.js)
     if (primeira) t = "いらっしゃいませ! Bem-vindo à Kamera Mori. Eu sou o Mori, o dono. Pode mexer em tudo com calma, só não derrube a pilha de caixas. O que você procura?";
     else if (x.sacola.length) t = x.sacola.length === 1 ? `Vai levar a ${x.sacola[0].nome}? Boa companhia para a volta de trem.` : `Sacola com ${x.sacola.length} peças! Quer fechar ou ainda vai olhar?`;
     else if (fechou(x.SAVE)) t = "Já estou quase baixando a porta. Se quiser levar alguma coisa, ainda dá tempo de pagar.";
@@ -96,6 +97,9 @@ export function criarFalas(x) {
     if (vitrine.length) { const p = vitrine.reduce((a, b) => rr(b) > rr(a) || (rr(b) === rr(a) && b.est.precoNum > a.est.precoNum) ? b : a); partes.push(`A mais especial hoje é a ${nomeDe(p.est)}, ${ondeFica(p)}, por ${p.est.preco}. É só pedir que eu abro.`); }
     // a pista do junk é uma só por visita: a marca e o canto, sem dizer o modelo nem o preço
     if (erro.length) { const p = erro[x.SAVE.semente % erro.length]; partes.push(`Ah, e hoje cedo despejei uma caixa inteira ${ondeFica(p)} sem olhar direito. Tinha uma ${p.est.lente ? "lente " : ""}${marca(p.est)} no meio.`); }
+    // etiqueta velha num armário: só o canto, sem dizer a peça
+    const antigas = ps.filter(p => p.est.antiga);
+    if (antigas.length) partes.push(`E ${ondeFica(antigas[x.SAVE.semente % antigas.length])} tem etiqueta que eu não troco faz anos, até amarelou.`);
     return volta(partes.join(" ") || "Hoje está calmo. Mas eu procuraria no junk: é lá que as coisas se escondem.");
   }
 
@@ -118,7 +122,7 @@ export function criarFalas(x) {
     const ano = l?.ano || c?.y;
     const fim = comprada ? "Essa já é sua. Se quiser saber tudo dela, o Tanaka avalia."
       : est.junk ? "Essa é junk: vai no estado, sem garantia nenhuma."
-      : !feitos ? "Se ela funciona? Teste à vontade. Ou leve ao Tanaka, que ele abre e faz um laudo."
+      : !feitos ? "Se ela funciona? Teste à vontade. O Tanaka só abre depois que ela for sua, então olhe bem antes de pagar."
       : feitos < total ? "Vi que você já testou alguma coisa. Falta um pouco ainda, hein?" : "Você já fez todos os testes. Agora sabe tanto quanto eu.";
     const r = volta(`${ano ? `É de ${ano}. ` : ""}${curto} ${fim}`);
     if (c && !lenteFixa(c)) r.opcoes.unshift(["Que lente serve nela?", () => lentePara(c)]);

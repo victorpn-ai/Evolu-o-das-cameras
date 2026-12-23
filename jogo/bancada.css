@@ -27,3 +27,10 @@
 .bn-agora { display: block; margin: 20px auto 12px; padding: 12px 40px; border: 0; border-radius: 999px; background: #e9b44c; color: #1b1610; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
 #bancada .bn-dica { min-height: 3em; text-align: center; font-size: 15px; color: #d8cfc0; } #bancada .bn-dica.bn-bom { color: #8fdca8; } #bancada .bn-dica.bl-ruim { color: #ff9b8a; }
 #dica kbd { margin-right: 5px; padding: 1px 8px; border-radius: 4px; background: #f5d21a; color: #1b1610; font: 700 14px system-ui, sans-serif; }
+/* procura na internet */
+.bn-mercado { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 28px; margin: 14px 0; padding: 12px 14px; border: 1px solid rgba(255,220,160,.22); border-radius: 8px; }
+.bn-mercado ul { list-style: none; margin: 6px 0 0; padding: 0; } .bn-mercado li { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; } .bn-mercado i { font-style: normal; font-variant-numeric: tabular-nums; }
+.alta > b, .alta i { color: #8fdca8; } .baixa > b, .baixa i { color: #ff9b8a; }
+.bn-demanda { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 7px; color: #b9ae9d; } .bn-demanda > b { font-weight: 600; }
+.bn-demanda svg { width: 80px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; } .bn-demanda .meio { stroke: #6b6153; stroke-width: 1; stroke-dasharray: 2 3; } .bn-demanda circle { fill: currentColor; stroke: none; }
+.bn-demanda.alta svg { color: #8fdca8; } .bn-demanda.baixa svg { color: #ff9b8a; }

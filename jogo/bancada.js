@@ -7,6 +7,7 @@ import {
   nivel, material, restamTrabalhos, larguraAlvo, impedeTrabalho, comecarTrabalho, terminarTrabalho,
   reputacao, vagas, proximaVaga, anunciadas, precoOnline, liquido, chance, anunciar, tirarAnuncio,
 } from "./oficina.js";
+import { situacao, mercado, DIAS_NO_GRAFICO } from "./demanda.js";
 
 const ABAS = [["bancada", "Bancada"], ["ferramentas", "Ferramentas"], ["online", "Vender online"]];
 const IDA_E_VOLTA = [0, 2200, 1900, 1600]; // tempo do ponteiro na barra, em ms, por dificuldade
@@ -16,7 +17,18 @@ const nomeDefeito = (id, tipo) => (defeitoDe(tipo, id) || defeitoDe("camera", id
 function el(tag, txt, classe) { const e = document.createElement(tag); if (txt) e.textContent = txt; if (classe) e.className = classe; return e; }
 function botao(txt, acao, dados = {}, classe = "") { const b = el("button", txt, classe); b.type = "button"; b.dataset.acao = acao; Object.assign(b.dataset, dados); return b; }
 
-// x: { avisar(txt, ms), aoMudar(): salva e atualiza a carteira, aoComprarFerramenta(): redesenha a mesa 3D, aoFechar(porGesto) }
+const porcento = (v) => { const p = Math.round((v - 1) * 100); return p > 0 ? `+${p}%` : p < 0 ? `−${-p}%` : "0%"; };
+// Linha da procura de um modelo: selo, gráfico dos últimos dias e o motivo.
+function linhaDemanda(s, c) {
+  const d = situacao(s, c.id), l = el("div", "", "bn-demanda " + d.tipo);
+  const x = (i) => 2 + i * 76 / (DIAS_NO_GRAFICO - 1), y = (v) => 12 - (v - 1) * 20; // 60% a 140% cabem em 24 de altura
+  l.append(el("b", { alta: "▲ Em alta ", baixa: "▼ Em baixa ", normal: "Procura normal " }[d.tipo] + porcento(d.v)));
+  l.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 80 24" role="img" aria-label="Procura nos últimos ${DIAS_NO_GRAFICO} dias: ${d.dias.map(porcento).join(", ")}"><path class="meio" d="M0 12H80"/><polyline points="${d.dias.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ")}"/><circle cx="${x(DIAS_NO_GRAFICO - 1)}" cy="${y(d.v).toFixed(1)}" r="2"/></svg>`);
+  if (d.motivo) l.append(el("span", d.motivo));
+  return l;
+}
+
+// x: { catalogo(): [{ id, nome }] de tudo o que existe, avisar(txt, ms), aoMudar(): salva e atualiza a carteira, aoComprarFerramenta(): redesenha a mesa 3D, aoFechar(porGesto) }
 export function montarTelaBancada(caixa, s, x) {
   let aba = "bancada", jogo = null;
   caixa.innerHTML = `<button type="button" class="bn-fechar" title="Fechar (B ou Esc)" aria-label="Fechar a bancada">×</button><div class="bn-miolo"></div>`;
@@ -38,7 +50,7 @@ export function montarTelaBancada(caixa, s, x) {
 
   function desenharTrabalhos() {
     const nv = nivel(s), sobra = restamTrabalhos(s);
-    raiz.append(el("p", `Nível ${nv.nome}` + (nv.proximo ? ` (${nv.n} de ${nv.proximo[0]} consertos para ${nv.proximo[1]})` : "") + ` · ${sobra ? `dá para fazer mais ${plural(sobra, "conserto", "consertos")} nesta visita` : "sem mais consertos nesta visita"}`, "bn-linha"));
+    raiz.append(el("p", `Nível ${nv.nome}` + (nv.proximo ? ` (${nv.n} de ${nv.proximo[0]} consertos para ${nv.proximo[1]})` : "") + ` · ${sobra ? `dá para fazer mais ${plural(sobra, "conserto", "consertos")} hoje` : "sem mais consertos hoje"}`, "bn-linha"));
     raiz.append(el("p", `Cada conserto tem 3 passos. Acerte ${ACERTOS} para dar certo. Se errar os 3, a peça perde ${pc(ESTRAGO)} do valor. O material é gasto de qualquer jeito.`, "bl-fraco"));
     if (!s.compras.length) { raiz.append(el("p", "A bancada está vazia. Compre alguma coisa na loja: o junk é ótimo para praticar.")); return; }
     const comTrabalho = s.compras.filter(c => !c.anuncio && !c.conserto && (!c.inspecionado || conhecidos(c).length));
@@ -90,27 +102,40 @@ export function montarTelaBancada(caixa, s, x) {
     raiz.append(lista);
   }
 
+  // o que está subindo e caindo na internet hoje, inclusive o que você não tem: ajuda a escolher o que procurar na loja
+  function quadroDoMercado() {
+    const m = mercado(s, x.catalogo?.() || []), q = el("div", "", "bn-mercado"), meus = new Set(s.compras.map(c => c.id));
+    for (const [tipo, nome] of [["alta", "▲ Mais procuradas hoje"], ["baixa", "▼ Em baixa hoje"]]) {
+      const col = el("div", "", tipo), ul = el("ul"); col.append(el("b", nome), ul);
+      for (const p of m[tipo]) { const li = el("li"); li.append(el("span", p.nome + (meus.has(p.id) ? " (você tem)" : "")), el("i", porcento(p.v))); ul.append(li); }
+      if (!m[tipo].length) ul.append(el("li", "Nada fora do normal."));
+      q.append(col);
+    }
+    return q;
+  }
   function desenharOnline() {
     const no = anunciadas(s), v = vagas(s), prox = proximaVaga(s);
     raiz.append(el("p", `${no.length} de ${v} anúncios no ar · ${plural(reputacao(s), "ponto", "pontos")} de reputação` + (prox ? ` (com ${prox[0]}, cabem ${prox[1]} anúncios)` : ""), "bn-linha"));
-    raiz.append(el("p", `O resultado sai quando você volta à loja em outro dia. O site fica com ${pc(TAXA)} e o envio custa ${iene(FRETE)}. Os defeitos que você conhece vão no anúncio. Se o comprador achar um defeito sério que você não viu, ele devolve a peça e a sua reputação cai.`, "bl-fraco"));
+    raiz.append(el("p", `O resultado sai no dia seguinte, depois de dormir. O site fica com ${pc(TAXA)} e o envio custa ${iene(FRETE)}. A procura de cada modelo muda com os dias e puxa o preço junto. Os defeitos que você conhece vão no anúncio. Se o comprador achar um defeito sério que você não viu, ele devolve a peça e a sua reputação cai.`, "bl-fraco"));
+    raiz.append(quadroDoMercado());
     if (!s.compras.length) { raiz.append(el("p", "Você ainda não tem nada para anunciar.")); return; }
     const lista = el("div", "", "bl-lista"), livres = s.compras.filter(c => !c.anuncio && !c.conserto).reverse();
     for (const c of no) {
       const card = cartao(c, valor(c)); card.classList.add("bn-noar");
       const bs = el("div", "", "bl-botoes");
       bs.append(el("span", `No ar por ${iene(c.anuncio.preco)}. Você recebe ${iene(liquido(c.anuncio.preco))}.`), botao("Tirar o anúncio", "tirar", { i: i(c) }));
-      card.append(bs); lista.append(card);
+      card.append(linhaDemanda(s, c), bs, el("div", `Hoje, ${pc(chance(s, c, c.anuncio.faixa))} de chance por dia. O preço é o do dia em que você anunciou.`, "bl-fraco")); lista.append(card);
     }
     for (const c of livres) {
       const card = cartao(c, valor(c)), sabe = conhecidos(c), bs = el("div", "", "bn-precos");
+      card.append(linhaDemanda(s, c));
       if (sabe.length) card.append(el("div", `No anúncio: ${sabe.map(d => nomeDefeito(d, c.tipo).toLowerCase()).join(", ")}.`, "bl-fraco"));
       if (!c.inspecionado) card.append(el("div", "Pode ter defeito escondido. Teste na bancada ou leve ao Tanaka-san antes de anunciar.", "bl-ruim bn-obs"));
-      if (liquido(precoOnline(c, "alto")) <= 0) card.append(el("div", "Vale tão pouco que o envio come o lucro.", "bl-fraco"));
+      if (liquido(precoOnline(s, c, "alto")) <= 0) card.append(el("div", "Vale tão pouco que o envio come o lucro.", "bl-fraco"));
       else {
         for (const [id, p] of Object.entries(PRECOS)) {
-          const preco = precoOnline(c, id), b = botao("", "anunciar", { i: i(c), faixa: id });
-          b.append(el("b", p.nome), el("span", `${iene(preco)}, você recebe ${iene(Math.max(0, liquido(preco)))}`), el("span", `${pc(chance(s, c, id))} de chance por visita`));
+          const preco = precoOnline(s, c, id), b = botao("", "anunciar", { i: i(c), faixa: id });
+          b.append(el("b", p.nome), el("span", `${iene(preco)}, você recebe ${iene(Math.max(0, liquido(preco)))}`), el("span", `${pc(chance(s, c, id))} de chance por dia`));
           b.disabled = no.length >= v || liquido(preco) <= 0; bs.append(b);
         }
         card.append(bs);

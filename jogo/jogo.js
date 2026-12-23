@@ -8,10 +8,12 @@ import { GLTFLoader } from "./vendor/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "./vendor/addons/libs/meshopt_decoder.module.js";
 import { RoomEnvironment } from "./vendor/addons/environments/RoomEnvironment.js";
 import { MODELOS } from "./modelos.js";
-import { criarEstoque, gerador, faixaIene, forma as formaDe } from "./estoque.js";
+import { criarEstoque, gerador, faixaIene, MUSEU, marcaDe, forma as formaDe } from "./estoque.js";
+import { criarSinais } from "./marcas.js";
 import { PECAS_VISUAIS, criarLotes, malhaSolta, montarCamera, lenteVisual } from "./provisorias.js";
+import { criarTutorial } from "./tutorial.js";
 import * as carga from "./carregamento.js";
-import { carregar, salvar, encerrarVisita, registro, iene as ieneFmt } from "./carteira.js";
+import { carregar, salvar, zerar, encerrarVisita, registro, iene as ieneFmt } from "./carteira.js";
 import { desenharAlbum, conferirConquistas } from "./album.js";
 import { desenharBalcao, buscarNaOficina, socorro, vender, consertar, contaTroca, entregarNaTroca, impedimento, restam } from "./balcao.js";
 import { montarCasa, CABEM } from "./casa.js";
@@ -20,7 +22,7 @@ import { montarEscada, naPortaDaOficina, SAIDA_DA_OFICINA } from "./escada.js";
 import { montarTecnica } from "./tecnica3d.js";
 import { criarVendedor } from "./vendedor.js";
 import { tocar, pararTeste, tocarTeste } from "./sons.js";
-import { desenharAssistencia, avaliarDaLoja, avaliarMinha, falaLaudo, textoLaudo, temLaudo, TECNICO } from "./assistencia.js";
+import { desenharAssistencia, avaliarMinha, falaLaudo, TECNICO } from "./assistencia.js";
 import { aplicarCombinado } from "./pechincha.js";
 import { montarConversa, criarFalas, NOME as VENDEDOR } from "./conversa.js";
 import { receberOnline } from "./oficina.js";
@@ -65,6 +67,9 @@ const COM_MODELO = new Map(MODELOS.filter(m => m.ficha).map(m => [m.ficha, m]));
 // Os destaques do dono (3 prateleiras abaixo da plaquinha vermelha, 12 vagas) mostram câmeras que já têm modelo 3D.
 // Com até 12 modelos, todos aparecem em toda visita; com mais, o sorteio escolhe 12.
 const DESTAQUES = ESTOQUE ? ESTOQUE.embaralha([...COM_MODELO.keys()]).slice(0, 12).map(id => ESTOQUE.reservar(id)).filter(Boolean) : [];
+{ // as da mesma marca ficam lado a lado
+  const ordem = [...new Set(DESTAQUES.map(d => marcaDe(d.camera)))]; DESTAQUES.sort((a, b) => ordem.indexOf(marcaDe(a.camera)) - ordem.indexOf(marcaDe(b.camera)));
+}
 const nomeCamera = (c) => !c ? "" : (c.n || "").startsWith(c.b || "\u0000") ? c.n : `${c.b || ""} ${c.n || ""}`.trim();
 const nomeItem = (it) => it?.lente ? it.lente.nome : nomeCamera(it?.camera);
 
@@ -323,8 +328,9 @@ const NOTA_JP = { A: ["美品", "#1f6b45"], B: ["良品", "#1b3f8f"], C: ["並�
 // desenha uma etiqueta (w × h px) em g, a partir de (ox, oy)
 function desenharEtiqueta(g, ox, oy, w, h, est) {
   const nome = est.lente ? est.lente.nome : nomeCamera(est.camera), [jp, corJp] = NOTA_JP[est.estado?.nota] || ["", "#222"];
-  g.fillStyle = "#fbf8ef"; g.fillRect(ox, oy, w, h);
-  g.fillStyle = "#c3261c"; g.fillRect(ox, oy, w, h * .07);
+  // etiqueta de anos atrás: papel amarelado e faixa desbotada (é a pista de que o preço ficou velho)
+  g.fillStyle = est.antiga ? "#ead9a8" : "#fbf8ef"; g.fillRect(ox, oy, w, h);
+  g.fillStyle = est.antiga ? "#b98d68" : "#c3261c"; g.fillRect(ox, oy, w, h * .07);
   g.fillStyle = "#1a1a1a"; g.textBaseline = "top"; g.textAlign = "left";
   // nome em até duas linhas, diminuindo a letra até caber
   let tam = h * .2, linhas;
@@ -498,6 +504,24 @@ function filaCaixotes(cx, cz, comp, giro, empilha = .35) {
 // (cx, cz): centro no chão; giro: para onde a frente de vidro aponta (0 = +z); larg: largura da frente.
 // estoque: de que seção vêm as câmeras (veja LUGARES em estoque.js); cameras: fração da fileira que é câmera.
 const PE_ARMARIO = .4; // base fechada: a prateleira mais baixa fica nesta altura, para não precisar buscar peça no chão
+const SINAIS = criarSinais(cena, FONTE); // faixas e placas das áreas de cada marca (marcas.js)
+// Que marca fica em cada pedaço de prateleira: lista de [{ x0, x1, zona }] por prateleira. Armário largo tem duas colunas.
+// As marcas descem pela coluna da esquerda e sobem pela da direita, então a área de cada uma é um bloco só.
+// A prateleira dos destaques segue a marca das câmeras com modelo 3D que estão nela.
+function areasDeMarca(larg, prat, lugar, destaques) {
+  const areas = Array.from({ length: prat }, () => []), cols = larg >= 1.8 ? 2 : 1, meia = larg / 2 - .03, celulas = [];
+  if (!ESTOQUE) return areas.map(() => [{ x0: -meia, x1: meia, zona: null }]);
+  for (let c = 0; c < cols; c++) for (let i = 0; i < prat; i++) { const k = c ? i : prat - 1 - i; if (!destaques.includes(k)) celulas.push([k, c]); }
+  ESTOQUE.zonas(lugar, celulas.length).forEach((zona, i) => { const [k, c] = celulas[i], l = 2 * meia / cols; areas[k][c] = { x0: -meia + c * l, x1: -meia + (c + 1) * l, zona }; });
+  destaques.forEach((k, linha) => {
+    for (let i = 0; i < 4; i++) {
+      const d = DESTAQUES[linha * 4 + i], marca = d ? marcaDe(d.camera) : null, ult = areas[k].at(-1), x1 = i === 3 ? meia : ([.235, .5, .765][i] - .5) * larg;
+      if (ult && (!marca || ult.zona.marca === marca)) ult.x1 = x1;
+      else areas[k].push({ x0: ult ? ult.x1 : -meia, x1, zona: marca ? ESTOQUE.zonaDaMarca(marca) : null });
+    }
+  });
+  return areas;
+}
 const passoPrateleira = (alt, prat) => (alt - .1 - PE_ARMARIO) / prat;
 function armario(cx, cz, giro, larg, { alt = 1.95, prof = .45, prat = alt > 1.9 ? 7 : 6, topo = true, nome = null, estoque = "misto", cameras = .5, destaques = [] } = {}) {
   const g = new THREE.Group(); g.position.set(cx, 0, cz); g.rotation.y = giro; cena.add(g);
@@ -525,6 +549,15 @@ function armario(cx, cz, giro, larg, { alt = 1.95, prof = .45, prat = alt > 1.9 
   caixa(larg, .03, .03, 0, pe, zf - .015, M.aluminio, false, g);
   // prateleiras de vidro e mercadoria
   const passoPrat = passoPrateleira(alt, prat), ys = Array.from({ length: prat }, (_, i) => pe + .01 + i * passoPrat);
+  const lugar = cameras ? estoque : "lentes", areas = areasDeMarca(larg, prat, lugar, destaques), placas = [], postas = new Set();
+  for (let k = prat - 1; k >= 0; k--) for (const { x0, x1, zona } of areas[k]) {
+    if (!zona) continue;
+    SINAIS.faixa(base, x0 + .004, x1 - .004, ys[k] - .008, k ? zf - .024 : zf + .003, zona.marca);
+    // a placa vai na prateleira mais alta da área, pendurada na de cima
+    if (postas.has(zona) || destaques.includes(k)) continue;
+    postas.add(zona);
+    const x = (x0 + x1) / 2, y = ys[k] + passoPrat - .026; SINAIS.placa(base, x, y, zf - .024, zona.marca); placas.push([x, y - SINAIS.PLACA[1] / 2, ...SINAIS.PLACA]);
+  }
   const frenteMax = zf - .09; // até onde as peças vêm; depois delas ficam as etiquetas
   ys.forEach((y, k) => {
     if (k > 0) caixa(larg - .05, .01, prof - .05, 0, y, -.005, M.vidro, false, g);
@@ -548,19 +581,22 @@ function armario(cx, cz, giro, larg, { alt = 1.95, prof = .45, prat = alt > 1.9 
         VAGAS.destaques[m.n] = { ..._v.set(x0 + .09, y + .006, .03).applyMatrix4(base), giro, ids: [p.id], livre: true };
         x = x0 + .19; continue;
       }
-      const est = acaso() < cameras ? (ESTOQUE?.tirar(estoque) || { forma: sorteia(["slr", "slr", "rf", "compacta"]) }) : null;
-      const estL = est ? null : ESTOQUE?.tirar("lentes");
+      const { zona, x1: fimArea } = areas[k].find(a => x < a.x1 - .02) || areas[k].at(-1);
+      // marca sem lentes no site enche a área dela só com câmeras
+      const est = cameras && (acaso() < cameras || (zona && !ESTOQUE.temLente(zona))) ? (ESTOQUE?.tirar(estoque, zona) || { forma: sorteia(["slr", "slr", "rf", "compacta"]) }) : null;
+      const estL = est ? null : ESTOQUE?.tirar("lentes", zona);
       let p = medir(b => est ? camera35(b, est.forma, est.camera ? est : null) : lenteSolta(b, false, estL)), ry = rnd(-.1, .1), cx = girada(p.cx, ry);
       // lente comprida demais para a prateleira fica em pé
       if (!est && cx.max.z - cx.min.z > frenteMax - zt - .04) { p.tirar(); p = medir(b => lenteSolta(b, true, estL, estL?.tam ?? { r: .035, c: .1 })); cx = girada(p.cx, ry); }
       const l = cx.max.x - cx.min.x;
-      if (x + l > (m ? m.x - .1 : fim)) { p.tirar(); if (!m) break; x = m.x - .1; continue; }
+      const ate = m && m.x - .1 < fimArea ? m.x - .1 : Math.min(fim, fimArea);
+      if (x + l > ate) { p.tirar(); if (ate === fim) break; x = Math.max(ate, x + .001); continue; } // não coube: pula para o destaque ou para a área vizinha
       colocar(p, x, ry, est?.camera ? est : estL);
       x += Math.max(.062, l + rnd(.008, .025));
     }
     // fileira de trás: lentes em pé, mais apertadas, onde as da frente deixam espaço
     for (let x = -larg / 2 + .03; ;) {
-      const estL = ESTOQUE?.tirar("lentes"), tam = estL?.tam ?? { r: rnd(.026, .042), c: rnd(.035, .13) }, l = tam.r * 2, z = zt + .04;
+      const estL = ESTOQUE?.tirar("lentes", (areas[k].find(a => x < a.x1 - .03) || areas[k].at(-1)).zona), tam = estL?.tam ?? { r: rnd(.026, .042), c: rnd(.035, .13) }, l = tam.r * 2, z = zt + .04;
       for (let o; (o = naFrente.find(([a, b, zi]) => zi < z + l + .004 && a < x + l + .004 && b > x - .004));) x = o[1] + .006;
       if (x + l > larg / 2 - .03) break;
       lenteSolta(base.clone().multiply(mat(x + tam.r, y + .006, z + tam.r)), true, estL, tam);
@@ -581,7 +617,7 @@ function armario(cx, cz, giro, larg, { alt = 1.95, prof = .45, prat = alt > 1.9 
   }
   if (nome) quadro(placa([nome[0], [nome[1], .5]], { w: 256, h: 64, fundo: "#1e3c8c" }), Math.min(.6, larg * .5), .15, 0, alt - .09, zf + .012, 0, g);
   // papeizinhos colados no vidro
-  const colados = [[xPerfil, 1, .03, 2]]; // o perfil da porta também conta
+  const colados = [[xPerfil, 1, .03, 2], ...placas]; // o perfil da porta e as placas das marcas também contam
   for (let i = 0; i < Math.round(larg * 1.2); i++) {
     const l = lugarLivre(colados, .09, .12, () => [rnd(-.45, .45) * larg, rnd(pe + .1, 1.6)]);
     if (l) quadro(papel(acaso() < .3 ? "foto" : "aviso"), .09, .12, l[0], l[1], zf + .004, 0, g, rnd(-.04, .04));
@@ -680,7 +716,9 @@ quadro(placa(["ジャンク", ["現状品 · ¥1,000", .5]], { w: 256, h: 160, f
       p.por(mat(x - cx.min.x, y, z - cx.max.z, ry)); depois?.(p.id, x + l / 2); x += l + rnd(.015, .035);
     }
   };
-  emFila(.352, z0 - .13, .15, m => cameraDoEstoque(m, "raras"), (id, x) => etiquetaPreco(b, x, .368, z0 - .06, .032, ITENS[id]));
+  let doDia = ESTOQUE?.pecaDoDia(); // em algumas visitas, a primeira peça é a do dia
+  if (doDia) quadro(placa(["本日の一品", ["PEÇA DO DIA", .7]], { w: 256, h: 96, fundo: "#c79a2b", cor: "#1a1206", borda: "#1a1206" }), .16, .06, x0 + .13, .3, z0 + .004);
+  emFila(.352, z0 - .13, .15, m => { const d = doDia; doDia = null; return d ? camera35(m, d.forma, d) : cameraDoEstoque(m, "raras"); }, (id, x) => etiquetaPreco(b, x, .368, z0 - .06, .032, ITENS[id]));
   emFila(.609, zc + .1, .2, m => lenteSolta(m, false, ESTOQUE?.tirar("lentesRaras")));
   caixa(.45, .004, .32, 1.35, .982, zc + .04, M.tapeteVerde, false);
   caixa(.3, .13, .26, 2.05, 1.045, zc - .05, M.fundoArmario);
@@ -740,6 +778,7 @@ quadro(placa(["ジャンク", ["現状品 · ¥1,000", .5]], { w: 256, h: 160, f
 
 montarInstancias();
 montarEtiquetas();
+SINAIS.montar();
 // o que você já comprou nesta visita não volta para a prateleira quando a página recarrega
 const LEVADAS = new Set(SAVE.levadas);
 { const ids = Object.keys(ITENS).filter(id => LEVADAS.has(ITENS[id].n)).map(Number); if (ids.length) { esconderItens(ids); for (const id of ids) delete ITENS[id]; } }
@@ -1000,13 +1039,12 @@ function mostrarFicha(u) {
     const feitos = testesFeitos(SAVE, est), naMao = segurando?.p.userData === u;
     const pista = (rotulo, txt) => { const d = el("div", "", "pista"); d.append(el("b", rotulo), txt); box.append(d); };
     const vista = aVista(e), testes = testesDe(est);
-    if (temLaudo(SAVE, est)) { box.append(el("h3", "Laudo")); pista(TECNICO, textoLaudo(est)); }
     if (naMao || vista.length || feitos.length) box.append(el("h3", "Testes"));
     for (const t of vista) pista("À vista", t);
     for (const t of testes) if (feitos.includes(t.id)) for (const x of pistasDe(est, t)) pista(t.nome, x);
     if (naMao) testes.forEach((t, i) => {
       if (feitos.includes(t.id)) return;
-      const b = el("button", "", "teste"); b.append(el("kbd", String(i + 1)), " " + t.nome, el("i", SAVE.livre ? "" : `${t.min} min`));
+      const b = el("button", "", "teste"); b.dataset.teste = t.id; b.append(el("kbd", String(i + 1)), " " + t.nome, el("i", SAVE.livre ? "" : `${t.min} min`));
       b.disabled = !!inspecao || !daTempo(SAVE, t); b.addEventListener("click", () => testar(t)); box.append(b);
     });
     else if (!feitos.length) box.append(el("div", "Você ainda não testou esta peça.", "fraco"));
@@ -1206,11 +1244,10 @@ function porNaSacola() {
   sacola.push({ p, est, nome: u.nome || nomeItem(est) });
   atualizarSombras(); miraForcada = true;
   const t = totalSacola();
-  avisar(`${u.nome} na sacola (${est.preco}).` + (t > SAVE.dinheiro ? ` Passou da carteira: faltam ${ieneFmt(t - SAVE.dinheiro)}.` : ` Pague no balcão do fundo, ou leve antes ao ${TECNICO}, na rua, para avaliar.`), 4500);
+  avisar(`${u.nome} na sacola (${est.preco}).` + (t > SAVE.dinheiro ? ` Passou da carteira: faltam ${ieneFmt(t - SAVE.dinheiro)}.` : ` Pague no balcão do fundo, ou fale com o ${VENDEDOR} para pechinchar.`), 4500);
   atualizarBolso();
 }
 function tirarDaSacola(i) {
-  if (casa || camera.position.z > 0) { avisar("Para devolver uma peça à prateleira, volte à loja."); return; }
   const x = sacola.splice(i, 1)[0]; if (!x) return;
   x.p.visible = true; pegaveis.push(x.p);
   atualizarSombras(); miraForcada = true;
@@ -1223,7 +1260,7 @@ function pagar(troca = []) {
   const t = totalSacola();
   const conta = contaTroca(troca, t);
   if (conta.pagar > SAVE.dinheiro) { avisar(`Faltam ${ieneFmt(conta.pagar - SAVE.dinheiro)}. Aperte Tab e devolva alguma peça.`, 4500); return; }
-  for (const x of sacola) { const laudo = temLaudo(SAVE, x.est); SAVE.compras.push({ ...registro(x.est, SAVE.visitas, [...testesFeitos(SAVE, x.est), ...laudo ? ["laudo"] : []]), nome: x.nome, inspecionado: laudo }); SAVE.levadas.push(x.est.n); cena.remove(x.p); }
+  for (const x of sacola) { SAVE.compras.push({ ...registro(x.est, SAVE.visitas, [...testesFeitos(SAVE, x.est)]), nome: x.nome, inspecionado: false }); SAVE.levadas.push(x.est.n); cena.remove(x.p); }
   if (troca.length) entregarNaTroca(SAVE, troca, t);
   SAVE.dinheiro += conta.troco - conta.pagar; SAVE.gasto += t;
   const n = sacola.length; sacola.length = 0; vendedor.gesto("aceno"); tocar("arigatou-gozaimashita", vendedor);
@@ -1269,7 +1306,7 @@ const balcao = document.getElementById("balcao"), balcaoMiolo = balcao.querySele
 const troca = new Set(); // peças marcadas para dar na troca
 let confirmarVenda = null, naAssistencia = false;
 const balcaoAberto = () => balcao.classList.contains("ver");
-const desenhaBalcao = () => naAssistencia ? desenharAssistencia(balcaoMiolo, SAVE, { sacola }) : desenharBalcao(balcaoMiolo, SAVE, { sacola, troca, confirmar: confirmarVenda });
+const desenhaBalcao = () => naAssistencia ? desenharAssistencia(balcaoMiolo, SAVE) : desenharBalcao(balcaoMiolo, SAVE, { sacola, troca, confirmar: confirmarVenda });
 function abrirBalcao(tecnica = false) {
   if (!tecnica && !pertoDoCaixa()) { avisar(`Para vender ou trocar, vá até o balcão do fundo, à direita. Para avaliar ou consertar, vá ao ${TECNICO}, na rua, ao lado da escada.`, 5000); return; }
   naAssistencia = tecnica; if (tecnica) casa?.tecnico.gesto("aceno");
@@ -1293,17 +1330,14 @@ balcao.addEventListener("click", e => {
   confirmarVenda = null;
   if (acao === "avaliar") {
     // a hora da verdade: só aqui o jogo diz o nome dos defeitos, o valor e se foi bom negócio
-    if (avaliarMinha(SAVE, c) !== null) avisar(falaLaudo((c.defeitos || []).map(id => defeitoDe(c.tipo, id)?.txt || id), c.pago, c.valor, true), 7000);
+    if (avaliarMinha(SAVE, c) !== null) avisar(falaLaudo((c.defeitos || []).map(id => defeitoDe(c.tipo, id)?.txt || id), c.pago, c.valor), 7000);
     setTimeout(conquistas, 7200);
-  } else if (acao === "avaliar-sacola") {
-    const { est } = sacola[+b.dataset.i];
-    if (avaliarDaLoja(SAVE, est) !== null) avisar(falaLaudo(est.estado.defeitos.map(d => d.txt), est.precoNum, est.valor, false), 7000);
   } else if (acao === "vender") {
     if (antesDe !== c) confirmarVenda = c;
     else { conquistas(); const v = vender(SAVE, c); if (v) avisar(`Vendida: ${c.nome} por ${ieneFmt(v)}.`, 4000); }
   } else if (acao === "consertar") {
     const v = consertar(SAVE, c, b.dataset.id);
-    if (v) avisar(`${c.nome} foi para a oficina (${ieneFmt(v)}). Fica pronta na próxima visita.`, 4000);
+    if (v) avisar(`${c.nome} foi para a oficina (${ieneFmt(v)}). Fica pronta amanhã.`, 4000);
   } else if (acao === "trocar") {
     if (troca.has(c)) troca.delete(c); else if (!impedimento(c, SAVE) && troca.size < restam(SAVE)) troca.add(c);
   } else if (acao === "fechar-troca") {
@@ -1324,16 +1358,52 @@ const conversa = montarConversa({
   aoFechar: (despediu) => { if (despediu) { vendedor.gesto("tchau"); tocar("arigatou", vendedor); } controles.enabled = !segurando; miraForcada = true; if (controles.isLocked || arrasto) mira.style.display = "block"; },
 });
 const falas = criarFalas({
+  tutorial: () => tutorial.fala(),
   SAVE, sacola, ultima: () => ultimaPeca, gravar: () => salvar(SAVE), pagar: () => pagar(), abrirBalcao: () => { conversa.fechar(); abrirBalcao(); },
   mudouPreco() { for (const { p, est } of sacola) p.userData.preco = est.preco; salvar(SAVE); atualizarBolso(); },
   // peças à venda agora, com o lugar delas na loja (sem repetir as que têm modelo solto e sem as da sacola)
-  pecas: () => {
-    const m = new Map(), fora = new Set([...sacola.map(i => i.est.n), ...SAVE.levadas]), v = new THREE.Vector3();
-    for (const it of Object.values(ITENS)) if (!fora.has(it.n) && it.precoNum) { v.setFromMatrixPosition(it.base); m.set(it.n, { est: it, x: v.x, z: v.z }); }
-    for (const p of pegaveis) { const e = p.userData.est; if (e?.precoNum && !fora.has(e.n) && !m.has(e.n)) m.set(e.n, { est: e, x: p.position.x, z: p.position.z }); }
-    return [...m.values()];
-  },
+  pecas: () => pecasAVenda(),
 });
+function pecasAVenda() {
+  const m = new Map(), fora = new Set([...sacola.map(i => i.est.n), ...SAVE.levadas]), v = new THREE.Vector3();
+  for (const it of Object.values(ITENS)) if (!fora.has(it.n) && it.precoNum) { v.setFromMatrixPosition(it.base); m.set(it.n, { est: it, x: v.x, y: v.y, z: v.z }); }
+  for (const p of pegaveis) { const e = p.userData.est; if (e?.precoNum && !fora.has(e.n) && !m.has(e.n)) m.set(e.n, { est: e, x: p.position.x, y: p.position.y, z: p.position.z }); }
+  return [...m.values()];
+}
+// ---------- tutorial do dia 1 (tutorial.js) ----------
+const PORTA_DA_OFICINA = new THREE.Vector3(SAIDA_DA_OFICINA.x, OLHO + escada.chao(SAIDA_DA_OFICINA.z), SAIDA_DA_OFICINA.z - .75);
+const tutorial = criarTutorial({
+  SAVE, sacola, salvar: () => salvar(SAVE), janela: balcaoAberto,
+  casa: () => casa?.tecnica ? null : casa, // o apartamento; na oficina do Tanaka-san, naTecnica() é verdadeiro
+  naTecnica: () => !!casa?.tecnica,
+  // Para onde o alfinete aponta: de fora da oficina, para a porta dela na rua; lá dentro, a volta é pela porta.
+  tecnico: { get rosto() { return casa?.tecnica ? casa.tecnico.rosto : PORTA_DA_OFICINA; } },
+  vendedor: { get rosto() { return casa?.tecnica ? casa.lugarDaPorta : vendedor.rosto; } },
+  pecas: () => pecasAVenda(), naMao: () => segurando?.p.userData.est || null,
+  lugarDaPeca(n) {
+    const p = pegaveis.find(p => p.userData.est?.n === n); if (p) return p.position.clone().setY(p.position.y + (p.userData.alt || .08));
+    const it = Object.values(ITENS).find(i => i.n === n); if (!it) return null;
+    const v = new THREE.Vector3().setFromMatrixPosition(it.base); v.y += .09; return v;
+  },
+  livre: () => (controles.isLocked || arrasto) && !conversa.aberta() && !guia.aberto() && !balcaoAberto() && !albumAberto() && !bancada.aberta(),
+});
+{
+  const faixa = document.querySelector("#entrada .primeiro-dia"), b = document.getElementById("comecar-tutorial"), zero = document.getElementById("do-zero");
+  const rotulo = () => {
+    b.textContent = tutorial.ativo() ? "Pular o tutorial" : "Fazer o tutorial";
+    faixa.textContent = !tutorial.ativo() || SAVE.tutorial.falou ? "" : `É o seu primeiro dia: o ${VENDEDOR} espera você no balcão do fundo.`;
+    zero.hidden = SAVE.dia <= 1 && !SAVE.compras.length;
+  };
+  b.addEventListener("click", e => { e.stopPropagation(); tutorial.ativo() ? tutorial.terminar() : tutorial.recomecar(); rotulo(); });
+  // apaga o save: pede um segundo clique
+  zero.addEventListener("click", e => {
+    e.stopPropagation();
+    if (!zero.classList.contains("certeza")) { zero.classList.add("certeza"); zero.textContent = "Apagar dinheiro e coleção? Clique de novo"; return; }
+    zerar(); location.reload();
+  });
+  zero.addEventListener("pointerleave", () => { zero.classList.remove("certeza"); zero.textContent = "Começar do zero"; });
+  rotulo(); new MutationObserver(rotulo).observe(document.getElementById("entrada"), { attributes: true, attributeFilter: ["style"] });
+}
 function conversar() {
   for (const k in teclas) teclas[k] = false;
   controles.enabled = false; mira.style.display = "none"; dica.classList.remove("ver"); painel.classList.remove("ver"); painelSacola.classList.remove("ver");
@@ -1396,7 +1466,7 @@ const espera = (ms) => new Promise(ok => setTimeout(ok, ms));
 // nada disso acontecer enquanto você anda. Internet lenta não prende: depois de 8 s entra assim mesmo.
 async function aquecer() {
   const cenas = casa ? [casa.cena] : [escada.cena, cena], cam = casa ? casa.camera : camera;
-  await Promise.race([espera(8000), Promise.allSettled([...glbs.values()]).then(() => espera(0))]);
+  await Promise.race([espera(8000), Promise.allSettled([...glbs.values(), casa?.pronto]).then(() => espera(0))]);
   await Promise.race([espera(8000), Promise.allSettled(cenas.map(c => renderer.compileAsync(c, cam)))]);
   if (!casa) lotes.atualizar(cam, true);
   for (const c of cenas) { // desenha uma vez também o que está fora da vista
@@ -1407,13 +1477,13 @@ async function aquecer() {
   atualizarSombras();
 }
 const naFita = (lugar) => ({ lugar, marca: `DIA ${SAVE.dia}` });
-const semSacola = () => { if (sacola.length) avisar("Volte à loja e pague ou devolva o que está na sacola antes de ir para casa (Tab mostra a sacola).", 4500); return !sacola.length; };
+const semSacola = () => { if (sacola.length) avisar("Pague ou devolva o que está na sacola antes de ir para casa (Tab mostra a sacola).", 4500); return !sacola.length; };
 function viajarParaCasa(pelaPorta = false) {
   if (passando || !semSacola()) return;
   if (!controles.isLocked && !arrasto) travarMouse(); // agora, enquanto a tecla ainda vale como permissão
   viajar({ de: naFita(pelaPorta ? "rua" : "loja"), para: naFita("casa"), texto: "Indo para casa" }, () => irParaCasa({ pelaPorta }));
 }
-// A oficina do Tanaka-san, na rua: dá para levar a sacola sem ter pago (tecnica3d.js e assistencia.js).
+// A oficina do Tanaka-san, na rua (tecnica3d.js e assistencia.js).
 function viajarParaTecnica() {
   if (passando) return;
   viajar({ de: naFita("rua"), para: naFita("tecnica"), texto: "Assistência técnica", detalhe: `${TECNICO} está na bancada` }, () => {
@@ -1456,6 +1526,7 @@ function irParaCasa({ pelaPorta = false, acordou = false } = {}) {
 }
 // bancada de trabalho em casa: testar, consertar, ferramentas e venda online (bancada.js e oficina.js)
 const bancada = montarTelaBancada(document.getElementById("bancada"), SAVE, {
+  catalogo: () => [...CATALOGO.filter(c => !MUSEU.has(c.id)).map(c => ({ id: c.id, nome: !c.b || c.b === "URSS" || c.n.includes(c.b) ? c.n : `${c.b} ${c.n}` })), ...Object.values(LENTES)],
   avisar, aoMudar() { conquistas(); atualizarBolso(); }, aoComprarFerramenta() { casa?.arrumarMesa(SAVE.ferramentas); }, aoFechar: retomarCasa,
 });
 // O que está na mira dentro de casa: uma peça da estante, a mesa ou o notebook.
@@ -1575,6 +1646,7 @@ addEventListener("pointermove", (e) => {
 const teclas = {};
 addEventListener("keydown", e => {
   if (passando || carga.cobre()) { if (e.code === "Tab") e.preventDefault(); return; }
+  if (!conversa.aberta() && !guia.aberto() && !balcaoAberto() && !bancada.aberta() && tutorial.tecla(e)) return;
   if (guia.aberto()) { if (!e.repeat || e.code.startsWith("Arrow")) guia.tecla(e); else if (e.code === "Tab") e.preventDefault(); return; }
   if (conversa.aberta()) { if (e.code !== "KeyG") { if (!e.repeat) conversa.tecla(e); else if (e.code === "Tab") e.preventDefault(); return; } conversa.fechar(); }
   if (bancada.aberta() && (bancada.trabalhando() || e.code !== "KeyG")) { bancada.tecla(e); return; }
@@ -1587,7 +1659,7 @@ addEventListener("keydown", e => {
     if (e.code === "KeyV") abrirBalcao(true);
     if (e.code === "KeyH") avisar("Saia para a rua primeiro: a porta fica atrás de você.", 3500);
     if (e.code === "KeyX" && !e.ctrlKey && !e.metaKey) agachado = !agachado;
-    if (e.code === "Tab") { e.preventDefault(); painelSacola.classList.toggle("ver"); atualizarBolso(); }
+    if (e.code === "Tab") e.preventDefault();
     if (e.code === "KeyP") alternarMedidor();
     return;
   }
@@ -1600,7 +1672,7 @@ addEventListener("keydown", e => {
   if (e.code === "KeyC" && segurando) porNaSacola();
   if (e.code === "KeyB") pagar();
   if (e.code === "KeyV") abrirBalcao();
-  if (segurando && /^Key[WASD]$/.test(e.code)) avisar(`Para andar com esta peça, aperte C: ela vai na sacola, sem pagar ainda. O ${TECNICO}, na rua, avalia o que está nela.`, 5000);
+  if (segurando && /^Key[WASD]$/.test(e.code)) avisar(`Para andar com esta peça, aperte C: ela vai na sacola, sem pagar ainda.`, 5000);
   if (e.code === "KeyL") { albumAberto() ? fecharAlbum() : abrirAlbum(); return; }
   if (e.code === "Escape" && albumAberto()) fecharAlbum();
   if (e.code === "Tab") { e.preventDefault(); painelSacola.classList.toggle("ver"); atualizarBolso(); }
@@ -1613,10 +1685,8 @@ addEventListener("keydown", e => {
 addEventListener("keyup", e => { teclas[e.code] = false; });
 addEventListener("blur", () => { for (const k in teclas) teclas[k] = false; });
 
-let saiuDaLoja = false;
 function livre(x, z) {
-  // sair com a sacola sem pagar: só para mostrar ao Tanaka-san (para casa não dá, veja semSacola)
-  if (z > RAIO !== saiuDaLoja) { saiuDaLoja = z > RAIO; if (saiuDaLoja && sacola.length) avisar(`${VENDEDOR}: 「田中さんに？ どうぞ」 Pode levar para o ${TECNICO} ver, aqui em cima. Depois volte para pagar ou devolver.`, 5500); }
+  if (z > -RAIO && sacola.length) { avisar("店員「お会計がまだです」 Pague ou devolva o que está na sacola antes de sair (Tab mostra a sacola).", 4000); return false; }
   if (z > RAIO) return escada.livre(x, z);
   if (z > -RAIO && !escada.livre(x, z)) return false;
   if (x < XE + RAIO || x > XD - RAIO || z < -FUNDO + RAIO) return false;
@@ -1649,7 +1719,7 @@ function frame() {
   if (carga.cobre()) { qMedidos = 0; inicioMedida = agora; return; } // atrás da tela de carregamento
   if (casa) {
     if ((controles.isLocked || arrasto) && !bancada.aberta() && !balcaoAberto() && !guia.aberto()) { caminhar(casa.camera, casa.livre, dt); casa.camera.position.y += casa.chao(casa.camera.position.x, casa.camera.position.z); mirarNaCasa(); }
-    casa.andar(dt);
+    casa.andar(dt); tutorial.andar(casa.camera);
     renderer.render(casa.cena, casa.camera); ajustarResolucao(agora); return;
   }
   if (controles.isLocked || arrasto) { caminhar(camera, livre, dt, !segurando && !conversa.aberta()); camera.position.y += escada.chao(camera.position.z); } // lá fora, o chão sobe com a escada
@@ -1658,6 +1728,7 @@ function frame() {
   conferirPerto();
   andarVendedor(dt);
   if ((controles.isLocked || arrasto) && !conversa.aberta()) atualizarMira();
+  tutorial.andar(camera);
   lotes.atualizar(camera, renderer.shadowMap.needsUpdate);
   escada.desenhar(camera);
   ajustarResolucao(agora);
@@ -1689,4 +1760,4 @@ aquecer().finally(carga.fechar).then(() => { if (chegada) setTimeout(() => avisa
 addEventListener("resize", () => { casa?.redimensionar(); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
 // Para testes: window.loja expõe a cena e as funções principais.
-window.loja = { lotes, escada, vendedor, conversa, conversar, falas, guia, abrirGuia, abrirBalcao, fecharBalcao, bancada, abrirBancada, dormir, aquecer, viajarParaTecnica, sairDaTecnica, troca, irParaCasa, voltarDaCasa, casa: () => casa, SAVE, sacola, porNaSacola, pagar, tirarDaSacola, THREE, cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, inst, malhasInst, ETIQUETAS, livre, pegavelDeItem, testar, testesDe };
+window.loja = { tutorial, frame, pecasAVenda, lotes, escada, vendedor, conversa, conversar, falas, guia, abrirGuia, abrirBalcao, fecharBalcao, bancada, abrirBancada, dormir, aquecer, viajarParaTecnica, sairDaTecnica, troca, irParaCasa, voltarDaCasa, casa: () => casa, SAVE, sacola, porNaSacola, pagar, tirarDaSacola, THREE, cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, inst, malhasInst, ETIQUETAS, livre, pegavelDeItem, testar, testesDe };

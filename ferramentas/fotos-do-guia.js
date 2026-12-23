@@ -10,7 +10,7 @@ async function comLoja(b, fazer) {
   await p.addInitScript(() => { window.requestAnimationFrame = f => { window.__quadro = f; return 1; }; }); // desenha só quando pedimos
   await p.goto("http://localhost:8123/jogo/?semente=123");
   await p.waitForFunction(() => window.loja, null, { polling: 300, timeout: 60000 });
-  await p.addStyleTag({ content: "#carga,#entrada,#voltar,#mira,#dica,#aviso,#abrir-guia,#musica{display:none!important}" });
+  await p.addStyleTag({ content: "#carga,#entrada,#voltar,#mira,#dica,#aviso,#tutorial,#alfinete,#abrir-guia,#musica{display:none!important}" });
   await p.waitForFunction(() => loja.pegaveis.filter(x => x.userData.ficha).length >= 9, null, { polling: 500, timeout: 40000 });
   await fazer(p, async (nome, x, y) => {
     const png = await p.screenshot({ clip: { x, y, ...FOTO } });
@@ -59,14 +59,15 @@ const olhar = (p, de, para) => p.evaluate(([de, para]) => {
       await p.setViewportSize({ width: 620, height: 560 });
       await p.waitForTimeout(300);
       await foto("negocio", 30, 24);
-      await p.evaluate(() => { // assistência: uma peça da loja na sacola e uma sua com defeito
-        loja.fecharBalcao(); loja.SAVE.compras.splice(1);
-        const [id] = Object.entries(loja.ITENS).find(([, e]) => e.camera && !e.junk && !e.vitrine && e.precoNum > 15000 && e.precoNum < 40000);
-        loja.pegar(loja.pegavelDeItem(+id)); loja.porNaSacola(); loja.camera.position.set(.95, 1.6, -1.38); loja.abrirBalcao(true);
+      await p.evaluate(() => { // assistência: uma peça sua por avaliar e outra já avaliada, com defeito
+        loja.fecharBalcao(); loja.SAVE.compras.splice(2); loja.viajarParaTecnica();
+      });
+      await p.waitForFunction(() => loja.casa()?.tecnica && !document.getElementById("carga").classList.contains("ver"), null, { polling: 200, timeout: 60000 });
+      await p.evaluate(() => { const c = loja.casa(); loja.abrirBalcao(true); loja.renderer.render(c.cena, c.camera);
       });
       await p.waitForTimeout(300);
       await foto("assistencia", 30, 24);
-      await p.evaluate(() => { loja.tirarDaSacola(0); loja.fecharBalcao(); });
+      await p.evaluate(() => { loja.fecharBalcao(); loja.voltarDaCasa(); });
       await p.evaluate(() => { // um conserto pela metade, com o ponteiro dentro da faixa
         loja.fecharBalcao(); loja.irParaCasa(); loja.abrirBancada("bancada"); document.querySelector("#bancada [data-id=vedacao]").click();
         const j = loja.bancada.trabalhando(); j.passos.children[0].className = "certo"; j.passos.children[1].className = "agora";

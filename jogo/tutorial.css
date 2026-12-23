@@ -1,0 +1,23 @@
+/* Tutorial do dia 1 (tutorial.js): um bilhete de papel, como as etiquetas da loja, e o alfinete que mostra o lugar */
+#tutorial { position: fixed; left: 14px; top: 42px; z-index: 1; box-sizing: border-box; width: min(310px, 30vw); padding: 13px 16px 14px; border-radius: 3px; border-top: 7px solid #f5d21a; background: #fbf7ec; color: #1b1a18; box-shadow: 0 6px 22px rgba(0,0,0,.45); pointer-events: none; visibility: hidden; }
+#tutorial.ver { visibility: visible; }
+#tutorial .tu-dia { color: #6a6255; font-size: 13px; }
+#tutorial h2 { margin: 2px 0 6px; font-size: 20px; line-height: 1.15; letter-spacing: -.01em; }
+#tutorial p { margin: 0; font-size: 15px; line-height: 1.45; }
+#tutorial kbd { display: inline-block; min-width: 1em; padding: 0 5px; border-radius: 3px; background: #1b1a18; color: #fbf7ec; font: 700 13px/1.5 system-ui, sans-serif; text-align: center; }
+#tutorial .tu-barra { display: flex; gap: 4px; margin-top: 12px; } #tutorial .tu-barra i { flex: 1; height: 5px; background: #ddd5c2; } #tutorial .tu-barra .feito { background: #1b1a18; } #tutorial .tu-barra .agora { background: #e0a800; }
+/* com a janela da assistência ou do balcão aberta, o bilhete vai para baixo dela */
+#tutorial.embaixo { left: 50%; top: auto; bottom: 14px; z-index: 6; width: min(640px, 92vw); margin-left: max(-320px, -46vw); }
+.com-tutorial #balcao { bottom: 178px; }
+.com-tutorial #casa { top: auto; bottom: 62px; }
+.tu-aqui { outline: 3px solid #f5d21a !important; outline-offset: 2px; }
+#alfinete { position: fixed; left: 0; top: 0; width: 0; height: 0; pointer-events: none; visibility: hidden; }
+#alfinete.ver { visibility: visible; }
+#alfinete b { position: absolute; left: 0; bottom: 16px; transform: translateX(-50%); padding: 3px 10px; border-radius: 3px; background: #f5d21a; color: #1b1a18; font-size: 14px; white-space: nowrap; box-shadow: 0 2px 10px rgba(0,0,0,.5); }
+#alfinete i { position: absolute; left: -8px; bottom: 4px; border: 8px solid transparent; border-top: 12px solid #f5d21a; border-bottom: 0; }
+#alfinete.direita b { left: auto; right: 0; bottom: -13px; transform: none; } #alfinete.esquerda b { bottom: -13px; transform: none; }
+#alfinete.direita i { left: 4px; bottom: -8px; border: 8px solid transparent; border-left: 12px solid #f5d21a; border-right: 0; }
+#alfinete.esquerda i { left: -16px; bottom: -8px; border: 8px solid transparent; border-right: 12px solid #f5d21a; border-left: 0; }
+#comecar-tutorial, #do-zero { margin-top: 12px; padding: 6px 14px; border-radius: 999px; border: 1px solid #6b6153; background: transparent; color: #d8cfc0; font: inherit; font-size: 13px; cursor: pointer; } #comecar-tutorial:hover, #do-zero:hover { border-color: #e9b44c; }
+#do-zero.certeza { border-color: #ff9b8a; color: #ff9b8a; }
+#entrada .primeiro-dia { color: #f5d21a; } #entrada .primeiro-dia:empty { display: none; }

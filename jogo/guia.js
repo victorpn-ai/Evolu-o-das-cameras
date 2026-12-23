@@ -11,7 +11,7 @@ import { CABEM } from "./casa.js";
 import { POR_NOITE, ACERTOS, ESTRAGO, TAXA, FRETE, TETO } from "./oficina.js";
 
 // avaliar e consertar na foto da assistência; vender na foto do balcão
-const MARCAS_AVALIAR = [[35, 46], [96, 80]], MARCAS_NEGOCIO = [[31, 80]];
+const MARCAS_AVALIAR = [[34, 49], [96, 72]], MARCAS_NEGOCIO = [[31, 80]];
 // três passos, faixa verde na foto da bancada
 const MARCAS_BANCADA = [[56, 25], [71, 41]];
 const pc = (v) => Math.round(v * 100) + "%";
@@ -31,7 +31,7 @@ const PROCURE = {
 const tabela = (titulo, ids) => `<tbody><tr><th colspan="3" scope="colgroup">${titulo}</th></tr>${ids.map(id => `<tr><td>${TESTES[id].nome}</td><td>${PROCURE[id]}</td><td>${TESTES[id].min} min</td></tr>`).join("")}</tbody>`;
 
 export const PAGINAS = [
-  { id: "visita", nome: "Uma visita à loja", corpo: () => `
+  { id: "visita", nome: "Um dia de jogo", corpo: () => `
     <p class="gu-intro">Câmera usada pode esconder defeito. Descubra o que presta antes de pagar, e monte a sua coleção sem ficar sem dinheiro.</p>
     <div class="gu-duas">${foto("loja", "A loja vista da porta: armários de vidro cheios de câmeras, caixotes amarelos e o balcão no fundo.")}
     <ol class="gu-passos">
@@ -48,7 +48,8 @@ export const PAGINAS = [
     <p class="gu-intro">Aponte o centro da tela para uma peça. Quando o ponto virar um círculo amarelo, clique para pegar.</p>
     <div class="gu-duas">${foto("junk", "Caixotes amarelos de junk na frente de um armário de vidro com câmeras.", [[32, 18], [84, 5], [40, 72]])}
     <div>${legenda([
-      ["Vitrines", "Preço de mercado. A maioria funciona, mas algumas têm defeito que o vendedor não viu."],
+      ["Vitrines", "Preço de mercado. A maioria funciona, mas algumas têm defeito que o vendedor não viu. As faixas coloridas mostram a área de cada marca."],
+      ["Etiqueta amarelada", "Preço de anos atrás que ninguém atualizou. Aparece de vez em quando nas vitrines, até em câmera rara."],
       ["Destaques do dono", "As câmeras com o modelo 3D mais detalhado ficam abaixo da placa vermelha."],
       ["Caixotes de junk", "Bem baratas e quase sempre com defeito. De vez em quando aparece uma rara por engano."],
     ])}
@@ -73,23 +74,23 @@ export const PAGINAS = [
     <p class="gu-nota">O último teste só aparece em lente com foco automático. Couro ou borracha soltos aparecem sem gastar tempo, só de pegar a peça.</p>` },
 
   { id: "avaliar", nome: "Assistência técnica", corpo: () => `
-    <p class="gu-intro">O Tanaka-san fica na bancada perto da porta. Ponha a peça na sacola com ${k("C")} e clique nele, ou aperte ${k("V")} ali perto.</p>
-    <div class="gu-duas">${foto("assistencia", "A tela da assistência técnica, com uma peça da sacola para avaliar e uma peça do jogador para consertar.", MARCAS_AVALIAR)}
+    <p class="gu-intro">O Tanaka-san tem uma oficina na rua, na porta ao lado da escada. Suba, entre com ${k("E")} e clique nele. Ele só abre câmera que já é sua, então pague antes de levar.</p>
+    <div class="gu-duas">${foto("assistencia", "A tela da assistência técnica, com uma peça para avaliar e outra para consertar.", MARCAS_AVALIAR)}
     <div>${legenda([
-      ["Avaliar", `Mostra os defeitos e o valor de verdade. Custa ${iene(AVALIACAO.fixo)} mais ${pc(AVALIACAO.parte)} do preço, no máximo ${iene(AVALIACAO.teto)}. Serve para peça da loja, antes de pagar, e para as suas.`],
-      ["Consertar", "Só para peça sua já avaliada. Paga na hora e fica pronta na próxima visita, valendo mais. Alguns defeitos não têm conserto."],
+      ["Avaliar", `Mostra os defeitos e o valor de verdade de uma peça sua. Custa ${iene(AVALIACAO.fixo)} mais ${pc(AVALIACAO.parte)} do que você pagou, no máximo ${iene(AVALIACAO.teto)}.`],
+      ["Consertar", "Só para peça sua já avaliada. Paga na hora e fica pronta no dia seguinte, valendo mais. Alguns defeitos não têm conserto."],
     ])}
-    <p class="gu-solto"><b>Vale a pena?</b> Os testes são de graça, mas gastam a tarde e só dão pistas. A avaliação não gasta tempo e dá certeza.</p></div></div>
-    <p class="gu-nota">Se faltar dinheiro para avaliar uma peça que já é sua, ele aceita o que você tiver.</p>` },
+    <p class="gu-solto"><b>O risco é seu.</b> Antes de pagar, você só tem os testes, que gastam a tarde e dão pistas. A certeza vem depois da compra, e a loja só compra de volta peça avaliada.</p></div></div>
+    <p class="gu-nota">Se faltar dinheiro para a avaliação, ele aceita o que você tiver.</p>` },
 
   { id: "pechinchar", nome: "Pechinchar", corpo: () => `
     <p class="gu-intro">Com a peça na sacola, fale com o Mori-san e escolha “Dá para baixar o preço?”.</p>
     <ol class="gu-passos">
-      <li><b>Tenha um motivo</b>Vale o que você achou nos testes, o que se vê na peça ou o laudo do Tanaka-san.</li>
+      <li><b>Tenha um motivo</b>Vale o que você achou nos testes ou o que se vê na peça.</li>
       <li><b>Mostre o defeito</b>Quanto mais sério, maior o desconto. No junk ele baixa menos.</li>
-      <li><b>Insista, se tiver coragem</b>Pode cair mais um pouco. Se ele não gostar, metade do desconto volta. Com laudo, a chance é maior.</li>
+      <li><b>Insista, se tiver coragem</b>Pode cair mais um pouco. Se ele não gostar, metade do desconto volta.</li>
     </ol>
-    <p class="gu-solto"><b>Cuidado com o que mostra.</b> Uma pista pode ser só o funcionamento normal da câmera. Reclamar de coisa normal, ou insistir e errar, irrita o Mori-san. Depois de ${PACIENCIA} vezes, ele não baixa mais nada nesta visita.</p>` },
+    <p class="gu-solto"><b>Cuidado com o que mostra.</b> Uma pista pode ser só o funcionamento normal da câmera. Reclamar de coisa normal, ou insistir e errar, irrita o Mori-san. Depois de ${PACIENCIA} vezes, ele não baixa mais nada naquele dia.</p>` },
 
   { id: "comprar", nome: "Comprar", corpo: () => `
     <p class="gu-intro">Primeiro a peça vai para a sacola. Ela só é sua depois de paga no balcão.</p>
@@ -105,10 +106,10 @@ export const PAGINAS = [
     <p class="gu-intro">Perto do balcão, aperte ${k("V")} para ver tudo o que você já comprou.</p>
     <div class="gu-duas">${foto("negocio", "A tela do balcão com as peças do jogador e o botão de vender.", MARCAS_NEGOCIO)}
     <div>${legenda([
-      ["Vender", `A loja paga ${pc(PAGA.funciona)} do valor se a peça funciona e ${pc(PAGA.defeito)} se o defeito é sério. A venda só abre na visita seguinte à compra, e a peça precisa estar avaliada.`],
+      ["Vender", `A loja paga ${pc(PAGA.funciona)} do valor se a peça funciona e ${pc(PAGA.defeito)} se o defeito é sério. A venda só abre no dia seguinte à compra, e a peça precisa estar avaliada.`],
     ])}
     <p class="gu-solto"><b>Trocar rende mais.</b> Com algo na sacola, você pode dar peças suas como parte do pagamento, e a loja paga ${pc(BONUS_TROCA)} do valor a mais por elas.</p></div></div>
-    <p class="gu-nota">A loja compra até ${POR_VISITA} peças por visita. Se você ficar sem dinheiro e sem o que vender, o dono adianta até ${iene(MINIMO)}.</p>` },
+    <p class="gu-nota">A loja compra até ${POR_VISITA} peças por dia. Se você ficar sem dinheiro e sem o que vender, o dono adianta até ${iene(MINIMO)}.</p>` },
 
   { id: "bancada", nome: "Consertar e vender em casa", corpo: () => `
     <p class="gu-intro">Em casa, aperte ${k("B")} ou clique na mesa de trabalho. Sai mais barato que a oficina da loja, mas pode dar errado.</p>
@@ -119,8 +120,9 @@ export const PAGINAS = [
     ])}
     <p class="gu-solto"><b>Ferramentas.</b> O kit básico resolve o simples. Compre as outras para consertar mais defeitos e para mexer em peças acima de ${iene(TETO)}.</p>
     <p class="gu-solto"><b>Vender online.</b> Aperte ${k("V")} em casa. Paga mais que a loja, mas pode demorar. O site fica com ${pc(TAXA)} e o envio custa ${iene(FRETE)}.</p>
+    <p class="gu-solto"><b>Procura na internet.</b> Cada modelo entra em alta ou em baixa por alguns dias, e o preço acompanha. O notebook mostra os destaques do dia.</p>
     <p class="gu-solto"><b>Teste antes de anunciar.</b> Se o comprador achar um defeito sério que você não viu, ele devolve a peça e a sua reputação cai.</p></div></div>
-    <p class="gu-nota">Dá para fazer ${POR_NOITE} consertos por visita. O resultado dos anúncios sai no dia seguinte, depois de dormir.</p>` },
+    <p class="gu-nota">Dá para fazer ${POR_NOITE} consertos por dia. O resultado dos anúncios sai no dia seguinte, depois de dormir.</p>` },
 
   { id: "casa", nome: "Casa e coleção", corpo: () => `
     <p class="gu-intro">O que você compra e não vende vai para a estante da sua casa.</p>
@@ -141,7 +143,8 @@ export const PAGINAS = [
     <section><h3>Sempre</h3>${teclas([[k("G"), "Abrir e fechar este guia"], [k("M"), "Ligar e desligar a música"], [k("Esc"), "Pausar"]])}</section>
     <section><h3>Imagem</h3>${teclas([[k("T"), "Trocar a textura dos modelos 3D"], [k("P"), "Medidor de desempenho"]])}</section>
     </div>
-    <p class="gu-nota">Tem um modelo 3D em .glb? Arraste o arquivo para a janela e ele aparece em cima do balcão.</p>` },
+    <p class="gu-nota">Tem um modelo 3D em .glb? Arraste o arquivo para a janela e ele aparece em cima do balcão.</p>
+    <p class="gu-nota">Parte dos objetos da casa vem do Google Scanned Objects, © Google Research, licença <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, com malha e textura reduzidas. <a href="modelos/casa/CREDITOS.md" target="_blank" rel="noopener">Lista e créditos dos modelos</a>.</p>` },
 ];
 
 // Monta o guia dentro de "caixa". aoFechar é chamado quando o jogador sai dele.
