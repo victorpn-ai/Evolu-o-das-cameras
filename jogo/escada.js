@@ -494,9 +494,12 @@ export function montarEscada({ cena, renderer, pmrem, M, vao }) {
   const fechoEstacao = new THREE.Group(); { const { x0, x1, y, alto } = ESTACAO, xm = (x0 + x1) / 2, p = (mat, w, h, yy, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set(xm, yy, z); fechoEstacao.add(m); };
     p(impresso(textura(tela(512, 256, DENTRO.fechada))), x1 - x0, alto + .05, y + alto / 2, ZF - .12); p(impresso(letreiro([["駅出入口", 1.2], ["まもなく開通", .7]], { w: 512, h: 220, fundo: "#f6f1df", cor: "#1b3f8f" })), 1.3, .56, y + 1.6, ZF - .11); fora.add(fechoEstacao); }
   // janelas do próprio prédio, acima da entrada
-  for (let a = 0; a < 3; a++) for (const x of [-3, -1, 1, 3]) { const y = H + 3.9 + a * 2.9; por(geoPlano, acaso() < .5 ? JAN.acesas[2] : JAN.apagadas[1], matriz(x, y + .75, ZF + .012, 0, 0, 0, 1.5, 1.5, 1)); for (const s of [-.75, 0, .75]) bloco(x + s - .025, x + s + .025, y, y + 1.5, ZF, ZF + .07, Q.caixilho); bloco(x - .8, x + .8, y - .07, y, ZF, ZF + .14, Q.concreto); }
+  for (let a = 0; a < 3; a++) for (const x of [-3, -1, 1, 3]) { const y = H + 3.9 + a * 2.9, comNome = x === (a % 2 ? -1 : 1); por(geoPlano, acaso() < .5 || comNome ? JAN.acesas[2] : JAN.apagadas[1], matriz(x, y + .75, ZF + .012, 0, 0, 0, 1.5, 1.5, 1)); for (const s of [-.75, 0, .75]) bloco(x + s - .025, x + s + .025, y, y + 1.5, ZF, ZF + .07, Q.caixilho); bloco(x - .8, x + .8, y - .07, y, ZF, ZF + .14, Q.concreto); }
 
-  [["喫茶ポプラ", "#ffe2a8"], ["山根税理士事務所", "#eef2ff"], ["麻雀 東風", "#ffd84a"]].forEach(([t, cor], a) => { const cv = tela(1024, 128, (g, w, h) => { g.fillStyle = cor; g.textAlign = "center"; g.textBaseline = "middle"; g.font = `800 92px ${FONTE}`; g.shadowColor = "#000"; g.shadowBlur = 10; g.fillText(t, w / 2, h / 2, w * .96); }); chapa(new THREE.MeshBasicMaterial({ map: textura(cv), transparent: true, depthWrite: false }), 3.4, .425, 0, H + 4.35 + a * 2.9, ZF + .09); });
+  // nome de cada andar em película colada no vidro, metade em cada folha da janela
+  [[["喫茶", "ポプラ"], "#8c1f14", 1], [["山根", "税理士"], "#16356e", -1], [["麻雀", "東風"], "#0c5a34", 1]].forEach(([partes, cor, x], a) => partes.forEach((t, i) => {
+    const cv = tela(256, 128, (g, w, h) => { g.fillStyle = cor; g.textAlign = "center"; g.textBaseline = "middle"; g.font = `800 ${t.length > 2 ? 78 : 96}px ${FONTE}`; g.fillText(t, w / 2, h / 2, w * .94); });
+    chapa(new THREE.MeshBasicMaterial({ map: textura(cv), transparent: true, depthWrite: false }), .66, .33, x + (i ? .375 : -.375), H + 3.9 + a * 2.9 + .98, ZF + .02); }));
 
   // céu de cidade: nunca fica preto, e atrás dos prédios aparecem as torres com luzes vermelhas
   const ceu = new THREE.Mesh(new THREE.CylinderGeometry(66, 66, 64, 48, 1, true), new THREE.MeshBasicMaterial({ side: THREE.BackSide, fog: false, map: textura(tela(4096, 1024, (g, w, h) => {
@@ -550,8 +553,24 @@ export function montarEscada({ cena, renderer, pmrem, M, vao }) {
   // ---------- por quadro ----------
   const caixaVao = new THREE.Box3(new THREE.Vector3(vao.x0, 0, -.05), new THREE.Vector3(vao.x1, vao.alto, .1)), vista = new THREE.Frustum(), _m = new THREE.Matrix4();
   let sombrasProntas = false, tempo = 0;
+  // De fora só se vê da loja o que cabe na porta: a câmera desenha apenas esse pedaço da tela, e o que está fora dele nem é calculado.
+  const _canto = new THREE.Vector3(), _tam = new THREE.Vector2(), _janela = new THREE.Vector4();
+  function desenharLoja(camera) {
+    if (camera.position.z < .6) { renderer.render(cena, camera); return; }
+    let x0 = 1, x1 = -1, y0 = 1, y1 = -1;
+    for (const x of [vao.x0, vao.x1]) for (const y of [0, vao.alto]) for (const z of [-.05, .1]) {
+      _canto.set(x, y, z).applyMatrix4(camera.matrixWorldInverse); if (_canto.z > -camera.near) { renderer.render(cena, camera); return; }
+      _canto.applyMatrix4(camera.projectionMatrix); x0 = Math.min(x0, _canto.x); x1 = Math.max(x1, _canto.x); y0 = Math.min(y0, _canto.y); y1 = Math.max(y1, _canto.y);
+    }
+    const { x: w, y: h } = renderer.getDrawingBufferSize(_tam), pr = renderer.getPixelRatio(); // em pixels inteiros, para casar com a rua
+    const a = Math.max(0, Math.floor((x0 + 1) / 2 * w) - 2), b = Math.min(w, Math.ceil((x1 + 1) / 2 * w) + 2), c = Math.max(0, Math.floor((1 - y1) / 2 * h) - 2), d = Math.min(h, Math.ceil((1 - y0) / 2 * h) + 2);
+    if (b <= a || d <= c) return;
+    renderer.getViewport(_janela); camera.setViewOffset(w, h, a, c, b - a, d - c); renderer.setViewport(a / pr, (h - d) / pr, (b - a) / pr, (d - c) / pr);
+    renderer.render(cena, camera);
+    camera.clearViewOffset(); renderer.setViewport(_janela);
+  }
   return {
-    cena: fora, fechoEstacao, chao, ALTURA: H,
+    cena: fora, fechoEstacao, chao, ALTURA: H, vao,
     livre: (x, z) => (z > ZL + RAIO || abertura > .8) && livre(x, z, vao),
     // abre a porta para quem chega perto e faz a lâmpada velha falhar
     andar(dt, pos) {
@@ -571,7 +590,7 @@ export function montarEscada({ cena, renderer, pmrem, M, vao }) {
         const s = renderer.shadowMap.needsUpdate; renderer.shadowMap.needsUpdate = shibuya.sombrasMudaram() || !sombrasProntas; sombrasProntas = true; // sombras da rua: só no começo e quando chega modelo
         renderer.render(fora, camera); renderer.shadowMap.needsUpdate = s; renderer.autoClear = false;
       }
-      if (lojaVisivel) renderer.render(cena, camera);
+      if (lojaVisivel) desenharLoja(camera);
       renderer.autoClear = true; renderer.info.autoReset = true; // o medidor (P) soma as duas cenas
     },
   };
