@@ -2,7 +2,7 @@
 //
 // Os números das regras (preços, horários, testes) vêm dos arquivos de regras, para o guia não ficar desatualizado.
 // As fotos (guia/*.webp) saem do próprio jogo: ferramentas/fotos-do-guia.js refaz todas.
-import { ANO, LUGARES } from "./passeios/calendario.js";
+import { ANO, LUGARES, TEMPLO } from "./passeios/calendario.js";
 import { DINHEIRO_INICIAL, iene } from "./carteira.js";
 import { TARDE, TESTES, hora } from "./inspecao.js";
 import { PAGA, BONUS_TROCA, POR_VISITA, MINIMO } from "./balcao.js";
@@ -12,6 +12,7 @@ import { CABEM } from "./casa.js";
 import { QUIMICA, LABORATORIO, VAGAS, MESTRE } from "./revelacao.js";
 import { POR_NOITE, MARCA, QUEBRA, TAXA, FRETE, TETO } from "./oficina.js";
 import { ABERTOS, ESTADOS } from "./compradores.js";
+import { PEDIDOS, DURA, OMIKUJI } from "./sorte.js";
 
 // avaliar e consertar na foto da assistência; vender na foto do balcão
 const MARCAS_AVALIAR = [[34, 49], [96, 72]], MARCAS_NEGOCIO = [[31, 80]];
@@ -177,12 +178,29 @@ export const PAGINAS = [
     <p class="gu-solto"><b>Encomendas.</b> Revistas e vizinhos pagam por fotos. O pagamento cai quando a foto certa fica pronta.</p>
     <p class="gu-solto">É um passeio por dia, e ele não gasta a tarde da loja.</p></div></div>` },
 
+  { id: "oracao", nome: "Rezar por sorte", corpo: () => `
+    <p class="gu-intro">O templo que você vê da varanda é o ${TEMPLO.nome}. Vá até lá, faça uma oferta e peça uma ajuda para os próximos dias.</p>
+    <div class="gu-duas">${foto("oracao", "A escadaria do ${TEMPLO.nome} à noite, com a lanterna vermelha na entrada do salão.")}
+    <div>
+    <p class="gu-solto"><b>Como chegar.</b> Escolha ${TEMPLO.nome} no painel da estação. De casa são ${TEMPLO.aPe} minutos a pé. A visita não conta como passeio nem gasta a tarde da loja.</p>
+    <p class="gu-solto"><b>Como rezar.</b> Suba até a caixa de ofertas, no alto da escada do salão, e aperte ${k("E")}. Escolha o pedido, jogue a moeda e siga os gestos com ${k("espaço")}.</p>
+    <p class="gu-solto"><b>No santuário também.</b> No passeio ao ${LUGARES.santuario.nome}, a caixa fica no salão. Lá o gesto é outro, com reverências e palmas.</p>
+    <p class="gu-solto"><b>A moeda é uma oferta.</b> O valor não muda a ajuda, e quem está sem dinheiro pode rezar do mesmo jeito.</p>
+    <p class="gu-solto"><b>Omikuji.</b> Depois de rezar, dá para tirar um papel da sorte por ${iene(OMIKUJI)}. Papel bom reforça o pedido, e nenhum papel tira nada dele.</p></div></div>
+    <table class="gu-tab gu-frases"><thead><tr><th scope="col">Pedido</th><th scope="col">O que muda</th></tr></thead><tbody>
+    <tr><td>${PEDIDOS.achado.nome}</td><td>Raras aparecem umas ${(1 + PEDIDOS.achado.ajuda).toFixed(1).replace(".", ",")} vezes mais no junk, a partir do dia seguinte.</td></tr>
+    <tr><td>${PEDIDOS.maos.nome}</td><td>${pc(PEDIDOS.maos.ajuda)} de chance de um erro na bancada não deixar estrago.</td></tr>
+    <tr><td>${PEDIDOS.filme.nome}</td><td>${pc(PEDIDOS.filme.ajuda)} de chance de um erro na revelação não estragar as fotos.</td></tr>
+    <tr><td>${PEDIDOS.procura.nome}</td><td>A procura na internet por uma peça sua sobe ${pc(PEDIDOS.procura.ajuda)}.</td></tr></tbody></table>
+    <p class="gu-nota">É um pedido por dia, e ele vale ${DURA} dias. Um pedido novo toma o lugar do anterior. A ajuda é pequena e não garante nada.</p>` },
+
   { id: "teclas", nome: "Todas as teclas", corpo: () => `
     <div class="gu-colunas">
     <section><h3>Andando</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [k("Shift"), "Andar mais rápido"], [k("X"), "Agachar e levantar"], [`Clique ou ${k("E")}`, "Pegar a peça"], [k("Tab"), "Sacola"], [k("L"), "Álbum da coleção"], [k("O"), "Pedidos da internet"], [k("H"), "Atalho para casa, de trem"]])}</section>
     <section><h3>Com a peça na mão</h3>${teclas([["Mouse", "Girar"], ["Roda do mouse", "Aproximar"], [`${k("1")} a ${k("4")}`, "Fazer um teste"], [k("C"), "Pôr na sacola"], [k("F"), "Abrir a ficha no site"], [`Clique ou ${k("E")}`, "Devolver"]])}</section>
     <section><h3>No balcão</h3>${teclas([["Clique", "Conversar com o Mori-san. Escolha a resposta pelo número"], [k("B"), "Pagar a sacola"], [k("V"), "Vender e trocar"]])}</section>
     <section><h3>Na assistência</h3>${teclas([[`Clique ou ${k("V")}`, "Avaliar e consertar com o Tanaka-san"]])}</section>
+    <section><h3>No templo</h3>${teclas([[`Clique ou ${k("E")}`, "Rezar, perto da caixa de ofertas"], [`${k("1")} a ${k("5")}`, "Escolher o pedido e a moeda"], [k("espaço"), "Fazer cada gesto"]])}</section>
     <section><h3>Em casa</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [`Clique ou ${k("E")}`, "Ver a ficha, usar a mesa, o notebook ou a porta"], ["Clique na cama", "Dormir e passar para o dia seguinte"], ["Roda do mouse", "Olhar mais de perto"], [k("B"), "Bancada de trabalho"], [k("V"), "Vender online"], [k("O"), "Pedidos da internet"], [k("R"), "Filmes, fotos e mural"], [k("H"), "Voltar para a loja"]])}</section>
     <section><h3>Com a câmera erguida</h3>${teclas([["Clique", "Fotografar"], [k("1", "2"), "Abertura"], [k("3", "4"), "Tempo"], [k("5", "6"), "ISO, na digital"], [k("7"), "Automático ou manual"], [k("-", "="), "Compensar a exposição"], [k("F"), "Flash"], [k("R"), "Câmera em pé"], [`${k("Shift")} e roda`, "Zoom"], [k("Tab"), "Fotos do dia"]])}</section>
     <section><h3>Sempre</h3>${teclas([[k("G"), "Abrir e fechar este guia"], [k("M"), "Ligar e desligar a música"], [k("Esc"), "Pausar"]])}</section>

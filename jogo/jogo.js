@@ -1465,7 +1465,7 @@ const guia = montarGuia(document.getElementById("guia"), () => {
   miraForcada = true;
 });
 function abrirGuia(pagina) {
-  pagina ||= casa?.passeio || naEstacao() ? "passeios" : bancada.aberta() ? "bancada" : telaFotos.aberta() ? "fotos" : casa?.tecnica ? "avaliar" : casa || albumAberto() ? "casa" : balcaoAberto() ? (naAssistencia ? "avaliar" : "vender") : segurando ? "testar" : pertoDoCaixa() ? (sacola.length ? "comprar" : "vender") : undefined;
+  pagina ||= casa?.templo ? "oracao" : casa?.passeio || naEstacao() ? "passeios" : bancada.aberta() ? "bancada" : telaFotos.aberta() ? "fotos" : casa?.tecnica ? "avaliar" : casa || albumAberto() ? "casa" : balcaoAberto() ? (naAssistencia ? "avaliar" : "vender") : segurando ? "testar" : pertoDoCaixa() ? (sacola.length ? "comprar" : "vender") : undefined;
   for (const k in teclas) teclas[k] = false;
   guia.abrir(pagina); // antes de soltar o mouse: o "unlock" confere se o guia está aberto
   dica.classList.remove("ver");
