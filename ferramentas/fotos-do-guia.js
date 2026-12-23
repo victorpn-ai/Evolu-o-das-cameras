@@ -45,7 +45,7 @@ const olhar = (p, de, para) => p.evaluate(([de, para]) => {
       await p.waitForTimeout(400);
       await foto("teste", W - FOTO.width, 0);
     }],
-    ["casa negocio assistencia bancada revelar", async (p, foto) => { // casa e balcão com compras de exemplo
+    ["casa negocio assistencia bancada pedidos revelar", async (p, foto) => { // casa e balcão com compras de exemplo
       await p.evaluate(() => {
         const S = loja.SAVE, ids = ["a1", "nf1", "nf3", "leicam3", "r28f", "m645", "eos40d", "nz6", "eos3000n", "sureshot80"];
         for (const id of ids) { const c = loja.FICHAS[id]; if (c) S.compras.push({ tipo: "camera", id, nome: (c.n.startsWith(c.b) ? "" : c.b + " ") + c.n, rr: c.rr, pago: 6800, valor: 14500, nota: "B", defeitos: [], inspecionado: true, testes: [], visita: 0 }); }
@@ -69,17 +69,32 @@ const olhar = (p, de, para) => p.evaluate(([de, para]) => {
       await p.waitForTimeout(300);
       await foto("assistencia", 30, 24);
       await p.evaluate(() => { loja.fecharBalcao(); loja.voltarDaCasa(); });
-      await p.evaluate(() => { // um conserto pela metade, com o ponteiro dentro da faixa
+      await p.evaluate(() => { // o primeiro passo de um conserto, com a força dentro da faixa
         loja.fecharBalcao(); loja.irParaCasa(); loja.abrirBancada("bancada"); document.querySelector("#bancada [data-id=vedacao]").click();
-        const j = loja.bancada.trabalhando(); j.passos.children[0].className = "certo"; j.passos.children[1].className = "agora";
-        j.alvo.style.left = "42%"; j.ponteiro.style.left = "50%";
+        const { mini } = loja.bancada.trabalhando(); mini.comecar(); mini.regra.p = mini.regra.centro; window.__quadro();
       });
       await p.waitForTimeout(300);
       await foto("bancada", 30, 24);
-      await p.evaluate(() => { // a revelação, com o ponteiro na terceira marca verde
-        loja.bancada.trabalhando().fim = true; loja.bancada.fechar(); loja.bancada.fechar();
+      await p.evaluate(() => { // três pedidos da internet, um deles servido pela A-1
+        loja.bancada.fechar(); const S = loja.SAVE, d = S.dia || 1, p = (o, i) => ({ id: d + i, dia: d, tipo: "camera", ...o });
+        Object.assign(S.compras.find(c => c.id === "a1"), { defeitos: [], valor: 14500 });
+        S.compradores = { ate: d, feitos: 2, lista: [
+          p({ quem: "Marta, de Lisboa", secao: "slr", marca: "Canon", estado: "funciona", paga: 1.3, limite: 24000, ate: d + 3, motivo: "É para voltar a fotografar com filme." }, 0),
+          p({ quem: "Kenji, de Osaka", secao: "compacta", decada: 1990, estado: "perfeita", paga: 1.45, limite: 31000, ate: d + 4, motivo: "Tive uma igual e me arrependi de vender." }, 1)] };
+        loja.abrirBancada("pedidos");
+      });
+      await p.waitForTimeout(300);
+      await foto("pedidos", 30, 24);
+      await p.evaluate(() => { // a revelação até a última etapa, com o ponteiro na terceira marca verde
+        loja.bancada.fechar(); Math.random = () => .99; // sem imprevisto na espiral
         loja.SAVE.rolos = [{ id: "r1", nome: "Filme sem rótulo", formato: "135", cor: true, poses: 6, fotos: [], estado: "usado", origem: "junk", achado: "gato", camera: { id: "a1", nome: "Canon A-1" }, dia: 1 }];
         loja.abrirFotos("revelar"); document.querySelector("#revelacao [data-acao=tanque]").click();
+      });
+      for (let i = 0; i < 3; i++) { // enrolar, temperatura e frascos
+        await p.evaluate(() => { const { mini } = loja.telaFotos.trabalhando(); mini.comecar(); mini.regra.fim = "bom"; window.__quadro(); });
+        await p.waitForTimeout(1500);
+      }
+      await p.evaluate(() => {
         const t = loja.telaFotos.trabalhando(); t.ponteiro.setAttribute("transform", "rotate(187 110 110)"); t.arcos.slice(0, 2).forEach(a => a.classList.add("certo")); t.botao.textContent = "Agitar"; t.txt.textContent = "Certo. O filme agradece.";
       });
       await p.waitForTimeout(900);

@@ -9,13 +9,16 @@ import { PAGA, BONUS_TROCA, POR_VISITA, MINIMO } from "./balcao.js";
 import { AVALIACAO } from "./assistencia.js";
 import { PACIENCIA } from "./pechincha.js";
 import { CABEM } from "./casa.js";
-import { QUIMICA, LABORATORIO, VAGAS } from "./revelacao.js";
+import { QUIMICA, LABORATORIO, VAGAS, MESTRE } from "./revelacao.js";
 import { POR_NOITE, MARCA, QUEBRA, TAXA, FRETE, TETO } from "./oficina.js";
+import { ABERTOS, ESTADOS } from "./compradores.js";
 
 // avaliar e consertar na foto da assistência; vender na foto do balcão
 const MARCAS_AVALIAR = [[34, 49], [96, 72]], MARCAS_NEGOCIO = [[31, 80]];
-// três passos, faixa verde na foto da bancada
-const MARCAS_BANCADA = [[56, 25], [71, 41]];
+// passos, faixa verde na foto da bancada
+const MARCAS_BANCADA = [[53, 20], [72, 57]];
+// o que procura, quanto paga na foto dos pedidos
+const MARCAS_PEDIDOS = [[88, 54], [78, 62]];
 // marca verde, marca amarela na foto da revelação
 const MARCAS_REVELAR = [[57, 39], [18, 32]];
 const pc = (v) => Math.round(v * 100) + "%";
@@ -53,10 +56,10 @@ export const PAGINAS = [
     <div class="gu-duas">${foto("junk", "Caixotes amarelos de junk na frente de um armário de vidro com câmeras.", [[32, 18], [84, 5], [40, 72]])}
     <div>${legenda([
       ["Vitrines", "Preço de mercado. A maioria funciona, mas algumas têm defeito que o vendedor não viu. As faixas coloridas mostram a área de cada marca."],
-      ["Etiqueta amarelada", "Preço de anos atrás que ninguém atualizou. Aparece de vez em quando nas vitrines, até em câmera rara."],
       ["Destaques do dono", "As câmeras com o modelo 3D mais detalhado ficam abaixo da placa vermelha."],
-      ["Caixotes de junk", "Bem baratas e quase sempre com defeito. De vez em quando aparece uma rara por engano."],
+      ["Caixotes de junk", "Bem baratas e quase sempre com defeito. Em alguns dias, uma rara vai parar ali por engano, por uma parte do que vale."],
     ])}
+    <p class="gu-solto"><b>Etiqueta amarelada.</b> Preço de anos atrás que ninguém atualizou. Aparece de vez em quando nas vitrines, até em câmera rara.</p>
     ${teclas([[k("W", "A", "S", "D"), "Andar"], ["Mouse", "Olhar. Com uma peça na mão, gira a peça"], [k("Shift"), "Andar mais rápido"], [k("X"), "Agachar e levantar, para ver as prateleiras de baixo"], [`Clique ou ${k("E")}`, "Pegar e devolver"], ["Roda do mouse", "Aproximar a peça da mão"]])}</div></div>` },
 
   { id: "testar", nome: "Testar antes de comprar", corpo: () => `
@@ -119,14 +122,27 @@ export const PAGINAS = [
     <p class="gu-intro">Em casa, aperte ${k("B")} ou clique na mesa de trabalho. Sai mais barato que a oficina da loja, mas pode dar errado.</p>
     <div class="gu-duas">${foto("bancada", "Um conserto em andamento: os três passos e a barra com a faixa verde.", MARCAS_BANCADA)}
     <div>${legenda([
-      ["De 3 a 5 passos", `Um erro deixa marca, e a peça perde ${pc(MARCA)} do valor. O segundo quebra: ela perde até ${pc(QUEBRA[3])}, e só o Tanaka-san resolve.`],
-      ["Faixa verde", "Aperte espaço quando o ponteiro passar por ela. Defeito difícil e peça cara encolhem a faixa. Experiência alarga."],
+      ["De 3 a 5 passos", `Cada um é um teste de mão, explicado na tela: acertar a hora, controlar a força, lembrar a ordem ou alinhar a imagem. Às vezes surge um imprevisto, com um passo a mais.`],
+      ["Faixa verde", "Neste passo, segure espaço para fazer força e solte para aliviar. Defeito difícil e peça cara deixam tudo mais apertado. Experiência dá folga."],
     ])}
+    <p class="gu-solto"><b>Errou? Pense.</b> O primeiro erro tira ${pc(MARCA)} do valor, e você pode parar ali. O segundo quebra: a peça perde até ${pc(QUEBRA[3])}, e só o Tanaka-san resolve.</p>
     <p class="gu-solto"><b>Ferramentas.</b> O kit básico resolve o simples. Compre as outras para consertar mais defeitos e para mexer em peças acima de ${iene(TETO)}.</p>
     <p class="gu-solto"><b>Vender online.</b> Aperte ${k("V")} em casa. Paga mais que a loja, mas pode demorar. O site fica com ${pc(TAXA)} e o envio custa ${iene(FRETE)}.</p>
     <p class="gu-solto"><b>Procura na internet.</b> Cada modelo entra em alta ou em baixa por alguns dias, e o preço acompanha. O notebook mostra os destaques do dia.</p>
     <p class="gu-solto"><b>Teste antes de anunciar.</b> Se o comprador achar um defeito sério que você não viu, ele devolve a peça e a sua reputação cai.</p></div></div>
     <p class="gu-nota">Dá para fazer ${POR_NOITE} consertos por dia. O resultado dos anúncios sai no dia seguinte, depois de dormir.</p>` },
+
+  { id: "pedidos", nome: "Pedidos da internet", corpo: () => `
+    <p class="gu-intro">Na internet, tem gente procurando uma peça certa. Ache na loja, conserte se precisar e envie de casa.</p>
+    <div class="gu-duas">${foto("pedidos", "O notebook aberto nos pedidos da internet, com compradores e o que cada um procura.", MARCAS_PEDIDOS)}
+    <div>${legenda([
+      ["O que ele procura", "Um modelo, uma marca, uma época ou um encaixe de lente, e o estado que ele aceita."],
+      ["Quanto paga", `De ${pc(Math.min(...Object.values(ESTADOS).map(e => e.paga[0])))} do valor da peça para cima, até o limite dele. Sem comissão nem frete.`],
+    ])}
+    <p class="gu-solto"><b>Na loja.</b> Aperte ${k("O")} para ver os pedidos no celular. A ficha avisa quando a peça na sua mão serve.</p>
+    <p class="gu-solto"><b>Em casa.</b> Aperte ${k("O")}, ou abra Pedidos no notebook, e envie. A resposta vem no dia seguinte.</p>
+    <p class="gu-solto"><b>Teste antes de enviar.</b> Se ele achar um defeito que o pedido não aceita, devolve: você paga o frete, perde o pedido e a sua reputação cai.</p></div></div>
+    <p class="gu-nota">Chega um pedido novo quase todo dia, até ${ABERTOS} ao mesmo tempo. Cada um tem um prazo.</p>` },
 
   { id: "casa", nome: "Casa e coleção", corpo: () => `
     <p class="gu-intro">Você mora em Asakusa. O que você compra e não vende vai para a estante.</p>
@@ -138,12 +154,14 @@ export const PAGINAS = [
     <p class="gu-solto"><b>Estante.</b> Cabem ${CABEM} peças diferentes. Clique em uma para rever a ficha.</p></div></div>` },
 
   { id: "fotos", nome: "Filmes, fotos e mural", corpo: () => `
-    <p class="gu-intro">Em casa, aperte ${k("R")}, ou clique na tábua sobre a banheira, para revelar os seus filmes.</p>
+    <p class="gu-intro">Em casa, aperte ${k("R")}, ou clique na tábua sobre a banheira, para revelar os seus filmes. São quatro etapas, e a última é o relógio.</p>
     <div class="gu-duas">${foto("revelar", "O relógio de revelação na luz vermelha, com quatro marcas verdes e uma amarela.", MARCAS_REVELAR)}
     <div>${legenda([
       ["Marca verde: agite", "Aperte espaço quando o ponteiro passar por ela. Falhar deixa manchas na foto."],
       ["Marca amarela: despeje", "Cedo demais, a foto sai apagada. Tarde demais, sai dura e com muito grão."],
     ])}
+    <p class="gu-solto"><b>Antes do relógio.</b> Enrole o filme no escuro, acerte a temperatura da água e despeje os frascos na ordem. Errar ao enrolar ou nos frascos perde fotos.</p>
+    <p class="gu-solto"><b>Cópia de mestre.</b> Sem nenhum erro, as fotos ganham ${MESTRE} pontos e as encomendas pagam mais por elas.</p>
     <p class="gu-solto"><b>Casa ou laboratório.</b> Em casa a química custa ${iene(QUIMICA)} e você vê na hora. O laboratório do bairro cobra ${iene(LABORATORIO)}, não erra e entrega no dia seguinte.</p>
     <p class="gu-solto"><b>Filme esquecido.</b> Uma câmera de filme do junk pode vir com um rolo que o dono antigo nunca revelou. Se você abrir a porta dela na loja, vai saber antes, mas a luz queima parte das fotos. O primeiro que você achar traz fotos de verdade, de uma viagem ao Japão.</p>
     <p class="gu-solto"><b>Mural.</b> Clique no quadro de cortiça, em cima da cama, para escolher as fotos e o lugar de cada uma. Cabem ${VAGAS}.</p></div></div>` },
@@ -161,11 +179,11 @@ export const PAGINAS = [
 
   { id: "teclas", nome: "Todas as teclas", corpo: () => `
     <div class="gu-colunas">
-    <section><h3>Andando</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [k("Shift"), "Andar mais rápido"], [k("X"), "Agachar e levantar"], [`Clique ou ${k("E")}`, "Pegar a peça"], [k("Tab"), "Sacola"], [k("L"), "Álbum da coleção"], [k("H"), "Atalho para casa, de trem"]])}</section>
+    <section><h3>Andando</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [k("Shift"), "Andar mais rápido"], [k("X"), "Agachar e levantar"], [`Clique ou ${k("E")}`, "Pegar a peça"], [k("Tab"), "Sacola"], [k("L"), "Álbum da coleção"], [k("O"), "Pedidos da internet"], [k("H"), "Atalho para casa, de trem"]])}</section>
     <section><h3>Com a peça na mão</h3>${teclas([["Mouse", "Girar"], ["Roda do mouse", "Aproximar"], [`${k("1")} a ${k("4")}`, "Fazer um teste"], [k("C"), "Pôr na sacola"], [k("F"), "Abrir a ficha no site"], [`Clique ou ${k("E")}`, "Devolver"]])}</section>
     <section><h3>No balcão</h3>${teclas([["Clique", "Conversar com o Mori-san. Escolha a resposta pelo número"], [k("B"), "Pagar a sacola"], [k("V"), "Vender e trocar"]])}</section>
     <section><h3>Na assistência</h3>${teclas([[`Clique ou ${k("V")}`, "Avaliar e consertar com o Tanaka-san"]])}</section>
-    <section><h3>Em casa</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [`Clique ou ${k("E")}`, "Ver a ficha, usar a mesa, o notebook ou a porta"], ["Clique na cama", "Dormir e passar para o dia seguinte"], ["Roda do mouse", "Olhar mais de perto"], [k("B"), "Bancada de trabalho"], [k("V"), "Vender online"], [k("R"), "Filmes, fotos e mural"], [k("H"), "Voltar para a loja"]])}</section>
+    <section><h3>Em casa</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [`Clique ou ${k("E")}`, "Ver a ficha, usar a mesa, o notebook ou a porta"], ["Clique na cama", "Dormir e passar para o dia seguinte"], ["Roda do mouse", "Olhar mais de perto"], [k("B"), "Bancada de trabalho"], [k("V"), "Vender online"], [k("O"), "Pedidos da internet"], [k("R"), "Filmes, fotos e mural"], [k("H"), "Voltar para a loja"]])}</section>
     <section><h3>Com a câmera erguida</h3>${teclas([["Clique", "Fotografar"], [k("1", "2"), "Abertura"], [k("3", "4"), "Tempo"], [k("5", "6"), "ISO, na digital"], [k("7"), "Automático ou manual"], [k("-", "="), "Compensar a exposição"], [k("F"), "Flash"], [k("R"), "Câmera em pé"], [`${k("Shift")} e roda`, "Zoom"], [k("Tab"), "Fotos do dia"]])}</section>
     <section><h3>Sempre</h3>${teclas([[k("G"), "Abrir e fechar este guia"], [k("M"), "Ligar e desligar a música"], [k("Esc"), "Pausar"]])}</section>
     <section><h3>Imagem</h3>${teclas([[k("T"), "Trocar a textura dos modelos 3D"], [k("P"), "Medidor de desempenho"]])}</section>
