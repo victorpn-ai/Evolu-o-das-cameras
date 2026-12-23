@@ -6,11 +6,13 @@
 // Marcas, lojas e anúncios são inventados.
 import * as THREE from "three";
 import { mergeGeometries } from "./vendor/addons/utils/BufferGeometryUtils.js";
+import { GLTFLoader } from "./vendor/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "./vendor/addons/libs/meshopt_decoder.module.js";
 
 export const PRACA = 21.3;          // a partir deste x a rua se abre no cruzamento
 const VIADUTO = [-31, -26.4];       // x do viaduto
 
-export function montarShibuya({ fora, f, Q, H, ZF, ZMEIO, ZLA, ZP }) {
+export function montarShibuya({ fora, f, Q, H, ZF, ZMEIO, ZLA, ZP, obstaculos }) {
   const { acaso, rnd, sorteia, tela, textura, graos, liso, matriz, por, bloco, cano, letreiro, aceso, impresso, chapa, halo, FONTE, MINCHO } = f;
   const RUA = H - .12;
 
@@ -111,15 +113,25 @@ export function montarShibuya({ fora, f, Q, H, ZF, ZMEIO, ZLA, ZP }) {
     const luz = textura(tela(32, 32, (c) => { const r = c.createRadialGradient(16, 16, 0, 16, 16, 16); r.addColorStop(0, "#fff"); r.addColorStop(.3, "rgba(255,225,170,.8)"); r.addColorStop(1, "rgba(255,190,110,0)"); c.fillStyle = r; c.fillRect(0, 0, 32, 32); }));
     const p = new THREE.Points(g, new THREE.PointsMaterial({ map: luz, size: .085, color: 0xffe2b0, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); p.userData.refletir = true; fora.add(p); }
 
-  // ---------- bicicletas e fim da calçada em obras ----------
-  function bicicleta(x, z, giro, cor) {
-    const b = matriz(x, H, z, 0, giro, .09), m = liso(cor, .35, .3), t = (a, c, r, mat) => { const v = [a, c].map(k => new THREE.Vector3(...k).applyMatrix4(b).toArray()); cano(v[0], v[1], r, mat, 7); };
-    for (const cx of [-.52, .52]) { por(new THREE.TorusGeometry(.32, .017, 8, 36), Q.borracha, b.clone().multiply(matriz(cx, .34, 0))); por(new THREE.TorusGeometry(.3, .008, 6, 36), Q.inox, b.clone().multiply(matriz(cx, .34, 0))); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 6; t([cx - Math.cos(a) * .3, .34 - Math.sin(a) * .3, 0], [cx + Math.cos(a) * .3, .34 + Math.sin(a) * .3, 0], .0018, Q.inox); } }
-    t([-.52, .34, 0], [-.05, .3, 0], .012, m); t([-.05, .3, 0], [-.2, .82, 0], .015, m); t([-.52, .34, 0], [-.18, .74, 0], .01, m); t([-.05, .3, 0], [.38, .7, 0], .017, m); t([-.17, .5, 0], [.39, .62, 0], .015, m); t([.52, .34, 0], [.36, .92, 0], .014, m); t([.36, .92, -.24], [.36, .92, .24], .01, Q.inox);
-    por(new THREE.SphereGeometry(.1, 14, 8), Q.preto, b.clone().multiply(matriz(-.21, .85, 0, 0, 0, 0, 1.25, .35, .8))); bloco(.45, .75, .72, .74, -.16, .16, Q.ferro, b);
-    for (let i = 0; i < 6; i++) { const y = .74 + i * .036; for (const s of [-.16, .16]) t([.45, y, s], [.75, y, s], .003, Q.ferro); for (const s of [.45, .75]) t([s, y, -.16], [s, y, .16], .003, Q.ferro); }
+  // ---------- modelos prontos (modelos/rua, origem em CREDITOS.md) ----------
+  // Chegam depois da rua pronta; sem o arquivo, o objeto só não aparece (e o caminhãozinho continua sendo o carro branco).
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder); let sombrasVelhas = false;
+  const abrir = (nome) => loader.loadAsync(new URL(`./modelos/rua/${nome}.glb`, import.meta.url).href).then(g => g.scene, () => null);
+  // [x, z, giro, largura e fundo do obstáculo na calçada, cor que tinge o modelo]
+  const PRONTOS = {
+    "bicicleta": [[-5.5, ZMEIO - .5, 1.64, 1.5, .4], [-6.95, ZMEIO - .56, 1.5, 1.5, .4, 0xffb9a0]],
+    "moto": [[-3.0, ZMEIO - .52, 1.62, 1.6, .4]],
+    "armario-eletrico": [[10.45, ZMEIO - .5, Math.PI, .85, .7]],
+    "cone": [[-7.75, ZF + .5, .3], [-7.8, ZF + 1.65, 1.1], [11.85, ZF + .45, .7], [11.9, ZF + 1.6, 0]],
+  };
+  for (const [nome, lugares] of Object.entries(PRONTOS)) {
+    for (const [x, z, , l, p] of lugares) if (l) obstaculos.push([x - l / 2, x + l / 2, z - p / 2, z + p / 2]);
+    abrir(nome).then(modelo => { if (!modelo) return;
+      for (const [x, z, giro, , , cor] of lugares) { const o = modelo.clone(); o.position.set(x, H, z); o.rotation.y = giro; o.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; if (cor) { m.material = m.material.clone(); m.material.color.set(cor); } } }); fora.add(o); }
+      sombrasVelhas = true; });
   }
-  bicicleta(-5.6, ZMEIO - .55, .06, 0x2f6b8f); bicicleta(-6.9, ZMEIO - .6, -.05, 0xa8392b);
+
+  // ---------- fim da calçada em obras ----------
   const zebra = impresso(textura(tela(512, 96, (g, w, h) => { g.fillStyle = "#f2c81c"; g.fillRect(0, 0, w, h); g.fillStyle = "#1a1a1a"; for (let x = -100; x < w; x += 90) { g.beginPath(); g.moveTo(x, h); g.lineTo(x + 45, h); g.lineTo(x + 100, 0); g.lineTo(x + 55, 0); g.fill(); } })));
   zebra.side = THREE.DoubleSide;
   for (const x of [-8.1, 12.2]) { for (const y of [.42, .82]) chapa(zebra, 1.8, .2, x, H + y, ZF + 1, Math.PI / 2); for (const z of [ZF + .15, ZF + 1, ZF + 1.85]) { cano([x, H + .95, z], [x - .22, H, z], .018, Q.branco, 8); cano([x, H + .95, z], [x + .22, H, z], .018, Q.branco, 8); }
@@ -179,10 +191,19 @@ export function montarShibuya({ fora, f, Q, H, ZF, ZMEIO, ZLA, ZP }) {
   const carros = [[carro(0x2f5596, true), 1, 8.7, 0, 13], [carro(0xe4e6e8, false), -1, 11.2, 6, 17], [carro(0xc9641e, true), -1, 11.2, 14.5, 17]].map(([g, s, z, atraso, ciclo]) => ({ g, s, z, atraso, ciclo }));
   carros.forEach(c => { c.g.position.set(0, RUA, c.z); c.g.rotation.y = c.s > 0 ? 0 : Math.PI; });
 
+  // o carro branco vira um caminhãozinho kei: some a lataria, ficam as rodas (escondidas), o clarão no chão e as lanternas
+  abrir("kei-caminhao").then(modelo => { if (!modelo) return; const g = carros[1].g;
+    for (const o of g.children) if (!o.material.transparent) o.visible = false;
+    modelo.rotation.y = Math.PI / 2; modelo.traverse(m => { if (m.isMesh) m.receiveShadow = true; }); g.add(modelo);
+    for (const [x, y, w, h, c] of [[1.62, .8, .17, .15, [2.6, 2.5, 2.1]], [-1.64, .62, .1, .12, [1.9, .1, .06]]]) for (const z of [-.58, .58]) { const l = new THREE.Mesh(new THREE.BoxGeometry(.03, h, w), new THREE.MeshBasicMaterial({ color: new THREE.Color(...c) })); l.position.set(x, y, z); g.add(l); }
+  });
+
   let tempo = 3;
   andarGente(.01);
   return {
     asfalto,
+    // true uma vez quando chega modelo novo: as sombras paradas da rua precisam ser refeitas
+    sombrasMudaram() { const s = sombrasVelhas; sombrasVelhas = false; return s; },
     // Cópias de cabeça para baixo do que brilha do outro lado da rua, vistas pelo asfalto meio transparente.
     espelhar(tambem = []) {
       const g = new THREE.Group(), caixa = new THREE.Box3(), c = new THREE.Vector3(); g.scale.y = -1; g.position.y = 2 * RUA;

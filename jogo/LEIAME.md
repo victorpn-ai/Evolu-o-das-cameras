@@ -17,7 +17,7 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 - `carteira.js`: dinheiro, compras e o save no navegador.
 - `balcao.js`: vender e trocar (regras, preços e a tela do balcão) e os preços do conserto.
 - `assistencia.js`: avaliação paga e conserto com o Tanaka-san. `tecnica3d.js`: a oficina dele por dentro (a fachada fica em `escada.js`). `pechincha.js`: baixar o preço mostrando defeitos.
-- `shibuya.js`: o resto da rua: cruzamento com telões, torre redonda, viaduto e trem, gente, carros, árvores com luzinhas e o reflexo no asfalto.
+- `shibuya.js`: o resto da rua: cruzamento com telões, torre redonda, viaduto e trem, gente, carros, árvores com luzinhas e o reflexo no asfalto. Bicicletas, moto, caminhãozinho, cones e armário elétrico são modelos prontos em `modelos/rua/` (origem em `CREDITOS.md`, preparo em `ferramentas/objetos-da-rua.mjs`, posições em `PRONTOS`).
 - `escada.js`: o lado de fora da loja (patamar, escada até a calçada e a rua à noite) e a porta de correr. Veja "Lado de fora".
 - `vendedor.js`: o Mori-san atrás do balcão (boneco low poly montado em código, gestos, cabeça que acompanha você, boca que segue o texto).
 - `conversa.js` e `conversa.css`: o que ele diz e a caixa de diálogo.

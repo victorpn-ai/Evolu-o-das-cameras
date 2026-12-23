@@ -523,7 +523,7 @@ export function montarEscada({ cena, renderer, pmrem, M, vao }) {
     }
   })) }));
   ceu.position.set(0, H + 27, 9.5); ceu.userData.semReflexo = true; fora.add(ceu); fora.background = new THREE.Color(0x0a0f22);
-  const shibuya = montarShibuya({ fora, H, ZF, ZMEIO, ZLA, ZP, Q, f: { acaso, rnd, sorteia, tela, textura, graos, liso, matriz, por, bloco, cano, letreiro, aceso, impresso, chapa, halo, texHalo, FONTE, MINCHO } });
+  const shibuya = montarShibuya({ fora, H, ZF, ZMEIO, ZLA, ZP, Q, obstaculos, f: { acaso, rnd, sorteia, tela, textura, graos, liso, matriz, por, bloco, cano, letreiro, aceso, impresso, chapa, halo, texHalo, FONTE, MINCHO } });
   fecharLotes();
   shibuya.espelhar([...JAN.acesas, ...JAN.apagadas]);
 
@@ -582,7 +582,7 @@ export function montarEscada({ cena, renderer, pmrem, M, vao }) {
       const foraVisivel = camera.position.z > -.1 || vaoVisivel, lojaVisivel = camera.position.z < .2 || vaoVisivel;
       renderer.info.autoReset = false; renderer.info.reset();
       if (foraVisivel) {
-        const s = renderer.shadowMap.needsUpdate; renderer.shadowMap.needsUpdate = !sombrasProntas; sombrasProntas = true; // sombras da rua: uma vez só
+        const s = renderer.shadowMap.needsUpdate; renderer.shadowMap.needsUpdate = shibuya.sombrasMudaram() || !sombrasProntas; sombrasProntas = true; // sombras da rua: só no começo e quando chega modelo
         renderer.render(fora, camera); renderer.shadowMap.needsUpdate = s; renderer.autoClear = false;
       }
       if (lojaVisivel) renderer.render(cena, camera);
