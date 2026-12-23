@@ -11,6 +11,7 @@ import { falasDePechincha } from "./pechincha.js";
 import { AVALIACAO } from "./assistencia.js";
 
 export const NOME = "Mori-san";
+const PRESENTE = 8000; // o que ele dá pela foto da abertura da loja
 const nomeDe = (est) => est.lente ? est.lente.nome : est.camera ? ((est.camera.n || "").startsWith(est.camera.b) ? est.camera.n : `${est.camera.b} ${est.camera.n}`) : "essa peça";
 const marca = (est) => (est.lente ? est.lente.marca : est.camera?.b) || "marca boa";
 
@@ -64,10 +65,12 @@ export function criarFalas(x) {
     const u = x.ultima(), op = [];
     if (x.sacola.length) op.push([`Quero pagar (${iene(x.sacola.reduce((t, i) => t + i.est.precoNum, 0))})`, () => { x.pagar(); return null; }]);
     if (x.sacola.length) op.push(["Dá para baixar o preço?", () => pechincha.comecar()]);
+    const antiga = !m.fotoDaLoja && (x.SAVE.fotos || []).some(f => f.revelada && f.lugar === "achado" && f.ano === 1974);
+    if (antiga) op.push(["Achei umas fotos num filme velho…", fotoDaLoja]);
     op.push(["Chegou alguma coisa boa?", novidades], ["Estou procurando…", procurar]);
     if (u) op.push([`O que me diz da ${nomeDe(u)}?`, () => sobre(u)]);
     op.push(["Como eu sei se uma peça presta?", dica], ["Pode avaliar uma peça para mim?", avaliacao]);
-    if (!x.sacola.length) op.push(["Me conta da loja", historia]); // com a sacola cheia entram outras duas, e as teclas só vão até 9
+    if (!x.sacola.length && !antiga) op.push(["Me conta da loja", historia]); // com a sacola cheia entram outras duas, e as teclas só vão até 9
     if (x.SAVE.compras.length) op.push(["Quero vender uma peça", () => { x.abrirBalcao(); return null; }]);
     op.push(["Até mais", null]);
     return { txt, opcoes: op };
@@ -91,6 +94,11 @@ export function criarFalas(x) {
     return menu(t);
   }
 
+  // o filme esquecido de 1974 (rolo-achado.js) é da abertura desta loja
+  function fotoDaLoja() {
+    m.fotoDaLoja = true; x.SAVE.dinheiro += PRESENTE; x.gravar?.(); x.gesto?.();
+    return volta(`…Onde você achou isto? É a minha esposa. É o dia em que abrimos, em 1974. O filme sumiu, e eu passei cinquenta anos achando que tinha esquecido a tampa na lente. Posso ficar com uma cópia? Tome, ${iene(PRESENTE)}. Não discuta com um velho.`);
+  }
   function novidades() {
     const ps = x.pecas(), vitrine = ps.filter(p => p.est.vitrine), erro = ps.filter(p => p.est.surpresa && p.est.junk);
     const rr = (p) => (p.est.lente || p.est.camera)?.rr || 1, partes = [];

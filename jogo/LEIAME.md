@@ -17,11 +17,15 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 - `carteira.js`: dinheiro, compras e o save no navegador.
 - `balcao.js`: vender e trocar (regras, preços e a tela do balcão) e os preços do conserto.
 - `assistencia.js`: avaliação paga e conserto com o Tanaka-san. `tecnica3d.js`: a oficina dele por dentro (a fachada fica em `escada.js`). `pechincha.js`: baixar o preço mostrando defeitos.
+- `fotos.js`: formato das fotos e dos rolos no save, e as imagens (IndexedDB).
+- `rolo-achado.js`: o rolo esquecido nas câmeras de filme do junk (30% de chance, mais 15 pontos a cada compra sem rolo). Cinco histórias de seis fotos, desenhadas em código na revelação. História nova: uma entrada em `HISTORIAS`.
+- `revelacao.js` e `revelacao.css`: revelar em casa (o relógio do tanque) ou no laboratório do bairro, a caixa de fotos e a tela do mural. Preços e tempos no topo.
+- `laboratorio3d.js`: o mural da sala e o laboratório sobre a banheira. Se os móveis mudarem, ajuste `MURAL` e `BANHEIRA`.
 - `escada.js`: o lado de fora da loja (patamar, escada até a calçada e a rua à noite) e a porta de correr. Veja "Lado de fora".
 - `vendedor.js`: o Mori-san atrás do balcão (boneco low poly montado em código, gestos, cabeça que acompanha você, boca que segue o texto).
 - `conversa.js` e `conversa.css`: o que ele diz e a caixa de diálogo.
 - `ferramentas/conferir-atravessados.js` (na raiz do repositório): abre a loja e lista os objetos que se atravessam. Rode depois de mudar móveis, caixotes ou modelos. Cada modelo 3D precisa do campo `medidas` em `modelos.js`, para a loja reservar o espaço dele.
-- `guia.js` e `guia.css`: o guia "Como jogar" (tecla G ou botão da entrada), em 11 páginas. Os números das regras vêm de `carteira.js`, `inspecao.js` e `balcao.js`; as fotos de `guia/` saem do jogo com `node ferramentas/fotos-do-guia.js`. Tecla ou regra nova: atualize a página dela.
+- `guia.js` e `guia.css`: o guia "Como jogar" (tecla G ou botão da entrada), em 12 páginas. Os números das regras vêm de `carteira.js`, `inspecao.js` e `balcao.js`; as fotos de `guia/` saem do jogo com `node ferramentas/fotos-do-guia.js`. Tecla ou regra nova: atualize a página dela.
 - `musica.js` e `musica.css`: a trilha de fundo, a tecla M e o volume (guardados no navegador). A música (`musica/kamera-mori.mp3`) é original: a partitura e a gravação saem de `python3 ferramentas/musica.py`, com os instrumentos FluidR3 GM (de Frank Wen, licença MIT).
 - `sons.js` e `sons/`: a voz do Mori-san e o som dos testes de disparo e de foto, que muda conforme a câmera e o defeito. Tudo sai de `ferramentas/sons.py`: os obturadores são sintetizados e a voz é gerada pelo Kokoro-82M (Apache 2.0), voz `jm_kumo`, treinada com a leitura de "Kumo no ito" do corpus [Koniwa](https://github.com/koniwa/koniwa/blob/master/source/tnc/tnc__kumonoito.txt) (CC BY).
 - `modelos.js`: lista dos modelos 3D (.glb), ligados à câmera do site pelo id da ficha.

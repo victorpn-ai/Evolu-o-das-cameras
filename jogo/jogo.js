@@ -27,6 +27,8 @@ import { aplicarCombinado } from "./pechincha.js";
 import { montarConversa, criarFalas, NOME as VENDEDOR } from "./conversa.js";
 import { receberOnline } from "./oficina.js";
 import { montarTelaBancada, noticiasOnline } from "./bancada.js";
+import { montarTelaFotos, buscarNoLaboratorio, noMural, legendaDe } from "./revelacao.js";
+import { temRolo, acharRolo, PISTA as PISTA_ROLO } from "./rolo-achado.js";
 import { NOTAS, defeitoDe, serve, lenteFixa } from "./achados.js";
 import { TARDE, hora, testesDe, testesFeitos, anotarTeste, pistasDe, aVista, daTempo, fechou } from "./inspecao.js";
 
@@ -1041,7 +1043,7 @@ function mostrarFicha(u) {
     const vista = aVista(e), testes = testesDe(est);
     if (naMao || vista.length || feitos.length) box.append(el("h3", "Testes"));
     for (const t of vista) pista("À vista", t);
-    for (const t of testes) if (feitos.includes(t.id)) for (const x of pistasDe(est, t)) pista(t.nome, x);
+    for (const t of testes) if (feitos.includes(t.id)) { for (const x of pistasDe(est, t)) pista(t.nome, x); if (t.id === "abrir" && temRolo(SAVE, est)) pista("Filme dentro", PISTA_ROLO); }
     if (naMao) testes.forEach((t, i) => {
       if (feitos.includes(t.id)) return;
       const b = el("button", "", "teste"); b.dataset.teste = t.id; b.append(el("kbd", String(i + 1)), " " + t.nome, el("i", SAVE.livre ? "" : `${t.min} min`));
@@ -1260,11 +1262,13 @@ function pagar(troca = []) {
   const t = totalSacola();
   const conta = contaTroca(troca, t);
   if (conta.pagar > SAVE.dinheiro) { avisar(`Faltam ${ieneFmt(conta.pagar - SAVE.dinheiro)}. Aperte Tab e devolva alguma peça.`, 4500); return; }
-  for (const x of sacola) { SAVE.compras.push({ ...registro(x.est, SAVE.visitas, [...testesFeitos(SAVE, x.est)]), nome: x.nome, inspecionado: false }); SAVE.levadas.push(x.est.n); cena.remove(x.p); }
+  const rolos = [];
+  for (const x of sacola) { const r = acharRolo(SAVE, x.est, x.nome, testesFeitos(SAVE, x.est).includes("abrir")); if (r) rolos.push(x.nome); SAVE.compras.push({ ...registro(x.est, SAVE.visitas, [...testesFeitos(SAVE, x.est)]), nome: x.nome, inspecionado: false }); SAVE.levadas.push(x.est.n); cena.remove(x.p); }
   if (troca.length) entregarNaTroca(SAVE, troca, t);
   SAVE.dinheiro += conta.troco - conta.pagar; SAVE.gasto += t;
   const n = sacola.length; sacola.length = 0; vendedor.gesto("aceno"); tocar("arigatou-gozaimashita", vendedor);
-  setTimeout(conquistas, 5200);
+  setTimeout(conquistas, rolos.length ? 11500 : 5200);
+  if (rolos.length) setTimeout(() => avisar(`A alavanca da ${rolos[0]} está dura: tem um filme esquecido lá dentro! Em casa, aperte R para revelar.`, 6500), 5000);
   avisar(salvar(SAVE) ? `ありがとうございました! ${troca.length ? `Troca feita: ${conta.troco ? `você recebeu ${ieneFmt(conta.troco)} de troco` : `você pagou só ${ieneFmt(conta.pagar)}`}` : `Você pagou ${ieneFmt(t)} por ${n === 1 ? "1 peça" : n + " peças"}`}. Na carteira: ${ieneFmt(SAVE.dinheiro)}.`
     : "Pago, mas o navegador não deixou salvar (modo anônimo?). As compras somem ao fechar.", 5000);
   atualizarBolso();
@@ -1359,7 +1363,7 @@ const conversa = montarConversa({
 });
 const falas = criarFalas({
   tutorial: () => tutorial.fala(),
-  SAVE, sacola, ultima: () => ultimaPeca, gravar: () => salvar(SAVE), pagar: () => pagar(), abrirBalcao: () => { conversa.fechar(); abrirBalcao(); },
+  SAVE, sacola, ultima: () => ultimaPeca, gravar: () => { salvar(SAVE); atualizarBolso(); }, pagar: () => pagar(), abrirBalcao: () => { conversa.fechar(); abrirBalcao(); },
   mudouPreco() { for (const { p, est } of sacola) p.userData.preco = est.preco; salvar(SAVE); atualizarBolso(); },
   // peças à venda agora, com o lugar delas na loja (sem repetir as que têm modelo solto e sem as da sacola)
   pecas: () => pecasAVenda(),
@@ -1385,7 +1389,7 @@ const tutorial = criarTutorial({
     const it = Object.values(ITENS).find(i => i.n === n); if (!it) return null;
     const v = new THREE.Vector3().setFromMatrixPosition(it.base); v.y += .09; return v;
   },
-  livre: () => (controles.isLocked || arrasto) && !conversa.aberta() && !guia.aberto() && !balcaoAberto() && !albumAberto() && !bancada.aberta(),
+  livre: () => (controles.isLocked || arrasto) && !conversa.aberta() && !guia.aberto() && !balcaoAberto() && !albumAberto() && !telaEmCasa(),
 });
 {
   const faixa = document.querySelector("#entrada .primeiro-dia"), b = document.getElementById("comecar-tutorial"), zero = document.getElementById("do-zero");
@@ -1422,11 +1426,11 @@ function andarVendedor(dt) {
 const guia = montarGuia(document.getElementById("guia"), () => {
   // na loja, volta para a tela de entrada (o navegador só trava o mouse de novo com um clique); em casa e no álbum, volta para onde estava
   if (!arrasto && !casa && !albumAberto() && !balcaoAberto()) { entrada.style.display = "flex"; mira.style.display = "none"; }
-  if (casa && !bancada.aberta() && !balcaoAberto()) retomarCasa(false);
+  if (casa && !telaEmCasa() && !balcaoAberto()) retomarCasa(false);
   miraForcada = true;
 });
 function abrirGuia(pagina) {
-  pagina ||= bancada.aberta() ? "bancada" : casa?.tecnica ? "avaliar" : casa || albumAberto() ? "casa" : balcaoAberto() ? (naAssistencia ? "avaliar" : "vender") : segurando ? "testar" : pertoDoCaixa() ? (sacola.length ? "comprar" : "vender") : undefined;
+  pagina ||= bancada.aberta() ? "bancada" : telaFotos.aberta() ? "fotos" : casa?.tecnica ? "avaliar" : casa || albumAberto() ? "casa" : balcaoAberto() ? (naAssistencia ? "avaliar" : "vender") : segurando ? "testar" : pertoDoCaixa() ? (sacola.length ? "comprar" : "vender") : undefined;
   for (const k in teclas) teclas[k] = false;
   guia.abrir(pagina); // antes de soltar o mouse: o "unlock" confere se o guia está aberto
   dica.classList.remove("ver");
@@ -1515,7 +1519,7 @@ function irParaCasa({ pelaPorta = false, acordou = false } = {}) {
     return { ...c, linha2: `${"◆".repeat(c.rr)} ${NOTAS[c.nota]?.jp || ""}${c.n > 1 ? " ×" + c.n : ""}`, cor: nv?.cor || "#888",
       forma: f ? formaDe(f) : "lente", antiga: (f?.y || 2000) < 1988, modelo: f ? COM_MODELO.get(c.id) : null };
   });
-  casa = montarCasa({ pecas, env: cena.environment, ferramentas: SAVE.ferramentas, sombra: atualizarSombras, pelaPorta, acordou, abrirModelo: (m) => abrirGlb({ arquivo: m.perto || m.arquivo }).then(obj => { if (obj) normalizar(obj, m.tamanho); return obj; }) });
+  casa = montarCasa({ pecas, env: cena.environment, ferramentas: SAVE.ferramentas, fotos: noMural(SAVE), sombra: atualizarSombras, pelaPorta, acordou, abrirModelo: (m) => abrirGlb({ arquivo: m.perto || m.arquivo }).then(obj => { if (obj) normalizar(obj, m.tamanho); return obj; }) });
   // a pé, com os mesmos controles da loja: o mouse passa a girar a câmera da casa
   controles.object = casa.camera; agachado = false; altura = OLHO; alvoCasa = null;
   entrada.style.display = "none"; dica.classList.remove("ver"); retomarCasa(false);
@@ -1528,13 +1532,18 @@ const bancada = montarTelaBancada(document.getElementById("bancada"), SAVE, {
   catalogo: () => [...CATALOGO.filter(c => !MUSEU.has(c.id)).map(c => ({ id: c.id, nome: !c.b || c.b === "URSS" || c.n.includes(c.b) ? c.n : `${c.b} ${c.n}` })), ...Object.values(LENTES)],
   avisar, aoMudar() { conquistas(); atualizarBolso(); }, aoComprarFerramenta() { casa?.arrumarMesa(SAVE.ferramentas); }, aoFechar: retomarCasa,
 });
+// filmes, fotos e mural (revelacao.js)
+const telaFotos = montarTelaFotos(document.getElementById("revelacao"), SAVE, {
+  avisar, aoMudar() { conquistas(); atualizarBolso(); }, aoPendurar() { casa?.arrumarMural?.(noMural(SAVE)); }, aoFechar: retomarCasa,
+});
+const telaEmCasa = () => bancada.aberta() || telaFotos.aberta();
 // O que está na mira dentro de casa: uma peça da estante, a mesa ou o notebook.
 let alvoCasa = null, fichaDe = null;
-const DICA_CASA = { tecnico: `Clique ou E para avaliar ou consertar com ${TECNICO}`, saida: "Clique ou E para voltar à rua", bancada: "Clique ou E para usar a bancada", online: "Clique ou E para vender online", porta: "Clique ou E para ir à loja", cama: `Clique ou E para dormir até o dia ${SAVE.dia + 1} (estoque novo na loja)` };
+const DICA_CASA = { revelar: "Clique ou E para revelar filmes", mural: "Clique ou E para arrumar o mural", tecnico: `Clique ou E para avaliar ou consertar com ${TECNICO}`, saida: "Clique ou E para voltar à rua", bancada: "Clique ou E para usar a bancada", online: "Clique ou E para vender online", porta: "Clique ou E para ir à loja", cama: `Clique ou E para dormir até o dia ${SAVE.dia + 1} (estoque novo na loja)` };
 function mirarNaCasa() {
   alvoCasa = casa.mirar();
   mira.classList.toggle("alvo", !!alvoCasa);
-  if (alvoCasa) dica.textContent = DICA_CASA[alvoCasa.abre] || `Clique ou E para ver a ficha · ${alvoCasa.peca.nome}`;
+  if (alvoCasa) dica.textContent = alvoCasa.foto ? `Clique ou E para ver a foto · ${legendaDe(SAVE.fotos.find(f => f.id === alvoCasa.foto) || {})}` : DICA_CASA[alvoCasa.abre] || `Clique ou E para ver a ficha · ${alvoCasa.peca.nome}`;
   dica.classList.toggle("ver", !!alvoCasa);
   if (fichaDe && alvoCasa?.peca !== fichaDe) { fichaDe = null; painel.classList.remove("ver"); } // olhou para outro lado
 }
@@ -1543,6 +1552,7 @@ function acaoNaCasa() {
   if (alvoCasa?.abre === "saida") { sairDaTecnica(); return; }
   if (alvoCasa?.abre === "porta") { viajarParaLoja(true); return; }
   if (alvoCasa?.abre === "cama") { dormir(); return; }
+  if (alvoCasa?.abre === "revelar" || alvoCasa?.abre === "mural") { abrirFotos(alvoCasa.abre, alvoCasa.foto); return; }
   if (alvoCasa?.abre) { abrirBancada(alvoCasa.abre); return; }
   const p = alvoCasa?.peca; if (!p || p === fichaDe) { fichaDe = null; painel.classList.remove("ver"); return; }
   const u = { nome: p.nome, ficha: p.tipo === "camera" ? p.id : undefined, lente: p.tipo === "lente" ? p.id : undefined };
@@ -1555,9 +1565,10 @@ function retomarCasa(porGesto = true) {
   if (porGesto) travarMouse();
 }
 function convidarNaCasa() { mira.style.display = "none"; dica.textContent = casa?.tecnica ? "Clique para andar pela oficina" : "Clique para andar pela casa"; dica.classList.add("ver"); }
-function abrirBancada(aba) {
+const abrirBancada = (aba) => abrirTelaEmCasa(bancada, aba), abrirFotos = (aba, foto) => abrirTelaEmCasa(telaFotos, aba, foto);
+function abrirTelaEmCasa(tela, ...como) {
   for (const k in teclas) teclas[k] = false;
-  painel.classList.remove("ver"); fichaDe = null; bancada.abrir(aba); // antes de soltar o mouse: o "unlock" confere se ela está aberta
+  painel.classList.remove("ver"); fichaDe = null; tela.abrir(...como); // antes de soltar o mouse: o "unlock" confere se ela está aberta
   mira.style.display = "none"; dica.classList.remove("ver");
   if (controles.isLocked) controles.unlock();
 }
@@ -1572,7 +1583,10 @@ function voltarDaCasa() {
 }
 conquistas(); // quem já tinha compras de antes ganha as conquistas na primeira visita
 atualizarBolso();
+// filmes que ficaram prontos no laboratório do bairro durante a noite
+const DO_LABORATORIO = await buscarNoLaboratorio(SAVE).catch(() => []); if (DO_LABORATORIO.length) { salvar(SAVE); conquistas(); }
 const chegada = [
+  DO_LABORATORIO.length && `O laboratório entregou ${DO_LABORATORIO.length === 1 ? "o seu filme" : `${DO_LABORATORIO.length} filmes`}: aperte R em casa para ver as fotos.`,
   PRONTAS.length && `A oficina entregou: ${PRONTAS.map(c => c.nome).join(", ")}.`,
   noticiasOnline(ONLINE),
   AJUDA && `Você estava sem dinheiro: o dono te adiantou ${ieneFmt(AJUDA)}.`,
@@ -1584,7 +1598,7 @@ function girarNaMao(dx, dy) {
 }
 addEventListener("wheel", e => {
   if (guia.aberto()) return;
-  if (casa) { if (!bancada.aberta()) casa.roda(e.deltaY); return; }
+  if (casa) { if (!telaEmCasa()) casa.roda(e.deltaY); return; }
   if (conversa.aberta()) { conversa.roda(e.deltaY); return; }
   if (!segurando) return;
   const t = segurando.p.userData.tamanho;
@@ -1601,7 +1615,7 @@ let soltouEm = -1e4;
 function modoArrasto() {
   // logo depois do Esc o navegador recusa travar o mouse por um instante: basta clicar de novo
   if (arrasto || performance.now() - soltouEm < 1600) return;
-  arrasto = true; entrada.style.display = "none"; mira.style.display = casa && (bancada.aberta() || balcaoAberto()) ? "none" : "block"; dica.classList.remove("ver");
+  arrasto = true; entrada.style.display = "none"; mira.style.display = casa && (telaEmCasa() || balcaoAberto()) ? "none" : "block"; dica.classList.remove("ver");
   avisar("Segure o botão do mouse e arraste para olhar. WASD para andar. Clique numa câmera para pegar.", 6000);
 }
 // Modo livre: sem relógio, para passear e testar à vontade. Vale na hora e fica no save.
@@ -1617,7 +1631,7 @@ entrada.addEventListener("click", travarMouse);
 document.addEventListener("pointerlockerror", modoArrasto);
 controles.addEventListener("lock", () => { arrasto = false; dica.classList.remove("ver"); if (!segurando) painel.classList.remove("ver"); entrada.style.display = "none"; mira.style.display = "block"; });
 // (no "unlock", controles.isLocked ainda é true)
-controles.addEventListener("unlock", () => { conversa.fechar(); soltouEm = performance.now(); const u = segurando?.p.userData; devolver(); if (u) { ultimaFicha = { userData: u }; mostrarFicha(u); } if (!arrasto && !albumAberto() && !balcaoAberto() && !casa) { entrada.style.display = "flex"; mira.style.display = "none"; dica.classList.remove("ver"); } if (casa && !arrasto && !bancada.aberta() && !balcaoAberto() && !guia.aberto()) convidarNaCasa(); if (albumAberto()) { entrada.style.display = "none"; dica.classList.remove("ver"); } });
+controles.addEventListener("unlock", () => { conversa.fechar(); soltouEm = performance.now(); const u = segurando?.p.userData; devolver(); if (u) { ultimaFicha = { userData: u }; mostrarFicha(u); } if (!arrasto && !albumAberto() && !balcaoAberto() && !casa) { entrada.style.display = "flex"; mira.style.display = "none"; dica.classList.remove("ver"); } if (casa && !arrasto && !telaEmCasa() && !balcaoAberto() && !guia.aberto()) convidarNaCasa(); if (albumAberto()) { entrada.style.display = "none"; dica.classList.remove("ver"); } });
 const olhar = new THREE.Euler(0, 0, 0, "YXZ");
 renderer.domElement.addEventListener("pointerdown", () => { moveu = 0; if (arrasto) arrastando = true; });
 // clique: com o mouse travado, pega ou devolve; no modo arrastar, só conta se o mouse quase não andou
@@ -1625,7 +1639,7 @@ renderer.domElement.addEventListener("pointerdown", () => { moveu = 0; if (arras
 addEventListener("pointerup", (e) => {
   if (passando || (e.target !== renderer.domElement && !controles.isLocked)) return;
   if (casa) {
-    if (bancada.aberta() || balcaoAberto() || guia.aberto()) return;
+    if (telaEmCasa() || balcaoAberto() || guia.aberto()) return;
     if (!controles.isLocked && !arrasto) travarMouse(); else if (controles.isLocked || moveu < 6) acaoNaCasa();
     return;
   }
@@ -1645,10 +1659,11 @@ addEventListener("pointermove", (e) => {
 const teclas = {};
 addEventListener("keydown", e => {
   if (passando || carga.cobre()) { if (e.code === "Tab") e.preventDefault(); return; }
-  if (!conversa.aberta() && !guia.aberto() && !balcaoAberto() && !bancada.aberta() && tutorial.tecla(e)) return;
+  if (!conversa.aberta() && !guia.aberto() && !balcaoAberto() && !telaEmCasa() && tutorial.tecla(e)) return;
   if (guia.aberto()) { if (!e.repeat || e.code.startsWith("Arrow")) guia.tecla(e); else if (e.code === "Tab") e.preventDefault(); return; }
   if (conversa.aberta()) { if (e.code !== "KeyG") { if (!e.repeat) conversa.tecla(e); else if (e.code === "Tab") e.preventDefault(); return; } conversa.fechar(); }
   if (bancada.aberta() && (bancada.trabalhando() || e.code !== "KeyG")) { bancada.tecla(e); return; }
+  if (telaFotos.aberta() && (telaFotos.trabalhando() || e.code !== "KeyG")) { telaFotos.tecla(e); return; }
   if (e.code === "KeyG" && !e.repeat && !e.ctrlKey && !e.metaKey) { abrirGuia(); return; }
   if (balcaoAberto()) { if (e.code === "KeyV" || e.code === "Escape") fecharBalcao(); return; }
   teclas[e.code] = true;
@@ -1663,7 +1678,7 @@ addEventListener("keydown", e => {
     return;
   }
   if (e.code === "KeyH") { casa ? viajarParaLoja() : viajarParaCasa(); return; }
-  if (casa) { if (e.code === "KeyE" && (controles.isLocked || arrasto)) { acaoNaCasa(); return; } if (e.code === "KeyX" && !e.ctrlKey && !e.metaKey) agachado = !agachado; if (e.code === "KeyB") abrirBancada("bancada"); if (e.code === "KeyV") abrirBancada("online"); if (e.code === "KeyN") avisar("Para passar o dia, durma: clique na cama da sala.", 4000); if (e.code === "Escape") painel.classList.remove("ver"); if (e.code === "KeyP") alternarMedidor(); return; }
+  if (casa) { if (e.code === "KeyE" && (controles.isLocked || arrasto)) { acaoNaCasa(); return; } if (e.code === "KeyX" && !e.ctrlKey && !e.metaKey) agachado = !agachado; if (e.code === "KeyB") abrirBancada("bancada"); if (e.code === "KeyV") abrirBancada("online"); if (e.code === "KeyR" && !e.ctrlKey && !e.metaKey) abrirFotos(); if (e.code === "KeyN") avisar("Para passar o dia, durma: clique na cama da sala.", 4000); if (e.code === "Escape") painel.classList.remove("ver"); if (e.code === "KeyP") alternarMedidor(); return; }
   if (e.code === "KeyE" && (controles.isLocked || arrasto)) { if (naRua() && !naOficina() && !segurando) viajarParaCasa(true); else acao(); }
   if (e.code === "KeyF" && segurando) abrirNoSite();
   if (e.code === "KeyI" && segurando) avisar("Escolha um teste na ficha e aperte o número dele.");
@@ -1717,7 +1732,7 @@ function frame() {
   const agora = performance.now(), dt = Math.min((agora - antes) / 1000, .05); antes = agora;
   if (carga.cobre()) { qMedidos = 0; inicioMedida = agora; return; } // atrás da tela de carregamento
   if (casa) {
-    if ((controles.isLocked || arrasto) && !bancada.aberta() && !balcaoAberto() && !guia.aberto()) { caminhar(casa.camera, casa.livre, dt); casa.camera.position.y += casa.chao(casa.camera.position.x, casa.camera.position.z); mirarNaCasa(); }
+    if ((controles.isLocked || arrasto) && !telaEmCasa() && !balcaoAberto() && !guia.aberto()) { caminhar(casa.camera, casa.livre, dt); casa.camera.position.y += casa.chao(casa.camera.position.x, casa.camera.position.z); mirarNaCasa(); }
     casa.andar(dt); tutorial.andar(casa.camera);
     renderer.render(casa.cena, casa.camera); ajustarResolucao(agora); return;
   }
@@ -1759,4 +1774,4 @@ aquecer().finally(carga.fechar).then(() => { if (chegada) setTimeout(() => avisa
 addEventListener("resize", () => { casa?.redimensionar(); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
 // Para testes: window.loja expõe a cena e as funções principais.
-window.loja = { tutorial, frame, pecasAVenda, lotes, escada, vendedor, conversa, conversar, falas, guia, abrirGuia, abrirBalcao, fecharBalcao, bancada, abrirBancada, dormir, aquecer, viajarParaTecnica, sairDaTecnica, troca, irParaCasa, voltarDaCasa, casa: () => casa, SAVE, sacola, porNaSacola, pagar, tirarDaSacola, THREE, cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, inst, malhasInst, ETIQUETAS, livre, pegavelDeItem, testar, testesDe };
+window.loja = { tutorial, frame, pecasAVenda, lotes, escada, vendedor, conversa, conversar, falas, guia, abrirGuia, abrirBalcao, fecharBalcao, bancada, abrirBancada, telaFotos, abrirFotos, dormir, aquecer, viajarParaTecnica, sairDaTecnica, troca, irParaCasa, voltarDaCasa, casa: () => casa, SAVE, sacola, porNaSacola, pagar, tirarDaSacola, THREE, cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, inst, malhasInst, ETIQUETAS, livre, pegavelDeItem, testar, testesDe };

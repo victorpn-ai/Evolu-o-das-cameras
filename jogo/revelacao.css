@@ -1,0 +1,49 @@
+/* Filmes, fotos e mural (revelacao.js). Os cartões usam as classes .bl-* do balcão e as .bn-* da bancada. */
+#revelacao { position: fixed; inset: 4vh max(4vw, calc(50vw - 480px)); z-index: 5; overflow: auto; padding: 22px 28px 40px; border-radius: 14px; background: rgba(16,14,12,.97); border: 1px solid rgba(255,220,160,.22); display: none; font-size: 14px; }
+#revelacao.ver { display: block; }
+#revelacao h2 { margin: 0 0 4px; font-size: 26px; } #revelacao h3 { margin: 24px 0 8px; font-size: 16px; } #revelacao p { margin: 0 0 6px; line-height: 1.45; }
+#revelacao .bn-fechar { position: sticky; top: 0; float: right; z-index: 2; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #6b6153; background: #2a251f; color: #f3ece0; font-size: 20px; cursor: pointer; }
+#revelacao .bl-botoes button, #revelacao .bn-abas button, .rv-baixar { padding: 6px 13px; border-radius: 999px; border: 1px solid #6b6153; background: #2a251f; color: #f3ece0; font: inherit; font-size: 13px; text-decoration: none; cursor: pointer; }
+#revelacao .bl-botoes button:hover:not(:disabled), .rv-baixar:hover { border-color: #e9b44c; } #revelacao button:disabled { opacity: .4; cursor: default; }
+#revelacao .bl-botoes .bl-forte, #revelacao .bn-abas .ativa { background: #e9b44c; border-color: #e9b44c; color: #1b1610; font-weight: 600; }
+#revelacao .bn-abas button { padding: 8px 16px; font-size: 14px; }
+#revelacao button:focus-visible, .rv-baixar:focus-visible { outline: 2px solid #f5d21a; outline-offset: 2px; }
+#revelacao .bl-botoes { align-items: center; } #revelacao .rv-acoes { justify-content: center; margin-top: 18px; }
+/* o rolo na lista */
+.rv-rolo { display: flex; gap: 18px; align-items: center; } .rv-rolo > div { flex: 1; }
+.rv-tubo { position: relative; flex: none; width: 40px; height: 62px; margin: 6px 20px 6px 2px; border-radius: 5px; background: linear-gradient(90deg, rgba(0,0,0,.45), rgba(255,255,255,.25) 35%, rgba(0,0,0,.5)), linear-gradient(#1c1c1c 0 9%, #d9982b 9% 60%, #b3271d 60% 91%, #1c1c1c 91%); }
+.rv-tubo.pb { background: linear-gradient(90deg, rgba(0,0,0,.45), rgba(255,255,255,.25) 35%, rgba(0,0,0,.5)), linear-gradient(#1c1c1c 0 9%, #d8d4c8 9% 60%, #55524c 60% 91%, #1c1c1c 91%); }
+.rv-tubo::before { content: ""; position: absolute; left: 12px; right: 12px; top: -7px; height: 8px; border-radius: 3px 3px 0 0; background: #111; }
+.rv-tubo::after { content: ""; position: absolute; left: 100%; top: 7px; width: 22px; height: 48px; background: radial-gradient(circle at 50% 50%, #0f0d0b 1.6px, transparent 2px) 0 0 / 7px 41px, #6d5847; }
+/* no escuro, com a lâmpada vermelha */
+#revelacao.rv-escuro { background: radial-gradient(circle at 50% -10%, #6a0d08, #220403 55%, #0d0101); border-color: #6a1a12; color: #ff9a86; text-align: center; transition: background .6s; }
+.rv-escuro .rv-instrucao { max-width: 520px; margin: 0 auto 6px !important; color: #ffb3a2; } .rv-escuro kbd { padding: 1px 7px; border: 1px solid #a8483a; border-radius: 4px; font: inherit; font-size: 12px; }
+.rv-cena { display: flex; justify-content: center; align-items: center; gap: min(9vw, 90px); margin: 20px 0 4px; }
+.rv-relogio { width: min(300px, 44vw); } .rv-relogio .aro { fill: #3a0a06; } .rv-relogio .face { fill: #160302; } .rv-relogio .traco { stroke: #b0483a; stroke-width: 1.4; }
+.rv-relogio .agitar, .rv-relogio .despejar { fill: none; stroke-width: 15; stroke: #4fae76; } .rv-relogio .despejar { stroke: #f0c040; }
+.rv-relogio .certo { stroke: #a8ffca; } .rv-relogio .errou { stroke: #5a2a22; }
+.rv-relogio .ponteiro { stroke: #ffd9cf; stroke-width: 3.5; stroke-linecap: round; } .rv-relogio .pino { fill: #ffd9cf; } .rv-relogio text { fill: #b0483a; font-size: 13px; text-anchor: middle; }
+.rv-tanque { position: relative; width: 110px; height: 150px; transform-origin: 50% 55%; } .rv-tanque i { position: absolute; inset: 24px 0 0; border-radius: 8px 8px 14px 14px; background: linear-gradient(90deg, #120202, #5a1610 34%, #1c0403 80%); }
+.rv-tanque b { position: absolute; left: 18px; right: 18px; top: 0; height: 30px; border-radius: 8px 8px 3px 3px; background: linear-gradient(90deg, #1e0403, #7a2018 34%, #2a0605); }
+.rv-tanque.mexe { animation: rv-mexe .75s ease-in-out; } .rv-tanque.lava { animation: rv-lava 1.5s ease-in-out; }
+@keyframes rv-mexe { 35%, 55% { transform: rotate(172deg); } } @keyframes rv-lava { 30%, 65% { transform: translateY(-14px) rotate(112deg); } }
+#revelacao .bn-agora:disabled { opacity: .35; } #revelacao .bn-dica { min-height: 3em; text-align: center; font-size: 15px; }
+#revelacao.rv-escuro .bn-agora { background: #c23a26; color: #fff1ec; }
+/* a tira de negativos */
+.rv-tira { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 16px 0; background: #14100d; }
+.rv-quadro { position: relative; padding: 24px 7px; border: 0; background: radial-gradient(ellipse 5px 4px at 50% 50%, #efe8da 90%, transparent) 0 4px / 19px 14px repeat-x, radial-gradient(ellipse 5px 4px at 50% 50%, #efe8da 90%, transparent) 0 calc(100% - 4px) / 19px 14px repeat-x, #241913; color: #d9a86c; font: inherit; font-size: 12px; cursor: pointer; }
+.rv-quadro img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; background: #0c0907; transition: filter 1.1s; } .rv-quadro.negativo img { filter: invert(1) sepia(.75) saturate(1.5) hue-rotate(-18deg) brightness(.8); }
+.rv-quadro span { display: block; margin-top: 7px; min-height: 2.7em; padding: 0 4px; line-height: 1.35; color: #e8dcc6; transition: opacity .8s .5s; } .rv-quadro.negativo span { opacity: 0; }
+.rv-quadro:hover img { filter: brightness(1.1); } .rv-veredito { margin-top: 8px !important; } .rv-fim { text-align: center; font-size: 16px; color: #f3dcae; }
+/* a caixa de fotos */
+.rv-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 14px; margin-top: 12px; align-items: start; }
+.rv-foto { display: grid; gap: 3px; padding: 8px 8px 9px; border: 0; border-radius: 2px; background: #f4efe3; color: #2a241c; font: inherit; font-size: 13px; line-height: 1.3; text-align: left; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,.45); } .rv-foto:hover { transform: translateY(-2px); }
+.rv-foto img { width: 100%; height: auto; margin-bottom: 4px; background: #cfc8b8; } .rv-foto small { color: #6f6657; font-size: 12px; }
+.rv-grande { margin: 0 auto; padding: 14px 14px 12px; width: fit-content; max-width: 100%; box-sizing: border-box; background: #f4efe3; color: #2a241c; box-shadow: 0 8px 30px rgba(0,0,0,.6); }
+.rv-grande img { display: block; width: auto; height: auto; max-width: 100%; max-height: 62vh; } .rv-grande figcaption { display: grid; gap: 2px; margin-top: 10px; } .rv-grande b { font-size: 17px; } .rv-grande span { color: #6f6657; }
+/* o mural */
+.rv-mural { display: grid; grid-template-columns: repeat(var(--colunas), 1fr); gap: 10px; margin: 12px 0; padding: 18px; border: 10px solid #6b4426; border-radius: 4px; background: radial-gradient(circle, rgba(90,50,15,.35) 1px, transparent 1.6px) 0 0 / 9px 11px, radial-gradient(circle, rgba(255,230,180,.25) 1px, transparent 1.5px) 4px 5px / 13px 9px, #c0915a; }
+.rv-vaga { display: grid; place-items: center; aspect-ratio: 1.36; min-width: 0; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.rv-vaga img { max-width: 100%; max-height: 100%; min-height: 0; width: auto; height: auto; box-sizing: border-box; padding: 5px; background: #f6f2e8; box-shadow: 0 3px 7px rgba(40,20,5,.5); transform: rotate(var(--giro)); }
+.rv-vaga.vazia { border: 2px dashed rgba(80,45,15,.45); border-radius: 3px; color: #6b4020; font-size: 22px; } .rv-vaga:hover { filter: brightness(1.08); } .rv-vaga.escolhida { outline: 3px solid #f5d21a; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .rv-tanque.mexe, .rv-tanque.lava { animation: none; } .rv-quadro img, .rv-quadro span { transition: none; } }

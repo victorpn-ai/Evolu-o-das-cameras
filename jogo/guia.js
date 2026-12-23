@@ -8,12 +8,15 @@ import { PAGA, BONUS_TROCA, POR_VISITA, MINIMO } from "./balcao.js";
 import { AVALIACAO } from "./assistencia.js";
 import { PACIENCIA } from "./pechincha.js";
 import { CABEM } from "./casa.js";
+import { QUIMICA, LABORATORIO, VAGAS } from "./revelacao.js";
 import { POR_NOITE, ACERTOS, ESTRAGO, TAXA, FRETE, TETO } from "./oficina.js";
 
 // avaliar e consertar na foto da assistência; vender na foto do balcão
 const MARCAS_AVALIAR = [[34, 49], [96, 72]], MARCAS_NEGOCIO = [[31, 80]];
 // três passos, faixa verde na foto da bancada
 const MARCAS_BANCADA = [[56, 25], [71, 41]];
+// marca verde, marca amarela na foto da revelação
+const MARCAS_REVELAR = [[50, 50], [40, 40]];
 const pc = (v) => Math.round(v * 100) + "%";
 const k = (...teclas) => teclas.map(t => `<kbd>${t}</kbd>`).join(" ");
 // Foto com marcas numeradas. marcas: [x%, y%] na ordem da legenda.
@@ -133,13 +136,24 @@ export const PAGINAS = [
     <p class="gu-solto"><b>Conquistas.</b> Ficam no álbum. Cada uma diz o que falta fazer para ganhar.</p>
     <p class="gu-solto"><b>Estante.</b> Cabem ${CABEM} peças diferentes. Clique em uma para rever a ficha.</p></div></div>` },
 
+  { id: "fotos", nome: "Filmes, fotos e mural", corpo: () => `
+    <p class="gu-intro">Em casa, aperte ${k("R")}, ou clique na tábua sobre a banheira, para revelar os seus filmes.</p>
+    <div class="gu-duas">${foto("revelar", "O relógio de revelação na luz vermelha, com quatro marcas verdes e uma amarela.", MARCAS_REVELAR)}
+    <div>${legenda([
+      ["Marca verde: agite", "Aperte espaço quando o ponteiro passar por ela. Falhar deixa manchas na foto."],
+      ["Marca amarela: despeje", "Cedo demais, a foto sai apagada. Tarde demais, sai dura e com muito grão."],
+    ])}
+    <p class="gu-solto"><b>Casa ou laboratório.</b> Em casa a química custa ${iene(QUIMICA)} e você vê na hora. O laboratório do bairro cobra ${iene(LABORATORIO)}, não erra e entrega no dia seguinte.</p>
+    <p class="gu-solto"><b>Filme esquecido.</b> Uma câmera de filme do junk pode vir com um rolo que o dono antigo nunca revelou. Se você abrir a porta dela na loja, vai saber antes, mas a luz queima parte das fotos.</p>
+    <p class="gu-solto"><b>Mural.</b> Clique no quadro de cortiça, em cima da cama, para escolher as fotos e o lugar de cada uma. Cabem ${VAGAS}.</p></div></div>` },
+
   { id: "teclas", nome: "Todas as teclas", corpo: () => `
     <div class="gu-colunas">
     <section><h3>Andando</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [k("Shift"), "Andar mais rápido"], [k("X"), "Agachar e levantar"], [`Clique ou ${k("E")}`, "Pegar a peça"], [k("Tab"), "Sacola"], [k("L"), "Álbum da coleção"], [k("H"), "Ir para casa"]])}</section>
     <section><h3>Com a peça na mão</h3>${teclas([["Mouse", "Girar"], ["Roda do mouse", "Aproximar"], [`${k("1")} a ${k("4")}`, "Fazer um teste"], [k("C"), "Pôr na sacola"], [k("F"), "Abrir a ficha no site"], [`Clique ou ${k("E")}`, "Devolver"]])}</section>
     <section><h3>No balcão</h3>${teclas([["Clique no Mori-san", "Conversar. Escolha a resposta pelo número"], [k("B"), "Pagar a sacola"], [k("V"), "Vender e trocar"]])}</section>
     <section><h3>Na assistência</h3>${teclas([[`Clique no Tanaka-san ou ${k("V")}`, "Avaliar e consertar"]])}</section>
-    <section><h3>Em casa</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [`Clique ou ${k("E")}`, "Ver a ficha, usar a mesa, o notebook ou a porta"], ["Clique na cama", "Dormir e passar para o dia seguinte"], ["Roda do mouse", "Olhar mais de perto"], [k("B"), "Bancada de trabalho"], [k("V"), "Vender online"], [k("H"), "Voltar para a loja"]])}</section>
+    <section><h3>Em casa</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [`Clique ou ${k("E")}`, "Ver a ficha, usar a mesa, o notebook ou a porta"], ["Clique na cama", "Dormir e passar para o dia seguinte"], ["Roda do mouse", "Olhar mais de perto"], [k("B"), "Bancada de trabalho"], [k("V"), "Vender online"], [k("R"), "Filmes, fotos e mural"], [k("H"), "Voltar para a loja"]])}</section>
     <section><h3>Sempre</h3>${teclas([[k("G"), "Abrir e fechar este guia"], [k("M"), "Ligar e desligar a música"], [k("Esc"), "Pausar"]])}</section>
     <section><h3>Imagem</h3>${teclas([[k("T"), "Trocar a textura dos modelos 3D"], [k("P"), "Medidor de desempenho"]])}</section>
     </div>
