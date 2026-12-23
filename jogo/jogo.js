@@ -493,26 +493,35 @@ function filaCaixotes(cx, cz, comp, giro, empilha = .35) {
 // ---------- armário de vidro alto, lotado ----------
 // (cx, cz): centro no chão; giro: para onde a frente de vidro aponta (0 = +z); larg: largura da frente.
 // estoque: de que seção vêm as câmeras (veja LUGARES em estoque.js); cameras: fração da fileira que é câmera.
-function armario(cx, cz, giro, larg, { alt = 1.95, prof = .45, prat = 8, topo = true, nome = null, estoque = "misto", cameras = .5, destaques = [] } = {}) {
+const PE_ARMARIO = .4; // base fechada: a prateleira mais baixa fica nesta altura, para não precisar buscar peça no chão
+const passoPrateleira = (alt, prat) => (alt - .1 - PE_ARMARIO) / prat;
+function armario(cx, cz, giro, larg, { alt = 1.95, prof = .45, prat = alt > 1.9 ? 7 : 6, topo = true, nome = null, estoque = "misto", cameras = .5, destaques = [] } = {}) {
   const g = new THREE.Group(); g.position.set(cx, 0, cz); g.rotation.y = giro; cena.add(g);
   const base = mat(cx, 0, cz, giro);
   const zf = prof / 2, zt = -prof / 2;
-  caixa(larg - .01, .1, prof - .03, 0, .05, -.015, M.cinza, true, g);           // rodapé (recuado do trilho)
+  const pe = PE_ARMARIO, altV = alt - pe; // altV: a parte de vidro
+  caixa(larg - .01, pe, prof - .03, 0, pe / 2, -.015, M.cinza, true, g);        // base com portas (recuada do trilho)
+  const portas = Math.max(2, Math.round(larg / .7)), lp = (larg - .06) / portas;
+  for (let i = 0; i < portas; i++) {
+    const x = -larg / 2 + .03 + (i + .5) * lp;
+    caixa(lp - .012, pe - .1, .012, x, pe / 2 + .015, zf - .026, M.branco, false, g);
+    caixa(.12, .012, .01, x, pe - .075, zf - .017, M.aluminio, false, g); // puxador
+  }
   caixa(larg + .006, .03, prof + .006, 0, alt, 0, M.aluminio, true, g);         // tampo (um pouco maior que os montantes)
-  caixa(larg - .02, alt - .1, .02, 0, .05 + (alt - .1) / 2, zt + .025, M.fundoArmario, false, g);
+  caixa(larg - .02, altV - .02, .02, 0, pe + altV / 2 - .01, zt + .025, M.fundoArmario, false, g);
   for (const sx of [-1, 1]) {
     caixa(.035, alt, .035, sx * (larg / 2 - .018), alt / 2, zf - .018, M.aluminio, false, g);
-    caixa(.016, alt - .14, prof - .05, sx * (larg / 2 - .012), .07 + (alt - .14) / 2, -.005, M.vidro, false, g);
-    caixa(.012, alt - .2, .012, sx * (larg / 2 - .04), .1 + (alt - .2) / 2, zf - .03, M.ledArmario, false, g); // fita de LED vertical
+    caixa(.016, altV - .02, prof - .05, sx * (larg / 2 - .012), pe + altV / 2 - .01, -.005, M.vidro, false, g);
+    caixa(.012, altV - .1, .012, sx * (larg / 2 - .04), pe + (altV - .1) / 2, zf - .03, M.ledArmario, false, g); // fita de LED vertical
   }
   // portas de correr de vidro, com o perfil de alumínio no meio
-  plano(larg - .04, alt - .12, M.vidro, 0, .1 + (alt - .12) / 2, zf, 0, 0, g);
+  plano(larg - .04, altV - .02, M.vidro, 0, pe + (altV - .02) / 2, zf, 0, 0, g);
   const xPerfil = rnd(-.1, .1) * larg;
-  caixa(.025, alt - .12, .02, xPerfil, .1 + (alt - .12) / 2, zf - .005, M.aluminio, false, g);
-  caixa(larg, .03, .03, 0, .1, zf - .015, M.aluminio, false, g);
+  caixa(.025, altV - .02, .02, xPerfil, pe + (altV - .02) / 2, zf - .005, M.aluminio, false, g);
+  caixa(larg, .03, .03, 0, pe, zf - .015, M.aluminio, false, g);
   // prateleiras de vidro e mercadoria
-  const ys = Array.from({ length: prat }, (_, i) => .11 + i * (alt - .2) / prat);
-  const passoPrat = (alt - .2) / prat, frenteMax = zf - .09; // até onde as peças vêm; depois delas ficam as etiquetas
+  const passoPrat = passoPrateleira(alt, prat), ys = Array.from({ length: prat }, (_, i) => pe + .01 + i * passoPrat);
+  const frenteMax = zf - .09; // até onde as peças vêm; depois delas ficam as etiquetas
   ys.forEach((y, k) => {
     if (k > 0) caixa(larg - .05, .01, prof - .05, 0, y, -.005, M.vidro, false, g);
     // fileira da frente: câmeras e lentes deitadas, cada uma com etiqueta. Cada peça é medida, para não encostar na vizinha.
@@ -570,7 +579,7 @@ function armario(cx, cz, giro, larg, { alt = 1.95, prof = .45, prat = 8, topo = 
   // papeizinhos colados no vidro
   const colados = [[xPerfil, 1, .03, 2]]; // o perfil da porta também conta
   for (let i = 0; i < Math.round(larg * 1.2); i++) {
-    const l = lugarLivre(colados, .09, .12, () => [rnd(-.45, .45) * larg, rnd(.3, 1.6)]);
+    const l = lugarLivre(colados, .09, .12, () => [rnd(-.45, .45) * larg, rnd(pe + .1, 1.6)]);
     if (l) quadro(papel(acaso() < .3 ? "foto" : "aviso"), .09, .12, l[0], l[1], zf + .004, 0, g, rnd(-.04, .04));
   }
   solidoGirado(cx, cz, larg, prof, giro);
@@ -607,11 +616,11 @@ armario(XE + .225, -4.75, Math.PI / 2, 2.7, { nome: ["デジタル一眼", "DSLR
 armario(-.55, -FUNDO + .225, 0, 2.8, { nome: ["レンジファインダー · 中判", "RANGEFINDER · MÉDIO FORMATO"], estoque: "rf" });
 armario(XD - .225, -3.65, -Math.PI / 2, 2.4, { nome: ["コンパクト", "COMPACT"], estoque: "compacta" });
 armario(-.575, -3.3, -Math.PI / 2, 3.0, { alt: 1.85, nome: ["一眼レフ", "SLR"], estoque: "slr" });
-// as prateleiras 6, 5 e 4 (de 8), logo abaixo da plaquinha, têm as vagas dos destaques do dono
-armario(-.125, -3.3, Math.PI / 2, 3.0, { alt: 1.85, nome: ["動作確認済", "TESTED OK"], destaques: [6, 5, 4] });
-armario(-.35, -1.6, 0, .9, { alt: 1.85, prof: .35, prat: 7, topo: false }); // ponta da ilha, de frente para a porta
+// as prateleiras 4, 3 e 2 (de 0 a 5), logo abaixo da plaquinha, têm as vagas dos destaques do dono
+armario(-.125, -3.3, Math.PI / 2, 3.0, { alt: 1.85, nome: ["動作確認済", "TESTED OK"], destaques: [4, 3, 2] });
+armario(-.35, -1.6, 0, .9, { alt: 1.85, prof: .35, topo: false }); // ponta da ilha, de frente para a porta
 { // plaquinha de destaque no vidro, acima da prateleira das câmeras de verdade
-  const y = .11 + 6 * (1.85 - .2) / 8 + .2;
+  const y = PE_ARMARIO + .01 + 4 * passoPrateleira(1.85, 6) + .2;
   const pl = quadro(placa(["店長おすすめ", ["DESTAQUES DO DONO", .45]], { w: 512, h: 128, fundo: "#c3261c" }), .42, .1, 0, 0, 0, Math.PI / 2);
   pl.position.set(-.125 + .225 + .012, y, -3.3);
 }
