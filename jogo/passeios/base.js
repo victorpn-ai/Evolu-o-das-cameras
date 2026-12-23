@@ -156,9 +156,10 @@ function texFolha(tipo) {
   if (cacheFolha[tipo]) return cacheFolha[tipo];
   const r = gerador(tipo.length * 991 + 5), rnd = (a, b) => a + r() * (b - a), { cores } = FOLHAS[tipo], N = 256;
   const c = tela(N, N, (g) => {
-    const quantas = { sakura: 34, momiji: 30, pinho: 26, azul: 26, neve: 40 }[tipo] || 46;
+    const quantas = { sakura: 34, momiji: 30, pinho: 26, azul: 26, neve: 40 }[tipo] || 175;
+    const miuda = !["sakura", "momiji", "pinho", "azul", "neve"].includes(tipo); // folhas verdes: miúdas e muitas
     for (let i = 0; i < quantas; i++) {
-      const a = rnd(0, 6.28), d = Math.sqrt(r()) * 96, x = N / 2 + Math.cos(a) * d, y = N / 2 + Math.sin(a) * d, cor = cores[r() * cores.length | 0], s = rnd(.75, 1.2);
+      const a = rnd(0, 6.28), d = Math.sqrt(r()) * 96, x = N / 2 + Math.cos(a) * d, y = N / 2 + Math.sin(a) * d, cor = cores[r() * cores.length | 0], s = rnd(.75, 1.2) * (miuda ? .56 : 1);
       g.save(); g.translate(x, y); g.rotate(rnd(0, 6.28)); g.scale(s, s * rnd(.6, 1)); g.fillStyle = cor;
       if (tipo === "sakura") { for (let k = 0; k < 5; k++) { g.rotate(1.2566); g.beginPath(); g.ellipse(0, -11, 7.5, 11, 0, 0, 7); g.fill(); } g.fillStyle = "#e98aa8"; g.beginPath(); g.arc(0, 0, 3.4, 0, 7); g.fill(); }
       else if (tipo === "momiji") { for (let k = -2; k <= 2; k++) { g.save(); g.rotate(k * .72); g.beginPath(); g.moveTo(-3.4, 0); g.quadraticCurveTo(-5, -12, 0, k ? -20 : -26); g.quadraticCurveTo(5, -12, 3.4, 0); g.fill(); g.restore(); } }
@@ -184,7 +185,7 @@ function moldeDeArvore(forma, semente, densidade) {
     const passos = nivel < 2 ? 3 : 2; let a = p.clone(), dir = d.clone(), r0 = raio;
     for (let i = 0; i < passos; i++) {
       dir.add(new THREE.Vector3(rnd(-.22, .22), rnd(-.08, .14), rnd(-.22, .22))).normalize();
-      const b = a.clone().addScaledVector(dir, c / passos), r1 = r0 * .84, g = new THREE.CylinderGeometry(r1, r0, a.distanceTo(b) * 1.04, nivel < 2 ? 9 : 5, 1, true);
+      const b = a.clone().addScaledVector(dir, c / passos), r1 = r0 * .84, g = new THREE.CylinderGeometry(r1, nivel || i ? r0 : r0 * 1.45, a.distanceTo(b) * 1.04, nivel < 2 ? 9 : 5, 1, true); // o pé do tronco se abre
       g.applyMatrix4(new THREE.Matrix4().compose(a.clone().add(b).multiplyScalar(.5), new THREE.Quaternion().setFromUnitVectors(Y, dir), new THREE.Vector3(1, 1, 1))); tubos.push(g);
       a = b; r0 = r1; if (nivel >= 2) pontas.push(a.clone());
     }
@@ -233,10 +234,14 @@ export function arvores(cena, lugares, { forma = "alta", folha = "verde", sement
   }
 }
 // Copa de longe: morro ou mata vista a distância, sem folhas soltas.
+let texCopa = null;
 export function mata(cena, lugares, cores, semente = 9) {
-  const r = gerador(semente), rnd = (a, b) => a + r() * (b - a), geo = new THREE.IcosahedronGeometry(1, 2), p = geo.attributes.position, v = new THREE.Vector3();
+  const r = gerador(semente), rnd = (a, b) => a + r() * (b - a), geo = new THREE.IcosahedronGeometry(1, lugares.length > 100 ? 2 : 3), p = geo.attributes.position, v = new THREE.Vector3();
   const mexe = new Map(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const k = v.toArray().map(x => x.toFixed(2)).join(); if (!mexe.has(k)) mexe.set(k, rnd(.8, 1.16)); v.multiplyScalar(mexe.get(k)); p.setXYZ(i, v.x, v.y, v.z); } geo.computeVertexNormals();
-  const o = new THREE.InstancedMesh(geo, mat(0xffffff, 1), lugares.length), c = new THREE.Color();
+  // luz macia de copa, e não de pedra: a normal fica entre a da face e a que sai do centro; as folhas vêm de uma textura salpicada
+  const nn = geo.attributes.normal, u = new THREE.Vector3(), uv = geo.attributes.uv; for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).normalize(); u.fromBufferAttribute(nn, i).multiplyScalar(.3).add(v).normalize(); nn.setXYZ(i, u.x, u.y, u.z); uv.setXY(i, uv.getX(i) * 5, uv.getY(i) * 2.5); }
+  texCopa ||= textura(tela(256, 256, (g) => { const q = gerador(5); g.fillStyle = "#c4c4c4"; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 2600; i++) { const c = 120 + q() * 135 | 0, x = q() * 256, y = q() * 256; g.fillStyle = `rgb(${c},${c},${c})`; for (const a of [0, -256, 256]) for (const b of [0, -256, 256]) { if (x + a < -8 || x + a > 264 || y + b < -8 || y + b > 264) continue; g.beginPath(); g.ellipse(x + a, y + b, 4.5, 2.4, q() * 3, 0, 7); g.fill(); } } }), true);
+  const o = new THREE.InstancedMesh(geo, mat(0xffffff, 1, 0, { map: texCopa }), lugares.length), c = new THREE.Color();
   lugares.forEach(([x, y, z, e], i) => { o.setMatrixAt(i, matriz(x, y, z, 0, rnd(0, 6), 0, e, e * rnd(.7, 1.05), e)); o.setColorAt(i, c.set(cores[r() * cores.length | 0]).multiplyScalar(rnd(.85, 1.1))); });
   o.receiveShadow = true; cena.add(o); return o;
 }
@@ -361,13 +366,15 @@ export function pessoa(cena, x, y, z, giro, roupa, opcoes = {}) {
 }
 export const roupa = (i) => ROUPAS[i % ROUPAS.length];
 // Multidão que anda. caminhos: [{ pts: [[x, z], ...], n, vel?, larg? }]: vai e volta pela linha. chao(x, z) dá a altura.
+// pose(t, i): opcional no caminho, para quem tem roteiro próprio (pts é dispensado); devolve { x, z, giro, d: metros andados, anda: 0 a 1 }.
 // passo(t): opcional, transforma o tempo em distância andada (por exemplo, para esperar o sinal abrir).
 export function gente(cena, caminhos, { chao = () => 0, semente = 1, chuva = false, neve = false, quimonos = 0, passo = null } = {}) {
   const r = gerador(semente * 313), rnd = (a, b) => a + r() * (b - a), tipos = 10, grupos = Array.from({ length: tipos }, () => []);
   const GC = [0x23262e, 0x8fb7d9, 0xc94a4a, 0xf2f2ee, 0x2f5a52, 0xe0b040];
   for (const c of caminhos) {
+    if (c.pose) { for (let i = 0; i < c.n; i++) grupos[r() * tipos | 0].push({ pose: c.pose, i, alt: rnd(.92, 1.06) }); continue; }
     const pts = c.pts.map(([x, z]) => new THREE.Vector2(x, z)), segs = []; let total = 0; for (let i = 1; i < pts.length; i++) { const d = pts[i].distanceTo(pts[i - 1]); segs.push([total, d, pts[i - 1], pts[i]]); total += d; }
-    for (let i = 0; i < c.n; i++) grupos[r() * tipos | 0].push({ segs, total, onde: c.onde, sorte: r(), fase: r() * total * 2, vel: (c.vel || 1.15) * rnd(.82, 1.2), lado: rnd(-1, 1) * (c.larg ?? .8), alt: rnd(.92, 1.06) });
+    for (let i = 0; i < c.n; i++) grupos[r() * tipos | 0].push({ segs, total, sorte: r(), fase: r() * total * 2, vel: (c.vel || 1.15) * rnd(.82, 1.2), lado: rnd(-1, 1) * (c.larg ?? .8), alt: rnd(.92, 1.06) });
   }
   const mt = MATGENTE(), lotes = [];
   grupos.forEach((g, k) => {
@@ -380,14 +387,17 @@ export function gente(cena, caminhos, { chao = () => 0, semente = 1, chuva = fal
   const M = new THREE.Matrix4(), B = new THREE.Matrix4();
   function posicionar(t) {
     for (const { g, corpo, pernas } of lotes) {
-      g.forEach((p, i) => {
-        // onde(t, sorte): para quem espera o sinal; devolve [parte do caminho de 0 a 1, se está indo, se está andando]
-        const w = p.onde?.(t, p.sorte), d = w ? w[0] * p.total * (w[1] ? 1 : -1) + p.fase : (passo ? passo(t) : t) * p.vel + p.fase, volta = d % (p.total * 2), indo = w ? w[1] : volta < p.total, s = w ? w[0] * p.total : indo ? volta : p.total * 2 - volta;
-        const seg = p.segs.find(([a, b]) => s <= a + b) || p.segs[p.segs.length - 1], k = (s - seg[0]) / seg[1], dx = seg[3].x - seg[2].x, dz = seg[3].y - seg[2].y, c = Math.hypot(dx, dz);
-        const x = seg[2].x + dx * k - dz / c * p.lado, z = seg[2].y + dz * k + dx / c * p.lado, giro = Math.atan2(dx, dz) + (indo ? 0 : Math.PI), f = d * 4.4 / p.alt;
-        const anda = w ? +w[2] : passo ? Math.min(1, (passo(t + .1) - passo(t - .1)) / .2) : 1;
+      const por = (i, p, x, z, giro, f, anda) => {
         M.copy(matriz(x, chao(x, z) + Math.abs(Math.sin(f)) * .025 * anda, z, 0, giro, 0, p.alt)); corpo.setMatrixAt(i, M);
         pernas.forEach((o, j) => { B.copy(M).multiply(matriz(0, .82, 0, Math.sin(f + j * Math.PI) * .42 * anda, 0, 0)); o.setMatrixAt(i, B); });
+      };
+      g.forEach((p, i) => {
+        if (p.pose) { const q = p.pose(t, p.i); return por(i, p, q.x, q.z, q.giro, q.d * 4.4 / p.alt, q.anda); }
+        const d = (passo ? passo(t) : t) * p.vel + p.fase, volta = d % (p.total * 2), indo = volta < p.total, s = indo ? volta : p.total * 2 - volta;
+        const seg = p.segs.find(([a, b]) => s <= a + b) || p.segs[p.segs.length - 1], k = (s - seg[0]) / seg[1], dx = seg[3].x - seg[2].x, dz = seg[3].y - seg[2].y, c = Math.hypot(dx, dz);
+        const x = seg[2].x + dx * k - dz / c * p.lado, z = seg[2].y + dz * k + dx / c * p.lado, giro = Math.atan2(dx, dz) + (indo ? 0 : Math.PI), f = d * 4.4 / p.alt;
+        const anda = passo ? Math.min(1, (passo(t + .1) - passo(t - .1)) / .2) : 1;
+        por(i, p, x, z, giro, f, anda);
       });
       corpo.instanceMatrix.needsUpdate = true; pernas.forEach(o => { o.instanceMatrix.needsUpdate = true; });
     }
@@ -447,12 +457,25 @@ export function predios(cena, lugares, { noite = false, semente = 3, y = 0, tons
   for (const [x, z, w, d, h] of lugares) L.bloco(x, y, z, w, h, d, mats[r() * mats.length | 0], { metros: 24, sombra: false, ry: rnd(-.05, .05) });
   L.fechar();
 }
-// Monte Fuji, ao longe.
-export function fuji(cena, x, z, alt, { neve = .42, cor = 0x4a5f86, topo = 0xf4f7fb } = {}) {
-  const N = 96, geo = new THREE.CylinderGeometry(alt * .1, alt * 2.1, alt, N, 40, true), p = geo.attributes.position, c = new Float32Array(p.count * 3), a = new THREE.Color(cor), b = new THREE.Color(topo), k = new THREE.Color();
-  for (let i = 0; i < p.count; i++) { const h = p.getY(i) / alt + .5, ang = Math.atan2(p.getZ(i), p.getX(i)), raio = alt * (.1 + 2 * Math.pow(1 - h, 2.1)), rug = 1 + .04 * Math.sin(ang * 23) * (1 - h) + .03 * Math.sin(ang * 51 + h * 9); p.setX(i, Math.cos(ang) * raio * rug); p.setZ(i, Math.sin(ang) * raio * rug); if (h > .98) p.setY(i, p.getY(i) + alt * .012 * Math.sin(ang * 5)); const lim = 1 - neve * (.75 + .3 * Math.sin(ang * 17) + .22 * Math.sin(ang * 43)); k.copy(a).lerp(b, THREE.MathUtils.smoothstep(h, lim - .03, lim + .05)); c.set([k.r, k.g, k.b], i * 3); }
+// Monte Fuji, ao longe: um modelo só para todos os lugares. O perfil (raio e altura, em partes da altura total) foi medido em fotos
+// tiradas do mirante de Arakurayama: topo achatado, encosta que se abre aos poucos e pé muito largo. hora e estacao: cor e neve.
+const PERFIL_FUJI = [[0, .985], [.1, .99], [.17, 1], [.25, .955], [.42, .85], [.6, .735], [.95, .57], [1.3, .445], [1.65, .37], [2.05, .305], [2.9, .21], [4, .12], [5, .05], [6, 0]];
+const alturaFuji = (r) => { for (let i = 1; i < PERFIL_FUJI.length; i++) { const [a, h] = PERFIL_FUJI[i - 1], [b, k] = PERFIL_FUJI[i]; if (r <= b) return h + (k - h) * (r - a) / (b - a); } return 0; };
+export function fuji(cena, x, z, alt, { hora = "manha", estacao = 0, base = 0 } = {}) {
+  const N = 220, A = 70, geo = new THREE.PlaneGeometry(1, 1, N, A), p = geo.attributes.position, c = new Float32Array(p.count * 3), k = new THREE.Color();
+  const C = { manha: [0x4a6b94, 0x9db9d4, 0xf6fafd, 0x8fb0d2], tarde: [0x675f88, 0xc9a7a6, 0xffdcc6, 0xb38a9c], noite: [0x10142c, 0x24264a, 0x56628c, 0x1d2244] }[hora], [rocha, pe, neve, sombra] = C.map(v => new THREE.Color(v)), linha = [.5, .93, .6, .47][estacao];
+  const onda = (a, f, s) => Math.sin(a * f + s) * .5 + Math.sin(a * f * 2.3 + s * 1.7) * .3 + Math.sin(a * f * 4.1 + s * 2.9) * .2;
+  for (let j = 0; j <= A; j++) for (let i = 0; i <= N; i++) {
+    const n = j * (N + 1) + i, a = i / N * Math.PI * 2, r = 6 * Math.pow(j / A, 2.1), h = alturaFuji(r), meio = THREE.MathUtils.smoothstep(r, .15, .6) * (1 - THREE.MathUtils.smoothstep(r, 1.6, 3.5)), sulco = onda(a, 13, 1 + r * .5);
+    const R2 = r * (1 + .035 * meio * sulco); p.setXYZ(n, Math.cos(a) * R2 * alt, (h + .012 * meio * onda(a, 29, 2) + (r < .2 ? .012 * onda(a, 3, .6) : 0)) * alt, Math.sin(a) * R2 * alt);
+    // neve: línguas que descem pelos sulcos e cristas de pedra que sobem entre elas
+    const lim = linha + .085 * sulco + .05 * onda(a, 37, 4) + .03 * Math.cos(a), pedra = THREE.MathUtils.smoothstep(onda(a, 31, 7 + r * 1.2), .35, .75) * (1 - THREE.MathUtils.smoothstep(h, .72, .92)) * .6;
+    k.copy(pe).lerp(rocha, THREE.MathUtils.smoothstep(h, .1, .42)); const q = THREE.MathUtils.smoothstep(h, lim - .012, lim + .03) * (1 - pedra); k.lerp(neve, q); if (q > .3) k.lerp(sombra, .42 * THREE.MathUtils.smoothstep(onda(a, 23, 3 + r), .1, .8) * (1 - THREE.MathUtils.smoothstep(h, .8, 1)));
+    c.set([k.r, k.g, k.b], n * 3);
+  }
   geo.setAttribute("color", new THREE.BufferAttribute(c, 3)); geo.computeVertexNormals();
-  const o = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, fog: false })); o.position.set(x, alt / 2 - alt * .06, z); cena.add(o); return o;
+  // quase só cor própria: a essa distância o ar apaga as sombras fortes
+  const o = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, fog: false, side: THREE.DoubleSide })); o.position.set(x, base, z); o.scale.z = .35; o.rotation.y = Math.atan2(-x, -z); cena.add(o); return o; // raso no fundo, sempre de frente para o lugar: o mesmo desenho em todos
 }
 // Chão com altura: malha que segue chao(x, z), com cor por vértice.
 export function terreno(cena, m, [x0, x1, z0, z1], nx, nz, chao, metros, corDe = null) {

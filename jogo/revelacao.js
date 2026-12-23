@@ -40,7 +40,7 @@ export async function buscarNoLaboratorio(s) {
 }
 // Revela de verdade: cria as fotos do rolo achado e marca o erro do tanque na imagem de cada uma. tempo: -1 (cedo) a 1 (tarde); manchas: 0 a 1.
 export async function revelar(s, rolo, { tempo = 0, manchas = 0 } = {}) {
-  if (rolo.achado && !rolo.fotos.length) for (const f of fotosDoRolo(rolo)) {
+  if (rolo.achado && !rolo.fotos.length) for (const f of await fotosDoRolo(rolo)) {
     const blob = await emBlob(f.canvas), h = historiaDo(rolo);
     await anotarFoto(s, { dia: s.dia, lugar: "achado", lugarNome: h.titulo, legenda: f.legenda, ano: h.ano, camera: rolo.camera, tipo: "filme", cor: rolo.cor, w: f.w, h: f.h, rolo: rolo.id, revelada: false }, blob).gravada;
   }

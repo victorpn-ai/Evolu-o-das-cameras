@@ -13,19 +13,21 @@ const LOJA = "kamera-mori";
 const PISOS = ["madeira", "tatame", "pedra", "cascalho", "grama", "neve"]; // a ordem em passos.mp3
 const FORCA = { madeira: .28, tatame: .3, pedra: .3, cascalho: .3, grama: .3, neve: .35 };
 
-// soltos: [nomes, volume, espera mínima e máxima em segundos]
+// soltos: [nomes, volume, espera mínima e máxima em segundos, corte em Hz (opcional: abafa)]
+// Os carros soam em outra rua, atrás dos prédios: baixos e abafados, porque nem sempre há um passando na frente do jogador.
+const CARRO_LONGE = 420;
 const LUGARES = {
   loja: { musica: LOJA, fundos: { loja: 1 }, soltos: [], piso: "madeira" },
   escada: { musica: LOJA, fundos: { cidade: .35 }, soltos: [], piso: "pedra" }, // a música abafa conforme se sobe (andar)
-  rua: { musica: "rua", fundos: { cidade: .65, multidao: .45 }, soltos: [[["carro-1", "carro-2"], .35, 7, 18], [["semaforo"], .22, 25, 50], [["trem"], .3, 45, 90]], piso: "pedra" },
+  rua: { musica: "rua", fundos: { cidade: .4, multidao: .45 }, soltos: [[["carro-1", "carro-2"], .13, 14, 34, CARRO_LONGE], [["semaforo"], .22, 25, 50], [["trem"], .3, 45, 90]], piso: "pedra" },
   oficina: { musica: "oficina", vol: .85, fundos: { loja: .5 }, soltos: [[["ferramenta-1", "ferramenta-2", "ferramenta-3"], .25, 6, 18]], piso: "madeira" },
-  casa: { musica: "casa", fundos: { cidade: .12 }, soltos: [], piso: "tatame", trem: .16 },
-  varanda: { musica: "casa", corte: 750, vol: .55, fundos: { cidade: .7 }, soltos: [[["furin"], .35, 9, 26], [["carro-2"], .12, 15, 40]], piso: "pedra", trem: .6 },
+  casa: { musica: "casa", fundos: { cidade: .06 }, soltos: [[["sino-templo"], .1, 90, 200, 700]], piso: "tatame" },
+  varanda: { musica: "casa", corte: 750, vol: .55, fundos: { cidade: .22, folhas: .25 }, soltos: [[["furin"], .35, 9, 26], [["sino-templo"], .3, 45, 110]], piso: "pedra" },
 };
 const PASSEIOS = {
   parque: { musica: "parque", fundos: { folhas: .7, passaros: .6, agua: .18 }, soltos: [], piso: "cascalho" },
   santuario: { musica: "santuario", fundos: { folhas: .8, passaros: .25 }, soltos: [[["sino-templo"], .5, 35, 70], [["bambu"], .4, 12, 28]], piso: "pedra" },
-  shibuya: { musica: "shibuya", fundos: { cidade: .8, multidao: .9 }, soltos: [[["semaforo"], .35, 12, 25], [["carro-1", "carro-2"], .4, 5, 14], [["trem"], .3, 40, 80]], piso: "pedra" },
+  shibuya: { musica: "shibuya", fundos: { cidade: .5, multidao: .9 }, soltos: [[["semaforo"], .35, 12, 25], [["carro-1", "carro-2"], .15, 12, 30, CARRO_LONGE], [["trem"], .3, 40, 80]], piso: "pedra" },
   rio: { musica: "rio", fundos: { agua: .6, cidade: .3 }, soltos: [[["trem"], .25, 40, 80]], piso: "pedra" },
   mar: { musica: "mar", fundos: { ondas: .8, vento: .2 }, soltos: [[["tonbi"], .4, 14, 34]], piso: "pedra" },
 };
@@ -76,12 +78,13 @@ function abrir(nome, guardar = true) {
   return p;
 }
 // Um som solto. desde: começa depois desse tanto de segundos; lado: -1 a 1.
-async function soltar(nome, vol = 1, { desde = 0, dura, lado = 0, tom = 1 } = {}) {
+async function soltar(nome, vol = 1, { desde = 0, dura, lado = 0, tom = 1, corte = 0 } = {}) {
   if (!mesa() || document.hidden) return;
   const pedido = lugar, a = await abrir(nome), ctx = audio().ctx; if (!a || pedido !== lugar) return; // já saiu dali
   const f = ctx.createBufferSource(), g = ctx.createGain(), p = ctx.createStereoPanner();
   f.buffer = a; f.playbackRate.value = tom; g.gain.value = vol; p.pan.value = lado;
-  f.connect(g).connect(p).connect(saida); f.start(0, desde, dura);
+  let fonte = f; if (corte) { fonte = ctx.createBiquadFilter(); fonte.type = "lowpass"; fonte.frequency.value = corte; f.connect(fonte); }
+  fonte.connect(g).connect(p).connect(saida); f.start(0, desde, dura);
   if (!dura) { const s = { f, g }; tocando.add(s); f.onended = () => tocando.delete(s); }
 }
 const tocando = new Set(); // sons soltos longos no ar: somem quando se muda de lugar
@@ -150,15 +153,6 @@ function passos(cam) {
   soltar("passos", (FORCA[atual.piso] ?? .3) * sorteio(.75, 1), { desde: (i * 4 + pe) * .5 + .04, dura: .46, lado: pe % 2 ? .12 : -.12, tom: sorteio(.94, 1.06) });
 }
 
-// ---------- o trem da varanda ----------
-let tremZ = null, tremDe = null;
-function ouvirTrem(cena) { // o som dura 13 s e tem o pico no meio, quando o meio do trem (220 m, a 17 m/s) está em frente
-  if (tremDe !== cena) { tremDe = cena; tremZ = null; }
-  const t = cena.getObjectByName("trem"); if (!t) return;
-  const s = (t.position.z + 218) / 17, antes = tremZ; tremZ = s;
-  if (s > 0 && s < 9 && (antes === null || antes <= 0)) soltar("trem", atual.trem, { desde: s });
-}
-
 // Chamado a cada quadro. casa: o ambiente fora da loja (apartamento ou oficina), ou null.
 export function andar({ casa, camera, escada }) {
   const onde = passeio ? lugar : ondeEstou(casa, camera, escada);
@@ -170,14 +164,13 @@ export function andar({ casa, camera, escada }) {
   if (!comSom && mesa()) { comSom = true; ajustarFundos({ ...atual.fundos, ...extras }); } // o primeiro clique liberou o som
   if (!comSom) return;
   const agora = performance.now() / 1000;
-  atual.soltos.forEach(([nomes, vol, a, b], i) => {
+  atual.soltos.forEach(([nomes, vol, a, b, corte], i) => {
     if (agora < esperas[i]) return;
     esperas[i] = agora + sorteio(a, b);
-    soltar(nomes[Math.floor(Math.random() * nomes.length)], vol * sorteio(.75, 1), { lado: sorteio(-.6, .6) });
+    soltar(nomes[Math.floor(Math.random() * nomes.length)], vol * sorteio(.75, 1), { lado: sorteio(-.6, .6), corte });
   });
   const cam = passeio ? passeio.camera : casa ? casa.camera : camera;
   if (cam) passos(cam);
-  if (atual.trem) ouvirTrem(casa.cena); else tremDe = null;
 }
 
 // Para testes: window.sonsDoLugar diz o que está tocando.

@@ -28,7 +28,7 @@ const PASSEIOS = require("./fotos-dos-passeios.json"); // lugar, dia, hora, inst
   const passeio = async (lugar, dia, hora, t, de, para, fov = 60) => {
     const url = await p.evaluate(async ([lugar, dia, hora, t, de, para, fov]) => {
       const THREE = await import("three"), C = await import("./passeios/calendario.js"), B = await import("./passeios/base.js"), m = await import(`./passeios/${lugar}.js`);
-      const r = loja.renderer, cena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(fov, 1.5, .06, 2500), l = m.montar({ cena, renderer: r, sit: C.situacao(dia, lugar, hora) });
+      const r = loja.renderer, cena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(fov, 1.5, .06, 2500), l = m.montar({ cena, renderer: r, sit: C.situacao(dia, lugar, hora) }); await l.pronto;
       cam.position.set(de[0], l.chao(de[0], de[2]) + de[1], de[2]); cam.lookAt(...para); cam.updateMatrixWorld(); B.TEMPO.value = t; l.posicionar(t); r.setPixelRatio(1); r.shadowMap.needsUpdate = true;
       for (const e of l.espelhos) e.refletir(r, cam); r.render(cena, cam); return r.domElement.toDataURL("image/webp", .8);
     }, [lugar, dia, hora, t, de, para, fov]);

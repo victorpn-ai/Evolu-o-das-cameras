@@ -13,7 +13,7 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 - `achados.js`: nota da etiqueta, defeitos escondidos, valor de verdade e compatibilidade de montagem entre lente e câmera.
 - `inspecao.js`: os testes que o jogador escolhe, as pistas e o relógio da loja (duração da tarde e minutos de cada teste).
 - `carregamento.js` e `carregamento.css`: a tela de carregamento (tira de filme) da abertura, das trocas entre loja, rua e casa e da noite de sono. As fotos de `carga/` saem do jogo com `node ferramentas/fotos-da-carga.js`. Ambiente novo: troque por `viajar(...)`, em `jogo.js`, que só mostra o lugar depois de `aquecer()` preparar tudo.
-- `tutorial.js` e `tutorial.css`: o dia 1 guiado (da primeira conversa até dormir). O passo é deduzido do save, da mão e da sacola, então aceita outra ordem, outra peça e recarregar. Regra nova na compra ou na avaliação: confira `passoAtual()`. Para ver de novo: "Fazer o tutorial" ou "Começar do zero" na entrada.
+- `tutorial.js` e `tutorial.css`: o dia 1 guiado (da primeira conversa até dormir). O passo é deduzido do save, da mão e da sacola, então aceita outra ordem, outra peça e recarregar. A primeira câmera é a Canon A-1 (`prepararPrimeira`), com preço e defeito fixos na visita do tutorial. Regra nova na compra ou na avaliação: confira `passoAtual()`. Para ver de novo: "Fazer o tutorial" ou "Começar do zero" na entrada.
 - `carteira.js`: dinheiro, compras e o save no navegador.
 - `balcao.js`: vender e trocar (regras, preços e a tela do balcão) e os preços do conserto.
 - `assistencia.js`: avaliação paga e conserto com o Tanaka-san. `tecnica3d.js`: a oficina dele por dentro (a fachada fica em `escada.js`). `pechincha.js`: baixar o preço mostrando defeitos.
@@ -21,12 +21,12 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 - `carros3d.js`: os carros da rua (modelos de `modelos/rua/`) e o sorteio a cada volta; esportivo japonês aparece em uma de cada sete (`CHANCE_JDM`). Carro novo: uma linha em `ferramentas/objetos-da-rua.mjs`, uma em `CREDITOS.md` e uma em `COMUNS` ou `JDM`. O trajeto fica em `shibuya.js`.
 - `vending3d.js`: as máquinas de bebida da calçada, feitas em código. Marca, cor e arte de cada uma em `MAQUINAS`.
 - `fotos.js`: formato das fotos e dos rolos no save, e as imagens (IndexedDB).
-- `rolo-achado.js`: o rolo esquecido nas câmeras de filme do junk (30% de chance, mais 15 pontos a cada compra sem rolo). Cinco histórias de seis fotos, desenhadas em código na revelação. História nova: uma entrada em `HISTORIAS`.
+- `rolo-achado.js`: o rolo esquecido nas câmeras de filme do junk (30% de chance, mais 15 pontos a cada compra sem rolo). Cinco histórias de seis fotos, desenhadas em código na revelação. História nova: uma entrada em `HISTORIAS`. O rolo do Japão (`rolos/japao.js`) usa fotos de verdade e é o primeiro que o jogador acha; para pôr fotos, `ferramentas/fotos-do-rolo.py` tira os metadados e acerta o tamanho.
 - `revelacao.js` e `revelacao.css`: revelar em casa (o relógio do tanque) ou no laboratório do bairro, a caixa de fotos e a tela do mural. Preços e tempos no topo.
 - `laboratorio3d.js`: o mural da sala e o laboratório sobre a banheira. Se os móveis mudarem, ajuste `MURAL` e `BANHEIRA`.
 - `passeio.js` e `passeio.css`: os passeios para fotografar (painel da estação, câmera na mão, visor e ajustes). `estacao3d.js`: a entrada da estação na rua. Veja "Passeios para fotografar".
 - `camera-foto.js`: o que cada câmera do site sabe fazer (visor, lente, fotômetro, tempos, flash). `disparo.js`: a foto em si, com foco, tremor, grão e defeitos, e a nota. `pedidos.js`: as encomendas.
-- `passeios/`: um arquivo por lugar, `base.js` (céu, água, plantas, gente, luz) e `calendario.js` (estações, festas, clima e acontecimentos).
+- `passeios/`: um arquivo por lugar, `base.js` (céu, água, plantas, gente, luz), `chegada.js` (rua com ponto de ônibus, casas, cidade ao longe e serras em volta), `prontos.js` (carros, bicicletas, motos, cones e máquinas de bebida prontos, os mesmos da rua da loja; quem usa devolve `pronto: prontos.pronto()` para o carregamento esperar), `cidade.js` (prédios, vitrines, letreiros e filas de prédios de Shibuya) e `calendario.js` (estações, festas, clima e acontecimentos).
 - `escada.js`: o lado de fora da loja (patamar, escada até a calçada e a rua à noite) e a porta de correr. Veja "Lado de fora".
 - `vendedor.js`: o Mori-san atrás do balcão (boneco low poly montado em código, gestos, cabeça que acompanha você, boca que segue o texto).
 - `conversa.js` e `conversa.css`: o que ele diz e a caixa de diálogo.
@@ -206,7 +206,7 @@ A casa é uma das estações do painel (`CASA` em `passeios/calendario.js`): ent
 A porta de casa abre o mesmo painel, com a loja no lugar da casa. `H` é o atalho, sem passar pelo painel. A sacola precisa estar vazia (pague ou devolva).
 Também dá para ir a pé: na rua, no alto da escada, E leva para casa; na porta de casa, clique ou E leva de volta à rua.
 Os cômodos, os móveis e as paredes que barram ficam em `apartamento.js` (medidas no topo, `solidos` no fim); a cidade vista
-da varanda, com a torre e o trem, fica em `vista3d.js`.
+da varanda fica em `vista3d.js`: a casa é em Asakusa, no 6º andar, com uma rua de comércio embaixo, paralela à varanda (`RUA`; as placas das lojas ficam em `RAMOS`). O Senso-ji fica a uns 170 m, atrás dos telhados do bairro: aparecem o pagode (`PAGODE`), a ponta do portão e, à esquerda, o telhado do salão. A Skytree fica ao longe.
 
 ## Pôr uma câmera de verdade (GLB do Meshy ou do Sketchfab)
 1. Copie o arquivo para `jogo/modelos/` (nome sem espaço, ex.: `canon-ae1.glb`).
@@ -242,13 +242,21 @@ Tudo é feito em código (`escada.js`, sem arquivos para baixar) e fica numa cen
 Quem mexer na loja não precisa mexer lá: `jogo.js` só usa `livre` (onde dá para pisar), `chao` (altura), `andar` (porta) e `desenhar`.
 
 ## Passeios para fotografar
-- Entrada: a estação na rua (`E`). Cinco lugares: parque do lago, santuário da colina, cruzamento de Shibuya, beira do rio e passagem à beira-mar, de manhã, no fim da tarde ou à noite.
+- Entrada: a estação na rua (`E`). Cinco lugares, de manhã, no fim da tarde ou à noite.
+- Os cinco são lugares de verdade, com a estação mais próxima de cada um (`estacao`, `trem`, `linha` e `num` em `LUGARES`):
+  - Parque de Hirosaki (Chūō-Hirosaki, KW 01): fosso, ponte vermelha, muralha e castelo de três andares, monte Iwaki.
+  - Santuário Arakurayama Sengen (Shimoyoshida, FJ 14): portão, escadaria, mirante, pagode Chureito e Fuji.
+  - Cruzamento de Shibuya (Shibuya, JY 20): vista da saída Hachikō, com a estátua, o telão, a Center-gai e a torre redonda. Nomes de lojas e prédios são inventados.
+  - Rio Sumida (Kuramae, A 17): margem de Kuramae, ponte Umayabashi e Skytree rio acima.
+  - Passagem de Kamakura (Kamakurakōkō-mae, EN 08): ladeira, Enoden, estrada 134, Enoshima e Fuji à direita.
+  - Distâncias e tamanhos são encurtados para caber no cenário; a posição de um marco em relação ao outro segue o lugar real.
 - Um passeio por dia, sem gastar a tarde da loja. O ano tem 40 dias (dez por estação); festas têm data em `EVENTOS` e os acontecimentos únicos são sorteados por dia em `ACONTECIMENTOS`, sempre iguais para o mesmo dia.
 - A câmera vem da coleção. `perfilDe` lê a ficha do site e decide tipo de visor, abertura, tempos, ISO, fotômetro, foco automático e flash. Sem câmera, a estação vende uma descartável de 27 poses.
 - A foto é a cena desenhada várias vezes (`fotografar`): cada passada muda um pouco o instante e o ponto da lente. Daí saem o fundo desfocado, o rastro de quem anda e o tremor. Depois entram exposição, cor do filme ou do sensor, grão, vinheta e os defeitos da peça.
 - Foto de filme só aparece depois de revelada (`revelacao.js`). Digital e instantânea aparecem na hora.
 - Nota (`julgar`): assunto no quadro e visível, nitidez, luz, tremor e enquadramento. Encomendas são entregues sozinhas quando a foto que serve fica pronta.
-- Lugar novo: um arquivo em `passeios/` com `montar({ cena, renderer, sit })`, uma linha em `LUGARES` e um quadro em `ferramentas/fotos-dos-passeios.json`. O que se mexe deve depender só do instante recebido em `posicionar(t)`, porque a foto volta e avança no tempo.
+- Lugar novo: um arquivo em `passeios/` com `montar({ cena, renderer, sit })`, uma linha em `LUGARES` e um quadro em `ferramentas/fotos-dos-passeios.json`. O que se mexe deve depender só do instante recebido em `posicionar(t)`, porque a foto volta e avança no tempo. Quem chega começa no ponto de ônibus (`rua` em `chegada.js`, `ponto: true` no retorno); em Shibuya se chega pela entrada da estação (`volta` é o texto da dica na `saida`). A planta de Shibuya está no topo de `passeios/shibuya.js`: -z é o norte, com o prédio do telão a noroeste e a praça da Hachikō a sudeste; o sinal segue `CICLO`.
+- Depois de mexer num lugar, rode `node ferramentas/conferir-passeios.js parque rio`: anda como o jogador, em passos de 4 cm, e acusa gente andando por dentro de objetos, coisas que o jogador atravessa, saída inalcançável e pontos de `alcancar` aonde não se chega. `portas` diz onde a gente entra num prédio e some.
 
 ## Performance
 - Sombras paradas: calculadas na montagem e quando algo muda (pegar, devolver, modelo novo), não a cada quadro.

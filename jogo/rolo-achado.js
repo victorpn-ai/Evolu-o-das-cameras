@@ -1,9 +1,11 @@
 // O rolo esquecido: às vezes uma câmera de filme do junk vem com um filme velho dentro, nunca revelado.
 //
 // Cada rolo é uma história de seis fotos de alguém que ninguém sabe quem é, da época da câmera. As fotos são desenhadas
-// aqui, em código, na hora da revelação (nada é baixado). As fotos do jogador vêm dos passeios (fotos.js).
+// aqui, em código, na hora da revelação. A exceção é o rolo do Japão (rolos/japao.js): fotos de verdade, tiradas pelo dono do
+// site, e por isso é sempre o primeiro que o jogador acha. As fotos do jogador vêm dos passeios (fotos.js).
 import { gerador } from "./estoque.js";
 import { novoRolo } from "./fotos.js";
+import { JAPAO } from "./rolos/japao.js";
 
 // Chance de uma câmera de filme do junk ter um rolo dentro. A cada compra sem rolo a chance sobe SOBE, para ninguém ficar sem achar.
 export const CHANCE = .3, SOBE = .15;
@@ -29,6 +31,7 @@ export function acharRolo(s, est, nome, abriu) {
 // Uma história que o jogador ainda não viu e que não seja mais velha que a câmera; quando acabam, repete a mais antiga dele.
 function escolher(s, ano) {
   const vezes = (h) => (s.rolos || []).filter(r => r.achado === h.id).length;
+  if (JAPAO.fotos.length && !vezes(JAPAO)) return JAPAO;
   const l = HISTORIAS.filter(h => h.ano >= ano), menos = Math.min(...(l.length ? l : HISTORIAS).map(vezes));
   const op = (l.length ? l : HISTORIAS).filter(h => vezes(h) === menos);
   return op[(s.semente + (s.rolos?.length || 0)) % op.length];
@@ -135,22 +138,25 @@ export const HISTORIAS = [
     ["Ela pediu para não tirar.", () => { borrado(16, () => { degrade(0, H, "#8f8b84", "#c6c1b6"); for (let i = 0; i < 5; i++) ret(i * 200, 60, 120, 260, "#57534c"); disco(760, 120, 110, "#ecebe6"); disco(120, 200, 60, "#e4e2dc"); }); disco(430, 640, 250, "#dcd7ca", 230); disco(430, 292, 122, "#c9c3b8", 146); cor("#1a1918"); g.beginPath(); g.moveTo(296, 330); g.bezierCurveTo(260, 90, 600, 90, 566, 330); g.bezierCurveTo(560, 230, 520, 212, 430, 214); g.bezierCurveTo(340, 212, 304, 240, 296, 330); g.fill(); for (const x of [384, 478]) curva("#2a2826", 6, x - 18, 288, x, 300, x + 18, 288); curva("#5a4f48", 6, 400, 368, 432, 392, 464, 366); g.save(); g.translate(560, 420); g.rotate(-.35); for (let i = 0; i < 4; i++) { g.fillStyle = "#d2ccc0"; g.beginPath(); g.roundRect(-70 + i * 38, -170 + Math.abs(i - 1.5) * 18, 33, 170, 16); g.fill(); } g.beginPath(); g.roundRect(-74, -40, 156, 210, 40); g.fill(); g.restore(); }],
   ] },
 ];
+if (JAPAO.fotos.length) HISTORIAS.push(JAPAO);
 function rosto(x, pe, t, cabelo) { const u = t / 100, y = (v) => pe - v * u; disco(x, y(91), 6.6 * u, "#d6a988", 7.6 * u); cor(cabelo); g.beginPath(); g.arc(x, y(93), 7.8 * u, Math.PI, 0); g.quadraticCurveTo(x, y(96), x - 7.8 * u, y(93)); g.fill(); for (const s of [-1, 1]) disco(x + s * 2.6 * u, y(91), .9 * u, "#1c120c"); curva("#7a3a2c", 1 * u, x - 2.4 * u, y(87.4), x, y(85.8), x + 2.4 * u, y(87.4)); }
 // a mão tremeu: soma o quadro com ele mesmo deslocado
 function tremida(dx, dy, n = 6) { const c = document.createElement("canvas"); c.width = W; c.height = H; c.getContext("2d").drawImage(g.canvas, 0, 0); for (let i = 1; i <= n; i++) { g.globalAlpha = 1 / (i + 1); g.drawImage(c, dx * i / n, dy * Math.sin(i / n * 3), W, H); } g.globalAlpha = 1; }
 
 // ---------- o filme velho ----------
 // Tira o ar de desenho: desfoque leve de lente simples, cores que desbotaram, grão, riscos e luz que entrou.
-function envelhecer(c, semente, { pb, velado }) {
+function envelhecer(c, semente, { pb, velado, deVerdade }) {
+  const W = c.width, H = c.height; // as fotos de verdade podem ser em pé
   const al = gerador(semente), m = document.createElement("canvas"); m.width = W / 2; m.height = H / 2;
   const q = m.getContext("2d"); q.imageSmoothingQuality = "high"; q.drawImage(c, 0, 0, m.width, m.height);
-  const x = c.getContext("2d", { willReadFrequently: true }); x.imageSmoothingQuality = "high"; x.globalAlpha = .6; x.drawImage(m, 0, 0, W, H); x.globalAlpha = 1;
-  if (velado || al() < .3) { x.save(); x.globalCompositeOperation = "screen"; for (let i = 0; i < (velado ? 3 : 1); i++) { const px = al() < .5 ? 0 : W, py = al() * H, r = (velado ? 330 : 170) * (.7 + al() * .6), d = x.createRadialGradient(px, py, 0, px, py, r); d.addColorStop(0, pb ? "#fff" : "#fff2c0"); d.addColorStop(.35, pb ? "#bbb" : "#ff8a3a"); d.addColorStop(1, "#000"); x.fillStyle = d; x.fillRect(0, 0, W, H); } x.restore(); }
+  const x = c.getContext("2d", { willReadFrequently: true }); x.imageSmoothingQuality = "high"; x.globalAlpha = deVerdade ? .25 : .6; x.drawImage(m, 0, 0, W, H); x.globalAlpha = 1;
+  if (velado || (al() < .3 && !deVerdade)) { x.save(); x.globalCompositeOperation = "screen"; for (let i = 0; i < (velado ? 3 : 1); i++) { const px = al() < .5 ? 0 : W, py = al() * H, r = (velado ? 330 : 170) * (.7 + al() * .6), d = x.createRadialGradient(px, py, 0, px, py, r); d.addColorStop(0, pb ? "#fff" : "#fff2c0"); d.addColorStop(.35, pb ? "#bbb" : "#ff8a3a"); d.addColorStop(1, "#000"); x.fillStyle = d; x.fillRect(0, 0, W, H); } x.restore(); }
   const im = x.getImageData(0, 0, W, H), p = im.data;
   for (let i = 0, k = 0; i < p.length; i += 4, k++) {
-    const u = (k % W) / W - .5, v = (k / W | 0) / H - .5, vin = 1 - (u * u + v * v) * .85, gr = (al() + al() - 1) * (pb ? 34 : 24);
+    const u = (k % W) / W - .5, v = (k / W | 0) / H - .5, vin = 1 - (u * u + v * v) * (deVerdade ? .4 : .85), gr = (al() + al() - 1) * (pb ? 34 : deVerdade ? 15 : 24);
     let r = p[i], gg = p[i + 1], b = p[i + 2]; const l = r * .3 + gg * .59 + b * .11;
     if (pb) { const t = Math.min(255, Math.max(0, ((l / 255 - .5) * 1.12 + .5) * 255 * vin + gr)); r = t * .97 + 9; gg = t * .95 + 7; b = t * .9 + 6; }
+    else if (deVerdade) { r = r * vin * .94 + 12 + gr; gg = gg * vin * .93 + 9 + gr; b = b * vin * .9 + 11 + gr; } // já é filme: só um pouco de tempo por cima
     else { r = (l + (r - l) * .84) * vin * .93 + 25 + gr; gg = (l + (gg - l) * .82) * vin * .9 + 18 + gr; b = (l + (b - l) * .74) * vin * .8 + 27 + gr; }
     p[i] = r; p[i + 1] = gg; p[i + 2] = b;
   }
@@ -159,12 +165,22 @@ function envelhecer(c, semente, { pb, velado }) {
   for (let i = 0; i < 2; i++) { const sx = al() * W; x.strokeStyle = "rgba(255,255,255,.22)"; x.lineWidth = .8; x.beginPath(); x.moveTo(sx, 0); x.lineTo(sx + al() * 8 - 4, H); x.stroke(); }
 }
 // As fotos de um rolo achado: [{ legenda, canvas, w, h }]. Só na revelação.
-export function fotosDoRolo(rolo) {
+export async function fotosDoRolo(rolo) {
   const h = HISTORIAS.find(x => x.id === rolo.achado); if (!h) return [];
+  if (h === JAPAO) return Promise.all(h.fotos.map((f, i) => deVerdade(f, i, rolo)));
   return h.fotos.map(([legenda, desenha], i) => {
     const c = document.createElement("canvas"); c.width = W; c.height = H; a = gerador(h.ano * 97 + i * 131); g = c.getContext("2d", { willReadFrequently: true });
     desenha(); g = null; envelhecer(c, h.ano + i, { pb: !h.cor, velado: rolo.velado && i < 3 });
     return { legenda, canvas: c, w: W, h: H };
   });
+}
+// Uma foto de verdade: o arquivo já vem no tamanho certo e sem metadados (ferramentas/fotos-do-rolo.py). Se não baixar, sai um quadro queimado.
+async function deVerdade([legenda, arquivo], i, rolo) {
+  const c = document.createElement("canvas"), im = new Image(); im.src = new URL(`./rolos/${arquivo}`, import.meta.url).href;
+  const ok = await im.decode().then(() => true, () => false);
+  c.width = ok ? im.naturalWidth : W; c.height = ok ? im.naturalHeight : H; const x = c.getContext("2d", { willReadFrequently: true });
+  if (ok) x.drawImage(im, 0, 0); else { x.fillStyle = "#f0c9a0"; x.fillRect(0, 0, W, H); }
+  envelhecer(c, JAPAO.ano + i, { pb: false, velado: rolo.velado && i < 2, deVerdade: true });
+  return { legenda: ok ? legenda : "Queimou. A luz entrou neste quadro.", canvas: c, w: c.width, h: c.height };
 }
 export const historiaDo = (rolo) => HISTORIAS.find(h => h.id === rolo?.achado) || null;
