@@ -70,4 +70,4 @@
   #guia article { padding: 20px 18px 10px; } #guia footer { padding: 10px 18px 14px; } #guia footer span { white-space: nowrap; }
   #guia .gu-duas, #guia .gu-colunas { grid-template-columns: minmax(0, 1fr); }
 }
-.gu-foto + .gu-solto { margin-top: 12px; }
+#guia .gu-foto + .gu-solto { margin-top: 12px; }
