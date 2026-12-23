@@ -26,3 +26,4 @@
 .bn-barra i { position: absolute; top: 0; bottom: 0; background: #58c98a; } .bn-barra b { position: absolute; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: #fff; box-shadow: 0 0 0 1px #000; }
 .bn-agora { display: block; margin: 20px auto 12px; padding: 12px 40px; border: 0; border-radius: 999px; background: #e9b44c; color: #1b1610; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
 #bancada .bn-dica { min-height: 3em; text-align: center; font-size: 15px; color: #d8cfc0; } #bancada .bn-dica.bn-bom { color: #8fdca8; } #bancada .bn-dica.bl-ruim { color: #ff9b8a; }
+#dica kbd { margin-right: 5px; padding: 1px 8px; border-radius: 4px; background: #f5d21a; color: #1b1610; font: 700 14px system-ui, sans-serif; }

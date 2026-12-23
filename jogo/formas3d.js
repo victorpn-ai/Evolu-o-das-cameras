@@ -42,6 +42,12 @@ export function juntar(raiz, fora = []) {
   return raiz;
 }
 const SEM = new THREE.MeshBasicMaterial({ visible: false });
+// Parede ou piso pelos cantos, com a textura no tamanho do mundo (metros = quanto a imagem cobre), sem esticar.
+export function muro(pai, x0, x1, y0, y1, z0, z1, m, metros = 2) {
+  const geo = new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0).translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), p = geo.attributes.position, n = geo.attributes.normal, uv = geo.attributes.uv;
+  for (let i = 0; i < p.count; i++) { const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)]; if (Math.abs(n.getY(i)) > .5) uv.setXY(i, x / metros, z / metros); else uv.setXY(i, (Math.abs(n.getX(i)) > .5 ? z : x) / metros, y / metros); }
+  return por(pai, geo, m, 0, 0, 0);
+}
 export function pintar(w, h, desenha, repete) {
   const c = document.createElement("canvas"); c.width = w; c.height = h;
   desenha(c.getContext("2d"), w, h);

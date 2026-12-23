@@ -151,12 +151,15 @@ As 21 conquistas (primeira compra, garimpeiro, olho clínico, kit completo, lend
 teste, avaliação e peça vista, e ficam no mesmo save (`vistas`, `inspecoes`, `conquistas`).
 
 ## Casa: a estante da coleção
-**H** leva para casa (`casa.js`): um quarto com uma estante de 5 prateleiras (cabem 60 peças diferentes) com o que
+**H** leva para casa (`casa.js`): um apartamento japonês pequeno com uma estante de 5 prateleiras (cabem 60 peças diferentes) com o que
 você comprou, das mais raras para as comuns, começando na altura dos olhos. Câmera com modelo 3D aparece com ele
 (versão "perto"); as outras, com uma miniatura da forma delas. Cada peça tem etiqueta com nome, raridade, nota e
-quantas você tem. Você anda pelo quarto como na loja (WASD, mouse, Shift, X); clique ou E numa peça mostra a ficha, na mesa abre a bancada
+quantas você tem. Você anda pela casa como na loja (WASD, mouse, Shift, X); clique ou E numa peça mostra a ficha, na mesa abre a bancada
 e no notebook abre a venda online. A roda aproxima o olhar; H volta para a loja. As peças básicas dos modelos ficam em `formas3d.js`.
 Para ir para casa, a sacola precisa estar vazia (pague ou devolva).
+Também dá para ir a pé: na rua, no alto da escada, E leva para casa; na porta de casa, clique ou E leva de volta à rua.
+Os cômodos, os móveis e as paredes que barram ficam em `apartamento.js` (medidas no topo, `solidos` no fim); a cidade vista
+da varanda, com a torre e o trem, fica em `vista3d.js`.
 
 ## Pôr uma câmera de verdade (GLB do Meshy ou do Sketchfab)
 1. Copie o arquivo para `jogo/modelos/` (nome sem espaço, ex.: `canon-ae1.glb`).
