@@ -19,6 +19,7 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 - `ferramentas/conferir-atravessados.js` (na raiz do repositório): abre a loja e lista os objetos que se atravessam. Rode depois de mudar móveis, caixotes ou modelos. Cada modelo 3D precisa do campo `medidas` em `modelos.js`, para a loja reservar o espaço dele.
 - `guia.js` e `guia.css`: o guia "Como jogar" (tecla G ou botão da entrada), em 8 páginas. Os números das regras vêm de `carteira.js`, `inspecao.js` e `balcao.js`; as fotos de `guia/` saem do jogo com `node ferramentas/fotos-do-guia.js`. Tecla ou regra nova: atualize a página dela.
 - `musica.js` e `musica.css`: a trilha de fundo, a tecla M e o volume (guardados no navegador). A música (`musica/kamera-mori.mp3`) é original: a partitura e a gravação saem de `python3 ferramentas/musica.py`, com os instrumentos FluidR3 GM (de Frank Wen, licença MIT).
+- `sons.js` e `sons/`: a voz do Mori-san e o som dos testes de disparo e de foto, que muda conforme a câmera e o defeito. Tudo sai de `ferramentas/sons.py`: os obturadores são sintetizados e a voz é gerada pelo Kokoro-82M (Apache 2.0), voz `jm_kumo`, treinada com a leitura de "Kumo no ito" do corpus [Koniwa](https://github.com/koniwa/koniwa/blob/master/source/tnc/tnc__kumonoito.txt) (CC BY).
 - `modelos.js`: lista dos modelos 3D (.glb), ligados à câmera do site pelo id da ficha.
 - `modelos/`: onde ficam os arquivos .glb.
 - `vendor/`: Three.js r187 (licença MIT em `vendor/LICENSE-three.txt`).

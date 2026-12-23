@@ -16,6 +16,7 @@ import { montarCasa, CABEM } from "./casa.js";
 import { montarGuia } from "./guia.js";
 import { montarEscada } from "./escada.js";
 import { criarVendedor } from "./vendedor.js";
+import { tocar, pararTeste, tocarTeste } from "./sons.js";
 import { montarConversa, criarFalas, NOME as VENDEDOR } from "./conversa.js";
 import { receberOnline } from "./oficina.js";
 import { montarTelaBancada, noticiasOnline } from "./bancada.js";
@@ -1092,14 +1093,14 @@ function testar(teste) {
   if (p.userData.emPe) q0.premultiply(new THREE.Quaternion().setFromAxisAngle(EIXO_X, Math.PI / 2)); // lente em pé: o vidro vira para você
   if (teste.costas) q0.premultiply(new THREE.Quaternion().setFromAxisAngle(EIXO_Y, Math.PI));
   miolo.quaternion.copy(q0);
-  inspecao = { t0: performance.now(), p, teste, q0 };
+  inspecao = { t0: performance.now(), p, teste, q0, dura: tocarTeste(teste, est) || 1400 }; // com som, o teste dura o que o som durar
   if (teste.id === "luz") luzMao.intensity = 4;
   dica.textContent = teste.nome + "…"; mostrarFicha(p.userData);
 }
 function andarInspecao(agora) {
   if (!inspecao) return;
-  const { p, t0, teste, q0 } = inspecao, k = (agora - t0) / 1400, miolo = p.userData.miolo;
-  if (segurando?.p !== p) { inspecao = null; return; }
+  const { p, t0, teste, q0, dura } = inspecao, k = (agora - t0) / dura, miolo = p.userData.miolo;
+  if (segurando?.p !== p) { inspecao = null; pararTeste(); return; }
   miolo.quaternion.copy(q0).premultiply(_qa.setFromAxisAngle(EIXO_Z, k < 1 ? Math.sin(k * 9) * (teste.id === "aneis" ? .5 : .05) : 0));
   if (k < 1) return;
   inspecao = null; luzMao.intensity = 1.6;
@@ -1244,7 +1245,7 @@ function pagar(troca = []) {
   for (const x of sacola) { SAVE.compras.push({ ...registro(x.est, SAVE.visitas, testesFeitos(SAVE, x.est)), nome: x.nome }); SAVE.levadas.push(x.est.n); cena.remove(x.p); }
   if (troca.length) entregarNaTroca(SAVE, troca, t);
   SAVE.dinheiro += conta.troco - conta.pagar; SAVE.gasto += t;
-  const n = sacola.length; sacola.length = 0; vendedor.gesto("aceno");
+  const n = sacola.length; sacola.length = 0; vendedor.gesto("aceno"); tocar("arigatou-gozaimashita", vendedor);
   setTimeout(conquistas, 5200);
   avisar(salvar(SAVE) ? `ありがとうございました! ${troca.length ? `Troca feita: ${conta.troco ? `você recebeu ${ieneFmt(conta.troco)} de troco` : `você pagou só ${ieneFmt(conta.pagar)}`}` : `Você pagou ${ieneFmt(t)} por ${n === 1 ? "1 peça" : n + " peças"}`}. Na carteira: ${ieneFmt(SAVE.dinheiro)}.`
     : "Pago, mas o navegador não deixou salvar (modo anônimo?). As compras somem ao fechar.", 5000);
@@ -1336,7 +1337,7 @@ const vendedor = criarVendedor({ cena }); atualizarSombras();
 let ultimaPeca = null, cumprimentou = false;
 const conversa = montarConversa({
   aoLetra: (l) => vendedor.falar(l),
-  aoFechar: (despediu) => { if (despediu) vendedor.gesto("tchau"); controles.enabled = !segurando; miraForcada = true; if (controles.isLocked || arrasto) mira.style.display = "block"; },
+  aoFechar: (despediu) => { if (despediu) { vendedor.gesto("tchau"); tocar("arigatou", vendedor); } controles.enabled = !segurando; miraForcada = true; if (controles.isLocked || arrasto) mira.style.display = "block"; },
 });
 const falas = criarFalas({
   SAVE, sacola, ultima: () => ultimaPeca, gravar: () => salvar(SAVE), pagar: () => pagar(), abrirBalcao: () => { conversa.fechar(); abrirBalcao(); },
@@ -1351,7 +1352,7 @@ const falas = criarFalas({
 function conversar() {
   for (const k in teclas) teclas[k] = false;
   controles.enabled = false; mira.style.display = "none"; dica.classList.remove("ver"); painel.classList.remove("ver"); painelSacola.classList.remove("ver");
-  aviso.classList.remove("ver"); cumprimentou = true; vendedor.gesto("aceno"); conversa.mostrar(falas.comecar());
+  aviso.classList.remove("ver"); if (!cumprimentou) tocar("irasshaimase"); cumprimentou = true; vendedor.gesto("aceno"); conversa.mostrar(falas.comecar());
 }
 const _alvoOlhar = new THREE.Quaternion(), _mOlhar = new THREE.Matrix4();
 function andarVendedor(dt) {
@@ -1360,7 +1361,7 @@ function andarVendedor(dt) {
     _mOlhar.lookAt(camera.position, vendedor.rosto.clone().setY(vendedor.rosto.y - .36), camera.up);
     camera.quaternion.slerp(_alvoOlhar.setFromRotationMatrix(_mOlhar), 1 - Math.exp(-dt * 6));
   } else if (!cumprimentou && !segurando && (controles.isLocked || arrasto) && camera.position.distanceTo(vendedor.rosto) < 3) {
-    cumprimentou = true; vendedor.gesto("tchau"); avisar(`${VENDEDOR}:「いらっしゃいませ!」 Precisando, é só chamar.`, 4000);
+    cumprimentou = true; vendedor.gesto("tchau"); tocar("irasshaimase", vendedor); avisar(`${VENDEDOR}:「いらっしゃいませ!」 Precisando, é só chamar.`, 4000);
   }
 }
 // ---------- guia "Como jogar" (guia.js): abre na página do que você está fazendo ----------
