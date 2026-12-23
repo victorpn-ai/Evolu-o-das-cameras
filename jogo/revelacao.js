@@ -1,21 +1,40 @@
 // Revelar filmes em casa e montar o mural: as regras e a tela (tecla R, a tábua sobre a banheira ou o mural da sala).
 //
 // - Rolo na câmera ou já tirado: revela em casa, no tanque, ou deixa no laboratório do bairro (caro, sem erro, pronto amanhã).
-// - No tanque: agite a cada marca verde do relógio e despeje na marca amarela. Agitar mal deixa manchas; despejar cedo
-//   deixa a foto apagada, e tarde, dura e granulada. A foto nunca se perde: o erro só fica na cara dela.
+// - No tanque são 4 etapas: enrolar o filme no escuro, acertar a temperatura, pôr os frascos na ordem e o relógio (minijogos.js).
+//   Enrolar mal amassa um quadro, e frasco trocado apaga vários: essas fotos se perdem de verdade (PERDE). Água fora do ponto
+//   e relógio errado só marcam as fotos: agitar mal deixa manchas; despejar cedo apaga, e tarde dá contraste e grão.
+//   O estrago vale na hora, mesmo se você guardar o filme no meio e levar ao laboratório depois.
+// - Filme velho, do junk, é quebradiço: mais difícil e com mais chance de imprevisto. O laboratório nunca erra.
+// - Sem nenhum erro, a foto vira cópia de mestre: nota maior, e a encomenda paga mais (pedidos.js).
 // - As fotos reveladas vão para a caixa de fotos, e dali para o mural da parede (laboratorio3d.js).
 // Os dados e as imagens ficam em fotos.js. O rolo esquecido no junk vem de rolo-achado.js.
 import { iene } from "./carteira.js";
+import { jogar } from "./minijogos.js";
 import { gerador } from "./estoque.js";
 import { roloDe, tirarRolo, revelarRolo, anotarFoto, apagarFoto, blobDaFoto, guardarImagem, enderecoDaFoto } from "./fotos.js";
 import { entregarPedidos } from "./pedidos.js";
 import { fotosDoRolo, historiaDo } from "./rolo-achado.js";
 
-export const QUIMICA = 600, LABORATORIO = 1500;  // por rolo
+export const QUIMICA = 600, LABORATORIO = 2500;  // por rolo
 export const VAGAS = 15, COLUNAS = 5;            // espaços do mural
 const VOLTA = 15000, MARCAS = [.16, .34, .52, .70], DESPEJAR = .9, JANELA = .035, FIM = 1.06; // o relógio do tanque: uma volta, em ms, e as marcas nela
 
+export const PERDE = { quadro: 1, frasco: .4, maximo: .6 }; // fotos perdidas: por quadro amassado, por frasco trocado (parte do rolo) e no total
+export const MESTRE = 8;                         // pontos a mais na nota da foto
+const IMPREVISTO = { novo: .12, velho: .35 };    // chance de o filme travar na espiral
+const RECEITA = ["Revelador", "Interruptor", "Fixador"], SOBRAS = ["Detergente", "Chá frio"];
+const PRATICA = [0, 3, 8, 15];                   // filmes revelados em casa para cada nível de prática
+
 // ---------- regras ----------
+export const pratica = (s) => PRATICA.findLastIndex(n => (s.filmesCasa || 0) >= n);
+const fotosNo = (rolo) => rolo.fotos.length || rolo.poses;
+// Estraga n fotos do rolo (ainda por revelar). Devolve quantas se perderam agora.
+export function perder(rolo, n) {
+  const antes = rolo.perdidas || 0, max = Math.max(1, Math.floor(fotosNo(rolo) * PERDE.maximo));
+  rolo.perdidas = Math.min(max, antes + Math.max(1, Math.round(n)));
+  return rolo.perdidas - antes;
+}
 // Os rolos que dá para revelar: os tirados da câmera, os que estão numa câmera sua com pelo menos uma foto e os de câmera já vendida.
 export function porRevelar(s) {
   const donas = new Map(s.compras.filter(c => c.rolo).map(c => [c.rolo, c]));
@@ -39,12 +58,17 @@ export async function buscarNoLaboratorio(s) {
   return l;
 }
 // Revela de verdade: cria as fotos do rolo achado e marca o erro do tanque na imagem de cada uma. tempo: -1 (cedo) a 1 (tarde); manchas: 0 a 1.
-export async function revelar(s, rolo, { tempo = 0, manchas = 0 } = {}) {
-  if (rolo.achado && !rolo.fotos.length) for (const f of await fotosDoRolo(rolo)) {
+export async function revelar(s, rolo, { tempo = 0, manchas = 0, mestre = false } = {}) {
+  // os quadros perdidos ficam espalhados pelo rolo
+  const n = fotosNo(rolo), k = Math.min(n, rolo.perdidas || 0), some = new Set(Array.from({ length: k }, (_, i) => Math.floor((i + .5) * n / k)));
+  if (!rolo.achado) await Promise.all(rolo.fotos.filter((_, i) => some.has(i)).map(id => apagarFoto(s, id)));
+  else if (!rolo.fotos.length) for (const [i, f] of (await fotosDoRolo(rolo)).entries()) {
+    if (some.has(i)) continue;
     const blob = await emBlob(f.canvas), h = historiaDo(rolo);
     await anotarFoto(s, { dia: s.dia, lugar: "achado", lugarNome: h.titulo, legenda: f.legenda, ano: h.ano, camera: rolo.camera, tipo: "filme", cor: rolo.cor, w: f.w, h: f.h, rolo: rolo.id, revelada: false }, blob).gravada;
   }
   if (Math.abs(tempo) > .05 || manchas > .05) for (const id of rolo.fotos) { const b = await blobDaFoto(id); if (b) await guardarImagem(id, await marcar(b, tempo, manchas, +id.slice(1))); }
+  if (mestre) for (const f of s.fotos || []) if (rolo.fotos.includes(f.id)) { f.mestre = true; if (f.nota) f.nota = Math.min(100, f.nota + MESTRE); }
   revelarRolo(s, rolo);
   return entregarPedidos(s); // encomendas de fotos pagas agora (pedidos.js)
 }
@@ -106,39 +130,69 @@ export function montarTelaFotos(caixa, s, x) {
         : `${plural(r.fotos.length, "foto", "fotos")} de ${r.poses}, com a ${r.camera?.nome || "câmera"}` + (compra ? ". O filme ainda está na câmera: revelar agora encerra o rolo." : ""), "bl-fraco"));
       const bs = el("div", "", "bl-botoes"), casa = botao(`Revelar em casa, química ${iene(QUIMICA)}`, "tanque", { rolo: r.id }, "bl-forte"), fora = botao(`Deixar no laboratório, ${iene(LABORATORIO)}`, "laboratorio", { rolo: r.id });
       casa.disabled = s.dinheiro < QUIMICA; fora.disabled = s.dinheiro < LABORATORIO; bs.append(casa, fora);
+      if (r.perdidas) txt.append(el("div", `${plural(r.perdidas, "foto já se perdeu", "fotos já se perderam")} na sua mão.`, "bl-ruim"));
+      if (r.achado) txt.append(el("div", "Filme velho é quebradiço: em casa é mais difícil, e o que estragar não volta.", "bl-fraco"));
       if (casa.disabled) bs.append(el("span", `Faltam ${iene(QUIMICA - s.dinheiro)}`, "bl-fraco"));
       txt.append(bs); card.append(tubo, txt); lista.append(card);
     }
     for (const r of lab) { const card = el("div", "", "bl-card"); card.append(el("b", r.achado ? "Filme esquecido" : r.nome, "bl-nome"), el("div", "No laboratório do bairro. Fica pronto amanhã, depois de dormir.", "bl-fraco")); lista.append(card); }
-    if (l.length) raiz.append(el("p", "Em casa sai mais barato e você vê na hora, mas o resultado depende da sua mão. O laboratório não erra e entrega amanhã.", "bl-fraco"));
+    if (l.length) raiz.append(el("p", `Em casa sai barato, você vê na hora, e sem nenhum erro a foto ganha ${MESTRE} pontos de nota e a encomenda paga mais. Mas um erro pode perder fotos para sempre. O laboratório cobra mais, não erra e entrega amanhã.`, "bl-fraco"));
     raiz.append(lista);
   }
 
   // ---------- o tanque ----------
   const ponto = (t, r) => [110 + Math.sin(t * Math.PI * 2) * r, 110 - Math.cos(t * Math.PI * 2) * r];
   const arco = (t0, t1, r) => { const [a, b] = ponto(t0, r), [c, d] = ponto(t1, r); return `M${a} ${b}A${r} ${r} 0 0 1 ${c} ${d}`; };
-  function abrirTanque(item) {
-    tanque = { item, estado: "pronto", feitas: MARCAS.map(() => null) };
+  const ETAPAS = ["Enrolar o filme", "Acertar a água", "Separar os frascos", "Revelar no relógio"];
+  // Uma etapa de minijogo. Devolve o resultado, ou null se o jogador guardou o filme.
+  async function etapa(t, i, titulo, aviso, op) {
+    raiz.replaceChildren(el("h2", titulo)); const passos = el("ol", "", "rv-etapas");
+    ETAPAS.forEach((e, k) => { const li = el("li", e, k < i ? "feita" : k === i ? "agora" : ""); if (k === i) li.setAttribute("aria-current", "step"); passos.append(li); });
+    const area = el("div", "", "bn-area"), txt = el("p", aviso, "bn-dica"); txt.setAttribute("aria-live", "polite"); raiz.append(passos, txt, area); caixa.scrollTop = 0;
+    t.mini = jogar(area, { nivel: pratica(s), ...op });
+    const { r, porque } = await t.mini.fim; return tanque === t ? { r, porque, txt } : null;
+  }
+  // mostra o que aconteceu e espera um pouco (mais, se foi ruim)
+  async function contar(t, e, bom, ruim) { e.txt.textContent = e.r === "erro" ? [e.porque, ruim()].filter(Boolean).join(" ") : bom; if (e.r === "erro") e.txt.classList.add("rv-ruim"); await new Promise(ok => setTimeout(ok, e.r === "erro" ? 2800 : 1000)); return tanque === t; }
+  const perdeu = (n) => n ? `${plural(n, "foto se perdeu", "fotos se perderam")}.` : "Por sorte, nenhuma foto a mais se perdeu.";
+  async function abrirTanque(item) {
+    if (s.dinheiro < QUIMICA) return;
+    const { rolo } = item, velho = !!rolo.achado, dif = velho ? 3 : rolo.formato === "120" ? 1.5 : 2, t = tanque = { item, estado: "etapas", erros: 0, desvio: 0, feitas: MARCAS.map(() => null) };
+    s.dinheiro -= QUIMICA; soltar(s, item); x.aoMudar(); // o filme sai da câmera, e a química já foi aberta
     caixa.classList.add("rv-escuro");
-    raiz.innerHTML = `<h2>No escuro</h2><p class="rv-instrucao">Aperte <kbd>espaço</kbd> em cada marca verde para agitar o tanque. Na marca amarela, aperte para despejar o revelador.</p>
+    const amassar = () => { t.erros++; const n = perder(rolo, PERDE.quadro); x.aoMudar(); return "O filme dobrou na espiral. " + perdeu(n); };
+    let e = await etapa(t, 0, "No escuro total", velho ? "O filme está seco e quebradiço. Empurre com calma." : "Empurre o filme na espiral com força constante.", { tipo: "firmeza", dif });
+    if (!e || !await contar(t, e, "O filme entrou liso na espiral.", amassar)) return;
+    if (Math.random() < IMPREVISTO[velho ? "velho" : "novo"]) {
+      e = await etapa(t, 0, "O filme travou!", "Imprevisto: ele prendeu no meio da espiral. Solte sem rasgar.", { tipo: "mira", dif: velho ? 3 : 2.5 });
+      if (!e || !await contar(t, e, "Soltou. Foi por pouco.", amassar)) return;
+    }
+    const graus = rolo.cor ? 38 : 20;
+    e = await etapa(t, 1, "A água", `Filme ${rolo.cor ? "colorido" : "preto e branco"} pede ${graus} graus.`, { tipo: "temperatura", dif, graus });
+    if (!e || !await contar(t, e, "Temperatura certa.", () => { t.erros++; t.desvio = Math.random() < .5 ? -.45 : .45; return t.desvio < 0 ? "A química ficou fria: as fotos vão sair fracas." : "A química ficou quente: vai dar contraste e grão."; })) return;
+    e = await etapa(t, 2, "Os frascos", `Ordem: ${RECEITA.join(", depois ").toLowerCase()}.`, { tipo: "frascos", dif, receita: RECEITA, sobras: SOBRAS });
+    if (!e || !await contar(t, e, "Na ordem. Agora o relógio.", () => { t.erros++; const n = perder(rolo, fotosNo(rolo) * PERDE.frasco); x.aoMudar(); return "A química errada comeu parte do filme. " + perdeu(n) + " Você lava e recomeça."; })) return;
+    abrirRelogio(t);
+  }
+  function abrirRelogio(t) {
+    t.estado = "pronto";
+    raiz.innerHTML = `<h2>O relógio</h2><p class="rv-instrucao">Aperte <kbd>espaço</kbd> em cada marca verde para agitar o tanque. Na marca amarela, aperte para despejar o revelador.</p>
       <div class="rv-cena"><svg class="rv-relogio" viewBox="0 0 220 220" role="img" aria-label="Relógio de revelação com quatro marcas para agitar e uma para despejar">
       <circle cx="110" cy="110" r="104" class="aro"/><circle cx="110" cy="110" r="96" class="face"/>
       ${Array.from({ length: 60 }, (_, i) => { const [a, b] = ponto(i / 60, 94), [c, d] = ponto(i / 60, i % 5 ? 89 : 83); return `<path class="traco" d="M${a} ${b}L${c} ${d}"/>`; }).join("")}
       ${MARCAS.map(m => `<path class="agitar" d="${arco(m - JANELA, m + JANELA, 72)}"/>`).join("")}<path class="despejar" d="${arco(DESPEJAR - JANELA, DESPEJAR + JANELA, 72)}"/>
       <text x="110" y="160">20 °C</text><path class="ponteiro" d="M110 122V32"/><circle cx="110" cy="110" r="6" class="pino"/></svg>
       <div class="rv-tanque" aria-hidden="true"><i></i><b></b></div></div>
-      <button type="button" class="bn-agora">Começar</button><p class="bn-dica" aria-live="polite">A química é gasta quando o relógio começa.</p>`;
+      <button type="button" class="bn-agora">Começar</button><p class="bn-dica" aria-live="polite">Última etapa. O relógio dá uma volta só.</p>`;
     const q = (c) => raiz.querySelector(c);
-    Object.assign(tanque, { ponteiro: q(".ponteiro"), corpo: q(".rv-tanque"), botao: q(".bn-agora"), txt: q(".bn-dica"), arcos: [...raiz.querySelectorAll(".agitar")] });
-    tanque.botao.addEventListener("pointerdown", e => { e.preventDefault(); apertar(); });
+    Object.assign(t, { ponteiro: q(".ponteiro"), corpo: q(".rv-tanque"), botao: q(".bn-agora"), txt: q(".bn-dica"), arcos: [...raiz.querySelectorAll(".agitar")] });
+    t.botao.addEventListener("pointerdown", e => { e.preventDefault(); apertar(); });
     caixa.scrollTop = 0;
   }
   const agoraNo = (t) => (performance.now() - t.t0) / VOLTA;
   function apertar() {
     const t = tanque; if (!t || ocupado) return;
     if (t.estado === "pronto") {
-      if (s.dinheiro < QUIMICA) return;
-      s.dinheiro -= QUIMICA; x.aoMudar();
       t.estado = "correndo"; t.t0 = performance.now(); t.botao.textContent = "Agitar"; t.txt.textContent = "O revelador entrou. Espere a primeira marca.";
       const andar = () => {
         if (tanque !== t || t.estado !== "correndo") return;
@@ -161,15 +215,15 @@ export function montarTelaFotos(caixa, s, x) {
   async function despejar(k) {
     const t = tanque, d = k - DESPEJAR; t.estado = "fim"; ocupado = true;
     const tempo = Math.abs(d) <= JANELA ? 0 : Math.max(-1, Math.min(1, d < 0 ? (d + JANELA) / .14 : (d - JANELA) / .11)), erros = t.feitas.filter(f => !f).length + Math.min(3, t.extras || 0);
-    const como = { tempo, manchas: Math.min(1, erros / 4) };
+    const como = { tempo: Math.max(-1, Math.min(1, tempo + t.desvio)), manchas: Math.min(1, erros / 4), mestre: !t.erros && !tempo && !erros };
     t.botao.disabled = true; t.txt.textContent = "Interruptor, fixador, água corrente…"; t.corpo.classList.add("lava");
-    const { item } = t, { rolo } = item; soltar(s, item);
+    const { rolo } = t.item;
     await Promise.all([revelar(s, rolo, como), new Promise(ok => setTimeout(ok, 1500))]);
     // só agora o save: a página fechada no meio deixa o rolo por revelar, sem perder nada
-    x.aoMudar(); ocupado = false; tanque = null; caixa.classList.remove("rv-escuro");
+    s.filmesCasa = (s.filmesCasa || 0) + 1; x.aoMudar(); ocupado = false; tanque = null; caixa.classList.remove("rv-escuro");
     mostrarProva(rolo, como); x.aoRevelar?.(rolo);
   }
-  const veredito = ({ tempo, manchas }) => (tempo < -.05 ? tempo < -.5 ? "Despejou muito cedo: as fotos saíram apagadas. " : "Despejou um pouco cedo: as fotos saíram suaves. " : tempo > .05 ? tempo > .5 ? "Passou bastante do tempo: contraste forte e muito grão. " : "Passou um pouco do tempo: ganhou contraste e grão. " : "Tempo perfeito. ")
+  const veredito = ({ tempo, manchas, mestre }) => mestre ? `Revelação perfeita, da espiral ao relógio: cópia de mestre. As fotos ganham ${MESTRE} pontos, e as encomendas pagam mais por elas.` : (tempo < -.05 ? tempo < -.5 ? "Faltou revelação: as fotos saíram apagadas. " : "Faltou um pouco de revelação: as fotos saíram suaves. " : tempo > .05 ? tempo > .5 ? "Revelou demais: contraste forte e muito grão. " : "Revelou um pouco demais: ganhou contraste e grão. " : "Tempo perfeito. ")
     + (manchas > .5 ? "A agitação falhou, e o líquido deixou marcas." : manchas > .05 ? "Ficou uma marca leve de agitação nas bordas." : "Agitação perfeita, sem nenhuma mancha.");
 
   // ---------- a tira de negativos, que vira positivo foto por foto ----------
@@ -178,10 +232,11 @@ export function montarTelaFotos(caixa, s, x) {
     const h = historiaDo(rolo), tira = el("div", "", "rv-tira"), fotos = rolo.fotos.map(foto).filter(Boolean);
     raiz.replaceChildren(el("h2", h ? h.titulo : "Folha de contato"), el("div", h ? `${rolo.cor ? "Filme colorido" : "Preto e branco"} de ${h.ano}, achado na ${rolo.camera?.nome || "câmera"}` : `${rolo.nome}, ${plural(fotos.length, "foto", "fotos")} com a ${rolo.camera?.nome || "câmera"}`, "bl-resumo"));
     if (como) raiz.append(el("p", veredito(como), "bn-linha rv-veredito"));
+    if (rolo.perdidas) raiz.append(el("p", (rolo.perdidas === 1 ? "Uma foto se perdeu" : `${rolo.perdidas} fotos se perderam`) + ` na revelação${fotos.length ? "." : ": não sobrou nenhuma."}` + (h ? " Quem sabe outra cópia deste filme apareça um dia." : ""), "bn-linha bl-ruim rv-veredito"));
     fotos.forEach((f, i) => { const b = botao("", "ver", { foto: f.id }, "rv-quadro negativo"); b.append(imagem(f), el("span", h ? f.legenda : `${i + 1}A  ${legendaDe(f)}`)); tira.append(b); setTimeout(() => b.classList.remove("negativo"), 900 + i * 420); });
     raiz.append(tira);
-    if (h) raiz.append(el("p", h.fim, "rv-fim"));
-    const bs = el("div", "", "bl-botoes rv-acoes"); if (vagaLivre(s) >= 0) bs.append(botao("Pôr todas no mural", "todas", { rolo: rolo.id }, "bl-forte")); bs.append(botao("Voltar", "voltar")); raiz.append(bs);
+    if (h && fotos.length) raiz.append(el("p", h.fim, "rv-fim"));
+    const bs = el("div", "", "bl-botoes rv-acoes"); if (fotos.length && vagaLivre(s) >= 0) bs.append(botao("Pôr todas no mural", "todas", { rolo: rolo.id }, "bl-forte")); bs.append(botao("Voltar", "voltar")); raiz.append(bs);
     caixa.scrollTop = 0;
   }
 
@@ -200,7 +255,7 @@ export function montarTelaFotos(caixa, s, x) {
     vendo = f; jogarFora = false;
     const fig = el("figure", "", "rv-grande"), rolo = roloDe(s, f.rolo); fig.append(imagem(f));
     const leg = el("figcaption"); leg.append(el("b", legendaDe(f)));
-    const det = f.ano ? [f.lugarNome, f.ano, `câmera: ${f.camera?.nome}`] : [`Dia ${f.dia}`, f.camera?.nome, f.lente, rolo?.nome, f.assuntos?.length && f.assuntos.join(", "), f.nota ? `nota ${f.nota}` : ""];
+    const det = f.ano ? [f.lugarNome, f.ano, `câmera: ${f.camera?.nome}`] : [`Dia ${f.dia}`, f.camera?.nome, f.lente, rolo?.nome, f.assuntos?.length && f.assuntos.join(", "), f.nota ? `nota ${f.nota}` : "", f.mestre && "cópia de mestre"];
     leg.append(el("span", det.filter(Boolean).join(" · "))); fig.append(leg);
     const bs = el("div", "", "bl-botoes rv-acoes");
     bs.append(Number.isInteger(f.mural) ? botao("Tirar do mural", "despendurar", { foto: f.id }) : botao("Pôr no mural", "pendurar", { foto: f.id }, "bl-forte"));
@@ -224,10 +279,10 @@ export function montarTelaFotos(caixa, s, x) {
 
   function desenhar() { vendo = prova = null; topo(); ({ revelar: desenharRevelar, fotos: desenharFotos, mural: desenharMural })[aba](); }
   function abrir(qual, id) { aba = qual || (porRevelar(s).length ? "revelar" : visiveis(s).length ? "fotos" : "revelar"); vaga = null; const f = id && foto(id); if (f) { aba = "mural"; verFoto(f); } else desenhar(); caixa.classList.add("ver"); caixa.scrollTop = 0; }
-  function sairDoTanque() { tanque = null; caixa.classList.remove("rv-escuro"); desenhar(); }
+  function sairDoTanque() { tanque?.mini?.cancelar(); tanque = null; caixa.classList.remove("rv-escuro"); desenhar(); }
   function fechar(porGesto = true) {
     if (ocupado) return;
-    if (tanque) { if (tanque.estado === "correndo") x.avisar("Você guardou o filme a tempo. A química foi embora.", 4000); sairDoTanque(); return; }
+    if (tanque) { x.avisar("Você guardou o filme. A química foi embora.", 4000); sairDoTanque(); return; }
     if (prova || vendo) { desenhar(); return; }
     caixa.classList.remove("ver"); x.aoFechar?.(porGesto);
   }

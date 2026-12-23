@@ -71,15 +71,18 @@ export function tamanhoLente(l) {
   return { r, c };
 }
 // Preço do junk: parte do valor de mercado da peça em bom estado (a etiqueta não conta os defeitos).
-// Nem toda peça barata é bom negócio, então vale inspecionar. A rara que caiu ali por engano sai por ninharia.
+// Nem toda peça barata é bom negócio, então vale inspecionar.
 export const PRECO_JUNK = [.2, .5];
+// Rara no meio do junk (3 losangos ou mais). São umas 95 peças sorteadas por visita: aparece uma em cerca de metade dos dias.
+//   CHANCE: por peça sorteada.  PRECO: parte do valor de mercado. A etiqueta já conta que ela é boa, mas não o que ela tem de errado.
+//   ENGANO: de cada tantas raras, quantas saem por quase nada (PRECO_ENGANO), porque ninguém na loja reparou nela.
+export const RARA_NO_JUNK = { CHANCE: .008, PRECO: [.15, .35], ENGANO: .15, PRECO_ENGANO: [.03, .08] };
 // Surpresas dos armários de vidro (as do junk são à parte, logo abaixo):
 //   ANTIGA: chance de a etiqueta ser de anos atrás, com o preço que valia então (PRECO_ANTIGO × mercado). O papel é amarelado.
 //   JOIA:   chance de uma câmera do armário ser muito rara ou lendária, da mesma seção.
 //   DO_DIA: chance de a vitrine do balcão abrir com a "peça do dia", muito rara ou lendária, com plaquinha.
 export const SURPRESAS = { ANTIGA: .015, ANTIGA_LENTE: .0015, JOIA: .01, DO_DIA: .35 };
 export const PRECO_ANTIGO = [.35, .55];
-const PRECO_ENGANO = [500, 800, 1000, 1500, 2000, 3000];
 const iene = (v) => "¥" + Math.max(100, Math.round(v / 100) * 100).toLocaleString("en-US");
 
 // O que cada lugar da loja vende. "secoes" vazias = qualquer câmera.
@@ -91,7 +94,7 @@ export const LUGARES = {
   compacta: { secoes: ["compacta"] },
   misto: { secoes: [] },
   // caixa de junk: as mais baratas (até US$ 150 na ponta de baixo) e comuns ou incomuns, de qualquer seção
-  // De vez em quando (5%) uma rara cai no junk por engano: é o achado.
+  // De vez em quando uma rara cai no junk (RARA_NO_JUNK): é o achado.
   junk: { secoes: [], filtro: (c) => { const f = faixaUsd(c); return (!f || f[0] <= 150) && (c.rr || 1) <= 2; }, junk: true, surpresa: "junkRara" },
   junkRara: { secoes: [], filtro: (c) => (c.rr || 1) >= 3, junk: true, engano: true },
   // vitrine do balcão: raras, muito raras e lendárias
@@ -181,7 +184,7 @@ export function criarEstoque(cameras, semente = Math.random() * 2 ** 32 | 0, len
   // Com uma zona (zonas()), só saem peças da marca dela.
   function tirar(lugar, zona = null) {
     const r0 = LUGARES[lugar];
-    if (r0?.surpresa && aleat() < .05) { const s = tirar(r0.surpresa); if (s) { s.surpresa = true; return s; } }
+    if (r0?.surpresa && aleat() < RARA_NO_JUNK.CHANCE) { const s = tirar(r0.surpresa); if (s) { s.surpresa = true; return s; } }
     const f = fila(lugar);
     if (!f.lista.length) return null;
     const armario = !f.regra.junk && !f.regra.raras, lista = daZona(lugar, zona);
@@ -202,7 +205,7 @@ export function criarEstoque(cameras, semente = Math.random() * 2 ** 32 | 0, len
       : sortearEstado({ tipo: digital ? "digital" : "filme", junk: regra.junk, raras: regra.raras, slr: secao(c) === "slr", lenteFixa: lenteFixa(c) }, aleat);
     let preco;
     // o preço varia: a loja erra para mais ou para menos (entre -15% e +20%)
-    if (regra.engano) preco = iene(PRECO_ENGANO[aleat() * PRECO_ENGANO.length | 0]);
+    if (regra.engano) { const [a, b] = aleat() < RARA_NO_JUNK.ENGANO ? RARA_NO_JUNK.PRECO_ENGANO : RARA_NO_JUNK.PRECO; preco = iene(Math.max(500, base * (a + aleat() * (b - a)))); }
     else if (regra.junk) preco = iene(Math.max(300, base * (PRECO_JUNK[0] + aleat() * (PRECO_JUNK[1] - PRECO_JUNK[0]))));
     else if (antiga) preco = iene(base * (PRECO_ANTIGO[0] + aleat() * (PRECO_ANTIGO[1] - PRECO_ANTIGO[0])));
     else preco = iene(base * { A: 1.15, B: 1, C: .82 }[estado.nota] * (.85 + aleat() * .35));

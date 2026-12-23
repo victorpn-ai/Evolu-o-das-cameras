@@ -25,9 +25,11 @@ export const SAIDA_DA_OFICINA = { x: (OF.porta[0] + OF.porta[1]) / 2, z: ZF + .7
 // a portaria do prédio: porta de vidro e a escada que sobe para os andares (só se vê, não se entra)
 const PT = { x0: 1.38, x1: 2.72, alto: 2.42 };
 // Lugar da entrada da estação, no térreo do prédio vizinho: o vão, com a frente em z olhando para +z, e a fundura livre para dentro.
-export const ESTACAO = { x0: 6.4, x1: 9.6, z: ZF, y: H, alto: 2.9, fundo: 4.5 };
+export const ESTACAO = { x0: 6.4, x1: 9.6, z: ZF, y: H, alto: 2.9, fundo: 6.9 };
+// A loja de conveniência (conveniencia.js), no vão do prédio à esquerda da oficina
+export const CONVENIENCIA = { x0: -12.3, x1: -4.9, z: ZF, y: H, alto: 2.95, fundo: 6.9 };
 export const naPortaDaEstacao = (p) => p.z > ZF && p.z < ZF + 1.3 && p.x > ESTACAO.x0 && p.x < ESTACAO.x1;
-const FIM = [-7.7, 11.8]; // até onde vai a calçada para quem anda
+const FIM = [-12.45, 11.8]; // até onde vai a calçada para quem anda
 const FONTE = `"Hiragino Sans","Yu Gothic","Noto Sans JP","Segoe UI",sans-serif`;
 const MINCHO = `"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif`;
 
@@ -422,7 +424,7 @@ export function montarEscada({ cena, renderer, pmrem, M, vao }) {
     fechada(g, w, h) { for (let y = 0; y < h; y += 14) { g.fillStyle = y / 14 % 2 ? "#6a6e72" : "#585c60"; g.fillRect(0, y, w, 14); } },
   };
   const TERREO = [
-    loja("ラーメン 一番星", "#c3261c", "#fff3c4", "comida", ["らーめん", "#a51c16"]), loja("ミドリマート 24H", "#eafff0", "#0f8a4a", "mercado"), loja("居酒屋 とりまる", "#2a1a10", "#ffcf6a", "comida", ["とりまる", "#1c2f55"]),
+    loja("ラーメン 一番星", "#c3261c", "#fff3c4", "comida", ["らーめん", "#a51c16"]), loja("百円ショップ みどり", "#eafff0", "#0f8a4a", "mercado"), loja("居酒屋 とりまる", "#2a1a10", "#ffcf6a", "comida", ["とりまる", "#1c2f55"]),
     loja("ことり薬局", "#ffffff", "#d23a6b", "mercado"), loja("古書 すずかけ", "#3a2a1c", "#f0dfb4", "livros"), loja("クリーニング 白鳩", "#7d93a5", "#e8eef2", "fechada"),
   ];
   const SOMBRA = new THREE.MeshBasicMaterial({ color: 0x3b2314 }), LADO = new THREE.MeshBasicMaterial({ color: 0x9a6a3a }), LADO_FRIO = new THREE.MeshBasicMaterial({ color: 0x9fb0ac }), LANTERNA = aceso(letreiro("酒処", { w: 256, h: 256, emPe: true, fundo: "#e2412c", cor: "#2a0d08" }), 1.25);
@@ -487,7 +489,7 @@ export function montarEscada({ cena, renderer, pmrem, M, vao }) {
   predio(la(16.4), 8.4, 6, Q.fachada2, TERREO[3], [["薬", "#ffffff", "#d23a6b", 1, 4.2, 1.2, 0xffc0d8], ["麻雀", "#0f6b3c", "#ffffff", -1, 4.4, 2.6, 0x50e090]]);
   deFrente([["ラーメン一番星", 1], ["深夜3時まで営業", .5]], { fundo: "#c3261c", cor: "#fff3c4" }, 3.2, .95, 1.1, 3.35, 0xff5a40);
   deFrente([["BAR ミモザ 2F"]], { fundo: "#1a1030", cor: "#ffb3e2", fonte: MINCHO }, 2.6, .55, -4.9, 6.4, 0xff70c8);
-  for (const [x, w, n, m, t, l] of [[-8.6, 8, 4, Q.fachada2, TERREO[3], [["珈琲", "#4a2a16", "#ffe2a8", 1, 4.2, 2.2, 0xffb060]]], [-17, 8.6, 5, Q.concreto, TERREO[0], [["質", "#fff", "#1b3f8f", 1, 4.3, 1.1, 0xc0d4ff]]], [-23.8, 4.8, 4, Q.fachada, TERREO[5], []], [16.75, 9, 4, Q.fachada, TERREO[1], [["鍼灸院", "#1f6b45", "#fff", -1, 4.3, 2.6, 0x70e0a0]]]]) predio(ca(x), w, n, m, t, l);
+  for (const [x, w, n, m, t, l] of [[-8.6, 8, 4, Q.fachada2, null, Object.assign([["珈琲", "#4a2a16", "#ffe2a8", 1, 4.7, 2.2, 0xffb060]], { vao: [CONVENIENCIA.x0 + 8.6, CONVENIENCIA.x1 + 8.6] })], [-17, 8.6, 5, Q.concreto, TERREO[0], [["質", "#fff", "#1b3f8f", 1, 4.3, 1.1, 0xc0d4ff]]], [-23.8, 4.8, 4, Q.fachada, TERREO[5], []], [16.75, 9, 4, Q.fachada, TERREO[1], [["鍼灸院", "#1f6b45", "#fff", -1, 4.3, 2.6, 0x70e0a0]]]]) predio(ca(x), w, n, m, t, l);
   predio(ca(8.4), 7.6, 5, Q.concreto, null, Object.assign([["本", "#1f6b45", "#ffffff", 1, 4.3, 1.1, 0x70e0a0]], { vao: [ESTACAO.x0 - 8.4, ESTACAO.x1 - 8.4] }));
   // porta de enrolar provisória no vão da estação; sai quando a entrada de verdade chegar
   bloco(ESTACAO.x0, ESTACAO.x1, H - .3, H, ZF - .2, ZF, Q.granito); // soleira
@@ -570,7 +572,7 @@ export function montarEscada({ cena, renderer, pmrem, M, vao }) {
     camera.clearViewOffset(); renderer.setViewport(_janela);
   }
   return {
-    cena: fora, fechoEstacao, chao, ALTURA: H, vao,
+    cena: fora, fechoEstacao, chao, ALTURA: H, vao, obstaculos,
     livre: (x, z) => (z > ZL + RAIO || abertura > .8) && livre(x, z, vao),
     // abre a porta para quem chega perto e faz a lâmpada velha falhar
     andar(dt, pos) {

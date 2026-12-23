@@ -16,6 +16,14 @@ const OBJETOS = {
   "moto": ["delivery-motorcycle-with-box", 1.32, 8000, 1024],
   "armario-eletrico": ["street-electrical-box", 1.15, 3000, 512],
   "cone": ["orange-traffic-cone", .7, 2000, 512],
+  // loja de conveniência (conveniencia.js)
+  "caixa-eletronico": ["atm-machine", 1.5, 4000, 512],
+  "copiadora": ["office-photocopier", 1.25, 5000, 512],
+  "freezer": ["chest-freezer", [1.1, .86, .62], 2500, 512],
+  "lixeiras": ["public-recycling-bin-station", [1.35, .95, .5], 5000, 512],
+  "lanterna-de-pedra": ["stone-pagoda-lantern", 2.25, 3500, 512], // santuário Arakurayama
+  "pedra": ["mossy-boulder", 1, 500, 512],
+  "banco-de-praca": ["slatted-park-bench", .86, 2500, 512],
   // carros do dia a dia (carros3d.js)
   "taxi": ["white-taxi-sedan", [1.7, 1.56, 4.6], 6000, 1024],
   "kei-van": ["compact-boxy-minivan", [1.6, 1.88, 3.3], 6000, 1024],

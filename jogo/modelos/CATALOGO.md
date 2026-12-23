@@ -62,3 +62,42 @@ Fotos da Kamerastore, corpo sem alça e com tampa, enviadas como arquivo para o 
 Total desta leva: 180 créditos. Saldo: 125.
 
 - **Nikon Z 6:** veio pronta da comunidade do Meshy (CC0, sem gastar créditos). Regra do Victor: só usar modelos da comunidade que batem exatamente com uma câmera do catálogo; se faltar a câmera, incluir no catálogo.
+
+## Sketchfab (23/12/2026), modelos prontos
+
+Licença de todos: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), com crédito ao autor. Baixados em glTF e preparados com
+`ferramentas/cameras-prontas.mjs`: só a câmera, de frente e reta, em metros, com quatro versões. Olhados de frente, de lado, de trás e de cima.
+
+| Câmera | Arquivo | Modelo original | Autor | O que mudou | Tamanho | Situação |
+|---|---|---|---|---|---|---|
+| Pentax K1000 | `k1000.glb` | [ASAHI PENTAX K1000](https://sketchfab.com/models/0e342ea75d9745fdb213658856d69dab) | [LOOWIE](https://sketchfab.com/LOOWIE) | endireitada, vidro da lente escurecido | 1.2 MB | aprovado |
+| Leica M2 | `leicam2.glb` | [Leica M2](https://sketchfab.com/models/4ffa9ab7cca84a75837102992464cfed) | [Lucas Garnier](https://sketchfab.com/nocyde) | virada de frente | 1.3 MB | aprovado |
+| Canon F-1 | `f1.glb` | [Camera Canon F-1](https://sketchfab.com/models/0c7f6767dec14d4d96d1260a6107fd4e) | [Miguel Adão](https://sketchfab.com/theauditor) | separada da mesa, das fotos e da alça | 2.9 MB | aprovado |
+| Pentax ME Super | `mesuper.glb` | [Pentax ME Super](https://sketchfab.com/models/7fbfa0d246c24f78b1ad15335307bac8) | [KuMa Digital Studios](https://sketchfab.com/romay) | textura com mais contraste; tem tampa na lente | 1.3 MB | aprovado |
+| Polaroid SX-70 | `polsx70.glb` | [Vintage Polaroid Camera](https://sketchfab.com/models/5aa71a3db5b84906a344c71f7620da3a) | [Fredrik](https://sketchfab.com/kird3rf) | endireitada | 2.2 MB | aprovado |
+| Yashica-Mat 124G | `ymat124.glb` | [Yashica Mat - 124 G Camera](https://sketchfab.com/models/31564ba77f5a468c911c1573869b5f69) | [Dungar Singh Balecha](https://sketchfab.com/DungarSinghBalecha) | virada de frente | 3.0 MB | aprovado |
+| LOMO LC-A | `lomolca.glb` | [LOMO Compact-Automat / ЛОМО Компакт-Автомат](https://sketchfab.com/models/6e8ddc7fe9f04bcf90c04d3e0f519a1d) | [epavlenko](https://sketchfab.com/epavlenko) | separada do filme e da caixinha | 0.6 MB | aprovado |
+| Fujifilm Instax Mini 8 | `instax8.glb` | [Instax Mini 8 Instant Camera](https://sketchfab.com/models/606912cf09074dcbb35f6c4a3842d528) | [mariainggrid](https://sketchfab.com/mariainggrid) | textura com mais contraste; tem adesivos do dono | 0.8 MB | aprovado |
+| Fujifilm X-T2 | `xt2.glb` | [Fujifilm X-T2 camera](https://sketchfab.com/models/c9782122f2844529b35ff49324a214bd) | [Sander_Casier](https://sketchfab.com/Sander_Casier) | virada de frente | 1.8 MB | aprovado |
+| Fujifilm X-T30 | `xt30.glb` | [FUJIFILM X-T30 Camera](https://sketchfab.com/models/561e7ea0b8f74d388c6a5f55be2b27a2) | [Metazeon](https://sketchfab.com/Metazeon) | sem o prato de tripé, com vidro liso na lente | 4.4 MB | aprovado |
+| Canon EOS 5D Mark IV | `5d4.glb` | [Canon EOS 5D Mark IV](https://sketchfab.com/models/33001ed6f05042d89ac8690ffaaed0a4) | [RAW](https://sketchfab.com/ocbsketch) | com lente 24-105 mm | 1.2 MB | aprovado |
+| Canon EOS 60D | `60d.glb` | [Canon EOS 60D + EF 85mm f/1.4l IS USM Lens](https://sketchfab.com/models/80f7a79909b3492c82e7ebab76f0c93f) | [Loïc ALIX](https://sketchfab.com/loic.alix) | com lente 85 mm | 2.0 MB | aprovado |
+| Canon PowerShot G9 X Mark II | `g9x2.glb` | [Canon PowerShot G9 X Mark II Digital Camera](https://sketchfab.com/models/c91d721ba8c6499381005d9fa608927d) | [lion.gelders](https://sketchfab.com/lion.gelders) | virada de frente | 1.1 MB | aprovado |
+| Nikon D5200 | `nd5200.glb` | [Nikon D5300](https://sketchfab.com/models/48571132f5e2443998e97fa3a498d816) | [mjkzz](https://sketchfab.com/mjkzz) | endireitada; o título diz D5300, mas a plaqueta do corpo é D5200 | 3.6 MB | aprovado |
+| Hasselblad 503CX | `h503cx.glb` | [Hasselblad 503 CX](https://sketchfab.com/models/9e8ca8a62e6b4cc4b7d8206512cd3fe1) | [Salome_Vandereyt](https://sketchfab.com/Salome_Vandereyt) | a original é a edição azul e dourada: cores trocadas para o preto e cromado comum | 1.3 MB | aprovado |
+| Ihagee Kine Exakta | `exakta.glb` | [Kine Exakta I 1936 Camera](https://sketchfab.com/models/4aa74d2972464362b42ac33a5a7fcad5) | [Arthur Krut](https://sketchfab.com/OptiCube) | virada de frente | 2.2 MB | aprovado |
+| Zorki 4 | `zorki4.glb` | [Camera Zorki - 4](https://sketchfab.com/models/62829a25b4634d63a2ba2b0220335b3e) | [Dmitry Siromaha](https://sketchfab.com/Siromaha_Dmitry) | nome gravado acrescentado | 0.4 MB | aprovado |
+| Pentax K-1 | `k1.glb` | [PENTAX K-1 DSLR](https://sketchfab.com/models/19d8c0bf6c814424a6a0dd54d726e475) | [tuma_youzyo/T_Y](https://sketchfab.com/tumayouzi) | sem o para-sol, letreiro "Pentax" corrigido | 1.6 MB | aprovado |
+| Canon EOS 4000D | `4000d.glb` | [Camera CANON EOS 400D](https://sketchfab.com/models/c8c3f307e93f4c829d579d1b369e6b02) | [santy](https://sketchfab.com/Santy) | o título diz 400D, mas a plaqueta do corpo é 4000D | 1.2 MB | aprovado |
+| Canonet QL19 | `ql19.glb` | [Canonet QL19](https://sketchfab.com/models/c9374f2235414d5e906d99e007cb0f22) | [aaa888](https://sketchfab.com/aaa888) | vidro liso na lente | 2.5 MB | aprovado |
+| Minolta X-300 | `x300.glb` | [Minolta X-300](https://sketchfab.com/models/1a6f1b545dbb442386e8365c55e8a6ce) | [radovan_stastny](https://sketchfab.com/radovan_stastny) | virada de frente | 1.6 MB | aprovado |
+| Pentax H2 | `ph2.glb` | [Vintage Camera ~ Asahi Pentax H2](https://sketchfab.com/models/a2d73560b1a841b59875cf2581ffd8cf) | [Robin Vandenberghe](https://sketchfab.com/RobinVandenberghe) | sem a alça | 2.5 MB | aprovado |
+| Mamiya C330 Professional | `mamc330.glb` | [Old Mamiya C330 from the attic](https://sketchfab.com/models/42707b8310644ce4b852d07cb7bbed40) | [GaelDEFRANCA](https://sketchfab.com/GaelDEFRANCA) | virada de frente | 5.1 MB | aprovado |
+| Yashica T4 | `yt4.glb` | [Yashica T4 camera](https://sketchfab.com/models/e7796bd4dc52430c937df13442a49cc3) | [mokrbli](https://sketchfab.com/mokrbli) | separada da segunda câmera, do filme e das pilhas | 3.0 MB | aprovado |
+| Kiev 60 | `kiev60.glb` | [Kiev 60 Film Camera - Artec Spider 3D Scan](https://sketchfab.com/models/919baf919de3479eb345090e59fbb832) | [GoMeasure3D](https://sketchfab.com/gomeasure3d) | endireitada, malha reduzida | 3.5 MB | aprovado |
+| Holga 120 | `holga120.glb` | [Old Dirty Holga GCNF120  .::RAWscan::.](https://sketchfab.com/models/6acbec139ac04331992e2b60e234712f) | [Andrea Spognetta (Spogna)](https://sketchfab.com/spogna) | endireitada | 3.9 MB | aprovado |
+| Pentax Spotmatic F | `spotf.glb` | [Asahi Pentax Spotmatic F Camera](https://sketchfab.com/models/7605159a1d10491892e58d11b63ce6ba) | [Remco Jacobs](https://sketchfab.com/RemcoJacobs) | virada de frente | 1.9 MB | aprovado |
+
+Descartados depois de baixar: [Nikon D7100](https://sketchfab.com/models/7496348a0eb944c183d0185860cc9982) (sem logo, cor errada) e as câmeras de
+[5 Versions Of Camera](https://sketchfab.com/models/c585f0f389184b4a8dfda4bb179b328f) (parecem a AE-1, mas trazem "Smile" no lugar do nome).
+Descartada pela imagem: [Nikon FM2](https://sketchfab.com/models/3e8386792c334c5189e0c589979df232) (sem textura).

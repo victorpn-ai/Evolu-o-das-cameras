@@ -58,8 +58,13 @@ def pagina_creditos(P, assets):
     ler = lambda p: tabelas((P.R / p).read_text(encoding="utf-8"))
     tri, ld = P.trilha([("Início", "../", P.SITE), ("Créditos", "", P.SITE + "creditos/")])
     # câmeras 3D
-    cams = []
+    cams, prontas = [], []
+    par = lambda t: re.fullmatch(r"\[(.+)\]\((https://[^)]+)\)", t).groups()
     for l in (x for t in ler("jogo/modelos/CATALOGO.md").values() for x in t if x.get("Situação", "").startswith("aprovado")):
+        if "Autor" in l:  # modelo pronto do Sketchfab, CC BY: autor, link e o que mudou são obrigatórios
+            (tit, url), (autor, perfil) = par(l["Modelo original"]), par(l["Autor"])
+            prontas.append(f'<li><b>{esc(l["Câmera"])}</b> <span class="sub">{link(url, tit)}, de {link(perfil, autor)}. {esc(l["O que mudou"][0].upper() + l["O que mudou"][1:])}.</span></li>')
+            continue
         m = re.search(r"\[([^\]]+)\]\((https://[^)]+)\)", l["Fotos usadas"])
         if "comunidade" in l["Modo no Meshy"]: de = "modelo da comunidade do Meshy, " + link(m and m[2], "CC0")
         elif m: de = "a partir de fotos da " + link(m[2], m[1])
@@ -74,14 +79,16 @@ def pagina_creditos(P, assets):
             alvo += [l["Original"] for l in ls]
     nomes = lambda L, f: "".join(f"<li>{f(n)}</li>" for n in sorted(L, key=str.lower))
     sons = "".join(f"<h3>{esc(s)}</h3><ul class=\"ll\">" + "".join(
-        f'<li><b>{link(l["Endereço"], l["O que é"])}</b> <span class="sub">{esc(l["Autor"])}, {esc(l["Licença"])}</span></li>' for l in ls) + "</ul>" for s, ls in ler("jogo/sons/CREDITOS.md").items())
+        f'<li><b>{link(l["Endereço"], l["O que é"])}</b> <span class="sub">{esc(l["Autor"])}, {link("https://creativecommons.org/licenses/by/4.0/" if l["Licença"] == "CC BY 4.0" else "", l["Licença"])}</span></li>' for l in ls) + "</ul>" for s, ls in ler("jogo/sons/CREDITOS.md").items())
     corpo = f'''{tri}<h1>Créditos</h1><p class="res">O Minha Câmera (My Camera) e o jogo Kamera Mori são um projeto pessoal, feito com a ajuda do Claude, da Anthropic. Aqui está o trabalho de outras pessoas que eles usam.</p>
 <section id="site"><h2>Site</h2><dl class="fi">
 <div><dt>Fotos das câmeras</dt><dd>Wikipédia e Wikimedia Commons. O autor e a licença aparecem junto de cada foto, quando a fonte informa.</dd></div>
 <div><dt>Letras</dt><dd>{link("https://fonts.google.com/specimen/Fraunces", "Fraunces")}, {link("https://fonts.google.com/specimen/DM+Sans", "DM Sans")} e {link("https://fonts.google.com/specimen/Space+Grotesk", "Space Grotesk")}, licença SIL Open Font.</dd></div>
 <div><dt>Cenas em 3D</dt><dd>{link("https://threejs.org", "Three.js")}, licença MIT. Também é a base do jogo.</dd></div>
 <div><dt>Preços vistos</dt><dd>Anúncios e lojas citados na ficha de cada câmera.</dd></div></dl></section>
-<section id="jogo"><h2>Câmeras 3D do jogo</h2><p>Geradas com o {link("https://www.meshy.ai", "Meshy")}. As outras câmeras e lentes da loja foram modeladas em código para o jogo.</p><ul class="ll">{"".join(cams)}</ul></section>
+<section id="jogo"><h2>Câmeras 3D do jogo</h2><p>{len(cams)} foram geradas com o {link("https://www.meshy.ai", "Meshy")}.</p><ul class="ll">{"".join(cams)}</ul>
+<p>Outras {len(prontas)} são modelos prontos do {link("https://sketchfab.com", "Sketchfab")}, licença {link("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0")}. Todos foram modificados: posição, tamanho, menos triângulos e textura menor, além do que está anotado em cada um.</p><ul class="ll">{"".join(prontas)}</ul>
+<p>As demais câmeras e lentes da loja foram modeladas em código para o jogo.</p></section>
 <section><h2>Objetos e carros do jogo</h2>
 <p><b>{link("https://research.google/blog/scanned-objects-by-google-research-a-dataset-of-3d-scanned-common-household-items/", "Google Scanned Objects")}</b>, © Google Research, licença {link("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0")}. {len(google)} objetos, modificados: menos triângulos, textura menor, eixo e posição.</p>
 <details><summary>Ver os {len(google)} objetos</summary><ul class="ll cod">{nomes(google, lambda n: esc(n.replace("_", " ")))}</ul></details>

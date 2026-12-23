@@ -22,3 +22,12 @@ O que não está nas tabelas foi criado para o jogo pelos programas de `ferramen
 | Chuva | XeonFolf | CC0 | https://opengameart.org/content/amb-rain-loop-1 |
 | Passos | Fantozzi | CC0 | https://opengameart.org/content/fantozzis-footsteps-grasssand-stone |
 | Estrada, metal e madeira | rubberduck | CC0 | https://opengameart.org/content/100-cc0-sfx-2 |
+
+## Sinal sonoro dos semáforos (freesound)
+
+Mudanças nas duas gravações: corte, filtro de graves e volume.
+
+| O que é | Autor | Licença | Endereço |
+| --- | --- | --- | --- |
+| Cuco, gravado em Miyoshi, com corte e filtro | hrhk | CC0 | https://freesound.org/people/hrhk/sounds/98154/ |
+| Pintinho, gravado em Quioto, com corte e filtro | MrAuralization | CC BY 4.0 | https://freesound.org/people/MrAuralization/sounds/162144/ |

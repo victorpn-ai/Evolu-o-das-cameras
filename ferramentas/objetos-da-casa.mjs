@@ -57,6 +57,12 @@ const OBJETOS = {
   "telefone": G("office-desk-phone", { largura: .23, tri: 4500 }),
   "extintor": G("fire-extinguisher", { altura: .5, tri: 4000 }),
   "camera-teto": G("dome-security-camera", { largura: .15, tri: 1500 }),
+  "caixa-aberta": G("open-cardboard-box", { medidas: [.5, .32, .46], tri: 2500 }),
+  "ventilador": G("electric-table-fan", { altura: .36, tri: 7000 }),
+  "escada-dobravel": G("step-ladder", { altura: 1.05, tri: 4000 }),
+  "relogio-parede": G("round-classroom-wall-clock", { altura: .3, tri: 3000 }),
+  "rosas": G("pink-rose-bouquet", { altura: .4, tri: 9000 }),
+  "alcool": G("lotion-pump-bottle", { altura: .2, tri: 2500 }),
   // oficina
   "radio": G("vintage-wooden-radio", { altura: .25, tri: 4000 }),
   "telefone-disco": G("vintage-rotary-telephone", { largura: .24, tri: 6000 }),

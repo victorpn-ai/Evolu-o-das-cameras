@@ -204,6 +204,9 @@ function moldeDeArvore(forma, semente, densidade) {
       if (i > 1) { const ang = i * 2.4 + rnd(-.5, .5), alcance = (7.4 - i) * .42, q = a.clone().add(new THREE.Vector3(Math.cos(ang) * alcance, rnd(.05, .35), Math.sin(ang) * alcance)); const v = q.clone().sub(a), g2 = new THREE.CylinderGeometry(.035, .075, v.length(), 5, 1, true); g2.applyMatrix4(new THREE.Matrix4().compose(a.clone().add(q).multiplyScalar(.5), new THREE.Quaternion().setFromUnitVectors(Y, v.normalize()), new THREE.Vector3(1, 1, 1))); tubos.push(g2);
         for (let k = 0; k < 9; k++) { const w = rnd(0, 6.28), e = Math.sqrt(r()) * 1.05; pontas.push(q.clone().add(new THREE.Vector3(Math.cos(w) * e, rnd(-.05, .22) + (1 - e) * .2, Math.sin(w) * e))); } } }
     for (let k = 0; k < 10; k++) pontas.push(a.clone().add(new THREE.Vector3(rnd(-.7, .7), rnd(-.1, .4), rnd(-.7, .7))));
+  } else if (forma === "cedro") { // cedro japonês: tronco reto e copa em cone, cheia até perto do chão
+    for (let i = 0; i < 5; i++) { const g = new THREE.CylinderGeometry(.2 - i * .036, .24 - i * .036, 1.72, 8, 1, true); g.translate(0, .84 + i * 1.68, 0); tubos.push(g); }
+    for (let i = 0; i < 26; i++) { const y = 1.5 + i * .27, R = (1 - y / 8.9) * 1.75 + .1, giro = i * 2.4; for (let k = 0; k < 6; k++) { const a = giro + k * 1.047 + rnd(-.3, .3), d = R * rnd(.45, 1); pontas.push(new THREE.Vector3(Math.cos(a) * d, y - d * .28 + rnd(-.1, .1), Math.sin(a) * d)); } }
   } else galho(new THREE.Vector3(), Y.clone(), { sakura: 1.7, bordo: 1.5, alta: 2.9 }[forma], { sakura: .24, bordo: .15, alta: .24 }[forma], 0);
   const tronco = mergeGeometries(tubos.map(g => g.toNonIndexed()));
   // cartões de folhas

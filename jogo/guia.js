@@ -10,7 +10,7 @@ import { AVALIACAO } from "./assistencia.js";
 import { PACIENCIA } from "./pechincha.js";
 import { CABEM } from "./casa.js";
 import { QUIMICA, LABORATORIO, VAGAS } from "./revelacao.js";
-import { POR_NOITE, ACERTOS, ESTRAGO, TAXA, FRETE, TETO } from "./oficina.js";
+import { POR_NOITE, MARCA, QUEBRA, TAXA, FRETE, TETO } from "./oficina.js";
 
 // avaliar e consertar na foto da assistência; vender na foto do balcão
 const MARCAS_AVALIAR = [[34, 49], [96, 72]], MARCAS_NEGOCIO = [[31, 80]];
@@ -119,7 +119,7 @@ export const PAGINAS = [
     <p class="gu-intro">Em casa, aperte ${k("B")} ou clique na mesa de trabalho. Sai mais barato que a oficina da loja, mas pode dar errado.</p>
     <div class="gu-duas">${foto("bancada", "Um conserto em andamento: os três passos e a barra com a faixa verde.", MARCAS_BANCADA)}
     <div>${legenda([
-      ["Três passos", `Acerte ${ACERTOS} e a peça fica consertada. Se errar os 3, ela perde ${pc(ESTRAGO)} do valor.`],
+      ["De 3 a 5 passos", `Um erro deixa marca, e a peça perde ${pc(MARCA)} do valor. O segundo quebra: ela perde até ${pc(QUEBRA[3])}, e só o Tanaka-san resolve.`],
       ["Faixa verde", "Aperte espaço quando o ponteiro passar por ela. Defeito difícil e peça cara encolhem a faixa. Experiência alarga."],
     ])}
     <p class="gu-solto"><b>Ferramentas.</b> O kit básico resolve o simples. Compre as outras para consertar mais defeitos e para mexer em peças acima de ${iene(TETO)}.</p>
@@ -171,7 +171,7 @@ export const PAGINAS = [
     <section><h3>Imagem</h3>${teclas([[k("T"), "Trocar a textura dos modelos 3D"], [k("P"), "Medidor de desempenho"]])}</section>
     </div>
     <p class="gu-nota">Tem um modelo 3D em .glb? Arraste o arquivo para a janela e ele aparece em cima do balcão.</p>
-    <p class="gu-nota">Parte dos objetos da casa, da loja e da oficina vem do Google Scanned Objects, © Google Research, licença <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, com malha e textura reduzidas. <a href="modelos/casa/CREDITOS.md" target="_blank" rel="noopener">Lista e créditos dos modelos</a>.</p>` },
+    <p class="gu-nota">Parte dos objetos da casa, da loja e da oficina vem do Google Scanned Objects, © Google Research, licença <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, com malha e textura reduzidas. <a href="modelos/casa/CREDITOS.md" target="_blank" rel="noopener">Lista e créditos dos modelos</a>. Parte das câmeras 3D vem do Sketchfab, CC BY 4.0: <a href="modelos/CATALOGO.md" target="_blank" rel="noopener">autores e links</a>. O sinal sonoro dos semáforos foi gravado no Japão por <a href="https://freesound.org/people/hrhk/sounds/98154/" target="_blank" rel="noopener">hrhk</a> (CC0) e <a href="https://freesound.org/people/MrAuralization/sounds/162144/" target="_blank" rel="noopener">MrAuralization</a> (CC BY 4.0, com corte e filtro).</p>` },
 ];
 
 // Monta o guia dentro de "caixa". aoFechar é chamado quando o jogador sai dele.
