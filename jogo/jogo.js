@@ -8,7 +8,8 @@ import { GLTFLoader } from "./vendor/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "./vendor/addons/libs/meshopt_decoder.module.js";
 import { RoomEnvironment } from "./vendor/addons/environments/RoomEnvironment.js";
 import { MODELOS } from "./modelos.js";
-import { criarEstoque, gerador, faixaIene, MUSEU, forma as formaDe } from "./estoque.js";
+import { criarEstoque, gerador, faixaIene, MUSEU, marcaDe, forma as formaDe } from "./estoque.js";
+import { criarSinais } from "./marcas.js";
 import { PECAS_VISUAIS, criarLotes, malhaSolta, montarCamera, lenteVisual } from "./provisorias.js";
 import * as carga from "./carregamento.js";
 import { carregar, salvar, encerrarVisita, registro, iene as ieneFmt } from "./carteira.js";
@@ -62,6 +63,9 @@ const COM_MODELO = new Map(MODELOS.filter(m => m.ficha).map(m => [m.ficha, m]));
 // Os destaques do dono (3 prateleiras abaixo da plaquinha vermelha, 12 vagas) mostram câmeras que já têm modelo 3D.
 // Com até 12 modelos, todos aparecem em toda visita; com mais, o sorteio escolhe 12.
 const DESTAQUES = ESTOQUE ? ESTOQUE.embaralha([...COM_MODELO.keys()]).slice(0, 12).map(id => ESTOQUE.reservar(id)).filter(Boolean) : [];
+{ // as da mesma marca ficam lado a lado
+  const ordem = [...new Set(DESTAQUES.map(d => marcaDe(d.camera)))]; DESTAQUES.sort((a, b) => ordem.indexOf(marcaDe(a.camera)) - ordem.indexOf(marcaDe(b.camera)));
+}
 const nomeCamera = (c) => !c ? "" : (c.n || "").startsWith(c.b || "\u0000") ? c.n : `${c.b || ""} ${c.n || ""}`.trim();
 const nomeItem = (it) => it?.lente ? it.lente.nome : nomeCamera(it?.camera);
 
@@ -320,8 +324,9 @@ const NOTA_JP = { A: ["美品", "#1f6b45"], B: ["良品", "#1b3f8f"], C: ["並�
 // desenha uma etiqueta (w × h px) em g, a partir de (ox, oy)
 function desenharEtiqueta(g, ox, oy, w, h, est) {
   const nome = est.lente ? est.lente.nome : nomeCamera(est.camera), [jp, corJp] = NOTA_JP[est.estado?.nota] || ["", "#222"];
-  g.fillStyle = "#fbf8ef"; g.fillRect(ox, oy, w, h);
-  g.fillStyle = "#c3261c"; g.fillRect(ox, oy, w, h * .07);
+  // etiqueta de anos atrás: papel amarelado e faixa desbotada (é a pista de que o preço ficou velho)
+  g.fillStyle = est.antiga ? "#ead9a8" : "#fbf8ef"; g.fillRect(ox, oy, w, h);
+  g.fillStyle = est.antiga ? "#b98d68" : "#c3261c"; g.fillRect(ox, oy, w, h * .07);
   g.fillStyle = "#1a1a1a"; g.textBaseline = "top"; g.textAlign = "left";
   // nome em até duas linhas, diminuindo a letra até caber
   let tam = h * .2, linhas;
@@ -495,6 +500,24 @@ function filaCaixotes(cx, cz, comp, giro, empilha = .35) {
 // (cx, cz): centro no chão; giro: para onde a frente de vidro aponta (0 = +z); larg: largura da frente.
 // estoque: de que seção vêm as câmeras (veja LUGARES em estoque.js); cameras: fração da fileira que é câmera.
 const PE_ARMARIO = .4; // base fechada: a prateleira mais baixa fica nesta altura, para não precisar buscar peça no chão
+const SINAIS = criarSinais(cena, FONTE); // faixas e placas das áreas de cada marca (marcas.js)
+// Que marca fica em cada pedaço de prateleira: lista de [{ x0, x1, zona }] por prateleira. Armário largo tem duas colunas.
+// As marcas descem pela coluna da esquerda e sobem pela da direita, então a área de cada uma é um bloco só.
+// A prateleira dos destaques segue a marca das câmeras com modelo 3D que estão nela.
+function areasDeMarca(larg, prat, lugar, destaques) {
+  const areas = Array.from({ length: prat }, () => []), cols = larg >= 1.8 ? 2 : 1, meia = larg / 2 - .03, celulas = [];
+  if (!ESTOQUE) return areas.map(() => [{ x0: -meia, x1: meia, zona: null }]);
+  for (let c = 0; c < cols; c++) for (let i = 0; i < prat; i++) { const k = c ? i : prat - 1 - i; if (!destaques.includes(k)) celulas.push([k, c]); }
+  ESTOQUE.zonas(lugar, celulas.length).forEach((zona, i) => { const [k, c] = celulas[i], l = 2 * meia / cols; areas[k][c] = { x0: -meia + c * l, x1: -meia + (c + 1) * l, zona }; });
+  destaques.forEach((k, linha) => {
+    for (let i = 0; i < 4; i++) {
+      const d = DESTAQUES[linha * 4 + i], marca = d ? marcaDe(d.camera) : null, ult = areas[k].at(-1), x1 = i === 3 ? meia : ([.235, .5, .765][i] - .5) * larg;
+      if (ult && (!marca || ult.zona.marca === marca)) ult.x1 = x1;
+      else areas[k].push({ x0: ult ? ult.x1 : -meia, x1, zona: marca ? ESTOQUE.zonaDaMarca(marca) : null });
+    }
+  });
+  return areas;
+}
 const passoPrateleira = (alt, prat) => (alt - .1 - PE_ARMARIO) / prat;
 function armario(cx, cz, giro, larg, { alt = 1.95, prof = .45, prat = alt > 1.9 ? 7 : 6, topo = true, nome = null, estoque = "misto", cameras = .5, destaques = [] } = {}) {
   const g = new THREE.Group(); g.position.set(cx, 0, cz); g.rotation.y = giro; cena.add(g);
@@ -522,6 +545,15 @@ function armario(cx, cz, giro, larg, { alt = 1.95, prof = .45, prat = alt > 1.9 
   caixa(larg, .03, .03, 0, pe, zf - .015, M.aluminio, false, g);
   // prateleiras de vidro e mercadoria
   const passoPrat = passoPrateleira(alt, prat), ys = Array.from({ length: prat }, (_, i) => pe + .01 + i * passoPrat);
+  const lugar = cameras ? estoque : "lentes", areas = areasDeMarca(larg, prat, lugar, destaques), placas = [], postas = new Set();
+  for (let k = prat - 1; k >= 0; k--) for (const { x0, x1, zona } of areas[k]) {
+    if (!zona) continue;
+    SINAIS.faixa(base, x0 + .004, x1 - .004, ys[k] - .008, k ? zf - .024 : zf + .003, zona.marca);
+    // a placa vai na prateleira mais alta da área, pendurada na de cima
+    if (postas.has(zona) || destaques.includes(k)) continue;
+    postas.add(zona);
+    const x = (x0 + x1) / 2, y = ys[k] + passoPrat - .026; SINAIS.placa(base, x, y, zf - .024, zona.marca); placas.push([x, y - SINAIS.PLACA[1] / 2, ...SINAIS.PLACA]);
+  }
   const frenteMax = zf - .09; // até onde as peças vêm; depois delas ficam as etiquetas
   ys.forEach((y, k) => {
     if (k > 0) caixa(larg - .05, .01, prof - .05, 0, y, -.005, M.vidro, false, g);
@@ -545,19 +577,22 @@ function armario(cx, cz, giro, larg, { alt = 1.95, prof = .45, prat = alt > 1.9 
         VAGAS.destaques[m.n] = { ..._v.set(x0 + .09, y + .006, .03).applyMatrix4(base), giro, ids: [p.id], livre: true };
         x = x0 + .19; continue;
       }
-      const est = acaso() < cameras ? (ESTOQUE?.tirar(estoque) || { forma: sorteia(["slr", "slr", "rf", "compacta"]) }) : null;
-      const estL = est ? null : ESTOQUE?.tirar("lentes");
+      const { zona, x1: fimArea } = areas[k].find(a => x < a.x1 - .02) || areas[k].at(-1);
+      // marca sem lentes no site enche a área dela só com câmeras
+      const est = cameras && (acaso() < cameras || (zona && !ESTOQUE.temLente(zona))) ? (ESTOQUE?.tirar(estoque, zona) || { forma: sorteia(["slr", "slr", "rf", "compacta"]) }) : null;
+      const estL = est ? null : ESTOQUE?.tirar("lentes", zona);
       let p = medir(b => est ? camera35(b, est.forma, est.camera ? est : null) : lenteSolta(b, false, estL)), ry = rnd(-.1, .1), cx = girada(p.cx, ry);
       // lente comprida demais para a prateleira fica em pé
       if (!est && cx.max.z - cx.min.z > frenteMax - zt - .04) { p.tirar(); p = medir(b => lenteSolta(b, true, estL, estL?.tam ?? { r: .035, c: .1 })); cx = girada(p.cx, ry); }
       const l = cx.max.x - cx.min.x;
-      if (x + l > (m ? m.x - .1 : fim)) { p.tirar(); if (!m) break; x = m.x - .1; continue; }
+      const ate = m && m.x - .1 < fimArea ? m.x - .1 : Math.min(fim, fimArea);
+      if (x + l > ate) { p.tirar(); if (ate === fim) break; x = Math.max(ate, x + .001); continue; } // não coube: pula para o destaque ou para a área vizinha
       colocar(p, x, ry, est?.camera ? est : estL);
       x += Math.max(.062, l + rnd(.008, .025));
     }
     // fileira de trás: lentes em pé, mais apertadas, onde as da frente deixam espaço
     for (let x = -larg / 2 + .03; ;) {
-      const estL = ESTOQUE?.tirar("lentes"), tam = estL?.tam ?? { r: rnd(.026, .042), c: rnd(.035, .13) }, l = tam.r * 2, z = zt + .04;
+      const estL = ESTOQUE?.tirar("lentes", (areas[k].find(a => x < a.x1 - .03) || areas[k].at(-1)).zona), tam = estL?.tam ?? { r: rnd(.026, .042), c: rnd(.035, .13) }, l = tam.r * 2, z = zt + .04;
       for (let o; (o = naFrente.find(([a, b, zi]) => zi < z + l + .004 && a < x + l + .004 && b > x - .004));) x = o[1] + .006;
       if (x + l > larg / 2 - .03) break;
       lenteSolta(base.clone().multiply(mat(x + tam.r, y + .006, z + tam.r)), true, estL, tam);
@@ -578,7 +613,7 @@ function armario(cx, cz, giro, larg, { alt = 1.95, prof = .45, prat = alt > 1.9 
   }
   if (nome) quadro(placa([nome[0], [nome[1], .5]], { w: 256, h: 64, fundo: "#1e3c8c" }), Math.min(.6, larg * .5), .15, 0, alt - .09, zf + .012, 0, g);
   // papeizinhos colados no vidro
-  const colados = [[xPerfil, 1, .03, 2]]; // o perfil da porta também conta
+  const colados = [[xPerfil, 1, .03, 2], ...placas]; // o perfil da porta e as placas das marcas também contam
   for (let i = 0; i < Math.round(larg * 1.2); i++) {
     const l = lugarLivre(colados, .09, .12, () => [rnd(-.45, .45) * larg, rnd(pe + .1, 1.6)]);
     if (l) quadro(papel(acaso() < .3 ? "foto" : "aviso"), .09, .12, l[0], l[1], zf + .004, 0, g, rnd(-.04, .04));
@@ -677,7 +712,9 @@ quadro(placa(["ジャンク", ["現状品 · ¥1,000", .5]], { w: 256, h: 160, f
       p.por(mat(x - cx.min.x, y, z - cx.max.z, ry)); depois?.(p.id, x + l / 2); x += l + rnd(.015, .035);
     }
   };
-  emFila(.352, z0 - .13, .15, m => cameraDoEstoque(m, "raras"), (id, x) => etiquetaPreco(b, x, .368, z0 - .06, .032, ITENS[id]));
+  let doDia = ESTOQUE?.pecaDoDia(); // em algumas visitas, a primeira peça é a do dia
+  if (doDia) quadro(placa(["本日の一品", ["PEÇA DO DIA", .7]], { w: 256, h: 96, fundo: "#c79a2b", cor: "#1a1206", borda: "#1a1206" }), .16, .06, x0 + .13, .3, z0 + .004);
+  emFila(.352, z0 - .13, .15, m => { const d = doDia; doDia = null; return d ? camera35(m, d.forma, d) : cameraDoEstoque(m, "raras"); }, (id, x) => etiquetaPreco(b, x, .368, z0 - .06, .032, ITENS[id]));
   emFila(.609, zc + .1, .2, m => lenteSolta(m, false, ESTOQUE?.tirar("lentesRaras")));
   caixa(.45, .004, .32, 1.35, .982, zc + .04, M.tapeteVerde, false);
   caixa(.3, .13, .26, 2.05, 1.045, zc - .05, M.fundoArmario);
@@ -737,6 +774,7 @@ quadro(placa(["ジャンク", ["現状品 · ¥1,000", .5]], { w: 256, h: 160, f
 
 montarInstancias();
 montarEtiquetas();
+SINAIS.montar();
 // o que você já comprou nesta visita não volta para a prateleira quando a página recarrega
 const LEVADAS = new Set(SAVE.levadas);
 { const ids = Object.keys(ITENS).filter(id => LEVADAS.has(ITENS[id].n)).map(Number); if (ids.length) { esconderItens(ids); for (const id of ids) delete ITENS[id]; } }

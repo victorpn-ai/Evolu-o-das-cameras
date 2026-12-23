@@ -11,6 +11,8 @@
 // Raridade (dados/raridade.json, 1 = comum a 5 = lendária): quanto mais rara, menos aparece (pesoRaridade).
 // O balcão só expõe as raras para cima; uma rara no junk é o grande achado.
 //
+// Os armários são divididos por marca (zonas): cada pedaço de prateleira pede peças de uma marca só.
+//
 // Para repetir um sorteio, abra o jogo com ?semente=123 no endereço.
 import { sortearEstado, valorReal, lenteFixa } from "./achados.js";
 
@@ -71,6 +73,12 @@ export function tamanhoLente(l) {
 // Preço do junk: parte do valor de mercado da peça em bom estado (a etiqueta não conta os defeitos).
 // Nem toda peça barata é bom negócio, então vale inspecionar. A rara que caiu ali por engano sai por ninharia.
 export const PRECO_JUNK = [.2, .5];
+// Surpresas dos armários de vidro (as do junk são à parte, logo abaixo):
+//   ANTIGA: chance de a etiqueta ser de anos atrás, com o preço que valia então (PRECO_ANTIGO × mercado). O papel é amarelado.
+//   JOIA:   chance de uma câmera do armário ser muito rara ou lendária, da mesma seção.
+//   DO_DIA: chance de a vitrine do balcão abrir com a "peça do dia", muito rara ou lendária, com plaquinha.
+export const SURPRESAS = { ANTIGA: .015, ANTIGA_LENTE: .0015, JOIA: .01, DO_DIA: .35 };
+export const PRECO_ANTIGO = [.35, .55];
 const PRECO_ENGANO = [500, 800, 1000, 1500, 2000, 3000];
 const iene = (v) => "¥" + Math.max(100, Math.round(v / 100) * 100).toLocaleString("en-US");
 
@@ -88,12 +96,19 @@ export const LUGARES = {
   junkRara: { secoes: [], filtro: (c) => (c.rr || 1) >= 3, junk: true, engano: true },
   // vitrine do balcão: raras, muito raras e lendárias
   raras: { secoes: [], filtro: (c) => (c.rr || 1) >= 3, raras: true },
+  // peça do dia: muito rara ou lendária (a lendária sai em ~1 de cada 4)
+  doDia: { secoes: [], filtro: (c) => c.rr >= 4, raras: true, peso: (c) => c.rr === 5 ? 1 : .9 },
   // lentes do site
   lentes: { lentes: true },
   lentesJunk: { lentes: true, filtro: (l) => { const f = faixaLente(l); return !f || f[0] <= 120; }, junk: true, surpresa: "lentesJunkRara" },
   lentesJunkRara: { lentes: true, filtro: (l) => { const f = faixaLente(l); return f && f[0] >= 400; }, junk: true, engano: true },
   lentesRaras: { lentes: true, filtro: (l) => { const f = faixaLente(l); return f && f[0] >= 600; }, raras: true },
 };
+
+// Marca de uma peça para as áreas das estantes. As lentes têm grafias próprias, que aqui viram a marca da câmera.
+const MARCA_LENTE = { "Pentax (Asahi)": "Pentax", KMZ: "URSS", Helios: "URSS", "Carl Zeiss": "Zeiss", "Carl Zeiss Jena": "Zeiss" };
+export const marcaDe = (x) => x.encaixe ? MARCA_LENTE[x.marca] || x.marca : x.b;
+export const OUTRAS = "Outras marcas";
 
 // Gerador de números com semente (mulberry32), para o sorteio poder ser repetido.
 export function gerador(semente) {
@@ -104,16 +119,19 @@ export function gerador(semente) {
 export function criarEstoque(cameras, semente = Math.random() * 2 ** 32 | 0, lentes = []) {
   const aleat = gerador(semente);
   const embaralha = (l) => { l = l.slice(); for (let i = l.length - 1; i > 0; i--) { const j = aleat() * (i + 1) | 0; [l[i], l[j]] = [l[j], l[i]]; } return l; };
-  // peça que ainda não está na loja vale 4×: evita repetir, sem deixar de puxar para as antigas
-  const peso = (x) => pesoIdade(x.y ?? x.ano) * pesoRaridade(x) * (usadas.has(x.id) ? 1 : 4);
+  // cada unidade que já está na loja diminui a chance de sair outra igual (1, 1/4, 1/7...): evita repetir, sem deixar
+  // de puxar para as antigas. Muito rara e lendária quase nunca têm duas.
+  const repetida = (x) => { const n = usadas.get(x.id) || 0; return n && x.rr >= 4 ? .01 : 1 / (1 + 3 * n); };
+  const pesoBase = (x) => pesoIdade(x.y ?? x.ano) * pesoRaridade(x);
+  const peso = (x) => pesoBase(x) * repetida(x);
   // sorteio ponderado pela idade e pela raridade: as antigas aparecem mais, as raras menos
-  function ponderado(lista) {
+  function ponderado(lista, peso) {
     let total = 0; for (const x of lista) total += peso(x);
     let r = aleat() * total;
     for (const x of lista) { r -= peso(x); if (r <= 0) return x; }
     return lista[lista.length - 1];
   }
-  const usadas = new Set();
+  const usadas = new Map(); // id → quantas já estão na loja
   let numero = 0; // número da peça no sorteio: com a mesma semente, a mesma peça tem o mesmo número
   const filas = {};
   function fila(lugar) {
@@ -123,17 +141,58 @@ export function criarEstoque(cameras, semente = Math.random() * 2 ** 32 | 0, len
       : cameras.filter(c => !MUSEU.has(c.id) && (!regra.secoes.length || regra.secoes.includes(secao(c))) && (!regra.filtro || regra.filtro(c)));
     return (filas[lugar] = { regra, lista });
   }
+  // Divide n pedaços de prateleira de um lugar entre as marcas, na ordem em que ficam lado a lado (as maiores primeiro).
+  // Metade da conta é quanto a marca aparece no sorteio e metade é quantos modelos ela tem, para não repetir demais.
+  // Marca pequena (um modelo só, ou menos de meio pedaço) vai para "Outras marcas". Lugar com duas seções (telemétricas
+  // e médio formato) dá metade dos pedaços a cada uma, para os tipos também ficarem juntos.
+  function zonas(lugar, n) {
+    const { regra, lista } = fila(lugar), partes = regra.secoes?.length > 1 ? (regra.secoes.map(s => lista.filter(c => secao(c) === s))) : [lista];
+    return partes.flatMap((l, i) => dividir(l, Math.floor(n * (i + 1) / partes.length) - Math.floor(n * i / partes.length)));
+  }
+  function dividir(lista, n) {
+    if (!n || !lista.length) return [];
+    const total = lista.reduce((t, x) => t + pesoBase(x), 0), marcas = new Map();
+    for (const x of lista) { const m = marcaDe(x), v = marcas.get(m) || { nome: m, q: 0, parte: 0 }; v.q++; v.parte += (pesoBase(x) / total + 1 / lista.length) / 2; marcas.set(m, v); }
+    const grandes = [...marcas.values()].filter(v => v.q > 1 && v.parte * n >= .5).sort((a, b) => b.parte - a.parte).slice(0, Math.max(1, n - 1));
+    const nomes = new Set(grandes.map(v => v.nome)), resto = [...marcas.values()].filter(v => !nomes.has(v.nome)).reduce((t, v) => t + v.parte, 0);
+    const blocos = resto && n > 1 ? [...grandes, { nome: OUTRAS, parte: resto }] : grandes;
+    // um pedaço para cada bloco; os que sobram vão, um a um, para quem está mais apertado
+    for (const b of blocos) b.n = 1;
+    for (let k = blocos.length; k < n; k++) blocos.reduce((a, b) => b.parte / b.n > a.parte / a.n ? b : a).n++;
+    return blocos.flatMap(b => {
+      const aceita = b.nome === OUTRAS ? (x) => !nomes.has(marcaDe(x)) : (x) => marcaDe(x) === b.nome;
+      return Array(b.n).fill({ marca: b.nome, aceita, cameras: lista[0].encaixe ? null : lista.filter(aceita), filas: {} });
+    });
+  }
+  // área de uma marca escolhida à mão (a prateleira dos destaques do dono)
+  const zonaDaMarca = (marca) => ({ marca, aceita: (x) => marcaDe(x) === marca, cameras: null, filas: {} });
+  // As peças de um lugar que servem numa zona. Marca sem lentes fica com as de fabricantes que não têm câmera no site.
+  function daZona(lugar, zona) {
+    if (!zona) return fila(lugar).lista;
+    if (zona.filas[lugar]) return zona.filas[lugar];
+    const { regra, lista } = fila(lugar);
+    let l = !regra.lentes && zona.cameras || lista.filter(zona.aceita);
+    if (!l.length) l = regra.lentes ? lista.filter(x => !cameras.some(c => c.b === marcaDe(x))) : lista;
+    return (zona.filas[lugar] = l);
+  }
+  const temLente = (zona) => lentes.some(zona.aceita);
   // Próxima peça para um lugar. Prefere uma que ainda não está na loja, mas repete às vezes
   // (uma loja de usados tem várias unidades do mesmo modelo), sempre puxando para as antigas.
-  function tirar(lugar) {
+  // Com uma zona (zonas()), só saem peças da marca dela.
+  function tirar(lugar, zona = null) {
     const r0 = LUGARES[lugar];
     if (r0?.surpresa && aleat() < .05) { const s = tirar(r0.surpresa); if (s) { s.surpresa = true; return s; } }
     const f = fila(lugar);
     if (!f.lista.length) return null;
-    return entregar(ponderado(f.lista), f.regra);
+    const armario = !f.regra.junk && !f.regra.raras, lista = daZona(lugar, zona);
+    // joia: da marca da zona se ela tiver uma, senão a surpresa não acontece
+    const joias = armario && !f.regra.lentes && aleat() < SURPRESAS.JOIA ? lista.filter(c => c.rr >= 4) : [];
+    const c = ponderado(joias.length ? joias : lista, f.regra.peso || peso);
+    return entregar(c, f.regra, armario && aleat() < (f.regra.lentes ? SURPRESAS.ANTIGA_LENTE : SURPRESAS.ANTIGA));
   }
-  function entregar(c, regra) {
-    usadas.add(c.id);
+  // antiga: a etiqueta é de anos atrás e ninguém atualizou o preço
+  function entregar(c, regra, antiga = false) {
+    usadas.set(c.id, (usadas.get(c.id) || 0) + 1);
     const lente = !!regra.lentes;
     const f = lente ? faixaLente(c) : faixaUsd(c);
     const base = f ? (f[0] + f[1]) / 2 * DOLAR : 9800; // valor de mercado em iene
@@ -145,9 +204,10 @@ export function criarEstoque(cameras, semente = Math.random() * 2 ** 32 | 0, len
     // o preço varia: a loja erra para mais ou para menos (entre -15% e +20%)
     if (regra.engano) preco = iene(PRECO_ENGANO[aleat() * PRECO_ENGANO.length | 0]);
     else if (regra.junk) preco = iene(Math.max(300, base * (PRECO_JUNK[0] + aleat() * (PRECO_JUNK[1] - PRECO_JUNK[0]))));
+    else if (antiga) preco = iene(base * (PRECO_ANTIGO[0] + aleat() * (PRECO_ANTIGO[1] - PRECO_ANTIGO[0])));
     else preco = iene(base * { A: 1.15, B: 1, C: .82 }[estado.nota] * (.85 + aleat() * .35));
     const valor = valorReal(base, estado);
-    const peca = { n: numero++, preco, precoNum: +preco.replace(/\D/g, ""), valor, estado, junk: !!regra.junk, vitrine: !!regra.raras };
+    const peca = { n: numero++, preco, precoNum: +preco.replace(/\D/g, ""), valor, estado, junk: !!regra.junk, vitrine: !!regra.raras, antiga };
     if (lente) return { ...peca, lente: c, tam: tamanhoLente(c) };
     return { ...peca, camera: c, digital, forma: forma(c) };
   }
@@ -156,5 +216,7 @@ export function criarEstoque(cameras, semente = Math.random() * 2 ** 32 | 0, len
     const c = cameras.find(x => x.id === id); if (!c) return null;
     return entregar(c, fila(lugar).regra);
   }
-  return { tirar, reservar, semente, aleat, embaralha };
+  // peça do dia da vitrine do balcão, ou null nas visitas sem ela
+  const pecaDoDia = () => aleat() < SURPRESAS.DO_DIA ? tirar("doDia") : null;
+  return { tirar, reservar, zonas, zonaDaMarca, temLente, pecaDoDia, semente, aleat, embaralha };
 }

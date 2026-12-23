@@ -23,6 +23,7 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 - `musica.js` e `musica.css`: a trilha de fundo, a tecla M e o volume (guardados no navegador). A música (`musica/kamera-mori.mp3`) é original: a partitura e a gravação saem de `python3 ferramentas/musica.py`, com os instrumentos FluidR3 GM (de Frank Wen, licença MIT).
 - `sons.js` e `sons/`: a voz do Mori-san e o som dos testes de disparo e de foto, que muda conforme a câmera e o defeito. Tudo sai de `ferramentas/sons.py`: os obturadores são sintetizados e a voz é gerada pelo Kokoro-82M (Apache 2.0), voz `jm_kumo`, treinada com a leitura de "Kumo no ito" do corpus [Koniwa](https://github.com/koniwa/koniwa/blob/master/source/tnc/tnc__kumonoito.txt) (CC BY).
 - `modelos.js`: lista dos modelos 3D (.glb), ligados à câmera do site pelo id da ficha.
+- `marcas.js`: faixas e placas que mostram a área de cada marca nas estantes.
 - `modelos/`: onde ficam os arquivos .glb.
 - `objetos3d.js` e `modelos/casa/`: objetos prontos da casa (escovas, sapatos, plantas, vaso sanitário…), com a posição de cada um. Origem e licença em `modelos/casa/CREDITOS.md`. Um novo: ponha o original e as medidas em `ferramentas/objetos-da-casa.mjs`, rode e adicione uma linha em `LUGARES`.
 - `vendor/`: Three.js r187 (licença MIT em `vendor/LICENSE-three.txt`).
@@ -41,6 +42,18 @@ A cada visita a loja sorteia, entre as câmeras do site, o que vai em cada lugar
 | Ilha, lado direito (動作確認済 TESTED OK) | de tudo; a prateleira com plaquinha vermelha mostra as câmeras com modelo 3D |
 | Caixotes de junk | câmeras e lentes baratas (até US$ 150), por 20% a 50% do valor de mercado, no estado (`PRECO_JUNK`). 5% de chance de cair uma raridade por ¥500 a ¥3,000 |
 | Vitrine do balcão | as raridades (a partir de US$ 800) e, na prateleira de cima, lentes caras (a partir de US$ 600) |
+
+### Áreas de cada marca
+Dentro de cada armário (que já é de um tipo só), as peças ficam juntas por marca. `zonas()` em `estoque.js` divide as prateleiras entre as
+marcas conforme o quanto cada uma aparece no sorteio e quantos modelos tem; as pequenas vão para "Outras marcas". No armário do fundo,
+a coluna da esquerda é das telemétricas e a da direita, do médio formato. `marcas.js` desenha a faixa colorida de cada prateleira e a
+placa no começo de cada área (cores e nomes em japonês na lista `MARCAS`). As lentes seguem a marca da área.
+
+### Surpresas nas vitrines
+Números em `SURPRESAS` (`estoque.js`). As raras por engano do junk são à parte.
+- **Etiqueta antiga**: 1,5% das câmeras (e 0,15% das lentes) dos armários têm o preço de anos atrás, de 35% a 55% do mercado. O papel é amarelado, e o Mori-san conta em que canto está uma delas.
+- **Joia**: 1% das câmeras dos armários é muito rara ou lendária, pelo preço de mercado, se a marca da área tiver uma. Somando com o sorteio comum, sai uma lendária nos armários a cada 1 ou 2 visitas (antes, 2 a 3).
+- **Peça do dia** (本日の一品): em 35% das visitas, a vitrine do balcão abre com uma muito rara ou lendária.
 
 A fileira da frente de cada armário mistura câmeras e lentes do site, e as lentes em pé no fundo também são do estoque: tudo dá para pegar e testar.
 Cada peça tem a sua etiqueta, com o nome, a nota em japonês (美品, 良品, 並品, ジャンク) e o preço. As etiquetas são desenhadas em poucas texturas grandes (`montarEtiquetas`).

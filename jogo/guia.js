@@ -46,7 +46,8 @@ export const PAGINAS = [
     <p class="gu-intro">Aponte o centro da tela para uma peça. Quando o ponto virar um círculo amarelo, clique para pegar.</p>
     <div class="gu-duas">${foto("junk", "Caixotes amarelos de junk na frente de um armário de vidro com câmeras.", [[32, 18], [84, 5], [40, 72]])}
     <div>${legenda([
-      ["Vitrines", "Preço de mercado. A maioria funciona, mas algumas têm defeito que o vendedor não viu."],
+      ["Vitrines", "Preço de mercado. A maioria funciona, mas algumas têm defeito que o vendedor não viu. As faixas coloridas mostram a área de cada marca."],
+      ["Etiqueta amarelada", "Preço de anos atrás que ninguém atualizou. Aparece de vez em quando nas vitrines, até em câmera rara."],
       ["Destaques do dono", "As câmeras com o modelo 3D mais detalhado ficam abaixo da placa vermelha."],
       ["Caixotes de junk", "Bem baratas e quase sempre com defeito. De vez em quando aparece uma rara por engano."],
     ])}

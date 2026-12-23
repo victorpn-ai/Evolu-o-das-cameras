@@ -89,6 +89,9 @@ export function criarFalas(x) {
     if (vitrine.length) { const p = vitrine.reduce((a, b) => rr(b) > rr(a) || (rr(b) === rr(a) && b.est.precoNum > a.est.precoNum) ? b : a); partes.push(`A mais especial hoje é a ${nomeDe(p.est)}, ${ondeFica(p)}, por ${p.est.preco}. É só pedir que eu abro.`); }
     // a pista do junk é uma só por visita: a marca e o canto, sem dizer o modelo nem o preço
     if (erro.length) { const p = erro[x.SAVE.semente % erro.length]; partes.push(`Ah, e hoje cedo despejei uma caixa inteira ${ondeFica(p)} sem olhar direito. Tinha uma ${p.est.lente ? "lente " : ""}${marca(p.est)} no meio.`); }
+    // etiqueta velha num armário: só o canto, sem dizer a peça
+    const antigas = ps.filter(p => p.est.antiga);
+    if (antigas.length) partes.push(`E ${ondeFica(antigas[x.SAVE.semente % antigas.length])} tem etiqueta que eu não troco faz anos, até amarelou.`);
     return volta(partes.join(" ") || "Hoje está calmo. Mas eu procuraria no junk: é lá que as coisas se escondem.");
   }
 
