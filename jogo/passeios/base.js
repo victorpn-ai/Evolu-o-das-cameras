@@ -156,9 +156,10 @@ function texFolha(tipo) {
   if (cacheFolha[tipo]) return cacheFolha[tipo];
   const r = gerador(tipo.length * 991 + 5), rnd = (a, b) => a + r() * (b - a), { cores } = FOLHAS[tipo], N = 256;
   const c = tela(N, N, (g) => {
-    const quantas = { sakura: 34, momiji: 30, pinho: 26, azul: 26, neve: 40 }[tipo] || 46;
+    const quantas = { sakura: 34, momiji: 30, pinho: 26, azul: 26, neve: 40 }[tipo] || 175;
+    const miuda = !["sakura", "momiji", "pinho", "azul", "neve"].includes(tipo); // folhas verdes: miúdas e muitas
     for (let i = 0; i < quantas; i++) {
-      const a = rnd(0, 6.28), d = Math.sqrt(r()) * 96, x = N / 2 + Math.cos(a) * d, y = N / 2 + Math.sin(a) * d, cor = cores[r() * cores.length | 0], s = rnd(.75, 1.2);
+      const a = rnd(0, 6.28), d = Math.sqrt(r()) * 96, x = N / 2 + Math.cos(a) * d, y = N / 2 + Math.sin(a) * d, cor = cores[r() * cores.length | 0], s = rnd(.75, 1.2) * (miuda ? .56 : 1);
       g.save(); g.translate(x, y); g.rotate(rnd(0, 6.28)); g.scale(s, s * rnd(.6, 1)); g.fillStyle = cor;
       if (tipo === "sakura") { for (let k = 0; k < 5; k++) { g.rotate(1.2566); g.beginPath(); g.ellipse(0, -11, 7.5, 11, 0, 0, 7); g.fill(); } g.fillStyle = "#e98aa8"; g.beginPath(); g.arc(0, 0, 3.4, 0, 7); g.fill(); }
       else if (tipo === "momiji") { for (let k = -2; k <= 2; k++) { g.save(); g.rotate(k * .72); g.beginPath(); g.moveTo(-3.4, 0); g.quadraticCurveTo(-5, -12, 0, k ? -20 : -26); g.quadraticCurveTo(5, -12, 3.4, 0); g.fill(); g.restore(); } }
@@ -184,7 +185,7 @@ function moldeDeArvore(forma, semente, densidade) {
     const passos = nivel < 2 ? 3 : 2; let a = p.clone(), dir = d.clone(), r0 = raio;
     for (let i = 0; i < passos; i++) {
       dir.add(new THREE.Vector3(rnd(-.22, .22), rnd(-.08, .14), rnd(-.22, .22))).normalize();
-      const b = a.clone().addScaledVector(dir, c / passos), r1 = r0 * .84, g = new THREE.CylinderGeometry(r1, r0, a.distanceTo(b) * 1.04, nivel < 2 ? 9 : 5, 1, true);
+      const b = a.clone().addScaledVector(dir, c / passos), r1 = r0 * .84, g = new THREE.CylinderGeometry(r1, nivel || i ? r0 : r0 * 1.45, a.distanceTo(b) * 1.04, nivel < 2 ? 9 : 5, 1, true); // o pé do tronco se abre
       g.applyMatrix4(new THREE.Matrix4().compose(a.clone().add(b).multiplyScalar(.5), new THREE.Quaternion().setFromUnitVectors(Y, dir), new THREE.Vector3(1, 1, 1))); tubos.push(g);
       a = b; r0 = r1; if (nivel >= 2) pontas.push(a.clone());
     }
@@ -233,10 +234,14 @@ export function arvores(cena, lugares, { forma = "alta", folha = "verde", sement
   }
 }
 // Copa de longe: morro ou mata vista a distância, sem folhas soltas.
+let texCopa = null;
 export function mata(cena, lugares, cores, semente = 9) {
-  const r = gerador(semente), rnd = (a, b) => a + r() * (b - a), geo = new THREE.IcosahedronGeometry(1, 2), p = geo.attributes.position, v = new THREE.Vector3();
+  const r = gerador(semente), rnd = (a, b) => a + r() * (b - a), geo = new THREE.IcosahedronGeometry(1, lugares.length > 100 ? 2 : 3), p = geo.attributes.position, v = new THREE.Vector3();
   const mexe = new Map(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const k = v.toArray().map(x => x.toFixed(2)).join(); if (!mexe.has(k)) mexe.set(k, rnd(.8, 1.16)); v.multiplyScalar(mexe.get(k)); p.setXYZ(i, v.x, v.y, v.z); } geo.computeVertexNormals();
-  const o = new THREE.InstancedMesh(geo, mat(0xffffff, 1), lugares.length), c = new THREE.Color();
+  // luz macia de copa, e não de pedra: a normal fica entre a da face e a que sai do centro; as folhas vêm de uma textura salpicada
+  const nn = geo.attributes.normal, u = new THREE.Vector3(), uv = geo.attributes.uv; for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).normalize(); u.fromBufferAttribute(nn, i).multiplyScalar(.3).add(v).normalize(); nn.setXYZ(i, u.x, u.y, u.z); uv.setXY(i, uv.getX(i) * 5, uv.getY(i) * 2.5); }
+  texCopa ||= textura(tela(256, 256, (g) => { const q = gerador(5); g.fillStyle = "#c4c4c4"; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 2600; i++) { const c = 120 + q() * 135 | 0, x = q() * 256, y = q() * 256; g.fillStyle = `rgb(${c},${c},${c})`; for (const a of [0, -256, 256]) for (const b of [0, -256, 256]) { if (x + a < -8 || x + a > 264 || y + b < -8 || y + b > 264) continue; g.beginPath(); g.ellipse(x + a, y + b, 4.5, 2.4, q() * 3, 0, 7); g.fill(); } } }), true);
+  const o = new THREE.InstancedMesh(geo, mat(0xffffff, 1, 0, { map: texCopa }), lugares.length), c = new THREE.Color();
   lugares.forEach(([x, y, z, e], i) => { o.setMatrixAt(i, matriz(x, y, z, 0, rnd(0, 6), 0, e, e * rnd(.7, 1.05), e)); o.setColorAt(i, c.set(cores[r() * cores.length | 0]).multiplyScalar(rnd(.85, 1.1))); });
   o.receiveShadow = true; cena.add(o); return o;
 }
