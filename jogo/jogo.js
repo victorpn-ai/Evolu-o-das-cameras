@@ -34,7 +34,7 @@ import { montarTelaBancada, noticiasOnline } from "./bancada.js";
 import { montarTelaFotos, buscarNoLaboratorio, noMural, legendaDe } from "./revelacao.js";
 import { temRolo, acharRolo, PISTA as PISTA_ROLO } from "./rolo-achado.js";
 import { NOTAS, defeitoDe, serve, lenteFixa } from "./achados.js";
-import { LUGARES as LUGARES_PASSEIO, CASA as ESTACAO_CASA, LOJA as ESTACAO_LOJA } from "./passeios/calendario.js";
+import { LUGARES as LUGARES_PASSEIO, CASA as ESTACAO_CASA, LOJA as ESTACAO_LOJA, duracao } from "./passeios/calendario.js";
 import { TARDE, hora, testesDe, testesFeitos, anotarTeste, pistasDe, aVista, daTempo, fechou } from "./inspecao.js";
 
 const LARG = 4.8, FUNDO = 7, ALT = 2.3, XE = -LARG / 2, XD = LARG / 2;
@@ -1529,7 +1529,7 @@ const passeios = criarPasseios({ renderer, SAVE, FICHAS, LENTES, avisar, salvar:
     if (aonde.lugar === "loja") { if (!controles.isLocked && !arrasto) travarMouse(); viajarParaLoja(true); return; }
     const L = LUGARES_PASSEIO[aonde.lugar], trem = import(`./passeios/${aonde.lugar}.js`); trem.catch(() => { });
     if (!controles.isLocked && !arrasto) travarMouse();
-    passando = true; for (const k in teclas) teclas[k] = false; await carga.abrir({ de: naFita(casa ? "casa" : "estacao"), para: naFita(aonde.lugar), texto: L.nome, detalhe: `${L.jp} · ${L.min} minutos de trem` });
+    passando = true; for (const k in teclas) teclas[k] = false; await carga.abrir({ de: naFita(casa ? "casa" : "estacao"), para: naFita(aonde.lugar), texto: L.nome, detalhe: `${L.estacao} · ${duracao(L.min)} de trem` });
     try { const m = await trem; if (casa) { voltarDaCasa(); entrada.style.display = "none"; } painel.classList.remove("ver"); painelSacola.classList.remove("ver"); casa = passeios.montar(aonde, m); controles.object = casa.camera; agachado = false; altura = OLHO; alvoCasa = null; dica.classList.remove("ver"); retomarCasa(false); await aquecer(); setTimeout(() => avisar(casa?.titulo?.() || L.nome, 5000), 900); }
     catch (e) { console.error(e); avisar("O trem não saiu. Tente de novo.", 4000); if (casa?.passeio) { casa.encerrar(); voltarDaCasa(); } }
     finally { await carga.fechar(); passando = false; }

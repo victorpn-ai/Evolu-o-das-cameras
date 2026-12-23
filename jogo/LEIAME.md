@@ -242,7 +242,14 @@ Tudo é feito em código (`escada.js`, sem arquivos para baixar) e fica numa cen
 Quem mexer na loja não precisa mexer lá: `jogo.js` só usa `livre` (onde dá para pisar), `chao` (altura), `andar` (porta) e `desenhar`.
 
 ## Passeios para fotografar
-- Entrada: a estação na rua (`E`). Cinco lugares: parque do lago, santuário da colina, cruzamento de Shibuya, beira do rio e passagem à beira-mar, de manhã, no fim da tarde ou à noite.
+- Entrada: a estação na rua (`E`). Cinco lugares, de manhã, no fim da tarde ou à noite.
+- Os cinco são lugares de verdade, com a estação mais próxima de cada um (`estacao`, `trem`, `linha` e `num` em `LUGARES`):
+  - Parque de Hirosaki (Chūō-Hirosaki, KW 01): fosso, ponte vermelha, muralha e castelo de três andares, monte Iwaki.
+  - Santuário Arakurayama Sengen (Shimoyoshida, FJ 14): portão, escadaria, mirante, pagode Chureito e Fuji.
+  - Cruzamento de Shibuya (Shibuya, JY 20): vista da saída Hachikō, com a estátua, o telão, a Center-gai e a torre redonda. Nomes de lojas e prédios são inventados.
+  - Rio Sumida (Kuramae, A 17): margem de Kuramae, ponte Umayabashi e Skytree rio acima.
+  - Passagem de Kamakura (Kamakurakōkō-mae, EN 08): ladeira, Enoden, estrada 134, Enoshima e Fuji à direita.
+  - Distâncias e tamanhos são encurtados para caber no cenário; a posição de um marco em relação ao outro segue o lugar real.
 - Um passeio por dia, sem gastar a tarde da loja. O ano tem 40 dias (dez por estação); festas têm data em `EVENTOS` e os acontecimentos únicos são sorteados por dia em `ACONTECIMENTOS`, sempre iguais para o mesmo dia.
 - A câmera vem da coleção. `perfilDe` lê a ficha do site e decide tipo de visor, abertura, tempos, ISO, fotômetro, foco automático e flash. Sem câmera, a estação vende uma descartável de 27 poses.
 - A foto é a cena desenhada várias vezes (`fotografar`): cada passada muda um pouco o instante e o ponto da lente. Daí saem o fundo desfocado, o rastro de quem anda e o tremor. Depois entram exposição, cor do filme ou do sensor, grão, vinheta e os defeitos da peça.

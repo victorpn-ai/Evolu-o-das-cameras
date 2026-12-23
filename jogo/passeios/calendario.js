@@ -46,16 +46,16 @@ export function proximos(dia, quantos = 3) {
 
 // Acontecimentos: um por dia, em um lugar e uma hora, e não voltam antes de alguns dias. estacoes: quando podem acontecer.
 export const ACONTECIMENTOS = {
-  gato: { nome: "Gato no banco", lugar: "parque", hora: "manha", txt: "Um gato malhado dormindo no banco à beira do lago." },
-  garca: { nome: "Garça no lago", lugar: "parque", hora: "tarde", txt: "Uma garça-branca parada na água rasa." },
-  carpas: { nome: "Koinobori", lugar: "parque", hora: "manha", estacoes: [0], txt: "Carpas de pano ao vento, sobre o lago." },
-  vagalumes: { nome: "Vaga-lumes", lugar: "parque", hora: "noite", estacoes: [1], txt: "Centenas de luzinhas verdes perto da ponte." },
+  gato: { nome: "Gato no banco", lugar: "parque", hora: "manha", txt: "Um gato malhado dormindo no banco à beira do fosso." },
+  garca: { nome: "Garça no lago", lugar: "parque", hora: "tarde", txt: "Uma garça-branca parada na água rasa do fosso." },
+  carpas: { nome: "Koinobori", lugar: "parque", hora: "manha", estacoes: [0], txt: "Carpas de pano ao vento, sobre o fosso." },
+  vagalumes: { nome: "Vaga-lumes", lugar: "parque", hora: "noite", estacoes: [1], txt: "Centenas de luzinhas verdes sobre o fosso." },
   noiva: { nome: "Casamento tradicional", lugar: "santuario", hora: "tarde", txt: "Noiva de branco sob um guarda-sol vermelho." },
-  raposa: { nome: "Raposa no santuário", lugar: "santuario", hora: "manha", txt: "Uma raposa de verdade entre os portões." },
+  raposa: { nome: "Raposa no santuário", lugar: "santuario", hora: "manha", txt: "Uma raposa de verdade ao pé do grande portão." },
   musico: { nome: "Músico de rua", lugar: "shibuya", hora: "noite", txt: "Um violonista na esquina, com a caixa aberta." },
   classico: { nome: "Carro clássico vermelho", lugar: "shibuya", hora: "tarde", txt: "Um cupê dos anos 60 parado no cruzamento." },
   yakatabune: { nome: "Barcos com lanternas", lugar: "rio", hora: "noite", txt: "Os yakatabune saem para jantar no rio." },
-  dirigivel: { nome: "Dirigível sobre o rio", lugar: "rio", hora: "manha", txt: "Passa devagar perto da torre." },
+  dirigivel: { nome: "Dirigível sobre o rio", lugar: "rio", hora: "manha", txt: "Passa devagar sobre a outra margem." },
   tremantigo: { nome: "Trem antigo", lugar: "mar", hora: "tarde", txt: "O trem de 1931 volta aos trilhos por um dia." },
   lua: { nome: "Lua cheia no mar", lugar: "mar", hora: "noite", txt: "Nasce enorme, com um caminho de luz na água." },
 };
@@ -78,13 +78,16 @@ export function tempoDe(dia) {
   return gerador(3301 + dia * 17)() < .28 ? "nuvens" : "sol";
 }
 
+// Lugares de verdade, cada um com a estação mais próxima dele. jp: o lugar; estacao e trem: a estação e a linha; num: o código dela;
+// min: viagem desde Shibuya, aproximada e com as baldeações.
 export const LUGARES = {
-  parque: { nome: "Parque do lago", jp: "池の公園", linha: "JC", num: "11", cor: "#f15a22", min: 18, txt: "Ponte vermelha, lago e árvores que mudam com a estação. Bom para retrato e fundo desfocado." },
-  santuario: { nome: "Santuário da colina", jp: "丘の神社", linha: "JK", num: "27", cor: "#00a7db", min: 55, txt: "Túnel de portões vermelhos, pagode e, em dia limpo, o Monte Fuji." },
-  shibuya: { nome: "Cruzamento de Shibuya", jp: "渋谷", linha: "JY", num: "20", cor: "#80c241", min: 2, txt: "Multidão, telões e neon. À noite pede ISO alto ou tripé." },
-  rio: { nome: "Beira do rio", jp: "隅田川", linha: "G", num: "19", cor: "#ff9500", min: 32, txt: "Ponte de ferro, barcos e a torre. Bom para exposição longa." },
-  mar: { nome: "Passagem à beira-mar", jp: "海辺の踏切", linha: "EN", num: "08", cor: "#00865b", min: 70, txt: "O trem passa entre a rua e o mar. Acompanhe com a câmera para borrar o fundo." },
+  parque: { nome: "Parque de Hirosaki", jp: "弘前公園", estacao: "中央弘前", trem: "Chūō-Hirosaki, linha Ōwani", linha: "KW", num: "01", cor: "#c8322b", min: 300, txt: "O castelo de 1810 sobre o fosso, a ponte vermelha e, ao longe, o monte Iwaki. Na primavera as pétalas cobrem a água." },
+  santuario: { nome: "Santuário Arakurayama", jp: "新倉山浅間", estacao: "下吉田", trem: "Shimoyoshida, linha Fujikyūkō", linha: "FJ", num: "14", cor: "#1d5fa8", min: 150, txt: "A escadaria, o mirante e o pagode Chureito com o Monte Fuji atrás, em dia limpo." },
+  shibuya: { nome: "Cruzamento de Shibuya", jp: "渋谷", estacao: "渋谷", trem: "Shibuya, linha Yamanote, saída Hachikō", linha: "JY", num: "20", cor: "#80c241", min: 2, txt: "Multidão, telões, neon e a estátua do Hachikō. À noite pede ISO alto ou tripé." },
+  rio: { nome: "Rio Sumida", jp: "隅田川", estacao: "蔵前", trem: "Kuramae, linha Asakusa", linha: "A", num: "17", cor: "#e85298", min: 30, txt: "A ponte Umayabashi, de três arcos, os barcos e a Tokyo Skytree. Bom para exposição longa." },
+  mar: { nome: "Passagem de Kamakura", jp: "鎌倉高校前", estacao: "鎌倉高校前", trem: "Kamakurakōkō-mae, linha Enoden", linha: "EN", num: "08", cor: "#00865b", min: 80, txt: "O trem Enoden passa entre a ladeira e o mar. Acompanhe com a câmera para borrar o fundo." },
 };
+export const duracao = (min) => min < 60 ? `${min} min` : `${min / 60 | 0} h${min % 60 ? ` ${min % 60}` : ""}`;
 for (const [id, l] of Object.entries(LUGARES)) l.id = id;
 // As duas estações do dia a dia, no mesmo painel. Ficam fora de LUGARES porque não são passeio: não têm hora, encomenda nem conquista.
 export const CASA = { id: "casa", nome: "Sua casa", jp: "浅草", linha: "G", num: "19", cor: "#ff9500", min: 34, txt: "O seu apartamento em Asakusa, com vista para o Senso-ji. Linha Ginza, direto de Shibuya." };
