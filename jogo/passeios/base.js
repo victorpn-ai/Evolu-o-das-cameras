@@ -452,12 +452,25 @@ export function predios(cena, lugares, { noite = false, semente = 3, y = 0, tons
   for (const [x, z, w, d, h] of lugares) L.bloco(x, y, z, w, h, d, mats[r() * mats.length | 0], { metros: 24, sombra: false, ry: rnd(-.05, .05) });
   L.fechar();
 }
-// Monte Fuji, ao longe.
-export function fuji(cena, x, z, alt, { neve = .42, cor = 0x4a5f86, topo = 0xf4f7fb } = {}) {
-  const N = 96, geo = new THREE.CylinderGeometry(alt * .1, alt * 2.1, alt, N, 40, true), p = geo.attributes.position, c = new Float32Array(p.count * 3), a = new THREE.Color(cor), b = new THREE.Color(topo), k = new THREE.Color();
-  for (let i = 0; i < p.count; i++) { const h = p.getY(i) / alt + .5, ang = Math.atan2(p.getZ(i), p.getX(i)), raio = alt * (.1 + 2 * Math.pow(1 - h, 2.1)), rug = 1 + .04 * Math.sin(ang * 23) * (1 - h) + .03 * Math.sin(ang * 51 + h * 9); p.setX(i, Math.cos(ang) * raio * rug); p.setZ(i, Math.sin(ang) * raio * rug); if (h > .98) p.setY(i, p.getY(i) + alt * .012 * Math.sin(ang * 5)); const lim = 1 - neve * (.75 + .3 * Math.sin(ang * 17) + .22 * Math.sin(ang * 43)); k.copy(a).lerp(b, THREE.MathUtils.smoothstep(h, lim - .03, lim + .05)); c.set([k.r, k.g, k.b], i * 3); }
+// Monte Fuji, ao longe: um modelo só para todos os lugares. O perfil (raio e altura, em partes da altura total) foi medido em fotos
+// tiradas do mirante de Arakurayama: topo achatado, encosta que se abre aos poucos e pé muito largo. hora e estacao: cor e neve.
+const PERFIL_FUJI = [[0, .985], [.1, .99], [.17, 1], [.25, .955], [.42, .85], [.6, .735], [.95, .57], [1.3, .445], [1.65, .37], [2.05, .305], [2.9, .21], [4, .12], [5, .05], [6, 0]];
+const alturaFuji = (r) => { for (let i = 1; i < PERFIL_FUJI.length; i++) { const [a, h] = PERFIL_FUJI[i - 1], [b, k] = PERFIL_FUJI[i]; if (r <= b) return h + (k - h) * (r - a) / (b - a); } return 0; };
+export function fuji(cena, x, z, alt, { hora = "manha", estacao = 0, base = 0 } = {}) {
+  const N = 220, A = 70, geo = new THREE.PlaneGeometry(1, 1, N, A), p = geo.attributes.position, c = new Float32Array(p.count * 3), k = new THREE.Color();
+  const C = { manha: [0x4a6b94, 0x9db9d4, 0xf6fafd, 0x8fb0d2], tarde: [0x675f88, 0xc9a7a6, 0xffdcc6, 0xb38a9c], noite: [0x10142c, 0x24264a, 0x56628c, 0x1d2244] }[hora], [rocha, pe, neve, sombra] = C.map(v => new THREE.Color(v)), linha = [.5, .93, .6, .47][estacao];
+  const onda = (a, f, s) => Math.sin(a * f + s) * .5 + Math.sin(a * f * 2.3 + s * 1.7) * .3 + Math.sin(a * f * 4.1 + s * 2.9) * .2;
+  for (let j = 0; j <= A; j++) for (let i = 0; i <= N; i++) {
+    const n = j * (N + 1) + i, a = i / N * Math.PI * 2, r = 6 * Math.pow(j / A, 2.1), h = alturaFuji(r), meio = THREE.MathUtils.smoothstep(r, .15, .6) * (1 - THREE.MathUtils.smoothstep(r, 1.6, 3.5)), sulco = onda(a, 13, 1 + r * .5);
+    const R2 = r * (1 + .035 * meio * sulco); p.setXYZ(n, Math.cos(a) * R2 * alt, (h + .012 * meio * onda(a, 29, 2) + (r < .2 ? .012 * onda(a, 3, .6) : 0)) * alt, Math.sin(a) * R2 * alt);
+    // neve: línguas que descem pelos sulcos e cristas de pedra que sobem entre elas
+    const lim = linha + .085 * sulco + .05 * onda(a, 37, 4) + .03 * Math.cos(a), pedra = THREE.MathUtils.smoothstep(onda(a, 31, 7 + r * 1.2), .35, .75) * (1 - THREE.MathUtils.smoothstep(h, .72, .92)) * .6;
+    k.copy(pe).lerp(rocha, THREE.MathUtils.smoothstep(h, .1, .42)); const q = THREE.MathUtils.smoothstep(h, lim - .012, lim + .03) * (1 - pedra); k.lerp(neve, q); if (q > .3) k.lerp(sombra, .42 * THREE.MathUtils.smoothstep(onda(a, 23, 3 + r), .1, .8) * (1 - THREE.MathUtils.smoothstep(h, .8, 1)));
+    c.set([k.r, k.g, k.b], n * 3);
+  }
   geo.setAttribute("color", new THREE.BufferAttribute(c, 3)); geo.computeVertexNormals();
-  const o = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, fog: false })); o.position.set(x, alt / 2 - alt * .06, z); cena.add(o); return o;
+  // quase só cor própria: a essa distância o ar apaga as sombras fortes
+  const o = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, fog: false, side: THREE.DoubleSide })); o.position.set(x, base, z); o.scale.z = .35; o.rotation.y = Math.atan2(-x, -z); cena.add(o); return o; // raso no fundo, sempre de frente para o lugar: o mesmo desenho em todos
 }
 // Chão com altura: malha que segue chao(x, z), com cor por vértice.
 export function terreno(cena, m, [x0, x1, z0, z1], nx, nz, chao, metros, corDe = null) {
