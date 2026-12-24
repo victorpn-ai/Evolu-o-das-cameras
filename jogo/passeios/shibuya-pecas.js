@@ -2,6 +2,7 @@
 // praça, a torre redonda da Dōgenzaka e o terminal de ônibus debaixo da passarela. A planta e o resto ficam em shibuya.js.
 // Cada peça recebe o ateliê { cena, L, K, P, rnd, noite, neve, sit, obst, telao, mPedra, mGuia }. As marcas são inventadas.
 import * as THREE from "three";
+import { gerador } from "../estoque.js";
 import * as B from "./base.js";
 import { arco } from "./cidade.js";
 import { onibus } from "./onibus3d.js";
@@ -136,3 +137,68 @@ export function terminal({ cena, L, K, P, rnd, noite, neve, obst, mPedra, mGuia,
   for (const [x0, z0, x1, z1] of [[-9.8, 60.4, 11.6, 60.4], [-6.4, 60.4, -6.4, 74.4], [11.6, 60.4, 11.6, 74.4]]) { const l = Math.hypot(x1 - x0, z1 - z0); L.bloco((x0 + x1) / 2, .144, (z0 + z1) / 2, x1 - x0 ? l : .32, .008, x1 - x0 ? .32 : l, mTatil, { sombra: false }); } for (let x = -8; x < 13; x += 3.4) L.bloco(x, .142, 67.4, .1, .006, 13.6, mGuia, { sombra: false }); for (const z of [63, 71]) L.bloco(1.4, .142, z, 23, .006, .1, mGuia, { sombra: false }); for (const [x, z] of [[4.6, 64.6], [-7.6, 71.6]]) L.cilindro(x, .14, z, .36, .36, .012, preto, { lados: 20 });
   for (const [x, z] of [[-9.4, 62.4], [-9.4, 67.6], [5, 62.4], [5, 67.6]]) { L.cilindro(x, .5, z, .625, .625, .22, amarelo, { lados: 18 }); L.cilindro(x, 1.3, z, .63, .63, 1.2, K.letra("西口   West   西口   West", "#1d3f7a", "#fff", { w: 1024, h: 320 }), { lados: 18 }); }
 }
+
+// ---------- a casinha de informações: vidro nos quatro lados, balcão, folhetos, quem atende e quem pergunta ----------
+export function casinha({ cena, L, K, noite, obst, mPedra }) {
+  const a = 25.4, b = 34, c = 37.4, d = 42.6, bx = (a + b) / 2, bz = (c + d) / 2, { mBranco, mFerro } = K, claro = (cor, r = .7) => B.mat(cor, r, 0, { emissive: cor, emissiveIntensity: noite ? .45 : .14 });
+  const vid = new THREE.MeshPhysicalMaterial({ color: 0xbfd4da, roughness: .06, metalness: .1, transparent: true, opacity: .2, side: THREE.DoubleSide, depthWrite: false }), madeira = claro(0xb08a5e), piso = claro(0x9c8f7c), parede = claro(0xe4ddcd), lampada = B.aceso(0xfff6e2, noite ? 2.8 : 1.5), inox = B.mat(0xaeb3b6, .35, .7);
+  L.bloco(bx, .14, bz, b - a, .3, d - c, mPedra); L.bloco(bx, .44, bz, b - a - .3, .03, d - c - .3, piso, { sombra: false }); L.bloco(bx, 3.1, bz, b - a + .5, .95, d - c + .5, mBranco); L.bloco(bx, 3.06, bz, b - a - .3, .04, d - c - .3, parede, { sombra: false });
+  for (const x of [a, a + 2.6, a + 5.8, b]) for (const z of [c, d]) L.bloco(x, .14, z, .24, 3, .24, mBranco); for (const x of [a, b]) L.bloco(x, .14, bz, .24, 3, .24, mBranco);
+  // vidros com caixilho; na frente, a porta de correr
+  for (const [x0, x1, z] of [[a, a + 2.6, c], [a + 2.6, a + 5.8, c], [a + 5.8, b, c], [a, a + 2.6, d], [a + 5.8, b, d]]) { L.bloco((x0 + x1) / 2, .46, z, x1 - x0, 2.62, .03, vid, { sombra: false }); for (const y of [.44, 3]) L.bloco((x0 + x1) / 2, y, z, x1 - x0, .08, .1, mFerro); }
+  for (const x of [a, b]) { L.bloco(x, .46, bz, .03, 2.62, d - c, vid, { sombra: false }); for (const y of [.44, 3]) L.bloco(x, y, bz, .1, .08, d - c, mFerro); }
+  const px = a + 4.2; for (const u of [-1.02, 0, 1.02]) L.bloco(px + u, .44, c - .02, .07, 2.3, .1, mFerro); L.bloco(px, 2.72, c - .02, 2.1, .1, .12, mFerro); for (const u of [-.12, .12]) L.bloco(px + u, 1.2, c - .09, .03, .5, .03, inox); L.por(new THREE.PlaneGeometry(.5, .2), K.letra("自動", "#d8322a", "#fff", { w: 128, h: 52 }), B.matriz(px, 1.95, c - .04, 0, PI, 0), { sombra: false }); L.bloco(px, .14, c - .5, 2.2, .14, .8, mPedra);
+  // parede do fundo, forrada por dentro e com cartazes por fora
+  L.bloco(px, .44, d - .06, 3.2, 2.62, .16, madeira); const guia = K.letra(["東京 散歩地図", "TOKYO WALK MAP"], "#f3ecd9", "#24405f", { w: 512, h: 330 }); L.por(new THREE.PlaneGeometry(2.1, 1.35), guia, B.matriz(px, 2.2, d - .16, 0, PI, 0), { sombra: false });
+  [["#1f5f8f", "#fff", ["海の町へ", "鎌倉 一時間"]], ["#c2452e", "#fff3d6", ["秋の古寺", "めぐり"]], ["#2f6b4a", "#fff", ["渋谷を歩く", "無料地図"]]].forEach(([f, cor, t], i) => { L.bloco(px - 1.04 + i * 1.04, .92, d + .05, .92, 1.36, .03, mFerro); L.por(new THREE.PlaneGeometry(.86, 1.28), K.letra(t, f, cor, { w: 240, h: 356 }), B.matriz(px - 1.04 + i * 1.04, 1.6, d + .075), { sombra: false }); });
+  // balcão com folhetos e a tela, estantes de folhetos dos dois lados, banco, luzes
+  L.bloco(px, .46, d - 1.75, 3.4, .95, .5, claro(0xf0ece2)); L.bloco(px, 1.41, d - 1.75, 3.6, .06, .62, madeira); L.bloco(px + 1, 1.47, d - 1.7, .5, .34, .04, B.mat(0x1d2126, .4), { rx: .15 }); L.por(new THREE.PlaneGeometry(2.6, .42), K.letra("ⓘ  ご案内  Information", "#0b7a3b", "#fff", { w: 640, h: 104 }), B.matriz(px, 1, d - 2.01, 0, PI, 0), { sombra: false });
+  const cores = [0xd8503a, 0x2f7fc4, 0xe8b63c, 0x3d8a45, 0x8a5aa0, 0xe07a9a, 0xf4f1e8].map(k => claro(k)); for (let i = 0; i < 6; i++) L.bloco(px - 1.5 + i * .34, 1.47, d - 1.85, .2, .03 + i % 3 * .03, .27, cores[i], { sombra: false });
+  for (const [x, g] of [[a + .45, PI / 2], [b - .45, -PI / 2]]) { const o = (u, y, s) => B.matriz(x, 0, bz + .4, 0, g, 0).multiply(B.matriz(u, y, s)); L.por(new THREE.BoxGeometry(2.6, 1.7, .08), madeira, o(0, 1.32, -.14)); [["#1f5f8f", "#fff", ["東京を撮る", "写真教室"]], ["#e8b63c", "#2a2320", ["忘れ物は", "こちらへ"]]].forEach(([f, cor, t], i) => L.por(new THREE.PlaneGeometry(1.2, 1.5), K.letra(t, f, cor, { w: 300, h: 375 }), o(-.63 + i * 1.26, 1.32, -.19).multiply(B.matriz(0, 0, 0, 0, PI, 0)), { sombra: false })); for (let j = 0; j < 4; j++) { L.por(new THREE.BoxGeometry(2.6, .03, .2), madeira, o(0, .62 + j * .4, 0)); for (let i = 0; i < 9; i++) L.por(new THREE.BoxGeometry(.21, .28, .03), cores[(i * 3 + j * 2) % 7], o(-1.14 + i * .285, .78 + j * .4, .02).multiply(B.matriz(0, 0, 0, -.18)), { sombra: false }); } }
+  for (const x of [a + 1.7, px, b - 1.7]) L.bloco(x, 3, bz, 1.5, .05, .22, lampada, { sombra: false });
+  const gente = [[px - .3, d - 1.05, PI, { camisa: 0x1f7a4a, calca: 0x23262e, cabelo: 0x17110d }], [px - .45, d - 2.75, .1, { camisa: 0xd8a03c, calca: 0x3b4a63, cabelo: 0x4a3020 }], [b - 1.4, bz + .3, PI / 2, { camisa: 0x8a4f63, calca: 0x2b2e3a, cabelo: 0x2a1c14 }]]; for (const [x, z, g, cor] of gente) B.pessoa(cena, x, .47, z, g, cor, {});
+  // por fora: o nome, o horário, um vaso e um cavalete
+  L.por(new THREE.PlaneGeometry(5.6, .74), K.letra("ⓘ SHIBU MORI BOX", "#dfe1e2", "#3a3d42", { w: 768, h: 100 }), B.matriz(bx + .6, 3.58, c - .27, 0, PI, 0), { sombra: false }); L.por(new THREE.PlaneGeometry(3, .7), K.letra("観光案内", "#dfe1e2", "#3a3d42", { w: 384, h: 96 }), B.matriz(a - .27, 3.58, bz, 0, -PI / 2, 0), { sombra: false }); L.por(new THREE.PlaneGeometry(.5, .62), K.letra(["OPEN", "10:00-20:00"], "#fbfaf4", "#24405f", { w: 200, h: 248 }), B.matriz(px + 1.7, 1.7, c - .03, 0, PI, 0), { sombra: false });
+  for (let x = a; x <= b + .01; x += .86) for (const z of [c, d]) obst.push([x, z, .5]); for (let z = c; z <= d; z += .87) for (const x of [a, b]) obst.push([x, z, .5]); obst.push([bx, bz, 2.6], [px - .6, c - .4, .55], [px + .6, c - .4, .55]);
+}
+
+// ---------- o tapume da obra: painéis emendados com um mural, avisos e a sujeira da calçada ----------
+export function tapume({ L, K, noite }, p, q) {
+  const sorte = gerador(71), rnd = (a, b) => a + sorte() * (b - a);
+  const f = K.face(p, q), w = f.larg, n = 15, W = 2048, H = 460, um = (l) => l[rnd(0, l.length) | 0];
+  const arte = new THREE.MeshStandardMaterial({ roughness: .7, map: B.textura(B.tela(W, H, (g) => {
+    const ret = (c, x, y, a, b) => { g.fillStyle = c; g.fillRect(x, y, a, b); }, morro = (c, y, s, a) => { g.fillStyle = c; g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 16) g.lineTo(x, y + Math.sin(x / s) * a + Math.sin(x / s * 2.3 + 1) * a * .45); g.lineTo(W, H); g.fill(); };
+    const ceu = g.createLinearGradient(0, 0, 0, H); ceu.addColorStop(0, "#f4d9b4"); ceu.addColorStop(1, "#f7ede0"); g.fillStyle = ceu; g.fillRect(0, 0, W, H); g.fillStyle = "#e2553d"; g.beginPath(); g.arc(1430, 150, 88, 0, 7); g.fill();
+    g.fillStyle = "#5b7fa6"; g.beginPath(); g.moveTo(760, 400); g.quadraticCurveTo(960, 300, 1050, 92); g.lineTo(1120, 92); g.quadraticCurveTo(1210, 300, 1430, 400); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.moveTo(1021, 158); g.lineTo(1050, 92); g.lineTo(1120, 92); g.lineTo(1150, 160); g.lineTo(1118, 140); g.lineTo(1090, 172); g.lineTo(1058, 142); g.fill();
+    morro("#8fb0a0", 330, 170, 26); for (let x = 0; x < W;) { const a = rnd(26, 64), h = rnd(40, 150); ret(um(["#35506b", "#46617c", "#2c4258"]), x, 400 - h, a, h + 60); for (let i = 5; i < a - 8; i += 11) for (let j = 8; j < h - 4; j += 14) if (rnd(0, 1) < .55) ret("#f3cf7a", x + i, 400 - h + j, 6, 7); x += a; } morro("#26384a", 408, 90, 8);
+    // a câmera gigante e quem fotografa, no traço do mural
+    ret("#23262b", 300, 214, 250, 150); ret("#c9ced2", 300, 190, 250, 44); ret("#23262b", 372, 166, 104, 34); for (const [r, c] of [[66, "#c9ced2"], [54, "#1b1d20"], [36, "#2f5f8f"], [16, "#a9d2ea"]]) { g.fillStyle = c; g.beginPath(); g.arc(424, 290, r, 0, 7); g.fill(); }
+    g.textAlign = "left"; g.fillStyle = "#23384c"; g.font = `800 58px ${B.JP}`; g.fillText("まちは、かわる。", 1560, 84); g.font = `700 30px ${B.JP}`; g.fillText("渋谷駅西口 再開発工事", 1562, 128);
+    // avisos presos aos painéis
+    const aviso = (x, y, a, b, c, l, t) => { ret("rgba(0,0,0,.25)", x + 4, y + 5, a, b); ret(c, x, y, a, b); ret(t, x, y, a, 26); g.fillStyle = "#fff"; g.font = `800 19px ${B.JP}`; g.fillText(l, x + 8, y + 20); for (let i = 0; i < (b - 40) / 13; i++) ret("rgba(40,44,50,.6)", x + 8, y + 36 + i * 13, a * rnd(.45, .86), 4); };
+    aviso(48, 150, 130, 170, "#fbfaf4", "建築計画", "#2f6b4a"); aviso(190, 170, 86, 116, "#fbfaf4", "お願い", "#24559c"); aviso(1760, 190, 120, 160, "#fffbe0", "工事中", "#d8322a"); aviso(1894, 200, 92, 124, "#fbfaf4", "週間予定", "#3a3d42");
+    for (let x = -40; x < W; x += 44) { ret("#f1c531", x, H - 44, 44, 18); g.fillStyle = "#1b1b1d"; g.beginPath(); g.moveTo(x, H - 26); g.lineTo(x + 18, H - 44); g.lineTo(x + 36, H - 44); g.lineTo(x + 18, H - 26); g.fill(); }
+    const pe = g.createLinearGradient(0, H - 90, 0, H); pe.addColorStop(0, "rgba(70,60,48,0)"); pe.addColorStop(1, "rgba(70,60,48,.55)"); g.fillStyle = pe; g.fillRect(0, H - 90, W, 90); for (let i = 0; i < 130; i++) ret(`rgba(80,70,58,${rnd(.05, .2)})`, rnd(0, W), rnd(H * .5, H - 20), rnd(1, 4), rnd(10, 70));
+    for (let i = 1; i < n; i++) { ret("rgba(20,24,30,.5)", i * W / n - 1.5, 0, 3, H); ret("rgba(255,255,255,.35)", i * W / n + 2, 0, 2, H); for (const y of [30, 230, 410]) for (const k of [-9, 11]) ret("rgba(30,30,34,.6)", i * W / n + k, y, 4, 4); }
+  })) }); if (noite) { arte.emissive.set(0xffffff); arte.emissiveMap = arte.map; arte.emissiveIntensity = .12; }
+  L.por(new THREE.PlaneGeometry(w, 3.06), arte, f(0, 1.67, .03), { sombra: false }); const aco = B.mat(0xb4b9bc, .4, .6), base = B.mat(0x8f8d87, .9);
+  L.por(new THREE.BoxGeometry(w, .1, .14), aco, f(0, 3.24, .02)); for (let i = 0; i <= n; i += 3) { const u = -w / 2 + .05 + i * (w - .1) / n; L.por(new THREE.BoxGeometry(.07, 3.2, .07), aco, f(u, 1.72, .06)); L.por(new THREE.BoxGeometry(.4, .2, .3), base, f(u, .24, .16)); L.por(new THREE.CylinderGeometry(.06, .07, .14, 12), B.aceso(0xff3a20, noite ? 4 : 1), f(u, 3.36, .02)); }
+}
+
+// ---------- o verso do quadro do mapa: linhas de ônibus, horários e cartazes para quem espera sob a passarela ----------
+export function versoDoMapa({ L, K, noite }) {
+  const sorte = gerador(72), rnd = (a, b) => a + sorte() * (b - a);
+  const f = K.face([3.4, 55.4], [16.6, 55.4]), W = 2048, H = 340, mat = new THREE.MeshStandardMaterial({ roughness: .5, map: B.textura(B.tela(W, H, (g) => {
+    const ret = (c, x, y, a, b) => { g.fillStyle = c; g.fillRect(x, y, a, b); }, txt = (t, x, y, s, c) => { g.fillStyle = c; g.font = `800 ${s}px ${B.JP}`; g.fillText(t, x, y); }, cor = ["#d8322a", "#24559c", "#3d8a45", "#e58a2b", "#8a5aa0"]; ret("#4c5054", 0, 0, W, H);
+    // mapa das linhas, com as paradas
+    ret("#f7f5ee", 24, 16, 760, 308); ret("#24559c", 24, 16, 760, 42); txt("バス路線図  Bus Route Map", 40, 47, 28, "#fff"); cor.forEach((c, k) => { g.strokeStyle = c; g.lineWidth = 7; g.lineJoin = "round"; const p = [[404, 190]]; let x = 404, y = 190; const s = k % 2 ? 1 : -1; for (let i = 0; i < 4; i++) { if (i % 2) y += (k - 2) * 24 + 8; else x += s * rnd(70, 120); p.push([Math.min(750, Math.max(56, x)), Math.min(300, Math.max(82, y))]); } g.beginPath(); p.forEach(([a, b], i) => i ? g.lineTo(a, b) : g.moveTo(a, b)); g.stroke(); for (const [a, b] of p) { g.fillStyle = "#fff"; g.beginPath(); g.arc(a, b, 7, 0, 7); g.fill(); g.lineWidth = 3; g.stroke(); ret("#555", a + 10, b - 14, 38, 4); } }); ret("#1b1c1f", 366, 170, 78, 40); txt("渋谷", 380, 200, 26, "#fff");
+    // horários de cada ponto
+    for (let k = 0; k < 3; k++) { const x = 808 + k * 206; ret("#fbfaf4", x, 16, 192, 308); ret(cor[k], x, 16, 192, 38); txt(`${31 + k}番 のりば`, x + 12, 44, 24, "#fff"); for (let i = 0; i < 16; i++) { ret(i % 2 ? "#eef0ee" : "#fff", x + 6, 62 + i * 16, 180, 16); txt(String(6 + i), x + 12, 75 + i * 16, 13, "#1b1c1f"); for (let j = 0; j < 6; j++) if (rnd(0, 1) < .8) txt(String(rnd(10, 59) | 0), x + 42 + j * 23, 75 + i * 16, 12, "#444"); } }
+    // cartazes
+    const cartaz = (x, a, f, c, l) => { ret(f, x, 16, a, 308); l.forEach((t, i) => txt(t, x + 18, 70 + i * 50, 38, c)); }; cartaz(1440, 280, "#143a5a", "#ffe9a8", ["夜景バス", "毎晩 運行"]); g.fillStyle = "#ffd76a"; for (let i = 0; i < 90; i++) g.fillRect(1440 + rnd(4, 272), rnd(210, 318), 4, 5); cartaz(1744, 280, "#e8dcc6", "#5a2f1c", ["写真展", "森の駅にて"]); ret("#2a2320", 1800, 170, 168, 124); ret("#b9cfd8", 1812, 182, 144, 100); g.fillStyle = "#5b7f6a"; g.beginPath(); g.moveTo(1812, 282); g.lineTo(1870, 206); g.lineTo(1910, 250); g.lineTo(1934, 226); g.lineTo(1956, 282); g.fill();
+  })) }); if (noite) { mat.emissive.set(0xffffff); mat.emissiveMap = mat.map; mat.emissiveIntensity = .5; }
+  L.por(new THREE.PlaneGeometry(13, 2.16), mat, f(0, 2.3, .13), { sombra: false }); for (const u of [-6.55, -1.62, 2.4, 4.36, 6.55]) L.por(new THREE.BoxGeometry(.07, 2.36, .06), K.mFerro, f(u, 2.3, .14)); L.por(new THREE.BoxGeometry(13.2, .1, .34), K.mFerro, f(0, 3.55, .1)); L.por(new THREE.BoxGeometry(12.6, .03, .08), B.aceso(0xfff6e2, noite ? 2.6 : 1.2), f(0, 3.48, .2), { sombra: false });
+}
+
+// o que se vê pelas janelas do trem verde: o banco, as alças e a janela do outro lado
+export const janelaDoTrem = (K, noite) => { const m = B.textura(B.tela(256, 220, (g) => { const r = (c, x, y, a, b) => { g.fillStyle = c; g.fillRect(x, y, a, b); }; r("#b9ad92", 0, 0, 256, 220); r("#e9e2cf", 0, 0, 256, 26); r("#fff7dc", 40, 8, 176, 8); for (const x of [14, 136]) { r("#6f6552", x - 4, 50, 114, 84); r("#a9c4d2", x, 54, 106, 76); r("#dbe7ea", x, 54, 106, 30); r("#7f9a86", x, 112, 106, 18); } r("#8d9296", 0, 38, 256, 4); for (let i = 0; i < 6; i++) { g.strokeStyle = "#f4f1e8"; g.lineWidth = 4; g.beginPath(); g.moveTo(24 + i * 42, 41); g.lineTo(24 + i * 42, 60); g.stroke(); g.beginPath(); g.arc(24 + i * 42, 69, 9, 0, 7); g.stroke(); } r("#2f6b4a", 0, 146, 256, 74); r("#3f8560", 0, 146, 256, 10); for (const x of [84, 170]) r("rgba(0,0,0,.25)", x, 150, 3, 70); g.fillStyle = "rgba(210,228,238,.2)"; g.beginPath(); g.moveTo(40, 0); g.lineTo(120, 0); g.lineTo(40, 220); g.lineTo(-40, 220); g.fill(); })); return K.luz(m, noite ? 1.2 : .42); };
