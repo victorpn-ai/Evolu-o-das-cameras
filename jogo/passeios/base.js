@@ -53,7 +53,10 @@ export function formas(por) {
 }
 
 // ---------- lotes: junta tudo que é parado e usa o mesmo material numa malha só ----------
-export function criarLotes(cena) {
+// juntar: além disso, os materiais lisos viram uma malha só (cor, aspereza, metal e brilho próprio vão em cada vértice) e os
+// letreiros parados dividem folhas grandes. A imagem é a mesma, com muito menos chamadas de desenho. Só serve se ninguém
+// mexer depois na cor ou no desenho desses materiais.
+export function criarLotes(cena, { juntar = false } = {}) {
   const lotes = new Map();
   // metros: a textura cobre tantos metros do mundo, sem esticar
   function por(geo, m, mx = null, { metros = 0, cor = null, sombra = true } = {}) {
@@ -66,8 +69,39 @@ export function criarLotes(cena) {
     for (const k of Object.keys(g.attributes)) if (!["position", "normal", "uv", ...(m.vertexColors ? ["color"] : [])].includes(k)) g.deleteAttribute(k);
     const chave = m.uuid + sombra; if (!lotes.has(chave)) lotes.set(chave, { m, sombra, l: [] }); lotes.get(chave).l.push(g);
   }
-  function fechar() { for (const { m, sombra, l } of lotes.values()) { const o = new THREE.Mesh(mergeGeometries(l), m); o.castShadow = sombra && !m.isMeshBasicMaterial; o.receiveShadow = true; cena.add(o); l.forEach(g => g.dispose()); } lotes.clear(); }
+  function fechar() { if (juntar) juntarLotes(lotes); for (const { m, sombra, l } of lotes.values()) { const o = new THREE.Mesh(mergeGeometries(l), m); o.castShadow = sombra && !m.isMeshBasicMaterial; o.receiveShadow = true; cena.add(o); l.forEach(g => g.dispose()); } lotes.clear(); }
   return { por, ...formas(por), fechar };
+}
+
+// Reescreve os lotes: vários materiais viram poucos (ver criarLotes).
+function juntarLotes(lotes) {
+  const novos = new Map(), placas = [], original = THREE.Material.prototype.onBeforeCompile, tinge = (g, c) => { const n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b], i * 3); g.setAttribute("color", new THREE.BufferAttribute(a, 3)); };
+  const guarda = (chave, faz, sombra, l) => { if (!novos.has(chave)) novos.set(chave, { m: faz(), sombra, l: [] }); novos.get(chave).l.push(...l); };
+  for (const [k, { m, sombra, l }] of lotes) {
+    if (m.transparent || m.vertexColors || m.flatShading || m.alphaTest || !m.depthWrite || m.polygonOffset || m.onBeforeCompile !== original) continue;
+    if (m.type === "MeshStandardMaterial" && !["map", "normalMap", "bumpMap", "roughnessMap", "metalnessMap", "emissiveMap", "aoMap", "envMap"].some(t => m[t])) {
+      const e = m.emissive.clone().multiplyScalar(m.emissiveIntensity), brilha = e.r + e.g + e.b > 0; lotes.delete(k);
+      for (const g of l) { const n = g.attributes.position.count, rm = new Uint8Array(n * 4); tinge(g, m.color); for (let i = 0; i < n; i++) { rm[i * 4] = m.roughness * 255; rm[i * 4 + 1] = m.metalness * 255; } g.setAttribute("liso", new THREE.BufferAttribute(rm, 4, true)); if (brilha) { const a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([e.r, e.g, e.b], i * 3); g.setAttribute("brilho", new THREE.BufferAttribute(a, 3)); } }
+      guarda(`liso ${sombra} ${brilha} ${m.side} ${m.envMapIntensity}`, () => materialLiso(m, brilha), sombra, l);
+    } else if (m.type === "MeshBasicMaterial" && !m.map) { lotes.delete(k); for (const g of l) tinge(g, m.color); guarda(`aceso ${m.side}`, () => new THREE.MeshBasicMaterial({ vertexColors: true, side: m.side }), false, l);
+    } else if (m.type === "MeshBasicMaterial" && m.map.isCanvasTexture && m.map.wrapS === THREE.ClampToEdgeWrapping && m.map.repeat.equals({ x: 1, y: 1 }) && m.map.image.width <= 1024 && m.map.image.width * m.map.image.height <= 420000 && l.every(g => g.attributes.uv.array.every(v => v > -.001 && v < 1.001))) { lotes.delete(k); placas.push({ m, l }); }
+  }
+  // letreiros: em prateleiras, do mais alto para o mais baixo, com 8 px de borda repetida para as cores não vazarem de longe
+  const L = 2048, P = 8; placas.sort((a, b) => b.m.map.image.height - a.m.map.image.height); let folha = null, x = 0, y = 0, alto = 0; const folhas = [];
+  for (const p of placas) { const { width: w, height: h } = p.m.map.image, W = w + 2 * P, H = h + 2 * P; if (folha && x + W > L) { x = 0; y += alto; alto = 0; } if (!folha || y + H > L) { folha = { l: [], alt: 0 }; folhas.push(folha); x = y = alto = 0; } p.x = x + P; p.y = y + P; folha.l.push(p); alto = Math.max(alto, H); x += W; folha.alt = Math.max(folha.alt, y + alto); }
+  folhas.forEach(({ l, alt }, i) => {
+    const map = textura(tela(L, alt, (g) => { for (const { m, x, y } of l) { const c = m.map.image, { width: w, height: h } = c; g.drawImage(c, 0, 0, 1, h, x - P, y, P, h); g.drawImage(c, w - 1, 0, 1, h, x + w, y, P, h); g.drawImage(c, 0, 0, w, 1, x, y - P, w, P); g.drawImage(c, 0, h - 1, w, 1, x, y + h, w, P); g.drawImage(c, x, y); } }));
+    for (const { m, x, y, l: gs } of l) { const { width: w, height: h } = m.map.image; for (const g of gs) { const uv = g.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setXY(k, (x + uv.getX(k) * w) / L, 1 - (y + (1 - uv.getY(k)) * h) / alt); tinge(g, m.color); } guarda(`placas ${i} ${m.side}`, () => new THREE.MeshBasicMaterial({ map, vertexColors: true, side: m.side }), false, gs); }
+  });
+  for (const [k, v] of novos) lotes.set(k, v);
+}
+function materialLiso(m, brilha) {
+  const n = new THREE.MeshStandardMaterial({ vertexColors: true, side: m.side, envMapIntensity: m.envMapIntensity });
+  n.onBeforeCompile = (s) => {
+    s.vertexShader = `attribute vec4 liso; varying vec2 vLiso; ${brilha ? "attribute vec3 brilho; varying vec3 vBrilho;" : ""}\n` + s.vertexShader.replace("#include <begin_vertex>", `#include <begin_vertex>\n vLiso = liso.xy; ${brilha ? "vBrilho = brilho;" : ""}`);
+    s.fragmentShader = `varying vec2 vLiso; ${brilha ? "varying vec3 vBrilho;" : ""}\n` + s.fragmentShader.replace("#include <roughnessmap_fragment>", "float roughnessFactor = vLiso.x;").replace("#include <metalnessmap_fragment>", "float metalnessFactor = vLiso.y;").replace("#include <emissivemap_fragment>", brilha ? "totalEmissiveRadiance += vBrilho;" : "");
+  };
+  n.customProgramCacheKey = () => "liso" + brilha; return n;
 }
 
 // ---------- céu e luz ----------
