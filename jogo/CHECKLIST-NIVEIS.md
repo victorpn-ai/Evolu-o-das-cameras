@@ -1,6 +1,20 @@
 # Checklist de qualidade dos níveis
 
-Todo cenário novo ou refeito passa por aqui antes de ser dado como pronto. A referência é o que já ficou bom: a **rua da loja** e o **interior da loja**.
+Todo cenário novo ou refeito passa por aqui antes de ser dado como pronto. Ele está pronto quando parece que alguém acabou de sair dali e nada denuncia que é um cenário montado. Versão fechada com o Victor em 24/12/2026.
+
+## Dois passos
+
+Regra do Victor (24/12/2026): todo ambiente novo, ou outra obra grande, sai em dois passos. Antes deles vem a **ficha do lugar** (modelo no fim), que o Victor valida. **Nada em 3D começa sem a ficha validada, e o passo 2 não começa sem o ok dele no passo 1.**
+
+| | Passo 1: estrutura e layout | Passo 2: checklist completo |
+|---|---|---|
+| O que é feito | Com a ficha validada, planta e volumes simples no tamanho certo, com a chegada, o caminho do jogador e a saída. Em lugar real, o mapa e as fotos usadas | Material, objetos, rastros, luz, som, movimento, gente e reações |
+| O que o Victor recebe | Umas quatro imagens na altura dos olhos | Prévia para andar pelo lugar |
+| O que vale conferir | T1, T11, T13, T17 a T20, T23, N10, N11, N14, N15 e N19 | Todos os itens |
+| O que ainda pode faltar | Textura, detalhe, luz final, som e gente | Nada |
+| Mudança de ideia | Barata: é só mover volumes | Cara: pode pedir nova gravação da luz |
+
+A referência de construção é o que já ficou bom: a **rua da loja** e o **interior da loja**.
 
 ## O que a rua e a loja têm
 | | Rua da loja | Interior da loja |
@@ -15,34 +29,107 @@ Todo cenário novo ou refeito passa por aqui antes de ser dado como pronto. A re
 ## Como conferir
 1. `node ferramentas/rever-nivel.js /tmp/revisao shibuya:manha mar:tarde` fotografa a chegada e os pontos mais afastados, nos quatro lados, na altura dos olhos. Para um ponto certo: `--em=x,z`. Para a loja e a rua dela, tire as fotos no próprio jogo.
 2. Olhe **cada** vista, também uma para cima e uma para o chão, e em cada hora em que o lugar abre.
-3. Marque cada item: passa, reprova (com o número da vista) ou não se aplica.
-4. O que reprova se conserta; o que ficar, escreva no PR.
+3. Marque cada item (T1 a T23, N1 a N20): passa, reprova (com o número da vista) ou não se aplica.
+4. No passo 2, um só N reprova o lugar; no passo 1, só os N listados nele. O que reprova se conserta; o que ficar, escreva no PR.
 
-## Bloqueia: um só reprova o lugar
-1. **Rua com fim.** Nenhuma vista termina em céu, névoa ou chão vazio na altura dos olhos. Feche com curva, cruzamento, viaduto, prédio atravessado ou serra. Mar, rio e céu acima dos telhados são fundo de verdade.
-2. **Sem ilha no vazio.** Atrás da primeira fileira de prédios há a segunda, e depois o horizonte, em toda direção que se vê.
-3. **Sem caixote.** Prédio a menos de uns 25 m tem entrada, janela com moldura, beiral, calha ou cano, ar-condicionado, placa ou número. Casa japonesa tem muro, portão, entrada (genkan), telhado de telha, varal ou vaso. Os fundos também contam, se dá para chegar lá.
-4. **Vitrine com fundo.** Loja ao alcance tem interior: balcão, prateleira, luz e alguém. Modelo a seguir: `conveniencia.js` com `assado.js`. Foto chapada só de longe.
-5. **Sem lote vazio.** Nenhum chão liso maior que uns 4 × 4 m sem motivo. Praça que é vazia na vida real ganha piso trabalhado, uso e gente.
-6. **Tudo encaixado.** Nada atravessa parede, flutua ou mostra o avesso. Uma entrada pertence a um prédio, e o que está dentro dela se vê.
-7. **Bom de todo ângulo.** Objeto grande continua inteiro visto de baixo, de trás e de perto (a lanterna do portão, por exemplo).
-8. **Marco reconhecível.** Lugar real: busque planta e fotos antes de construir. Quem conhece tem de reconhecer. O mesmo lugar visto de longe e de perto usa o mesmo modelo.
+## Tem que ter
 
-## Vida
-9. Cada vista tem três camadas: algo a menos de 3 m, o assunto e o fundo.
-10. Há sinais de uso: bicicleta, vaso, lixeira, cartaz, fio, bueiro, desgaste. A mesma peça repetida não aparece igual lado a lado.
-11. O chão tem emenda, borda, sujeira, folha ou sombra, e muda de material onde muda o uso.
-12. A gente tem motivo para estar ali: compra, reza, espera, fotografa. Todo balcão tem quem atenda.
-13. A luz tem intenção: o mais claro ou colorido é para onde se deve ir. Interior não é caixa escura.
-14. O som vem de algo que se vê e segue o estado dele. Nada em ritmo fixo de fundo.
+### Vida
+- **T1. Uma história.** Quem usa o lugar, o que acabou de fazer e o que deixou para trás.
+- **T2. Três ou quatro rastros dessa história.** Poucos e ligados entre si, em vez de enfeite espalhado.
+- **T3. Marcas de uso em tudo que se usa.** Geladeira com ímã e bilhete, fogão com respingo, corrimão gasto, degrau polido.
+- **T4. Algo que se mexe na altura dos olhos.** Folha, cortina, vapor, água, letreiro.
+- **T5. Som que vem de algo que se vê** e segue o estado dele. O semáforo só toca no verde.
+- **T6. Gente com motivo para estar ali.** Compra, reza, espera, fotografa. Todo balcão tem quem atenda.
+- **T7. Natureza que ocupa o espaço.** Plantas em grupos, tamanhos e inclinações diferentes, pedra encostada na água.
 
-## Jogo
-15. Em 5 segundos dá para saber onde se está, para onde ir e o que vale uma foto.
-16. Há pelo menos três bons enquadramentos e uma surpresa fora do caminho principal.
-17. O que parece usável é usável, ou mostra por que não (porta com aviso).
-18. O limite do mapa tem motivo físico: grade, obra, água, cancela. Nunca parede invisível.
+### Construção
+- **T8. Material de verdade em cada peça.** Metal, esmalte, palha e madeira parecem diferentes entre si.
+- **T9. Volume de verdade.** Pia tem cuba, gaveta tem vão, loja tem interior (balcão, prateleira, luz e alguém; modelo a seguir: `conveniencia.js` com `assado.js`).
+- **T10. Encaixe como na vida real.** Tatame, azulejo, telha e porta seguem a medida e a montagem reais.
+- **T11. Proporção do lugar real.** Lugar baseado em um real segue a planta dele: larguras, distâncias e direções medidas no mapa (plugin do Mapbox) e conferidas em fotos. Se algo precisar encurtar, encurta por igual e fica anotado na ficha. Quem conhece tem de reconhecer.
+- **T12. Chão com história.** Emenda, borda, sujeira, sombra, e troca de material onde muda o uso.
+
+### Olhar
+- **T13. Três distâncias em cada vista.** Algo a menos de 3 m, o assunto no meio e um fundo.
+- **T14. Luz com origem e intenção.** Dá para dizer de onde vem, e o ponto mais claro mostra para onde ir.
+- **T15. Sombra suave que assenta os objetos no chão.**
+- **T16. Cor com comando.** Base calma, e a cor forte só no que importa.
+- **T17. Cheio e vazio.** Um respiro para o olho descansar entre os cantos cheios.
+
+### Jogo
+- **T18. Leitura em 5 segundos.** Onde estou, para onde vou e o que vale uma foto.
+- **T19. Três bons enquadramentos e uma surpresa** fora do caminho principal.
+- **T20. Uma cena que ninguém esquece.** Cada lugar tem a sua.
+- **T21. Fluidez no computador do Victor.** Ver "Técnica".
+- **T22. O lugar reage ao que o jogador faz.** Duas ou três reações por lugar, começando pela casa e pela loja. Exemplo: a câmera vendida deixa um vazio na vitrine.
+- **T23. Um lugar para chegar e ir embora.** Saída de estação, porta, escada ou ponto de ônibus, que se vê na chegada e se acha fácil na volta. Ninguém surge do nada nem some no meio da rua.
+
+## Não pode ter
+
+Um só destes reprova o lugar. Entre parênteses, onde o erro já apareceu.
+
+### Objetos
+- **N1. Objeto morto.** Limpo, novo e sem sinal de uso (geladeira da casa).
+- **N2. Objeto sem textura.** Cor lisa onde deveria haver material (fogão da casa).
+- **N3. Objeto chapado.** Desenho no lugar de volume (pia da casa).
+- **N4. Peça desencaixada,** flutuando, atravessando outra ou mostrando o avesso (tatame da casa, prédio dentro do salão na vista da varanda). Uma entrada pertence a um prédio.
+- **N5. Objeto que só funciona de frente.** Visto de baixo, de trás ou de perto, continua inteiro (a lanterna do portão, por exemplo).
+- **N6. Cópias iguais lado a lado.** Muda a cor, o giro, o tamanho ou o desgaste.
+
+### Luz
+- **N7. Luz ou sombra sem explicação** (canto do teto da casa).
+- **N8. Sombra preta ou serrilhada** (parede da loja).
+- **N9. Interior que é uma caixa escura.**
+
+### Espaço
+- **N10. Rua sem fim.** Nenhuma vista termina em névoa ou chão vazio na altura dos olhos. Fecha com curva, cruzamento, prédio, viaduto ou serra. Mar, rio e céu acima dos telhados são fundo de verdade.
+- **N11. Ilha no vazio.** Atrás da primeira fileira de prédios há outra, e depois o horizonte, em toda direção que se vê.
+- **N12. Prédio caixote.** A menos de uns 25 m, todo prédio tem entrada, janela com moldura, beiral, calha ou cano, ar-condicionado, placa ou número. Casa japonesa tem muro, portão, entrada (genkan), telhado de telha, varal ou vaso. Os fundos também contam, se dá para chegar lá.
+- **N13. Vitrine de foto chapada** ao alcance do jogador.
+- **N14. Chão liso e vazio** maior que uns 4 × 4 m sem motivo.
+- **N15. Parede invisível.** O limite é grade, obra, água ou cancela.
+
+### Comportamento
+- **N16. Gente parada no meio do caminho,** andando sem destino ou se atravessando.
+- **N17. Coisa que parece usável e não responde.** Se não abre, mostra por quê (porta com aviso).
+- **N18. Som em ritmo fixo,** sem relação com o que se vê.
+- **N19. O mesmo lugar com duas caras.** De longe e de perto, é o mesmo modelo (Fuji, Sensō-ji).
+- **N20. Enfeite sem história.** Se não dá para dizer quem deixou aquilo ali, sai.
+
+## Cada nível
+
+Como cada lugar deve ficar. Nem tudo já existe no jogo.
+
+| Nível | O que se sente | Tem que ter | Não pode ter |
+|---|---|---|---|
+| Loja do Mori-san | Caça ao tesouro | Corredor apertado, caixas remexidas, chá do Mori-san no balcão, sempre algo novo para achar | Prateleira arrumada demais, espaço sobrando |
+| Rua da loja | Vontade de entrar | Entrega na porta, bicicleta de vizinho, vitrine acesa que puxa o olho | Rua deserta sem motivo, loja sem interior |
+| Casa | Descanso | Silêncio, luz quente, marcas do que o jogador fez no dia | Cara de hotel ou de mostruário |
+| Oficina | Respeito pelo ofício | Conserto pela metade, ferramentas gastas, peças separadas em potinhos | Bancada vazia, ferramenta alinhada de enfeite |
+| Shibuya | Energia, multidão | Ondas de gente no verde, telões, muito contraste entre dia e noite | Cruzamento vazio, multidão andando igual |
+| Sensō-ji | Reverência | Nakamise cheia, fumaça do incenso, calma perto do salão | O mesmo barulho em todo lugar |
+| Santuário e Chureito | Conquista | Subida quieta, vento nas árvores, vista escondida até o fim da escada | Fuji entregue logo na chegada |
+| Parque de Hirosaki | Encanto | Pétalas na água, toalha de piquenique, famílias | Árvores iguais em fila, gramado vazio |
+| Rio Sumida | Respiro | Barco lento, luz na água, alguém pescando ou correndo | Pressa, margem de concreto liso |
+| Kamakura | Nostalgia | Trem passando, maresia, varal e prancha na porta das casas | Casas sem morador, trem sem aviso da cancela |
+
+## Ficha do lugar (modelo: a casa)
+
+| Pergunta | Resposta |
+|---|---|
+| Quem usa | O jogador, que garimpa e conserta câmeras |
+| O que acabou de acontecer | Consertou uma câmera até tarde, dormiu demais e saiu correndo |
+| O que ficou para trás | Edredom jogado, despertador no chão, mexerica pela metade, óculos no caderno, bolas de papel fora do cesto |
+| Quem passou antes | Outro fotógrafo: um arame com dois pregadores de secar filme no alto da parede e a marca clara de um quadro no reboco |
+| O que se mexe | Cortina com a brisa, vapor da chaleira, TV ligada |
+| O que se ouve | Relógio, geladeira, rua abafada lá embaixo |
+| Luz | Fim de tarde pela janela dos livros; à noite, luminária de papel e abajur da bancada |
+| Cena que ninguém esquece | A varanda à noite, com o pagode aceso ao longe e a Skytree |
+| Como reage ao jogador | A câmera consertada fica na bancada, a foto revelada vai para o mural |
+| Não pode ter | Tatame fora do encaixe, eletrodoméstico novo em folha, sombra sem origem |
 
 ## Técnica
-19. `ferramentas/conferir-passeios.js` passa, e também `conferir-atravessados.js` e `conferir-ambientes.js` quando se aplicam.
-20. Triângulos e chamadas de desenho comparados antes e depois (o `rever-nivel.js` mostra). Referência: a rua da loja, com 1,43 milhão de triângulos, rodou a 120 quadros/s no computador do Victor. Peça repetida vai em `InstancedMesh`; detalhe fino, só perto; nenhuma lâmpada nova sem necessidade.
-21. Modelo e som de terceiros com licença conferida e crédito (`FONTES-LIVRES.md`).
+- `ferramentas/conferir-passeios.js` passa, e também `conferir-atravessados.js` e `conferir-ambientes.js` quando se aplicam.
+- Triângulos e chamadas de desenho comparados antes e depois (o `rever-nivel.js` mostra). Referência: a rua da loja, com 1,43 milhão de triângulos, rodou a 120 quadros/s no computador do Victor. Peça repetida vai em `InstancedMesh`; detalhe fino, só perto; nenhuma lâmpada nova sem necessidade.
+- Modelo e som de terceiros com licença conferida e crédito (`FONTES-LIVRES.md`).
