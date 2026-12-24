@@ -8,9 +8,9 @@ Regra do Victor (24/12/2026): todo ambiente novo, ou outra obra grande, sai em d
 
 | | Passo 1: estrutura e layout | Passo 2: checklist completo |
 |---|---|---|
-| O que é feito | Ficha do lugar (modelo no fim), planta e volumes simples no tamanho certo, com o caminho do jogador | Material, objetos, rastros, luz, som, movimento, gente e reações |
+| O que é feito | Ficha do lugar (modelo no fim), planta e volumes simples no tamanho certo, com a chegada, o caminho do jogador e a saída. Em lugar real, o mapa e as fotos usadas | Material, objetos, rastros, luz, som, movimento, gente e reações |
 | O que o Victor recebe | A ficha curta e umas quatro imagens na altura dos olhos | Prévia para andar pelo lugar |
-| O que vale conferir | T1, T11, T13, T17 a T20, N10, N11, N14, N15 e N19 | Todos os itens |
+| O que vale conferir | T1, T11, T13, T17 a T20, T23, N10, N11, N14, N15 e N19 | Todos os itens |
 | O que ainda pode faltar | Textura, detalhe, luz final, som e gente | Nada |
 | Mudança de ideia | Barata: é só mover volumes | Cara: pode pedir nova gravação da luz |
 
@@ -29,7 +29,7 @@ A referência de construção é o que já ficou bom: a **rua da loja** e o **in
 ## Como conferir
 1. `node ferramentas/rever-nivel.js /tmp/revisao shibuya:manha mar:tarde` fotografa a chegada e os pontos mais afastados, nos quatro lados, na altura dos olhos. Para um ponto certo: `--em=x,z`. Para a loja e a rua dela, tire as fotos no próprio jogo.
 2. Olhe **cada** vista, também uma para cima e uma para o chão, e em cada hora em que o lugar abre.
-3. Marque cada item (T1 a T22, N1 a N20): passa, reprova (com o número da vista) ou não se aplica.
+3. Marque cada item (T1 a T23, N1 a N20): passa, reprova (com o número da vista) ou não se aplica.
 4. No passo 2, um só N reprova o lugar; no passo 1, só os N listados nele. O que reprova se conserta; o que ficar, escreva no PR.
 
 ## Tem que ter
@@ -47,7 +47,7 @@ A referência de construção é o que já ficou bom: a **rua da loja** e o **in
 - **T8. Material de verdade em cada peça.** Metal, esmalte, palha e madeira parecem diferentes entre si.
 - **T9. Volume de verdade.** Pia tem cuba, gaveta tem vão, loja tem interior (balcão, prateleira, luz e alguém; modelo a seguir: `conveniencia.js` com `assado.js`).
 - **T10. Encaixe como na vida real.** Tatame, azulejo, telha e porta seguem a medida e a montagem reais.
-- **T11. Referência antes de construir.** Lugar real pede planta e fotos. Quem conhece tem de reconhecer.
+- **T11. Proporção do lugar real.** Lugar baseado em um real segue a planta dele: larguras, distâncias e direções medidas no mapa (plugin do Mapbox) e conferidas em fotos. Se algo precisar encurtar, encurta por igual e fica anotado na ficha. Quem conhece tem de reconhecer.
 - **T12. Chão com história.** Emenda, borda, sujeira, sombra, e troca de material onde muda o uso.
 
 ### Olhar
@@ -63,6 +63,7 @@ A referência de construção é o que já ficou bom: a **rua da loja** e o **in
 - **T20. Uma cena que ninguém esquece.** Cada lugar tem a sua.
 - **T21. Fluidez no computador do Victor.** Ver "Técnica".
 - **T22. O lugar reage ao que o jogador faz.** Duas ou três reações por lugar, começando pela casa e pela loja. Exemplo: a câmera vendida deixa um vazio na vitrine.
+- **T23. Um lugar para chegar e ir embora.** Saída de estação, porta, escada ou ponto de ônibus, que se vê na chegada e se acha fácil na volta. Ninguém surge do nada nem some no meio da rua.
 
 ## Não pode ter
 
