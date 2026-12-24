@@ -13,7 +13,7 @@ A licença que vale é a da página de cada item. Anote autor, link e licença e
 | [Sketchfab](https://sketchfab.com) | por item: filtre CC BY ou CC0 | câmeras, veículos, peças japonesas | busca livre; baixar pede a conta do Victor |
 | [OpenGameArt](https://opengameart.org) | por item | complementos | sem login |
 | [Poly Haven](https://polyhaven.com/license) | CC0 | texturas, céus e modelos realistas | `api.polyhaven.com`, sem login |
-| [ambientCG](https://ambientcg.com) | CC0 | texturas de piso, madeira, telha, reboco | `api/v2`, sem login |
+| [ambientCG](https://ambientcg.com) | CC0 | texturas de piso, madeira, telha, reboco | a busca abre; o download vem de `acg-download.struffelproductions.com`, ainda não liberado (Poly Haven cobre o mesmo) |
 | [Quaternius](https://quaternius.com) | CC0 | peças low poly (só fundo: o jogo não é low poly) | site abre sem login |
 | [Kenney](https://kenney.nl/assets) | CC0 | peças low poly | o site recusa acesso automático (403): baixar pelo navegador |
 
