@@ -93,7 +93,7 @@ export function montar({ cena, renderer, sit }) {
 
   // ---------- gente ----------
   const obst = [...daRua, ...V.obst, ...postes.map(([x, z]) => [x, z, .45]), [-3.7, -5.9, .5], [3.72, 1.4, .7], [-3.55, -2.1, .7]];
-  const povo = B.gente(cena, [{ pts: [[-3.25, 10], [-3.25, 3], [-3.1, -1]], n: 0, visita: true }, { pts: [[-60, -20], [60, -20]], n: 9, larg: .4, vel: .9 }, { pts: [[-3.2, RUA + .8], [-3.25, 3], [-3.1, -1.2]], n: noite ? 1 : 2, larg: .1, vel: .8 }, { pts: [[-34, RUA + 1.4], [34, RUA + 1.4]], n: 4, larg: .22 }, { pts: [[-40, RUA + 10.32], [40, RUA + 10.32]], n: 5, larg: .16 }], { chao: (x, z) => z < -19 ? .1 : chao(x, z), semente: 33, chuva, neve });
+  const povo = B.gente(cena, [{ pts: [[-3.25, 10], [-3.25, 3], [-3.1, -1]], n: 0, visita: true }, { pts: [[-45, -20], [45, -20]], n: 8, larg: .4, vel: .9 }, { pts: [[-3.2, RUA + .8], [-3.25, 3], [-3.1, -1.2]], n: noite ? 1 : 2, larg: .1, vel: .8 }, { pts: [[-33, RUA + 1.4], [33, RUA + 1.4]], n: 4, larg: .22 }, { pts: [[-40, RUA + 10.32], [40, RUA + 10.32]], n: 5, larg: .16 }], { chao: (x, z) => z < -19 ? .1 : chao(x, z), semente: 33, chuva, neve });
   const aluna = [2.1, -5.1]; B.pessoa(cena, aluna[0], .02, aluna[1], 2.75, { camisa: 0xf2f0ea, calca: 0x2b3550, cabelo: 0x17110d, saia: true }, { braco: chuva ? "guarda" : "solto", guardaChuva: chuva ? 0x8fb7d9 : null, cachecol: sit.estacao === 3 ? 0xb5342b : null }); obst.push([...aluna, .4]);
   // na pracinha: uma moça vendo a lontra, e um senhor olhando o mar
   if (!noite) { B.pessoa(cena, 9.35, PRACA.y, -.75, .94, { camisa: 0xd8b7a0, calca: 0x4a5568, cabelo: 0x2a1c14, saia: true }, { braco: chuva ? "guarda" : "solto", guardaChuva: chuva ? 0xd9a441 : null }); obst.push([9.35, -.75, .4]); }
@@ -103,6 +103,8 @@ export function montar({ cena, renderer, sit }) {
   if (!noite && !neve) for (const [x, z, k] of [[22.8, -38.6, 0], [23.7, -38.4, 1], [-28, -33, 2]]) L.por(new THREE.SphereGeometry(1, 14, 10), V.M.prancha[k], B.matriz(x, areia(x, z) + .8, z, .12, k, 0, .27, 1.05, .04));
   { const mAlga = B.mat(neve ? 0xb8c2ca : 0x5c5236, 1); for (let i = 0; i < 110; i++) { const x = rnd(-80, 80), z = -33 + Math.sin(x * .09) * 1.6 + rnd(-.7, .7); L.por(new THREE.IcosahedronGeometry(1, 0), mAlga, B.matriz(x, areia(x, z), z, 0, rnd(0, 6), 0, rnd(.12, .5), .035, rnd(.08, .22)), { sombra: false }); } }
   if (!noite && !chuva) prontos.varios("gaivota", [[6.4, .4, -21.05, .4], [7.1, .4, -21.05, -.5], [-9.2, .4, -21.05, 2.8], [30, .4, -21.05, 1.2], [-24, .4, -21.05, 0]]);
+  // onde a calçada acaba para o jogador, há um motivo: obra nas duas pontas
+  for (const s of [-1, 1]) { C.cavalete(L, prontos, s * 34.6, ALTO, RUA + 1.25, 2.3, -s, { noite }); C.cavalete(L, prontos, s * 46.6, chao(s * 46, -20), -19.95, 1.7, -s, { noite }); }
   if (chuva) B.caindo(cena, "chuva", { n: 2800, centro: [0, -.2, -10] }).claridade(noite ? .3 : .8); if (neve) B.caindo(cena, "neve", { n: 3000, centro: [0, -.2, -10] }).claridade(noite ? .35 : 1);
   L.fechar();
   const mar = B.espelho(cena, new THREE.PlaneGeometry(2600, 1500).rotateX(-Math.PI / 2).translate(0, 0, -790), -2.55, { cor: noite ? 0x071018 : neve || chuva ? 0x3a4c55 : 0x14515f, ondas: chuva ? .5 : .34, forca: 1.25, escala: .5, luz: lua ? 0xffd9a0 : ceu.fechado || noite ? null : ceu.P.sol, dirSol: lua ? new THREE.Vector3(ceu.u.lua.value.x, ceu.u.lua.value.y, ceu.u.lua.value.z) : ceu.dir });
@@ -115,13 +117,13 @@ export function montar({ cena, renderer, sit }) {
     recolher(x, z, t) { const c = t % CICLO; return c > DESCE + 3.5 && c < SOBE && Math.abs(z - ZT) < 2.3 ? { x: THREE.MathUtils.clamp(x, -2.2, 2.2), z: ZT + 3.6 } : null; },
     livre(x, z, r = .25) {
       if (obst.some(([a, b, k]) => Math.hypot(x - a, z - b) < k + r * .5)) return false;
-      if (z > RUA + .2) return Math.abs(x) <= 15 && z <= RUA + 2.45 - r;
+      if (z > RUA + .2) return Math.abs(x) <= 34 - r && z <= RUA + 2.45 - r;
       if (z < -20.6) return false;
       if (x > 4.1 - r && z > -7) { // a pracinha e o caminho ao lado dos trilhos, até a catraca da estação
         const [a, b] = PRACA.porta; if (x < PRACA.x0 + .35 + r && z > a + r && z < b - r) return true;
         return x > PRACA.x0 + .35 + r && x < PRACA.x1 - 1.2 && z > PRACA.z0 + 1 + r && z < PRACA.z1 - 1.1 || x < 34.3 && z > ZT + 2.45 + r && z < PRACA.z0 - .2 - r;
       }
-      if (z > -5) return Math.abs(x) <= 4.1 - r; if (z > -11) return Math.abs(x) <= 3.1 - r; return Math.abs(x) <= (z > -19 ? 3 : 14);
+      if (z > -5) return Math.abs(x) <= 4.1 - r; if (z > -11) return Math.abs(x) <= 3.1 - r; return Math.abs(x) <= (z > -19 ? 3 : 46 - r);
     },
   };
 }

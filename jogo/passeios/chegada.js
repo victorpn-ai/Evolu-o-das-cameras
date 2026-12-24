@@ -51,39 +51,110 @@ export function casinhas(cena, n, onde, { noite = false, neve = false, semente =
 const NOMES = [["喫茶 みなと", "#5a3422", "#f6e7c8"], ["弁当 はる", "#c8342b", "#fff"], ["酒 たばこ", "#1f4f86", "#fff"], ["和菓子 松月", "#f4efe2", "#7a2a1c"], ["理容サトウ", "#ffffff", "#2a4f8a"], ["食堂 山田屋", "#e9a92c", "#3a1a10"], ["くすり", "#2f7d4f", "#fff"], ["青果 まるい", "#3f8f4a", "#fff"], ["自転車 タナカ", "#e6e3da", "#1f3a5a"], ["クリーニング", "#3a8fb8", "#fff"]];
 export function materiais({ noite, neve, rnd }) {
   const reb = (c) => new THREE.MeshStandardMaterial({ map: B.chaoTex(c, [c, "#ffffff", "#8a8378"], rnd, { n: 260, graos: 9000 }), roughness: .9 });
+  const so = gerador(907), q = (a, b) => a + so() * (b - a); // sorteio à parte: o do lugar continua igual
+  // vidro pintado: claro e refletindo o céu de dia; à noite, aceso só se houver gente em casa
+  const pintado = (f, forca = 0, w = 256, h = 256) => { const t = B.textura(B.tela(w, h, f)); return new THREE.MeshStandardMaterial({ map: t, roughness: .22, metalness: .08, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: forca }); };
+  const janela = (tipo, acesa) => pintado((g) => {
+    const d = g.createLinearGradient(0, 0, 60, 256); (acesa ? ["#ffdf9e", "#e9ad62", "#cf8c45"] : noite ? ["#1e2834", "#161d27", "#10161e"] : ["#9db7c6", "#5d7686", "#3c4d58"]).forEach((c, i) => d.addColorStop(i / 2, c)); g.fillStyle = d; g.fillRect(0, 0, 256, 256);
+    const pano = (x, w) => { g.fillStyle = acesa ? "#ffeabb" : noite ? "#2b323c" : "#dcd7ca"; g.fillRect(x, 0, w, 256); for (let i = 0; i < w; i += 9) { g.fillStyle = "rgba(0,0,0,.12)"; g.fillRect(x + i, 0, 4, 256); } };
+    if (tipo === "cortina") { pano(0, 62); pano(194, 62); } if (tipo === "meia") pano(128, 128); if (tipo === "vazia") pano(0, 30);
+    if (tipo === "persiana") for (let y = 0; y < 200; y += 10) { g.fillStyle = acesa ? "#ffe6b0" : noite ? "#303843" : "#d3d6d3"; g.fillRect(0, y, 256, 8); g.fillStyle = "rgba(0,0,0,.25)"; g.fillRect(0, y + 8, 256, 2); }
+    if (!noite) { g.fillStyle = "rgba(255,255,255,.17)"; g.beginPath(); g.moveTo(20, 256); g.lineTo(120, 0); g.lineTo(168, 0); g.lineTo(68, 256); g.fill(); }
+  }, acesa ? 1.05 : 0);
+  // loja vista de longe: prateleiras pintadas atrás do vidro
+  const vitrine = pintado((g, w, h) => { const d = g.createLinearGradient(0, 0, 0, h); (noite ? ["#fff0cf", "#c99a5c"] : ["#8d9a9c", "#3e484c"]).forEach((c, i) => d.addColorStop(i, c)); g.fillStyle = d; g.fillRect(0, 0, w, h); for (let k = 0; k < 4; k++) { const y = 70 + k * 46; for (let x = 6; x < w - 12;) { const a = q(9, 24), b = q(14, 34); g.fillStyle = `hsl(${q(0, 360)},${q(25, 60)}%,${noite ? q(45, 68) : q(30, 52)}%)`; g.fillRect(x, y - b, a, b); x += a + q(1, 9); } g.fillStyle = noite ? "#8a6238" : "#2b3134"; g.fillRect(0, y, w, 5); } }, noite ? .95 : .12, 512, 256);
+  const dentro = (c) => B.mat(c, .85, 0, { emissive: c, emissiveIntensity: noite ? .62 : .3 }), liso = (f) => new THREE.MeshStandardMaterial({ map: B.textura(B.tela(256, 256, f), true), roughness: .92 });
   return {
     parede: ["#e6dfd0", "#cdd2d1", "#d6c4a6", "#b7a48c", "#edeae0", "#a9b4b8", "#9a7f6c"].map(reb), caixilho: B.mat(0xe9e6dd, .7), escuro: B.mat(0x33383c, .6, .2),
-    vidro: B.mat(0x4c5f6c, .15, .4), luz: noite ? B.aceso(0xffd9a0, 1.25) : B.mat(0xc9cfcd, .5), vitrine: noite ? B.aceso(0xffe6bd, 1.5) : B.mat(0x5d6d74, .12, .35), porta: B.mat(0xb9bcb8, .5, .35), ar: B.mat(0xe4e4de, .6),
+    luz: ["cortina", "persiana", "meia"].map(t => janela(t, noite)), vidro: ["cortina", "vazia", "meia"].map(t => janela(t, false)), vitrine, ar: B.mat(0xe4e4de, .6),
+    porta: liso((g) => { g.fillStyle = "#aeb2ae"; g.fillRect(0, 0, 256, 256); for (let y = 0; y < 256; y += 16) { g.fillStyle = "rgba(0,0,0,.28)"; g.fillRect(0, y, 256, 3); g.fillStyle = "rgba(255,255,255,.3)"; g.fillRect(0, y + 3, 256, 3); } }),
     telha: ["#3d4a55", "#6b3a30", "#454744"].map(c => new THREE.MeshStandardMaterial({ color: neve ? 0xf1f5f9 : c, roughness: .75, side: THREE.DoubleSide })), laje: B.mat(neve ? 0xf1f5f9 : 0x8f8d86, .95), toldo: ["#b8352c", "#2f6a4e", "#2f5d8c", "#d9a440"].map(c => B.mat(c, .85, 0, { side: THREE.DoubleSide })),
     nomes: NOMES.map(([t, f, c]) => new THREE.MeshStandardMaterial({ map: B.letreiro([t], { w: 512, h: 104, fundo: f, cor: c }), roughness: .7, emissive: 0xffffff, emissiveMap: B.letreiro([t], { w: 512, h: 104, fundo: f, cor: c }), emissiveIntensity: noite ? .75 : 0 })),
+    // só para o que fica perto de quem chega
+    calha: B.mat(0x54585b, .5, .2), capa: B.mat(neve ? 0xf1f5f9 : 0xb3afa6, .95), ferro: B.mat(0x2b2e31, .5, .4), correio: B.mat(0xa5342a, .5), folha: ["#4a3021", "#6b4a32", "#2e3a3f"].map(c => B.mat(new THREE.Color(c).getHex(), .6)), lampada: B.aceso(0xffe2ae, noite ? 4 : 1),
+    bloco: liso((g) => { g.fillStyle = "#7f7c74"; g.fillRect(0, 0, 256, 256); for (let j = 0; j < 4; j++) for (let i = -1; i < 2; i++) { const v = 172 + q(-9, 9), x = (i + (j % 2) / 2) * 128; g.fillStyle = `rgb(${v},${v - 3},${v - 10})`; g.fillRect(x + 1.5, j * 64 + 1.5, 125, 61); } for (let i = 0; i < 2500; i++) { g.fillStyle = i % 2 ? "rgba(255,255,255,.05)" : "rgba(0,0,0,.05)"; g.fillRect(q(0, 256), q(0, 256), 2, 2); } }),
+    janelao: new THREE.MeshStandardMaterial({ color: 0xbfd4da, roughness: .08, metalness: .2, transparent: true, opacity: noite ? .08 : .17, depthWrite: false }), fundo: ["#d9cbb0", "#cfd6d2", "#b98f66"].map(dentro), chaoLoja: dentro("#8f7d68"), madeira: dentro("#7a5434"), teto: B.aceso(0xfff0d2, noite ? 1.7 : 1.05),
+    coisa: new THREE.MeshStandardMaterial({ color: noite ? 0xffffff : 0xd8d8d8, vertexColors: true, roughness: .7, emissive: 0x2a2018, emissiveIntensity: noite ? 1.6 : .5 }),
   };
 }
-// Casa ou loja de dois ou três andares.
-export function sobrado(L, M, r, x, y, z, w, d, an, loja) {
-  const h = loja ? 3.1 + (an - 1) * 2.7 : an * 2.75, p = M.parede[r() * M.parede.length | 0], zc = z + d / 2; L.bloco(x, y - .3, zc, w, h + .3, d, p, { metros: 4 });
-  const janela = (cx, cy, jw, jh) => { L.bloco(cx, cy, z - .02, jw + .16, jh + .16, .08, M.caixilho); L.bloco(cx, cy + .08, z - .05, jw, jh, .06, r() < .45 ? M.luz : M.vidro); L.bloco(cx, cy + .08, z - .085, .05, jh, .02, M.caixilho); };
-  for (let a = loja ? 1 : 0; a < an; a++) { const y0 = y + (loja ? 3.1 + (a - 1) * 2.7 : a * 2.75), n = w > 7 ? 3 : 2; for (let i = 0; i < n; i++) { const cx = x + ((i + .5) / n - .5) * w * .92; if (!loja && !a && i === 0) { L.bloco(cx, y, z - .03, 1, 2.1, .08, M.escuro); L.bloco(cx, y + 2.35, z - .45, 1.5, .1, .9, M.caixilho); continue; } janela(cx, y0 + .85, w / n * .58, 1.15); } if (r() < .6) L.bloco(x + w * .4, y0 + .15, z - .2, .75, .58, .3, M.ar); }
-  if (loja) { const nome = M.nomes[r() * M.nomes.length | 0], t = M.toldo[r() * M.toldo.length | 0], fecha = r() < .22; L.bloco(x, y + .1, z - .04, w * .88, 2.15, .08, fecha ? M.porta : M.vitrine); for (let i = 0; i <= 4; i++) L.bloco(x + (i / 4 - .5) * w * .88, y, z - .08, .07, 2.3, .08, M.escuro); L.bloco(x, y, z - .07, w * .9, .35, .08, M.escuro); L.por(new THREE.BoxGeometry(w * .9, .62, .1), nome, B.matriz(x, y + 2.82, z - .1, 0, 0, 0)); L.por(new THREE.PlaneGeometry(w * .9, .62), nome, B.matriz(x, y + 2.82, z - .16, 0, Math.PI, 0)); if (!fecha && r() < .7) L.por(new THREE.BoxGeometry(w * .9, .04, 1.15), t, B.matriz(x, y + 2.32, z - .62, -.3, 0, 0)); }
+// uma das variações, sempre a mesma naquele ponto da parede
+const qual = (l, a, b) => l[Math.floor(Math.abs(Math.sin(a * 5.3 + b * 9.1)) * 97) % l.length];
+const FUNDO = 2.6; // quanto se vê para dentro de uma loja
+// O corpo do prédio. Com `vao` (altura), o térreo é oco na frente, para caber o interior da loja.
+function corpo(L, p, x, y, z, w, h, d, metros, vao) {
+  if (!vao) return L.bloco(x, y - .4, z + d / 2, w, h + .4, d, p, { metros });
+  L.bloco(x, y + vao, z + d / 2, w, h - vao, d, p, { metros }); L.bloco(x, y - .4, z + FUNDO + (d - FUNDO) / 2, w, vao + .4, d - FUNDO, p, { metros }); for (const s of [-1, 1]) L.bloco(x + s * w * .475, y - .4, z + FUNDO / 2, w * .05, vao + .4, FUNDO, p, { metros });
+}
+// Interior raso: chão, fundo, teto aceso, o que a loja vende e alguém atendendo. k: qual loja de NOMES. v: vão { w, h }.
+function interior(L, M, cena, x, y, z, w, alto, k, r, gente) {
+  const rnd = (a, b) => a + r() * (b - a), W = w * .9, fu = M.fundo[k % 3], zf = z + FUNDO, coisa = (g, cor, mx) => L.por(g, M.coisa, mx, { cor, sombra: false }), cx = (a, b, c) => new THREE.BoxGeometry(a, b, c), TONS = [0xc8423a, 0xe2b13c, 0x3f7f5a, 0x3d6fa5, 0xf0ead8, 0xd77f3a, 0x7a4a68, 0x9cc0c8], tom = () => TONS[r() * TONS.length | 0];
+  L.bloco(x, y - .3, z + FUNDO / 2, W, .34, FUNDO, M.chaoLoja); L.bloco(x, y + .04, zf - .05, W, alto, .05, fu); for (const s of [-1, 1]) L.bloco(x + s * (W / 2 - .02), y + .04, z + FUNDO / 2, .04, alto, FUNDO - .1, fu); L.bloco(x, y + alto - .04, z + FUNDO / 2, W, .04, FUNDO, fu); for (const s of [-1, 1]) L.bloco(x + s * W * .25, y + alto - .1, z + 1.2, W * .3, .05, .22, M.teto);
+  const prateleira = (a, larg, n = 4) => { for (const s of [-1, 1]) L.bloco(a + s * larg / 2, y + .04, zf - .28, .05, 1.95, .42, M.madeira); for (let j = 0; j < n; j++) { const yy = y + .3 + j * .5; L.bloco(a, yy, zf - .28, larg, .04, .42, M.madeira, { sombra: false }); let u = a - larg / 2 + .06; const cor = tom(); while (u < a + larg / 2 - .16) { const lw = rnd(.09, .2), lh = rnd(.14, .36); coisa(cx(lw, lh, .24), r() < .5 ? cor : tom(), B.matriz(u + lw / 2, yy + .04 + lh / 2, zf - .32)); u += lw + rnd(.015, .06); } } };
+  const banco = (a, b) => { L.cilindro(a, y + .04, b, .03, .03, .6, M.escuro, { lados: 6 }); L.cilindro(a, y + .64, b, .17, .17, .06, M.correio, { lados: 14 }); };
+  let a = x - W * .24, b = z + 1.5; // onde fica quem atende
+  if (k === 0 || k === 5) { // café e restaurante: balcão comprido com bancos, garrafas e cardápio na parede
+    L.bloco(x, y + .04, z + 1.35, W * .74, .95, .42, M.madeira); L.bloco(x, y + .99, z + 1.33, W * .78, .05, .52, fu); for (let i = 0; i < 4; i++) banco(x + (i / 3 - .5) * W * .6, z + .85); for (let i = 0; i < 6; i++) coisa(cx(.2, .42, .02), 0xf4ecd6, B.matriz(x + (i / 5 - .5) * W * .7, y + 2.05, zf - .09)); for (let i = 0; i < 16; i++) coisa(new THREE.CylinderGeometry(.04, .05, .28, 7), tom(), B.matriz(x + (i / 15 - .5) * W * .7, y + 1.62, zf - .16)); L.bloco(x, y + 1.44, zf - .17, W * .76, .04, .24, M.madeira); b = z + 1.95;
+  } else if (k === 4) { // barbearia: espelhos e cadeiras
+    for (const s of [-1, 0, 1]) { L.bloco(x + s * W * .27, y + 1, zf - .1, .85, 1.1, .04, M.vidro[1]); L.bloco(x + s * W * .27, y + .85, zf - .22, 1, .06, .3, M.madeira); L.cilindro(x + s * W * .27, y + .04, z + 1.35, .24, .28, .42, M.escuro); L.bloco(x + s * W * .27, y + .46, z + 1.35, .58, .14, .56, M.correio); L.bloco(x + s * W * .27, y + .6, z + 1.1, .56, .6, .12, M.correio); } a = x - W * .13; b = z + 1.55;
+  } else {
+    if (k === 9) { L.barra([x - W * .4, y + 1.95, zf - .35], [x + W * .4, y + 1.95, zf - .35], .02, M.escuro); for (let u = -W * .38; u < W * .38; u += .15) coisa(cx(.1, rnd(.85, 1.15), .42), r() < .5 ? 0xf0ead8 : tom(), B.matriz(x + u, y + 1.36, zf - .35)); } // lavanderia: roupas penduradas
+    else { prateleira(x - W * .235, W * .44); prateleira(x + W * .235, W * .44); const g = x + W * .27; for (let j = 0; j < 2; j++) { L.bloco(g, y + .04 + j * .42, z + .95 + j * .1, W * .3, .38, .7 - j * .28, M.madeira); for (let i = 0; i < 7; i++) coisa(cx(W * .035, rnd(.1, .22), .2), tom(), B.matriz(g + (i / 6 - .5) * W * .26, y + .52 + j * .42, z + .76 + j * .2)); } }
+    L.bloco(a, y + .04, z + 1.05, 1.5, .92, .5, M.madeira); L.bloco(a, y + .96, z + 1.05, 1.6, .05, .58, fu); L.bloco(a + .45, y + 1.01, z + 1.08, .34, .26, .3, M.escuro);
+  }
+  if (gente) B.pessoa(cena, a, y + .04, b, Math.PI, { camisa: [0xf2efe6, 0x3f5f7f, 0x8c3b32][k % 3], calca: 0x2b2f36, cabelo: 0x1d1612, saia: k % 2 === 0 });
+  L.por(new THREE.PlaneGeometry(W, alto).rotateY(Math.PI), M.janelao, B.matriz(x, y + alto / 2, z - .02), { sombra: false });
+}
+// Casa ou loja de dois ou três andares. perto: { cena, vasos, gente } quando se vê de quem chega; aí a casa ganha muro, portão e
+// calha, e a loja, um interior de verdade.
+export function sobrado(L, M, r, x, y, z, w, d, an, loja, perto = null) {
+  const zm = z; if (perto && !loja) { z += 1.6; d -= 1.6; }
+  const h = loja ? 3.1 + (an - 1) * 2.7 : an * 2.75, p = M.parede[r() * M.parede.length | 0], zc = z + d / 2, u = gerador(Math.round(Math.abs(x) * 37) + 5);
+  const janela = (cx, cy, jw, jh) => { const m = qual(r() < .45 ? M.luz : M.vidro, cx, cy); L.bloco(cx, cy, z - .02, jw + .16, jh + .16, .08, M.caixilho); L.bloco(cx, cy + .08, z - .05, jw, jh, .06, m); L.bloco(cx, cy + .08, z - .085, .05, jh, .02, M.caixilho); if (perto) L.bloco(cx, cy - .03, z - .1, jw + .26, .06, .2, M.caixilho); };
+  let px = x; const vasos = (...l) => { for (const [a, b] of l) perto.vasos.push([a, y + .04, b, u() * 6]); };
+  const andares = () => { for (let a = loja ? 1 : 0; a < an; a++) { const y0 = y + (loja ? 3.1 + (a - 1) * 2.7 : a * 2.75), n = w > 7 ? 3 : 2; for (let i = 0; i < n; i++) { const cx = x + ((i + .5) / n - .5) * w * .92; if (!loja && !a && i === 0) { px = cx; L.bloco(cx, y, z - .03, 1.06, 2.16, .08, M.escuro); if (perto) { L.bloco(cx, y + .04, z - .07, .92, 2.06, .06, qual(M.folha, x, 1)); L.bloco(cx - .2, y + .4, z - .11, .12, 1.4, .02, M.luz[1]); L.bloco(cx + .34, y + .8, z - .14, .035, .55, .035, M.caixilho); L.bloco(cx + .72, y + 1.75, z - .08, .13, .25, .14, M.lampada); } L.bloco(cx, y + 2.35, z - .45, 1.5, .1, .9, M.caixilho); continue; } janela(cx, y0 + .85, w / n * .58, 1.15); } if (r() < .6) L.bloco(x + w * .4, y0 + .15, z - .2, .75, .58, .3, M.ar); } };
+  let vao = 0;
+  if (loja) { andares(); const k = r() * M.nomes.length | 0, nome = M.nomes[k], t = M.toldo[r() * M.toldo.length | 0], fecha = r() < .22; if (perto && !fecha) { vao = 2.5; interior(L, M, perto.cena, x, y, z, w, 2.46, k, u, perto.gente-- > 0); } else L.bloco(x, y + .1, z - .04, w * .88, 2.15, .08, fecha ? M.porta : M.vitrine);
+    for (let i = 0; i <= 4; i++) L.bloco(x + (i / 4 - .5) * w * .88, y, z - .08, .07, 2.3, .08, M.escuro); if (!vao) L.bloco(x, y, z - .07, w * .9, .35, .08, M.escuro); else { L.bloco(x, y + 2.2, z - .07, w * .9, .32, .08, M.escuro); for (const i of [0, 2, 3]) L.bloco(x + ((i + .5) / 4 - .5) * w * .88, y, z - .07, w * .22, .35, .08, M.escuro); L.bloco(x - w * .02, y + .95, z - .12, .03, .4, .03, M.caixilho); vasos([x + w * .4, z - .28]); }
+    L.por(new THREE.BoxGeometry(w * .9, .62, .1), nome, B.matriz(x, y + 2.82, z - .1, 0, 0, 0)); L.por(new THREE.PlaneGeometry(w * .9, .62), nome, B.matriz(x, y + 2.82, z - .16, 0, Math.PI, 0)); if (!fecha && r() < .7) L.por(new THREE.BoxGeometry(w * .9, .04, 1.15), t, B.matriz(x, y + 2.32, z - .62, -.3, 0, 0)); }
+  else andares();
+  corpo(L, p, x, y, z, w, h, d, 4, vao);
+  if (perto && !loja) { // muro baixo, portão na direção da porta, caixa de correio e vasos no quintal da frente
+    const a = x - w / 2, b = x + w / 2, g = .6, alto = 1.02 + u() * .3; L.bloco(x, y - .3, zm + .85, w, .33, 1.7, M.capa); L.bloco(px, y + .03, z - .4, 1.4, .1, .8, M.laje);
+    for (const [c, e] of [[a, px - g], [px + g, b]]) if (e - c > .1) { L.bloco((c + e) / 2, y - .3, zm + .08, e - c, alto + .3, .15, M.bloco, { metros: 1.6 }); L.bloco((c + e) / 2, y + alto, zm + .08, e - c + .04, .06, .21, M.capa); } for (const c of [a + .08, b - .08]) { L.bloco(c, y - .3, zm + .85, .13, alto + .3, 1.5, M.bloco, { metros: 1.6 }); L.bloco(c, y + alto, zm + .85, .18, .05, 1.5, M.capa); }
+    L.bloco(px + g + .16, y - .3, zm + .08, .34, 1.8, .26, p, { metros: 2 }); L.bloco(px + g + .16, y + 1.5, zm + .08, .4, .05, .32, M.capa); L.bloco(px + g + .16, y + .95, zm - .08, .27, .2, .09, M.correio); L.bloco(px + g + .16, y + 1.24, zm - .06, .24, .1, .02, M.caixilho);
+    for (const q of [.1, .95]) L.bloco(px, y + q, zm + .08, g * 2 - .04, .05, .04, M.ferro); for (let i = 0; i <= 10; i++) L.bloco(px + (i / 10 - .5) * (g * 2 - .08), y + .1, zm + .08, .022, .86, .022, M.ferro, { sombra: false });
+    vasos([px + .85, z - .35], [px + 1.35, z - .3], [b - .5, z - .4]);
+  }
+  if (perto) for (const s of [1]) L.cilindro(x - s * (w / 2 - .1), y + (vao ? 3.1 : 0), z - .09, .035, .035, h - (vao ? 3.1 : 0), M.calha, { lados: 6 });
   if (loja && r() < .5) { L.bloco(x, y + h, zc, w + .1, .5, d + .1, p, { metros: 4 }); L.bloco(x, y + h + .5, zc, w + .2, .08, d + .2, M.laje); }
-  else L.por(B.telhado(w + 1, d + 1, 1.5, { topo: .45, bico: .02, passos: 4 }), M.telha[r() * 3 | 0], B.matriz(x, y + h, zc)), L.bloco(x, y + h - .04, zc, w + .9, .08, d + .9, M.caixilho);
+  else { L.por(B.telhado(w + 1, d + 1, 1.5, { topo: .45, bico: .02, passos: 4 }), M.telha[r() * 3 | 0], B.matriz(x, y + h, zc)); L.bloco(x, y + h - .04, zc, w + .9, .08, d + .9, M.caixilho); if (perto) L.bloco(x, y + h - .02, z - .53, w + .95, .11, .11, M.calha); }
+}
+// Fecha uma calçada: dois cavaletes de obra, a placa e cones. larg em z; olha para onde o jogador está (lado: -1 ou 1 em x).
+export function cavalete(L, prontos, x, y, z, larg, lado, { noite = false } = {}) {
+  const am = new THREE.MeshStandardMaterial({ map: B.textura(B.tela(256, 32, (g) => { g.fillStyle = "#f2c21a"; g.fillRect(0, 0, 256, 32); g.fillStyle = "#1c1c1c"; for (let i = -1; i < 8; i++) { g.beginPath(); g.moveTo(i * 36, 32); g.lineTo(i * 36 + 18, 32); g.lineTo(i * 36 + 40, 0); g.lineTo(i * 36 + 22, 0); g.fill(); } })), roughness: .6 }), pe = B.mat(0xe0a818, .5, .2), n = 2, c = larg / n;
+  const tp = B.letreiro(["工事中", "通行止"], { w: 256, h: 256, fundo: "#f7f5ee", cor: "#c22a20" }), placa = new THREE.MeshStandardMaterial({ map: tp, roughness: .6, emissive: 0xffffff, emissiveMap: tp, emissiveIntensity: noite ? .12 : 0 });
+  for (let i = 0; i < n; i++) { const m = z + (i + .5 - n / 2) * c; for (const h of [.45, .85]) L.por(new THREE.BoxGeometry(c - .12, .16, .03), am, B.matriz(x, y + h, m, 0, Math.PI / 2, 0)); for (const s of [-1, 1]) for (const k of [-1, 1]) L.barra([x + k * .26, y, m + s * (c / 2 - .1)], [x, y + 1.02, m + s * (c / 2 - .1)], .018, pe); }
+  L.por(new THREE.PlaneGeometry(.62, .62), placa, B.matriz(x + lado * .05, y + .72, z, 0, lado * Math.PI / 2, 0)); L.bloco(x, y + .39, z, .06, .66, .66, pe); prontos.por("cone", [[x + lado * .45, y, z - larg * .36, .3], [x + lado * .5, y, z + larg * .34, 1.4]]);
 }
 // Prédio de apartamentos com varandas, ou de escritórios com faixas de janela.
-export function edificio(L, M, r, x, y, z, w, d, an, loja) {
-  const h = an * 3 + 1, p = M.parede[r() * M.parede.length | 0], zc = z + d / 2, varanda = r() < .62; L.bloco(x, y - .4, zc, w, h + .4, d, p, { metros: 5 }); L.bloco(x, y + h, zc, w + .1, .7, d + .1, p, { metros: 5 }); L.bloco(x - w * .22, y + h, zc, 3, 2.6, 3.2, p, { metros: 5 }); L.bloco(x + w * .2, y + h + .7, zc, 1.8, 1.5, 1.8, M.ar);
+export function edificio(L, M, r, x, y, z, w, d, an, loja, perto = null) {
+  const h = an * 3 + 1, p = M.parede[r() * M.parede.length | 0], zc = z + d / 2, varanda = r() < .62, vao = perto && loja ? 2.7 : 0; corpo(L, p, x, y, z, w, h, d, 5, vao); L.bloco(x, y + h, zc, w + .1, .7, d + .1, p, { metros: 5 }); L.bloco(x - w * .22, y + h, zc, 3, 2.6, 3.2, p, { metros: 5 }); L.bloco(x + w * .2, y + h + .7, zc, 1.8, 1.5, 1.8, M.ar);
   for (let a = 1; a < an; a++) { const y0 = y + .6 + a * 3, n = Math.max(2, Math.round(w / 4.2));
-    if (varanda) { L.bloco(x, y0 - .12, z - .55, w * .96, .14, 1.15, M.caixilho); L.bloco(x, y0 + .1, z - 1.08, w * .96, .95, .07, p, { metros: 5 }); for (let i = 0; i <= n; i++) L.bloco(x + (i / n - .5) * w * .955, y0, z - .55, .1, 2.8, 1.1, p, { metros: 5 }); for (let i = 0; i < n; i++) { const cx = x + ((i + .5) / n - .5) * w * .955; L.bloco(cx, y0 + .1, z - .04, w / n * .66, 2.05, .08, r() < .42 ? M.luz : M.vidro); L.bloco(cx, y0 + .1, z - .09, .06, 2.05, .03, M.caixilho); if (r() < .5) L.bloco(cx + w / n * .3, y0 + .05, z - .5, .3, .6, .7, M.ar); } }
-    else for (let i = 0; i < n; i++) { const cx = x + ((i + .5) / n - .5) * w * .92; L.bloco(cx, y0 + .75, z - .03, w / n * .8, 1.55, .08, r() < .42 ? M.luz : M.vidro); L.bloco(cx, y0 + .66, z - .1, w / n * .84, .09, .2, M.caixilho); }
-    for (const s of [-1, 1]) for (let i = 0; i < 3; i++) L.bloco(x + s * (w / 2 + .01), y0 + .9, z + d * (.2 + i * .3), .06, 1.2, 1.3, r() < .35 ? M.luz : M.vidro); }
-  if (loja) { const nome = M.nomes[r() * M.nomes.length | 0]; L.bloco(x, y + .1, z - .04, w * .9, 2.5, .08, M.vitrine); for (let i = 0; i <= 6; i++) L.bloco(x + (i / 6 - .5) * w * .9, y, z - .09, .08, 2.6, .08, M.escuro); L.por(new THREE.BoxGeometry(w * .7, .75, .12), M.escuro, B.matriz(x, y + 3.05, z - .1)); L.por(new THREE.PlaneGeometry(Math.min(5.4, w * .68), .68), nome, B.matriz(x, y + 3.05, z - .17, 0, Math.PI, 0)); }
+    if (varanda) { L.bloco(x, y0 - .12, z - .55, w * .96, .14, 1.15, M.caixilho); L.bloco(x, y0 + .1, z - 1.08, w * .96, .95, .07, p, { metros: 5 }); for (let i = 0; i <= n; i++) L.bloco(x + (i / n - .5) * w * .955, y0, z - .55, .1, 2.8, 1.1, p, { metros: 5 }); for (let i = 0; i < n; i++) { const cx = x + ((i + .5) / n - .5) * w * .955; L.bloco(cx, y0 + .1, z - .04, w / n * .66, 2.05, .08, qual(r() < .42 ? M.luz : M.vidro, cx, y0)); L.bloco(cx, y0 + .1, z - .09, .06, 2.05, .03, M.caixilho); if (r() < .5) L.bloco(cx + w / n * .3, y0 + .05, z - .5, .3, .6, .7, M.ar); } }
+    else for (let i = 0; i < n; i++) { const cx = x + ((i + .5) / n - .5) * w * .92; L.bloco(cx, y0 + .75, z - .03, w / n * .8, 1.55, .08, qual(r() < .42 ? M.luz : M.vidro, cx, y0)); L.bloco(cx, y0 + .66, z - .1, w / n * .84, .09, .2, M.caixilho); }
+    for (const s of [-1, 1]) for (let i = 0; i < 3; i++) L.bloco(x + s * (w / 2 + .01), y0 + .9, z + d * (.2 + i * .3), .06, 1.2, 1.3, qual(r() < .35 ? M.luz : M.vidro, x + i, y0 + s)); }
+  if (loja) { const k = r() * M.nomes.length | 0, nome = M.nomes[k]; if (vao) interior(L, M, perto.cena, x, y, z, w, 2.66, k, gerador(Math.round(Math.abs(x) * 37) + 5), perto.gente-- > 0); else L.bloco(x, y + .1, z - .04, w * .9, 2.5, .08, M.vitrine); for (let i = 0; i <= 6; i++) L.bloco(x + (i / 6 - .5) * w * .9, y, z - .09, .08, 2.6, .08, M.escuro); L.por(new THREE.BoxGeometry(w * .7, .75, .12), M.escuro, B.matriz(x, y + 3.05, z - .1)); L.por(new THREE.PlaneGeometry(Math.min(5.4, w * .68), .68), nome, B.matriz(x, y + 3.05, z - .17, 0, Math.PI, 0)); }
   else { L.bloco(x + w * .2, y, z - .05, 2.6, 2.5, .1, M.vitrine); L.bloco(x + w * .2, y + 2.6, z - .8, 3.4, .16, 1.7, M.caixilho); }
 }
 
 // ---------- ônibus: olha para +x, rodas em y = 0, portas do lado da calçada (-z) ----------
 export function onibus({ noite, destino, cor }) {
-  const g = new THREE.Group(), L = B.criarLotes(g), br = B.mat(0xf1efe8, .4, .05), fx = B.mat(cor, .45, .05), pr = B.mat(0x17191b, .7), vid = noite ? B.aceso(0xffe9c4, 1.35) : B.mat(0x1f2a31, .1, .5), C = 10.4, W = 2.4;
+  const g = new THREE.Group(), L = B.criarLotes(g), br = B.mat(0xf1efe8, .4, .05), fx = B.mat(cor, .45, .05), pr = B.mat(0x17191b, .7), vid = noite ? B.aceso(0xd9b27c, .8) : B.mat(0x1f2a31, .1, .5), C = 10.4, W = 2.4;
+  // à noite, pela janela: teto claro, encostos dos bancos, barras e alguns passageiros
+  const lado = !noite ? vid : new THREE.MeshBasicMaterial({ map: B.textura(B.tela(1024, 128, (g) => { const d = g.createLinearGradient(0, 0, 0, 128); d.addColorStop(0, "#fbe3b4"); d.addColorStop(.3, "#c79a62"); d.addColorStop(1, "#6e4f35"); g.fillStyle = d; g.fillRect(0, 0, 1024, 128); for (let i = 0; i < 15; i++) { const x = 30 + i * 66; g.fillStyle = "#33424a"; g.beginPath(); g.roundRect(x, 74, 40, 70, 9); g.fill(); g.fillStyle = "#e8ddc4"; g.fillRect(x + 5, 74, 30, 12); if ([1, 4, 5, 9, 12].includes(i)) { g.fillStyle = "#2a201c"; g.beginPath(); g.arc(x + 20, 56, 13, 0, 7); g.fill(); g.fillStyle = "#4a3b3a"; g.beginPath(); g.roundRect(x + 2, 70, 36, 60, 12); g.fill(); } } g.fillStyle = "#d8b25a"; for (let i = 0; i < 8; i++) g.fillRect(84 + i * 132, 0, 4, 128); g.fillRect(0, 14, 1024, 3); })) });
   const secao = new THREE.Shape(); secao.moveTo(-W / 2, .34); secao.lineTo(-W / 2, 2.75); secao.quadraticCurveTo(-W / 2, 3.02, -W / 2 + .28, 3.04); secao.lineTo(W / 2 - .28, 3.04); secao.quadraticCurveTo(W / 2, 3.02, W / 2, 2.75); secao.lineTo(W / 2, .34);
   L.por(new THREE.ExtrudeGeometry(secao, { depth: C, bevelEnabled: false }).translate(0, 0, -C / 2).rotateY(Math.PI / 2), br);
-  for (const s of [-1, 1]) { L.bloco(0, .62, s * (W / 2 + .005), C - .02, .42, .02, fx); L.bloco(0, 1.12, s * (W / 2 + .005), C - .02, .06, .02, fx); L.bloco(0, 1.42, s * (W / 2 + .008), C - .7, 1.02, .02, vid); for (let i = 0; i <= 7; i++) L.bloco((i / 7 - .5) * (C - .7), 1.4, s * (W / 2 + .02), .07, 1.06, .02, pr); }
+  for (const s of [-1, 1]) { L.bloco(0, .62, s * (W / 2 + .005), C - .02, .42, .02, fx); L.bloco(0, 1.12, s * (W / 2 + .005), C - .02, .06, .02, fx); L.bloco(0, 1.42, s * (W / 2 + .008), C - .7, 1.02, .02, lado); for (let i = 0; i <= 7; i++) L.bloco((i / 7 - .5) * (C - .7), 1.4, s * (W / 2 + .02), .07, 1.06, .02, pr); }
   for (const x of [C / 2 - 1, .1]) { L.bloco(x, .42, -W / 2 - .02, 1.05, 2.15, .03, pr); for (const k of [-.25, .25]) L.bloco(x + k, .55, -W / 2 - .035, .42, 1.9, .02, vid); }
   L.bloco(C / 2 + .01, 1.2, 0, .03, 1.25, W - .22, vid); L.bloco(-C / 2 - .01, 1.5, 0, .03, .85, W - .6, vid); L.bloco(C / 2 + .02, .42, 0, .05, .3, W - .04, fx);
   const md = new THREE.MeshBasicMaterial({ map: B.letreiro([destino], { w: 512, h: 100, fundo: "#14161a", cor: "#ffb84a" }) }); L.por(new THREE.PlaneGeometry(1.85, .36), md, B.matriz(C / 2 + .035, 2.74, 0, 0, Math.PI / 2, 0)); L.por(new THREE.PlaneGeometry(1.7, .3), md, B.matriz(1.7, 2.68, -W / 2 - .025, 0, Math.PI, 0));
@@ -92,6 +163,7 @@ export function onibus({ noite, destino, cor }) {
   for (const s of [-1, 1]) L.barra([C / 2 - .05, 2.5, s * (W / 2 - .1)], [C / 2 + .34, 2.1, s * (W / 2 + .12)], .025, pr); L.bloco(-1.5, 3.02, 0, 3, .2, 1.5, br); L.fechar(); return g;
 }
 
+const PERTO = 30; // até aqui, para cada lado do ponto, as fachadas são completas
 // ---------- a rua: corre ao longo de x; z0 é a beira da calçada do lado do passeio, e +z se afasta dele ----------
 // ponto: { x, nome, romaji }; destino: o que o ônibus mostra; estilo: "sobrados" ou "predios"; cruz: x onde outra rua atravessa.
 export const LARGURA = 11.6; // calçada 2,6 + pista 6,6 + calçada 2,4: as casas começam aqui
@@ -123,7 +195,8 @@ export function rua({ cena, L, M, anim, noite, neve, chuva, y = 0, z0, ponto, de
   for (let i = 1; i < postes.length; i++) for (const o of [-.6, 0, .6]) for (const h of [7.3, 7.9]) L.fio([postes[i - 1], y + h, ph + o], [postes[i], y + h, ph + o], .5, mFio);
   if (noite) for (const x of [px - 3, px + 9]) { const l = new THREE.PointLight(0xffe0b0, 20, 17, 1.6); l.position.set(x, y + 4.6, z0 + 4); cena.add(l); }
   // casas, lojas e prédios
-  const zf = z0 + LARGURA; let x = -alcance; while (x < alcance) { const pr = estilo === "predios" && r() < .8, w = pr ? rnd(10, 17) : rnd(6, 9), cx = x + w / 2; if (cruz !== null && cx + w / 2 > cruz - 6 && cx - w / 2 < cruz + 6) { x = cruz + 6.2; continue; } if (pr) edificio(L, M, r, cx, y, zf + rnd(.1, .8), w, rnd(10, 13), 4 + r() * 7 | 0, r() < .55); else sobrado(L, M, r, cx, y, zf + rnd(.1, .7), w, rnd(7, 9), r() < .6 ? 2 : 3, r() < .62); x += w + rnd(.5, 1.5); }
+  const zf = z0 + LARGURA, pt = { cena, vasos: [], gente: 4 }; let x = -alcance; while (x < alcance) { const pr = estilo === "predios" && r() < .8, w = pr ? rnd(10, 17) : rnd(6, 9), cx = x + w / 2; if (cruz !== null && cx + w / 2 > cruz - 6 && cx - w / 2 < cruz + 6) { x = cruz + 6.2; continue; } if (pr) edificio(L, M, r, cx, y, zf + rnd(.1, .8), w, rnd(10, 13), 4 + r() * 7 | 0, r() < .55, Math.abs(cx - px) < PERTO ? pt : null); else sobrado(L, M, r, cx, y, zf + rnd(.1, .7), w, rnd(7, 9), r() < .6 ? 2 : 3, r() < .62, Math.abs(cx - px) < PERTO ? pt : null); x += w + rnd(.5, 1.5); }
+  if (!neve && pt.vasos.length) prontos.varios("geranio", pt.vasos);
   return { zf, px, saida: [px - .9, 0, z0 + 1.3] };
 }
 
