@@ -7,7 +7,7 @@ const gravar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}c
 
 /* desejos e coleção: relê o que está salvo a cada clique, para não apagar o que outra aba do site gravou */
 const lerDes=()=>{const j=ler("evcam_wish"),o=j&&typeof j=="object"&&!Array.isArray(j)?j:{v:1,mk:"br",s:"add"};o.items=Array.isArray(o.items)?o.items:[];return o};
-const lerCol=()=>{const j=ler("evcam_my");return Array.isArray(j)?j:["e3000n","40d","ss80"]};   /* a mesma coleção inicial do site */
+const lerCol=()=>{const j=ler("evcam_my");return Array.isArray(j)?j:Object.keys({...(ler("evcam_col")||{}).items,...ler("evcam_colph")})};   /* a mesma regra do 01-base1.js: começa vazia */
 const idD=x=>x&&typeof x=="object"?x.id:x;
 const bd=$("[data-de]"),bm=$("[data-mi]"),bs=$("[data-sh]");
 function pintar(){if(!sel)return;const d=lerDes().items.some(x=>idD(x)==sel),m=lerCol().includes(sel);

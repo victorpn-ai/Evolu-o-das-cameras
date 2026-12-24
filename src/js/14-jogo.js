@@ -152,7 +152,7 @@ function mount(){
  '<div id="jg-miss" hidden></div><div id="jg-galeria" hidden></div><div id="jg-live" class="sr" aria-live="polite"></div></div>';
  ligar();setCam(PICK_DEFAULT());ui();renderMis();avisoMem();loop()}
 function C_LIST(){return C.map(c=>'<option value="'+ES(qn(c)+" ("+c.y+")")+'">').join("")}
-function PICK_DEFAULT(){const i=["40d","e3000n","ss80"].concat([...MY]).find(x=>B[x]);return i||C[0].id}
+function PICK_DEFAULT(){const i=[...MY,"40d"].find(x=>B[x]);return i||C[0].id}
 
 /* ---------- interface: atualizar valores ---------- */
 function ui(){
