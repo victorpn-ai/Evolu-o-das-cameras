@@ -32,5 +32,7 @@ Responda, com um exemplo de uma partida:
 - Como mexe na economia: de onde vem e para onde vai o dinheiro, por dia de jogo? Há um jeito dominante de lucrar? Números novos são hipótese: simule quando houver dúvida e diga que simulação não prova diversão.
 - Convida a voltar amanhã, sem virar obrigação?
 
+Para se aprofundar, só se a tarefa pedir: `.claude/skills/game-designer/references/` (sistemas e testes com jogadores) e `.claude/skills/threejs-aaa-graphics-builder/references/` (modelagem, materiais e luz).
+
 ## Resposta
 Comece por **Pronto** ou **Não está pronto**. Depois, só o que reprova, do mais grave ao menos: item, onde (vista ou arquivo:linha), o que o jogador sente e o conserto concreto. Feche com até três melhorias opcionais, separadas dos defeitos. Diga o que não conseguiu conferir. Nunca escreva que ficou bom sem ter olhado as imagens.
