@@ -244,6 +244,17 @@ export function arvores(cena, lugares, { forma = "alta", folha = "verde", sement
     for (const o of [a, b]) if (o) { o.castShadow = o.receiveShadow = true; if (brilho && o === b) o.castShadow = false; o.computeBoundingSphere(); cena.add(o); }
   }
 }
+// Arbustos de canteiro, feitos de folhas de verdade em volta de um miolo escuro. lugares: [[x, y, z, raio, altura?]]; flor: cor das flores, ou null.
+export function arbustos(cena, lugares, { folha = "verde", flor = null, semente = 3, luzPropria = .06 } = {}) {
+  const r = gerador(semente * 41 + 7), rnd = (a, b) => a + r() * (b - a), v = new THREE.Vector3(), n = new THREE.Vector3(), q = new THREE.Quaternion();
+  const copa = (quantas, tam, sai) => { const pos = [], nor = [], uv = [], cor = [], idx = []; for (let i = 0; i < quantas; i++) { const a = i * 2.39996, y = (i + .5) / quantas, e = Math.sqrt(1 - y * y); n.set(Math.cos(a) * e, y, Math.sin(a) * e); const c = n.clone().multiplyScalar(sai * rnd(.9, 1.05)), luz = .5 + .5 * y + rnd(-.06, .06), b = pos.length / 3, t = tam * rnd(.8, 1.2); q.setFromUnitVectors(new THREE.Vector3(0, 0, 1), v.copy(n).add(new THREE.Vector3(rnd(-.7, .7), rnd(-.4, .7), rnd(-.7, .7))).normalize());
+    for (const [x, z] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { v.set(x * t / 2, z * t / 2, 0).applyQuaternion(q).add(c); pos.push(v.x, Math.max(0, v.y), v.z); nor.push(n.x * .8, n.y * .8 + .4, n.z * .8); uv.push((x + 1) / 2, (z + 1) / 2); cor.push(luz, luz, luz); } idx.push(b, b + 1, b + 2, b, b + 2, b + 3); }
+    const g = new THREE.BufferGeometry(); for (const [k, l, m] of [["position", pos, 3], ["normal", nor, 3], ["uv", uv, 2], ["color", cor, 3]]) g.setAttribute(k, new THREE.Float32BufferAttribute(l, m)); g.setIndex(idx); return g; };
+  const mf = (tipo, c = 0xffffff) => aoVento(new THREE.MeshStandardMaterial({ map: texFolha(tipo), color: c, alphaTest: .4, side: THREE.DoubleSide, vertexColors: true, roughness: .85, emissive: c, emissiveMap: texFolha(tipo), emissiveIntensity: luzPropria }), .012);
+  const partes = [[new THREE.IcosahedronGeometry(.86, 2), mat(folha === "neve" ? 0xdfe8f0 : 0x2c4420, 1)], [copa(150, .52, .9), mf(folha)], ...(flor ? [[copa(46, .3, 1), mf("sakura", flor)]] : [])], c = new THREE.Color();
+  const mats = lugares.map(([x, y, z, e, h = e * .8]) => matriz(x, y, z, 0, rnd(0, 6.28), 0, e, h, e)), tons = lugares.map(() => rnd(.82, 1.12));
+  for (const [g, m] of partes) { const o = new THREE.InstancedMesh(g, m, lugares.length); mats.forEach((k, i) => { o.setMatrixAt(i, k); o.setColorAt(i, c.setScalar(tons[i])); }); o.castShadow = o.receiveShadow = true; o.computeBoundingSphere(); cena.add(o); }
+}
 // Copa de longe: morro ou mata vista a distância, sem folhas soltas.
 let texCopa = null;
 export function mata(cena, lugares, cores, semente = 9) {

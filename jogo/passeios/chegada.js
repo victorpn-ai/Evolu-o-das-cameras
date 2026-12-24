@@ -4,6 +4,7 @@ import * as THREE from "three";
 import * as B from "./base.js";
 import { gerador } from "../estoque.js";
 import { COMUNS } from "./prontos.js";
+import { onibus } from "./onibus3d.js";
 
 // Um ciclo de trânsito. O ônibus fica no ponto até 26, sai, e o seguinte chega em 60 (ou seja, 0).
 export const CICLO = 60;
@@ -76,20 +77,6 @@ export function edificio(L, M, r, x, y, z, w, d, an, loja) {
     for (const s of [-1, 1]) for (let i = 0; i < 3; i++) L.bloco(x + s * (w / 2 + .01), y0 + .9, z + d * (.2 + i * .3), .06, 1.2, 1.3, r() < .35 ? M.luz : M.vidro); }
   if (loja) { const nome = M.nomes[r() * M.nomes.length | 0]; L.bloco(x, y + .1, z - .04, w * .9, 2.5, .08, M.vitrine); for (let i = 0; i <= 6; i++) L.bloco(x + (i / 6 - .5) * w * .9, y, z - .09, .08, 2.6, .08, M.escuro); L.por(new THREE.BoxGeometry(w * .7, .75, .12), M.escuro, B.matriz(x, y + 3.05, z - .1)); L.por(new THREE.PlaneGeometry(Math.min(5.4, w * .68), .68), nome, B.matriz(x, y + 3.05, z - .17, 0, Math.PI, 0)); }
   else { L.bloco(x + w * .2, y, z - .05, 2.6, 2.5, .1, M.vitrine); L.bloco(x + w * .2, y + 2.6, z - .8, 3.4, .16, 1.7, M.caixilho); }
-}
-
-// ---------- ônibus: olha para +x, rodas em y = 0, portas do lado da calçada (-z) ----------
-export function onibus({ noite, destino, cor }) {
-  const g = new THREE.Group(), L = B.criarLotes(g), br = B.mat(0xf1efe8, .4, .05), fx = B.mat(cor, .45, .05), pr = B.mat(0x17191b, .7), vid = noite ? B.aceso(0xffe9c4, 1.35) : B.mat(0x1f2a31, .1, .5), C = 10.4, W = 2.4;
-  const secao = new THREE.Shape(); secao.moveTo(-W / 2, .34); secao.lineTo(-W / 2, 2.75); secao.quadraticCurveTo(-W / 2, 3.02, -W / 2 + .28, 3.04); secao.lineTo(W / 2 - .28, 3.04); secao.quadraticCurveTo(W / 2, 3.02, W / 2, 2.75); secao.lineTo(W / 2, .34);
-  L.por(new THREE.ExtrudeGeometry(secao, { depth: C, bevelEnabled: false }).translate(0, 0, -C / 2).rotateY(Math.PI / 2), br);
-  for (const s of [-1, 1]) { L.bloco(0, .62, s * (W / 2 + .005), C - .02, .42, .02, fx); L.bloco(0, 1.12, s * (W / 2 + .005), C - .02, .06, .02, fx); L.bloco(0, 1.42, s * (W / 2 + .008), C - .7, 1.02, .02, vid); for (let i = 0; i <= 7; i++) L.bloco((i / 7 - .5) * (C - .7), 1.4, s * (W / 2 + .02), .07, 1.06, .02, pr); }
-  for (const x of [C / 2 - 1, .1]) { L.bloco(x, .42, -W / 2 - .02, 1.05, 2.15, .03, pr); for (const k of [-.25, .25]) L.bloco(x + k, .55, -W / 2 - .035, .42, 1.9, .02, vid); }
-  L.bloco(C / 2 + .01, 1.2, 0, .03, 1.25, W - .22, vid); L.bloco(-C / 2 - .01, 1.5, 0, .03, .85, W - .6, vid); L.bloco(C / 2 + .02, .42, 0, .05, .3, W - .04, fx);
-  const md = new THREE.MeshBasicMaterial({ map: B.letreiro([destino], { w: 512, h: 100, fundo: "#14161a", cor: "#ffb84a" }) }); L.por(new THREE.PlaneGeometry(1.85, .36), md, B.matriz(C / 2 + .035, 2.74, 0, 0, Math.PI / 2, 0)); L.por(new THREE.PlaneGeometry(1.7, .3), md, B.matriz(1.7, 2.68, -W / 2 - .025, 0, Math.PI, 0));
-  for (const z of [-.88, .88]) { L.bloco(C / 2 + .02, .78, z, .05, .2, .36, B.aceso(0xfff0cf, noite ? 7 : 1.1)); L.bloco(-C / 2 - .02, .85, z, .05, .34, .16, B.aceso(0xff2a18, noite ? 3 : .8)); }
-  for (const x of [C / 2 - 2.3, -C / 2 + 2.6]) for (const s of [-1, 1]) { L.por(new THREE.CylinderGeometry(.56, .56, .04, 24).rotateX(Math.PI / 2), pr, B.matriz(x, .5, s * (W / 2 + .003))); L.por(new THREE.CylinderGeometry(.47, .47, .28, 24).rotateX(Math.PI / 2), pr, B.matriz(x, .47, s * (W / 2 - .1))); L.por(new THREE.CylinderGeometry(.24, .24, .3, 16).rotateX(Math.PI / 2), B.mat(0xb9bcc0, .35, .8), B.matriz(x, .47, s * (W / 2 - .095))); }
-  for (const s of [-1, 1]) L.barra([C / 2 - .05, 2.5, s * (W / 2 - .1)], [C / 2 + .34, 2.1, s * (W / 2 + .12)], .025, pr); L.bloco(-1.5, 3.02, 0, 3, .2, 1.5, br); L.fechar(); return g;
 }
 
 // ---------- a rua: corre ao longo de x; z0 é a beira da calçada do lado do passeio, e +z se afasta dele ----------
