@@ -1,5 +1,6 @@
 // O apartamento: um 1DK pequeno de prédio antigo no Japão. Entrada rebaixada (玄関), corredor com cozinha, banheiro de peça única
-// (ユニットバス), sala com kotatsu e cama, e varanda. A estante e a mesa de trabalho entram pela casa.js.
+// (ユニットバス), sala de tatame com kotatsu e cama, e varanda. A estante e a mesa de trabalho, sobre uma faixa de tábua, entram pela casa.js.
+// Os rastros de quem mora aqui ficam em vida-casa.js. A varanda dá para o leste; a janela em cima dos livros, para o oeste, é por onde entra o sol da tarde.
 //
 //        x: XV ... XE ................ XD
 //   ZF    [varanda][ estante | mesa    ]
@@ -9,7 +10,8 @@
 //   ZE                         [entrada, porta    ]
 import * as THREE from "three";
 import { LUGAR } from "./bancada3d.js";
-import { mat, caixa, cano, torno, bola, cabo, placa, grupo, muro, pintar, madeira } from "./formas3d.js";
+import { mat, caixa, cano, torno, bola, cabo, placa, grupo, muro as muroCru, pintar } from "./formas3d.js";
+import { real } from "./materiais-casa.js";
 
 export const ZF = -.3;
 const XE = -2.75, XD = 2.95, ZP = 3.25, TETO = 2.45, E = .1;   // E: espessura das paredes
@@ -17,35 +19,61 @@ const XC = 1.35, ZE = 6.6, ZG = 5.55, DEGRAU = .13;            // corredor come�
 const XB = -.45, ZB = 5.25;                                    // banheiro: de XB a XC, de ZP a ZB
 const XV = -3.9, V0 = .15, V1 = 3.1;                           // varanda
 const J0 = .5, J1 = 2.1, JH = 2.02;                            // porta de vidro da varanda
+export const JANELA = { x: XD, z0: .84, z1: 2.16, y0: .98, y1: 1.86 };  // janela do poente, na parede da direita
+export const ZT = .74;                                          // daqui até ZP, tatame; antes, a faixa de tábua
+export const SALA = { XE, XD, ZP, ZF, TETO, XC, ZE, ZG, DEGRAU };
 const VP = [1.62, 2.5], VB = [4.2, 4.95], VH = 2.02;           // vãos: sala/corredor (em x) e banheiro (em z)
+export const SOL = new THREE.Vector3(.866, .37, -.335).normalize(); // de onde vem o sol da tarde
+const ALVO_DO_SOL = new THREE.Vector3(.3, .4, 1.7);
 const JP = `"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif`;
 
 const grao = (g, w, h, n, a) => { for (let i = 0; i < n; i++) { g.fillStyle = Math.random() < .5 ? `rgba(90,70,45,${a})` : `rgba(255,255,255,${a * 1.6})`; g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 3, 1 + Math.random() * 2); } };
 const rep = (t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
 
-export function montarApartamento(cena, { chuva = false } = {}) {
-  const PAREDE = mat(0xffffff, .95, 0, { map: rep(pintar(512, 512, (g, w, h) => { g.fillStyle = "#e9e2d3"; g.fillRect(0, 0, w, h); grao(g, w, h, 9000, .05); })) });
-  const PISO = mat(0xffffff, .42, 0, { map: madeira([26, 38, 37], [1, 1], 6) }), MADEIRA = mat(0xffffff, .5, 0, { map: madeira([27, 40, 40]) }), CLARA = mat(0xffffff, .55, 0, { map: madeira([33, 42, 62]) });
+const muro = (...a) => { const o = muroCru(...a); o.userData.continuo = true; return o; };
+
+export function montarApartamento(cena, { chuva = false, hora = "noite" } = {}) {
+  const tarde = hora === "tarde";
+  const PAREDE = real("parede", 0xffffff, .5), TATAMI = real("tatami", 0xffffff, 1.3), FORRO = real("forro"), HERI = mat(0x2f3a2c, .9);
+  const PISO = real("piso", 0xffffff, .8, .8), MADEIRA = real("madeira-clara", 0xa87a52), CLARA = real("madeira-clara", 0xe4c8a4);
   const AZULEJO = mat(0xffffff, .22, 0, { map: rep(pintar(512, 512, (g, w, h) => { g.fillStyle = "#c9cdc6"; g.fillRect(0, 0, w, h); for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { g.fillStyle = `hsl(90,8%,${90 + Math.random() * 5}%)`; g.fillRect(x * 64 + 2, y * 64 + 2, 60, 60); } })) });
-  const PEDRA = mat(0xffffff, .7, 0, { map: rep(pintar(512, 512, (g, w, h) => { g.fillStyle = "#77736b"; g.fillRect(0, 0, w, h); for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { g.fillStyle = `hsl(35,6%,${43 + Math.random() * 9}%)`; g.fillRect(x * 128 + 3, y * 128 + 3, 122, 122); } grao(g, w, h, 6000, .1); })) });
-  const CONCRETO = mat(0x8f8c88, .95), BRANCO = mat(0xf1ede3, .55), LOUCA = mat(0xf7f6f2, .14), ESCURO = mat(0x222326, .6, .2), ACO = mat(0xbfc2c5, .3, .9), INOX = mat(0xd2d5d8, .24, .95), PRETO = mat(0x17181a, .35, .1), LATAO = mat(0xb08a45, .35, .85), VERMELHO = mat(0xb3322a, .55), LARANJA = mat(0xec8a1f, .6), VERDE = mat(0x3f7146, .65, 0, { side: THREE.DoubleSide });
+  const PEDRA = real("pedra");
+  const CONCRETO = real("concreto"), BRANCO = mat(0xf1ede3, .55), LOUCA = mat(0xf7f6f2, .14), ESCURO = mat(0x222326, .6, .2), ACO = mat(0xbfc2c5, .3, .9), INOX = mat(0xd2d5d8, .24, .95), PRETO = mat(0x17181a, .35, .1), LATAO = mat(0xb08a45, .35, .85), VERMELHO = mat(0xb3322a, .55), LARANJA = mat(0xec8a1f, .6), VERDE = mat(0x3f7146, .65, 0, { side: THREE.DoubleSide });
   const VIDRO = mat(0x9fb6c8, .04, .2, { transparent: true, opacity: .1, depthWrite: false });
-  const P = (x0, x1, z0, z1, y0 = 0, y1 = TETO, m = PAREDE) => muro(cena, x0, x1, y0, y1, z0, z1, m);
+  const F = .0005, P = (x0, x1, z0, z1, y0 = 0, y1 = TETO, m = PAREDE) => muro(cena, x0 - F, x1 + F, y0 - F, y1 + F, z0 - F, z1 + F, m); // F: folga para não abrir fresta entre dois panos de parede
 
   // ---------- paredes, pisos e tetos ----------
-  P(XE - E, XD + E, ZF - E, ZF); P(XD, XD + E, ZF, ZE + E, -DEGRAU);                                 // fundo e direita
+  P(XE - E, XD + E, ZF - E, ZF); { const J = JANELA; P(XD, XD + E, ZF, J.z0, -DEGRAU); P(XD, XD + E, J.z1, ZE + E, -DEGRAU); P(XD, XD + E, J.z0, J.z1, -DEGRAU, J.y0); P(XD, XD + E, J.z0, J.z1, J.y1); }                                 // fundo e direita
   P(XE - E, XE, ZF, J0); P(XE - E, XE, J1, ZP + E); P(XE - E, XE, J0, J1, JH);                         // lado da varanda
   P(XE, VP[0], ZP, ZP + E); P(VP[1], XD, ZP, ZP + E); P(...VP, ZP, ZP + E, VH);                       // sala / corredor
   P(XC - E, XC, ZP + E, VB[0]); P(XC - E, XC, VB[1], ZE, -DEGRAU); P(XC - E, XC, ...VB, VH);           // corredor / banheiro
   P(XC - E, XD, ZE, ZE + E, -DEGRAU); P(XB - E, XB, ZP + E, ZB + E); P(XB, XC - E, ZB, ZB + E);
   muro(cena, XE, XD, -.06, 0, ZF, ZP + E, PISO, 2.4); muro(cena, XC, XD, -.06, 0, ZP + E, ZG, PISO, 2.4); caixa(cena, XD - XC, DEGRAU + .01, .05, (XC + XD) / 2, -DEGRAU, ZG, MADEIRA, .004);
   muro(cena, XC, XD, -DEGRAU - .06, -DEGRAU, ZG, ZE, PEDRA, .8);
-  const TETOM = mat(0xf0ebdf, 1); muro(cena, XE, XD, TETO, TETO + .05, ZF, ZP + E, TETOM); muro(cena, XB - E, XD, TETO, TETO + .05, ZP + E, ZE, TETOM);
+  const TETOM = mat(0xf0ebdf, 1); muro(cena, XE, XD, TETO, TETO + .05, ZF, ZP + E, FORRO); muro(cena, XB - E, XD, TETO, TETO + .05, ZP + E, ZE, TETOM);
+  // tatame de três fileiras desencontradas, com a barra de pano verde nos lados compridos, e a soleira que o separa da tábua
+  { const L = (XD - XE) / 3, F = (ZP - ZT - .05) / 3; for (let f = 0; f < 3; f++) for (let k = 0; k < (f === 1 ? 4 : 3); k++) { const x0 = f === 1 ? XE + Math.max(0, k - .5) * L : XE + k * L, x1 = f === 1 ? XE + Math.min(3, k + .5) * L : x0 + L, z = ZT + .05 + (f + .5) * F, e = caixa(cena, x1 - x0 - .003, .012, F - .056, (x0 + x1) / 2, 0, z, TATAMI, 0); for (const s of [-1, 1]) caixa(cena, x1 - x0 - .003, .0125, .027, (x0 + x1) / 2, 0, z + s * (F / 2 - .0145), HERI, 0); } caixa(cena, XD - XE, .014, .05, (XE + XD) / 2, 0, ZT + .025, MADEIRA, .002); }
+  // pilares nos cantos, a régua que corre na altura das portas (長押) e as ripas do forro
+  for (const [x, z] of [[XE + .045, ZF + .045], [XD - .045, ZF + .045], [XE + .045, ZP - .045], [XD - .045, ZP - .045]]) caixa(cena, .09, TETO, .09, x, 0, z, MADEIRA, .004);
+  caixa(cena, .022, .075, ZP - ZF - .18, XD - .011, 1.93, (ZF + ZP) / 2, MADEIRA, .003); caixa(cena, XD - VP[1] - .1, .075, .022, (XD + VP[1]) / 2 - .02, VH, ZP - .011, MADEIRA, .003);
+  for (let x = XE + .48; x < XD - .1; x += .475) caixa(cena, .03, .028, ZP - ZF, x, TETO - .028, (ZF + ZP) / 2, MADEIRA, .003);
   // rodapés e moldura do teto da sala
   for (const [h, y] of [[.07, 0], [.04, TETO - .04]]) { caixa(cena, XD - XE, h, .014, (XE + XD) / 2, y, ZF + .007, MADEIRA, 0); caixa(cena, .014, h, ZP - ZF, XD - .007, y, (ZF + ZP) / 2, MADEIRA, 0); const w = (y ? XD : VP[0]) - XE; caixa(cena, w, h, .014, XE + w / 2, y, ZP - .007, MADEIRA, 0); }
   // batentes
   const batenteX = (x0, x1, z, h) => { for (const x of [x0, x1]) caixa(cena, .05, h, E + .04, x, 0, z, MADEIRA, .003); caixa(cena, x1 - x0 + .1, .05, E + .04, (x0 + x1) / 2, h, z, MADEIRA, .003); };
   batenteX(...VP, ZP + E / 2, VH); for (const z of VB) caixa(cena, E + .04, VH, .05, XC - E / 2, 0, z, BRANCO, .003); caixa(cena, E + .04, .05, VB[1] - VB[0] + .1, XC - E / 2, VH, (VB[0] + VB[1]) / 2, BRANCO, .003);
+
+  // ---------- janela do poente: caixilho de madeira e vidro de desenho (型板ガラス), que deixa passar a luz e não a vista ----------
+  { const { z0, z1, y0, y1 } = JANELA, zc = (z0 + z1) / 2, L = z1 - z0, H = y1 - y0, X = XD + E / 2;
+    for (const z of [z0 - .02, z1 + .02]) caixa(cena, E + .05, H + .1, .05, X - .01, y0 - .05, z, MADEIRA, .003); caixa(cena, E + .05, .05, L + .09, X - .01, y1, zc, MADEIRA, .003); caixa(cena, E + .13, .03, L + .16, X - .045, y0 - .03, zc, MADEIRA, .004);
+    const VISTA = pintar(512, 512, (g, w, h) => { // o que se adivinha do outro lado: céu, um telhado e uma árvore, borrados pelo vidro
+      const c = g.createLinearGradient(0, 0, 0, h); (tarde ? [[0, "#ffe0a4"], [.55, "#ffc36c"], [1, "#d98f4c"]] : [[0, "#141b30"], [.6, "#2b2c42"], [1, "#4a3a34"]]).forEach(([p, k]) => c.addColorStop(p, k)); g.fillStyle = c; g.fillRect(0, 0, w, h);
+      g.filter = "blur(16px)"; g.fillStyle = tarde ? "rgba(120,74,48,.55)" : "rgba(8,10,20,.7)"; g.beginPath(); g.moveTo(-40, 400); g.lineTo(150, 330); g.lineTo(330, 400); g.lineTo(330, 540); g.lineTo(-40, 540); g.fill(); g.beginPath(); g.arc(440, 330, 90, 0, 7); g.fill(); if (!tarde) { g.fillStyle = "rgba(255,190,110,.75)"; g.beginPath(); g.arc(250, 455, 26, 0, 7); g.fill(); } g.filter = "none";
+      for (let i = 0; i < 2600; i++) { const x = Math.random() * w, y = Math.random() * h, r = 3 + Math.random() * 6; g.strokeStyle = Math.random() < .5 ? "rgba(255,255,255,.10)" : "rgba(60,30,10,.09)"; g.lineWidth = 1.2; g.beginPath(); g.arc(x, y, r, Math.random() * 6, Math.random() * 6 + 2); g.stroke(); }
+    });
+    const v = placa(cena, L, H, XD + E * .7, y0 + H / 2, zc, new THREE.MeshBasicMaterial({ map: VISTA })); v.rotation.y = -Math.PI / 2; v.receiveShadow = v.castShadow = false; v.name = "vidro";
+    for (const [z, x] of [[z0 + L * .26, X - .012], [z1 - L * .26, X + .016]]) { const w = L * .52; for (const d of [-w / 2 + .018, 0, w / 2 - .018]) caixa(cena, .022, H, d ? .036 : .016, x, y0, z + d, CLARA, .002); for (const y of [0, H * .36, H * .68, H - .036]) caixa(cena, .0215, y && y < H * .9 ? .016 : .036, w, x, y0 + y, z, CLARA, .002); }
+    const f = cano(cena, .008, .008, .012, X - .03, y0 + H * .45, zc, LATAO, 16); f.rotation.z = Math.PI / 2; }
 
   // ---------- varanda ----------
   muro(cena, XV - .06, XE - E, -.2, -.06, V0, V1, CONCRETO); muro(cena, XV - .06, XE - E, TETO, TETO + .12, V0, V1, CONCRETO); for (const z of [V0 - .06, V1]) muro(cena, XV - .06, XE - E, -.2, TETO, z, z + .06, mat(0xcfc9bd, .95));
@@ -74,13 +102,13 @@ export function montarApartamento(cena, { chuva = false } = {}) {
 
   // kotatsu: tampo, coberta que cai até o chão, almofadas e o que está em cima
   const KX = .3, KZ = 1.72, kot = grupo(cena, KX, 0, KZ), coberta = pintar(512, 512, (g, w, h) => { g.fillStyle = "#8e3f38"; g.fillRect(0, 0, w, h); for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { g.strokeStyle = (x + y) % 2 ? "#e6c98f" : "#c98f62"; g.lineWidth = 4; for (const r of [28, 18, 8]) { g.beginPath(); g.arc(x * 64 + 32, y * 64 + 44, r, Math.PI, 0); g.stroke(); } } });
-  { const geo = new THREE.PlaneGeometry(1.36, 1.36, 56, 56).rotateX(-Math.PI / 2), p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), m = Math.max(Math.abs(x), Math.abs(z)), q = Math.max(0, m - .4) / .28, ang = Math.atan2(z, x); p.setY(i, .37 * (1 - q * q * (3 - 2 * q)) + .012 + (q > .05 ? Math.sin(ang * 22) * .014 * q * (1.2 - q) * 2.4 : 0)); } geo.computeVertexNormals(); const o = new THREE.Mesh(geo, mat(0xffffff, 1, 0, { map: coberta })); o.castShadow = o.receiveShadow = true; kot.add(o); }
+  // a coberta é um pano de verdade, simulado no Blender (coberta.glb); aqui, só o desenho
+  const panos = { coberta: mat(0xffffff, 1, 0, { map: coberta, side: THREE.DoubleSide }) }; coberta.wrapS = coberta.wrapT = THREE.RepeatWrapping;
   caixa(kot, .84, .035, .84, 0, .385, 0, MADEIRA, .01);
-  caixa(cena, 1.9, .008, 1.72, KX, 0, KZ, mat(0xb9ab92, 1), .003);
-  for (const [x, z, r, c] of [[-.82, .02, .05, 0x3f5f56], [.82, -.05, -.08, 0x3f5f56], [0, -.78, .03, 0xb98a3c]]) { const a = caixa(kot, .46, .075, .46, x, .01, z, mat(c, 1), .037); a.rotation.y = r; }
+  for (const [x, z, r, c] of [[-1.02, .12, .05, 0x3f5f56], [1.1, -.2, -.35, 0x3f5f56], [-.02, -.98, .16, 0xb98a3c]]) { const a = caixa(kot, .46, .075, .46, x, .012, z, real("tecido", c, 1.4), .037); a.rotation.y = r; }
   const tj = grupo(kot, .2, .42, .16); torno(tj, [[0, 0], [.05, 0], [.095, .04], [.1, .048], [.092, .046], [.046, .008], [0, .006]], 0, 0, 0, MADEIRA); for (const [x, y, z] of [[-.035, .035, .02], [.035, .035, .025], [0, .035, -.04], [.003, .078, .002]]) { const m = bola(tj, .031, x, y, z, LARANJA); m.scale.y = .82; cano(tj, .004, .004, .004, x, y + .0245, z, VERDE, 6); } // mexericas
-  for (const [x, z] of [[-.22, .22], [-.05, -.24]]) { const c = grupo(kot, x, .42, z); torno(c, [[0, 0], [.022, 0], [.03, .012], [.032, .06], [.029, .06], [.027, .013], [0, .01]], 0, 0, 0, mat(0x5a6f78, .35)); cano(c, .0275, .0275, .001, 0, .047, 0, mat(0x7c8432, .15)).castShadow = false; }
-  const rev = caixa(kot, .21, .008, .28, -.2, .42, -.08, mat(0xffffff, .5, 0, { map: pintar(420, 560, (g, w, h) => { g.fillStyle = "#e8c23a"; g.fillRect(0, 0, w, h); g.fillStyle = "#1c1a16"; g.font = `900 84px ${JP}`; g.fillText("写真生活", 26, 104); g.fillRect(90, 220, 240, 150); g.fillRect(170, 180, 80, 50); g.fillStyle = "#8d9299"; g.beginPath(); g.arc(210, 298, 62, 0, 7); g.fill(); g.fillStyle = "#18243a"; g.beginPath(); g.arc(210, 298, 42, 0, 7); g.fill(); g.fillStyle = "#b3322a"; g.font = `700 38px ${JP}`; g.fillText("特集 中古カメラ", 60, 470); }) }), .001); rev.rotation.y = .3;
+  for (const [x, z] of [[-.27, .24], [.2, -.2]]) { const c = grupo(kot, x, .42, z); torno(c, [[0, 0], [.022, 0], [.03, .012], [.032, .06], [.029, .06], [.027, .013], [0, .01]], 0, 0, 0, mat(0x5a6f78, .35)); cano(c, .0275, .0275, .001, 0, .047, 0, mat(0x7c8432, .15)).castShadow = false; }
+  const rev = caixa(kot, .21, .008, .28, -.29, .42, .02, mat(0xffffff, .5, 0, { map: pintar(420, 560, (g, w, h) => { g.fillStyle = "#e8c23a"; g.fillRect(0, 0, w, h); g.fillStyle = "#1c1a16"; g.font = `900 84px ${JP}`; g.fillText("写真生活", 26, 104); g.fillRect(90, 220, 240, 150); g.fillRect(170, 180, 80, 50); g.fillStyle = "#8d9299"; g.beginPath(); g.arc(210, 298, 62, 0, 7); g.fill(); g.fillStyle = "#18243a"; g.beginPath(); g.arc(210, 298, 42, 0, 7); g.fill(); g.fillStyle = "#b3322a"; g.font = `700 38px ${JP}`; g.fillText("特集 中古カメラ", 60, 470); }) }), .001); rev.rotation.y = .3;
 
   // televisão num móvel baixo, com videogame
   const tv = grupo(cena, .03, 0, ZP - .19, Math.PI);
@@ -107,7 +135,7 @@ export function montarApartamento(cena, { chuva = false } = {}) {
   const dar = grupo(bx, .02, .792, 0); torno(dar, [[0, 0], [.04, .003], [.055, .03], [.055, .06], [.045, .09], [.025, .108], [0, .113]], 0, 0, 0, VERMELHO); const rosto = bola(dar, .036, 0, .067, .027, mat(0xefdcc0, .7)); rosto.scale.set(1, .85, .8); for (const s of [-1, 1]) { const o = bola(dar, .0105, s * .014, .072, .052, LOUCA); o.scale.z = .5; if (s < 0) bola(dar, .0045, s * .014, .072, .057, PRETO); cabo(dar, [[s * .005, .088, .05], [s * .018, .092, .048], [s * .028, .085, .042]], .0024, PRETO, 8); } // um olho só: o desejo ainda não se realizou
   // o gato da sorte e a planta vêm prontos (objetos3d.js)
   const quadro = (pai, x, y, z, tipo, l = .42) => { const q = grupo(pai, x, y, z); caixa(q, l, l * .76, .02, 0, 0, .01, ESCURO, .003); placa(q, l - .03, l * .76 - .03, 0, l * .38, .0206, BRANCO); placa(q, l * .7, l * .5, 0, l * .38, .0212, FOTOS[tipo]); };
-  quadro(bx, -.24, 1.24, -.155, 0); quadro(bx, .24, 1.24, -.155, 1); quadro(cena, -2.05, 1.42, ZF, 2, .5);
+  for (const [x, t] of [[.32, 0], [-.18, 1]]) quadro(grupo(cena, x, 0, ZP, Math.PI), 0, 1.3, 0, t); quadro(cena, -2.05, 1.42, ZF, 2, .5);
   // relógio de parede e calendário
   const rel = grupo(cena, XD - .005, 1.86, 2.62, -Math.PI / 2); const ar0 = cano(rel, .14, .14, .03, 0, -.015, .015, MADEIRA, 48); ar0.rotation.x = Math.PI / 2; const mos = new THREE.Mesh(new THREE.CircleGeometry(.124, 48), mat(0xffffff, .4, 0, { map: pintar(512, 512, (g) => { g.fillStyle = "#f7f3e6"; g.fillRect(0, 0, 512, 512); g.translate(256, 256); g.fillStyle = "#222"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = "600 52px system-ui"; for (let i = 1; i <= 12; i++) g.fillText(i, Math.sin(i * Math.PI / 6) * 196, -Math.cos(i * Math.PI / 6) * 196); g.lineCap = "round"; for (const [a, l, w] of [[8.8 / 12, 105, 15], [48 / 60, 160, 9]]) { g.lineWidth = w; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.sin(a * 6.283) * l, -Math.cos(a * 6.283) * l); g.stroke(); } }) })); mos.position.z = .031; rel.add(mos);
   const cal = grupo(cena, XD - .004, 1.15, 2.62, -Math.PI / 2); placa(cal, .3, .42, 0, .2, .002, mat(0xffffff, .8, 0, { map: pintar(480, 672, (g, w, h) => { g.fillStyle = "#fbf8ef"; g.fillRect(0, 0, w, h); const c = g.createLinearGradient(0, 0, 0, 290); c.addColorStop(0, "#27406e"); c.addColorStop(1, "#e59a86"); g.fillStyle = c; g.fillRect(0, 0, w, 290); g.fillStyle = "#51608f"; g.beginPath(); g.moveTo(30, 290); g.lineTo(215, 110); g.lineTo(262, 110); g.lineTo(450, 290); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.moveTo(215, 110); g.lineTo(262, 110); g.lineTo(296, 142); g.lineTo(240, 156); g.lineTo(184, 141); g.fill(); g.fillStyle = "#1f1f1f"; g.font = `800 44px ${JP}`; g.fillText("12月", 24, 348); g.font = "600 27px system-ui"; for (let i = 0; i < 31; i++) { const k = i + 2; g.fillStyle = k % 7 === 0 ? "#c0392b" : "#333"; g.fillText(i + 1, 30 + k % 7 * 62, 410 + (k / 7 | 0) * 46); } }) }));
@@ -163,9 +191,13 @@ export function montarApartamento(cena, { chuva = false } = {}) {
   const toalha = placa(cena, .34, .62, XC + .02, 1.25, 3.72, mat(0x9db3a6, 1)); toalha.rotation.y = Math.PI / 2; const tb = cano(cena, .008, .008, .44, XC + .035, 0, 3.72, INOX, 12); tb.rotation.x = Math.PI / 2; tb.position.y = 1.57;
 
   // ---------- luz: só a da sala faz sombra; as outras são curtas, para não vazar pelas paredes ----------
+  // (é a luz de quando não há luz gravada para a hora; ver luz-gravada.js)
   cena.add(new THREE.HemisphereLight(0xfff1dc, 0x5b4632, .72));
   const luz = (cor, f, d, x, y, z, q = 1.5) => { const l = new THREE.PointLight(cor, f, d, q); l.position.set(x, y, z); cena.add(l); return l; };
   const sol = luz(0xffe2b8, 5.2, 9, KX, TETO - .36, KZ); sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024); sol.shadow.bias = -.002; sol.shadow.normalBias = .015; sol.shadow.camera.near = .25; sol.shadow.radius = 3;
+  if (tarde) { // a lâmpada da sala apagada, e o sol baixo entrando pela janela do poente
+    sol.intensity = 0; sol.castShadow = false; const s = new THREE.DirectionalLight(0xffb566, 7); s.position.copy(SOL).multiplyScalar(6).add(ALVO_DO_SOL); s.target.position.copy(ALVO_DO_SOL); s.castShadow = true; s.shadow.mapSize.set(2048, 2048); Object.assign(s.shadow.camera, { left: -4, right: 4, top: 3, bottom: -3, near: .5, far: 14 }); s.shadow.bias = -.0006; s.shadow.normalBias = .012; cena.add(s, s.target);
+  }
   luz(0xffe8c4, 2.4, 3.6, 2.05, TETO - .2, 5.0); luz(0xf4f8ff, 1.5, 2.4, .5, 1.95, 4.5); luz(0x8d8cff, 1.2, 3.4, XE - .5, 1.7, 1.4);
 
   // ---------- por onde dá para andar ----------
@@ -184,5 +216,5 @@ export function montarApartamento(cena, { chuva = false } = {}) {
   // área que a mira pega para dormir (ela inteira)
   const cama = new THREE.Mesh(new THREE.BoxGeometry(FX1 - FX0, .62, ZP - FZ0), new THREE.MeshBasicMaterial({ visible: false }));
   cama.position.set(XM, .31, (FZ0 + ZP) / 2); cama.userData.abre = "cama"; cena.add(cama);
-  return { solidos, dentro, chao, porta, cama };
+  return { solidos, dentro, chao, porta, cama, panos };
 }

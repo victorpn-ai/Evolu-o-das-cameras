@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cantinho em quatro versões</title>
+<meta name="claude:search" content="Comparador 3D interativo de um canto de sala japonesa com tatame, mesa baixa e janela de papel, mostrado em quatro versões: texturas desenhadas em código, texturas fotografadas, luz pré-calculada e uma simples com sinais de vida e movimento. Dá para girar a vista, alternar as versões no mesmo ângulo e medir a velocidade no próprio computador.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1a16);--ink:light-dark(#22251c,#f2efe2);--fraco:light-dark(#5c6150,#b9b8a4);--tatami:light-dark(#d5dbae,#3c4229);--anil:light-dark(#234a86,#8fb4ee);--sobre:light-dark(#fff,#10203a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+.l{max-width:1240px;margin:auto;padding:0 16px}
+header{background:var(--tatami);padding:20px 0 16px}
+h1{font-weight:900;font-size:clamp(30px,4.4vw,44px);line-height:1.05;margin:0 0 6px}header p{margin:0;max-width:68ch}
+#palco{position:relative;height:min(78vh,860px);min-height:440px;background:#14130f;touch-action:none;cursor:grab}#palco:active{cursor:grabbing}
+canvas{width:100%;height:100%;display:block}
+#nomes{position:absolute;inset:0;display:grid;pointer-events:none}.varias #nomes{grid-template:1fr 1fr/1fr 1fr}#nomes span{padding:10px 14px;color:#fff;font-weight:700;text-shadow:0 1px 6px #000}.varias #nomes span:nth-child(even){border-left:2px solid #fff}.varias #nomes span:nth-child(n+3){border-top:2px solid #fff}
+#espera{position:absolute;inset:0;display:grid;place-items:center;color:#fff;text-align:center;padding:20px}
+.bot{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0}
+button{font:700 16px/1.2 inherit;font-family:inherit;min-height:44px;padding:8px 16px;border:2px solid var(--anil);background:none;color:var(--anil);border-radius:4px;cursor:pointer}button[aria-pressed=true]{background:var(--anil);color:var(--sobre)}button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.v{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding:18px 0 34px}h2{font-size:22px;font-weight:900;line-height:1.2;margin:0 0 6px}.v p{margin:0 0 10px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px}dt{color:var(--fraco)}dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+#fim{background:var(--tatami);padding:22px 0 30px}#fim p{max-width:70ch;margin:0 0 10px}small{color:var(--fraco);font-size:14px}
+@media(max-width:1000px){.v{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.v{grid-template-columns:1fr}#palco{height:70vh;touch-action:pan-y}#nomes span{font-size:14px;padding:8px}}
+</style>
+</head>
+<body>
+<header><div class="l"><h1>Cantinho em quatro versões</h1><p>A forma do canto e a câmera são iguais. A 4 é a 1 com rastros de quem estava ali e coisas que se mexem. Arraste para girar, use a roda do mouse para chegar perto e as teclas de 1 a 4 para trocar no mesmo lugar.</p></div></header>
+<div id="palco"><canvas id="tela"></canvas><div id="nomes"></div><div id="espera">Montando o cantinho…</div></div>
+<div class="l">
+  <div class="bot" id="botoes"><button id="b0" data-v="0">Quatro lado a lado</button><button id="b1" data-v="1">1 · Como é hoje</button><button id="b2" data-v="2">2 · Texturas reais</button><button id="b3" data-v="3">3 · Texturas e luz gravada</button><button id="b4" data-v="4">4 · Simples, com vida</button><button id="volta">Voltar a vista</button></div>
+  <div class="v" id="fichas"></div>
+</div>
+<section id="fim"><div class="l"><h2>Qual roda melhor no seu computador?</h2><p id="medida">O botão desenha cada versão várias vezes, em 1920 × 1080, e mostra quanto tempo um quadro leva. Quanto menor, melhor; 8 ms já dão 120 quadros por segundo.</p><button id="medir">Medir agora</button>
+<p style="margin-top:18px"><small>Texturas: Poly Haven (CC0). Câmera Pentax Spotmatic F e planta: modelos que já estão no jogo. Luz da versão 3 gravada no Blender (Cycles).</small></p></div></section>
+<script type="importmap">{"imports":{"three":"../../jogo/vendor/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from "three";
+import { novoRenderizador, versao } from "./versoes.js";
+const $ = (i) => document.getElementById(i), palco = $("palco"), tela = $("tela");
+const NOMES = ["", "Como é hoje", "Texturas reais", "Texturas e luz gravada", "Simples, com vida"], TODAS = [1, 2, 3, 4], PARADO = matchMedia("(prefers-reduced-motion: reduce)");
+const PESOS = await fetch("./pesos.json").then(r => r.json());
+const r = novoRenderizador(tela), cam = new THREE.PerspectiveCamera(47, 1.6, .03, 40), cenas = [];
+// olhar em volta de um ponto do canto, sem atravessar as paredes nem sair do quarto
+const INI = { a: .548, h: .27, d: 2.78 }, ALVO = new THREE.Vector3(.9, .56, .62), v = { ...INI };
+const teto = (n, a, b) => Math.min(b, Math.max(a, n));
+function mirar() {
+  v.a = teto(v.a, .12, 1.3); v.h = teto(v.h, .02, .72); v.d = teto(v.d, .75, 2.78);
+  let d = v.d; const dir = new THREE.Vector3(Math.sin(v.a) * Math.cos(v.h), Math.sin(v.h), Math.cos(v.a) * Math.cos(v.h));
+  d = Math.min(d, (2.62 - ALVO.x) / Math.max(dir.x, .01), (2.94 - ALVO.z) / Math.max(dir.z, .01)); cam.position.copy(ALVO).addScaledVector(dir, d); cam.lookAt(ALVO);
+}
+let modo = -1, pedido = 0, quadro = 0, medindo = false; const pronta = new Set();
+function desenhar(agora, soVida) {
+  if (!soVida) pedido = 0; const W = palco.clientWidth, H = palco.clientHeight, dpr = Math.min(devicePixelRatio, 2); if (r.getPixelRatio() !== dpr) r.setPixelRatio(dpr); const s = r.getSize(new THREE.Vector2()); if (s.x !== W || s.y !== H) r.setSize(W, H, false);
+  mirar(); const lista = modo ? [modo] : TODAS, K = lista.length > 1 ? 2 : 1; r.setScissorTest(true);
+  lista.forEach((n, i) => { if (!cenas[n] || (soVida && n !== 4)) return; const q = [W / K * (i % K), H - H / K * (Math.floor(i / K) + 1), W / K, H / K]; r.setViewport(...q); r.setScissor(...q); cam.aspect = q[2] / q[3]; cam.fov = teto(2 * Math.atan(Math.tan(47 * Math.PI / 360) * Math.max(1, 1.45 / cam.aspect)) * 180 / Math.PI, 30, 78); cam.updateProjectionMatrix(); if (!pronta.has(n)) { r.shadowMap.needsUpdate = true; pronta.add(n); } if (n === 4) { cenas[4].userData.andar(agora / 1000, cam); if (quadro++ % 3 === 0) r.shadowMap.needsUpdate = true; } r.render(cenas[n], cam); });
+}
+// só a versão 4 se mexe: as outras ficam como foram desenhadas
+(function vida(t) { requestAnimationFrame(vida); if (t && cenas[4] && !pedido && !medindo && !PARADO.matches && (!modo || modo === 4)) desenhar(t, true); })();
+const pedir = () => { pedido ||= requestAnimationFrame(desenhar); };
+function escolher(n) { modo = n; for (const b of $("botoes").querySelectorAll("[data-v]")) b.setAttribute("aria-pressed", +b.dataset.v === n); palco.classList.toggle("varias", !n); $("nomes").replaceChildren(...(n ? [n] : TODAS).map(i => Object.assign(document.createElement("span"), { textContent: `${i} · ${NOMES[i]}` }))); pedir(); }
+$("botoes").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.id === "volta") { Object.assign(v, INI); pedir(); } else escolher(+b.dataset.v); });
+addEventListener("keydown", e => { if (/^[0-4]$/.test(e.key) && !e.ctrlKey && !e.metaKey) escolher(+e.key); });
+const dedos = new Map(); let pinca = 0;
+palco.addEventListener("pointerdown", e => { dedos.set(e.pointerId, e); palco.setPointerCapture(e.pointerId); pinca = 0; });
+palco.addEventListener("pointermove", e => { const a = dedos.get(e.pointerId); if (!a) return; if (dedos.size === 1) { v.a -= (e.clientX - a.clientX) * .005; v.h += (e.clientY - a.clientY) * .004; } dedos.set(e.pointerId, e); if (dedos.size === 2) { const [p, q] = [...dedos.values()], l = Math.hypot(p.clientX - q.clientX, p.clientY - q.clientY); if (pinca) v.d *= pinca / l; pinca = l; } pedir(); });
+for (const t of ["pointerup", "pointercancel"]) palco.addEventListener(t, e => { dedos.delete(e.pointerId); pinca = 0; });
+palco.addEventListener("wheel", e => { e.preventDefault(); v.d *= Math.exp(e.deltaY * .001); pedir(); }, { passive: false });
+new ResizeObserver(pedir).observe(palco);
+
+const num = (n) => n.toLocaleString("pt-BR");
+$("fichas").innerHTML = PESOS.map((p, i) => `<section><h2>${i + 1} · ${NOMES[i + 1]}</h2><p>${p.texto}</p><dl><dt>Baixar este canto</dt><dd>${p.baixar}</dd><dt>Memória de vídeo em imagens</dt><dd>${p.memoria}</dd><dt>Triângulos</dt><dd>${num(p.triangulos)}</dd><dt>Luzes calculadas por quadro</dt><dd>${p.luzes}</dd><dt>Tempo de um quadro aqui</dt><dd id="ms${i + 1}">não medido</dd></dl></section>`).join("");
+
+$("medir").addEventListener("click", async () => {
+  if (cenas.filter(Boolean).length < 4) return; medindo = true;
+  const b = $("medir"), gl = r.getContext(), alvo = new THREE.WebGLRenderTarget(1920, 1080, { samples: 4 }), px = new Uint8Array(4), soma = [0, 0, 0, 0, 0]; b.disabled = true; b.textContent = "Medindo…";
+  Object.assign(cam, { aspect: 16 / 9, fov: 47 }); cam.updateProjectionMatrix(); const espera = () => new Promise(f => setTimeout(f, 30)), fim = () => gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  const lote = (n, k) => { r.setRenderTarget(alvo); const t = performance.now(); for (let i = 0; i < k; i++) { if (n === 4) { cenas[4].userData.andar(i / 60, cam); r.shadowMap.needsUpdate = i % 3 === 0; } r.render(cenas[n], cam); } fim(); return (performance.now() - t) / k; };
+  let k = 1; for (const n of TODAS) { await espera(); lote(n, 1); k = Math.max(k, Math.min(60, Math.ceil(120 / lote(n, 2)))); }
+  for (let volta = 0; volta < 4; volta++) for (const n of TODAS) { await espera(); soma[n] += lote(n, k) / 4; }
+  r.setRenderTarget(null); alvo.dispose(); for (const n of TODAS) $("ms" + n).textContent = soma[n].toLocaleString("pt-BR", { maximumFractionDigits: 2 }) + " ms";
+  $("medida").textContent = TODAS.map(n => `${NOMES[n]}: ${soma[n].toLocaleString("pt-BR", { maximumFractionDigits: 2 })} ms`).join(" · ") + ". É só este canto. Na 4, a sombra é refeita a cada 3 quadros, porque as folhas se mexem."; medindo = false; b.disabled = false; b.textContent = "Medir de novo"; pedir();
+});
+
+escolher(0);
+try { for (const n of TODAS) { $("espera").textContent = `Montando a versão ${n} de 4…`; await new Promise(f => setTimeout(f, 20)); cenas[n] = await versao(n, r); pedir(); } $("espera").remove(); window.pronto = true; }
+catch (e) { console.error(e); $("espera").textContent = "Uma das versões não carregou. Recarregue a página para tentar de novo."; }
+</script>
+</body>
+</html>

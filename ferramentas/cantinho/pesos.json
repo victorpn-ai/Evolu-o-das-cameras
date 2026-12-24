@@ -1,0 +1,30 @@
+[
+ {
+  "texto": "Texturas desenhadas em código. Limpo e leve, mas tudo parece da mesma matéria.",
+  "baixar": "17 KB",
+  "memoria": "38 MB",
+  "triangulos": 57255,
+  "luzes": "4, uma com sombra"
+ },
+ {
+  "texto": "Fotos de tatame, barro e madeira de verdade, no tamanho certo. A luz é a mesma da versão 1.",
+  "baixar": "1,3 MB",
+  "memoria": "105 MB",
+  "triangulos": 57255,
+  "luzes": "4, uma com sombra"
+ },
+ {
+  "texto": "A luz do sol entra, bate e volta. O cálculo foi feito antes, no Blender. Cada hora do dia ou clima pede outra gravação.",
+  "baixar": "2,2 MB",
+  "memoria": "129 MB",
+  "triangulos": 56295,
+  "luzes": "1, só na câmera e na planta"
+ },
+ {
+  "texto": "A 1 com uma história: chá quente, mexerica pela metade, óculos no caderno, altura das crianças no pilar. Folhas, sino, vapor e poeira se mexem.",
+  "baixar": "33 KB",
+  "memoria": "48 MB",
+  "triangulos": 73741,
+  "luzes": "4, uma com sombra em movimento"
+ }
+]
