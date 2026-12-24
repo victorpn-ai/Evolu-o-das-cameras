@@ -5,6 +5,7 @@ import * as B from "./base.js";
 import { chover, chaoMolhado } from "./chuva.js";
 import * as C from "./chegada.js";
 import { criarProntos } from "./prontos.js";
+import { criarMiudezas, VERMELHO } from "./miudezas.js";
 import { gerador } from "../estoque.js";
 
 const Y_AGUA = -.42;
@@ -19,6 +20,7 @@ const noPatio = (x, z) => x > MURO.x + 1.5 && x < MURO.fim - 1.5 && z < MURO.z -
 // Tudo que fica à beira do fosso é posto pelo ângulo a e pela distância k (1 = linha d'água). O caminho ocupa de 1,13 a 1,35.
 const beiraDe = (a, k) => [CX + Math.cos(a) * RX * margem(a) * k, CZ + Math.sin(a) * RZ * margem(a) * k];
 const DENTRO = 1.13, FORA = 1.35, RUA = 12.4; // onde começa a calçada da rua, na entrada do parque
+const PONTA = 24; // até onde se anda na calçada: dali em diante, obra
 const VOLTA0 = -.62, VOLTA1 = 3.72; // o caminho dá a volta pela frente e, nas pontas, segue ao longo da muralha
 const TRECHOS = [
   { larg: 3.4, pts: [[0, RUA], [0, 4], [0, -4.6]] }, // da rua até a volta do fosso
@@ -93,6 +95,8 @@ export function montar({ cena, renderer, sit }) {
   // barcos a remo, amarrados perto do pavilhão e dois soltos no fosso
   if (!neve && est !== 3) { const cores = [0xf2efe6, 0x4f8fb8, 0xe6b43c, 0xc8503c], mDentro = B.mat(0x8d6a4a, .8); [[9.6, -9.7, .5], [11.2, -10.2, .42], [12.8, -10.9, .35], [-6.8, -23.6, 1.9], [7.4, -26.4, -1.1]].forEach(([x, z, g], i) => { const G = B.matriz(x, Y_AGUA - .1, z, 0, g, 0), s = new THREE.Shape([[-.42, -1.45], [.42, -1.45], [.58, -.3], [.46, .8], [0, 1.65], [-.46, .8], [-.58, -.3]].map(q => new THREE.Vector2(...q))), oco = new THREE.Shape(s.getPoints().map(q => q.clone().multiplyScalar(.88))), p = (geo, m, k = B.matriz(0, 0, 0)) => L.por(geo, m, G.clone().multiply(k)); const fundo = new THREE.ShapeGeometry(oco).rotateX(-Math.PI / 2); s.holes.push(oco); p(new THREE.ExtrudeGeometry(s, { depth: .42, bevelEnabled: false }).rotateX(-Math.PI / 2), B.mat(cores[i % 4], .5)); p(fundo, mDentro, B.matriz(0, .14, 0)); for (const q of [-.7, .1, .8]) p(new THREE.BoxGeometry(.9 - Math.abs(q) * .16, .04, .22), mDentro, B.matriz(0, .32, q)); for (const k of [-1, 1]) p(new THREE.CylinderGeometry(.016, .016, 1.7, 6).rotateX(Math.PI / 2), mDentro, B.matriz(k * .3, .45, .1, 0, k * .16, 0)); }); }
 
+  // por onde se anda na grama; a cerca de corda acompanha esta borda
+  const gramado = (x, z) => x > 14 && x < 26.4 && Math.abs(z + 30.6) < 1.25 || !(noLago(x, z) > 1.75 && !(z > -6 && Math.abs(x) < 11) || Math.abs(x) > 27 || z < MURO.z + (x > MURO.x - 2 ? 1.5 : 2.4));
   // ---------- pavilhão na margem direita: a casa dos barcos ----------
   const mEsc = B.mat(0x4a3324, .7), mTelha = new THREE.MeshStandardMaterial({ color: neve ? 0xf2f6fa : 0x4d5452, roughness: .8, side: THREE.DoubleSide });
   const py = solo(PAV.x, PAV.z), GP = B.matriz(PAV.x, py, PAV.z, 0, PAV.giro, 0), noPav = (x, y, z, w, h, d, m) => L.por(new THREE.BoxGeometry(w, h, d), m, GP.clone().multiply(B.matriz(x, y + h / 2, z)));
@@ -143,6 +147,17 @@ export function montar({ cena, renderer, sit }) {
     const viva = neve ? ["#f2f6fa", "#dfe8f0"] : est === 3 ? ["#5d6b45", "#4d5b3a"] : ["#476b33", "#527539", "#3f6130"]; B.mata(cena, Array.from({ length: 150 }, (_, i) => { const s = i % 2 ? 1 : -1; return [s * (3.6 + (i >> 1) * .8), .82, RUA - .52, rnd(.5, .62)]; }), viva, 58); }
   const piso = sit.tempo === "chuva" && chaoMolhado(cena, (x, z) => chao(x, z), { forca: .8 });
   const daRua = []; const R = C.rua({ cena, L, prontos, M: C.materiais({ noite, neve, rnd }), anim, noite, neve, chuva: sit.tempo === "chuva", agua: piso, z0: RUA, ponto: { x: 6.4, nome: "弘前公園前", romaji: "Hirosaki Park" }, destino: "中央弘前駅", cor: 0xb5342b, semente: 23, obst: daRua });
+  for (const [x, lado] of [[-PONTA - .1, 1], [PONTA + .1, -1]]) C.cavalete(L, prontos, x, 0, RUA + 1.25, 2.3, lado, { noite, aviso: ["松剪定", "作業中"] }); // onde a calçada acaba para o jogador, há um motivo
+  // o gramado fechado para a grama crescer: estacas com corda em volta de tudo por onde se anda, e obra onde o caminho segue ao longo da muralha
+  { const mEst = B.mat(0x6b5138, .85), mCorda = B.mat(neve ? 0xd9d2c0 : 0xc9b684, .95), fim = (a) => { let q = 6; while (q < 60 && gramado(CX + Math.cos(a) * q, CZ + Math.sin(a) * q)) q += .1; return [CX + Math.cos(a) * (q + .4), CZ + Math.sin(a) * (q + .4)]; }; const corta = (a, b) => { for (let k = 1; k < 8; k++) for (const [i, j] of [[-.14, 0], [.14, 0], [0, -.14], [0, .14]]) if (gramado(a[0] + (b[0] - a[0]) * k / 8 + i, a[2] + (b[1] - a[2]) * k / 8 + j)) return true; return false; }; let ant = null, soma = 0, p0 = fim(0);
+    const estaca = ([x, z]) => { const y = solo(x, z); L.cilindro(x, y - .2, z, .035, .042, .82, mEst, { lados: 7 }); return [x, y, z]; };
+    for (let i = 0; i <= 1440; i++) { let p = fim(i / 1440 * Math.PI * 2); const passo = Math.hypot(p[0] - p0[0], p[1] - p0[1]), quina = ant && soma > .25 && corta(ant, p); soma += passo; if (i && soma < 1.9 && !quina) { p0 = p; continue; } if (quina) { const q = p; p = p0; p0 = q; soma = passo; } else { p0 = p; soma = 0; } if (p[1] > RUA - 1.4 || p[0] > 26 && Math.abs(p[1] + 30.5) < 1.6 || Math.hypot(p[0] - PAV.x, p[1] - PAV.z) < 2.9) { ant = null; continue; } const e = estaca(p); if (ant && Math.hypot(e[0] - ant[0], e[2] - ant[2]) < 4) for (const h of [.32, .54]) L.fio([ant[0], ant[1] + h, ant[2]], [e[0], e[1] + h, e[2]], .05, mCorda); ant = e; }
+    C.cavalete(L, prontos, 27.5, solo(27.5, -30.5), -30.5, 2.6, -1, { noite, aviso: ["石垣修理", "工事中"] });
+    const mPlaca = new THREE.MeshStandardMaterial({ map: B.letreiro(["芝生養生中", "立入禁止"], { w: 256, h: 160, fundo: "#f7f5ee", cor: "#2f5a34" }), roughness: .7 }); for (const a of [.18, 2.62, 3.95]) { const [x, z] = fim(a), y = solo(x, z), g = Math.atan2(CX - x, CZ - z); L.cilindro(x, y - .1, z, .025, .025, .9, mEst, { lados: 6 }); L.por(new THREE.BoxGeometry(.52, .33, .03), mPlaca, B.matriz(x, y + .78, z, -.12, g, 0)); } }
+  // miudezas: a bicicleta encostada no muro, caixas ao lado das máquinas e o material de quem cuida dos barcos
+  const miu = criarMiudezas(prontos, 23), ux = PAV.nz, uz = -PAV.nx, kit = [PAV.x + ux * 2.5 - PAV.nx * .5, PAV.z + uz * 2.5 - PAV.nz * .5], kitY = solo(...kit);
+  miu.por("bicicleta-classica", -7.6, 0, RUA + .32, Math.PI / 2); miu.caixas(11.7, 0, RUA + .34, Math.PI / 2, 2); miu.engradados(12.3, 0, RUA + .32, 0, 3, VERMELHO); miu.engradados(...[kit[0], kitY, kit[1]], PAV.giro, 2); miu.por("balde-de-madeira", kit[0] + ux * .65, kitY, kit[1] + uz * .65); miu.por("regador", kit[0] - PAV.nx * .6, kitY, kit[1] - PAV.nz * .6, 1.2); miu.fechar();
+  daRua.push([-8.2, RUA + .3, .38], [-7.6, RUA + .3, .38], [-7, RUA + .3, .38], [11.7, RUA + .3, .34], [12.3, RUA + .3, .34], [...kit, .45], [kit[0] + ux * .65, kit[1] + uz * .65, .4], [kit[0] - PAV.nx * .6, kit[1] - PAV.nz * .6, .35]);
   // arbustos podados
   const arb = Array.from({ length: 34 }, () => { const a = rnd(0, 6.283), m = margem(a) * 1.45, x = CX + Math.cos(a) * RX * m, z = CZ + Math.sin(a) * RZ * m; return [x, solo(x, z) + .1, z, rnd(.4, .8)]; }).filter(([x, , z]) => !noCaminho(x, z, .8) && Math.hypot(x - PAV.x, z - PAV.z) > 3.4 && !LANT.some(l => Math.hypot(x - l[0], z - l[1]) < 1.3) && !BANCOS.some(b => Math.hypot(x - b[0], z - b[1]) < 1.7) && !(z < MURO.z + 1.5 && x > MURO.x - 1.5)); B.mata(cena, arb, neve ? ["#f2f6fa"] : est === 3 ? ["#5d6b45", "#4d5b3a"] : ["#476b33", "#5a7d3c", "#c25a80"], 31);
 
@@ -162,7 +177,7 @@ export function montar({ cena, renderer, sit }) {
   // ---------- gente ----------
   const chao = (x, z) => naPonte(x, z) ? arco(x) + .02 : noPier(x, z) ? .1 : solo(x, z);
   const volta = (a0, a1, k) => { const l = []; for (let i = 0; i <= 14; i++) { const a = a0 + (a1 - a0) * i / 14, m = margem(a) * k; l.push([CX + Math.cos(a) * RX * m, CZ + Math.sin(a) * RZ * m]); } return l; };
-  const povo = B.gente(cena, [{ pts: [[-17, -17], [17, -17]], n: 0, visita: true }, { pts: [[-18, -17], [18, -17]], n: noite ? 4 : 7, larg: .7, vel: .7 }, { pts: volta(.27, 1.2, 1.24), n: 4, larg: .6, vel: .8 }, { pts: volta(1.95, 2.98, 1.24), n: 5, larg: .6, vel: .8 }, { pts: volta(3.3, 3.9, 1.24), n: 4, larg: .6 }, { pts: volta(5.8, 6.2, 1.24), n: 3, larg: .6 }, { pts: [[4.6, -38.4], [44, -38.4]], n: 7, larg: .7 }, { pts: [[14.5, -30.9], [32, -30.6], [60, -29.3]], n: 4, larg: .5 }, { pts: [[0, 11], [0, -2.5]], n: 3, larg: 1, vel: .8 }, { pts: [[-30, RUA + 1.4], [30, RUA + 1.4]], n: 4, larg: .22 }, { pts: [[-40, RUA + 10.32], [40, RUA + 10.32]], n: 6, larg: .16 }], { chao, semente: 4, chuva: sit.tempo === "chuva", neve, quimonos: tem("sakura") ? .3 : 0 });
+  const povo = B.gente(cena, [{ pts: [[-17, -17], [17, -17]], n: 0, visita: true }, { pts: [[-18, -17], [18, -17]], n: noite ? 4 : 7, larg: .7, vel: .7 }, { pts: volta(.27, 1.2, 1.24), n: 4, larg: .6, vel: .8 }, { pts: volta(1.95, 2.98, 1.24), n: 5, larg: .6, vel: .8 }, { pts: volta(3.3, 3.62, 1.24), n: 4, larg: .6 }, { pts: volta(5.8, 6.2, 1.24), n: 3, larg: .6 }, { pts: [[4.6, -38.4], [44, -38.4]], n: 7, larg: .7 }, { pts: [[14.5, -30.9], [25.6, -30.7]], n: 4, larg: .5 }, { pts: [[0, 11], [0, -2.5]], n: 3, larg: 1, vel: .8 }, { pts: [[-PONTA + 1.6, RUA + 1.4], [PONTA - 1.6, RUA + 1.4]], n: 4, larg: .22 }, { pts: [[-40, RUA + 10.32], [40, RUA + 10.32]], n: 6, larg: .16 }], { chao, semente: 4, chuva: sit.tempo === "chuva", neve, quimonos: tem("sakura") ? .3 : 0 });
   const obst = [[PAV.x, PAV.z, 2.5], ...BANCOS.map(([x, z]) => [x, z, .9]), ...LANT.map(([x, z]) => [x, z, .4]), ...[...beira, ...pinhos, ...fundo].map(([x, , z]) => [x, z, .55]), ...arb.map(([x, , z, e]) => [x, z, e]), ...daRua];
   // alguém parado para retrato: namorada(o) de casaco, na beira do lago
   const modelo = B.pessoa(cena, -1.35, solo(-1.35, -5.3), -5.3, .25, { camisa: tem("momiji") ? 0xe9dcc4 : 0xc8433a, calca: 0x2c3550, cabelo: 0x17110d }, { braco: sit.tempo === "chuva" ? "guarda" : "solto", guardaChuva: sit.tempo === "chuva" ? 0xd8b04a : null, cachecol: est === 3 ? 0x3d6a8a : null });
@@ -206,10 +221,9 @@ export function montar({ cena, renderer, sit }) {
     posicionar(t) { povo.posicionar(t); for (const f of anim) f(t); },
     livre(x, z, r = .25) {
       if (naPonte(x, z)) return Math.abs(z - PONTE.z) < PONTE.larg - r - .05;
-      if (z > RUA - 1.5) { if (z < RUA + .35) { if (Math.abs(x) > 2.1 - r) return false; } else if (Math.abs(x) > 15 || z > RUA + 2.45 - r) return false; return !daRua.some(([a, b, k]) => Math.hypot(x - a, z - b) < k + r * .5); }
+      if (z > RUA - 1.5) { if (z < RUA + .35) { if (Math.abs(x) > 2.1 - r) return false; } else if (Math.abs(x) > PONTA - .5 - r || z > RUA + 2.45 - r) return false; return !daRua.some(([a, b, k]) => Math.hypot(x - a, z - b) < k + r * .5); }
       if (noPier(x, z)) return Math.abs((x - PIER.x) * PAV.nz - (z - PIER.z) * PAV.nx) < .72 - r * .5 && (x - PIER.x) * PAV.nx + (z - PIER.z) * PAV.nz > -2.4 + r;
-      if (z < MURO.z + 2.4) return false; const d = noLago(x, z); if (d < 1.15 && !(Math.abs(z - PONTE.z) < PONTE.larg - .2 && d > .9)) return false;
-      if (d > 1.75 && !(z > -6 && Math.abs(x) < 11) || Math.abs(x) > 27) return false;
+      if (!gramado(x, z)) return false; const d = noLago(x, z); if (d < 1.15 && !(Math.abs(z - PONTE.z) < PONTE.larg - .2 && d > .9)) return false;
       return !obst.some(([a, b, k]) => Math.hypot(x - a, z - b) < k + r);
     },
   };

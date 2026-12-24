@@ -71,10 +71,10 @@ def pagina_creditos(P, assets):
         else: de = "a partir de fotos próprias"
         cams.append(f"<li><b>{esc(l['Câmera'])}</b> <span class=\"sub\">{de}</span></li>")
     # objetos: junta as tabelas de casa e rua por origem
-    mint, google = [], []
+    mint, google, haven = [], [], []
     for p in ("jogo/modelos/casa/CREDITOS.md", "jogo/modelos/rua/CREDITOS.md"):
         for sec, ls in ler(p).items():
-            alvo = mint if sec.startswith("Mint") else google if sec.startswith("Google Scanned") else None
+            alvo = mint if sec.startswith("Mint") else google if sec.startswith("Google Scanned") else haven if sec.startswith("Poly Haven") else None
             assert alvo is not None, f"origem nova em {p}: {sec}. Inclua em ferramentas/paginas_extras.py"
             alvo += [l["Original"] for l in ls]
     nomes = lambda L, f: "".join(f"<li>{f(n)}</li>" for n in sorted(L, key=str.lower))
@@ -93,7 +93,9 @@ def pagina_creditos(P, assets):
 <p><b>{link("https://research.google/blog/scanned-objects-by-google-research-a-dataset-of-3d-scanned-common-household-items/", "Google Scanned Objects")}</b>, © Google Research, licença {link("https://creativecommons.org/licenses/by/4.0/", "CC BY 4.0")}. {len(google)} objetos, modificados: menos triângulos, textura menor, eixo e posição.</p>
 <details><summary>Ver os {len(google)} objetos</summary><ul class="ll cod">{nomes(google, lambda n: esc(n.replace("_", " ")))}</ul></details>
 <p><b>{link("https://github.com/mintdotgg/free-3d-models", "Mint")}</b>, licença {link("https://creativecommons.org/publicdomain/zero/1.0/", "CC0 1.0")}. {len(mint)} modelos, gerados por IA segundo o próprio catálogo.</p>
-<details><summary>Ver os {len(mint)} modelos</summary><ul class="ll cod">{nomes(mint, lambda n: link("https://mint.gg/free-3d-models/" + n, n.replace("-", " ")))}</ul></details></section>
+<details><summary>Ver os {len(mint)} modelos</summary><ul class="ll cod">{nomes(mint, lambda n: link("https://mint.gg/free-3d-models/" + n, n.replace("-", " ")))}</ul></details>
+<p><b>{link("https://polyhaven.com", "Poly Haven")}</b>, licença {link("https://creativecommons.org/publicdomain/zero/1.0/", "CC0 1.0")}. {len(haven)} modelos, nas versões leves da coleção {link("https://github.com/ChrisWu132/real-3d-models", "real-3d-models")}.</p>
+<details><summary>Ver os {len(haven)} modelos</summary><ul class="ll cod">{nomes(haven, lambda n: link("https://polyhaven.com/a/" + n, n.replace("_", " ")))}</ul></details></section>
 <section><h2>Músicas e sons do jogo</h2><p>As músicas são originais, escritas para o jogo. Os sons que não estão nesta lista também foram criados para ele.</p>{sons}</section>
 <section><h2>Fotos e lugares</h2><p>As fotos do rolo esquecido são do autor do site, tiradas no Japão. Os cenários dos passeios são versões simplificadas de lugares reais. A planta do Sensō-ji (posição dos prédios e das árvores) vem do {link("https://www.openstreetmap.org/copyright", "OpenStreetMap")}, © colaboradores do OpenStreetMap, licença ODbL, por meio do {link("https://overturemaps.org", "Overture Maps")}. A loja, a oficina e as pessoas são inventadas.</p></section>
 <section><h2>Marcas</h2><p>Os nomes e as marcas das câmeras pertencem aos seus donos. O site e o jogo não têm ligação com os fabricantes nem com as lojas citadas.</p></section>'''

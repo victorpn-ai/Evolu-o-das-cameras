@@ -41,9 +41,9 @@ export function criarProntos(cena, { noite = false } = {}) {
   function por(nome, lugares) {
     espera.push(abrir(nome).then(modelo => { if (modelo) for (const [x, y, z, giro = 0, cor = null] of lugares) { const o = modelo.clone(); veste(o, cor); o.position.set(x, y, z); o.rotation.y = giro; cena.add(o); } }));
   }
-  // Muitos iguais e parados (vasos, plantas): cada malha do modelo vira uma InstancedMesh. lugares: [[x, y, z, giro]]
+  // Muitos iguais e parados (vasos, plantas): cada malha do modelo vira uma InstancedMesh. lugares: [[x, y, z, giro, cor?, tomba?]]
   function varios(nome, lugares) {
-    espera.push(abrir(nome).then(modelo => { if (!modelo) return; modelo.updateMatrixWorld(true); modelo.traverse(m => { if (!m.isMesh) return; const o = new THREE.InstancedMesh(m.geometry, m.material, lugares.length); lugares.forEach(([x, y, z, giro = 0], i) => o.setMatrixAt(i, B.matriz(x, y, z, 0, giro, 0).multiply(m.matrixWorld))); o.castShadow = o.receiveShadow = true; o.userData.glb = true; o.computeBoundingSphere(); cena.add(o); }); }));
+    espera.push(abrir(nome).then(modelo => { if (!modelo) return; modelo.updateMatrixWorld(true); modelo.traverse(m => { if (!m.isMesh) return; const o = new THREE.InstancedMesh(m.geometry, m.material, lugares.length); const tinge = lugares.some(l => l[4] != null), k = new THREE.Color(); lugares.forEach(([x, y, z, giro = 0, cor = null, tomba = 0], i) => { o.setMatrixAt(i, B.matriz(x, y, z, tomba, giro, 0).multiply(m.matrixWorld)); if (tinge) o.setColorAt(i, k.set(cor ?? 0xffffff)); }); o.castShadow = o.receiveShadow = true; o.userData.glb = true; o.computeBoundingSphere(); cena.add(o); }); }));
   }
   // Máquinas de bebida: [[x, y, z, giro, qual (0 azul, 1 vermelha)]]; x, z é o meio dela e a frente fica em +z.
   let moldes = null;

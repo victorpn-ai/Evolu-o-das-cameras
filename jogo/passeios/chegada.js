@@ -6,6 +6,7 @@ import { gerador } from "../estoque.js";
 import { COMUNS } from "./prontos.js";
 import { onibus } from "./onibus3d.js";
 import { criarVitrines } from "./vitrines.js";
+import { criarMiudezas } from "./miudezas.js";
 
 // Um ciclo de trânsito. O ônibus fica no ponto até 26, sai, e o seguinte chega em 60 (ou seja, 0).
 export const CICLO = 60;
@@ -120,12 +121,12 @@ export function sobrado(L, M, r, x, y, z, w, d, an, loja, perto = null) {
   let px = x; const vasos = (...l) => { for (const [a, b] of l) perto.vasos.push([a, y + .04, b, u() * 6]); };
   const andares = () => { for (let a = loja ? 1 : 0; a < an; a++) { const y0 = y + (loja ? 3.1 + (a - 1) * 2.7 : a * 2.75), n = w > 7 ? 3 : 2; for (let i = 0; i < n; i++) { const cx = x + ((i + .5) / n - .5) * w * .92; if (!loja && !a && i === 0) { px = cx; L.bloco(cx, y, z - .03, 1.06, 2.16, .08, M.escuro); if (perto) { L.bloco(cx, y + .04, z - .07, .92, 2.06, .06, qual(M.folha, x, 1)); L.bloco(cx - .2, y + .4, z - .11, .12, 1.4, .02, M.luz[1]); L.bloco(cx + .34, y + .8, z - .14, .035, .55, .035, M.caixilho); L.bloco(cx + .72, y + 1.75, z - .08, .13, .25, .14, M.lampada); } L.bloco(cx, y + 2.35, z - .45, 1.5, .1, .9, M.caixilho); continue; } janela(cx, y0 + .85, w / n * .58, 1.15); } if (r() < .6) L.bloco(x + w * .4, y0 + .15, z - .2, .75, .58, .3, M.ar); } };
   let vao = 0;
-  if (loja) { andares(); const k = livre(perto, r() * M.nomes.length | 0), nome = M.nomes[k], t = M.toldo[r() * M.toldo.length | 0], fecha = r() < .22, longe = !perto && !fecha; if (perto && !fecha) { vao = 2.5; interior(L, M, perto.cena, x, y, z, w, 2.46, k, u, perto.gente-- > 0); } else if (fecha) L.bloco(x, y + .1, z - .04, w * .88, 2.15, .08, M.porta); else L.por(new THREE.PlaneGeometry(w * .92, 3).rotateY(Math.PI), M.longe(qual(LONGE, x, 3)), B.matriz(x, y + 1.52, z - .03));
+  if (loja) { andares(); const k = livre(perto, r() * M.nomes.length | 0), nome = M.nomes[k], t = M.toldo[r() * M.toldo.length | 0], fecha = r() < .22, longe = !perto && !fecha; if (perto) perto.lojas.push({ x, z, w, k }); if (perto && !fecha) { vao = 2.5; interior(L, M, perto.cena, x, y, z, w, 2.46, k, u, perto.gente-- > 0); } else if (fecha) L.bloco(x, y + .1, z - .04, w * .88, 2.15, .08, M.porta); else L.por(new THREE.PlaneGeometry(w * .92, 3).rotateY(Math.PI), M.longe(qual(LONGE, x, 3)), B.matriz(x, y + 1.52, z - .03));
     if (!longe) for (let i = 0; i <= 4; i++) L.bloco(x + (i / 4 - .5) * w * .88, y, z - .08, .07, 2.3, .08, M.escuro); if (fecha) L.bloco(x, y, z - .07, w * .9, .35, .08, M.escuro); if (vao) { L.bloco(x, y + 2.2, z - .07, w * .9, .32, .08, M.escuro); for (const i of [0, 2, 3]) L.bloco(x + ((i + .5) / 4 - .5) * w * .88, y, z - .07, w * .22, .35, .08, M.escuro); L.bloco(x - w * .02, y + .95, z - .12, .03, .4, .03, M.caixilho); vasos([x + w * .4, z - .28]); }
     if (!longe) L.por(new THREE.BoxGeometry(w * .9, .62, .1), nome, B.matriz(x, y + 2.82, z - .1, 0, 0, 0)), L.por(new THREE.PlaneGeometry(w * .9, .62), nome, B.matriz(x, y + 2.82, z - .16, 0, Math.PI, 0)); if (!fecha && r() < .7) L.por(new THREE.BoxGeometry(w * .9, .04, 1.15), t, B.matriz(x, y + 2.32, z - .62, -.3, 0, 0)); }
   else andares();
   corpo(L, p, x, y, z, w, h, d, 4, vao);
-  if (perto && !loja) { // muro baixo, portão na direção da porta, caixa de correio e vasos no quintal da frente
+  if (perto && !loja) { perto.casas.push({ x, z, w, px }); // muro baixo, portão na direção da porta, caixa de correio e vasos no quintal da frente
     const a = x - w / 2, b = x + w / 2, g = .6, alto = 1.02 + u() * .3; L.bloco(x, y - .3, zm + .85, w, .33, 1.7, M.capa); L.bloco(px, y + .03, z - .4, 1.4, .1, .8, M.laje);
     for (const [c, e] of [[a, px - g], [px + g, b]]) if (e - c > .1) { L.bloco((c + e) / 2, y - .3, zm + .08, e - c, alto + .3, .15, M.bloco, { metros: 1.6 }); L.bloco((c + e) / 2, y + alto, zm + .08, e - c + .04, .06, .21, M.capa); } for (const c of [a + .08, b - .08]) { L.bloco(c, y - .3, zm + .85, .13, alto + .3, 1.5, M.bloco, { metros: 1.6 }); L.bloco(c, y + alto, zm + .85, .18, .05, 1.5, M.capa); }
     L.bloco(px + g + .16, y - .3, zm + .08, .34, 1.8, .26, p, { metros: 2 }); L.bloco(px + g + .16, y + 1.5, zm + .08, .4, .05, .32, M.capa); L.bloco(px + g + .16, y + .95, zm - .08, .27, .2, .09, M.correio); L.bloco(px + g + .16, y + 1.24, zm - .06, .24, .1, .02, M.caixilho);
@@ -137,11 +138,12 @@ export function sobrado(L, M, r, x, y, z, w, d, an, loja, perto = null) {
   else { L.por(B.telhado(w + 1, d + 1, 1.5, { topo: .45, bico: .02, passos: 4 }), M.telha[r() * 3 | 0], B.matriz(x, y + h, zc)); L.bloco(x, y + h - .04, zc, w + .9, .08, d + .9, M.caixilho); if (perto) L.bloco(x, y + h - .02, z - .53, w + .95, .11, .11, M.calha); }
 }
 // Fecha uma calçada: dois cavaletes de obra, a placa e cones. larg em z; olha para onde o jogador está (lado: -1 ou 1 em x).
-export function cavalete(L, prontos, x, y, z, larg, lado, { noite = false } = {}) {
+// aviso: duas linhas de quatro letras, no máximo, dizendo por que não se passa.
+export function cavalete(L, prontos, x, y, z, larg, lado, { noite = false, aviso = ["工事中", "通行止"] } = {}) {
   const am = new THREE.MeshStandardMaterial({ map: B.textura(B.tela(256, 32, (g) => { g.fillStyle = "#f2c21a"; g.fillRect(0, 0, 256, 32); g.fillStyle = "#1c1c1c"; for (let i = -1; i < 8; i++) { g.beginPath(); g.moveTo(i * 36, 32); g.lineTo(i * 36 + 18, 32); g.lineTo(i * 36 + 40, 0); g.lineTo(i * 36 + 22, 0); g.fill(); } })), roughness: .6 }), pe = B.mat(0xe0a818, .5, .2), n = 2, c = larg / n;
-  const tp = B.letreiro(["工事中", "通行止"], { w: 256, h: 256, fundo: "#f7f5ee", cor: "#c22a20" }), placa = new THREE.MeshStandardMaterial({ map: tp, roughness: .6, emissive: 0xffffff, emissiveMap: tp, emissiveIntensity: noite ? .12 : 0 });
+  const tp = B.letreiro(aviso, { w: 256, h: 256, fundo: "#f7f5ee", cor: "#c22a20" }), placa = new THREE.MeshStandardMaterial({ map: tp, roughness: .6, emissive: 0xffffff, emissiveMap: tp, emissiveIntensity: noite ? .12 : 0 });
   for (let i = 0; i < n; i++) { const m = z + (i + .5 - n / 2) * c; for (const h of [.45, .85]) L.por(new THREE.BoxGeometry(c - .12, .16, .03), am, B.matriz(x, y + h, m, 0, Math.PI / 2, 0)); for (const s of [-1, 1]) for (const k of [-1, 1]) L.barra([x + k * .26, y, m + s * (c / 2 - .1)], [x, y + 1.02, m + s * (c / 2 - .1)], .018, pe); }
-  L.por(new THREE.PlaneGeometry(.62, .62), placa, B.matriz(x + lado * .05, y + .72, z, 0, lado * Math.PI / 2, 0)); L.bloco(x, y + .39, z, .06, .66, .66, pe); prontos.por("cone", [[x + lado * .45, y, z - larg * .36, .3], [x + lado * .5, y, z + larg * .34, 1.4]]);
+  L.por(new THREE.PlaneGeometry(.62, .62), placa, B.matriz(x + lado * .206, y + .72, z, 0, lado * Math.PI / 2, 0)); L.bloco(x + lado * .18, y + .39, z, .04, .66, .66, pe); prontos.por("cone", [[x + lado * .45, y, z - larg * .36, .3], [x + lado * .5, y, z + larg * .34, 1.4]]);
 }
 // Prédio de apartamentos com varandas, ou de escritórios com faixas de janela.
 export function edificio(L, M, r, x, y, z, w, d, an, loja, perto = null) {
@@ -150,7 +152,7 @@ export function edificio(L, M, r, x, y, z, w, d, an, loja, perto = null) {
     if (varanda) { L.bloco(x, y0 - .12, z - .55, w * .96, .14, 1.15, M.caixilho); L.bloco(x, y0 + .1, z - 1.08, w * .96, .95, .07, p, { metros: 5 }); for (let i = 0; i <= n; i++) L.bloco(x + (i / n - .5) * w * .955, y0, z - .55, .1, 2.8, 1.1, p, { metros: 5 }); for (let i = 0; i < n; i++) { const cx = x + ((i + .5) / n - .5) * w * .955; L.bloco(cx, y0 + .1, z - .04, w / n * .66, 2.05, .08, qual(r() < .42 ? M.luz : M.vidro, cx, y0)); L.bloco(cx, y0 + .1, z - .09, .06, 2.05, .03, M.caixilho); if (r() < .5) L.bloco(cx + w / n * .3, y0 + .05, z - .5, .3, .6, .7, M.ar); } }
     else for (let i = 0; i < n; i++) { const cx = x + ((i + .5) / n - .5) * w * .92; L.bloco(cx, y0 + .75, z - .03, w / n * .8, 1.55, .08, qual(r() < .42 ? M.luz : M.vidro, cx, y0)); L.bloco(cx, y0 + .66, z - .1, w / n * .84, .09, .2, M.caixilho); }
     for (const s of [-1, 1]) for (let i = 0; i < 3; i++) L.bloco(x + s * (w / 2 + .01), y0 + .9, z + d * (.2 + i * .3), .06, 1.2, 1.3, qual(r() < .35 ? M.luz : M.vidro, x + i, y0 + s)); }
-  if (loja) { const k = livre(perto, r() * M.nomes.length | 0), nome = M.nomes[k]; if (vao) interior(L, M, perto.cena, x, y, z, w, 2.66, k, gerador(Math.round(Math.abs(x) * 37) + 5), perto.gente-- > 0); else L.por(new THREE.PlaneGeometry(w * .9, 3.3).rotateY(Math.PI), M.longe(qual(LONGE, x, 3)), B.matriz(x, y + 1.7, z - .05)); if (vao) for (let i = 0; i <= 6; i++) L.bloco(x + (i / 6 - .5) * w * .9, y, z - .09, .08, 2.6, .08, M.escuro); if (vao) L.por(new THREE.BoxGeometry(w * .7, .75, .12), M.escuro, B.matriz(x, y + 3.05, z - .1)), L.por(new THREE.PlaneGeometry(Math.min(5.4, w * .68), .68), nome, B.matriz(x, y + 3.05, z - .17, 0, Math.PI, 0)); }
+  if (loja) { const k = livre(perto, r() * M.nomes.length | 0), nome = M.nomes[k]; if (perto) perto.lojas.push({ x, z, w, k }); if (vao) interior(L, M, perto.cena, x, y, z, w, 2.66, k, gerador(Math.round(Math.abs(x) * 37) + 5), perto.gente-- > 0); else L.por(new THREE.PlaneGeometry(w * .9, 3.3).rotateY(Math.PI), M.longe(qual(LONGE, x, 3)), B.matriz(x, y + 1.7, z - .05)); if (vao) for (let i = 0; i <= 6; i++) L.bloco(x + (i / 6 - .5) * w * .9, y, z - .09, .08, 2.6, .08, M.escuro); if (vao) L.por(new THREE.BoxGeometry(w * .7, .75, .12), M.escuro, B.matriz(x, y + 3.05, z - .1)), L.por(new THREE.PlaneGeometry(Math.min(5.4, w * .68), .68), nome, B.matriz(x, y + 3.05, z - .17, 0, Math.PI, 0)); }
   else { L.bloco(x + w * .2, y, z - .05, 2.6, 2.5, .1, M.vitrine); L.bloco(x + w * .2, y + 2.6, z - .8, 3.4, .16, 1.7, M.caixilho); }
 }
 
@@ -187,8 +189,10 @@ export function rua({ cena, L, M, anim, noite, neve, chuva, agua = null, y = 0, 
   for (let i = 1; i < postes.length; i++) for (const o of [-.6, 0, .6]) for (const h of [7.3, 7.9]) L.fio([postes[i - 1], y + h, ph + o], [postes[i], y + h, ph + o], .5, mFio);
   if (noite) for (const x of [px - 3, px + 9]) { const l = new THREE.PointLight(0xffe0b0, 20, 17, 1.6); l.position.set(x, y + 4.6, z0 + 4); cena.add(l); }
   // casas, lojas e prédios
-  const zf = z0 + LARGURA, pt = { cena, vasos: [], gente: 4, usados: new Set() }, aoAlcance = (cx) => cx > ver[0] && cx < ver[1]; let x = -alcance; while (x < alcance) { const pr = estilo === "predios" && r() < .8, w = pr ? rnd(10, 17) : rnd(6, 9), cx = x + w / 2; if (cruz !== null && cx + w / 2 > cruz - 6 && cx - w / 2 < cruz + 6) { x = cruz + 6.2; continue; } if (pr) edificio(L, M, r, cx, y, zf + rnd(.1, .8), w, rnd(10, 13), 4 + r() * 7 | 0, r() < .55, aoAlcance(cx) ? pt : null); else sobrado(L, M, r, cx, y, zf + rnd(.1, .7), w, rnd(7, 9), r() < .6 ? 2 : 3, r() < .62, aoAlcance(cx) ? pt : null); x += w + rnd(.5, 1.5); }
+  const zf = z0 + LARGURA, pt = { cena, vasos: [], lojas: [], casas: [], gente: 4, usados: new Set() }, aoAlcance = (cx) => cx > ver[0] && cx < ver[1]; let x = -alcance; while (x < alcance) { const pr = estilo === "predios" && r() < .8, w = pr ? rnd(10, 17) : rnd(6, 9), cx = x + w / 2; if (cruz !== null && cx + w / 2 > cruz - 6 && cx - w / 2 < cruz + 6) { x = cruz + 6.2; continue; } if (pr) edificio(L, M, r, cx, y, zf + rnd(.1, .8), w, rnd(10, 13), 4 + r() * 7 | 0, r() < .55, aoAlcance(cx) ? pt : null); else sobrado(L, M, r, cx, y, zf + rnd(.1, .7), w, rnd(7, 9), r() < .6 ? 2 : 3, r() < .62, aoAlcance(cx) ? pt : null); x += w + rnd(.5, 1.5); }
   if (!neve && pt.vasos.length) prontos.varios("geranio", pt.vasos);
+  // o que fica na porta de cada loja, menos onde já há bicicleta, moto, máquina ou armário na calçada
+  const miu = criarMiudezas(prontos, semente), cheios = [[px + 1.8, 1.6], [px - 13, 1.3], [px + 15.4, 1.3], [px + 6.9, 1.4], [px - 9.4, .8], [px - 5.7, 1.4]]; for (const l of pt.lojas) miu.loja(l, y, cheios); if (!neve) pt.casas.forEach((c, i) => miu.casa(c, y + .03, i)); miu.fechar();
   return { zf, px, saida: [px - .9, 0, z0 + 1.3] };
 }
 

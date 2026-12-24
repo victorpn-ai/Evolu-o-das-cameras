@@ -251,7 +251,7 @@ export function bairro({ cena, L, prontos, chaoY, zTrilho, rua, noite, neve, chu
   bloco(28.6, 15, .9, 9.6, 3); bloco(45.2, 15, -.4, 9.6, 3); bloco(61.8, 15, .9, 9.6, 3); bloco(78.6, 15.4, -.4, 9.6, 3);
   for (const x of [36.9, 53.5, 70.3]) { Q.bloco(x, -.4, 5.6, 1.9, 2.1, 9, M.claro, { metros: 2.4 }); for (let a = 0; a < 3; a++) { Q.bloco(x, 1.72 + a * 2.95, 6, 1.9, .16, 5, M.branco, { metros: 2 }); Q.bloco(x, 1.9 + a * 2.95, 3.55, 1.9, 1, .1, M.branco, { metros: 2 }); } } // passagens com escada entre os blocos
   Q.bloco(53, -.3, -2.3, 65, 1.1, .25, M.claro, { metros: 2.4 }); Q.bloco(53, -.3, -1.3, 65, 1.05, 2, M.terra, { metros: 3 }); for (let x = 21.5; x < 85; x += Math.abs(x) < 50 ? .95 : 1.6) moita(Q, x, .75, -1.8, rnd(.9, 1.3)); vasos.palmeira.push([22.2, .7, -.9, 0], [36.9, .7, -1.2, 2]); vasos.cica.push([24.6, .15, -1.3, 0], [33.6, .15, -1.2, 1]); Q.bloco(53, 1.7, 12.5, 65, .06, 3.4, M.paralelo, { metros: 2.4 }); for (let x = 22; x < 85; x += 2.6) Q.bloco(x, 1.755, 12.4, .08, .02, 2.8, M.placa, { sombra: false });
-  prontos.por("hatch", [[24.6, 1.76, 12.4, PI]]); prontos.por("hibrido", [[29.8, 1.76, 12.4, 0]]); prontos.por("seda-preto", [[37.6, 1.76, 11.95, PI]]);
+  prontos.por("hatch", [[24.6, 1.76, 12.4, PI]]); prontos.por("hibrido", [[29.8, 1.76, 12.4, 0]]); prontos.por("carro-coberto", [[37.6, 1.76, 11.95, PI]]);
 
   for (const x of POSTES) { Q.cilindro(x, 0, -2.05, .04, .06, 3, M.ferro); Q.barra([x, 2.95, -2.05], [x, 3, -2.75], .025, M.ferro); Q.por(new THREE.SphereGeometry(.15, 14, 10), M.lampada, B.matriz(x, 2.86, -2.75)); }
   // ---------- o caminho ao lado dos trilhos: cerca, motos, bueiros, até a entrada da estação ----------
