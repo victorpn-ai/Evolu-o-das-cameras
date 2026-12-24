@@ -7,7 +7,7 @@
 import { gerador } from "./estoque.js";
 import { LUGARES, HORAS, eventosDe } from "./passeios/calendario.js";
 
-const PRAZO = 5, ABERTOS = 3;
+export const PRAZO = 5, ABERTOS = 3;
 export const CAPRICHO = .3; // a mais por foto de filme revelada em casa sem nenhum erro (revelacao.js)
 const RETRATO = .45, NA_RUA = .6; // chance de o pedido do dia ser um retrato; e de alguém pedir um num passeio
 const CLIENTES = ["Revista Tabi", "Café Komorebi", "Sra. Ishikawa", "Editora Kaze", "Pousada Umi", "Sr. Nakamura", "Jornal do Bairro", "Galeria Hikari", "Tanaka-san"];

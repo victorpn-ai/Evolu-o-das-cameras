@@ -120,6 +120,12 @@ const olhar = (p, de, para) => p.evaluate(([de, para]) => {
       });
       await foto("pessoas", 220, 60);
     }],
+    ["encomendas", async (p, foto) => { // a caixa de correio vermelha, vista da calçada
+      await p.evaluate(() => { document.getElementById("bolso").style.display = "none"; return loja.aquecer(); });
+      const [x, y, z] = await p.evaluate(async () => { const E = await import("./escada.js"); return [E.CONVENIENCIA.x1 + .46, E.ESTACAO.y, E.ESTACAO.z + .34]; });
+      await p.evaluate(([x, y, z]) => { const l = loja; l.camera.position.set(x - .75, y + 1.55, z + 1.55); l.camera.lookAt(x + .1, y + .95, z); l.camera.updateMatrixWorld(); l.renderer.setPixelRatio(1.5); l.renderer.shadowMap.needsUpdate = true; l.lotes.atualizar(l.camera, true); l.escada.desenhar(l.camera); }, [x, y, z]);
+      await foto("encomendas", 220, 60);
+    }],
     ["oracao", async (p, foto) => { // o Sensō-ji à noite, ao pé da escadaria
       await p.evaluate(async () => {
         const l = loja, c = (await import("./templo3d.js")).montarTemplo({ renderer: l.renderer, dia: l.SAVE.dia, hora: "noite", de: "casa" }, await import("./passeios/templo.js")); await c.pronto;
