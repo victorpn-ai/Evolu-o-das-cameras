@@ -172,7 +172,8 @@ export const PAGINAS = [
   { id: "passeios", nome: "Passeios para fotografar", corpo: () => `
     <p class="gu-intro">Aperte ${k("E")} na estação, na calçada da loja, ou na porta de casa. Depois escolha para onde ir com a sua câmera.</p>
     <div class="gu-duas"><div>${foto("passeio", "O visor da Canon A-1 apontado para a ponte vermelha e o castelo do Parque de Hirosaki.")}
-    <p class="gu-solto"><b>Lugares de verdade.</b> ${Object.values(LUGARES).map(l => l.nome).join(", ").replace(/, ([^,]+)$/, " e $1")}. Cada um fica na estação mais próxima dele na vida real.</p></div>
+    <p class="gu-solto"><b>Lugares de verdade.</b> ${Object.values(LUGARES).map(l => l.nome).join(", ").replace(/, ([^,]+)$/, " e $1")}. Cada um fica na estação mais próxima dele na vida real.</p>
+    <p class="gu-solto"><b>Dia de chuva.</b> A estação avisa na véspera. O chão reflete as luzes, melhor ainda à noite. Tempo longo risca a chuva, e o flash acende as gotas de perto.</p></div>
     <div>${teclas([[k("Q"), "Erguer e baixar a câmera"], ["Clique", "Fotografar"], ["Roda do mouse", "Focar, ou zoom quando o foco é automático"], ["Botão direito", "Travar o foco no que está no meio"], [k("T"), "Tripé, para tempos longos"], [k("C"), "Bolsa: trocar câmera, lente e filme"], [k("H"), "Ir embora"]])}
     <p class="gu-solto"><b>Cada câmera, uma foto.</b> Lente, filme, sensor, fotômetro e até os defeitos aparecem no resultado. Sem câmera? A estação vende uma descartável.</p>
     <p class="gu-solto"><b>Filme é surpresa.</b> Na digital e na instantânea você vê na hora. No filme, só depois de revelar.</p>
