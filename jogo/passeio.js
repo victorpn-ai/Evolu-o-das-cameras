@@ -227,5 +227,5 @@ export function criarPasseios({ renderer, SAVE, FICHAS, LENTES, salvar, avisar, 
     };
     return atual;
   }
-  return { abrir, abrirCorreio, fechar, aberto, teclaDoPainel, montar, atual: () => atual, perfilEscolhido, escolha };
+  return { abrir, embarcar, abrirCorreio, fechar, aberto, teclaDoPainel, montar, atual: () => atual, perfilEscolhido, escolha };
 }
