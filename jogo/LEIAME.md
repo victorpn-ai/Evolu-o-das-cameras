@@ -299,6 +299,10 @@ Quem mexer na loja não precisa mexer lá: `jogo.js` só usa `livre` (onde dá p
 ## Testar no computador
 Na pasta do repositório: `python3 -m http.server`, depois abra http://localhost:8000/jogo/
 
+**Modo desenvolvedor (só na prévia):** `ferramentas/previa/dev.js`, na raiz do repositório, põe na prévia o botão "Dev" (tecla F2): dinheiro infinito, sem relógio, e ir direto a um lugar, dia, hora ou evento sem dormir.
+Fica fora de `jogo/` de propósito: o site publicado não o carrega. Quem monta a prévia copia o arquivo para o lado do `jogo.js` e junta a tag ao `index.html`. O save do jogador é copiado no primeiro uso e volta com "Voltar ao meu jogo"; as imagens das fotos não entram na cópia.
+Lugar novo em `LUGARES` e evento novo em `EVENTOS` ou `ACONTECIMENTOS` aparecem sozinhos no painel.
+
 ## Rezar por sorte
 
 - Um pedido por dia, no Sensō-ji ou no salão do santuário Arakurayama, valendo três dias (`DURA`). Um novo toma o lugar do antigo.
