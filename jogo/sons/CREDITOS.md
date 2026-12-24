@@ -42,3 +42,12 @@ Tocadas pelo próprio jogo (`ferramentas/melodias.py`), sem gravação de ningu�
 | Fuji no Yama (ふじの山), 1910, em Shimoyoshida | canção escolar do Ministério da Educação do Japão | Domínio público | |
 | Umi (海), 1913, em Kamakurakōkō-mae | canção escolar do Ministério da Educação do Japão | Domínio público | |
 | Sakura Sakura, em Hirosaki | tradicional | Domínio público | |
+
+## Palmas da oração no santuário (freesound)
+
+Mudanças nas duas gravações: corte, filtro de graves e volume.
+
+| O que é | Autor | Licença | Endereço |
+| --- | --- | --- | --- |
+| Primeira palma | Landau00 | CC0 | https://freesound.org/people/Landau00/sounds/463687/ |
+| Segunda palma | steeltowngaming | CC0 | https://freesound.org/people/steeltowngaming/sounds/537735/ |

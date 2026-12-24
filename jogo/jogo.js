@@ -27,8 +27,9 @@ import { partir } from "./melodias.js";
 import { prontos } from "./pedidos.js";
 import { criarPasseios } from "./passeio.js";
 import { montarOracao } from "./oracao.js";
+import { montarOmikuji } from "./omikuji.js";
 import { montarTemplo } from "./templo3d.js";
-import { valendo as preceValendo, efeitoDe, prazoDe } from "./sorte.js";
+import { valendo as preceValendo, naMao, guardarPapel, efeitoDe, prazoDe } from "./sorte.js";
 import { montarTecnica } from "./tecnica3d.js";
 import { porObjetos, LOJA } from "./objetos3d.js";
 import { criarVendedor } from "./vendedor.js";
@@ -1620,13 +1621,13 @@ async function viajarParaTemplo(hora = casa ? "noite" : SAVE.minutos ? "tarde" :
   await carga.abrir({ melodia, de: naFita(aPe ? "casa" : "estacao"), para: naFita("templo"), texto: TEMPLO.nome, detalhe: `${TEMPLO.jp} · ${aPe ? `${TEMPLO.aPe} minutos a pé` : `${TEMPLO.min} minutos de trem`}` });
   try {
     const m = await modulo; if (casa) { voltarDaCasa(); entrada.style.display = "none"; } painel.classList.remove("ver"); painelSacola.classList.remove("ver");
-    casa = montarTemplo({ renderer, dia: SAVE.dia, hora, de, papo: papoDoTemplo, conversando: () => conversa.aberta() }, m); controles.object = casa.camera; agachado = false; altura = OLHO; alvoCasa = null; dica.classList.remove("ver"); retomarCasa(false);
-    await aquecer(); setTimeout(() => { if (casa?.templo && !oracao.aberta()) avisar("A caixa de ofertas fica no alto da escada, dentro do salão.", 5000); }, 900);
+    casa = montarTemplo({ renderer, dia: SAVE.dia, hora, de, papo: papoDoTemplo, conversando: () => conversa.aberta(), papelNaMao: () => naMao(SAVE), nos: SAVE.nos }, m); controles.object = casa.camera; agachado = false; altura = OLHO; alvoCasa = null; dica.classList.remove("ver"); retomarCasa(false);
+    await aquecer(); setTimeout(() => { if (casa?.templo && !telaEmCasa()) avisar("O salão fica no alto da escada; a sorte se tira nos balcões. À esquerda há um jardim, e atrás do portão, a rua das lojas.", 7000); }, 900);
   } catch (e) { console.error(e); avisar("O caminho está fechado. Tente de novo.", 4000); if (casa?.templo) { casa.encerrar(); voltarDaCasa(); } }
   finally { await carga.fechar(); passando = false; }
 }
 function sairDoTemplo() {
-  if (passando || !casa?.templo) return; const aPe = casa.de === "casa";
+  if (passando || !casa?.templo) return; if (naMao(SAVE)) { guardarPapel(SAVE); salvar(SAVE); } const aPe = casa.de === "casa";
   viajar({ melodia: aPe ? null : partir("asakusa"), de: naFita("templo"), para: naFita(aPe ? "casa" : "estacao"), texto: aPe ? "Voltando para casa" : "Voltando para a loja", detalhe: aPe ? `${TEMPLO.aPe} minutos a pé` : `${ESTACAO_LOJA.jp} · ${TEMPLO.min} minutos de trem` }, () => { casa.encerrar(); voltarDaCasa(); if (aPe) irParaCasa({ pelaPorta: true }); else chegarNaEstacao(); });
 }
 // De casa para a loja: pela porta, desce na estação da rua; com H, chega direto ao balcão.
@@ -1676,7 +1677,8 @@ const telaFotos = montarTelaFotos(document.getElementById("revelacao"), SAVE, {
 });
 // a oração, no templo e no santuário do passeio (oracao.js)
 const oracao = montarOracao(document.getElementById("oracao"), SAVE, { ambiente: () => casa, avisar, aoMudar() { conquistas(); atualizarBolso(); }, aoFechar: retomarCasa });
-const telaEmCasa = () => bancada.aberta() || telaFotos.aberta() || passeios.aberto() || oracao.aberta();
+const omikuji = montarOmikuji(document.getElementById("omikuji"), SAVE, { ambiente: () => casa, avisar, aoMudar() { conquistas(); atualizarBolso(); }, aoFechar: retomarCasa }); // o palito, a gaveta e o varal (omikuji.js)
+const telaEmCasa = () => omikuji.aberta() || bancada.aberta() || telaFotos.aberta() || passeios.aberto() || oracao.aberta();
 // O que está na mira dentro de casa: uma peça da estante, a mesa ou o notebook.
 let alvoCasa = null, fichaDe = null;
 const DICA_CASA = { revelar: "Clique ou E para revelar filmes", mural: "Clique ou E para arrumar o mural", tecnico: `Clique ou E para avaliar ou consertar com ${TECNICO}`, saida: "Clique ou E para voltar à rua", bancada: "Clique ou E para usar a bancada", online: "Clique ou E para vender online", porta: "Clique ou E para ir à estação: loja e passeios", cama: `Clique ou E para dormir até o dia ${SAVE.dia + 1} (estoque novo na loja)` };
@@ -1691,6 +1693,7 @@ function acaoNaCasa() {
   if (conversa.aberta()) { conversa.avancar(); return; }
   if (alvoCasa?.abre === "papo") { const p = casa.alguem(); if (p) conversarCom(p, papoDoTemplo); return; }
   if (alvoCasa?.abre === "rezar") { abrirTelaEmCasa(oracao); return; }
+  if (alvoCasa?.abre === "sorte" || alvoCasa?.abre === "varal") { abrirTelaEmCasa(omikuji, alvoCasa.abre === "sorte" ? "tirar" : "amarrar", alvoCasa.ponto); return; }
   if (alvoCasa?.abre === "saidaDoTemplo") { sairDoTemplo(); return; }
   if (alvoCasa?.abre === "tecnico") { abrirBalcao(true); return; }
   if (alvoCasa?.abre === "saida") { sairDaTecnica(); return; }
@@ -1815,6 +1818,7 @@ addEventListener("keydown", e => {
   if (!conversa.aberta() && !guia.aberto() && !balcaoAberto() && !telaEmCasa() && tutorial.tecla(e)) return;
   if (passeios.aberto()) { passeios.teclaDoPainel(e); return; }
   if (oracao.aberta()) { oracao.tecla(e); return; }
+  if (omikuji.aberta()) { omikuji.tecla(e); return; }
   if (guia.aberto()) { if (!e.repeat || e.code.startsWith("Arrow")) guia.tecla(e); else if (e.code === "Tab") e.preventDefault(); return; }
   if (conversa.aberta()) { if (e.code !== "KeyG") { if (!e.repeat) conversa.tecla(e); else if (e.code === "Tab") e.preventDefault(); return; } conversa.fechar(); }
   if (bancada.aberta() && (bancada.trabalhando() || e.code !== "KeyG")) { bancada.tecla(e); return; }
@@ -1947,4 +1951,4 @@ aquecer().finally(carga.fechar).then(() => { if (chegada) setTimeout(() => avisa
 addEventListener("resize", () => { casa?.redimensionar(); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
 // Para testes: window.loja expõe a cena e as funções principais.
-window.loja = { fregueses, conversarCom, oracao, abrirCorreio, viajarParaTemplo, sairDoTemplo, passeios, abrirEstacao, voltarDoPasseio, tutorial, frame, pecasAVenda, lotes, escada, vendedor, conversa, conversar, falas, guia, abrirGuia, abrirBalcao, fecharBalcao, bancada, abrirBancada, telaFotos, abrirFotos, dormir, aquecer, viajarParaTecnica, sairDaTecnica, troca, irParaCasa, voltarDaCasa, casa: () => casa, SAVE, sacola, porNaSacola, pagar, tirarDaSacola, THREE, cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, inst, malhasInst, ETIQUETAS, livre, pegavelDeItem, testar, testesDe };
+window.loja = { fregueses, conversarCom, oracao, omikuji, abrirCorreio, viajarParaTemplo, sairDoTemplo, passeios, abrirEstacao, voltarDoPasseio, tutorial, frame, pecasAVenda, lotes, escada, vendedor, conversa, conversar, falas, guia, abrirGuia, abrirBalcao, fecharBalcao, bancada, abrirBancada, telaFotos, abrirFotos, dormir, aquecer, viajarParaTecnica, sairDaTecnica, troca, irParaCasa, voltarDaCasa, casa: () => casa, SAVE, sacola, porNaSacola, pagar, tirarDaSacola, THREE, cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, inst, malhasInst, ETIQUETAS, livre, pegavelDeItem, testar, testesDe };

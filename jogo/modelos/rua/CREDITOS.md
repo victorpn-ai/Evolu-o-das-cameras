@@ -43,3 +43,10 @@ Segundo o próprio catálogo, são modelos gerados por IA. Páginas em `https://
 | lontra.glb | sea-otter |
 | gato.glb | tabby-house-cat |
 | gaivota.glb | seagull |
+| mao.glb | realistic-male-hand |
+| pombo.glb | city-pigeon |
+| carpa.glb | koi-fish |
+| buda-de-pedra.glb | stone-buddha-garden-statue |
+| cerca-de-bambu.glb | bamboo-fence-panel |
+| banco-de-madeira.glb | wooden-bench |
+| shishi-odoshi.glb | bamboo-shishi-odoshi-fountain |

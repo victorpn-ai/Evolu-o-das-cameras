@@ -9,7 +9,7 @@ const { weld, simplify, textureCompress, meshopt, prune, dedup, flatten, join, t
 const { MeshoptSimplifier, MeshoptEncoder, MeshoptDecoder } = await traz("meshoptimizer"), sharp = (await traz("sharp")).default;
 const [ORIG, SAIDA, ...SO] = process.argv.slice(2);
 
-// [original, altura em metros ou [largura, altura, comprimento], teto de triângulos, lado da textura, { saturation, brightness } para mudar a cor]
+// [original, altura em metros ou [largura, altura, comprimento], teto de triângulos, lado da textura, { saturation, brightness } para mudar a cor, quanto a forma pode mudar (0,004 se faltar)]
 const OBJETOS = {
   "kei-caminhao": ["japanese-kei-truck", 1.78, 8000, 1024],
   "bicicleta": ["city-commuter-bicycle", 1.08, 7000, 512],
@@ -34,6 +34,14 @@ const OBJETOS = {
   "lontra": ["sea-otter", .82, 3000, 512, { saturation: .06, brightness: 2.1 }], // vira estátua clara
   "gato": ["tabby-house-cat", .34, 1800, 512],
   "gaivota": ["seagull", .4, 1400, 512],
+  // Sensō-ji (passeios/redor-do-sensoji.js) e as mãos de quem joga (maos.js)
+  "mao": ["realistic-male-hand", .27, 3000, 512],
+  "pombo": ["city-pigeon", .27, 700, 256, null, .06],
+  "carpa": ["koi-fish", [.2, .2, .62], 700, 256, null, .06],
+  "buda-de-pedra": ["stone-buddha-garden-statue", 1.9, 3000, 512],
+  "cerca-de-bambu": ["bamboo-fence-panel", [1.8, 1.05, .16], 900, 512, null, .06],
+  "banco-de-madeira": ["wooden-bench", [1.7, .44, .5], 300, 256, null, .06],
+  "shishi-odoshi": ["bamboo-shishi-odoshi-fountain", 1.05, 2500, 512, null, .06],
   // carros do dia a dia (carros3d.js)
   "taxi": ["white-taxi-sedan", [1.7, 1.56, 4.6], 6000, 1024],
   "kei-van": ["compact-boxy-minivan", [1.6, 1.88, 3.3], 6000, 1024],
@@ -53,7 +61,7 @@ const OBJETOS = {
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ "meshopt.encoder": MeshoptEncoder, "meshopt.decoder": MeshoptDecoder });
 await Promise.all([MeshoptSimplifier.ready, MeshoptEncoder.ready, MeshoptDecoder.ready]);
 fs.mkdirSync(SAIDA, { recursive: true });
-for (const [nome, [original, altura, maxTri, lado, cor]] of Object.entries(OBJETOS)) {
+for (const [nome, [original, altura, maxTri, lado, cor, erro = .004]] of Object.entries(OBJETOS)) {
   if (SO.length && !SO.includes(nome)) continue;
   const d = await io.read(path.join(ORIG, original + ".glb")); d.getRoot().listAnimations().forEach(a => a.dispose());
   await d.transform(flatten(), join());
@@ -67,7 +75,7 @@ for (const [nome, [original, altura, maxTri, lado, cor]] of Object.entries(OBJET
   }
   const tri = () => d.getRoot().listMeshes().flatMap(m => m.listPrimitives()).reduce((t, p) => t + (p.getIndices() || p.getAttribute("POSITION")).getCount() / 3, 0);
   await d.transform(weld()); const antes = tri();
-  await d.transform(simplify({ simplifier: MeshoptSimplifier, ratio: Math.min(1, maxTri / antes), error: .004 }), prune(), dedup(),
+  await d.transform(simplify({ simplifier: MeshoptSimplifier, ratio: Math.min(1, maxTri / antes), error: erro }), prune(), dedup(),
     textureCompress({ encoder: sharp, targetFormat: "webp", resize: [lado, lado], quality: 82 }), meshopt({ encoder: MeshoptEncoder, level: "medium" }));
   const arq = path.join(SAIDA, nome + ".glb"); await io.write(arq, d);
   console.log(nome.padEnd(16), tam.map((v, i) => (v * u[i]).toFixed(2)).join(" × "), "m |", antes, "→", tri(), "tri |", (fs.statSync(arq).size / 1024).toFixed(0), "KB");

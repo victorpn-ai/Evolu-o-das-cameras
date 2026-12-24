@@ -38,7 +38,7 @@ const DURA = { reverencia: 1.4, aceno: 2.6 };
 // caminhos: [{ pts: [[x, z], ...], n, vel?, larg? }]: vai e volta pela linha, pela esquerda. chao(x, z) dá a altura.
 // { pts, n: 0, visita: true }: por onde anda quem vem de visita (convidar); tem de ser um lugar aonde quem joga chega.
 // ou { n, pose(t, i), parado?, tipo?: (i) => nome }: quem tem roteiro próprio; pose devolve { x, z, giro, d: metros andados, anda: 0 a 1, y?, esc? }.
-// Com parado, a pessoa não vai a lugar nenhum e aceita conversa.
+// Com parado, a pessoa não vai a lugar nenhum e aceita conversa. Com atende, ela está trabalhando e não pega o celular.
 export function gente(cena, caminhos, { chao = () => 0, semente = 1, chuva = false, neve = false, quimonos = 0, sombra = true } = {}) {
   const r = gerador(semente * 313), rnd = (a, b) => a + r() * (b - a), um = (l) => l[r() * l.length | 0], grupos = new Map(), todos = [];
   const GC = [0x23262e, 0x8fb7d9, 0xc94a4a, 0xf2f2ee, 0x2f5a52, 0xe0b040], urna = Object.entries(TIPOS).flatMap(([k, t]) => Array(t.peso).fill(k));
@@ -48,7 +48,7 @@ export function gente(cena, caminhos, { chao = () => 0, semente = 1, chuva = fal
     if (!grupos.has(tipo)) grupos.set(tipo, []); grupos.get(tipo).push(p); todos.push(p); return p;
   }
   let rota = null; for (const c of caminhos) {
-    if (c.pose) { for (let i = 0; i < c.n; i++) novo({ pose: c.pose, i, parado: !!c.parado }, c.tipo?.(i)); continue; }
+    if (c.pose) { for (let i = 0; i < c.n; i++) novo({ pose: c.pose, i, parado: !!c.parado, atende: !!c.atende }, c.tipo?.(i)); continue; }
     const pts = c.pts.map(([x, z]) => new THREE.Vector2(x, z)), segs = []; let total = 0; for (let i = 1; i < pts.length; i++) { const d = pts[i].distanceTo(pts[i - 1]); segs.push([total, d, pts[i - 1], pts[i]]); total += d; }
     const larg = c.larg ?? .8; let lider = null; if (c.visita) rota = { segs, total };
     for (let i = 0; i < c.n; i++) {
@@ -144,7 +144,7 @@ export function gente(cena, caminhos, { chao = () => 0, semente = 1, chuva = fal
           if (p.pronta) { quer.vira = para(p, chefe); alvoGesto = "paz"; }
         }
         // parados há tempo (esperando o sinal, na praça): alternam celular e olhar em volta
-        if (p.pose && !anda && !p.fixo) { const c = (t * .06 + p.sorte * 9) % 1; if (c < .3 + p.sorte * .3 && !encara) alvoGesto = "celular"; }
+        if (p.pose && !anda && !p.fixo && !p.atende) { const c = (t * .06 + p.sorte * 9) % 1; if (c < .3 + p.sorte * .3 && !encara) alvoGesto = "celular"; }
         if (p.lider || p.par) { const o = p.lider || p.par, c = Math.floor(t * .25 + p.sorte * 3); if (!alvoGesto && !encara && c % 3 === 0) { const m = Math.atan2(o.x - p.x, o.z - p.z) - p.giro; p.yawAlvo = clamp(Math.atan2(Math.sin(m), Math.cos(m)), -1, 1); if (p.lider && !(p.gesto in DURA) && p.sorte > .4) alvoGesto = "fala"; } else p.yawAlvo = p.pronta || p.par?.pronta ? 0 : null; }
       }
       if (p.modelo) { // vai uns passos à frente, vira e posa; depois espera por ele e seguem juntos
