@@ -127,7 +127,7 @@ export function criarDisparo({ renderer, lugar, cena, camera }) {
       c.quaternion.copy(qBase).multiply(qDelta.setFromEuler(eDelta.set(Math.max(-.12, Math.min(.12, sy)), Math.max(-.12, Math.min(.12, sx)), 0))); if (pan[0] || pan[1]) { qDelta.setFromAxisAngle(eixo.set(0, 1, 0), pan[0] * lim); c.quaternion.premultiply(qDelta); }
       c.position.copy(base).add(eixo.set(dx, dy, 0).applyQuaternion(c.quaternion)); c.updateProjectionMatrix();
       const e = c.projectionMatrix.elements; e[8] += -e[0] * dx / s + (halton(i + 1, 5) - .5) * 2 / W; e[9] += -e[5] * dy / s + (halton(i + 1, 7) - .5) * 2 / H; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); c.updateMatrixWorld();
-      if (o.flash && i === 0) { flash.position.copy(base).add(eixo.set(.06, .1, 0).applyQuaternion(qBase)); flash.intensity = 1.25 * potencia * gn * gn * (o.iso / 100) / (o.n * o.n) / Math.max(ganho, 1e-6) * K; } else flash.intensity = 0;
+      if (o.flash && i === 0) { flash.position.copy(base).add(eixo.set(.06, .1, 0).applyQuaternion(qBase)); flash.intensity = 2.4 * potencia * gn * gn * (o.iso / 100) / (o.n * o.n) / Math.max(ganho, 1e-6) * K; } else flash.intensity = 0;
       if (i === 0 || t > 1 / 60) for (const m of lugar.espelhos) m.refletir(renderer, c);
       renderer.setRenderTarget(sub); renderer.setClearColor(0, 1); renderer.clear(); renderer.render(cena, c);
       u.cor.value = sub.texture; u.prof.value = sub.depthTexture; u.asp.value = asp; u.foco.value = o.foco; u.k.value = k1 / Math.sqrt(K) * 1.6; u.maxr.value = Math.min(.03, Math.max(.0004, u.k.value * Math.max(1, Math.abs(o.foco - .6) / .6))); u.giro.value = i * 1.7;
