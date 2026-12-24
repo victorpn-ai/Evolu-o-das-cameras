@@ -12,7 +12,8 @@ import { atualizarPedidos, entregarPedidos, textoDo } from "./pedidos.js";
 import { iene } from "./carteira.js";
 import { valendo, efeitoDe } from "./sorte.js";
 import { tocar } from "./sons.js";
-import { criarPapo } from "./papo.js";
+import { criarPapo, visitaDe, RETRATO_DO_VICTOR } from "./papo.js";
+import { convidar } from "./gente.js";
 
 export const CARTUCHO = { fotos: 10, preco: 900 }, CARTAO = 60; // instantânea: fotos por cartucho; digital: fotos por passeio
 const { LUGARES, HORAS } = CAL, efeito = (nome, mais = {}) => dispatchEvent(new CustomEvent("som:efeito", { detail: { nome, ...mais } }));
@@ -89,7 +90,7 @@ export function criarPasseios({ renderer, SAVE, FICHAS, LENTES, salvar, avisar, 
   // Monta o cenário. modulo: passeios/<lugar>.js já baixado. Devolve um "ambiente" igual ao da casa e da oficina.
   function montar({ lugar: idLugar, hora }, modulo) {
     const sit = CAL.situacao(SAVE.dia, idLugar, hora), L = LUGARES[idLugar], cena = new THREE.Scene(), camera = new THREE.PerspectiveCamera(66, innerWidth / innerHeight, .06, 2500);
-    const lugar = modulo.montar({ cena, renderer, sit }), disparo = criarDisparo({ renderer, lugar, cena, camera });
+    convidar(visitaDe(SAVE.dia, idLugar)); const lugar = modulo.montar({ cena, renderer, sit }), disparo = criarDisparo({ renderer, lugar, cena, camera });
     camera.position.set(lugar.inicio.x, 1.6, lugar.inicio.z); camera.rotation.set(0, lugar.inicio.giro, 0, "YXZ");
     if (!lugar.ponto && !lugar.volta) { // a placa da estação, onde o passeio termina; onde há ponto de ônibus, ele faz esse papel
       const [x, , z] = lugar.saida, y = lugar.chao(x + 1.3, z), g = new THREE.Group(), m = new THREE.Mesh(new THREE.BoxGeometry(1.1, .5, .05), [0, 0, 0, 0, 1, 1].map(k => k ? new THREE.MeshBasicMaterial({ map: letreiro([`${L.estacao || L.jp}駅`, `${L.linha} ${L.num}`], { w: 512, h: 232, fundo: "#ffffff", cor: "#17301f", borda: L.cor }) }) : mat(0x444a4e, .6))), p = new THREE.Mesh(new THREE.CylinderGeometry(.035, .035, 2.5, 10), mat(0x444a4e, .5, .4)); m.position.set(0, 2.3, .06); p.position.y = 1.25; g.add(m, p); g.position.set(x + 1.3, y, z - .2); g.rotation.y = Math.PI + .3; cena.add(g); }
@@ -161,7 +162,7 @@ export function criarPasseios({ renderer, SAVE, FICHAS, LENTES, salvar, avisar, 
     const alguem = () => { const j = jog(); for (const g of povo) { const p = g.alcance(j); if (p) return p; } return null; };
     const posando = []; // [pessoa, assunto da foto]
     const papo = criarPapo({ SAVE, lugar: idLugar, hora, camera: () => P && { nome: P.nome, ano: P.ano, tipo: P.tipo },
-      posar(p) { p.posa = T + RETRATO; const a = { nome: "Retrato na rua", p: [p.x, p.y + 1.3 * p.alt, p.z], r: .7 * p.alt, retrato: true }; lugar.assuntos.push(a); posando.push([p, a]); } });
+      posar(p) { p.posa = T + RETRATO; const a = { nome: p.tipo === "victor" ? RETRATO_DO_VICTOR : "Retrato na rua", p: [p.x, p.y + 1.3 * p.alt, p.z], r: .7 * p.alt, retrato: true }; lugar.assuntos.push(a); posando.push([p, a]); } });
     const naCaixa = () => !!rezar && !!lugar.naCaixa?.(camera.position.x, camera.position.z);
     document.body.classList.add("no-passeio"); lugar.posicionar(T); preparar(perfilEscolhido());
     dispatchEvent(new CustomEvent("som:lugar", { detail: { lugar: idLugar, hora, tempo: sit.tempo, evento: sit.eventos[0] || null, acontecimento: sit.acontecimento, estacao: sit.estacao, camera, sinal: () => lugar.sinal?.(T) } }));

@@ -34,7 +34,7 @@ import * as ambiente from "./ambiente.js";
 import { desenharAssistencia, avaliarMinha, falaLaudo, TECNICO } from "./assistencia.js";
 import { aplicarCombinado } from "./pechincha.js";
 import { montarConversa, criarFalas, comentario, NOME as VENDEDOR } from "./conversa.js";
-import { criarPapo, falante } from "./papo.js";
+import { criarPapo, falante, visitaDe } from "./papo.js";
 import { mercado } from "./demanda.js";
 import { criarFregueses } from "./fregueses.js";
 import { receberOnline } from "./oficina.js";
@@ -1482,6 +1482,7 @@ const fregueses = criarFregueses({
   cena, fora: escada.cena, chao: escada.chao, vendedor, pecas: () => pecasAVenda(), porta: { x: (escada.vao.x0 + escada.vao.x1) / 2, fora: 5.2 }, caixa: { x: 1.35, z: -4.75 },
   piso: { x0: XE, x1: XD, z0: -FUNDO, z1: -.3, livre: (x, z, f) => x > XE + f && x < XD - f && z > -FUNDO + f && z < -.1 && !solidos.some(([a, b, c, d]) => x > a - f && x < b + f && z > c - f && z < d + f) },
   podeVir: () => !tutorial.ativo() && !fechou(SAVE) && camera.position.z < 0 && (controles.isLocked || arrasto),
+  aceita: (tipo) => !!visitaDe(SAVE.dia, "loja") && tipo === "victor",
   ocupado: () => conversa.aberta() || balcaoAberto() || pertoDoCaixa(),
   alta: () => { const l = mercado(SAVE, catalogoOnline()).alta; return l[SAVE.dia % (l.length || 1)]?.nome; },
   aoPagar: (f) => { if (Math.hypot(camera.position.x - f.x, camera.position.z - f.z) < 4 && !conversa.aberta()) tocar("arigatou-gozaimashita", vendedor); },

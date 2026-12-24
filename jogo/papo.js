@@ -2,14 +2,27 @@
 //
 // As dicas são de verdade: saem do calendário do jogo (o que acontece hoje, em que hora, e o que vem aí).
 // Quem topa um retrato fica parado, posando, e vira um assunto da foto. Os tímidos não topam.
+import { TIPOS } from "./corpos.js";
 import { LUGARES, eventosDe, acontecimentoDe, proximos, tempoDe, estacao } from "./passeios/calendario.js";
+
+// O Victor, de quem é a ideia do jogo, está num lugar diferente a cada dia. Com ?victor no endereço, em todos.
+const RONDA = ["shibuya", "loja", "santuario", "templo", "rio", "parque", "mar"];
+export const visitaDe = (dia, lugar) => RONDA[dia % RONDA.length] === lugar || (typeof location !== "undefined" && /[?&]victor\b/.test(location.search)) ? "victor" : null;
+export const RETRATO_DO_VICTOR = "Retrato do Victor";
+const DO_VICTOR = {
+  oi: ["Opa! Você reparou em mim. Quase ninguém repara.", "E aí! Hoje eu vim de turista."],
+  quem: ["Victor. Este jogo é ideia minha. Começou com uma viagem ao Japão e horas demais dentro de loja de câmera usada.", "Eu apareço cada dia num lugar. Na loja também: o Mori-san já nem estranha."],
+  camera: ["Uma Canon A-1. Comprei aqui no Japão, usada, e não saiu mais do meu pescoço.", "Com ela eu fotografo em filme. A gente erra mais, mas olha melhor antes de clicar."],
+};
 
 const HORA_TXT = { manha: "de manhã", tarde: "no fim da tarde", noite: "à noite" };
 export const NOMES = {
+  victor: "Victor", aluno: "Estudante", menina: "Menina de vestido", acolchoado: "Pessoa de gorro", vestido: "Moça de vestido", casaco: "Moça de casaco", fones: "Pessoa de fones", corrida: "Pessoa correndo", turista: "Turista de óculos escuros", executiva: "Moça de terno", barba: "Moço de barba",
   jovem: "Rapaz de mochila", moca: "Moça de bolsa", comum: "Alguém passeando", terno: "Moço de terno", mascara: "Pessoa de máscara", bone: "Rapaz de boné", estudante: "Estudante", fotografo: "Fotógrafo de chapéu",
   senhora: "Senhora de óculos", senhor: "Senhor de chapéu", crianca: "Criança de boné", quimono: "Pessoa de quimono",
 };
 const OI = {
+  victor: DO_VICTOR.oi, acolchoado: ["Oi! Não está com frio?", "Opa! Este casaco é um forno."], fones: ["Hã? Ah, desculpe, estava com música.", "Oi! Peraí, deixa eu abaixar o som."], corrida: ["Oi! Só um minuto… ufa.", "Rapidinho, que eu perco o ritmo!"], turista: ["Hi! Quer dizer, oi!", "Oi! Sabe onde fica a estação?"], barba: ["Fala! Tudo certo?", "Opa, bom te ver por aqui."],
   jovem: ["Opa, tudo bem?", "E aí! Tirando foto?"], moca: ["Oi! Posso ajudar?", "Olá! Que dia, né?"], comum: ["Boa! Também está passeando?", "Oi, tudo bem?"], terno: ["Pois não? Tenho uns minutos até o trem.", "Sim? Estou no intervalo."],
   mascara: ["Oi! Desculpe a máscara, é alergia.", "Olá, tudo bem?"], bone: ["Fala! Beleza?", "Opa! Essa câmera é de verdade?"], estudante: ["Ah, oi! Eu devia estar estudando.", "Oi! Você é turista?"], fotografo: ["Ah, um colega! Boa luz hoje?", "Também veio fotografar? Fique à vontade, tem lugar para dois."],
   senhora: ["Ora, bom dia para você.", "Que gentileza parar para conversar."], senhor: ["Hum? Ah, olá. Eu venho aqui todo dia.", "Pode chegar, eu não mordo."], crianca: ["Oi! Eu tenho sete anos!", "Você é fotógrafo mesmo?"], quimono: ["Olá! Este quimono demora uma hora para vestir.", "Boa! Devagar, que com estas sandálias eu não corro."],
@@ -35,17 +48,18 @@ export function criarPapo(x) {
     const t = tempoDe(d); l.push(t === "sol" ? DO_TEMPO.sol[estacao(d)] : DO_TEMPO[t]);
     return l;
   };
-  const tipoDe = (p) => p.tipo[0] === "q" ? "quimono" : p.tipo, um = (l, p, k = 0) => l[(Math.floor(p.sorte * 97) + k) % l.length];
+  const tipoDe = (p, l) => l[p.tipo] ? p.tipo : TIPOS[p.tipo]?.como || (p.tipo[0] === "q" ? "quimono" : p.tipo), um = (l, p, k = 0) => l[(Math.floor(p.sorte * 97) + k) % l.length];
   function daCamera(p) {
     const c = x.camera?.(); if (!c) return "Você veio passear sem câmera? Às vezes é o melhor jeito de olhar.";
-    if (p.tipo === "crianca") return c.tipo === "digital" ? "Deixa eu ver a foto na telinha! Deixa!" : "Cadê a telinha? Quebrou?";
-    const velha = c.ano && c.ano < 1980, dono = ["fotografo", "senhor", "senhora"].includes(p.tipo);
+    if (TIPOS[p.tipo]?.alt) return c.tipo === "digital" ? "Deixa eu ver a foto na telinha! Deixa!" : "Cadê a telinha? Quebrou?";
+    const velha = c.ano && c.ano < 1980, dono = ["fotografo", "senhor", "senhora", "victor"].includes(p.tipo);
     if (dono && c.ano) return velha ? `É uma ${c.nome}? De ${c.ano}! ${p.tipo === "fotografo" ? "Não venda nunca. E teste o obturador de vez em quando, para ele não travar." : "Meu irmão tinha uma igual. Faz o mesmo barulhinho até hoje?"}` : `Uma ${c.nome}. Moderna para mim, mas quem faz a foto é o olho.`;
     return c.tipo === "filme" ? `Isso é filme? Uma ${c.nome}! E como você sabe se ficou boa? Ah, não sabe. Que coragem.` : c.tipo === "instantanea" ? "Dessas que cospem a foto? Eu adoro. A minha geladeira é cheia delas." : `Bonita a sua ${c.nome}. Eu só uso o celular, e nunca mais olho as fotos.`;
   }
   const volta = (p, txt) => ({ txt, opcoes: menu(p) });
   function menu(p) {
     const op = [];
+    if (p.tipo === "victor") for (const [pergunta, l] of [["Quem é você?", DO_VICTOR.quem], ["Que câmera é essa?", DO_VICTOR.camera]]) op.push([pergunta, () => { p[pergunta] = (p[pergunta] ?? -1) + 1; return volta(p, l[p[pergunta] % l.length]); }]);
     op.push(["O que vale a pena ver aqui?", () => { const l = [...DO_LUGAR[x.lugar] || [], ...deHoje()], i = p.dica = p.dica ?? Math.floor(p.sorte * l.length); p.dica++; return volta(p, l[i % l.length]); }]);
     op.push([x.camera?.() ? "O que acha da minha câmera?" : "Você fotografa também?", () => volta(p, daCamera(p))]);
     if (x.posar && x.camera?.() && !p.negou && !p.topou) op.push(["Posso tirar um retrato seu?", () => {
@@ -54,8 +68,8 @@ export function criarPapo(x) {
     }]);
     op.push(["Até mais", null]); return op;
   }
-  const nome = (p) => NOMES[tipoDe(p)] || NOMES.comum;
-  const comecar = (p) => { const t = p.falou ? um(["Você de novo! Conseguiu a foto?", "Oi outra vez. Diga."], p, p.falou) : um(OI[tipoDe(p)] || OI.comum, p); p.falou = (p.falou || 0) + 1; return { txt: t, opcoes: menu(p) }; };
+  const nome = (p) => NOMES[tipoDe(p, NOMES)] || NOMES.comum;
+  const comecar = (p) => { const t = p.falou ? um(["Você de novo! Conseguiu a foto?", "Oi outra vez. Diga."], p, p.falou) : um(OI[tipoDe(p, OI)] || OI.comum, p); p.falou = (p.falou || 0) + 1; return { txt: t, opcoes: menu(p) }; };
   return { comecar, nome };
 }
 

@@ -25,7 +25,8 @@ export const SAIDA_DA_OFICINA = { x: (OF.porta[0] + OF.porta[1]) / 2, z: ZF + .7
 // a portaria do prédio: porta de vidro e a escada que sobe para os andares (só se vê, não se entra)
 const PT = { x0: 1.38, x1: 2.72, alto: 2.42 };
 // Lugar da entrada da estação, no térreo do prédio vizinho: o vão, com a frente em z olhando para +z, e a fundura livre para dentro.
-export const ESTACAO = { x0: 6.4, x1: 9.6, z: ZF, y: H, alto: 2.9, fundo: 6.9 };
+export const ESTACAO = { x0: 6.4, x1: 9.6, z: ZF, y: H, alto: 2.9, fundo: 6.9, degraus: 20, espelho: .165, piso: .28 };
+export const chaoDaEstacao = (z) => Math.max(H - ESTACAO.degraus * ESTACAO.espelho, H - Math.max(0, ZF - 1.15 - z) / ESTACAO.piso * ESTACAO.espelho);
 // A loja de conveniência (conveniencia.js), no vão do prédio à esquerda da oficina
 export const CONVENIENCIA = { x0: -12.3, x1: -4.9, z: ZF, y: H, alto: 2.95, fundo: 6.9 };
 export const naPortaDaEstacao = (p) => p.z > ZF && p.z < ZF + 1.3 && p.x > ESTACAO.x0 && p.x < ESTACAO.x1;

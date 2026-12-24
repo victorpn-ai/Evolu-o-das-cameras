@@ -7,7 +7,7 @@ import { criarAssado } from "./assado.js";
 import { tela, textura, JP } from "./passeios/base.js";
 import { LUGARES, CASA } from "./passeios/calendario.js";
 
-const DEGRAUS = 20, ESPELHO = .165, PISO = .28;
+const { degraus: DEGRAUS, espelho: ESPELHO, piso: PISO } = ESTACAO;
 
 export function montarEstacao(escada) {
   const { x0, x1, z: zf, y, alto } = ESTACAO, L = x1 - x0, xm = (x0 + x1) / 2; escada.cena.remove(escada.fechoEstacao);

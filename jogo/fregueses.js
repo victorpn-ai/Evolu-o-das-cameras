@@ -8,12 +8,12 @@ import { gente } from "./gente.js";
 import { NOMES } from "./papo.js";
 import { ondeFica } from "./conversa.js";
 
-const PASSO = .1, FOLGA = .2, VEL = .85, QUEM = ["fotografo", "senhor", "moca", "terno", "jovem", "senhora"], GOSTO = { fotografo: "câmera de médio formato", senhor: "câmera do ano em que me casei", moca: "compacta de filme", terno: "telemétrica que caiba na pasta", jovem: "SLR barata para começar", senhora: "câmera igual à que eu tinha na escola" };
+const PASSO = .1, FOLGA = .2, VEL = .85, QUEM = ["fotografo", "senhor", "moca", "terno", "jovem", "senhora", "barba", "casaco", "fones", "turista", "victor"], GOSTO = { fotografo: "câmera de médio formato", senhor: "câmera do ano em que me casei", moca: "compacta de filme", terno: "telemétrica que caiba na pasta", jovem: "SLR barata para começar", senhora: "câmera igual à que eu tinha na escola", barba: "SLR toda mecânica", casaco: "compacta bonita, de presente", fones: "câmera que caiba no bolso do moletom", turista: "lembrança que ainda funcione", victor: "outra A-1, para ter de reserva" };
 const rnd = (a, b) => a + Math.random() * (b - a), um = (l) => l[Math.random() * l.length | 0];
 
 // piso: { x0, x1, z0, z1, livre(x, z, folga) } da loja; porta: { x, fora: z onde somem, na escada }; caixa: { x, z } diante do balcão
 // pecas(): o que está à venda, com o lugar; podeVir(): se a loja recebe gente agora; ocupado(): se o Mori-san está com você
-export function criarFregueses({ cena, fora, chao, piso, porta, caixa, vendedor, pecas, podeVir, ocupado, alta, aoPagar }) {
+export function criarFregueses({ cena, fora, chao, piso, porta, caixa, vendedor, pecas, podeVir, aceita = () => true, ocupado, alta, aoPagar }) {
   const NX = Math.round((piso.x1 - piso.x0) / PASSO) + 1, NZ = Math.round((piso.z1 - piso.z0) / PASSO) + 1, planta = new Uint8Array(NX * NZ);
   for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) planta[j * NX + i] = piso.livre(piso.x0 + i * PASSO, piso.z0 + j * PASSO, FOLGA) ? 1 : 0;
   const cel = (x, z) => [Math.round((x - piso.x0) / PASSO), Math.round((z - piso.z0) / PASSO)], livre = (i, j) => i >= 0 && j >= 0 && i < NX && j < NZ && planta[j * NX + i];
@@ -52,7 +52,7 @@ export function criarFregueses({ cena, fora, chao, piso, porta, caixa, vendedor,
     if (f.estado === "saindo") { f.estado = "fora"; proximo = Math.max(proximo, tempo + rnd(20, 50)); return; }
     if (f.estado === "entrando") { f.vistas = 0; f.quantas = 2 + Math.random() * 4 | 0; if (!escolher(f)) f.espera = tempo + 2; return; }
     if (f.estado === "vendo") {
-      if (!f.ate) { f.ate = tempo + rnd(7, 16); f.modo = f.peca.y < .75 ? "olhaBaixo" : um(["pensa", "nada", "pensa", "celular"]); }
+      if (!f.ate) { f.ate = tempo + rnd(7, 16); f.tentou = 0; f.modo = f.peca.y < .75 ? "olhaBaixo" : um(["pensa", "nada", "pensa", "celular"]); }
       f.alvo = Math.atan2(f.peca.x - f.x, f.peca.z - f.z); quer(f.modo); if (tempo < f.ate) return; quer("nada"); f.vistas++;
       if (f.vistas >= f.quantas) { if (Math.random() < .6 && !naLoja().some(o => o.estado === "caixa") && ir(f, [caixa.x, caixa.z], [...outros(f), ...voce(.5)])) { f.estado = "caixa"; f.ate = 0; } else sair(f) || (f.ate = tempo + 3); } else if (!escolher(f)) f.ate = tempo + 3;
       return;
@@ -66,17 +66,18 @@ export function criarFregueses({ cena, fora, chao, piso, porta, caixa, vendedor,
   function andar(dt, j) {
     if (dt <= 0) return; tempo += dt; jog.x = j.x; jog.z = j.z;
     if (tempo > proximo && podeVir() && naLoja().length < 2 && Math.hypot(j.x - porta.x, j.z - porta.fora) > 3.5 && !(j.z > -.6 && j.z < porta.fora)) { // ninguém aparece do nada na sua frente
-      const f = um(F.filter(f => f.estado === "fora")); Object.assign(f, { x: porta.x, z: porta.fora, giro: Math.PI, estado: "entrando", peca: null, ate: 0 }); f.cam = [[porta.x, .35], [porta.x, piso.z1], [porta.x, piso.z1 - .35]].filter(([x, z]) => z > 0 || livre(...cel(x, z))); proximo = tempo + rnd(30, 70); if (!ocupado()) vendedor.olhar(porta.x, 1.5, 0, 4);
+      const f = (victor => victor && Math.random() < .5 ? victor : um(F.filter(f => f.estado === "fora" && f.tipo !== "victor")))(aceita("victor") && F.find(f => f.tipo === "victor" && f.estado === "fora" && tempo > (f.volta ?? 0))); f.volta = tempo + 600; f.nova = true; Object.assign(f, { x: porta.x, z: porta.fora, giro: Math.PI, estado: "entrando", peca: null, ate: 0 }); f.cam = [[porta.x, .35], [porta.x, piso.z1], [porta.x, piso.z1 - .35]].filter(([x, z]) => z > 0 || livre(...cel(x, z))); proximo = tempo + rnd(30, 70); if (!ocupado()) vendedor.olhar(porta.x, 1.5, 0, 4);
     }
     for (const f of naLoja()) {
+      if (f.nova) { f.nova = false; const p = dentro.trocar(pessoaDe(f)), q = naEscada.todos.find(q => q.i === f.i); for (const k of ["cor", "calca", "cabelo", "pele", "estampa", "acento", "largo"]) q[k] = p[k]; } // volta com outra roupa
       const p = pessoaDe(f), dj = Math.hypot(f.x - j.x, f.z - j.z), antes = f.d; f.anda = 0;
       if (p.conversa) { dentro.gesto(p, p.falando ? "fala" : "nada", tempo); f.ate = Math.max(f.ate, tempo + 3); continue; }
       if (f.espera > tempo) continue;
       if (f.cam.length) {
-        dentro.gesto(p, "nada", tempo); const [x, z] = f.cam[0], dx = x - f.x, dz = z - f.z, l = Math.hypot(dx, dz), v = VEL * (f.tipo[0] === "s" ? .75 : 1) * dt; f.alvo = l > .02 ? Math.atan2(dx, dz) : f.alvo;
+        dentro.gesto(p, "nada", tempo); const [x, z] = f.cam[0], dx = x - f.x, dz = z - f.z, l = Math.hypot(dx, dz), v = VEL * (f.tipo.startsWith("senh") ? .75 : 1) * dt; f.alvo = l > .02 ? Math.atan2(dx, dz) : f.alvo;
         const perto = [...(j.z < .3 || f.z > 0 ? [[j.x, j.z, .62]] : []), ...outros(f)].some(([a, b, r]) => { const d = Math.hypot(a - f.x, b - f.z); return d < r && (a - f.x) * dx + (b - f.z) * dz > 0; });
         if (perto && !(f.passa > tempo)) { // alguém no caminho: espera, depois procura outra volta, e no fim pede licença
-          f.parou += dt; if (f.parou > 1.2) { f.parou = 0; const fim = f.cam.at(-1), volta = f.z < 0 && f.estado !== "saindo" && f.estado !== "entrando" && rota([f.x, f.z], fim, [...outros(f), ...voce(.55)]); if (volta) f.cam = volta; else if (f.estado === "vendo" && escolher(f)) { /* foi ver outra coisa */ } else if (++f.tentou > 2) { f.passa = tempo + 2.5; f.tentou = 0; } }
+          f.parou += dt; if (f.parou > 1.2) { f.parou = 0; const fim = f.cam.at(-1), volta = f.z < 0 && f.estado !== "saindo" && f.estado !== "entrando" && rota([f.x, f.z], fim, [...outros(f), ...voce(.55)]); if (++f.tentou > 3) { f.passa = tempo + 2.5; f.tentou = 0; } else if (volta) f.cam = volta; else if (f.estado === "vendo") escolher(f); }
         } else {
           f.parou = 0; const g = f.alvo - f.giro, falta = Math.abs(Math.atan2(Math.sin(g), Math.cos(g))); if (falta < 1.2) { f.anda = 1; f.d += Math.min(l, v); if (l <= v) { f.x = x; f.z = z; f.cam.shift(); } else { f.x += dx / l * v; f.z += dz / l * v; } }
         }
@@ -98,6 +99,7 @@ export function criarFregueses({ cena, fora, chao, piso, porta, caixa, vendedor,
     const achou = () => diz(f.peca?.est ? `Estava namorando a ${nome(f.peca.est)}, ${ondeFica(f.peca)}. ${f.peca.est.preco}. Pode olhar também, eu ainda estou pensando.` : "Ainda não. Acabei de chegar.");
     const procura = () => diz(`Uma ${GOSTO[f.tipo]}. Mas sempre acabo saindo com outra coisa.`);
     const dica = () => { const a = alta(), l = [a && `Na internet está todo mundo atrás da ${a}. Se achar uma aqui, não solte.`, "Eu sempre testo antes de levar. Já comprei uma que era só peso de papel.", "O Tanaka-san, na rua, abre a câmera e conta tudo. Só que aí você já pagou.", "Junk é loteria, mas a etiqueta não sabe disso. Às vezes o defeito é só uma espuma velha.", "Se achar um defeito, mostre ao Mori-san antes de pagar. Ele resmunga, mas baixa."].filter(Boolean); f.dica = (f.dica ?? p.sorte * 5 | 0) + 1; return diz(l[f.dica % l.length]); };
+    if (f.tipo === "victor") return { txt: um(["Opa! Me achou. Eu passo aqui sempre que o jogo deixa.", "Shh. Finja que eu sou só mais um freguês."]), opcoes: [["Quem é você?", () => diz("Victor. Este jogo é ideia minha. Começou com uma viagem ao Japão e horas demais dentro de loja como esta.")], ["Que câmera é essa?", () => diz("Uma Canon A-1. Comprei aqui no Japão, usada, e não saiu mais do meu pescoço.")], ...op()] };
     return diz(um(["Oi! Primeira vez aqui? Cuidado com os cotovelos.", "Opa, quer passar?", "Que lugar, não é? Eu entro para olhar cinco minutos e perco a tarde."]));
   }
   return { andar, falas, nome: (p) => NOMES[p.tipo], alcance: (j) => dentro.alcance(j, 1.7), barra: (x, z, a, b) => z < 0 && F.some(f => f.estado !== "fora" && !(f.passa > tempo) && Math.hypot(f.x - x, f.z - z) < .36 && Math.hypot(f.x - x, f.z - z) < Math.hypot(f.x - a, f.z - b)), naPorta: () => F.some(f => f.estado !== "fora" && Math.abs(f.z) < 1.1), F, rota };
