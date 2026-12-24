@@ -29,7 +29,8 @@ export function acharLugar(lugar, fundo, povo = [], usados = []) {
     if (usados.some(u => Math.hypot(u.x - x, u.z - z) < 4) || !livre(x, z, FOLGA) || parados.some(p => Math.hypot(p.x - x, p.z - z) < 1.6)) continue;
     let n = -d * .035 + Math.min(1.1, naTrilha(x, z)) * 1.6, rumo = null;
     for (const a of marcos) { // de onde se fotografa: 3 m à frente dela, do lado oposto ao fundo
-      const dx = a.p[0] - x, dz = a.p[2] - z, c = Math.hypot(dx, dz); if (c < a.r + 2) continue; const fx = x - dx / c * 3, fz = z - dz / c * 3; if (!livre(fx, fz, .3) || !livre((x + fx) / 2, (z + fz) / 2, .25)) continue;
+      const onde = a.passa || a.p, dx = onde[0] - x, dz = onde[2] - z, c = Math.hypot(dx, dz); // passa: por onde cruza o que se move, como o trem
+      if (c < a.r + 2) continue; const fx = x - dx / c * 3, fz = z - dz / c * 3; if (!livre(fx, fz, .3) || !livre((x + fx) / 2, (z + fz) / 2, .25)) continue;
       const tam = a.r * 2 / (c + 3), q = 2.4 - Math.abs(Math.log(tam / .35)) * .9; if (rumo === null || q > rumo.q) rumo = { q, giro: Math.atan2(-dx, -dz) + .2 }; // um pouco de lado, para ela não tapar o fundo
     }
     if (rumo) n += 2 + rumo.q; if (n > nota) { nota = n; melhor = { x, z, giro: rumo ? rumo.giro : Math.atan2(inicio.x - x, inicio.z - z) }; }
