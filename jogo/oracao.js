@@ -4,7 +4,8 @@
 import * as THREE from "three";
 import { PEDIDOS, PAPEIS, MOEDAS, OMIKUJI, RITOS, rezouHoje, valendo, precisaDePeca, ofertar, rezar, podeTirar, tirarPapel, efeitoDe, prazoDe } from "./sorte.js";
 import { iene } from "./carteira.js";
-import { audio } from "./sons.js";
+import { audio, tocar } from "./sons.js";
+import { criarMaos } from "./maos.js";
 
 const MAOS = 3200; // ms de mãos juntas
 const COR = { 5: 0xd9b24a, 10: 0xb0683a, 50: 0xc9ccd0, 100: 0xc9ccd0, 500: 0xd8c27a }, RAIO = { 5: .011, 10: .01175, 50: .0105, 100: .0113, 500: .01325 }, FURO = { 5: .0025, 50: .002 };
@@ -13,23 +14,20 @@ const NOME = { reverencia: "Reverência", palma: "Palma", maos: "Mãos juntas" }
 function el(tag, txt, classe) { const e = document.createElement(tag); if (txt) e.textContent = txt; if (classe) e.className = classe; return e; }
 function botao(txt, acao, dados = {}, classe = "") { const b = el("button", txt, classe); b.type = "button"; b.dataset.acao = acao; Object.assign(b.dataset, dados); return b; }
 
-// ---------- sons, feitos na hora ----------
-function parciais(lista, dura, vol, quando = 0) {
+// ---------- sons ----------
+// moedas e tubo da sorte, feitos na hora; a palma é gravação
+export function parciais(lista, dura, vol, quando = 0) {
   const a = audio(); if (!a) return; const t = a.ctx.currentTime + quando;
   for (const [f, v] of lista) { const o = a.ctx.createOscillator(), g = a.ctx.createGain(); o.frequency.value = f; g.gain.setValueAtTime(vol * v, t); g.gain.exponentialRampToValueAtTime(.0001, t + dura * (.4 + v * .6)); o.connect(g).connect(a.saida); o.start(t); o.stop(t + dura); }
 }
-function tinir(valor) { const b = 5200 - RAIO[valor] * 130000 + Math.random() * 300; for (const [q, v] of [[0, 1], [.09, .55], [.15, .3]]) parciais([[b, .5], [b * 1.52, .35], [b * 2.31, .2]], .22, .09 * v, q); parciais([[190, 1], [260, .5]], .09, .12); }
-function estalo() {
-  const a = audio(); if (!a) return; const n = a.ctx.sampleRate * .16 | 0, b = a.ctx.createBuffer(1, n, a.ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / n * 14);
-  const f = a.ctx.createBufferSource(), q = a.ctx.createBiquadFilter(), g = a.ctx.createGain(); f.buffer = b; q.type = "bandpass"; q.frequency.value = 1300; q.Q.value = .8; g.gain.value = .8; f.connect(q).connect(g).connect(a.saida); f.start();
-}
+export function tinir(valor) { const b = 5200 - RAIO[valor] * 130000 + Math.random() * 300; for (const [q, v] of [[0, 1], [.09, .55], [.15, .3]]) parciais([[b, .5], [b * 1.52, .35], [b * 2.31, .2]], .22, .09 * v, q); parciais([[190, 1], [260, .5]], .09, .12); }
 const sino = () => dispatchEvent(new CustomEvent("som:efeito", { detail: { nome: "sino" } }));
 
 // x: { ambiente(): { cena, camera, lugar, rito }, avisar, aoMudar(): salva e atualiza a carteira, aoFechar(porGesto) }
 export function montarOracao(caixa, s, x) {
   caixa.innerHTML = `<div class="or-olhos"></div><section class="or-carta" role="dialog" aria-label="Oração"><button type="button" class="or-fechar" title="Fechar (Esc)" aria-label="Fechar">×</button><div class="or-miolo"></div></section>`;
   const raiz = caixa.querySelector(".or-miolo"), olhos = caixa.querySelector(".or-olhos"), carta = caixa.querySelector(".or-carta");
-  let A = null, rito = null, fase = "", pedido = null, alvo = "", dadas = [], passo = 0, segura = false, feito = 0, ocupado = false, volta = 0, base = null, papelNovo = false;
+  let A = null, maos = null, palmas = 0, rito = null, fase = "", pedido = null, alvo = "", dadas = [], passo = 0, segura = false, feito = 0, ocupado = false, volta = 0, base = null, papelNovo = false;
   const aberta = () => caixa.classList.contains("ver");
   const pecas = () => { const m = new Map(); for (const c of s.compras) if (!m.has(c.id)) m.set(c.id, { id: c.id, nome: c.nome, tipo: c.tipo }); return [...m.values()].sort((a, b) => (a.tipo === "camera" ? 0 : 1) - (b.tipo === "camera" ? 0 : 1) || a.nome.localeCompare(b.nome)); };
   const focar = () => (raiz.querySelector("[data-foco]") || raiz.querySelector("button:not(:disabled)"))?.focus({ preventScroll: true });
@@ -56,8 +54,10 @@ export function montarOracao(caixa, s, x) {
     raiz.append(g, el("p", dadas.length ? `Você ofereceu ${iene(total)}. Carteira: ${iene(s.dinheiro)}.` : s.dinheiro < MOEDAS[0] ? "Você está sem moedas. Tudo bem: rezar sem oferta também vale." : `Carteira: ${iene(s.dinheiro)}.`, "or-nota"));
     const bs = el("div", "", "or-botoes"), b = botao("Rezar", "rezar", {}, "or-forte"); b.disabled = !dadas.length && s.dinheiro >= MOEDAS[0]; bs.append(botao("Mudar o pedido", "voltar"), b); raiz.append(bs);
   }
+  // onde ficam as mãos em cada passo: no templo, juntas até o fim; no santuário, ao lado do corpo na reverência
+  const poseDe = (p) => p === "maos" ? "juntas" : p === "palma" ? "prontas" : A.rito === "templo" ? "juntas" : "fora";
   function telaGesto() {
-    const p = rito.passos[passo], l = el("ol", "", "or-passos"); cabeca(PEDIDOS[pedido].nome, passo ? "" : rito.como);
+    const p = rito.passos[passo]; maos?.pose(poseDe(p), 520); const l = el("ol", "", "or-passos"); cabeca(PEDIDOS[pedido].nome, passo ? "" : rito.como);
     rito.passos.forEach((q, i) => { const li = el("li", NOME[q], i < passo ? "feito" : i === passo ? "agora" : ""); if (i === passo) li.setAttribute("aria-current", "step"); l.append(li); }); raiz.append(l);
     const b = botao(ACAO[p], "gesto", {}, "or-forte or-gesto"); b.append(el("kbd", "espaço")); b.dataset.foco = 1; if (p === "maos") b.append(el("em")); b.disabled = ocupado; raiz.append(b);
   }
@@ -68,8 +68,8 @@ export function montarOracao(caixa, s, x) {
       if (papel.forca > 1) raiz.append(el("p", "O papel deixou o seu pedido um pouco mais forte.", "or-sub"));
     } else cabeca("Pedido feito");
     raiz.append(el("p", efeitoDe(p) + ".", "or-efeito"), el("p", prazoDe(s), "or-nota"));
-    const bs = el("div", "", "or-botoes"); if (!papel) { const b = botao(`Tirar um omikuji, ${iene(OMIKUJI)}`, "papel"); b.disabled = !podeTirar(s); bs.append(b); } const f = botao("Voltar a andar", "sair", {}, "or-forte"); f.dataset.foco = 1; bs.append(f); raiz.append(bs);
-    if (!papel) raiz.append(el("p", "O omikuji é o papel da sorte. Um papel bom reforça o pedido; nenhum papel tira nada dele.", "or-nota"));
+    const bs = el("div", "", "or-botoes"); if (!papel && A.rito !== "templo") { const b = botao(`Tirar um omikuji, ${iene(OMIKUJI)}`, "papel"); b.disabled = !podeTirar(s); bs.append(b); } const f = botao("Voltar a andar", "sair", {}, "or-forte"); f.dataset.foco = 1; bs.append(f); raiz.append(bs);
+    if (!papel) raiz.append(el("p", A.rito === "templo" ? `O papel da sorte (omikuji) se tira nos balcões com cortina de cinco cores, aqui no salão ou nas barracas do pátio, por ${iene(OMIKUJI)}. Um papel bom reforça o pedido.` : "O omikuji é o papel da sorte. Um papel bom reforça o pedido; nenhum papel tira nada dele.", "or-nota"));
   }
 
   // ---------- a moeda no ar ----------
@@ -95,18 +95,18 @@ export function montarOracao(caixa, s, x) {
   async function proximo() { passo++; if (passo < rito.passos.length) { desenhar(); focar(); return; } concluir(); }
   async function gesto() { // um toque: reverência ou palma
     const p = rito.passos[passo]; if (ocupado || p === "maos") return; ocupado = true; raiz.querySelector(".or-gesto").disabled = true;
-    if (p === "palma") estalo(); const foi = await animar(p === "palma" ? 480 : 1500, p === "palma" ? () => { } : (k) => curvar(Math.sin(k * Math.PI) ** .8)); ocupado = false; if (foi) proximo();
+    if (p === "palma") maos?.palma(() => tocar(palmas++ % 2 ? "palma-2" : "palma-1")); const foi = await animar(p === "palma" ? 640 : 1500, p === "palma" ? () => { } : (k) => curvar(Math.sin(k * Math.PI) ** .8)); ocupado = false; if (foi) proximo();
   }
   function segurar() {
     if (segura || ocupado || fase !== "gesto" || rito.passos[passo] !== "maos") return; segura = true; if (!feito && A.rito === "templo") sino();
     let antes = performance.now(); const vez = ++volta;
     const anda = () => {
       if (vez !== volta || !aberta() || fase !== "gesto") return; const agora = performance.now(); feito = Math.max(0, Math.min(1, feito + (segura ? 1 : -1.4) * Math.min(100, agora - antes) / MAOS)); antes = agora;
-      olhos.style.opacity = Math.min(1, feito * 3) * .82; curvar(Math.min(1, feito * 4) * .22); raiz.querySelector(".or-gesto")?.style.setProperty("--p", feito);
+      olhos.style.opacity = Math.min(1, feito * 3) * .5; curvar(Math.min(1, feito * 4) * .22); raiz.querySelector(".or-gesto")?.style.setProperty("--p", feito);
       if (feito >= 1) { segura = false; feito = 0; olhos.style.opacity = 0; curvar(0); proximo(); return; } if (segura || feito > 0) requestAnimationFrame(anda);
     }; anda();
   }
-  function concluir() { rezar(s, pedido, pecas().find(c => c.id === alvo), A.rito); x.aoMudar(); fase = "feito"; papelNovo = false; desenhar(); focar(); }
+  function concluir() { rezar(s, pedido, pecas().find(c => c.id === alvo), A.rito); x.aoMudar(); fase = "feito"; papelNovo = false; maos?.pose("fora", 700); desenhar(); focar(); }
 
   // ---------- entradas ----------
   function agir(d) {
@@ -130,9 +130,9 @@ export function montarOracao(caixa, s, x) {
     if (n && !e.repeat) (fase === "pedido" ? raiz.querySelectorAll("[data-pedido]") : raiz.querySelectorAll("[data-valor]"))[n[1] - 1]?.click();
   }
   function abrir() {
-    A = x.ambiente(); rito = RITOS[A.rito]; pedido = null; dadas = []; passo = feito = 0; segura = ocupado = false; fase = rezouHoje(s) ? "feito" : "pedido"; olhos.style.opacity = 0;
+    A = x.ambiente(); rito = RITOS[A.rito]; pedido = null; dadas = []; passo = feito = 0; segura = ocupado = false; fase = rezouHoje(s) ? "feito" : "pedido"; olhos.style.opacity = 0; maos = criarMaos(A.cena, A.camera);
     caixa.classList.add("ver"); desenhar(); aproximar(); focar();
   }
-  function fechar(porGesto = true) { if (!aberta()) return; caixa.classList.remove("ver"); volta++; segura = false; voando.clear(); if (base) { A.camera.quaternion.copy(base.q); A.camera.position.y = base.y; } base = null; x.aoFechar?.(porGesto); }
+  function fechar(porGesto = true) { if (!aberta()) return; caixa.classList.remove("ver"); volta++; segura = false; voando.clear(); maos?.fechar(); maos = null; if (base) { A.camera.quaternion.copy(base.q); A.camera.position.y = base.y; } base = null; x.aoFechar?.(porGesto); }
   return { abrir, fechar, aberta, tecla };
 }

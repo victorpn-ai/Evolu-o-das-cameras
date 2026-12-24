@@ -31,3 +31,12 @@ Mudanças nas duas gravações: corte, filtro de graves e volume.
 | --- | --- | --- | --- |
 | Cuco, gravado em Miyoshi, com corte e filtro | hrhk | CC0 | https://freesound.org/people/hrhk/sounds/98154/ |
 | Pintinho, gravado em Quioto, com corte e filtro | MrAuralization | CC BY 4.0 | https://freesound.org/people/MrAuralization/sounds/162144/ |
+
+## Palmas da oração no santuário (freesound)
+
+Mudanças nas duas gravações: corte, filtro de graves e volume.
+
+| O que é | Autor | Licença | Endereço |
+| --- | --- | --- | --- |
+| Primeira palma | Landau00 | CC0 | https://freesound.org/people/Landau00/sounds/463687/ |
+| Segunda palma | steeltowngaming | CC0 | https://freesound.org/people/steeltowngaming/sounds/537735/ |

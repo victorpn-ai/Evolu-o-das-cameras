@@ -12,6 +12,8 @@ export const PLANTA = {
   salao: { x: 0, z: -36.5, w: 48.5, d: 43 }, portao: { x: 0, z: 54.4, w: 31.8, d: 18.6 }, pagode: { x: -57.5, z: 41.2 }, incensario: { x: .2, z: 8.7 },
   fonte: { x: 9.35, z: 6.8, w: 10.3, d: 14 }, // a fonte onde se lavam as mãos (omizuya)
   barracas: [{ x: 10.1, z: 27.3, w: 9.8, d: 14.8 }, { x: -10.1, z: 27.3, w: 9.8, d: 14.6 }, { x: -9.6, z: 7.5, w: 8.4, d: 13.2 }], // papel da sorte, amuletos e incenso
+  // Nakamise, a rua das lojas, e o portão Kaminarimon no fim dela. De verdade ela tem 250 m; aqui, uns 65.
+  nakamise: { z0: 72, passo: 3.5, lojas: 18, frente: 5.4, fundo: 4.3 }, kaminarimon: { x: 0, z: 146 },
   skytree: { x: 1305, z: 359, alto: 634 }, // do outro lado do rio
   casa: { x: -208.6, z: -24.6 }, // o apartamento do jogador, a oeste (vista3d.js)
   terreno: [-112, 84, -112, 82], // x0, x1, z0, z1: dentro disto só há templo
@@ -132,6 +134,14 @@ export function construir(L, M, { fino = true, zona = () => {} } = {}) {
     forro(x, 8.4, z, 30, 16.8, 21.4, 8.8, 1, .7); aguas(x, 8.4, z, 30, 16.8, 7, { cume: 13, ate: .5, bico: .7 });
     bloco(x, 10, z, 22.8, .4, 10.4, M.verm); guardaCorpo(x, 10.4, z, 22.6, 10.2); corpo(x, 10.4, z, 19.8, 3.9, 7.4, { vx: 5, vz: 2, faixa: .42 });
     forro(x, 15.1, z, w, d, 20, 7.6, 1.5, 1.1); aguas(x, 15.1, z, w, d, 6.6, { cume: 21, k: .42, bico: 1.1 }); }
+
+  // ---------- portão Kaminarimon, no fim da rua das lojas: um telhado só, com os guardiões atrás de grades ----------
+  if (fino) { zona("portao"); const { x, z } = PLANTA.kaminarimon;
+    for (const s of [-1, 1]) { for (const a of [2.6, 5.5]) for (const b of [-2.3, 2.3]) { cilindro(x + s * a, 0, z + b, .34, .36, 6.2, M.verm, { lados: 18 }); cilindro(x + s * a, 0, z + b, .46, .5, .28, M.pedra, { lados: 18 }); }
+      bloco(x + s * 4.05, 0, z, 2.9, .9, 4.6, M.pedra); bloco(x + s * 4.05, .9, z, 2.5, 4.6, .2, M.vermE); for (const t of [-1, 1]) { for (let i = 0; i < 9; i++) bloco(x + s * 4.05 + (i - 4) * .29, .9, z + t * 2.2, .08, 3.6, .08, M.verm); for (const y of [.9, 2.7, 4.5]) bloco(x + s * 4.05, y, z + t * 2.2, 2.6, .16, .14, M.verm); bloco(x + s * 4.05, 4.7, z + t * 2.2, 2.7, .8, .12, M.branco); }
+      cilindro(x + s * 4.05, .9, z + 1, .55, .7, 1.7, M.grade); cilindro(x + s * 4.05, 2.6, z + 1, .4, .6, 1, M.grade); por(new THREE.SphereGeometry(.36, 12, 10), M.grade, matriz(x + s * 4.05, 3.9, z + 1)); bloco(x + s * 5.75, 0, z, .3, 5.6, 4.4, M.vermE); }
+    for (const b of [-2.3, 2.3]) for (const [y, e] of [[5.5, .5], [6.3, .4]]) bloco(x, y, z + b, 12, e, .4, M.verm); for (const a of [-5.5, -2.6, 2.6, 5.5]) bloco(x + a, 5.6, z, .34, .45, 4.8, M.verm); bloco(x, 6.6, z, 12, .2, 5, M.vermE);
+    forro(x, 7, z, 16.4, 9.6, 12.2, 5.2, .7, .7); aguas(x, 7, z, 16.4, 9.6, 4.7, { cume: 11.6, k: .4, bico: .7 }); }
 
   // ---------- pagode de cinco andares ----------
   zona("pagode");

@@ -374,7 +374,24 @@ export function texLanterna(texto, fundo = "#fff1d0", tinta = "#1c1511", faixa =
     g.strokeStyle = "rgba(90,50,20,.28)"; g.lineWidth = 2; for (let y = 34; y < h - 26; y += 12) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
   }));
 }
-export const geoLanterna = (r, h) => geoTorno([[r * .55, 0], [r * .8, h * .06], [r, h * .28], [r, h * .72], [r * .8, h * .94], [r * .55, h]], 16);
+export const juntar = (l) => mergeGeometries(l.map(g => g.index ? g.toNonIndexed() : g));
+// Fechada em cima e embaixo: quem passa por baixo não vê o avesso. grande: mais lados e curva macia, para as dos portões.
+export function geoLanterna(r, h, grande = false) {
+  const pts = [[r * .55, 0], [r * .8, h * .06], [r, h * .28], [r, h * .72], [r * .8, h * .94], [r * .55, h]], tampa = (y, giro) => { const g = new THREE.CircleGeometry(r * .55, grande ? 40 : 16).rotateX(giro).translate(0, y, 0), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, .02, y ? .98 : .02); return g; };
+  const curva = grande ? new THREE.CatmullRomCurve3(pts.map(([a, b]) => new THREE.Vector3(a, b, 0))) : null;
+  return mergeGeometries([geoTorno(grande ? Array.from({ length: 21 }, (_, i) => { const p = curva.getPoint(i / 20); return [p.x, p.y]; }) : pts, grande ? 40 : 16), tampa(0, Math.PI / 2), tampa(h, -Math.PI / 2)]);
+}
+// O fundo das lanternas dos portões, que se vê ao passar por baixo: aro dourado e um dragão entalhado em madeira.
+let texDragao = null;
+export function fundoDeLanterna(L, x, y, z, r, { ouro, escuro }) {
+  texDragao ||= textura(tela(256, 256, (g) => {
+    g.fillStyle = "#2c1a12"; g.fillRect(0, 0, 256, 256); g.lineCap = "round"; const q = gerador(9);
+    for (let i = 0; i < 40; i++) { const a = q() * 6.28, d = 30 + q() * 85; g.strokeStyle = `rgba(${q() < .5 ? "120,74,44" : "20,10,6"},.8)`; g.lineWidth = 5; g.beginPath(); g.arc(128 + Math.cos(a) * d, 128 + Math.sin(a) * d, 7 + q() * 9, a, a + 4); g.stroke(); } // nuvens
+    const p = (t) => { const a = t * 7.6 + .6, d = 96 - t * 74; return [128 + Math.cos(a) * d, 128 + Math.sin(a) * d]; }; for (const [cor, l] of [["#150a06", 32], ["#8a5a35", 23], ["#b27a49", 10]]) for (let i = 0; i < 90; i++) { const [a, b] = p(i / 90), w = l * (.25 + .75 * Math.sin(Math.min(1, i / 60) * 1.57)); g.fillStyle = cor; g.beginPath(); g.arc(a, b, w / 2, 0, 7); g.fill(); }
+    g.fillStyle = "#c08a55"; g.beginPath(); g.ellipse(128, 126, 25, 19, .5, 0, 7); g.fill(); g.fillStyle = "#150a06"; for (const s of [-1, 1]) { g.beginPath(); g.arc(128 + s * 9, 122, 3.6, 0, 7); g.fill(); g.strokeStyle = "#c08a55"; g.lineWidth = 4; g.beginPath(); g.moveTo(128 + s * 12, 112); g.quadraticCurveTo(128 + s * 30, 100, 128 + s * 26, 82); g.stroke(); }
+  }));
+  L.cilindro(x, y - .2, z, r * .62, r * .58, .24, escuro, { lados: 32 }); L.por(new THREE.TorusGeometry(r * .54, r * .055, 8, 36).rotateX(Math.PI / 2), ouro, matriz(x, y - .21, z)); L.por(new THREE.CircleGeometry(r * .5, 32).rotateX(Math.PI / 2), mat(0xffffff, .8, 0, { map: texDragao }), matriz(x, y - .215, z));
+}
 export function letreiro(linhas, { w = 512, h = 160, fundo = "#f4efe2", cor = "#1a1a1a", emPe = false, fonte = JP, borda = null } = {}) {
   return textura(tela(w, h, (g) => {
     g.fillStyle = fundo; g.fillRect(0, 0, w, h); if (borda) { g.strokeStyle = borda; g.lineWidth = Math.min(w, h) * .06; g.strokeRect(0, 0, w, h); }

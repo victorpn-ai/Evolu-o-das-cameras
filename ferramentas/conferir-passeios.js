@@ -12,7 +12,7 @@ const RAIZ = path.join(__dirname, ".."), TIPO = { ".js": "text/javascript", ".js
     const r = await p.evaluate(async (l) => {
       const T = await import("three"), C = await import("./passeios/calendario.js"), m = await import(`./passeios/${l}.js`), R = new T.WebGLRenderer(), cena = new T.Scene(), L = m.montar({ cena, renderer: R, sit: C.situacao(21, l, "manha") }); await L.pronto;
       // grade de 10 cm com tudo que ocupa a altura do corpo (de 35 cm a 1,6 m do chão), menos folhas, capim e o que se move
-      const fundo = { santuario: 130 }[l] || 70, frente = { templo: 60 }[l] || 45, Q = .1, cheio = new Map(), gente = []; cena.updateMatrixWorld(true);
+      const fundo = { santuario: 130 }[l] || 70, frente = { templo: 150 }[l] || 45, Q = .1, cheio = new Map(), gente = []; cena.updateMatrixWorld(true);
       const antes = new Map(); cena.traverse(o => { if (o.isInstancedMesh) antes.set(o, o.instanceMatrix.array.slice()); else if (o.isMesh) antes.set(o, o.matrixWorld.elements.slice()); }); L.posicionar(3.3); cena.updateMatrixWorld(true);
       const mudou = (o) => { const a = antes.get(o), z = o.isInstancedMesh ? o.instanceMatrix.array : o.matrixWorld.elements; for (let i = 0; i < z.length; i++) if (Math.abs(a[i] - z[i]) > 1e-6) return true; return false; };
       const A = new T.Vector3(), Bv = new T.Vector3(), D = new T.Vector3(), M = new T.Matrix4();
@@ -24,7 +24,7 @@ const RAIZ = path.join(__dirname, ".."), TIPO = { ".js": "text/javascript", ".js
       const choques = new Map(), anota = (mapa, x, z, c) => { const k = `${Math.round(x)},${Math.round(z)} ${c}`; mapa.set(k, (mapa.get(k) || 0) + 1); };
       for (let t = 0; t < 240; t += 1.7) { L.posicionar(t); for (const o of gente) { const a = o.instanceMatrix.array; for (let k = 0; k < o.count; k++) { const x = a[k * 16 + 12], z = a[k * 16 + 14]; if (Math.abs(x) < 60 && z > 5 - fundo && z < frente - 5) { if ((L.portas || []).some(([a, b]) => Math.hypot(a - x, b - z) < 1.7)) continue; const c = bate(x, z, .12); if (c) anota(choques, x, z, c); } } } }
       // anda como o jogador, em passos de 4 cm: um passo maior pularia frestas estreitas que na tela param quem anda
-      const PS = .04, passa = new Map(), MX = Math.max(2400, (fundo + 5) / PS), LA = MX * 2 + 200, visto = new Uint8Array(LA * LA), em = (i, j) => (i + LA / 2) * LA + j + LA / 2, i0 = Math.round(L.inicio.x / PS), j0 = Math.round(L.inicio.z / PS), fila = [i0, j0], ok = L.livre(L.inicio.x, L.inicio.z); let sai = 1e9, area = 0; visto[em(i0, j0)] = 1;
+      const PS = .04, passa = new Map(), MX = Math.max(2400, (Math.max(fundo, frente) + 5) / PS), LA = MX * 2 + 200, visto = new Uint8Array(LA * LA), em = (i, j) => (i + LA / 2) * LA + j + LA / 2, i0 = Math.round(L.inicio.x / PS), j0 = Math.round(L.inicio.z / PS), fila = [i0, j0], ok = L.livre(L.inicio.x, L.inicio.z); let sai = 1e9, area = 0; visto[em(i0, j0)] = 1;
       while (fila.length) { const j = fila.pop(), i = fila.pop(), x = i * PS, z = j * PS; area++; sai = Math.min(sai, Math.hypot(x - L.saida[0], z - L.saida[2])); if (i % 5 === 0 && j % 5 === 0) { const c = bate(x, z, .08); if (c) anota(passa, x, z, c); }
         for (const [a, b] of [[i + 1, j], [i - 1, j], [i, j + 1], [i, j - 1]]) { if (Math.abs(a) > MX || Math.abs(b) > MX || visto[em(a, b)]) continue; visto[em(a, b)] = 1; if (L.livre(a * PS, b * PS)) fila.push(a, b); } }
       // (L.portas: onde a gente entra num prédio e some)
