@@ -110,6 +110,16 @@ const olhar = (p, de, para) => p.evaluate(([de, para]) => {
       });
       await foto("passeio", 220, 100);
     }],
+    ["pessoas", async (p, foto) => { // alguém posando para um retrato, com as cerejeiras atrás
+      await p.evaluate(async () => {
+        const l = loja; l.SAVE.dia = 5; document.getElementById("bolso").style.display = "none";
+        const c = l.passeios.montar({ lugar: "parque", hora: "manha" }, await import("./passeios/parque.js")); await c.pronto; l.renderer.setPixelRatio(1.5);
+        const q = c.cena.userData.povo.flatMap(g => g.todos).filter(q => q.segs && !q.lider && !q.par && !["terno", "mascara"].includes(q.tipo) && c.lugar.livre(q.x, q.z)).sort((a, b) => Math.hypot(a.x, a.z + 17) - Math.hypot(b.x, b.z + 17))[0]; q.timido = false;
+        const ver = () => { let m = null; for (let a = 0; a < 6.28; a += .4) { const x = q.x + Math.sin(a) * 2.3, z = q.z + Math.cos(a) * 2.3; if (c.lugar.livre(x, z) && (!m || z > m[1])) m = [x, z]; } const y = c.chao(q.x, q.z); c.camera.position.set(m[0], y + 1.55, m[1]); c.camera.lookAt(q.x, y + 1.25, q.z); c.camera.updateMatrixWorld(); };
+        ver(); c.andar(.05); q.posa = c.T + 45; for (let i = 0; i < 40; i++) c.andar(.05); ver(); c.andar(.01); c.desenhar(l.renderer);
+      });
+      await foto("pessoas", 220, 60);
+    }],
     ["oracao", async (p, foto) => { // o Sensō-ji à noite, ao pé da escadaria
       await p.evaluate(async () => {
         const l = loja, c = (await import("./templo3d.js")).montarTemplo({ renderer: l.renderer, dia: l.SAVE.dia, hora: "noite", de: "casa" }, await import("./passeios/templo.js")); await c.pronto;
