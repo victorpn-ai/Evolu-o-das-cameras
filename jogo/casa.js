@@ -96,12 +96,12 @@ function montarEstante(cena) {
 // fotos: as do save que estão no mural (campo mural = espaço).
 // pelaPorta: chega pela entrada do apartamento, e não já na sala. acordou: começa de pé ao lado da cama.
 // sombra(): pede para o jogo refazer as sombras (elas ficam paradas entre uma mudança e outra).
-export function montarCasa({ pecas, env, abrirModelo, ferramentas = [], fotos = [], sombra = () => {}, pelaPorta = false, acordou = false }) {
+export function montarCasa({ pecas, env, abrirModelo, ferramentas = [], fotos = [], sombra = () => {}, pelaPorta = false, acordou = false, chuva = false }) {
   const cena = new THREE.Scene();
   cena.environment = env; cena.environmentIntensity = .32;
   const camera = new THREE.PerspectiveCamera(66, innerWidth / innerHeight, .03, 320);
   if (acordou) { camera.position.set(-1.2, 1.6, 1.85); camera.lookAt(.5, 1.25, -.3); } else if (pelaPorta) { camera.position.set(2.2, 1.6, 6.1); camera.lookAt(2.1, 1.5, 0); } else { camera.position.set(1.3, 1.6, 2.6); camera.lookAt(.8, 1.3, 0); }
-  const ap = montarApartamento(cena), vista = montarVista(cena);
+  const ap = montarApartamento(cena, { chuva }), vista = montarVista(cena, { chuva });
   vista.moveis.forEach(o => o.removeFromParent()); // o que se mexe lá fora não entra na malha única
   const solidos = [[-LARG / 2 - .05, LARG / 2 + .05, ZF, .17], [LUGAR.x - MESA.larg / 2, LUGAR.x + MESA.larg / 2, ZF, LUGAR.z + MESA.fundo / 2], ...ap.solidos];
   const mural = montarMural(cena), lab = montarLaboratorio(cena);

@@ -8,10 +8,12 @@
 // Feito a partir de fotos do lugar. As distâncias maiores foram encurtadas; marcas e nomes de lojas são inventados.
 import * as THREE from "three";
 import * as B from "./base.js";
+import { chover, chaoMolhado } from "./chuva.js";
 import { criarCidade, arco } from "./cidade.js";
 import { criarProntos } from "./prontos.js";
 import { onibus } from "./onibus3d.js";
 import * as Q from "./shibuya-pecas.js";
+import { criarMiudezas, VERMELHO } from "./miudezas.js";
 import { gerador } from "../estoque.js";
 
 // Ciclo do sinal, em segundos: de 1 a 21 atravessa a gente, para todos os lados (o boneco verde pisca, sem o aviso sonoro, a partir de PISCA); de 25 a 36, os carros da avenida; de 38 a 47, os das outras ruas.
@@ -63,6 +65,8 @@ export function montar({ cena, renderer, sit }) {
   calcada([[-230, 45], [-116, 7.6], [-112.6, 3.4], [-112.6, -3.4], [-116, -7.6], [-230, -45]], [], mCalc);
   calcada([[-19, -204], [6.4, -160], [7.6, -156], [16.4, -156], [17.4, -160], [24.4, -205]], [], mCalc);
   const mFaixa = new THREE.MeshStandardMaterial({ map: B.chaoTex(neve ? "#e8eef4" : "#dcdbd5", ["#efeee9", "#c3c2bc"], rnd, { n: 500, graos: 30000 }), roughness: molhado ? .45 : .85 }), faixa = (x, z, w, d, g = 0, m = mFaixa) => L.por(new THREE.PlaneGeometry(w, d).rotateX(-PI / 2), m, B.matriz(x, .014, z, 0, g, 0), { sombra: false, metros: m === mFaixa ? 3 : 0 });
+  const agua = molhado && chaoMolhado(cena, .02, { pinga: chuva }); // a calçada fica 12 cm acima da rua, e o mesmo reflexo serve às duas
+  if (agua) agua.molhar(mAsf, mCalc, mPraca, mFaixa);
   const zebra = (a, b, larg) => { const dx = b[0] - a[0], dz = b[1] - a[1], c = hypot(dx, dz), g = atan2(dx, dz), n = floor(c / .96); for (let i = 0; i < n; i++) { const k = (i + .5) / n; faixa(a[0] + dx * k, a[1] + dz * k, larg, .48, g); } };
   // as faixas de pedestre: a diagonal grande, da praça para a Center-gai, e uma em cada rua
   const Z = { diag: [[-2.2, 9.6], [-16.2, -9.6], 7], leste: [[24, 9.7], [24, -9.7], 5.4], oeste: [[-29, 9.7], [-29, -9.7], 5.4], norte: [[4.4, -14.4], [19.6, -14.4], 5], sul: [[-11.4, 15.2], [-23.6, 15.2], 5] };
@@ -229,6 +233,8 @@ export function montar({ cena, renderer, sit }) {
   grade([6.4, 10.4], [20, 10.4]); grade([29, 10.4], [44, 10.4]); grade([-34, 10.4], [-72, 10.4]); grade([-34, -10.4], [-72, -10.4]); grade([29, -10.4], [44, -10.4]); grade([-10.6, 20], [-10.6, 46.4]); grade([-24.4, 20], [-24.4, 58]); grade([3.6, -19], [3.6, -62]); grade([20.4, -19], [20.4, -62]); grade([-8.6, -10.4], [0, -10.4]);
   // coisas de rua prontas: máquinas de bebida, bicicletas, motos, armários de luz e cones
   P.maquinas([[39.5, .14, 16.2, -PI / 2, 0], [39.5, .14, 17.3, -PI / 2, 1], [39.5, .14, 18.4, -PI / 2, 0], [-27.6, .14, 34.8, PI / 2, 1], [-27.6, .14, 33.7, PI / 2, 0], [24.5, .14, -37.6, -PI / 2, 1]]); for (const [x, z] of [[39.5, 16.2], [39.5, 17.3], [39.5, 18.4], [-27.6, 34.8], [-27.6, 33.7], [24.5, -37.6]]) obst.push([x, z - .25, .45], [x, z + .25, .45]);
+  { // Center-gai: o que os bares deixam encostado na parede, longe das portas
+    const miu = criarMiudezas(P, 29), g0 = Math.atan2(GAI.u[0], GAI.u[1]) + PI / 2; for (const [s, l, tipo] of [[37, 1, 0], [43, -1, 1], [51, 1, 2], [57, -1, 0], [66, 1, 1], [73, -1, 2]]) { const a = gai(s, l * 3.42), b = gai(s + .6, l * 3.42); if (tipo === 2) { miu.caixas(a[0], .14, a[1], g0, 3); miu.caixas(b[0], .14, b[1], g0, 1); } else { miu.engradados(a[0], .14, a[1], g0, 4 - tipo, tipo ? null : VERMELHO); miu.engradados(b[0], .14, b[1], g0, 2, tipo ? VERMELHO : null); } obst.push([...a, .36], [...b, .36]); } miu.fechar(); }
   { const bic = [[21.2, 57.8, .1], [21.9, 57.8, .16, 0xffb9a0], [22.6, 57.7, .05, 0xbfe0ff], [23.4, 57.8, .12], [24.1, 57.8, .02, 0xffe39a]]; P.por("bicicleta", bic.map(([x, z, g, c]) => [x, .14, z, g, c])); for (const [x, z] of bic) obst.push([x, z - .4, .32], [x, z + .4, .32]); const mo = [[-9.6, 44, 1.57], [-9.6, 45.3, 1.57]]; P.por("moto", mo.map(([x, z, g]) => [x, .14, z, g])); for (const [x, z] of mo) obst.push([x - .4, z, .42], [x + .4, z, .42]); P.por("armario-eletrico", [[37.2, .14, 12.4, PI], [-41, .14, -11.3, 0]]); obst.push([37.2, 12.4, .55], [-41, -11.3, .55]); P.por("cone", [[36.6, .14, 53.4, .4], [37.6, .14, 56, 1], [36, .14, 50.8, 0]]); obst.push([36.6, 53.4, .26], [37.6, 56, .26], [36, 50.8, .26]); }
 
   // ---------- trânsito ----------
@@ -299,7 +305,7 @@ export function montar({ cena, renderer, sit }) {
     { pts: [gai(9, 0), gai(140, 0)], n: nn(36), larg: 2.1 }, { pts: [[-42, -12.7], [-98, -12.7]], n: nn(12), larg: .5 }, { pts: [[-42, 12.7], [-98, 12.7]], n: nn(12), larg: .5 }, { pts: [[1.6, -24], [1.6, -140]], n: nn(16), larg: .5 }, { pts: [[22.6, -32], [22.6, -140]], n: nn(16), larg: .4 },
     { pts: [[33, -12.7], [170, -12.7]], n: nn(16), larg: .5 }, { pts: [[40, 12.9], [170, 12.9]], n: nn(14), larg: .4 }, { pts: [[-25.6, 30], [-25.6, 165]], n: nn(12), larg: .3 }, 
   ], { chao: (x, z) => x > Q.METRO.x0 && x < Q.METRO.fim[0] + .2 && z > Q.METRO.z0 && z < Q.METRO.z1 ? Q.degrau(x) : chao(x, z), semente: 21, chuva, neve, quimonos: .1 });
-  if (chuva) B.caindo(cena, "chuva", { n: 3400, area: [46, 12, 46], centro: [0, 0, 6] }).claridade(noite ? .4 : .8); if (neve) B.caindo(cena, "neve", { n: 3400, area: [46, 12, 46], centro: [0, 0, 6] }).claridade(noite ? .5 : 1);
+  if (chuva) chover(cena, { luz: noite ? .55 : .85, coberto: [[39.75, 90, 14, 47, 5]] }); // não chove dentro da estação if (neve) B.caindo(cena, "neve", { n: 3400, area: [46, 12, 46], centro: [0, 0, 6] }).claridade(noite ? .5 : 1);
   B.pessoa(cena, retratoEm[0], .14, retratoEm[1], 2.1, { camisa: 0xe0b23c, calca: 0x2b2e3a, cabelo: 0x17110d }, { braco: chuva ? "guarda" : "solto", guardaChuva: chuva ? 0xe8e4f0 : null, cachecol: sit.estacao === 3 ? 0x7a2f3a : null });
 
   const assuntos = [{ nome: "Cruzamento de Shibuya", p: [-5, 1, 0], r: 7 }, { nome: "Telão", p: [-8.6, 23, -14.4], r: 8 }, { nome: "Torre redonda", p: [-114.6, 24, 0], r: 9 }, { nome: "Estátua do Hachikō", p: [HACHIKO.x, 2.5, HACHIKO.z], r: .75 }, { nome: "Pessoa na esquina", p: [retratoEm[0], 1.5, retratoEm[1]], r: .7, retrato: true }, { nome: "Rua dos letreiros", p: [gai(24, 0)[0], 7, gai(24, 0)[1]], r: 7 }, { nome: "Trem verde", p: [TREM.x + sin(TREM.g) * 4.7, 2, TREM.z + cos(TREM.g) * 4.7], r: 1.7 }, { nome: "Estação de Shibuya", p: [ENTRADA.x, 9, 29], r: 7 }, assuntoTrem];
@@ -307,9 +313,12 @@ export function montar({ cena, renderer, sit }) {
   if (sit.acontecimento === "musico") { const x = 8.4, z = 22, p = B.pessoa(cena, x, .14, z, PI + .2, { camisa: 0x3b2c4a, calca: 0x22242c, cabelo: 0x0f0c0a }, {}); const g = new THREE.Group(), LL = B.criarLotes(g), md = B.mat(0xc8813c, .35), me = B.mat(0x2a1a12, .6); LL.por(new THREE.CylinderGeometry(.2, .2, .1, 24).rotateX(PI / 2), md, B.matriz(-.1, 0, 0)); LL.por(new THREE.CylinderGeometry(.15, .15, .1, 24).rotateX(PI / 2), md, B.matriz(.12, .03, 0)); LL.por(new THREE.CylinderGeometry(.05, .05, .11, 18).rotateX(PI / 2), me, B.matriz(.06, .02, .002)); LL.barra([.2, .04, .03], [.72, .2, .03], .025, me, { quadrada: true }); LL.fechar(); g.position.set(0, 1.02, .24); p.add(g); anim.push(t => { p.rotation.z = sin(t * 2.2) * .03; p.rotation.y = PI + .2 + sin(t * 1.1) * .06; });
     L.bloco(x + .8, .14, z - .7, 1.1, .1, .42, B.mat(0x1b1b1e, .8)); L.bloco(x + .8, .22, z - .7, 1, .03, .34, B.mat(0x8a2030, .9)); L.bloco(x - .85, .14, z + .1, .4, .55, .34, B.mat(0x18181a, .8)); if (noite) { const l = new THREE.SpotLight(0xffe0b0, 60, 9, .6, .6, 1.4); l.position.set(x - 1.6, 4.4, z - 2.4); l.target.position.set(x, 1, z); cena.add(l, l.target); }
     assuntos.unshift({ nome: "Músico de rua", p: [x, 1.25, z], r: .75, unico: true, retrato: true }); obst.push([x, z, .6], [x + .8, z - .7, .6], [x - .85, z + .1, .35]); }
+  if (sit.acontecimento === "bangasa") { const x = 12.4, z = 12.2; B.pessoa(cena, x, .14, z, .9, { camisa: 0x2c3a66, calca: 0x2c3a66, cabelo: 0x120d0b, faixa: 0xd8b04a }, { quimono: true, braco: "guarda", guardaChuva: 0xd81e1e });
+    assuntos.unshift({ nome: "Guarda-chuva vermelho", p: [x, 1.55, z], r: .8, unico: true, retrato: true }); obst.push([x, z, .5]); }
+  if (chuva && noite) assuntos.push({ nome: "Neon no asfalto molhado", p: [-6, .1, 1], r: 5 });
   if (sit.acontecimento === "classico") { const c = P.carro("cupe-70", { cor: 0xff5a4a, simples: 0xb5121b }), x = 14.4, z = 8.5; c.position.set(x, 0, z); c.rotation.y = -PI / 2; assuntos.unshift({ nome: "Carro clássico vermelho", p: [x, .8, z], r: 1.7, unico: true }); for (const k of [-1.3, 0, 1.3]) obst.push([x + k, z, 1]); }
   L.fechar();
-  const espelhos = molhado ? [B.espelho(cena, new THREE.PlaneGeometry(130, 150).rotateX(-PI / 2).translate(-8, 0, -24), .02, { molhado: true, forca: 1.1, res: 1024 })] : [];
+  const espelhos = agua ? [agua] : [];
 
   // onde se anda: a praça, o cruzamento, as faixas e as calçadas em volta, com um trecho de cada rua
   const ZONAS = [[39, 46, 17.5, 38.5], [-10.95, 39.6, 10, 59.4], [-10.9, 13.6, 59, 74.5], [-34, 29, -10.1, 10.1], [-24.1, -10.9, 10, 18.4], [3.9, 20.1, -17.6, -10], [-73, -24, 10, 13.7], [-27.7, -24.1, 10, 59], [-73, -17, -13.75, -10], [-36, 4, -21, -10], [.5, 3.95, -63, -10], [20, 44, -13.9, -10], [20.05, 23.9, -63, -10]];

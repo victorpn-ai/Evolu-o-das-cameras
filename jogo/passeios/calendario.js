@@ -36,6 +36,8 @@ export const EVENTOS = {
 };
 for (const [id, e] of Object.entries(EVENTOS)) e.id = id;
 const noDia = (e, dia) => { const [a, b] = e.dias || [diaDaNeve(dia), diaDaNeve(dia)], n = doAno(dia); return n >= a && n <= b; };
+// Fora da estação das chuvas também chove: mais ou menos um dia em cada seis sem evento, e nunca nos três primeiros do jogo.
+const choveSolto = (dia) => dia > 3 && gerador(7463 + dia * 29)() < .17;
 export const eventosDe = (dia) => Object.values(EVENTOS).filter(e => noDia(e, dia));
 // Os próximos eventos, para o quadro da estação. A neve só é anunciada na véspera.
 export function proximos(dia, quantos = 3) {
@@ -57,24 +59,29 @@ export const ACONTECIMENTOS = {
   yakatabune: { nome: "Barcos com lanternas", lugar: "rio", hora: "noite", txt: "Os yakatabune saem para jantar no rio." },
   dirigivel: { nome: "Dirigível sobre o rio", lugar: "rio", hora: "manha", txt: "Passa devagar sobre a outra margem." },
   tremantigo: { nome: "Trem antigo", lugar: "mar", hora: "tarde", txt: "O trem de 1931 volta aos trilhos por um dia." },
+  // só em dia de chuva (chuva: true); o sorteio destes é outro
+  bangasa: { nome: "Guarda-chuva vermelho", lugar: "shibuya", hora: "noite", chuva: true, txt: "Uma mulher de quimono parada na esquina, com um guarda-chuva de papel vermelho." },
+  arcoiris: { nome: "Arco-íris no rio", lugar: "rio", hora: "tarde", chuva: true, txt: "O sol aparece por baixo das nuvens com a chuva ainda caindo." },
   lua: { nome: "Lua cheia no mar", lugar: "mar", hora: "noite", txt: "Nasce enorme, com um caminho de luz na água." },
 };
 for (const [id, a] of Object.entries(ACONTECIMENTOS)) a.id = id;
-// Sorteados em ordem desde o dia 1, sem repetir nenhum dos 5 anteriores. Chuva e neve não combinam com quase nenhum: nesses dias não há.
+// Sorteados em ordem desde o dia 1, sem repetir nenhum dos 5 anteriores. Neve não combina com quase nenhum: nesse dia não há.
+// Em dia de chuva valem só os dela, em rodízio: guarda-chuva, arco-íris e um dia sem nada.
 const sorteados = [null];
 export function acontecimentoDe(dia) {
   for (let d = sorteados.length; d <= dia; d++) {
     if (eventosDe(d).some(e => e.id === "chuvas" || e.id === "neve")) { sorteados.push(null); continue; }
-    const recentes = sorteados.slice(-5), l = Object.values(ACONTECIMENTOS).filter(a => (!a.estacoes || a.estacoes.includes(estacao(d))) && !recentes.includes(a));
+    const recentes = sorteados.slice(-5), l = Object.values(ACONTECIMENTOS).filter(a => !a.chuva && (!a.estacoes || a.estacoes.includes(estacao(d))) && !recentes.includes(a));
     sorteados.push(l[gerador(5081 + d * 101)() * l.length | 0]);
   }
+  if (tempoDe(dia) === "chuva") { let n = -1; for (let d = 1; d <= dia; d++) n += tempoDe(d) === "chuva"; return [ACONTECIMENTOS.bangasa, ACONTECIMENTOS.arcoiris, null][n % 3]; }
   return sorteados[dia] || null;
 }
 
 // O tempo do dia: "sol", "nuvens", "chuva" ou "neve".
 export function tempoDe(dia) {
   const e = eventosDe(dia).map(x => x.id);
-  if (e.includes("neve")) return "neve"; if (e.includes("chuvas")) return "chuva"; if (e.length) return "sol";
+  if (e.includes("neve")) return "neve"; if (e.includes("chuvas")) return "chuva"; if (e.length) return "sol"; if (choveSolto(dia)) return "chuva";
   return gerador(3301 + dia * 17)() < .28 ? "nuvens" : "sol";
 }
 

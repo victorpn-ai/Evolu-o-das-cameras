@@ -23,7 +23,7 @@ const JP = `"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif`;
 const grao = (g, w, h, n, a) => { for (let i = 0; i < n; i++) { g.fillStyle = Math.random() < .5 ? `rgba(90,70,45,${a})` : `rgba(255,255,255,${a * 1.6})`; g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 3, 1 + Math.random() * 2); } };
 const rep = (t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
 
-export function montarApartamento(cena) {
+export function montarApartamento(cena, { chuva = false } = {}) {
   const PAREDE = mat(0xffffff, .95, 0, { map: rep(pintar(512, 512, (g, w, h) => { g.fillStyle = "#e9e2d3"; g.fillRect(0, 0, w, h); grao(g, w, h, 9000, .05); })) });
   const PISO = mat(0xffffff, .42, 0, { map: madeira([26, 38, 37], [1, 1], 6) }), MADEIRA = mat(0xffffff, .5, 0, { map: madeira([27, 40, 40]) }), CLARA = mat(0xffffff, .55, 0, { map: madeira([33, 42, 62]) });
   const AZULEJO = mat(0xffffff, .22, 0, { map: rep(pintar(512, 512, (g, w, h) => { g.fillStyle = "#c9cdc6"; g.fillRect(0, 0, w, h); for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) { g.fillStyle = `hsl(90,8%,${90 + Math.random() * 5}%)`; g.fillRect(x * 64 + 2, y * 64 + 2, 60, 60); } })) });
@@ -54,6 +54,10 @@ export function montarApartamento(cena) {
   const folha = (x, z) => { for (const d of [-.39, .39]) caixa(cena, .028, JH - .08, .045, x, .04, z + d, ACO, .003); for (const y of [.04, JH - .1]) caixa(cena, .028, .06, .8, x, y, z, ACO, .003); const v = placa(cena, .74, JH - .16, x, JH / 2, z, VIDRO); v.rotation.y = Math.PI / 2; v.receiveShadow = false; };
   folha(XE - .035, J1 - .43); folha(XE - .068, J1 - .47); // as duas folhas corridas para o mesmo lado: a passagem fica aberta
   // cortinas franzidas, abertas
+  if (chuva) { // gotas paradas e escorridas do lado de fora da folha de vidro
+    const gotas = pintar(512, 1024, (g, w, h) => { g.clearRect(0, 0, w, h); for (let i = 0; i < 620; i++) { const x = Math.random() * w, y = Math.random() * h, r = .8 + Math.random() ** 3 * 4.2; const d = g.createRadialGradient(x - r * .3, y + r * .4, .2, x, y, r); d.addColorStop(0, "rgba(255,226,180,.75)"); d.addColorStop(.6, "rgba(190,196,214,.28)"); d.addColorStop(1, "rgba(20,22,34,.35)"); g.fillStyle = d; g.beginPath(); g.ellipse(x, y, r, r * 1.2, 0, 0, 7); g.fill(); if (r > 3.6) { const c = 40 + Math.random() * 150, e = g.createLinearGradient(0, y - c, 0, y); e.addColorStop(0, "rgba(200,206,222,0)"); e.addColorStop(1, "rgba(210,214,226,.22)"); g.fillStyle = e; g.fillRect(x - 1, y - c, 2, c); } } });
+    const v = placa(cena, .74, JH - .16, XE - .068 - .004, JH / 2, J1 - .47, new THREE.MeshBasicMaterial({ map: gotas, transparent: true, depthWrite: false, side: THREE.DoubleSide })); v.rotation.y = Math.PI / 2; v.castShadow = v.receiveShadow = false;
+  }
   const varao = cano(cena, .011, .011, 2.3, XE + .09, 0, (J0 + J1) / 2, ACO); varao.rotation.x = Math.PI / 2; varao.position.y = 2.16;
   for (const [z, L] of [[J0 - .16, .4], [J1 + .16, .46]]) { const geo = new THREE.PlaneGeometry(L, 2.06, 60, 1), p = geo.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin((p.getX(i) / L + .5) * Math.PI * 14) * .024); geo.computeVertexNormals(); const c = new THREE.Mesh(geo, mat(0x7d8f86, 1, 0, { side: THREE.DoubleSide })); c.rotation.y = Math.PI / 2; c.position.set(XE + .09, 1.11, z); c.castShadow = c.receiveShadow = true; cena.add(c); }
   // varal com roupa, condensadora do ar, vasos e chinelos

@@ -38,6 +38,10 @@ const PASSEIOS = {
 };
 const GERAL = { musica: "parque", fundos: { folhas: .6 }, soltos: [], piso: "pedra" }; // passeio que este arquivo não conhece
 
+// Chuva fora dos passeios. O fundo pode ser [volume, corte em Hz]: das paredes para dentro ela chega abafada.
+const CHUVA = { loja: [.1, 380], escada: [.45, 2600], rua: .75, oficina: [.22, 700], casa: [.3, 750], varanda: .65 };
+const comChuva = (nome) => ({ ...LUGARES[nome], fundos: { ...LUGARES[nome].fundos, chuva: CHUVA[nome] } });
+
 // O lugar do passeio no dia: hora, tempo, estação (0 primavera a 3 inverno), evento e acontecimento mudam a receita.
 export function receita({ lugar, hora, tempo, evento, acontecimento, estacao }) {
   const base = PASSEIOS[lugar] || GERAL, r = { ...base, fundos: { ...base.fundos }, soltos: [...base.soltos] }, f = r.fundos;
@@ -99,12 +103,13 @@ function ajustarFundos(quais) {
   const ctx = mesa(); if (!ctx) return;
   for (const [nome, f] of fundos) if (!(nome in quais)) {
     fundos.delete(nome); f.ganho.gain.setTargetAtTime(0, ctx.currentTime, .5);
-    setTimeout(() => { f.fim = true; f.fonte?.stop(); f.ganho.disconnect(); }, 2500);
+    setTimeout(() => { f.fim = true; f.fonte?.stop(); f.ganho.disconnect(); f.filtro.disconnect(); }, 2500);
   }
-  for (const [nome, vol] of Object.entries(quais)) {
+  for (const [nome, quanto] of Object.entries(quais)) {
+    const [vol, corte] = Array.isArray(quanto) ? quanto : [quanto, 20000];
     let f = fundos.get(nome);
     if (!f) {
-      f = { ganho: ctx.createGain(), fonte: null, vol: 0, fim: false }; f.ganho.gain.value = 0; f.ganho.connect(saida); fundos.set(nome, f);
+      f = { ganho: ctx.createGain(), filtro: ctx.createBiquadFilter(), fonte: null, vol: 0, corte, fim: false }; f.ganho.gain.value = 0; f.filtro.type = "lowpass"; f.filtro.frequency.value = corte; f.ganho.connect(f.filtro).connect(saida); fundos.set(nome, f);
       const novo = f;
       abrir(nome, false).then(a => { // 20 s decodificados ocupam uns 7 MB: não ficam guardados
         if (!a || novo.fim) return;
@@ -112,6 +117,7 @@ function ajustarFundos(quais) {
         novo.fonte.connect(novo.ganho); novo.fonte.start(0, INICIO + Math.random() * LACO);
       });
     }
+    if (f.corte !== corte) { f.corte = corte; f.filtro.frequency.setTargetAtTime(corte, ctx.currentTime, .3); }
     if (f.vol !== vol) { f.vol = vol; f.ganho.gain.setTargetAtTime(vol, ctx.currentTime, .5); }
   }
 }
@@ -178,9 +184,10 @@ function passos(cam) {
 }
 
 // Chamado a cada quadro. casa: o ambiente fora da loja (apartamento ou oficina), ou null.
-export function andar({ casa, camera, escada }) {
+// chuva: chove hoje.
+export function andar({ casa, camera, escada, chuva = false }) {
   const onde = passeio ? lugar : ondeEstou(casa, camera, escada);
-  if (onde !== lugar) entrar(onde, LUGARES[onde]);
+  if (onde !== lugar) entrar(onde, chuva ? comChuva(onde) : LUGARES[onde]);
   if (onde === "escada") { // cada degrau põe mais parede entre você e a música da loja
     const sobe = Math.round(escada.chao(camera.position.z) / escada.chao(99) * 12) / 12;
     tocarMusica(LOJA, Math.round(5000 * .1 ** sobe), 1 - .55 * sobe);

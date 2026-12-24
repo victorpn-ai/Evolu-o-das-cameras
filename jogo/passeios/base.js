@@ -6,6 +6,7 @@
 import * as THREE from "three";
 import { mergeGeometries } from "../vendor/addons/utils/BufferGeometryUtils.js";
 import { gerador } from "../estoque.js";
+import { criarReflexo } from "./chuva.js";
 
 export const JP = `"Hiragino Sans","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",sans-serif`;
 export const MINCHO = `"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif`;
@@ -313,22 +314,22 @@ export function capim(cena, n, [x0, x1, z0, z1], chao, aceita, cores, { alto = .
   o.count = i; o.receiveShadow = true; o.frustumCulled = false; cena.add(o);
 }
 
-// ---------- partículas que caem: pétalas, folhas, neve e chuva (posição só depende do tempo) ----------
+// ---------- partículas que caem: pétalas, folhas e neve (posição só depende do tempo); a chuva está em chuva.js ----------
 export function caindo(cena, tipo, { n = 700, area = [36, 12, 36], centro = [0, 0, -12] } = {}) {
-  const r = gerador(tipo.length * 71 + n), chuva = tipo === "chuva";
+  const r = gerador(tipo.length * 71 + n);
   const geo = new THREE.InstancedBufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute([-.5, -.5, 0, .5, -.5, 0, .5, .5, 0, -.5, .5, 0], 3)); geo.setIndex([0, 1, 2, 0, 2, 3]);
   const s = new Float32Array(n * 4); for (let i = 0; i < s.length; i++) s[i] = r(); geo.setAttribute("sorte", new THREE.InstancedBufferAttribute(s, 4)); geo.instanceCount = n;
-  const V = { petala: { cai: .75, tam: .034, cor: 0xffdbe6, luz: 1 }, folha: { cai: .8, tam: .07, cor: 0xd8431f, luz: .9 }, neve: { cai: 1.05, tam: .028, cor: 0xffffff, luz: 1 }, chuva: { cai: 8.5, tam: .008, cor: 0xc9d6e6, luz: .8 } }[tipo];
+  const V = { petala: { cai: .75, tam: .034, cor: 0xffdbe6, luz: 1 }, folha: { cai: .8, tam: .07, cor: 0xd8431f, luz: .9 }, neve: { cai: 1.05, tam: .028, cor: 0xffffff, luz: 1 } }[tipo];
   const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { tempo: TEMPO, cor: { value: new THREE.Color(V.cor) }, luz: { value: V.luz }, area: { value: new THREE.Vector3(...area) }, centro: { value: new THREE.Vector3(...centro) } },
     vertexShader: `attribute vec4 sorte; uniform float tempo; uniform vec3 area, centro; varying vec2 q; varying float a;
       void main(){ q = position.xy; float v = ${V.cai.toFixed(2)} * (.75 + .5 * sorte.w), t = tempo * v + sorte.y * area.y;
         vec3 p = vec3((sorte.x - .5) * area.x, area.y - mod(t, area.y), (sorte.z - .5) * area.z);
-        ${chuva ? "" : "p.x += sin(tempo * (.8 + sorte.w) + sorte.x * 40.) * .5; p.z += cos(tempo * (.6 + sorte.x) + sorte.z * 40.) * .4;"}
+        p.x += sin(tempo * (.8 + sorte.w) + sorte.x * 40.) * .5; p.z += cos(tempo * (.6 + sorte.x) + sorte.z * 40.) * .4;
         p += centro; vec4 mv = viewMatrix * vec4(p, 1.); a = smoothstep(.4, 1.6, -mv.z);
-        ${chuva ? "mv.xy += vec2(position.x * .008, position.y * .5);" : `float g = tempo * (1.5 + sorte.w * 2.) + sorte.x * 9.; vec2 e = position.xy * ${V.tam.toFixed(3)} * (.7 + .7 * sorte.w); e.x *= ${tipo === "neve" ? "1." : "(.35 + .65 * abs(cos(g)))"}; mv.xy += mat2(cos(g), -sin(g), sin(g), cos(g)) * e;`}
+        float g = tempo * (1.5 + sorte.w * 2.) + sorte.x * 9.; vec2 e = position.xy * ${V.tam.toFixed(3)} * (.7 + .7 * sorte.w); e.x *= ${tipo === "neve" ? "1." : "(.35 + .65 * abs(cos(g)))"}; mv.xy += mat2(cos(g), -sin(g), sin(g), cos(g)) * e;
         gl_Position = projectionMatrix * mv; }`,
     fragmentShader: `uniform vec3 cor; uniform float luz; varying vec2 q; varying float a;
-      void main(){ float o = ${chuva ? "(.5 - abs(q.x)) * (.5 - abs(q.y)) * 1.1" : tipo === "neve" ? "smoothstep(.5, .2, length(q)) * .9" : "smoothstep(.5, .42, length(q * vec2(1.25, 1.)))"}; if (o < .02) discard; gl_FragColor = vec4(cor * luz, o * a);
+      void main(){ float o = ${tipo === "neve" ? "smoothstep(.5, .2, length(q)) * .9" : "smoothstep(.5, .42, length(q * vec2(1.25, 1.)))"}; if (o < .02) discard; gl_FragColor = vec4(cor * luz, o * a);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }` });
@@ -336,11 +337,11 @@ export function caindo(cena, tipo, { n = 700, area = [36, 12, 36], centro = [0, 
   return { claridade(v) { m.uniforms.luz.value = V.luz * v; } };
 }
 
-// ---------- água e asfalto molhado: espelho plano ----------
-// Redesenha a cena vista por baixo (só quando o espelho está à vista). ondas: 0 = asfalto molhado parado; 1 = mar.
-export function espelho(cena, geo, y, { cor = 0x1d3b3a, ondas = .25, forca = 1, escala = 1, molhado = false, res = 1024, luz = null, dirSol = null, opacidade = 1 } = {}) {
-  const alvo = new THREE.WebGLRenderTarget(res, res, { type: THREE.HalfFloatType, samples: 0 }), cam = new THREE.PerspectiveCamera(), mt = new THREE.Matrix4();
-  const m = new THREE.ShaderMaterial({ transparent: molhado || opacidade < 1, depthWrite: !molhado, polygonOffset: molhado, polygonOffsetFactor: -2, polygonOffsetUnits: -2, fog: false,
+// ---------- água: espelho plano ----------
+// Redesenha a cena vista por baixo (criarReflexo, em chuva.js, que também faz o chão molhado). ondas: 1 = mar.
+export function espelho(cena, geo, y, { cor = 0x1d3b3a, ondas = .25, forca = 1, escala = 1, res = 1024, luz = null, dirSol = null, opacidade = 1 } = {}) {
+  const { alvo, mt, refletir } = criarReflexo(cena, y, { res });
+  const m = new THREE.ShaderMaterial({ transparent: opacidade < 1, fog: false,
     uniforms: { mapa: { value: alvo.texture }, mt: { value: mt }, tempo: TEMPO, cor: { value: new THREE.Color(cor) }, corNevoa: { value: cena.fog.color }, dens: { value: cena.fog.density }, luz: { value: luz ? new THREE.Color(luz) : new THREE.Color(0) }, dirSol: { value: dirSol || new THREE.Vector3(0, 1, 0) } },
     vertexShader: `uniform mat4 mt; varying vec4 u; varying vec3 w; void main(){ vec4 p = modelMatrix * vec4(position, 1.); w = p.xyz; u = mt * p; gl_Position = projectionMatrix * viewMatrix * p; }`,
     fragmentShader: `uniform sampler2D mapa; uniform float tempo, dens; uniform vec3 cor, corNevoa, luz, dirSol; varying vec4 u; varying vec3 w;
@@ -349,36 +350,18 @@ export function espelho(cena, geo, y, { cor = 0x1d3b3a, ondas = .25, forca = 1, 
       float perto; float onda(vec2 p){ return n(p * vec2(.5, .9) + tempo * vec2(.35, .25)) * .62 + n(p * vec2(1.4, 2.3) - tempo * vec2(.4, .6)) * .28 + n(p * 5.1 + tempo * vec2(.8, -.5)) * .1 * perto; }
       void main(){
         vec3 v = cameraPosition - w; float dist = length(v); v /= dist; perto = 1. / (1. + dist * .12); vec2 p = w.xz * ${escala.toFixed(3)};
-        ${molhado ? `float poca = smoothstep(.42, .62, n(p * .55) * .7 + n(p * 2.1) * .3); vec2 g = (vec2(n(p * 34.), n(p * 34. + 9.)) - .5) * mix(.09, .012, poca);`
-          : `float e = .06; float a = onda(p), k = ${ondas.toFixed(3)} / (1. + dist * .012); vec2 g = vec2(onda(p + vec2(e, 0.)) - a, onda(p + vec2(0., e)) - a) / e * k;`}
+        float e = .06; float a = onda(p), k = ${ondas.toFixed(3)} / (1. + dist * .012); vec2 g = vec2(onda(p + vec2(e, 0.)) - a, onda(p + vec2(0., e)) - a) / e * k;
         vec3 nn = normalize(vec3(-g.x, 1., -g.y));
-        vec2 q = u.xy / u.w + g * ${molhado ? ".55" : ".32"}; ${molhado ? "" : "q.y = min(q.y, .995);"}
-        vec3 r = ${molhado ? "(texture2D(mapa, q).rgb * 2. + texture2D(mapa, q + vec2(0., .012)).rgb + texture2D(mapa, q - vec2(0., .012)).rgb + texture2D(mapa, q + vec2(.004, .03)).rgb + texture2D(mapa, q - vec2(.004, .03)).rgb) / 6." : "texture2D(mapa, q).rgb"};
-        float f = .04 + .96 * pow(1. - max(dot(v, nn), 0.), ${molhado ? "3." : "4."}); f = clamp(f * ${forca.toFixed(2)}, 0., 1.);
-        ${molhado ? `gl_FragColor = vec4(r, clamp(f * mix(.55, 1.15, poca) + .06, 0., .92));`
-          : `vec3 c = mix(cor, r, f); c += luz * pow(max(dot(reflect(-v, nn), dirSol), 0.), 380.) * 9.; float nv = 1. - exp(-dens * dens * dist * dist); gl_FragColor = vec4(mix(c, corNevoa, nv), ${opacidade.toFixed(2)});`}
+        vec2 q = u.xy / u.w + g * .32; q.y = min(q.y, .995);
+        vec3 r = texture2D(mapa, q).rgb;
+        float f = .04 + .96 * pow(1. - max(dot(v, nn), 0.), 4.); f = clamp(f * ${forca.toFixed(2)}, 0., 1.);
+        vec3 c = mix(cor, r, f); c += luz * pow(max(dot(reflect(-v, nn), dirSol), 0.), 380.) * 9.; float nv = 1. - exp(-dens * dens * dist * dist); gl_FragColor = vec4(mix(c, corNevoa, nv), ${opacidade.toFixed(2)});
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }` });
-  const o = new THREE.Mesh(geo, m); o.position.y = y; if (molhado) o.renderOrder = 1; cena.add(o);
-  const plano = new THREE.Plane(), pc = new THREE.Vector4(), q = new THREE.Vector4(), n = new THREE.Vector3(0, 1, 0), alvoOlhar = new THREE.Vector3(), up = new THREE.Vector3();
-  let esconder = [];
-  function refletir(renderer, camera) {
-    camera.updateMatrixWorld(); const wp = camera.position; if (wp.y < y) return;
-    // câmera espelhada no plano
-    alvoOlhar.set(0, 0, -1).applyQuaternion(camera.quaternion); up.set(0, 1, 0).applyQuaternion(camera.quaternion);
-    cam.position.set(wp.x, 2 * y - wp.y, wp.z); alvoOlhar.y *= -1; up.y *= -1; cam.up.copy(up).negate(); cam.lookAt(alvoOlhar.add(cam.position)); cam.updateMatrixWorld();
-    cam.projectionMatrix.copy(camera.projectionMatrix); cam.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
-    mt.set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1).multiply(cam.projectionMatrix).multiply(cam.matrixWorldInverse);
-    // corta o que está abaixo da água (plano oblíquo)
-    plano.setFromNormalAndCoplanarPoint(n, up.set(0, y - .02, 0)).applyMatrix4(cam.matrixWorldInverse); pc.set(plano.normal.x, plano.normal.y, plano.normal.z, plano.constant);
-    const e = cam.projectionMatrix.elements; q.set((Math.sign(pc.x) + e[8]) / e[0], (Math.sign(pc.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14]); pc.multiplyScalar(2 / pc.dot(q)); e[2] = pc.x; e[6] = pc.y; e[10] = pc.z + 1; e[14] = pc.w;
-    const antes = renderer.getRenderTarget(), sm = renderer.shadowMap.needsUpdate; renderer.shadowMap.needsUpdate = false;
-    o.visible = false; const v = esconder.map(x => x.visible); esconder.forEach(x => { x.visible = false; });
-    renderer.setRenderTarget(alvo); renderer.clear(); renderer.render(cena, cam);
-    renderer.setRenderTarget(antes); o.visible = true; esconder.forEach((x, i) => { x.visible = v[i]; }); renderer.shadowMap.needsUpdate = sm;
-  }
-  return { o, refletir, esconde: (...l) => { esconder = l; }, descartar: () => alvo.dispose() };
+  const o = new THREE.Mesh(geo, m); o.position.y = y; cena.add(o);
+  let esconder = [o];
+  return { o, refletir: (r, camera) => refletir(r, camera, esconder), esconde: (...l) => { esconder = [o, ...l]; }, descartar: () => alvo.dispose() };
 }
 
 // ---------- gente (gente.js): os bonecos, o andar e o jeito de cada um ----------

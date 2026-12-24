@@ -24,9 +24,9 @@ export function montarTemplo({ renderer, dia, hora, de, papo = null, conversando
     mirar: () => conversando() ? null : (alvo = tuboPerto()) ? { abre: "sorte", ponto: alvo } : papelNaMao() && (alvo = varalPerto()) ? { abre: "varal", ponto: alvo } : papo && alguem() ? { abre: "papo" } : naCaixa() ? { abre: "rezar" } : naSaida() ? { abre: "saidaDoTemplo" } : null,
     dicas: { papo: "Clique ou E para conversar", rezar: "Clique ou E para rezar", sorte: "Clique ou E para tirar a sorte", varal: "Clique ou E para amarrar o papel no varal", saidaDoTemplo: `Clique ou E para voltar para ${de === "casa" ? CASA.nome.toLowerCase() : `a ${LOJA.nome}`}` },
     andar(dt) { T += dt; TEMPO.value = T; const j = jog(); for (const g of povo) g.reagir(T, j, lugar.livre); lugar.posicionar(T); lugar.perto?.(j.x, j.z); },
-    desenhar(r) { if (quadros++ % 3 === 0) r.shadowMap.needsUpdate = true; r.render(cena, camera); },
+    desenhar(r) { if (quadros++ % 3 === 0) r.shadowMap.needsUpdate = true; for (const e of lugar.espelhos) e.refletir(r, camera); r.render(cena, camera); },
     roda(dy) { camera.fov = Math.max(26, Math.min(70, camera.fov + dy * .03)); camera.updateProjectionMatrix(); },
     redimensionar() { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); },
-    encerrar() { cena.userData.descartar?.(); dispatchEvent(new CustomEvent("som:lugar", { detail: { lugar: null } })); },
+    encerrar() { for (const e of lugar.espelhos) e.descartar(); cena.userData.descartar?.(); dispatchEvent(new CustomEvent("som:lugar", { detail: { lugar: null } })); },
   };
 }

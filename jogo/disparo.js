@@ -5,6 +5,7 @@
 // grão ou ruído, vinheta e os defeitos da câmera. O visor usa a mesma conta numa passada só.
 import * as THREE from "three";
 import { TEMPO } from "./passeios/base.js";
+import { naFoto, noOlho } from "./passeios/chuva.js";
 import { evCamera } from "./camera-foto.js";
 
 const VERT = `varying vec2 q; void main(){ q = uv; gl_Position = vec4(position.xy, 0., 1.); }`;
@@ -127,7 +128,7 @@ export function criarDisparo({ renderer, lugar, cena, camera }) {
       c.quaternion.copy(qBase).multiply(qDelta.setFromEuler(eDelta.set(Math.max(-.12, Math.min(.12, sy)), Math.max(-.12, Math.min(.12, sx)), 0))); if (pan[0] || pan[1]) { qDelta.setFromAxisAngle(eixo.set(0, 1, 0), pan[0] * lim); c.quaternion.premultiply(qDelta); }
       c.position.copy(base).add(eixo.set(dx, dy, 0).applyQuaternion(c.quaternion)); c.updateProjectionMatrix();
       const e = c.projectionMatrix.elements; e[8] += -e[0] * dx / s + (halton(i + 1, 5) - .5) * 2 / W; e[9] += -e[5] * dy / s + (halton(i + 1, 7) - .5) * 2 / H; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); c.updateMatrixWorld();
-      if (o.flash && i === 0) { flash.position.copy(base).add(eixo.set(.06, .1, 0).applyQuaternion(qBase)); flash.intensity = 2.4 * potencia * gn * gn * (o.iso / 100) / (o.n * o.n) / Math.max(ganho, 1e-6) * K; } else flash.intensity = 0;
+      if (o.flash && i === 0) { flash.position.copy(base).add(eixo.set(.06, .1, 0).applyQuaternion(qBase)); flash.intensity = 2.4 * potencia * gn * gn * (o.iso / 100) / (o.n * o.n) / Math.max(ganho, 1e-6) * K; } else flash.intensity = 0; naFoto({ t, flash: flash.intensity * .5, raio, foco: Math.max(o.foco, .1) }); // a chuva congela, risca ou acende
       if (i === 0 || t > 1 / 60) for (const m of lugar.espelhos) m.refletir(renderer, c);
       renderer.setRenderTarget(sub); renderer.setClearColor(0, 1); renderer.clear(); renderer.render(cena, c);
       u.cor.value = sub.texture; u.prof.value = sub.depthTexture; u.asp.value = asp; u.foco.value = o.foco; u.k.value = k1 / Math.sqrt(K) * 1.6; u.maxr.value = Math.min(.03, Math.max(.0004, u.k.value * Math.max(1, Math.abs(o.foco - .6) / .6))); u.giro.value = i * 1.7;
@@ -135,13 +136,13 @@ export function criarDisparo({ renderer, lugar, cena, camera }) {
       mSub.uniforms.peso.value = 1 / K; pintar(renderer, mSub, soma); renderer.setRenderTarget(null);
       if (aoPasso && i % 2 === 1) await aoPasso(i + 1, K);
     }
-    flash.intensity = 0;
+    flash.intensity = 0; noOlho();
     // filme ou sensor
     const area = p.w * p.h, sigma = .021 * Math.sqrt(o.iso / 100 * .5 / Math.max(area / 864, .02)), filme = o.filme;
     const look = p.tipo === "instantanea" ? 6 : p.tipo === "filme" ? { cor100: 2, cor400: 3, cor1600: 4, pb400: 5 }[filme] || 3 : p.ccd || p.ano < 2006 ? 1 : 0, moderno = p.tipo === "digital" ? Math.max(.35, 1.5 - (p.ano - 2000) * .045) : 1;
     Object.assign(uf.soma, { value: soma.texture }); uf.px.value.set(1 / W, 1 / H); uf.ganho.value = ganho; uf.vinheta.value = Math.min(1, p.lente.vinheta * Math.min(1.3, 1.4 * p.lente.abMax(o.focal) / o.n)); uf.look.value = look; uf.sem.value = Math.random() * 90;
     uf.grao.value = Math.min(.55, p.tipo === "filme" ? sigma * 3.1 * (look === 5 ? 1.15 : 1) : p.tipo === "instantanea" ? .05 : sigma * 2.6 * moderno); uf.tamGrao.value = p.tipo === "digital" ? 1 : Math.max(.9, Math.min(2.6, 1.15 * Math.sqrt(o.iso / 200) / Math.pow(area / 864, .4))) * lado / 1200; uf.corGrao.value = p.tipo === "digital" ? 1 : look === 5 ? 0 : .35;
-    uf.brilho.value = Math.min(1, (def.has("fungo") ? .45 : 0) + (def.has("nevoa") ? .8 : 0) + (def.has("balsamo") ? .4 : 0) + (def.has("oleo") ? .15 : 0) + (def.has("risco") ? .2 : 0)); uf.vaza.value = def.has("vedacao") && p.tipo === "filme" ? .35 + Math.random() * .5 : 0; uf.manchas.value = def.has("sensor") ? 1 : 0; uf.macio.value = p.id === "descartavel" || /Caixa/.test(p.tipoNome) ? 3 : p.tipo === "instantanea" ? 1.6 : p.mp < 4 ? 1.4 : p.ano < 1960 ? 1 : 0;
+    uf.brilho.value = Math.min(1, (def.has("fungo") ? .45 : 0) + (def.has("nevoa") ? .8 : 0) + (def.has("balsamo") ? .4 : 0) + (def.has("oleo") ? .15 : 0) + (def.has("risco") ? .2 : 0) + (lugar.chuva ? .12 : 0)); /* a umidade no ar abre um halo nas luzes */ uf.vaza.value = def.has("vedacao") && p.tipo === "filme" ? .35 + Math.random() * .5 : 0; uf.manchas.value = def.has("sensor") ? 1 : 0; uf.macio.value = p.id === "descartavel" || /Caixa/.test(p.tipoNome) ? 3 : p.tipo === "instantanea" ? 1.6 : p.mp < 4 ? 1.4 : p.ano < 1960 ? 1 : 0;
     pintar(renderer, mFinal, saida); const bytes = new Uint8ClampedArray(W * H * 4); renderer.readRenderTargetPixels(saida, 0, 0, W, H, bytes); renderer.setRenderTarget(null); renderer.setClearColor(antigaLimpa, 1);
     // de baixo para cima no WebGL
     const linha = W * 4, img = new ImageData(W, H); for (let y = 0; y < H; y++) img.data.set(bytes.subarray((H - 1 - y) * linha, (H - y) * linha), y * linha);

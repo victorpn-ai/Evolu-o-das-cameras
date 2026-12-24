@@ -47,13 +47,14 @@ import { atualizarPedidosOnline, abertos as pedidosAbertos, combina, textoDo as 
 import { montarTelaFotos, buscarNoLaboratorio, noMural, legendaDe } from "./revelacao.js";
 import { temRolo, acharRolo, PISTA as PISTA_ROLO } from "./rolo-achado.js";
 import { NOTAS, defeitoDe, serve, lenteFixa } from "./achados.js";
-import { LUGARES as LUGARES_PASSEIO, CASA as ESTACAO_CASA, LOJA as ESTACAO_LOJA, TEMPLO, duracao } from "./passeios/calendario.js";
+import { tempoDe, eventosDe, LUGARES as LUGARES_PASSEIO, CASA as ESTACAO_CASA, LOJA as ESTACAO_LOJA, TEMPLO, duracao } from "./passeios/calendario.js";
 import { TARDE, hora, testesDe, testesFeitos, anotarTeste, pistasDe, aVista, daTempo, fechou } from "./inspecao.js";
 
 const LARG = 4.8, FUNDO = 7, ALT = 2.3, XE = -LARG / 2, XD = LARG / 2;
 const OLHO = 1.6, OLHO_AGACHADO = .85, RAIO = 0.2;
 // O save abre primeiro: ele diz qual é a visita atual, e a semente dela monta a mesma loja ao recarregar a página.
 const SAVE = carregar();
+const CHOVE = tempoDe(SAVE.dia) === "chuva"; // o tempo do dia vale para a rua, a vista de casa e os sons
 const PRONTAS = buscarNaOficina(SAVE), ONLINE = receberOnline(SAVE), AJUDA = socorro(SAVE);
 const acaso = gerador(SAVE.semente ^ 0x5bd1e995);
 const rnd = (a = 1, b) => b === undefined ? acaso() * a : a + acaso() * (b - a);
@@ -658,7 +659,7 @@ const paredeF = plano(LARG, ALT, M.parede, 0, ALT / 2, -FUNDO);
 let escada;
 {
   const xp0 = -.4, xp1 = .55;
-  escada = montarEscada({ cena, renderer, pmrem, M, vao: { x0: xp0, x1: xp1, alto: ALT - .25 } }); montarEstacao(escada); montarConveniencia(escada); montarCorreio(escada);
+  escada = montarEscada({ cena, renderer, pmrem, M, vao: { x0: xp0, x1: xp1, alto: ALT - .25 }, chuva: CHOVE }); montarEstacao(escada); montarConveniencia(escada); montarCorreio(escada);
   caixa(LARG, .25, .1, 0, ALT - .125, 0, M.branco, false);
   caixa(.05, ALT, .1, xp0, ALT / 2, 0, M.aluminio, false); caixa(.05, ALT, .1, xp1, ALT / 2, 0, M.aluminio, false);
   plano(XD - xp1, ALT - .25, M.parede, (XD + xp1) / 2, (ALT - .25) / 2, -.02, Math.PI);
@@ -1650,7 +1651,7 @@ function irParaCasa({ pelaPorta = false, acordou = false } = {}) {
     return { ...c, linha2: `${"◆".repeat(c.rr)} ${NOTAS[c.nota]?.jp || ""}${c.n > 1 ? " ×" + c.n : ""}`, cor: nv?.cor || "#888",
       forma: f ? formaDe(f) : "lente", antiga: (f?.y || 2000) < 1988, modelo: f ? COM_MODELO.get(c.id) : null };
   });
-  casa = montarCasa({ pecas, env: cena.environment, ferramentas: SAVE.ferramentas, fotos: noMural(SAVE), sombra: atualizarSombras, pelaPorta, acordou, abrirModelo: (m) => abrirGlb({ arquivo: m.perto || m.arquivo }).then(obj => { if (obj) normalizar(obj, m.tamanho); return obj; }) });
+  casa = montarCasa({ pecas, env: cena.environment, ferramentas: SAVE.ferramentas, fotos: noMural(SAVE), chuva: CHOVE, sombra: atualizarSombras, pelaPorta, acordou, abrirModelo: (m) => abrirGlb({ arquivo: m.perto || m.arquivo }).then(obj => { if (obj) normalizar(obj, m.tamanho); return obj; }) });
   // a pé, com os mesmos controles da loja: o mouse passa a girar a câmera da casa
   controles.object = casa.camera; agachado = false; altura = OLHO; alvoCasa = null;
   entrada.style.display = "none"; dica.classList.remove("ver"); retomarCasa(false);
@@ -1742,6 +1743,7 @@ const chegada = [
   noticiasOnline(ONLINE),
   PEDIDOS_NOVOS.length && `Pedido novo na internet: ${PEDIDOS_NOVOS.map(textoDoPedido).join("; ")}. Aperte O para ver.`,
   SAVE.acordou && preceValendo(SAVE) && `O seu pedido: ${efeitoDe(SAVE.prece)}. ${prazoDe(SAVE)}`,
+  SAVE.acordou && CHOVE && (eventosDe(SAVE.dia).length ? "Hoje chove: é a estação das chuvas." : "Hoje chove em Tóquio: bom dia para fotografar os reflexos."),
   AJUDA && `Você estava sem dinheiro: o dono te adiantou ${ieneFmt(AJUDA)}.`,
 ].filter(Boolean).join(" ");
 const _qa = new THREE.Quaternion(), EIXO_Y = new THREE.Vector3(0, 1, 0), EIXO_X = new THREE.Vector3(1, 0, 0), EIXO_Z = new THREE.Vector3(0, 0, 1);
@@ -1908,7 +1910,7 @@ function caminhar(cam, livreEm, dt, podeAndar = true) {
 }
 function frame() {
   const agora = performance.now(), dt = Math.min((agora - antes) / 1000, .05); antes = agora;
-  ambiente.andar({ casa, camera, escada }); // a música e os sons do lugar
+  ambiente.andar({ casa, camera, escada, chuva: CHOVE }); // a música e os sons do lugar
   if (carga.cobre()) { qMedidos = 0; inicioMedida = agora; return; } // atrás da tela de carregamento
   if (casa) {
     if ((controles.isLocked || arrasto) && !telaEmCasa() && !balcaoAberto() && !guia.aberto()) { caminhar(casa.camera, casa.livre, dt, !casa.parado && !conversa.aberta()); casa.camera.position.y += casa.chao(casa.camera.position.x, casa.camera.position.z); if (casa.passeio) { controles.pointerSpeed = casa.sensibilidade(); const d = casa.dica(); if (dica._h !== d) dica.innerHTML = dica._h = d; dica.classList.toggle("ver", !!d); } else mirarNaCasa(); }
