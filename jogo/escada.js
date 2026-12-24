@@ -8,7 +8,9 @@ import * as THREE from "three";
 import { mergeGeometries } from "./vendor/addons/utils/BufferGeometryUtils.js";
 import { gerador } from "./estoque.js";
 import { miniatura } from "./casa.js";
-import { montarShibuya, PRACA } from "./shibuya.js";
+import { montarShibuya, PRACA, VIADUTO } from "./shibuya.js";
+import { chover, chaoMolhado } from "./passeios/chuva.js";
+import { TEMPO } from "./passeios/base.js";
 import { criarVending, MAQUINAS } from "./vending3d.js";
 
 const X0 = -.75, X1 = .9, XPAT = 1.75;             // paredes da escada; o patamar é mais largo à direita
@@ -48,11 +50,11 @@ function livre(x, z, vao) {
   return !obstaculos.some(([a, b, c, d]) => x > a - RAIO && x < b + RAIO && z > c - RAIO && z < d + RAIO);
 }
 
-// vao: a abertura da porta { x0, x1, alto }. M: materiais da loja (a porta de vidro é dela).
-export function montarEscada({ cena, renderer, pmrem, M, vao }) {
+// vao: a abertura da porta { x0, x1, alto }. M: materiais da loja (a porta de vidro é dela). chuva: chove lá fora hoje.
+export function montarEscada({ cena, renderer, pmrem, M, vao, chuva = false }) {
   const acaso = gerador(0x3ca7), rnd = (a, b) => a + acaso() * (b - a), sorteia = (l) => l[acaso() * l.length | 0];
   const fora = new THREE.Scene();
-  fora.fog = new THREE.Fog(0x262a48, 22, 95);
+  fora.fog = new THREE.Fog(chuva ? 0x2e3148 : 0x262a48, chuva ? 14 : 22, chuva ? 80 : 95);
 
   // ---------- texturas ----------
   const tela = (w, h, f) => { const c = document.createElement("canvas"); c.width = w; c.height = h; f(c.getContext("2d"), w, h); return c; };
@@ -515,9 +517,11 @@ export function montarEscada({ cena, renderer, pmrem, M, vao }) {
     }
   })) }));
   ceu.position.set(0, H + 27, 9.5); ceu.userData.semReflexo = true; fora.add(ceu); fora.background = new THREE.Color(0x0a0f22);
-  const shibuya = montarShibuya({ fora, H, ZF, ZMEIO, ZLA, ZP, Q, obstaculos, f: { acaso, rnd, sorteia, tela, textura, graos, liso, matriz, por, bloco, cano, letreiro, aceso, impresso, chapa, halo, texHalo, FONTE, MINCHO } });
+  const shibuya = montarShibuya({ fora, chuva, H, ZF, ZMEIO, ZLA, ZP, Q, obstaculos, f: { acaso, rnd, sorteia, tela, textura, graos, liso, matriz, por, bloco, cano, letreiro, aceso, impresso, chapa, halo, texHalo, FONTE, MINCHO } });
   fecharLotes();
-  shibuya.espelhar([...JAN.acesas, ...JAN.apagadas]);
+  // Em dia seco, o brilho do asfalto são cópias paradas dos letreiros. Com chuva, o reflexo é de verdade e pega também a calçada, a gente e os carros.
+  const agua = chuva && chaoMolhado(fora, H - .12);
+  if (agua) { agua.molhar(shibuya.asfalto, Q.calcada); chover(fora, { piso: H - .12, luz: .6, coberto: [[-60, PRACA, -20, ZF + .05, 99], [-60, PRACA, ZP - .05, 40, 99], [VIADUTO[0], VIADUTO[1], -26, 46, H + 6]] }); } else shibuya.espelhar([...JAN.acesas, ...JAN.apagadas]);
 
   // ---------- luzes (só desta cena) ----------
   const ponto = (cor, forca, x, y, z, alcance = 0, sombra = false) => {
@@ -582,7 +586,7 @@ export function montarEscada({ cena, renderer, pmrem, M, vao }) {
       abertura = Math.max(0, Math.min(1, abertura + (perto ? 1 : -1) * dt * 1.7));
       porta.position.x = (larg - .06) * abertura * abertura * (3 - 2 * abertura);
       if (pos.z > -2.5) shibuya.andar(dt, pos, olhar); // do fundo da loja a rua não se vê
-      tempo += dt; const f = tempo % 11; luzPisca.color.copy(Q.luz.color).multiplyScalar(f > 9.6 && Math.sin(f * 47) > .1 ? .25 : 1);
+      tempo += dt; if (chuva) TEMPO.value = tempo; const f = tempo % 11; luzPisca.color.copy(Q.luz.color).multiplyScalar(f > 9.6 && Math.sin(f * 47) > .1 ? .25 : 1);
     },
     // a rua primeiro, a loja por cima, com a mesma profundidade: uma cobre a outra pela porta
     desenhar(camera) {
@@ -592,6 +596,7 @@ export function montarEscada({ cena, renderer, pmrem, M, vao }) {
       renderer.info.autoReset = false; renderer.info.reset();
       if (foraVisivel) {
         const s = renderer.shadowMap.needsUpdate; renderer.shadowMap.needsUpdate = shibuya.sombrasMudaram() || !sombrasProntas; sombrasProntas = true; // sombras da rua: só no começo e quando chega modelo
+        if (agua && camera.position.y > H + .5) agua.refletir(renderer, camera); // da escada não se vê o chão da rua
         renderer.render(fora, camera); renderer.shadowMap.needsUpdate = s; renderer.autoClear = false;
       }
       if (lojaVisivel) desenharLoja(camera);

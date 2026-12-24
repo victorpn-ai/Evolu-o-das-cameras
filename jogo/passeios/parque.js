@@ -2,6 +2,7 @@
 // ao longe, cerejeiras ou bordos na margem e a casa dos barcos.
 import * as THREE from "three";
 import * as B from "./base.js";
+import { chover, chaoMolhado } from "./chuva.js";
 import * as C from "./chegada.js";
 import { criarProntos } from "./prontos.js";
 import { gerador } from "../estoque.js";
@@ -140,7 +141,8 @@ export function montar({ cena, renderer, sit }) {
   // a entrada: muro baixo de pedra com cerca viva, dois pilares com o nome e a rua
   { const pil = new THREE.MeshStandardMaterial({ map: B.letreiro(["弘前公園"], { w: 128, h: 512, fundo: "#8b8880", cor: "#1c1b19", emPe: true, fonte: B.MINCHO }), roughness: .9 }); for (const s of [-1, 1]) { L.bloco(s * 2.5, 0, RUA - .5, .72, 2.3, .72, mPedra, { metros: 1.4 }); L.bloco(s * 2.5, 2.3, RUA - .5, .9, .16, .9, mPedra, { metros: 1.4 }); L.bloco(s * 33, 0, RUA - .5, 60, .62, .5, mPedra, { metros: 1.4 }); } for (const g of [0, Math.PI]) L.por(new THREE.PlaneGeometry(.44, 1.75), pil, B.matriz(-2.5, 1.2, RUA - .5, 0, g, 0).multiply(B.matriz(0, 0, .368)));
     const viva = neve ? ["#f2f6fa", "#dfe8f0"] : est === 3 ? ["#5d6b45", "#4d5b3a"] : ["#476b33", "#527539", "#3f6130"]; B.mata(cena, Array.from({ length: 150 }, (_, i) => { const s = i % 2 ? 1 : -1; return [s * (3.6 + (i >> 1) * .8), .82, RUA - .52, rnd(.5, .62)]; }), viva, 58); }
-  const daRua = []; const R = C.rua({ cena, L, prontos, M: C.materiais({ noite, neve, rnd }), anim, noite, neve, chuva: sit.tempo === "chuva", z0: RUA, ponto: { x: 6.4, nome: "弘前公園前", romaji: "Hirosaki Park" }, destino: "中央弘前駅", cor: 0xb5342b, semente: 23, obst: daRua });
+  const piso = sit.tempo === "chuva" && chaoMolhado(cena, (x, z) => chao(x, z), { forca: .8 });
+  const daRua = []; const R = C.rua({ cena, L, prontos, M: C.materiais({ noite, neve, rnd }), anim, noite, neve, chuva: sit.tempo === "chuva", agua: piso, z0: RUA, ponto: { x: 6.4, nome: "弘前公園前", romaji: "Hirosaki Park" }, destino: "中央弘前駅", cor: 0xb5342b, semente: 23, obst: daRua });
   // arbustos podados
   const arb = Array.from({ length: 34 }, () => { const a = rnd(0, 6.283), m = margem(a) * 1.45, x = CX + Math.cos(a) * RX * m, z = CZ + Math.sin(a) * RZ * m; return [x, solo(x, z) + .1, z, rnd(.4, .8)]; }).filter(([x, , z]) => !noCaminho(x, z, .8) && Math.hypot(x - PAV.x, z - PAV.z) > 3.4 && !LANT.some(l => Math.hypot(x - l[0], z - l[1]) < 1.3) && !BANCOS.some(b => Math.hypot(x - b[0], z - b[1]) < 1.7) && !(z < MURO.z + 1.5 && x > MURO.x - 1.5)); B.mata(cena, arb, neve ? ["#f2f6fa"] : est === 3 ? ["#5d6b45", "#4d5b3a"] : ["#476b33", "#5a7d3c", "#c25a80"], 31);
 
@@ -173,7 +175,7 @@ export function montar({ cena, renderer, sit }) {
   if (tem("sakura")) assuntos.push({ nome: "Cerejeiras", p: [-5.4, 4, -2.6], r: 2.4 }, { nome: "Cerejeiras", p: [7.9, 3.8, -2.2], r: 2.4 }, { nome: "Cerejeiras", p: [0, 5, -37], r: 6 });
   if (tem("momiji")) assuntos.push({ nome: "Bordos vermelhos", p: [-5.4, 3, -2.6], r: 2.4 }, { nome: "Bordos vermelhos", p: [7.9, 2.8, -2.2], r: 2.4 });
   if (tem("sakura")) B.caindo(cena, "petala", { n: 900 }).claridade(noite ? .16 : 1); if (tem("momiji")) B.caindo(cena, "folha", { n: 160 }).claridade(noite ? .12 : 1);
-  if (neve) B.caindo(cena, "neve", { n: 2600 }).claridade(noite ? .3 : 1); if (sit.tempo === "chuva") B.caindo(cena, "chuva", { n: 2600 }).claridade(noite ? .25 : .8);
+  if (neve) B.caindo(cena, "neve", { n: 2600 }).claridade(noite ? .3 : 1); if (sit.tempo === "chuva") chover(cena, { luz: noite ? .45 : .85 });
 
   // ---------- acontecimentos ----------
   const ac = sit.acontecimento;
@@ -199,7 +201,7 @@ export function montar({ cena, renderer, sit }) {
       }` })); o.frustumCulled = false; cena.add(o); assuntos.unshift({ nome: "Vaga-lumes", p: [0, .8, -9], r: 4, unico: true, luz: true }); }
 
   return {
-    pronto: prontos.pronto(), ceu, ev: ceu.ev, inicio: { x: .7, z: RUA + 1.2, giro: .05 }, ponto: true, assuntos, espelhos: [agua], espera, chao,
+    pronto: prontos.pronto(), ceu, ev: ceu.ev, inicio: { x: .7, z: RUA + 1.2, giro: .05 }, ponto: true, assuntos, espelhos: piso ? [agua, piso] : [agua], espera, chao,
     saida: R.saida,
     posicionar(t) { povo.posicionar(t); for (const f of anim) f(t); },
     livre(x, z, r = .25) {

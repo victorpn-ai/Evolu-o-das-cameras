@@ -18,6 +18,7 @@
 // Distâncias entre as partes encurtadas (a escada tem 1/3 do comprimento); portão, pagode, salão e mirante em tamanho real.
 import * as THREE from "three";
 import * as B from "./base.js";
+import { chover, chaoMolhado } from "./chuva.js";
 import * as C from "./chegada.js";
 import { criarProntos } from "./prontos.js";
 import { abrir } from "../carros3d.js";
@@ -276,7 +277,8 @@ export function montar({ cena, renderer, sit }) {
   const arbustos = [-13.4, -15.2, -17, -4.6, -2.8, -1].map(x => [x, -88.35, .72]);
 
   // ---------- a chegada: rua do bairro, muro de pedra com o nome do santuário ----------
-  const anim = [], daRua = [], R = C.rua({ cena, L, prontos, M: C.materiais({ noite, neve, rnd }), anim, noite, neve, chuva: sit.tempo === "chuva", z0: RUA, ponto: { x: 5.4, nome: "浅間神社前", romaji: "Sengen Shrine" }, destino: "下吉田駅", cor: 0x1d5fa8, semente: 61, obst: daRua });
+  const agua = sit.tempo === "chuva" && chaoMolhado(cena, (x, z) => chao(x, z), { forca: .8 }); if (agua) agua.molhar(mPedra, calca, mVia);
+  const anim = [], daRua = [], R = C.rua({ cena, L, prontos, M: C.materiais({ noite, neve, rnd }), anim, noite, neve, chuva: sit.tempo === "chuva", agua, z0: RUA, ponto: { x: 5.4, nome: "浅間神社前", romaji: "Sengen Shrine" }, destino: "下吉田駅", cor: 0x1d5fa8, semente: 61, obst: daRua });
   for (const s of [-1, 1]) { L.bloco(s * 33, 0, RUA - .5, 61, .8, .5, mPedra, { metros: 1.7 }); L.bloco(s * 2.35, 0, RUA - .5, .5, 1.5, .5, mPedraE, { metros: 1.7 }); }
   { const mNome = new THREE.MeshStandardMaterial({ map: B.letreiro(["新倉富士浅間神社"], { w: 128, h: 640, fundo: "#a39e93", cor: "#1c1b19", emPe: true, fonte: B.MINCHO }), roughness: .9 }); L.bloco(-3.2, 0, RUA - .55, .62, 3.1, .5, mPedra, { metros: 1.7 }); for (const g of [0, Math.PI]) L.por(new THREE.PlaneGeometry(.5, 2.5), mNome, B.matriz(-3.2, 1.7, RUA - .55, 0, g, 0).multiply(B.matriz(0, 0, .256))); }
 
@@ -326,7 +328,8 @@ export function montar({ cena, renderer, sit }) {
   const povo = B.gente(cena, [{ pts: [[0, -24], [0, -83]], n: 0, visita: true }, { pts: [[-1.15, RUA], [-1.15, -23]], n: n(5), larg: .55, vel: .7 }, { pts: [[1.15, RUA], [1.15, -23]], n: n(4), larg: .55, vel: .7 }, { pts: [[0, -23], [0, -84]], n: n(8), larg: 1.1, vel: .55 }, { pts: [[-1, -23], [-25, -23.4], [-25, -33.5]], n: n(6), larg: .6, vel: .7 }, { pts: [[-16, -84.4], [13, -84.4]], n: n(5), larg: 1.3, vel: .6 }, { pts: [[12, -85.5], [12, -116.4]], n: n(4), larg: .6, vel: .5 }, { pts: [[-4.5, -116.7], [19, -118.3]], n: n(3), larg: .3, vel: .45 }, { pts: [[13, -84.7], [19, -83.6], [28, -79.4], [39, -76], [45, -68.6], [33, -64.6], [19, -65.6], [8, -62.4]], n: n(3), larg: .25, vel: .6 }, { pts: [[-34, RUA + 1.4], [34, RUA + 1.4]], n: 4, larg: .22 }, { pts: [[-40, RUA + 10.32], [40, RUA + 10.32]], n: 5, larg: .16 }], { chao, semente: 9, chuva: sit.tempo === "chuva", neve, quimonos: ano ? .7 : feira ? .35 : .15 });
   // quem já chegou ao mirante e fotografa
   const parados = noite && !cheio ? [[7, DZ - .5, -.5]] : [[3.6, DZ - .55, -.4], [6.6, DZ - .5, -.6], [15, DZ - .5, -.7], [17.9, DZ - .5, -.5], [-3, DZ - 6.2, -.1]]; parados.forEach(([x, z, g], i) => B.pessoa(cena, x, chao(x, z), z, g, B.roupa(i * 3 + 1), { braco: "foto" }));
-  for (const [centro, area] of [[[0, 0, -8], [34, 15, 40]], [[0, 4, -52], [34, 32, 50]], [[0, PRACA - 1, -98], [44, 24, 44]]]) { const cai = (t, q, c) => B.caindo(cena, t, { n: q, centro, area }).claridade(noite ? c[0] : c[1]); if (sakura) cai("petala", 520, [.16, 1]); if (momiji) cai("folha", 160, [.12, 1]); if (neve) cai("neve", 2400, [.3, 1]); if (sit.tempo === "chuva") cai("chuva", 2400, [.25, .8]); }
+  for (const [centro, area] of [[[0, 0, -8], [34, 15, 40]], [[0, 4, -52], [34, 32, 50]], [[0, PRACA - 1, -98], [44, 24, 44]]]) { const cai = (t, q, c) => B.caindo(cena, t, { n: q, centro, area }).claridade(noite ? c[0] : c[1]); if (sakura) cai("petala", 520, [.16, 1]); if (momiji) cai("folha", 160, [.12, 1]); if (neve) cai("neve", 2400, [.3, 1]); }
+  if (sit.tempo === "chuva") chover(cena, { area: [26, PRACA + 14, 26], n: 9000, luz: noite ? .45 : .85 });
 
   const obst = [...postes.map(([x, z]) => [x, z, .22]), ...deRua.map(([x, z]) => [x, z, .22]), ...dePedra.map(([x, z]) => [x, z, .74]), ...CAES.map(([x, z]) => [x, z, .75]), [CEDRO.x, CEDRO.z, 1.6], ...[-.7, 0, .7].map(o => [FONTE.x + o, FONTE.z, .62]), [-26.75, -36.6, .42], [-23.25, -36.6, .42], [4.8, -93.3, .4], [2.4, -93.3, .4], [3.6, -93.3, .5], [4.2, -93.3, .4], [3, -93.3, .4], [-34.8, -25.6, .6], [-34.8, -24.6, .6], [-34.8, -23.6, .6], ...[-1, 1].flatMap(s => [-1, 1].map(t => [FONTE.x + s * 1.35, FONTE.z + t, .2])), ...pedras, ...arbustos, ...bancos.flatMap(([x, z]) => [-.7, 0, .7].map(o => [x + o, z, .44])), [PAG.x - .95, PAG.z + CERCA + .6, .42], [PAG.x, PAG.z + CERCA + .75, .5], ...parados.map(([x, z]) => [x, z, .3]), ...usadas.map(([x, , z]) => [x, z, .6]), ...tortas.map(([x, z]) => [x, z, .8]), [-17, -105, .7], ...daRua];
   if (sakura) for (const f of [F1, F2, F3]) for (const s of [-1, 1]) for (const q of [.12, .8]) obst.push([s * 2.05, entre(f.z0, f.z1, q), .05]);
@@ -345,7 +348,7 @@ export function montar({ cena, renderer, sit }) {
   const LIVRE = [[-4, 4, SOBE.z0 + .55, RUA - .7], [-2.05, 2.05, SOBE.z0 - .1, SOBE.z0 + .6], [-2.05, 2.05, PORTAO + 1.6, SOBE.z0 + .3], [-1.95, 1.95, PORTAO - 1.6, PORTAO + 1.8], [feira ? -2.1 : -3.1, feira ? 2.1 : 3.1, -20.4, PORTAO - 1.5], [-3.1, 3.1, -25.9, -20.3], [-1.55, 1.55, F3.z1 - .3, -25.6], [-14, -2, -25.4, -20.8], [-35.8, -12.4, -27.9, -20.3], [-33.1, -17.2, -36.6, -27.6],
     [-6, 0, F2.z0 + .3, F1.z1 - .3], [-7, 0, F3.z0 + .3, F2.z1 - .3], [-19.1, 15, -88.8, F3.z1 - .3], [PAG.x - 2.35, PAG.x + 2.35, -91.6, -88.4], [10.75, 13.25, -91.6, -88.4], [-19.1, 14.6, -94.1, -91.4], [-19.1, PAG.x - CERCA - .3, -109, -93.8], [PAG.x + CERCA + .3, 9.7, -109, -93.8], [-19.1, 9.7, -109, PAG.z - CERCA - .3], [10.98, 13.02, DZ - .5, -93.8], [-5.6, DX - .3, NIVEIS[4] + .3, DZ - .2], [DX - .4, 19.9, NIVEIS[1] + .1, DZ - .2], [DX + .3, 19.9, DZ - 8.5, DZ - .2]];
   return {
-    pronto: Promise.all([prontos.pronto(), ...chegam]), ceu, ev: feira ? 5.6 : ceu.ev, inicio: { x: .4, z: RUA + 1.2, giro: .03 }, ponto: true, saida: R.saida, assuntos, espelhos: [], chao,
+    pronto: Promise.all([prontos.pronto(), ...chegam]), ceu, ev: feira ? 5.6 : ceu.ev, inicio: { x: .4, z: RUA + 1.2, giro: .03 }, ponto: true, saida: R.saida, assuntos, espelhos: agua ? [agua] : [], chao,
     alcancar: [["Grande portão", 0, PORTAO], ["Salão", SALAO.x, -36.8], ["Fonte das mãos", -29, -24.6], ["Praça", 0, -84], ["Portão do pagode", PAG.x + 1.4, PAG.z + CERCA + .9], ["Atrás do pagode", -9, -108.6], ["Mirante, lado do pagode", -5, DZ - .4], ["Mirante, alto", 0, DZ - 8.4], ["Terra batida", 18, DZ - 2.5], ["Trilha da encosta", 45, -68.6], ["Trilha de baixo", 38, -44.6], ["Rua em zigue-zague", -34, -63]],
     // onde se reza (oracao.js): a boca da caixa de ofertas laranja, na frente do salão
     caixa: { x: SALAO.x, z: SALAO.z + 3.35, w: 1.3, d: .7, y: Y1 + 1.22 }, naCaixa: (x, z) => Math.abs(x - SALAO.x) < 1.9 && z < SALAO.z + 8 && z > SALAO.z + 3,

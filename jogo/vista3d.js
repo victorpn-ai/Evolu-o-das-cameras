@@ -10,7 +10,8 @@ import * as THREE from "three";
 import { mergeGeometries } from "./vendor/addons/utils/BufferGeometryUtils.js";
 import { gerador } from "./estoque.js";
 import { pintar } from "./formas3d.js";
-import { gente, matriz, formas, uvMetros, JP, MINCHO } from "./passeios/base.js";
+import { TEMPO, gente, matriz, formas, uvMetros, JP, MINCHO } from "./passeios/base.js";
+import { chover } from "./passeios/chuva.js";
 import * as SENSOJI from "./passeios/sensoji.js";
 
 const SOLO = -17, RUA = { x0: -18.9, x1: -6.9, lojas: -19.4, fim: 150 }; // a rua segue z; as lojas ficam com a frente em x = lojas, de -fim a fim
@@ -21,25 +22,26 @@ const daqui = (x, z) => new THREE.Vector3(x, 0, z).applyMatrix4(DO_TEMPLO), PAGO
 // a Skytree, na direção certa e a 300 m daqui em vez de 1,5 km, menor na mesma medida
 const SKYTREE = daqui(TORRE.x, TORRE.z).setY(0); { const d = Math.hypot(SKYTREE.x - OLHO[0], SKYTREE.z - OLHO[2]), k = 300 / d; SKYTREE.set(OLHO[0] + (SKYTREE.x - OLHO[0]) * k, TORRE.alto * k + 15, OLHO[2] + (SKYTREE.z - OLHO[2]) * k); } // y: altura
 
-export function montarVista(cena) {
+// chuva: chove hoje. Some a lua, as nuvens baixas devolvem a luz da cidade e a rua de pedra brilha.
+export function montarVista(cena, { chuva = false } = {}) {
   const acaso = gerador(0x70c10), rnd = (a, b) => a + acaso() * (b - a), sorteia = (l) => l[acaso() * l.length | 0];
   const fora = [], moveis = [], poe = (o) => { cena.add(o); fora.push(o); return o; };
-  cena.background = new THREE.Color(0x0c1122); cena.fog = new THREE.Fog(0x35343f, 90, 420);
+  cena.background = new THREE.Color(chuva ? 0x2b2b37 : 0x0c1122); cena.fog = chuva ? new THREE.Fog(0x3d3a45, 30, 330) : new THREE.Fog(0x35343f, 90, 420);
 
   // ---------- céu com lua e estrelas ----------
   // Esfera inteira em volta da câmera: não há borda para aparecer, para onde quer que se olhe.
   const R = 300;
   const ceu = pintar(1024, 1024, (g, w, h) => {
-    const d = g.createLinearGradient(0, 0, 0, h); [[0, "#060913"], [.25, "#0a1020"], [.34, "#121a30"], [.42, "#232a42"], [.465, "#3d3c4e"], [.49, "#5a4f56"], [.5, "#66564f"], [.52, "#2a2c40"], [1, "#171a28"]].forEach(([p, c]) => d.addColorStop(p, c)); g.fillStyle = d; g.fillRect(0, 0, w, h);
+    const d = g.createLinearGradient(0, 0, 0, h); (chuva ? [[0, "#1c1e2a"], [.3, "#262734"], [.44, "#35333f"], [.5, "#4d4549"], [.52, "#2c2c3a"], [1, "#1a1b26"]] : [[0, "#060913"], [.25, "#0a1020"], [.34, "#121a30"], [.42, "#232a42"], [.465, "#3d3c4e"], [.49, "#5a4f56"], [.5, "#66564f"], [.52, "#2a2c40"], [1, "#171a28"]]).forEach(([p, c]) => d.addColorStop(p, c)); g.fillStyle = d; g.fillRect(0, 0, w, h);
   });
   const semNevoa = (o) => new THREE.MeshBasicMaterial({ fog: false, depthWrite: false, ...o });
   const domo = poe(new THREE.Mesh(new THREE.SphereGeometry(R, 48, 48), semNevoa({ map: ceu, side: THREE.BackSide }))); domo.position.set(...OLHO); domo.renderOrder = -3;
   // estrelas soltas no céu (não esticam no alto) e a lua, um disco sempre de frente para a varanda
-  for (const [n, tam] of [[260, 1.4], [50, 2.2]]) { const l = []; for (let i = 0; i < n; i++) { const a = rnd(0, Math.PI * 2), y = rnd(.1, 1), q = Math.sqrt(1 - y * y); l.push(Math.cos(a) * q * R * .97, y * R * .97, Math.sin(a) * q * R * .97); } const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(l, 3)); const e = poe(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xfff6e4, size: tam, sizeAttenuation: false, transparent: true, opacity: .6, fog: false, depthWrite: false }))); e.position.set(...OLHO); e.renderOrder = -2; }
+  if (!chuva) for (const [n, tam] of [[260, 1.4], [50, 2.2]]) { const l = []; for (let i = 0; i < n; i++) { const a = rnd(0, Math.PI * 2), y = rnd(.1, 1), q = Math.sqrt(1 - y * y); l.push(Math.cos(a) * q * R * .97, y * R * .97, Math.sin(a) * q * R * .97); } const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(l, 3)); const e = poe(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xfff6e4, size: tam, sizeAttenuation: false, transparent: true, opacity: .6, fog: false, depthWrite: false }))); e.position.set(...OLHO); e.renderOrder = -2; }
   const lua = poe(new THREE.Mesh(new THREE.PlaneGeometry(64, 64), semNevoa({ transparent: true, map: pintar(512, 512, (g) => {
     const r = g.createRadialGradient(256, 256, 40, 256, 256, 250); r.addColorStop(0, "rgba(255,244,214,.3)"); r.addColorStop(1, "rgba(255,244,214,0)"); g.fillStyle = r; g.fillRect(0, 0, 512, 512);
     g.fillStyle = "#fff6dc"; g.beginPath(); g.arc(256, 256, 48, 0, 7); g.fill(); g.fillStyle = "rgba(190,176,150,.35)"; for (const [x, y, q] of [[-14, -10, 13], [13, 8, 16], [-6, 21, 8]]) { g.beginPath(); g.arc(256 + x, 256 + y, q, 0, 7); g.fill(); }
-  }) }))); lua.position.set(-215, 118, -128); lua.lookAt(...OLHO); lua.renderOrder = -1;
+  }) }))); lua.position.set(-215, 118, -128); lua.lookAt(...OLHO); lua.renderOrder = -1; if (chuva) { fora.splice(fora.indexOf(lua), 1); lua.removeFromParent(); }
 
   // ---------- prédios ----------
   const ANDAR = 3.1, VAO = 2.6; // uma janela da textura cobre VAO × ANDAR metros
@@ -207,6 +209,10 @@ export function montarVista(cena) {
     g.fillStyle = "#1d1b27"; g.fillRect(0, 0, w, h); const q = w / comp * (lajes ? .62 : .45);
     for (let y = 0, j = 0; y < h; y += q * .72, j++) for (let x = -(j % 2) * q / 2; x < w; x += q) { const v = rnd(48, 74); g.fillStyle = `rgb(${v},${v * .93 | 0},${v * 1.12 | 0})`; g.fillRect(x + 1.5, y + 1.5, q - 3, q * .72 - 3); }
     if (lajes) for (let x = 0; x < w; x += q * 2.2) { const v = rnd(82, 104); g.fillStyle = `rgb(${v},${v * .95 | 0},${v * 1.05 | 0})`; g.fillRect(x + 2, h * .37, q * 2.2 - 4, h * .26); } // fileira de lajes claras no meio
+    if (chuva) { // molhada: a pedra escurece, e cada luz vira um risco comprido, na direção de quem olha da varanda
+      g.fillStyle = "rgba(10,11,20,.55)"; g.fillRect(0, 0, w, h); g.globalCompositeOperation = "lighter"; const m = w / comp;
+      for (const [x, y] of luzes) for (let i = 0; i < 46; i++) { const a = x * w + (rnd(-1, 1) + rnd(-1, 1)) * m * .5, b = rnd(.02, .98) * h, perto = 1 - Math.min(1, Math.abs(b / h - y)), c = rnd(.3, 1.5) * m; const d = g.createLinearGradient(0, b, 0, b + c); d.addColorStop(0, "rgba(255,190,110,0)"); d.addColorStop(.5, `rgba(255,${rnd(170, 215) | 0},${rnd(95, 160) | 0},${(.1 + .5 * perto * perto).toFixed(2)})`); d.addColorStop(1, "rgba(255,190,110,0)"); g.fillStyle = d; g.fillRect(a, b, rnd(.05, .2) * m, c); }
+    }
     g.globalCompositeOperation = "lighter"; for (const [x, y, r] of luzes) { const d = g.createRadialGradient(x * w, y * h, 2, x * w, y * h, r * w / comp); d.addColorStop(0, "rgba(255,160,70,.5)"); d.addColorStop(1, "rgba(255,150,60,0)"); g.fillStyle = d; g.fillRect(0, 0, w, h); }
   });
   const chaoDe = (tex, w, h, m) => { const o = poe(new THREE.Mesh(new THREE.PlaneGeometry(w, h).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: tex }))); o.applyMatrix4(m); return o; };
@@ -246,11 +252,12 @@ export function montarVista(cena) {
 
   // ---------- quem passeia lá embaixo ----------
   const povo = new THREE.Group(); povo.name = "pessoas"; cena.add(povo); moveis.push(povo);
-  const passeantes = gente(povo, [{ pts: [[-15.9, -92], [-15.9, 92]], n: 32, larg: 1, vel: .7 }, { pts: [[-11.6, -92], [-11.6, 92]], n: 16, larg: 1.8, vel: .95 }], { chao: () => SOLO, semente: 14, quimonos: .4 });
+  const passeantes = gente(povo, [{ pts: [[-15.9, -92], [-15.9, 92]], n: 32, larg: 1, vel: .7 }, { pts: [[-11.6, -92], [-11.6, 92]], n: 16, larg: 1.8, vel: .95 }], { chao: () => SOLO, semente: 14, quimonos: .4, chuva });
+  if (chuva) { moveis.push(chover(cena, { n: 4200, piso: -7, area: [26, 13, 26], luz: .5, coberto: [[-4, 60, -60, 60, 99]] })); } // o prédio e a varanda de cima cobrem o apartamento
   povo.traverse(o => { o.castShadow = o.receiveShadow = false; });
 
   let t = 0;
-  function andar(dt) { t += dt; vermelhas.material.opacity = Math.max(.08, Math.sin(t * 2.1)) ** 2; passeantes.posicionar(t); }
+  function andar(dt) { t += dt; if (chuva) TEMPO.value = t; vermelhas.material.opacity = Math.max(.08, Math.sin(t * 2.1)) ** 2; passeantes.posicionar(t); }
   andar(0);
   return { andar, fora, moveis };
 }

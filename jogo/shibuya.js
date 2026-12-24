@@ -12,22 +12,23 @@ import { gente as multidao } from "./gente.js";
 import { ESTACAO, chaoDaEstacao } from "./escada.js";
 
 export const PRACA = 21.3;          // a partir deste x a rua se abre no cruzamento
-const VIADUTO = [-31, -26.4];       // x do viaduto
+export const VIADUTO = [-31, -26.4];       // x do viaduto
 
-export function montarShibuya({ fora, f, Q, H, ZF, ZMEIO, ZLA, ZP, obstaculos }) {
+export function montarShibuya({ fora, chuva = false, f, Q, H, ZF, ZMEIO, ZLA, ZP, obstaculos }) {
   const { acaso, rnd, sorteia, tela, textura, graos, liso, matriz, por, bloco, cano, letreiro, aceso, impresso, chapa, halo, FONTE, MINCHO } = f;
   const RUA = H - .12;
 
   // ---------- asfalto molhado ----------
   // Meio transparente: embaixo dele está a rua de cabeça para baixo (veja espelhar), e as poças deixam ver mais.
   const molhado = tela(1024, 1024, (g, w, h) => {
-    g.fillStyle = "rgba(34,35,40,.9)"; g.fillRect(0, 0, w, h);
+    g.fillStyle = chuva ? "#26272c" : "rgba(34,35,40,.9)"; g.fillRect(0, 0, w, h);
+    if (chuva) { graos(g, w, h, 60000, .22, 3); return; } // com chuva quem faz as poças é chaoMolhado (chuva.js)
     g.globalCompositeOperation = "destination-out"; g.filter = "blur(22px)";
     for (let i = 0; i < 26; i++) { const x = rnd(0, w), y = rnd(0, h), a = rnd(50, 170), b = rnd(18, 60); g.fillStyle = `rgba(0,0,0,${rnd(.25, .6)})`; for (const dx of [-w, 0, w]) for (const dy of [-h, 0, h]) { g.beginPath(); g.ellipse(x + dx, y + dy, a, b, 0, 0, 7); g.fill(); } }
     g.filter = "none"; g.globalCompositeOperation = "source-atop"; graos(g, w, h, 60000, .28, 3);
   });
   const tm = textura(molhado); tm.wrapS = tm.wrapT = THREE.RepeatWrapping;
-  const asfalto = new THREE.MeshStandardMaterial({ map: tm, transparent: true, roughness: .42 }); asfalto.userData = { mundo: 7.5, semSombra: true };
+  const asfalto = new THREE.MeshStandardMaterial({ map: tm, transparent: !chuva, roughness: .42 }); asfalto.userData = { mundo: 7.5, semSombra: true };
   const chaoRua = (x0, x1, z0, z1) => { const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0); g.rotateX(-Math.PI / 2); por(g, asfalto, matriz((x0 + x1) / 2, RUA, (z0 + z1) / 2)); };
   chaoRua(-46, PRACA, ZMEIO, ZLA - .15); chaoRua(-55, -46, -10, 28); chaoRua(PRACA, 52, -24, 44);
   const risco = (x, z, w, d, giro = 0) => bloco(-w / 2, w / 2, .001, .004, -d / 2, d / 2, Q.faixa, matriz(x, RUA, z, 0, giro));
@@ -214,7 +215,7 @@ export function montarShibuya({ fora, f, Q, H, ZF, ZMEIO, ZLA, ZP, obstaculos })
   let povo = null; povo = multidao(daFaixa, [{ n: gente.length, pose: (t, i) => {
     const p = gente[i], q = { x: p.x, z: p.z, y: p.y, esc: p.esc, giro: p.giro, d: p.fase, anda: p.anda }; if (!p.naFaixa || !p.anda || p.z < ZF) return q;
     const dz = p.z - jogador.z, dx = p.x - jogador.x, folga = Math.sqrt(Math.max(0, .42 - dz * dz)); if (Math.abs(dx) < folga) q.x = jogador.x + (dx < 0 ? -folga : folga); return q; // quem encontra você no caminho dá a volta
-  } }], { semente: 4, sombra: false }); povo.todos.forEach(q => { gente[q.i].quem = q; });
+  } }], { semente: 4, sombra: false, chuva }); povo.todos.forEach(q => { gente[q.i].quem = q; });
 
   // ---------- carros ----------
   // Lataria, luzes e sorteio dos modelos em carros3d.js; aqui fica só o caminho.

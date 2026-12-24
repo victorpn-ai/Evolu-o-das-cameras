@@ -13,6 +13,7 @@
 // Devolve o mesmo que os outros lugares (passeios/santuario.js).
 import * as THREE from "three";
 import * as B from "./base.js";
+import { chover, chaoMolhado } from "./chuva.js";
 import * as S from "./sensoji.js";
 import { gerador } from "../estoque.js";
 import { montarNakamise, montarBairro, FIM } from "./nakamise.js";
@@ -53,6 +54,7 @@ export function montar({ cena, renderer, sit }) {
   T.por(new THREE.CircleGeometry(900, 40).rotateX(-Math.PI / 2), tinta(neve ? 0xdfe5ea : 0x8b8a84, 1), B.matriz(0, -.22, 0), { sombra: false });
   { // manchas largas: por onde se pisa mais fica claro, nos cantos junta pó e umidade
     const [a, b, c, d] = PATIO, m = new THREE.MeshStandardMaterial({ map: B.textura(B.tela(1024, 1024, (g) => { for (let i = 0; i < 150; i++) { const x = rnd(0, 1024), y = rnd(0, 1024), r = rnd(20, 130), q = g.createRadialGradient(x, y, 0, x, y, r), t = acaso(); q.addColorStop(0, `rgba(${t < .5 ? "38,34,30" : t < .75 ? "96,78,54" : "214,206,190"},${rnd(.06, .22)})`); q.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); } for (let i = 0; i < 90; i++) { g.fillStyle = `rgba(28,26,24,${rnd(.12, .3)})`; g.beginPath(); g.ellipse(rnd(0, 1024), rnd(0, 1024), rnd(1.5, 6), rnd(1, 4), rnd(0, 3), 0, 7); g.fill(); } })), transparent: true, depthWrite: false, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, opacity: neve ? .35 : 1 }), o = new THREE.Mesh(new THREE.PlaneGeometry(b - a, d - c).rotateX(-Math.PI / 2), m); o.position.set((a + b) / 2, .008, (c + d) / 2); o.receiveShadow = true; cena.add(o); }
+  const agua = chuva && chaoMolhado(cena, 0, { forca: .85 }); if (agua) agua.molhar(mLaje, mPedrisco);
   const mSebe = new THREE.MeshStandardMaterial({ map: neve ? B.chaoTex("#c9d6d2", ["#eef3f4", "#5a7350", "#dfe8e8"], rnd) : B.chaoTex("#41592f", ["#587542", "#2c3f20", "#6d8a4c"], rnd), roughness: 1 }), sebe = (x0, z0, x1, z1) => { const x = (x0 + x1) / 2, z = (z0 + z1) / 2, w = Math.abs(x1 - x0), d = Math.abs(z1 - z0); T.bloco(x, 0, z, w + 1, .3, d + 1, M.pedra0 ||= new THREE.MeshStandardMaterial({ map: B.chaoTex("#a7a49c", ["#b9b6ad", "#8f8c85"], rnd), roughness: .92 }), { metros: 2 }); T.bloco(x, .3, z, w + .7, .95, d + .7, mSebe, { metros: 1.4 }); };
   const [X0, X1, Z0, Z2] = PATIO; sebe(X1 + .6, Z0 - .6, X1 + .6, PASSAGENS.leste[0][0]); sebe(X1 + .6, PASSAGENS.leste[0][1], X1 + .6, PASSAGENS.leste[1][0]); sebe(X1 + .6, PASSAGENS.leste[1][1], X1 + .6, Z2 + .6); sebe(20.4, Z0 - .6, X1 + .6, Z0 - .6); sebe(X0 - .6, Z0 - .6, -20.4, Z0 - .6); sebe(X0 - .6, Z0 - .6, X0 - .6, PASSAGENS.oeste[0]); sebe(X0 - .6, PASSAGENS.oeste[1], X0 - .6, 19); sebe(16, Z2 + .6, X1 + .6, Z2 + .6); sebe(X0 - .6, Z2 + .6, -30, Z2 + .6);
 
@@ -156,7 +158,9 @@ export function montar({ cena, renderer, sit }) {
   const vendem = [...salao.atende.map(([x, z, y, g]) => [x, z, y, g]), ...feira.atende, ...rua.atende, ...redor.atende], compram = [...rua.compra, ...redor.compra];
   const povo = B.gente(cena, [fixos(vendem, true), fixos(compram), ...redor.caminhos, { pts: [[-1.8, 68], [-1.8, FIM - 1]], n: q(20), larg: 1.9, vel: .75 }, { pts: [[1.8, 68], [1.8, FIM - 1]], n: q(20), larg: 1.9, vel: .75 }, { pts: [[4.1, 44], [4.1, -10]], n: 0, visita: true }, { pts: [[-4.1, 46], [-4.1, -10.6]], n: q(13), larg: .9, vel: .7 }, { pts: [[4.1, 46], [4.1, -10.6]], n: q(13), larg: .6, vel: .7 }, { pts: [[-4.8, -10], [-4.8, -22.6]], n: q(4), larg: 1.3, vel: .4 }, { pts: [[4.8, -10], [4.8, -22.6]], n: q(4), larg: 1.3, vel: .4 }, { pts: [[-15.6, 43], [-15.6, 17.5]], n: q(5), larg: .7, vel: .6 }, { pts: [[16, 43], [16, 17.5]], n: q(4), larg: .7, vel: .6 },
     { pts: [[-29.5, 21], [-29.5, 41]], n: q(5), larg: 1, vel: .5 }, { pts: [[-22, 16], [-31, 4], [-27, -14]], n: q(4), larg: .8, vel: .6 }, { pts: [[24.6, 44], [24.6, -14]], n: q(5), larg: .5, vel: .7 }], { chao, semente: 14, chuva, neve, quimonos: .3 });
-  for (const t of [neve && ["neve", 2200, [.3, 1]], chuva && ["chuva", 2200, [.25, .8]], est === 0 && !chuva && !neve && ["petala", 260, [.16, 1]]].filter(Boolean)) B.caindo(cena, t[0], { n: t[1], centro: [0, 0, 14], area: [44, 14, 44] }).claridade(t[2][noite ? 0 : 1]);
+  for (const t of [neve && ["neve", 2200, [.3, 1]], est === 0 && !chuva && !neve && ["petala", 260, [.16, 1]]].filter(Boolean)) B.caindo(cena, t[0], { n: t[1], centro: [0, 0, 14], area: [44, 14, 44] }).claridade(t[2][noite ? 0 : 1]);
+
+  if (chuva) chover(cena, { luz: noite ? .5 : .85, coberto: [[-18, 18, -48, FRENTE + 3, ALTO], [-11, 11, S.PLANTA.portao.z - 4, S.PLANTA.portao.z + 4, 7], [-8, 8, S.PLANTA.kaminarimon.z - 3, S.PLANTA.kaminarimon.z + 3, 6]] }); // o salão e os dois portões são cobertos
 
   // ---------- por onde se anda ----------
   const obst = [...redor.obst, ...compram.map(([x, z]) => [x, z, .3]), ...rezando.map(([x, z]) => [x, z, .35]), ...parados.map(([x, z]) => [x, z, .35]), ...[-8, -2.9, 2.9, 8].map(x => [x, FRENTE + 2.2, .46]), ...VAOS.map(x => [x, FRENTE, .44]), ...postes.map(([x, z]) => [x, z, .14]), [-2.4, Z1 - .1, .12], [2.4, Z1 - .1, .12]];
@@ -175,7 +179,7 @@ export function montar({ cena, renderer, sit }) {
   L.fechar();
   const pontos = [...feira.sorte, ...salao.sorte];
   return {
-    pronto: Promise.all([prontos.pronto(), redor.pronto(), vida.pronto()]), ceu, ev: ceu.ev, inicio: { x: .6, z: 43, giro: 0 }, saida: [0, 0, 49.6], volta: true, assuntos: [], espelhos: [], chao, livre, caixa: CAIXA, sorte: pontos, varais,
+    pronto: Promise.all([prontos.pronto(), redor.pronto(), vida.pronto()]), ceu, ev: ceu.ev, inicio: { x: .6, z: 43, giro: 0 }, saida: [0, 0, 49.6], volta: true, assuntos: [], espelhos: agua ? [agua] : [], chao, livre, caixa: CAIXA, sorte: pontos, varais,
     alcancar: [["Caixa de ofertas", 0, CAIXA.z + 1.4], ["Incensário", 0, 11.8], ["Balcão de omikuji", -5.4, 27], ["Suporte dos papéis", 10.6, -6.6], ["Fonte", 9.35, 10], ["Largo do pagode", -31, 34], ["Portão", 0, 49.6], ["Fim da rua das lojas", 0, FIM - 1], ["Ponte de pedra", -45, -12.5], ["Yōgōdō", -56, -51], ["Buda do jardim", -65.6, -12.9], ["Portão Nitenmon", 66, -5.5], ["Santuário Asakusa", 57.5, -56], ["Descanso", 36, 26], ["Balcão do salão", 11.2, -25.6]],
     // perto da caixa de ofertas, de frente para ela; e no vão do portão ou no fim da rua das lojas, para sair
     naCaixa: (x, z) => Math.abs(x) < 2.6 && z < CAIXA.z + 3 && z > CAIXA.z, naSaida: (x, z) => z > 47.6 && z < 52 && Math.abs(x) < 2.4 || z > FIM - 4,

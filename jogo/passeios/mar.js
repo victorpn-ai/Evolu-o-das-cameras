@@ -3,6 +3,7 @@
 // Enoshima, com o farol, e o Fuji à direita; a plataforma da estação também à direita, virada para o mar.
 import * as THREE from "three";
 import * as B from "./base.js";
+import { chover, chaoMolhado } from "./chuva.js";
 import * as C from "./chegada.js";
 import { criarProntos } from "./prontos.js";
 import { bairro, PRACA, CURVA } from "./kamakura.js";
@@ -26,6 +27,7 @@ export function montar({ cena, renderer, sit }) {
 
   // ---------- rua, trilhos, estrada da praia, areia ----------
   const mAsf = new THREE.MeshStandardMaterial({ map: B.chaoTex(neve ? "#b9c1c9" : chuva ? "#3a3d41" : "#64666a", neve ? ["#e2e8ee", "#969ea6"] : ["#75777b", "#515357", "#808286"], rnd), roughness: chuva ? .45 : .93 }), mCon = new THREE.MeshStandardMaterial({ map: B.chaoTex(neve ? "#d5dce3" : "#a5a199", ["#b8b4ab", "#8b877f", "#c4c0b6"], rnd), roughness: .93 }), mFx = B.mat(0xe9e8e2, .8), mCza = B.mat(0x4c5f6c, .2, .4), mAm = B.mat(0xf2c21a, .55), mPr = B.mat(0x1b1c1e, .6), mAreia = new THREE.MeshStandardMaterial({ map: B.chaoTex(neve ? "#e3e9ef" : "#c9b48d", neve ? ["#fff", "#c9d3dd"] : ["#dac7a2", "#ab966f", "#b9a47c"], rnd), roughness: .97 }), mBrita = new THREE.MeshStandardMaterial({ map: B.chaoTex(neve ? "#d9dfe5" : "#7f7a72", ["#9a948a", "#5e5a54", "#aaa498"], rnd, { graos: 60000 }), roughness: .97 }), mFer = B.mat(0x6d6f70, .7, .3), mAco = B.mat(0x8c8f92, .3, .9), mDor = B.mat(0x5b4637, .9);
+  const piso = chuva && chaoMolhado(cena, chao, { forca: .85 }); if (piso) piso.molhar(mAsf, mCon);
   const plano = (x0, x1, z0, z1, y, m, metros = 3) => L.por(new THREE.PlaneGeometry(x1 - x0, z1 - z0).rotateX(-Math.PI / 2), m, B.matriz((x0 + x1) / 2, y, (z0 + z1) / 2), { metros });
   B.terreno(cena, mAsf, [-2.7, 2.7, -7, RUA], 4, 20, (x, z) => chaoY(z), 3); for (const s of [-1, 1]) B.terreno(cena, mCon, s > 0 ? [2.7, 4.1, -5, RUA] : [-4.1, -2.7, -5, RUA], 2, 20, (x, z) => chaoY(z) + .1, 2); for (const s of [-1, 1]) L.por(new THREE.BoxGeometry(.14, .14, 19.7), mCon, B.matriz(s * 2.7, chaoY(4.8) + .05, 4.8, -Math.atan(.115), 0, 0), { metros: 2 });
   plano(-CURVA, CURVA, ZT - 2.4, ZT + 2.4, -.04, mBrita, 2.2); plano(-3.2, 3.2, ZT - 2.6, ZT + 4.4, .015, mAsf); plano(-CURVA, CURVA, -19, -11.4, 0, mAsf); plano(-CURVA, CURVA, -11.9, -11.2, .02, mCon, 2); plano(-CURVA, CURVA, -21, -19, .1, mCon, 2); L.bloco(0, -.2, -19, CURVA * 2, .32, .16, mCon); L.bloco(0, .1, -21.05, CURVA * 2, .62, .3, mCon, { metros: 2 }); L.bloco(0, -2.4, -21.1, CURVA * 2, 2.5, .3, mCon, { metros: 3 });
@@ -59,7 +61,7 @@ export function montar({ cena, renderer, sit }) {
   for (let i = -7; i <= 6; i++) { const x = i * 24 + 9; L.cilindro(x, 0, ZT - 1.75, .09, .12, 6.4, mFer); L.barra([x, 5.9, ZT - 1.75], [x, 5.7, ZT + .3], .04, mFer); } L.barra([-CURVA, 5.12, ZT], [CURVA, 5.12, ZT], .014, mFio); L.barra([-CURVA, 5.75, ZT], [CURVA, 5.75, ZT], .012, mFio);
   prontos.maquinas([[3.72, chaoY(1.4) + .1, 1.4, -Math.PI / 2, 1]]); prontos.por("bicicleta", [[-3.55, chaoY(-2.1) + .1, -2.1, .12]]);
   // ---------- a chegada: rua de cima, casas pela encosta, a escola no alto do morro e a costa dos dois lados ----------
-  const daRua = [], R = C.rua({ cena, L, prontos, M: C.materiais({ noite, neve, rnd }), anim, noite, neve, chuva, y: ALTO, z0: RUA, ponto: { x: 6.6, nome: "鎌倉高校前", romaji: "Kamakurakokomae" }, destino: "藤沢駅", cor: 0x00865b, semente: 77, comprida: 232, ver: [-44, 46], obst: daRua });
+  const daRua = [], R = C.rua({ cena, L, prontos, M: C.materiais({ noite, neve, rnd }), anim, noite, neve, chuva, agua: piso, y: ALTO, z0: RUA, ponto: { x: 6.6, nome: "鎌倉高校前", romaji: "Kamakurakokomae" }, destino: "藤沢駅", cor: 0x00865b, semente: 77, comprida: 232, ver: [-44, 46], obst: daRua });
   { const v = neve ? ["#e6edf4", "#d5dfe8"] : sit.estacao === 2 ? ["#8f7a3f", "#5d6b3a", "#7d7040"] : sit.estacao === 3 ? ["#5d6b45", "#4d5b3a", "#6b6a4c"] : ["#476b33", "#5a7d3c", "#3c5e2c"], mMorro = new THREE.MeshStandardMaterial({ map: B.chaoTex(neve ? "#e3e9ef" : "#6b7f4c", neve ? ["#fff", "#c9d3dd"] : ["#7d8f58", "#55683c"], rnd), roughness: .97 });
     const morro = (x, z) => ALTO + 30 * THREE.MathUtils.smoothstep(z, R.zf + 9, 150) * (.72 + .28 * Math.sin(x * .017 + 1)) - .1; B.terreno(cena, mMorro, [-460, 460, R.zf - .6, 220], 90, 40, morro, 6); C.moldura(L, [-460, 460, -21, 220], ALTO - .3, mMorro, { lados: "xX", longe: 900 });
     C.casinhas(cena, 330, (r) => { const x = (r() - .5) * 620, z = R.zf + 16 + Math.pow(r(), 1.3) * 90; return (x % 26 + 26) % 26 < 4.5 || Math.hypot(x - 26, z - 74) < 34 ? null : [x, morro(x, z), z]; }, { noite, neve, semente: 78 });
@@ -108,13 +110,13 @@ export function montar({ cena, renderer, sit }) {
   // do outro lado da passagem, um portãozinho da ferrovia fecha o caminho junto aos trilhos
   { const x = -4.35; for (const z of [-7, -5.05]) L.bloco(x, 0, z, .09, 1.25, .09, mPr); for (const y of [.18, .6, 1.08]) L.bloco(x, y, -6.02, .04, .05, 1.86, mAm); for (let i = 1; i < 12; i++) L.bloco(x, .18, -7 + i * .163, .025, .92, .025, mAm, { sombra: false }); const m = new THREE.MeshStandardMaterial({ map: B.letreiro(["立入禁止"], { w: 256, h: 96, fundo: "#f7f5ee", cor: "#c22a20" }), roughness: .6 }); L.por(new THREE.PlaneGeometry(.7, .26), m, B.matriz(x + .04, .78, -6.02, 0, Math.PI / 2, 0)); }
   if (noite) C.manchas(cena, [...V.globos.map(([x, z, y]) => [x, y + .02, z, 2.9]), [35, .02, -5.9, 2.2]]);
-  if (chuva) B.caindo(cena, "chuva", { n: 2800, centro: [0, -.2, -10] }).claridade(noite ? .3 : .8); if (neve) B.caindo(cena, "neve", { n: 3000, centro: [0, -.2, -10] }).claridade(noite ? .35 : 1);
+  if (chuva) chover(cena, { piso: -.2, area: [26, 15, 26], luz: noite ? .5 : .85 }); if (neve) B.caindo(cena, "neve", { n: 3000, centro: [0, -.2, -10] }).claridade(noite ? .35 : 1);
   L.fechar();
   const mar = B.espelho(cena, new THREE.PlaneGeometry(2600, 1500).rotateX(-Math.PI / 2).translate(0, 0, -790), -2.55, { cor: noite ? 0x071018 : neve || chuva ? 0x3a4c55 : 0x14515f, ondas: chuva ? .5 : .34, forca: 1.25, escala: .5, luz: lua ? 0xffd9a0 : ceu.fechado || noite ? null : ceu.P.sol, dirSol: lua ? new THREE.Vector3(ceu.u.lua.value.x, ceu.u.lua.value.y, ceu.u.lua.value.z) : ceu.dir });
   const assuntos = [alvoTrem, { nome: "Passagem de nível", p: [-3.5, 2.6, ZT + 3.1], r: .9 }, { nome: "Ilha e farol", p: [IX, 14, IZ], r: 50, longe: true }, { nome: "Estudante na cancela", p: [aluna[0], 1.4, aluna[1]], r: .7, retrato: true }, { nome: "Mar", p: [0, -2, -120], r: 20, longe: true }, { nome: "Estação à beira-mar", p: [56, 2.4, ZT + 3], r: 8 }]; if (!ceu.fechado && !noite) assuntos.push({ nome: "Monte Fuji", p: [1400, 70, -520], r: 110, longe: true });
   if (lua) { const v = ceu.u.lua.value; assuntos.unshift({ nome: "Lua cheia", p: [v.x * 900, v.y * 900 + 1.6, v.z * 900], r: 48, unico: true, longe: true }); }
   return {
-    pronto: prontos.pronto(), ceu, ev: ceu.ev, inicio: { x: -.2, z: RUA + 1.1, giro: 0 }, ponto: true, saida: R.saida, assuntos, espelhos: [mar], chao,
+    pronto: prontos.pronto(), ceu, ev: ceu.ev, inicio: { x: -.2, z: RUA + 1.1, giro: 0 }, ponto: true, saida: R.saida, assuntos, espelhos: piso ? [mar, piso] : [mar], chao,
     posicionar(t) { povo.posicionar(t); for (const f of anim) f(t); },
     trem: { CICLO, DESCE, SOBE, TREM },
     recolher(x, z, t) { const c = t % CICLO; return c > DESCE + 3.5 && c < SOBE && Math.abs(z - ZT) < 2.3 ? { x: THREE.MathUtils.clamp(x, -2.2, 2.2), z: ZT + 3.6 } : null; },
