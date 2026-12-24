@@ -50,3 +50,23 @@ Segundo o próprio catálogo, são modelos gerados por IA. Páginas em `https://
 | cerca-de-bambu.glb | bamboo-fence-panel |
 | banco-de-madeira.glb | wooden-bench |
 | shishi-odoshi.glb | bamboo-shishi-odoshi-fountain |
+| bicicleta-classica.glb | classic-roadster-bicycle |
+
+## Poly Haven (CC0 1.0, domínio público)
+
+Do [Poly Haven](https://polyhaven.com), licença [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), nas versões leves da
+coleção [ChrisWu132/real-3d-models](https://github.com/ChrisWu132/real-3d-models). Páginas em `https://polyhaven.com/a/<original>`.
+
+| Arquivo | Original |
+| --- | --- |
+| caixa-de-papelao.glb | cardboard_box_01 |
+| engradado.glb | plastic_crate_02 |
+| vassoura.glb | wooden_broom |
+| balde-de-madeira.glb | wooden_bucket_02 |
+| regador.glb | watering_can_metal_01 |
+| vaso-alto.glb | potted_plant_01 |
+| vaso-folhas.glb | potted_plant_02 |
+| vaso-branco.glb | potted_plant_04 |
+| carro-coberto.glb | covered_car |
+| banqueta.glb | metal_stool_02 |
+| mesa-de-cafe.glb | outdoor_table_chair_set_01 |

@@ -12,6 +12,7 @@ import { criarCidade, arco } from "./cidade.js";
 import { criarProntos } from "./prontos.js";
 import { onibus } from "./onibus3d.js";
 import * as Q from "./shibuya-pecas.js";
+import { criarMiudezas, VERMELHO } from "./miudezas.js";
 import { gerador } from "../estoque.js";
 
 // Ciclo do sinal, em segundos: de 1 a 21 atravessa a gente, para todos os lados (o boneco verde pisca, sem o aviso sonoro, a partir de PISCA); de 25 a 36, os carros da avenida; de 38 a 47, os das outras ruas.
@@ -229,6 +230,8 @@ export function montar({ cena, renderer, sit }) {
   grade([6.4, 10.4], [20, 10.4]); grade([29, 10.4], [44, 10.4]); grade([-34, 10.4], [-72, 10.4]); grade([-34, -10.4], [-72, -10.4]); grade([29, -10.4], [44, -10.4]); grade([-10.6, 20], [-10.6, 46.4]); grade([-24.4, 20], [-24.4, 58]); grade([3.6, -19], [3.6, -62]); grade([20.4, -19], [20.4, -62]); grade([-8.6, -10.4], [0, -10.4]);
   // coisas de rua prontas: máquinas de bebida, bicicletas, motos, armários de luz e cones
   P.maquinas([[39.5, .14, 16.2, -PI / 2, 0], [39.5, .14, 17.3, -PI / 2, 1], [39.5, .14, 18.4, -PI / 2, 0], [-27.6, .14, 34.8, PI / 2, 1], [-27.6, .14, 33.7, PI / 2, 0], [24.5, .14, -37.6, -PI / 2, 1]]); for (const [x, z] of [[39.5, 16.2], [39.5, 17.3], [39.5, 18.4], [-27.6, 34.8], [-27.6, 33.7], [24.5, -37.6]]) obst.push([x, z - .25, .45], [x, z + .25, .45]);
+  { // Center-gai: o que os bares deixam encostado na parede, longe das portas
+    const miu = criarMiudezas(P, 29), g0 = Math.atan2(GAI.u[0], GAI.u[1]) + PI / 2; for (const [s, l, tipo] of [[37, 1, 0], [43, -1, 1], [51, 1, 2], [57, -1, 0], [66, 1, 1], [73, -1, 2]]) { const a = gai(s, l * 3.42), b = gai(s + .6, l * 3.42); if (tipo === 2) { miu.caixas(a[0], .14, a[1], g0, 3); miu.caixas(b[0], .14, b[1], g0, 1); } else { miu.engradados(a[0], .14, a[1], g0, 4 - tipo, tipo ? null : VERMELHO); miu.engradados(b[0], .14, b[1], g0, 2, tipo ? VERMELHO : null); } obst.push([...a, .36], [...b, .36]); } miu.fechar(); }
   { const bic = [[21.2, 57.8, .1], [21.9, 57.8, .16, 0xffb9a0], [22.6, 57.7, .05, 0xbfe0ff], [23.4, 57.8, .12], [24.1, 57.8, .02, 0xffe39a]]; P.por("bicicleta", bic.map(([x, z, g, c]) => [x, .14, z, g, c])); for (const [x, z] of bic) obst.push([x, z - .4, .32], [x, z + .4, .32]); const mo = [[-9.6, 44, 1.57], [-9.6, 45.3, 1.57]]; P.por("moto", mo.map(([x, z, g]) => [x, .14, z, g])); for (const [x, z] of mo) obst.push([x - .4, z, .42], [x + .4, z, .42]); P.por("armario-eletrico", [[37.2, .14, 12.4, PI], [-41, .14, -11.3, 0]]); obst.push([37.2, 12.4, .55], [-41, -11.3, .55]); P.por("cone", [[36.6, .14, 53.4, .4], [37.6, .14, 56, 1], [36, .14, 50.8, 0]]); obst.push([36.6, 53.4, .26], [37.6, 56, .26], [36, 50.8, .26]); }
 
   // ---------- trânsito ----------
