@@ -1,0 +1,1052 @@
+[
+ {
+  "id": "fuji-xf-18-f2-r",
+  "nome": "Fujifilm XF 18mm f/2 R",
+  "marca": "Fujifilm",
+  "encaixe": "Fujifilm X",
+  "tipo": "fixa",
+  "focal_min": 18,
+  "focal_max": 18,
+  "ab_max": 2,
+  "ab_max_tele": 2,
+  "ab_min": 22,
+  "cobertura": "APS-C",
+  "ano": 2012,
+  "ano_fim": null,
+  "peso_g": 116,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 0.18,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": null,
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem",
+   "baixa-luz"
+  ],
+  "resumo": "Grande-angular pequena, uma das três primeiras lentes do sistema. Pesa 116 g e foca a partir de 18 cm. Foi lançada em 2012.",
+  "pontos_fortes": [
+   "f/2, clara para luz fraca e fundo desfocado",
+   "Leve para o sistema: 116 g",
+   "Foca de perto, a 18 cm",
+   "Filtro de 52 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Sem estabilização na lente"
+  ],
+  "dica_usada": "Teste o foco automático e gire o anel de abertura parada por parada, vendo se a câmera acompanha cada clique.",
+  "preco": {
+   "usd": [
+    290,
+    440
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 4 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 344,
+     "max": 393,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/fuji-x",
+     "data": "2026-12-24",
+     "obs": "4 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Fujifilm X (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Fujifilm_X-mount"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/fuji-x"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "fuji-xf-16-f14-r-wr",
+  "nome": "Fujifilm XF 16mm f/1.4 R WR",
+  "marca": "Fujifilm",
+  "encaixe": "Fujifilm X",
+  "tipo": "fixa",
+  "focal_min": 16,
+  "focal_max": 16,
+  "ab_max": 1.4,
+  "ab_max_tele": 1.4,
+  "ab_min": 16,
+  "cobertura": "APS-C",
+  "ano": 2015,
+  "ano_fim": null,
+  "peso_g": 375,
+  "filtro_mm": 67,
+  "dist_min_foco_m": 0.15,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": null,
+  "vedada": true,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem",
+   "baixa-luz"
+  ],
+  "resumo": "Grande-angular clara, vedada, que foca a 15 cm. Pesa 375 g. Foi lançada em 2015.",
+  "pontos_fortes": [
+   "f/1,4, clara para luz fraca e fundo desfocado",
+   "Vedada contra respingos e poeira",
+   "Foca de perto, a 15 cm",
+   "Filtro de 67 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Sem estabilização na lente"
+  ],
+  "dica_usada": "Teste o foco automático e gire o anel de abertura parada por parada, vendo se a câmera acompanha cada clique.",
+  "preco": {
+   "usd": [
+    300,
+    470
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 8 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 365,
+     "max": 415,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/fuji-x",
+     "data": "2026-12-24",
+     "obs": "8 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Fujifilm X (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Fujifilm_X-mount"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/fuji-x"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "fuji-xf-27-f28",
+  "nome": "Fujifilm XF 27mm f/2.8",
+  "marca": "Fujifilm",
+  "encaixe": "Fujifilm X",
+  "tipo": "fixa",
+  "focal_min": 27,
+  "focal_max": 27,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 16,
+  "cobertura": "APS-C",
+  "ano": 2013,
+  "ano_fim": null,
+  "peso_g": 78,
+  "filtro_mm": 39,
+  "dist_min_foco_m": 0.34,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": null,
+  "vedada": null,
+  "uso": [
+   "rua",
+   "documental",
+   "viagem"
+  ],
+  "resumo": "A panqueca do sistema, feita para deixar a câmera caber no bolso. Pesa 78 g e foca a partir de 34 cm. Foi lançada em 2013.",
+  "pontos_fortes": [
+   "Panqueca: cabe no bolso, com 78 g",
+   "Foco automático"
+  ],
+  "pontos_fracos": [
+   "Sem estabilização na lente"
+  ],
+  "dica_usada": "Teste o foco automático e gire o anel de abertura parada por parada, vendo se a câmera acompanha cada clique.",
+  "preco": {
+   "usd": [
+    220,
+    330
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 276,
+     "max": 300,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/fuji-x",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Fujifilm X (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Fujifilm_X-mount"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/fuji-x"
+   }
+  ],
+  "confianca": "media",
+  "especial": "panqueca"
+ },
+ {
+  "id": "fuji-xf-35-f2-r-wr",
+  "nome": "Fujifilm XF 35mm f/2 R WR",
+  "marca": "Fujifilm",
+  "encaixe": "Fujifilm X",
+  "tipo": "fixa",
+  "focal_min": 35,
+  "focal_max": 35,
+  "ab_max": 2,
+  "ab_max_tele": 2,
+  "ab_min": 16,
+  "cobertura": "APS-C",
+  "ano": 2015,
+  "ano_fim": null,
+  "peso_g": 170,
+  "filtro_mm": 43,
+  "dist_min_foco_m": 0.35,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": null,
+  "vedada": true,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "rua",
+   "baixa-luz"
+  ],
+  "resumo": "A normal compacta e vedada, mais barata que a f/1,4. Pesa 170 g e foca a partir de 35 cm. Foi lançada em 2015.",
+  "pontos_fortes": [
+   "f/2, clara para luz fraca e fundo desfocado",
+   "Leve para o sistema: 170 g",
+   "Vedada contra respingos e poeira"
+  ],
+  "pontos_fracos": [
+   "Sem estabilização na lente"
+  ],
+  "dica_usada": "Teste o foco automático e gire o anel de abertura parada por parada, vendo se a câmera acompanha cada clique.",
+  "preco": {
+   "usd": [
+    270,
+    410
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 5 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 341,
+     "max": 359,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/fuji-x",
+     "data": "2026-12-24",
+     "obs": "5 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Fujifilm X (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Fujifilm_X-mount"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/fuji-x"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "fuji-xf-50-f2-r-wr",
+  "nome": "Fujifilm XF 50mm f/2 R WR",
+  "marca": "Fujifilm",
+  "encaixe": "Fujifilm X",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 2,
+  "ab_max_tele": 2,
+  "ab_min": 16,
+  "cobertura": "APS-C",
+  "ano": 2017,
+  "ano_fim": null,
+  "peso_g": 200,
+  "filtro_mm": 46,
+  "dist_min_foco_m": 0.38,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": null,
+  "vedada": true,
+  "uso": [
+   "retrato",
+   "casamento",
+   "baixa-luz"
+  ],
+  "resumo": "Tele curta leve e vedada para retrato. Pesa 200 g e foca a partir de 38 cm. Foi lançada em 2017.",
+  "pontos_fortes": [
+   "f/2, clara para luz fraca e fundo desfocado",
+   "Leve para o sistema: 200 g",
+   "Vedada contra respingos e poeira",
+   "Filtro de 46 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Sem estabilização na lente"
+  ],
+  "dica_usada": "Teste o foco automático e gire o anel de abertura parada por parada, vendo se a câmera acompanha cada clique.",
+  "preco": {
+   "usd": [
+    250,
+    390
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 8 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 288,
+     "max": 348,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/fuji-x",
+     "data": "2026-12-24",
+     "obs": "8 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Fujifilm X (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Fujifilm_X-mount"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/fuji-x"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "fuji-xf-90-f2-r-lm-wr",
+  "nome": "Fujifilm XF 90mm f/2 R LM WR",
+  "marca": "Fujifilm",
+  "encaixe": "Fujifilm X",
+  "tipo": "fixa",
+  "focal_min": 90,
+  "focal_max": 90,
+  "ab_max": 2,
+  "ab_max_tele": 2,
+  "ab_min": 16,
+  "cobertura": "APS-C",
+  "ano": 2015,
+  "ano_fim": null,
+  "peso_g": 540,
+  "filtro_mm": 62,
+  "dist_min_foco_m": 0.6,
+  "foco": "motor na lente",
+  "motor": "LM",
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": null,
+  "vedada": true,
+  "uso": [
+   "retrato",
+   "casamento",
+   "baixa-luz"
+  ],
+  "resumo": "Tele de retrato clara, com motor linear. Pesa 540 g e foca a partir de 60 cm. Foi lançada em 2015.",
+  "pontos_fortes": [
+   "f/2, clara para luz fraca e fundo desfocado",
+   "Vedada contra respingos e poeira",
+   "Filtro de 62 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 540 g"
+  ],
+  "dica_usada": "Teste o foco automático e gire o anel de abertura parada por parada, vendo se a câmera acompanha cada clique.",
+  "preco": {
+   "usd": [
+    430,
+    650
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 4 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 525,
+     "max": 584,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/fuji-x",
+     "data": "2026-12-24",
+     "obs": "4 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Fujifilm X (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Fujifilm_X-mount"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/fuji-x"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "fuji-xf-55-200",
+  "nome": "Fujifilm XF 55-200mm f/3.5-4.8 R LM OIS",
+  "marca": "Fujifilm",
+  "encaixe": "Fujifilm X",
+  "tipo": "zoom",
+  "focal_min": 55,
+  "focal_max": 200,
+  "ab_max": 3.5,
+  "ab_max_tele": 4.8,
+  "ab_min": 22,
+  "cobertura": "APS-C",
+  "ano": 2013,
+  "ano_fim": null,
+  "peso_g": 580,
+  "filtro_mm": 62,
+  "dist_min_foco_m": 1.1,
+  "foco": "motor na lente",
+  "motor": "LM",
+  "estabilizacao": "OIS",
+  "lamelas": 7,
+  "construcao": null,
+  "vedada": null,
+  "uso": [
+   "viagem",
+   "retrato",
+   "esporte",
+   "vida-selvagem"
+  ],
+  "resumo": "O tele-zoom de uso geral do sistema. Pesa 580 g e foca a partir de 1,1 m. Foi lançada em 2013.",
+  "pontos_fortes": [
+   "Estabilização na própria lente",
+   "Cobre de 55 a 200 mm numa lente só",
+   "Filtro de 62 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 580 g",
+   "A abertura cai para f/4,8 na ponta tele"
+  ],
+  "dica_usada": "Teste o foco automático e gire o anel de abertura parada por parada, vendo se a câmera acompanha cada clique. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    320,
+    490
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 4 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 223,
+     "max": 439,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/fuji-x",
+     "data": "2026-12-24",
+     "obs": "4 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Fujifilm X (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Fujifilm_X-mount"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/fuji-x"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "fuji-xf-16-55-f28",
+  "nome": "Fujifilm XF 16-55mm f/2.8 R LM WR",
+  "marca": "Fujifilm",
+  "encaixe": "Fujifilm X",
+  "tipo": "zoom",
+  "focal_min": 16,
+  "focal_max": 55,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "APS-C",
+  "ano": 2015,
+  "ano_fim": null,
+  "peso_g": 655,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 0.3,
+  "foco": "motor na lente",
+  "motor": "LM",
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": null,
+  "vedada": true,
+  "uso": [
+   "uso-geral",
+   "viagem",
+   "retrato"
+  ],
+  "resumo": "O zoom profissional da primeira geração, sem estabilização. Pesa 655 g e foca a partir de 30 cm. Foi lançada em 2015.",
+  "pontos_fortes": [
+   "f/2,8 em toda a faixa do zoom",
+   "Vedada contra respingos e poeira",
+   "Foca de perto, a 30 cm",
+   "Filtro de 77 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 655 g",
+   "Das mais caras do sistema"
+  ],
+  "dica_usada": "Teste o foco automático e gire o anel de abertura parada por parada, vendo se a câmera acompanha cada clique. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    490,
+    760
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 10 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 591,
+     "max": 1124,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/fuji-x",
+     "data": "2026-12-24",
+     "obs": "10 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Fujifilm X (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Fujifilm_X-mount"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/fuji-x"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "fuji-xf-18-135",
+  "nome": "Fujifilm XF 18-135mm f/3.5-5.6 R LM OIS WR",
+  "marca": "Fujifilm",
+  "encaixe": "Fujifilm X",
+  "tipo": "zoom",
+  "focal_min": 18,
+  "focal_max": 135,
+  "ab_max": 3.5,
+  "ab_max_tele": 5.6,
+  "ab_min": 22,
+  "cobertura": "APS-C",
+  "ano": 2014,
+  "ano_fim": null,
+  "peso_g": 490,
+  "filtro_mm": 67,
+  "dist_min_foco_m": 0.45,
+  "foco": "motor na lente",
+  "motor": "LM",
+  "estabilizacao": "OIS",
+  "lamelas": 7,
+  "construcao": null,
+  "vedada": true,
+  "uso": [
+   "uso-geral",
+   "viagem",
+   "retrato",
+   "esporte"
+  ],
+  "resumo": "O zoom de viagem vedado do sistema. Pesa 490 g e foca a partir de 45 cm. Foi lançada em 2014.",
+  "pontos_fortes": [
+   "Estabilização na própria lente",
+   "Vedada contra respingos e poeira",
+   "Cobre de 18 a 135 mm numa lente só",
+   "Filtro de 67 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 490 g",
+   "A abertura cai para f/5,6 na ponta tele"
+  ],
+  "dica_usada": "Teste o foco automático e gire o anel de abertura parada por parada, vendo se a câmera acompanha cada clique. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    420,
+    650
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 5 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 424,
+     "max": 595,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/fuji-x",
+     "data": "2026-12-24",
+     "obs": "5 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Fujifilm X (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Fujifilm_X-mount"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/fuji-x"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "fuji-gf-50-f35",
+  "nome": "Fujifilm GF 50mm f/3.5 R LM WR",
+  "marca": "Fujifilm",
+  "encaixe": "Fujifilm GF",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 32,
+  "cobertura": "médio formato 44x33",
+  "ano": 2019,
+  "ano_fim": null,
+  "peso_g": 335,
+  "filtro_mm": 62,
+  "dist_min_foco_m": 0.55,
+  "foco": "motor na lente",
+  "motor": "LM",
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": "9 elementos em 6 grupos",
+  "vedada": true,
+  "uso": [
+   "rua",
+   "documental",
+   "viagem"
+  ],
+  "resumo": "A lente mais leve do sistema GFX. Tem 9 elementos em 6 grupos, pesa 335 g e foca a partir de 55 cm. Foi lançada em 2019.",
+  "pontos_fortes": [
+   "Leve para o sistema: 335 g",
+   "Vedada contra respingos e poeira",
+   "Filtro de 62 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Sem estabilização na lente"
+  ],
+  "dica_usada": "Lente cara: peça fotos tiradas com ela em abertura máxima e teste o foco perto e longe antes de pagar.",
+  "preco": {
+   "usd": [
+    590,
+    900
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 4 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 747,
+     "max": 887,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/fuji-gfx",
+     "data": "2026-12-24",
+     "obs": "4 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Fujifilm G (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Fujifilm_G-mount"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/fuji-gfx"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "fuji-gf-45-f28",
+  "nome": "Fujifilm GF 45mm f/2.8 R WR",
+  "marca": "Fujifilm",
+  "encaixe": "Fujifilm GF",
+  "tipo": "fixa",
+  "focal_min": 45,
+  "focal_max": 45,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 32,
+  "cobertura": "médio formato 44x33",
+  "ano": 2017,
+  "ano_fim": null,
+  "peso_g": 490,
+  "filtro_mm": 62,
+  "dist_min_foco_m": 0.45,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": "11 elementos em 8 grupos",
+  "vedada": true,
+  "uso": [
+   "rua",
+   "documental",
+   "viagem"
+  ],
+  "resumo": "Grande-angular moderada, com o ângulo de uma 35 mm. Tem 11 elementos em 8 grupos, pesa 490 g e foca a partir de 45 cm. Foi lançada em 2017.",
+  "pontos_fortes": [
+   "f/2,8, clara para médio formato",
+   "Leve para o sistema: 490 g",
+   "Vedada contra respingos e poeira",
+   "Foca de perto, a 45 cm"
+  ],
+  "pontos_fracos": [
+   "Sem estabilização na lente"
+  ],
+  "dica_usada": "Lente cara: peça fotos tiradas com ela em abertura máxima e teste o foco perto e longe antes de pagar.",
+  "preco": {
+   "usd": [
+    620,
+    940
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 820,
+     "max": 820,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/fujifilm-45mm-f2-8-fujinon-gf-r-wr-fuji-gfx-t162428",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Fujifilm G (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Fujifilm_G-mount"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/fujifilm-45mm-f2-8-fujinon-gf-r-wr-fuji-gfx-t162428"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "fuji-gf-80-f17",
+  "nome": "Fujifilm GF 80mm f/1.7 R WR",
+  "marca": "Fujifilm",
+  "encaixe": "Fujifilm GF",
+  "tipo": "fixa",
+  "focal_min": 80,
+  "focal_max": 80,
+  "ab_max": 1.7,
+  "ab_max_tele": 1.7,
+  "ab_min": 22,
+  "cobertura": "médio formato 44x33",
+  "ano": 2021,
+  "ano_fim": null,
+  "peso_g": 795,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 0.7,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": "12 elementos em 9 grupos",
+  "vedada": true,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "produto",
+   "baixa-luz"
+  ],
+  "resumo": "A normal clara do sistema GFX. Tem 12 elementos em 9 grupos, pesa 795 g e foca a partir de 70 cm. Foi lançada em 2021.",
+  "pontos_fortes": [
+   "f/1,7, clara para médio formato",
+   "Vedada contra respingos e poeira",
+   "Filtro de 77 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Sem estabilização na lente"
+  ],
+  "dica_usada": "Lente cara: peça fotos tiradas com ela em abertura máxima e teste o foco perto e longe antes de pagar.",
+  "preco": {
+   "usd": [
+    1150,
+    1800
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 3 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 1551,
+     "max": 1551,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/fuji-gfx",
+     "data": "2026-12-24",
+     "obs": "3 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Fujifilm G (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Fujifilm_G-mount"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/fuji-gfx"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "fuji-gf-110-f2",
+  "nome": "Fujifilm GF 110mm f/2 R LM WR",
+  "marca": "Fujifilm",
+  "encaixe": "Fujifilm GF",
+  "tipo": "fixa",
+  "focal_min": 110,
+  "focal_max": 110,
+  "ab_max": 2,
+  "ab_max_tele": 2,
+  "ab_min": 22,
+  "cobertura": "médio formato 44x33",
+  "ano": 2017,
+  "ano_fim": null,
+  "peso_g": 1010,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 0.9,
+  "foco": "motor na lente",
+  "motor": "LM",
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": "14 elementos em 9 grupos",
+  "vedada": true,
+  "uso": [
+   "retrato",
+   "casamento",
+   "baixa-luz"
+  ],
+  "resumo": "A tele de retrato do sistema GFX. Tem 14 elementos em 9 grupos, pesa 1.010 g e foca a partir de 90 cm. Foi lançada em 2017.",
+  "pontos_fortes": [
+   "f/2, clara para médio formato",
+   "Vedada contra respingos e poeira",
+   "Filtro de 77 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 1.010 g",
+   "Das mais caras do sistema"
+  ],
+  "dica_usada": "Lente cara: peça fotos tiradas com ela em abertura máxima e teste o foco perto e longe antes de pagar.",
+  "preco": {
+   "usd": [
+    1400,
+    2100
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 6 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 1793,
+     "max": 1888,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/fuji-gfx",
+     "data": "2026-12-24",
+     "obs": "6 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Fujifilm G (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Fujifilm_G-mount"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/fuji-gfx"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "fuji-gf-35-70",
+  "nome": "Fujifilm GF 35-70mm f/4.5-5.6 WR",
+  "marca": "Fujifilm",
+  "encaixe": "Fujifilm GF",
+  "tipo": "zoom",
+  "focal_min": 35,
+  "focal_max": 70,
+  "ab_max": 4.5,
+  "ab_max_tele": 5.6,
+  "ab_min": 32,
+  "cobertura": "médio formato 44x33",
+  "ano": 2021,
+  "ano_fim": null,
+  "peso_g": 390,
+  "filtro_mm": 62,
+  "dist_min_foco_m": 0.35,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": "11 elementos em 9 grupos",
+  "vedada": true,
+  "uso": [
+   "uso-geral",
+   "viagem"
+  ],
+  "resumo": "O zoom de kit do sistema, que recolhe para transporte. Tem 11 elementos em 9 grupos, pesa 390 g e foca a partir de 35 cm. Foi lançada em 2021.",
+  "pontos_fortes": [
+   "Leve para o sistema: 390 g",
+   "Vedada contra respingos e poeira",
+   "Foca de perto, a 35 cm",
+   "Das mais baratas do sistema"
+  ],
+  "pontos_fracos": [
+   "A abertura cai para f/5,6 na ponta tele"
+  ],
+  "dica_usada": "Lente cara: peça fotos tiradas com ela em abertura máxima e teste o foco perto e longe antes de pagar. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    520,
+    800
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 3 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 661,
+     "max": 696,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/fuji-gfx",
+     "data": "2026-12-24",
+     "obs": "3 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Fujifilm G (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Fujifilm_G-mount"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/fuji-gfx"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "fuji-gf-32-64",
+  "nome": "Fujifilm GF 32-64mm f/4 R LM WR",
+  "marca": "Fujifilm",
+  "encaixe": "Fujifilm GF",
+  "tipo": "zoom",
+  "focal_min": 32,
+  "focal_max": 64,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 32,
+  "cobertura": "médio formato 44x33",
+  "ano": 2017,
+  "ano_fim": null,
+  "peso_g": 875,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 0.5,
+  "foco": "motor na lente",
+  "motor": "LM",
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": "14 elementos em 11 grupos",
+  "vedada": true,
+  "uso": [
+   "viagem"
+  ],
+  "resumo": "O zoom de abertura constante da estreia do sistema. Tem 14 elementos em 11 grupos, pesa 875 g e foca a partir de 50 cm. Foi lançada em 2017.",
+  "pontos_fortes": [
+   "f/4 em toda a faixa do zoom",
+   "Vedada contra respingos e poeira",
+   "Foca de perto, a 50 cm",
+   "Filtro de 77 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 875 g"
+  ],
+  "dica_usada": "Lente cara: peça fotos tiradas com ela em abertura máxima e teste o foco perto e longe antes de pagar. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    1000,
+    1550
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 6 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 1281,
+     "max": 1348,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/fuji-gfx",
+     "data": "2026-12-24",
+     "obs": "6 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Fujifilm G (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Fujifilm_G-mount"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/fuji-gfx"
+   }
+  ],
+  "confianca": "media"
+ }
+]

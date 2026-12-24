@@ -65,8 +65,11 @@ export function pesoIdade(ano) {
 export const PESO_RARIDADE = [1, 1, .55, .25, .08, .015];
 export const pesoRaridade = (x) => PESO_RARIDADE[x.rr || 1] ?? 1;
 // Encaixe com muitas lentes antigas no site tomaria as prateleiras dos outros: cada lente dele pesa menos no sorteio.
-// Com .1, a loja tem por visita umas 240 lentes FD, tantas quanto as Canon EF.
-export const PESO_ENCAIXE = { "Canon FD": .1 };
+// As EF são recentes e pesam mais, porque são as que mais câmeras da loja usam.
+export const PESO_ENCAIXE = {
+  "Canon FD": .24, "Canon EF": 2, "Canon EF-S": 1.5, "Canon FL": .35, "Canon R": .25, "M39 (rosca)": .45, "Nikon S": .25,
+  "Pentax 67": .5, "Leica R": .7, "Nikon 1 (CX)": .6,
+};
 // Tamanho do modelo provisório de uma lente: raio pelo filtro, comprimento pelo peso.
 export function tamanhoLente(l) {
   const r = Math.min(.05, Math.max(.022, (l.filtro_mm ? l.filtro_mm / 2000 : .026) + .005));

@@ -1,0 +1,1394 @@
+[
+ {
+  "id": "contax-645-planar-80-f2",
+  "nome": "Zeiss Planar T* 80mm f/2 (Contax 645)",
+  "marca": "Carl Zeiss",
+  "encaixe": "Contax 645",
+  "tipo": "fixa",
+  "focal_min": 80,
+  "focal_max": 80,
+  "ab_max": 2,
+  "ab_max_tele": 2,
+  "ab_min": 22,
+  "cobertura": "médio formato 645",
+  "ano": 1999,
+  "ano_fim": null,
+  "peso_g": 524,
+  "filtro_mm": 72,
+  "dist_min_foco_m": 0.7,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "produto",
+   "baixa-luz"
+  ],
+  "resumo": "A lente que fez a fama da Contax 645 em fotos de casamento. Tem 6 elementos em 5 grupos, pesa 524 g e foca a partir de 70 cm. Foi lançada em 1999.",
+  "pontos_fortes": [
+   "f/2, clara para médio formato",
+   "Filtro de 72 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Sem estabilização na lente"
+  ],
+  "dica_usada": "O sistema saiu de linha e o conserto é raro: teste o autofoco e a abertura no corpo, e pergunte por quem ainda dá assistência.",
+  "preco": {
+   "usd": [
+    1750,
+    2700
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 2227,
+     "max": 2465,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/contax-645",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Contax (lentes da 645)",
+    "u": "https://en.wikipedia.org/wiki/Contax#645"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/contax-645"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "contax-645-sonnar-140-f28",
+  "nome": "Zeiss Sonnar T* 140mm f/2.8 (Contax 645)",
+  "marca": "Carl Zeiss",
+  "encaixe": "Contax 645",
+  "tipo": "fixa",
+  "focal_min": 140,
+  "focal_max": 140,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 32,
+  "cobertura": "médio formato 645",
+  "ano": 1999,
+  "ano_fim": null,
+  "peso_g": 688,
+  "filtro_mm": 72,
+  "dist_min_foco_m": 1.3,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "casamento"
+  ],
+  "resumo": "Tele curta e clara para retrato. Tem 7 elementos em 5 grupos, pesa 688 g e foca a partir de 1,3 m. O ano indicado é o do lançamento do sistema.",
+  "pontos_fortes": [
+   "f/2,8, clara para médio formato",
+   "Filtro de 72 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Só foca a partir de 1,3 m"
+  ],
+  "dica_usada": "O sistema saiu de linha e o conserto é raro: teste o autofoco e a abertura no corpo, e pergunte por quem ainda dá assistência.",
+  "preco": {
+   "usd": [
+    560,
+    870
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 5 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 677,
+     "max": 753,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/contax-645",
+     "data": "2026-12-24",
+     "obs": "5 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Contax (lentes da 645)",
+    "u": "https://en.wikipedia.org/wiki/Contax#645"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/contax-645"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "contax-g-biogon-21-f28",
+  "nome": "Zeiss Biogon T* 21mm f/2.8 (Contax G)",
+  "marca": "Carl Zeiss",
+  "encaixe": "Contax G",
+  "tipo": "fixa",
+  "focal_min": 21,
+  "focal_max": 21,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1996,
+  "ano_fim": null,
+  "peso_g": 200,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 0.5,
+  "foco": "motor no corpo",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "9 elementos em 7 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "arquitetura",
+   "viagem"
+  ],
+  "resumo": "Grande-angular de desenho simétrico, vendida com visor externo. Tem 9 elementos em 7 grupos, pesa 200 g e foca a partir de 50 cm. Foi lançada em 1996.",
+  "pontos_fortes": [
+   "Pequena e leve: 200 g",
+   "Filtro de 55 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Depende do motor da câmera para focar"
+  ],
+  "dica_usada": "O foco é feito pelo motor da câmera: gire o pino de trás e sinta se corre macio. Um foco duro força o motor do corpo.",
+  "preco": {
+   "usd": [
+    500,
+    800
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Contax G",
+    "u": "https://en.wikipedia.org/wiki/Contax_G"
+   },
+   {
+    "t": "Kamerastore: lentes do sistema, para comparar preços",
+    "u": "https://kamerastore.com/en-us/collections/contax-g"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "contax-g-biogon-28-f28",
+  "nome": "Zeiss Biogon T* 28mm f/2.8 (Contax G)",
+  "marca": "Carl Zeiss",
+  "encaixe": "Contax G",
+  "tipo": "fixa",
+  "focal_min": 28,
+  "focal_max": 28,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1994,
+  "ano_fim": null,
+  "peso_g": 150,
+  "filtro_mm": 46,
+  "dist_min_foco_m": 0.5,
+  "foco": "motor no corpo",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "Grande-angular minúscula, uma das lentes de estreia do sistema. Tem 7 elementos em 5 grupos, pesa 150 g e foca a partir de 50 cm. Foi lançada em 1994.",
+  "pontos_fortes": [
+   "Leve para o sistema: 150 g",
+   "Filtro de 46 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Depende do motor da câmera para focar"
+  ],
+  "dica_usada": "O foco é feito pelo motor da câmera: gire o pino de trás e sinta se corre macio. Um foco duro força o motor do corpo.",
+  "preco": {
+   "usd": [
+    500,
+    770
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 637,
+     "max": 708,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/contax-g",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Contax G",
+    "u": "https://en.wikipedia.org/wiki/Contax_G"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/contax-g"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "contax-g-planar-35-f2",
+  "nome": "Zeiss Planar T* 35mm f/2 (Contax G)",
+  "marca": "Carl Zeiss",
+  "encaixe": "Contax G",
+  "tipo": "fixa",
+  "focal_min": 35,
+  "focal_max": 35,
+  "ab_max": 2,
+  "ab_max_tele": 2,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1996,
+  "ano_fim": null,
+  "peso_g": 160,
+  "filtro_mm": 46,
+  "dist_min_foco_m": 0.5,
+  "foco": "motor no corpo",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "rua",
+   "documental",
+   "viagem",
+   "baixa-luz"
+  ],
+  "resumo": "A 35 mm que chegou com a G2. Tem 7 elementos em 5 grupos, pesa 160 g e foca a partir de 50 cm. Foi lançada em 1996.",
+  "pontos_fortes": [
+   "f/2, clara para luz fraca e fundo desfocado",
+   "Pequena e leve: 160 g",
+   "Das mais baratas do sistema",
+   "Filtro de 46 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Depende do motor da câmera para focar"
+  ],
+  "dica_usada": "O foco é feito pelo motor da câmera: gire o pino de trás e sinta se corre macio. Um foco duro força o motor do corpo.",
+  "preco": {
+   "usd": [
+    300,
+    500
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Contax G",
+    "u": "https://en.wikipedia.org/wiki/Contax_G"
+   },
+   {
+    "t": "Kamerastore: lentes do sistema, para comparar preços",
+    "u": "https://kamerastore.com/en-us/collections/contax-g"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "contax-g-planar-45-f2",
+  "nome": "Zeiss Planar T* 45mm f/2 (Contax G)",
+  "marca": "Carl Zeiss",
+  "encaixe": "Contax G",
+  "tipo": "fixa",
+  "focal_min": 45,
+  "focal_max": 45,
+  "ab_max": 2,
+  "ab_max_tele": 2,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1994,
+  "ano_fim": null,
+  "peso_g": 190,
+  "filtro_mm": 46,
+  "dist_min_foco_m": 0.5,
+  "foco": "motor no corpo",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "rua",
+   "baixa-luz"
+  ],
+  "resumo": "A normal do sistema, com fama de muito nítida. Tem 6 elementos em 4 grupos, pesa 190 g e foca a partir de 50 cm. Foi lançada em 1994.",
+  "pontos_fortes": [
+   "f/2, clara para luz fraca e fundo desfocado",
+   "Pequena e leve: 190 g",
+   "Filtro de 46 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Depende do motor da câmera para focar"
+  ],
+  "dica_usada": "O foco é feito pelo motor da câmera: gire o pino de trás e sinta se corre macio. Um foco duro força o motor do corpo.",
+  "preco": {
+   "usd": [
+    450,
+    800
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Contax G",
+    "u": "https://en.wikipedia.org/wiki/Contax_G"
+   },
+   {
+    "t": "Kamerastore: lentes do sistema, para comparar preços",
+    "u": "https://kamerastore.com/en-us/collections/contax-g"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "contax-g-sonnar-90-f28",
+  "nome": "Zeiss Sonnar T* 90mm f/2.8 (Contax G)",
+  "marca": "Carl Zeiss",
+  "encaixe": "Contax G",
+  "tipo": "fixa",
+  "focal_min": 90,
+  "focal_max": 90,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1994,
+  "ano_fim": null,
+  "peso_g": 240,
+  "filtro_mm": 46,
+  "dist_min_foco_m": 1,
+  "foco": "motor no corpo",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "A tele de retrato e a mais barata das Zeiss para Contax G. Tem 5 elementos em 4 grupos, pesa 240 g e foca a partir de 1 m. Foi lançada em 1994.",
+  "pontos_fortes": [
+   "Das mais baratas do sistema",
+   "Filtro de 46 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Depende do motor da câmera para focar"
+  ],
+  "dica_usada": "O foco é feito pelo motor da câmera: gire o pino de trás e sinta se corre macio. Um foco duro força o motor do corpo.",
+  "preco": {
+   "usd": [
+    175,
+    270
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 7 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 226,
+     "max": 258,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/contax-g",
+     "data": "2026-12-24",
+     "obs": "7 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Contax G",
+    "u": "https://en.wikipedia.org/wiki/Contax_G"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/contax-g"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "contax-n-planar-85-f14",
+  "nome": "Zeiss Planar T* 85mm f/1.4 (Contax N)",
+  "marca": "Carl Zeiss",
+  "encaixe": "Contax N",
+  "tipo": "fixa",
+  "focal_min": 85,
+  "focal_max": 85,
+  "ab_max": 1.4,
+  "ab_max_tele": 1.4,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 2000,
+  "ano_fim": null,
+  "peso_g": 800,
+  "filtro_mm": 82,
+  "dist_min_foco_m": 0.83,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "10 elementos em 9 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "casamento",
+   "baixa-luz"
+  ],
+  "resumo": "Tele de retrato grande e muito clara. Tem 10 elementos em 9 grupos, pesa 800 g e foca a partir de 83 cm. O ano indicado é o do lançamento do sistema.",
+  "pontos_fortes": [
+   "f/1,4, clara para luz fraca e fundo desfocado",
+   "Foco automático"
+  ],
+  "pontos_fracos": [
+   "Filtro grande e caro, de 82 mm",
+   "Das mais caras do sistema"
+  ],
+  "dica_usada": "O sistema durou poucos anos e quase não há peças: só compre testada no corpo, com autofoco e abertura funcionando.",
+  "preco": {
+   "usd": [
+    880,
+    1350
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 1180,
+     "max": 1180,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/carl-zeiss-85mm-f1-4-planar-t-contax-n-t153882",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Contax (lentes da série N)",
+    "u": "https://en.wikipedia.org/wiki/Contax#N_series"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/carl-zeiss-85mm-f1-4-planar-t-contax-n-t153882"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "contax-n-70-200",
+  "nome": "Zeiss Vario-Sonnar T* 70-200mm f/3.5-4.5 (Contax N)",
+  "marca": "Carl Zeiss",
+  "encaixe": "Contax N",
+  "tipo": "zoom",
+  "focal_min": 70,
+  "focal_max": 200,
+  "ab_max": 3.5,
+  "ab_max_tele": 4.5,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 2000,
+  "ano_fim": null,
+  "peso_g": 620,
+  "filtro_mm": 67,
+  "dist_min_foco_m": 1,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "14 elementos em 11 grupos",
+  "vedada": null,
+  "uso": [
+   "viagem",
+   "retrato",
+   "esporte"
+  ],
+  "resumo": "Tele-zoom do sistema N. Tem 14 elementos em 11 grupos, pesa 620 g e foca a partir de 1 m. O ano indicado é o do lançamento do sistema.",
+  "pontos_fortes": [
+   "Leve para o sistema: 620 g",
+   "Cobre de 70 a 200 mm numa lente só",
+   "Filtro de 67 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "A abertura cai para f/4,5 na ponta tele"
+  ],
+  "dica_usada": "O sistema durou poucos anos e quase não há peças: só compre testada no corpo, com autofoco e abertura funcionando. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    185,
+    280
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 247,
+     "max": 247,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/carl-zeiss-70-200mm-f3-5-4-5-vario-sonnar-t-contax-n-t154889",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Contax (lentes da série N)",
+    "u": "https://en.wikipedia.org/wiki/Contax#N_series"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/carl-zeiss-70-200mm-f3-5-4-5-vario-sonnar-t-contax-n-t154889"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "contax-n-70-300",
+  "nome": "Zeiss Vario-Sonnar T* 70-300mm f/4-5.6 (Contax N)",
+  "marca": "Carl Zeiss",
+  "encaixe": "Contax N",
+  "tipo": "zoom",
+  "focal_min": 70,
+  "focal_max": 300,
+  "ab_max": 4,
+  "ab_max_tele": 5.6,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 2000,
+  "ano_fim": null,
+  "peso_g": 1070,
+  "filtro_mm": 72,
+  "dist_min_foco_m": 1.5,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "16 elementos em 11 grupos",
+  "vedada": null,
+  "uso": [
+   "viagem",
+   "retrato",
+   "esporte",
+   "vida-selvagem"
+  ],
+  "resumo": "O tele-zoom mais longo do sistema N. Tem 16 elementos em 11 grupos, pesa 1.070 g e foca a partir de 1,5 m. O ano indicado é o do lançamento do sistema.",
+  "pontos_fortes": [
+   "Das mais baratas do sistema",
+   "Cobre de 70 a 300 mm numa lente só",
+   "Filtro de 72 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 1.070 g",
+   "Só foca a partir de 1,5 m",
+   "A abertura cai para f/5,6 na ponta tele"
+  ],
+  "dica_usada": "O sistema durou poucos anos e quase não há peças: só compre testada no corpo, com autofoco e abertura funcionando. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    95,
+    145
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 124,
+     "max": 124,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/carl-zeiss-70-300mm-f4-5-6-vario-sonnar-t-contax-n-t154608",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Contax (lentes da série N)",
+    "u": "https://en.wikipedia.org/wiki/Contax#N_series"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/carl-zeiss-70-300mm-f4-5-6-vario-sonnar-t-contax-n-t154608"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "contax-n-100-f28-macro",
+  "nome": "Zeiss Makro-Sonnar T* 100mm f/2.8 (Contax N)",
+  "marca": "Carl Zeiss",
+  "encaixe": "Contax N",
+  "tipo": "fixa",
+  "focal_min": 100,
+  "focal_max": 100,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 2000,
+  "ano_fim": null,
+  "peso_g": 960,
+  "filtro_mm": 72,
+  "dist_min_foco_m": 0.32,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "12 elementos em 8 grupos",
+  "vedada": null,
+  "uso": [
+   "macro",
+   "produto",
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "A macro do sistema N, grande e pesada. Tem 12 elementos em 8 grupos, pesa 960 g e foca a partir de 32 cm. O ano indicado é o do lançamento do sistema.",
+  "pontos_fortes": [
+   "Foca a 32 cm, para objetos pequenos e detalhes",
+   "Filtro de 72 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Sem estabilização na lente"
+  ],
+  "dica_usada": "O sistema durou poucos anos e quase não há peças: só compre testada no corpo, com autofoco e abertura funcionando.",
+  "preco": {
+   "usd": [
+    300,
+    460
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 404,
+     "max": 404,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/carl-zeiss-100mm-f2-8-makro-sonnar-t-contax-n-t153880",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Contax (lentes da série N)",
+    "u": "https://en.wikipedia.org/wiki/Contax#N_series"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/carl-zeiss-100mm-f2-8-makro-sonnar-t-contax-n-t153880"
+   }
+  ],
+  "confianca": "media",
+  "especial": "macro"
+ },
+ {
+  "id": "zeiss-cy-distagon-18-f4",
+  "nome": "Zeiss Distagon T* 18mm f/4 (C/Y)",
+  "marca": "Carl Zeiss",
+  "encaixe": "Contax/Yashica C/Y",
+  "tipo": "fixa",
+  "focal_min": 18,
+  "focal_max": 18,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1975,
+  "ano_fim": null,
+  "peso_g": 350,
+  "filtro_mm": 86,
+  "dist_min_foco_m": 0.3,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "10 elementos em 9 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "arquitetura",
+   "viagem"
+  ],
+  "resumo": "Super grande-angular leve; o filtro de 86 mm vai num anel. Tem 10 elementos em 9 grupos, pesa 350 g e foca a partir de 30 cm. O ano indicado é o do início do sistema.",
+  "pontos_fortes": [
+   "Foca de perto, a 30 cm",
+   "Ângulo útil no dia a dia do sistema"
+  ],
+  "pontos_fracos": [
+   "f/4 pede boa luz ou filme rápido",
+   "Filtro grande e caro, de 86 mm",
+   "Das mais caras do sistema"
+  ],
+  "dica_usada": "Veja se é AE ou MM (a MM tem a menor abertura em verde), pois isso muda os modos automáticos. Procure separação das lentes coladas, um brilho de arco-íris na borda.",
+  "preco": {
+   "usd": [
+    480,
+    730
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 621,
+     "max": 657,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/contax-yashica",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Contax (lentes C/Y)",
+    "u": "https://en.wikipedia.org/wiki/Contax"
+   },
+   {
+    "t": "Apotelyt: catálogo de lentes Zeiss Contax",
+    "u": "https://www.apotelyt.com/photo-lens/zeiss-contax-catalog"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/contax-yashica"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "zeiss-cy-distagon-25-f28",
+  "nome": "Zeiss Distagon T* 25mm f/2.8 (C/Y)",
+  "marca": "Carl Zeiss",
+  "encaixe": "Contax/Yashica C/Y",
+  "tipo": "fixa",
+  "focal_min": 25,
+  "focal_max": 25,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1975,
+  "ano_fim": null,
+  "peso_g": 360,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 0.25,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "8 elementos em 7 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "Grande-angular que foca bem de perto. Tem 8 elementos em 7 grupos e pesa 360 g. Foi lançada em 1975.",
+  "pontos_fortes": [
+   "Foca de perto, a 25 cm",
+   "Filtro de 55 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "Veja se é AE ou MM (a MM tem a menor abertura em verde), pois isso muda os modos automáticos. Procure separação das lentes coladas, um brilho de arco-íris na borda.",
+  "preco": {
+   "usd": [
+    280,
+    450
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Contax (lentes C/Y)",
+    "u": "https://en.wikipedia.org/wiki/Contax"
+   },
+   {
+    "t": "Apotelyt: catálogo de lentes Zeiss Contax",
+    "u": "https://www.apotelyt.com/photo-lens/zeiss-contax-catalog"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/carl-zeiss-cy-distagon-t-25mm-f28-1975"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "zeiss-cy-distagon-28-f28",
+  "nome": "Zeiss Distagon T* 28mm f/2.8 (C/Y)",
+  "marca": "Carl Zeiss",
+  "encaixe": "Contax/Yashica C/Y",
+  "tipo": "fixa",
+  "focal_min": 28,
+  "focal_max": 28,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1978,
+  "ano_fim": null,
+  "peso_g": 280,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 0.25,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 7 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "A grande-angular mais procurada da linha. Tem 7 elementos em 7 grupos, pesa 280 g e foca a partir de 25 cm. Foi lançada em 1978.",
+  "pontos_fortes": [
+   "Foca de perto, a 25 cm",
+   "Filtro de 55 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "Veja se é AE ou MM (a MM tem a menor abertura em verde), pois isso muda os modos automáticos. Procure separação das lentes coladas, um brilho de arco-íris na borda.",
+  "preco": {
+   "usd": [
+    230,
+    350
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 298,
+     "max": 303,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/contax-yashica",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Contax (lentes C/Y)",
+    "u": "https://en.wikipedia.org/wiki/Contax"
+   },
+   {
+    "t": "Apotelyt: catálogo de lentes Zeiss Contax",
+    "u": "https://www.apotelyt.com/photo-lens/zeiss-contax-catalog"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/carl-zeiss-distagon-t-28mm-f28-ae-mm-1978"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/contax-yashica"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "zeiss-cy-distagon-35-f28",
+  "nome": "Zeiss Distagon T* 35mm f/2.8 (C/Y)",
+  "marca": "Carl Zeiss",
+  "encaixe": "Contax/Yashica C/Y",
+  "tipo": "fixa",
+  "focal_min": 35,
+  "focal_max": 35,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1975,
+  "ano_fim": null,
+  "peso_g": 245,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 0.4,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 6 grupos",
+  "vedada": null,
+  "uso": [
+   "rua",
+   "documental",
+   "viagem"
+  ],
+  "resumo": "A 35 mm simples e leve do sistema. Tem 6 elementos em 6 grupos, pesa 245 g e foca a partir de 40 cm. O ano indicado é o do início do sistema.",
+  "pontos_fortes": [
+   "Filtro de 55 mm, fácil de achar",
+   "Ângulo útil no dia a dia do sistema"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "Veja se é AE ou MM (a MM tem a menor abertura em verde), pois isso muda os modos automáticos. Procure separação das lentes coladas, um brilho de arco-íris na borda.",
+  "preco": {
+   "usd": [
+    270,
+    410
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 359,
+     "max": 359,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/carl-zeiss-35mm-f2-8-distagon-t-ae-contax-yashica-t164242",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Contax (lentes C/Y)",
+    "u": "https://en.wikipedia.org/wiki/Contax"
+   },
+   {
+    "t": "Apotelyt: catálogo de lentes Zeiss Contax",
+    "u": "https://www.apotelyt.com/photo-lens/zeiss-contax-catalog"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/carl-zeiss-35mm-f2-8-distagon-t-ae-contax-yashica-t164242"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "zeiss-cy-tessar-45-f28",
+  "nome": "Zeiss Tessar T* 45mm f/2.8 (C/Y)",
+  "marca": "Carl Zeiss",
+  "encaixe": "Contax/Yashica C/Y",
+  "tipo": "fixa",
+  "focal_min": 45,
+  "focal_max": 45,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1982,
+  "ano_fim": null,
+  "peso_g": 90,
+  "filtro_mm": 49,
+  "dist_min_foco_m": 0.6,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "4 elementos em 3 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "rua"
+  ],
+  "resumo": "A panqueca da Contax: 18 mm de comprimento e 90 g. Tem 4 elementos em 3 grupos e foca a partir de 60 cm. Foi lançada em 1982.",
+  "pontos_fortes": [
+   "Panqueca: cabe no bolso, com 90 g",
+   "Filtro de 49 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Não foca a menos de 60 cm",
+   "Foco só manual"
+  ],
+  "dica_usada": "Veja se é AE ou MM (a MM tem a menor abertura em verde), pois isso muda os modos automáticos. Procure separação das lentes coladas, um brilho de arco-íris na borda.",
+  "preco": {
+   "usd": [
+    260,
+    400
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 6 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 234,
+     "max": 366,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/contax-yashica",
+     "data": "2026-12-24",
+     "obs": "6 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Contax (lentes C/Y)",
+    "u": "https://en.wikipedia.org/wiki/Contax"
+   },
+   {
+    "t": "Apotelyt: catálogo de lentes Zeiss Contax",
+    "u": "https://www.apotelyt.com/photo-lens/zeiss-contax-catalog"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/carl-zeiss-tessar-t-45mm-f28-ae-mm-1982"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/contax-yashica"
+   }
+  ],
+  "confianca": "alta",
+  "especial": "panqueca"
+ },
+ {
+  "id": "zeiss-cy-planar-50-f14",
+  "nome": "Zeiss Planar T* 50mm f/1.4 (C/Y)",
+  "marca": "Carl Zeiss",
+  "encaixe": "Contax/Yashica C/Y",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 1.4,
+  "ab_max_tele": 1.4,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1975,
+  "ano_fim": null,
+  "peso_g": 275,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 0.45,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 6 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "rua",
+   "baixa-luz"
+  ],
+  "resumo": "A normal clara do sistema, um degrau acima da f/1,7. Tem 7 elementos em 6 grupos, pesa 275 g e foca a partir de 45 cm. O ano indicado é o do início do sistema.",
+  "pontos_fortes": [
+   "f/1,4, clara para luz fraca e fundo desfocado",
+   "Filtro de 55 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "Veja se é AE ou MM (a MM tem a menor abertura em verde), pois isso muda os modos automáticos. Procure separação das lentes coladas, um brilho de arco-íris na borda.",
+  "preco": {
+   "usd": [
+    240,
+    370
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 9 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 306,
+     "max": 449,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/contax-yashica",
+     "data": "2026-12-24",
+     "obs": "9 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Contax (lentes C/Y)",
+    "u": "https://en.wikipedia.org/wiki/Contax"
+   },
+   {
+    "t": "Apotelyt: catálogo de lentes Zeiss Contax",
+    "u": "https://www.apotelyt.com/photo-lens/zeiss-contax-catalog"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/contax-yashica"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "zeiss-cy-sonnar-85-f28",
+  "nome": "Zeiss Sonnar T* 85mm f/2.8 (C/Y)",
+  "marca": "Carl Zeiss",
+  "encaixe": "Contax/Yashica C/Y",
+  "tipo": "fixa",
+  "focal_min": 85,
+  "focal_max": 85,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1975,
+  "ano_fim": null,
+  "peso_g": 230,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 1,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Tele de retrato pequena, bem mais leve que a 85 mm f/1,4. Tem 5 elementos em 4 grupos, pesa 230 g e foca a partir de 1 m. Foi lançada em 1975.",
+  "pontos_fortes": [
+   "Filtro de 55 mm, fácil de achar",
+   "Focal clássica de retrato no sistema"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "Veja se é AE ou MM (a MM tem a menor abertura em verde), pois isso muda os modos automáticos. Procure separação das lentes coladas, um brilho de arco-íris na borda.",
+  "preco": {
+   "usd": [
+    280,
+    430
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 374,
+     "max": 374,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/carl-zeiss-85mm-f2-8-sonnar-t-mm-contax-yashica-t159222",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Contax (lentes C/Y)",
+    "u": "https://en.wikipedia.org/wiki/Contax"
+   },
+   {
+    "t": "Apotelyt: catálogo de lentes Zeiss Contax",
+    "u": "https://www.apotelyt.com/photo-lens/zeiss-contax-catalog"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/carl-zeiss-sonnar-t-85mm-f28-ae-mm-1974"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/carl-zeiss-85mm-f2-8-sonnar-t-mm-contax-yashica-t159222"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "zeiss-cy-sonnar-135-f28",
+  "nome": "Zeiss Sonnar T* 135mm f/2.8 (C/Y)",
+  "marca": "Carl Zeiss",
+  "encaixe": "Contax/Yashica C/Y",
+  "tipo": "fixa",
+  "focal_min": 135,
+  "focal_max": 135,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1975,
+  "ano_fim": null,
+  "peso_g": 585,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 1.6,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Uma das Zeiss mais acessíveis da linha. Tem 5 elementos em 4 grupos, pesa 585 g e foca a partir de 1,6 m. Foi lançada em 1975.",
+  "pontos_fortes": [
+   "Filtro de 55 mm, fácil de achar",
+   "Bom alcance para detalhes distantes"
+  ],
+  "pontos_fracos": [
+   "Pesada: 585 g",
+   "Só foca a partir de 1,6 m"
+  ],
+  "dica_usada": "Veja se é AE ou MM (a MM tem a menor abertura em verde), pois isso muda os modos automáticos. Procure separação das lentes coladas, um brilho de arco-íris na borda.",
+  "preco": {
+   "usd": [
+    185,
+    280
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 8 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 206,
+     "max": 280,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/contax-yashica",
+     "data": "2026-12-24",
+     "obs": "8 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Contax (lentes C/Y)",
+    "u": "https://en.wikipedia.org/wiki/Contax"
+   },
+   {
+    "t": "Apotelyt: catálogo de lentes Zeiss Contax",
+    "u": "https://www.apotelyt.com/photo-lens/zeiss-contax-catalog"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/carl-zeiss-sonnar-t-135mm-f28-ae-mm-1975"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/contax-yashica"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "zeiss-cy-sonnar-180-f28",
+  "nome": "Zeiss Sonnar T* 180mm f/2.8 (C/Y)",
+  "marca": "Carl Zeiss",
+  "encaixe": "Contax/Yashica C/Y",
+  "tipo": "fixa",
+  "focal_min": 180,
+  "focal_max": 180,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1982,
+  "ano_fim": null,
+  "peso_g": 815,
+  "filtro_mm": 72,
+  "dist_min_foco_m": 1.4,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "esporte"
+  ],
+  "resumo": "Tele clara na segunda versão, que foca a 1,4 m. Tem 6 elementos em 5 grupos e pesa 815 g. Foi lançada em 1982.",
+  "pontos_fortes": [
+   "Filtro de 72 mm, fácil de achar",
+   "Bom alcance para detalhes distantes"
+  ],
+  "pontos_fracos": [
+   "Pesada: 815 g",
+   "Só foca a partir de 1,4 m"
+  ],
+  "dica_usada": "Veja se é AE ou MM (a MM tem a menor abertura em verde), pois isso muda os modos automáticos. Procure separação das lentes coladas, um brilho de arco-íris na borda.",
+  "preco": {
+   "usd": [
+    220,
+    340
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 293,
+     "max": 293,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/carl-zeiss-180mm-f2-8-sonnar-t-ii-mm-contax-yashica-t161134",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Contax (lentes C/Y)",
+    "u": "https://en.wikipedia.org/wiki/Contax"
+   },
+   {
+    "t": "Apotelyt: catálogo de lentes Zeiss Contax",
+    "u": "https://www.apotelyt.com/photo-lens/zeiss-contax-catalog"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/carl-zeiss-cy-sonnar-t-180mm-f28-1982"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/carl-zeiss-180mm-f2-8-sonnar-t-ii-mm-contax-yashica-t161134"
+   }
+  ],
+  "confianca": "alta"
+ }
+]

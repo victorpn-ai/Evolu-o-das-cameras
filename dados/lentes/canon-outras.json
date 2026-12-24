@@ -1,0 +1,2812 @@
+[
+ {
+  "id": "canon-fl-28-f35",
+  "nome": "Canon FL 28mm f/3.5",
+  "marca": "Canon",
+  "encaixe": "Canon FL",
+  "tipo": "fixa",
+  "focal_min": 28,
+  "focal_max": 28,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1966,
+  "ano_fim": null,
+  "peso_g": 240,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 0.4,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 6,
+  "construcao": "7 elementos em 7 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "Grande-angular da linha FL. Tem 7 elementos em 7 grupos, pesa 240 g e foca a partir de 40 cm. Foi lançada em 1966.",
+  "pontos_fortes": [
+   "Leve para o sistema: 240 g",
+   "Preço baixo no mercado de usadas",
+   "Filtro de 58 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "f/3,5 pede boa luz ou filme rápido",
+   "Foco só manual"
+  ],
+  "dica_usada": "Gire o anel de trava de trás e feche a abertura: as lâminas costumam ter óleo depois de tanto tempo. Fungo e névoa derrubam o preço.",
+  "preco": {
+   "usd": [
+    30,
+    60
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: FL28mm f/3.5",
+    "u": "https://global.canon/en/c-museum/product/fl95.html"
+   },
+   {
+    "t": "Kamerastore: lentes do sistema, para comparar preços",
+    "u": "https://kamerastore.com/en-us/collections/canon-fl"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "Entra direto nas câmeras Canon FD, com a luz medida na abertura de trabalho. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "canon-fl-35-f25",
+  "nome": "Canon FL 35mm f/2.5",
+  "marca": "Canon",
+  "encaixe": "Canon FL",
+  "tipo": "fixa",
+  "focal_min": 35,
+  "focal_max": 35,
+  "ab_max": 2.5,
+  "ab_max_tele": 2.5,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1964,
+  "ano_fim": null,
+  "peso_g": 352,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 0.4,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 6,
+  "construcao": "7 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "rua",
+   "documental",
+   "viagem"
+  ],
+  "resumo": "A 35 mm que estreou com a Canon FX, em 1964. Tem 7 elementos em 5 grupos, pesa 352 g e foca a partir de 40 cm.",
+  "pontos_fortes": [
+   "Preço baixo no mercado de usadas",
+   "Filtro de 58 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "Gire o anel de trava de trás e feche a abertura: as lâminas costumam ter óleo depois de tanto tempo. Fungo e névoa derrubam o preço.",
+  "preco": {
+   "usd": [
+    20,
+    30
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 27,
+     "max": 27,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/canon-35mm-f2-5-fl-canon-fl-t140172",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: FL35mm f/2.5",
+    "u": "https://global.canon/en/c-museum/product/fl96.html"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/canon-35mm-f2-5-fl-canon-fl-t140172"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "Entra direto nas câmeras Canon FD, com a luz medida na abertura de trabalho. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "canon-fl-35-f35",
+  "nome": "Canon FL 35mm f/3.5",
+  "marca": "Canon",
+  "encaixe": "Canon FL",
+  "tipo": "fixa",
+  "focal_min": 35,
+  "focal_max": 35,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1968,
+  "ano_fim": null,
+  "peso_g": 270,
+  "filtro_mm": 48,
+  "dist_min_foco_m": 0.4,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 6,
+  "construcao": "6 elementos em 6 grupos",
+  "vedada": null,
+  "uso": [
+   "rua",
+   "documental",
+   "viagem"
+  ],
+  "resumo": "A 35 mm mais simples e barata da linha. Tem 6 elementos em 6 grupos, pesa 270 g e foca a partir de 40 cm. Foi lançada em 1968.",
+  "pontos_fortes": [
+   "Leve para o sistema: 270 g",
+   "Preço baixo no mercado de usadas"
+  ],
+  "pontos_fracos": [
+   "f/3,5 pede boa luz ou filme rápido",
+   "Filtro de 48 mm, menos comum hoje"
+  ],
+  "dica_usada": "Gire o anel de trava de trás e feche a abertura: as lâminas costumam ter óleo depois de tanto tempo. Fungo e névoa derrubam o preço.",
+  "preco": {
+   "usd": [
+    20,
+    35
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 29,
+     "max": 29,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/canon-35mm-f3-5-fl-canon-fl-t131229",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: FL35mm f/3.5",
+    "u": "https://global.canon/en/c-museum/product/fl97.html"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/canon-35mm-f3-5-fl-canon-fl-t131229"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "Entra direto nas câmeras Canon FD, com a luz medida na abertura de trabalho. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "canon-fl-50-f35-macro",
+  "nome": "Canon FL 50mm f/3.5 Macro",
+  "marca": "Canon",
+  "encaixe": "Canon FL",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1965,
+  "ano_fim": null,
+  "peso_g": 295,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 0.234,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 6,
+  "construcao": "4 elementos em 3 grupos",
+  "vedada": null,
+  "uso": [
+   "macro",
+   "produto",
+   "uso-geral",
+   "retrato",
+   "rua"
+  ],
+  "resumo": "Macro que também serve de normal. Tem 4 elementos em 3 grupos, pesa 295 g e foca a partir de 23 cm. Foi lançada em 1965.",
+  "pontos_fortes": [
+   "Foca a 23 cm, para objetos pequenos e detalhes",
+   "Leve para o sistema: 295 g",
+   "Filtro de 58 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "f/3,5 pede boa luz ou filme rápido",
+   "Das mais caras do sistema"
+  ],
+  "dica_usada": "Gire o anel de trava de trás e feche a abertura: as lâminas costumam ter óleo depois de tanto tempo. Fungo e névoa derrubam o preço.",
+  "preco": {
+   "usd": [
+    80,
+    125
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 4 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 79,
+     "max": 128,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-fl",
+     "data": "2026-12-24",
+     "obs": "4 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: FL50mm f/3.5 MACRO",
+    "u": "https://global.canon/en/c-museum/product/fl104.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/canon-fl"
+   }
+  ],
+  "confianca": "media",
+  "especial": "macro",
+  "notas_adaptacao": "Entra direto nas câmeras Canon FD, com a luz medida na abertura de trabalho. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "canon-fl-55-f12",
+  "nome": "Canon FL 55mm f/1.2",
+  "marca": "Canon",
+  "encaixe": "Canon FL",
+  "tipo": "fixa",
+  "focal_min": 55,
+  "focal_max": 55,
+  "ab_max": 1.2,
+  "ab_max_tele": 1.2,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1968,
+  "ano_fim": null,
+  "peso_g": 480,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 0.6,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 8,
+  "construcao": "7 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "rua",
+   "baixa-luz"
+  ],
+  "resumo": "A normal mais clara da fase final da linha FL. Tem 7 elementos em 5 grupos, pesa 480 g e foca a partir de 60 cm. Foi lançada em 1968.",
+  "pontos_fortes": [
+   "f/1,2, clara para luz fraca e fundo desfocado",
+   "Filtro de 58 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Não foca a menos de 60 cm",
+   "Das mais caras do sistema"
+  ],
+  "dica_usada": "Gire o anel de trava de trás e feche a abertura: as lâminas costumam ter óleo depois de tanto tempo. Fungo e névoa derrubam o preço.",
+  "preco": {
+   "usd": [
+    150,
+    280
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: FL55mm f/1.2",
+    "u": "https://global.canon/en/c-museum/product/fl105.html"
+   },
+   {
+    "t": "Kamerastore: lentes do sistema, para comparar preços",
+    "u": "https://kamerastore.com/en-us/collections/canon-fl"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "Entra direto nas câmeras Canon FD, com a luz medida na abertura de trabalho. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "canon-fl-85-f18",
+  "nome": "Canon FL 85mm f/1.8",
+  "marca": "Canon",
+  "encaixe": "Canon FL",
+  "tipo": "fixa",
+  "focal_min": 85,
+  "focal_max": 85,
+  "ab_max": 1.8,
+  "ab_max_tele": 1.8,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1964,
+  "ano_fim": null,
+  "peso_g": 445,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 1,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 8,
+  "construcao": "5 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "casamento",
+   "baixa-luz"
+  ],
+  "resumo": "Tele de retrato clara. Tem 5 elementos em 4 grupos, pesa 445 g e foca a partir de 1 m. Foi lançada em 1964.",
+  "pontos_fortes": [
+   "f/1,8, clara para luz fraca e fundo desfocado",
+   "Filtro de 58 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Das mais caras do sistema",
+   "Foco só manual"
+  ],
+  "dica_usada": "Gire o anel de trava de trás e feche a abertura: as lâminas costumam ter óleo depois de tanto tempo. Fungo e névoa derrubam o preço.",
+  "preco": {
+   "usd": [
+    185,
+    290
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 3 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 210,
+     "max": 262,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-fl",
+     "data": "2026-12-24",
+     "obs": "3 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: FL85mm f/1.8",
+    "u": "https://global.canon/en/c-museum/product/fl108.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/canon-fl"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "Entra direto nas câmeras Canon FD, com a luz medida na abertura de trabalho. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "canon-fl-100-f35",
+  "nome": "Canon FL 100mm f/3.5",
+  "marca": "Canon",
+  "encaixe": "Canon FL",
+  "tipo": "fixa",
+  "focal_min": 100,
+  "focal_max": 100,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1964,
+  "ano_fim": null,
+  "peso_g": 278,
+  "filtro_mm": 48,
+  "dist_min_foco_m": 1,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 6,
+  "construcao": "5 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Tele curta e leve. Tem 5 elementos em 4 grupos, pesa 278 g e foca a partir de 1 m. Foi lançada em 1964.",
+  "pontos_fortes": [
+   "Leve para o sistema: 278 g",
+   "Preço baixo no mercado de usadas"
+  ],
+  "pontos_fracos": [
+   "f/3,5 pede boa luz ou filme rápido",
+   "Filtro de 48 mm, menos comum hoje"
+  ],
+  "dica_usada": "Gire o anel de trava de trás e feche a abertura: as lâminas costumam ter óleo depois de tanto tempo. Fungo e névoa derrubam o preço.",
+  "preco": {
+   "usd": [
+    65,
+    100
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 58,
+     "max": 112,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-fl",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: FL100mm f/3.5",
+    "u": "https://global.canon/en/c-museum/product/fl109.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/canon-fl"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "Entra direto nas câmeras Canon FD, com a luz medida na abertura de trabalho. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "canon-fl-135-f25",
+  "nome": "Canon FL 135mm f/2.5",
+  "marca": "Canon",
+  "encaixe": "Canon FL",
+  "tipo": "fixa",
+  "focal_min": 135,
+  "focal_max": 135,
+  "ab_max": 2.5,
+  "ab_max_tele": 2.5,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1965,
+  "ano_fim": null,
+  "peso_g": 645,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 1.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 8,
+  "construcao": "6 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Tele clara para retrato. Tem 6 elementos em 4 grupos, pesa 645 g e foca a partir de 1,5 m. Foi lançada em 1965.",
+  "pontos_fortes": [
+   "Preço baixo no mercado de usadas",
+   "Filtro de 58 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 645 g",
+   "Só foca a partir de 1,5 m"
+  ],
+  "dica_usada": "Gire o anel de trava de trás e feche a abertura: as lâminas costumam ter óleo depois de tanto tempo. Fungo e névoa derrubam o preço.",
+  "preco": {
+   "usd": [
+    60,
+    95
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 74,
+     "max": 92,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-fl",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: FL135mm f/2.5",
+    "u": "https://global.canon/en/c-museum/product/fl111.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/canon-fl"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "Entra direto nas câmeras Canon FD, com a luz medida na abertura de trabalho. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "canon-fl-135-f35",
+  "nome": "Canon FL 135mm f/3.5",
+  "marca": "Canon",
+  "encaixe": "Canon FL",
+  "tipo": "fixa",
+  "focal_min": 135,
+  "focal_max": 135,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1966,
+  "ano_fim": null,
+  "peso_g": 434,
+  "filtro_mm": 48,
+  "dist_min_foco_m": 1.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 8,
+  "construcao": "4 elementos em 3 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "A tele barata da linha. Tem 4 elementos em 3 grupos, pesa 434 g e foca a partir de 1,5 m. Foi lançada em 1966.",
+  "pontos_fortes": [
+   "Preço baixo no mercado de usadas",
+   "Bom alcance para detalhes distantes"
+  ],
+  "pontos_fracos": [
+   "Só foca a partir de 1,5 m",
+   "f/3,5 pede boa luz ou filme rápido",
+   "Filtro de 48 mm, menos comum hoje"
+  ],
+  "dica_usada": "Gire o anel de trava de trás e feche a abertura: as lâminas costumam ter óleo depois de tanto tempo. Fungo e névoa derrubam o preço.",
+  "preco": {
+   "usd": [
+    30,
+    50
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 4 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 21,
+     "max": 51,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-fl",
+     "data": "2026-12-24",
+     "obs": "4 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: FL135mm f/3.5",
+    "u": "https://global.canon/en/c-museum/product/fl112.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/canon-fl"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "Entra direto nas câmeras Canon FD, com a luz medida na abertura de trabalho. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "canon-fl-200-f45",
+  "nome": "Canon FL 200mm f/4.5",
+  "marca": "Canon",
+  "encaixe": "Canon FL",
+  "tipo": "fixa",
+  "focal_min": 200,
+  "focal_max": 200,
+  "ab_max": 4.5,
+  "ab_max_tele": 4.5,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1966,
+  "ano_fim": null,
+  "peso_g": 555,
+  "filtro_mm": 48,
+  "dist_min_foco_m": 2.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 8,
+  "construcao": "5 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "esporte"
+  ],
+  "resumo": "Tele longa e simples. Tem 5 elementos em 4 grupos, pesa 555 g e foca a partir de 2,5 m. Foi lançada em 1966.",
+  "pontos_fortes": [
+   "Preço baixo no mercado de usadas",
+   "Bom alcance para detalhes distantes"
+  ],
+  "pontos_fracos": [
+   "Pesada: 555 g",
+   "Só foca a partir de 2,5 m",
+   "f/4,5 pede boa luz ou filme rápido"
+  ],
+  "dica_usada": "Gire o anel de trava de trás e feche a abertura: as lâminas costumam ter óleo depois de tanto tempo. Fungo e névoa derrubam o preço.",
+  "preco": {
+   "usd": [
+    40,
+    55
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 50,
+     "max": 50,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/canon-200mm-f4-5-fl-canon-fl-t158390",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: FL200mm f/4.5",
+    "u": "https://global.canon/en/c-museum/product/fl115.html"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/canon-200mm-f4-5-fl-canon-fl-t158390"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "Entra direto nas câmeras Canon FD, com a luz medida na abertura de trabalho. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "canon-r-35-f25",
+  "nome": "Canon R 35mm f/2.5",
+  "marca": "Canon",
+  "encaixe": "Canon R",
+  "tipo": "fixa",
+  "focal_min": 35,
+  "focal_max": 35,
+  "ab_max": 2.5,
+  "ab_max_tele": 2.5,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1960,
+  "ano_fim": null,
+  "peso_g": 317,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 0.4,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 6,
+  "construcao": "7 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "rua",
+   "documental",
+   "viagem"
+  ],
+  "resumo": "Grande-angular das Canonflex. Tem 7 elementos em 5 grupos, pesa 317 g e foca a partir de 40 cm. Foi lançada em 1960.",
+  "pontos_fortes": [
+   "Preço baixo no mercado de usadas",
+   "Filtro de 58 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "Poucas lojas têm peças de Canonflex: confira se a abertura automática arma e fecha, além de fungo e névoa.",
+  "preco": {
+   "usd": [
+    50,
+    100
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: R35mm f/2.5",
+    "u": "https://global.canon/en/c-museum/product/r72.html"
+   },
+   {
+    "t": "Kamerastore: lentes do sistema, para comparar preços",
+    "u": "https://kamerastore.com/en-us/collections/canonflex-r"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "A trava é a mesma das Canon FL e FD, mas nem toda lente R funciona nelas: confira o manual da câmera antes. Em mirrorless usa adaptador simples."
+ },
+ {
+  "id": "canon-r-50-f18",
+  "nome": "Canon R 50mm f/1.8 (II)",
+  "marca": "Canon",
+  "encaixe": "Canon R",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 1.8,
+  "ab_max_tele": 1.8,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1960,
+  "ano_fim": null,
+  "peso_g": 305,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 0.6,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "rua",
+   "baixa-luz"
+  ],
+  "resumo": "A normal das Canonflex, na segunda versão. Tem 6 elementos em 4 grupos, pesa 305 g e foca a partir de 60 cm. Foi lançada em 1960.",
+  "pontos_fortes": [
+   "f/1,8, clara para luz fraca e fundo desfocado",
+   "Preço baixo no mercado de usadas",
+   "Filtro de 58 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Não foca a menos de 60 cm",
+   "Foco só manual"
+  ],
+  "dica_usada": "Poucas lojas têm peças de Canonflex: confira se a abertura automática arma e fecha, além de fungo e névoa.",
+  "preco": {
+   "usd": [
+    50,
+    75
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 65,
+     "max": 65,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/canon-50mm-f1-8-super-canomatic-r-canonflex-r-t159855",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: R50mm f/1.8 (II)",
+    "u": "https://global.canon/en/c-museum/product/r74.html"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/canon-50mm-f1-8-super-canomatic-r-canonflex-r-t159855"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "A trava é a mesma das Canon FL e FD, mas nem toda lente R funciona nelas: confira o manual da câmera antes. Em mirrorless usa adaptador simples."
+ },
+ {
+  "id": "canon-r-100-f2",
+  "nome": "Canon R 100mm f/2",
+  "marca": "Canon",
+  "encaixe": "Canon R",
+  "tipo": "fixa",
+  "focal_min": 100,
+  "focal_max": 100,
+  "ab_max": 2,
+  "ab_max_tele": 2,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1959,
+  "ano_fim": null,
+  "peso_g": 515,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 1,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 6,
+  "construcao": "6 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "casamento",
+   "baixa-luz"
+  ],
+  "resumo": "Tele clara e rara das Canonflex. Tem 6 elementos em 4 grupos, pesa 515 g e foca a partir de 1 m. Foi lançada em 1959.",
+  "pontos_fortes": [
+   "f/2, clara para luz fraca e fundo desfocado",
+   "Filtro de 58 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 515 g",
+   "Das mais caras do sistema"
+  ],
+  "dica_usada": "Poucas lojas têm peças de Canonflex: confira se a abertura automática arma e fecha, além de fungo e névoa.",
+  "preco": {
+   "usd": [
+    150,
+    300
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: R100mm f/2",
+    "u": "https://global.canon/en/c-museum/product/r79.html"
+   },
+   {
+    "t": "Kamerastore: lentes do sistema, para comparar preços",
+    "u": "https://kamerastore.com/en-us/collections/canonflex-r"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "A trava é a mesma das Canon FL e FD, mas nem toda lente R funciona nelas: confira o manual da câmera antes. Em mirrorless usa adaptador simples."
+ },
+ {
+  "id": "canon-r-135-f25",
+  "nome": "Canon R 135mm f/2.5",
+  "marca": "Canon",
+  "encaixe": "Canon R",
+  "tipo": "fixa",
+  "focal_min": 135,
+  "focal_max": 135,
+  "ab_max": 2.5,
+  "ab_max_tele": 2.5,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1960,
+  "ano_fim": null,
+  "peso_g": 630,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 1.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 6,
+  "construcao": "6 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Tele clara das Canonflex. Tem 6 elementos em 4 grupos, pesa 630 g e foca a partir de 1,5 m. Foi lançada em 1960.",
+  "pontos_fortes": [
+   "Preço baixo no mercado de usadas",
+   "Filtro de 58 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 630 g",
+   "Só foca a partir de 1,5 m"
+  ],
+  "dica_usada": "Poucas lojas têm peças de Canonflex: confira se a abertura automática arma e fecha, além de fungo e névoa.",
+  "preco": {
+   "usd": [
+    40,
+    60
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 43,
+     "max": 59,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canonflex-r",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: R135mm f/2.5",
+    "u": "https://global.canon/en/c-museum/product/r82.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/canonflex-r"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "A trava é a mesma das Canon FL e FD, mas nem toda lente R funciona nelas: confira o manual da câmera antes. Em mirrorless usa adaptador simples."
+ },
+ {
+  "id": "canon-r-135-f35",
+  "nome": "Canon R 135mm f/3.5 I",
+  "marca": "Canon",
+  "encaixe": "Canon R",
+  "tipo": "fixa",
+  "focal_min": 135,
+  "focal_max": 135,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1959,
+  "ano_fim": null,
+  "peso_g": 370,
+  "filtro_mm": 48,
+  "dist_min_foco_m": 1.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 10,
+  "construcao": "4 elementos em 3 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Tele que estreou com a Canonflex, em 1959. Tem 4 elementos em 3 grupos, pesa 370 g e foca a partir de 1,5 m.",
+  "pontos_fortes": [
+   "Preço baixo no mercado de usadas",
+   "Bom alcance para detalhes distantes"
+  ],
+  "pontos_fracos": [
+   "Só foca a partir de 1,5 m",
+   "f/3,5 pede boa luz ou filme rápido",
+   "Filtro de 48 mm, menos comum hoje"
+  ],
+  "dica_usada": "Poucas lojas têm peças de Canonflex: confira se a abertura automática arma e fecha, além de fungo e névoa.",
+  "preco": {
+   "usd": [
+    55,
+    80
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 71,
+     "max": 71,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/canon-135mm-f3-5-r-canon-fl-t160565",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: R135mm f/3.5 I",
+    "u": "https://global.canon/en/c-museum/product/r83.html"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/canon-135mm-f3-5-r-canon-fl-t160565"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "A trava é a mesma das Canon FL e FD, mas nem toda lente R funciona nelas: confira o manual da câmera antes. Em mirrorless usa adaptador simples."
+ },
+ {
+  "id": "canon-ltm-25-f35",
+  "nome": "Canon 25mm f/3.5 (rosca M39)",
+  "marca": "Canon",
+  "encaixe": "M39 (rosca)",
+  "tipo": "fixa",
+  "focal_min": 25,
+  "focal_max": 25,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1956,
+  "ano_fim": null,
+  "peso_g": 145,
+  "filtro_mm": 40,
+  "dist_min_foco_m": 1,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 6,
+  "construcao": "5 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "Grande-angular de rosca, vendida com visor externo. Tem 5 elementos em 5 grupos, pesa 145 g e foca a partir de 1 m. Foi lançada em 1956.",
+  "pontos_fortes": [
+   "Leve para o sistema: 145 g",
+   "Ângulo útil no dia a dia do sistema"
+  ],
+  "pontos_fracos": [
+   "Não foca a menos de 1 m",
+   "f/3,5 pede boa luz ou filme rápido",
+   "Filtro de 40 mm, menos comum hoje"
+  ],
+  "dica_usada": "Névoa interna é comum nas Canon de rosca: ilumine por trás com o celular. Se o vidro ficou marcado, a limpeza não resolve.",
+  "preco": {
+   "usd": [
+    250,
+    420
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: CANON 25mm f/3.5",
+    "u": "https://global.canon/en/c-museum/product/s35.html"
+   },
+   {
+    "t": "Kamerastore: lentes do sistema, para comparar preços",
+    "u": "https://kamerastore.com/en-us/collections/ltm-m39"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "Com um anel de M39 para Leica M ela entra nas Leica M; em mirrorless basta um adaptador simples."
+ },
+ {
+  "id": "canon-ltm-28-f35",
+  "nome": "Canon 28mm f/3.5 II (rosca M39)",
+  "marca": "Canon",
+  "encaixe": "M39 (rosca)",
+  "tipo": "fixa",
+  "focal_min": 28,
+  "focal_max": 28,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1957,
+  "ano_fim": null,
+  "peso_g": 120,
+  "filtro_mm": 40,
+  "dist_min_foco_m": 1,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "Grande-angular pequena para telemétricas de rosca. Tem 6 elementos em 4 grupos, pesa 120 g e foca a partir de 1 m. Foi lançada em 1957.",
+  "pontos_fortes": [
+   "Leve para o sistema: 120 g",
+   "Ângulo útil no dia a dia do sistema"
+  ],
+  "pontos_fracos": [
+   "Não foca a menos de 1 m",
+   "f/3,5 pede boa luz ou filme rápido",
+   "Filtro de 40 mm, menos comum hoje"
+  ],
+  "dica_usada": "Névoa interna é comum nas Canon de rosca: ilumine por trás com o celular. Se o vidro ficou marcado, a limpeza não resolve.",
+  "preco": {
+   "usd": [
+    140,
+    250
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: CANON 28mm f/3.5 II",
+    "u": "https://global.canon/en/c-museum/product/s37.html"
+   },
+   {
+    "t": "Kamerastore: lentes do sistema, para comparar preços",
+    "u": "https://kamerastore.com/en-us/collections/ltm-m39"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "Com um anel de M39 para Leica M ela entra nas Leica M; em mirrorless basta um adaptador simples."
+ },
+ {
+  "id": "canon-ltm-35-f28",
+  "nome": "Canon 35mm f/2.8 II (rosca M39)",
+  "marca": "Canon",
+  "encaixe": "M39 (rosca)",
+  "tipo": "fixa",
+  "focal_min": 35,
+  "focal_max": 35,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1957,
+  "ano_fim": null,
+  "peso_g": 125,
+  "filtro_mm": 40,
+  "dist_min_foco_m": 1,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "rua",
+   "documental",
+   "viagem"
+  ],
+  "resumo": "Grande-angular simples para telemétricas de rosca. Tem 6 elementos em 4 grupos, pesa 125 g e foca a partir de 1 m. Foi lançada em 1957.",
+  "pontos_fortes": [
+   "Leve para o sistema: 125 g",
+   "Ângulo útil no dia a dia do sistema"
+  ],
+  "pontos_fracos": [
+   "Não foca a menos de 1 m",
+   "Filtro de 40 mm, menos comum hoje"
+  ],
+  "dica_usada": "Névoa interna é comum nas Canon de rosca: ilumine por trás com o celular. Se o vidro ficou marcado, a limpeza não resolve.",
+  "preco": {
+   "usd": [
+    240,
+    370
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 321,
+     "max": 321,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/canon-35mm-f2-8-ltm-m39-t161254",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: CANON 35mm f/2.8 II",
+    "u": "https://global.canon/en/c-museum/product/s42.html"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/canon-35mm-f2-8-ltm-m39-t161254"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "Com um anel de M39 para Leica M ela entra nas Leica M; em mirrorless basta um adaptador simples."
+ },
+ {
+  "id": "canon-ltm-35-f2",
+  "nome": "Canon 35mm f/2 I (rosca M39)",
+  "marca": "Canon",
+  "encaixe": "M39 (rosca)",
+  "tipo": "fixa",
+  "focal_min": 35,
+  "focal_max": 35,
+  "ab_max": 2,
+  "ab_max_tele": 2,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1962,
+  "ano_fim": null,
+  "peso_g": 107,
+  "filtro_mm": 40,
+  "dist_min_foco_m": 1,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": "7 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "rua",
+   "documental",
+   "viagem",
+   "baixa-luz"
+  ],
+  "resumo": "A 35 mm leve e clara da fase final das telemétricas Canon. Tem 7 elementos em 4 grupos, pesa 107 g e foca a partir de 1 m. Foi lançada em 1962.",
+  "pontos_fortes": [
+   "f/2, clara para luz fraca e fundo desfocado",
+   "Leve para o sistema: 107 g"
+  ],
+  "pontos_fracos": [
+   "Não foca a menos de 1 m",
+   "Filtro de 40 mm, menos comum hoje"
+  ],
+  "dica_usada": "Névoa interna é comum nas Canon de rosca: ilumine por trás com o celular. Se o vidro ficou marcado, a limpeza não resolve.",
+  "preco": {
+   "usd": [
+    250,
+    420
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: CANON 35mm f/2 I",
+    "u": "https://global.canon/en/c-museum/product/s40.html"
+   },
+   {
+    "t": "Kamerastore: lentes do sistema, para comparar preços",
+    "u": "https://kamerastore.com/en-us/collections/ltm-m39"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "Com um anel de M39 para Leica M ela entra nas Leica M; em mirrorless basta um adaptador simples."
+ },
+ {
+  "id": "canon-ltm-50-f12",
+  "nome": "Canon 50mm f/1.2 (rosca M39)",
+  "marca": "Canon",
+  "encaixe": "M39 (rosca)",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 1.2,
+  "ab_max_tele": 1.2,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1956,
+  "ano_fim": null,
+  "peso_g": 322,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 1,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 11,
+  "construcao": "7 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "rua",
+   "baixa-luz"
+  ],
+  "resumo": "Normal muito clara das telemétricas Canon. Tem 7 elementos em 5 grupos, pesa 322 g e foca a partir de 1 m. Foi lançada em 1956.",
+  "pontos_fortes": [
+   "f/1,2, clara para luz fraca e fundo desfocado",
+   "Filtro de 55 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Não foca a menos de 1 m",
+   "Foco só manual"
+  ],
+  "dica_usada": "Névoa interna é comum nas Canon de rosca: ilumine por trás com o celular. Se o vidro ficou marcado, a limpeza não resolve.",
+  "preco": {
+   "usd": [
+    250,
+    450
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: CANON 50mm f/1.2",
+    "u": "https://global.canon/en/c-museum/product/s44.html"
+   },
+   {
+    "t": "Kamerastore: lentes do sistema, para comparar preços",
+    "u": "https://kamerastore.com/en-us/collections/ltm-m39"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "Com um anel de M39 para Leica M ela entra nas Leica M; em mirrorless basta um adaptador simples."
+ },
+ {
+  "id": "canon-ltm-50-f14",
+  "nome": "Canon 50mm f/1.4 II (rosca M39)",
+  "marca": "Canon",
+  "encaixe": "M39 (rosca)",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 1.4,
+  "ab_max_tele": 1.4,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1959,
+  "ano_fim": null,
+  "peso_g": 246,
+  "filtro_mm": 48,
+  "dist_min_foco_m": 1,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": "6 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "rua",
+   "baixa-luz"
+  ],
+  "resumo": "A normal clara mais equilibrada das telemétricas Canon. Tem 6 elementos em 4 grupos, pesa 246 g e foca a partir de 1 m. Foi lançada em 1959.",
+  "pontos_fortes": [
+   "f/1,4, clara para luz fraca e fundo desfocado",
+   "Ângulo útil no dia a dia do sistema"
+  ],
+  "pontos_fracos": [
+   "Não foca a menos de 1 m",
+   "Filtro de 48 mm, menos comum hoje"
+  ],
+  "dica_usada": "Névoa interna é comum nas Canon de rosca: ilumine por trás com o celular. Se o vidro ficou marcado, a limpeza não resolve.",
+  "preco": {
+   "usd": [
+    170,
+    320
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: CANON 50mm f/1.4 II",
+    "u": "https://global.canon/en/c-museum/product/s46.html"
+   },
+   {
+    "t": "Kamerastore: lentes do sistema, para comparar preços",
+    "u": "https://kamerastore.com/en-us/collections/ltm-m39"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "Com um anel de M39 para Leica M ela entra nas Leica M; em mirrorless basta um adaptador simples."
+ },
+ {
+  "id": "canon-ltm-50-f18",
+  "nome": "Canon 50mm f/1.8 III (rosca M39)",
+  "marca": "Canon",
+  "encaixe": "M39 (rosca)",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 1.8,
+  "ab_max_tele": 1.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1958,
+  "ano_fim": null,
+  "peso_g": 188,
+  "filtro_mm": 40,
+  "dist_min_foco_m": 1,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": "6 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "rua",
+   "baixa-luz"
+  ],
+  "resumo": "A normal mais comum das telemétricas Canon. Tem 6 elementos em 4 grupos, pesa 188 g e foca a partir de 1 m. Foi lançada em 1958.",
+  "pontos_fortes": [
+   "f/1,8, clara para luz fraca e fundo desfocado",
+   "Pequena e leve: 188 g",
+   "Das mais baratas do sistema"
+  ],
+  "pontos_fracos": [
+   "Não foca a menos de 1 m",
+   "Filtro de 40 mm, menos comum hoje"
+  ],
+  "dica_usada": "Névoa interna é comum nas Canon de rosca: ilumine por trás com o celular. Se o vidro ficou marcado, a limpeza não resolve.",
+  "preco": {
+   "usd": [
+    120,
+    185
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 159,
+     "max": 159,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/canon-50mm-f1-8-ltm-m39-t165179",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: CANON 50mm f/1.8 III",
+    "u": "https://global.canon/en/c-museum/product/s48.html"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/canon-50mm-f1-8-ltm-m39-t165179"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "Com um anel de M39 para Leica M ela entra nas Leica M; em mirrorless basta um adaptador simples."
+ },
+ {
+  "id": "canon-ltm-100-f35",
+  "nome": "Canon 100mm f/3.5 II (rosca M39)",
+  "marca": "Canon",
+  "encaixe": "M39 (rosca)",
+  "tipo": "fixa",
+  "focal_min": 100,
+  "focal_max": 100,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1958,
+  "ano_fim": null,
+  "peso_g": 184,
+  "filtro_mm": 34,
+  "dist_min_foco_m": 1,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 15,
+  "construcao": "5 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Tele fina e muito leve para telemétricas de rosca. Tem 5 elementos em 4 grupos, pesa 184 g e foca a partir de 1 m. Foi lançada em 1958.",
+  "pontos_fortes": [
+   "Pequena e leve: 184 g",
+   "Das mais baratas do sistema"
+  ],
+  "pontos_fracos": [
+   "f/3,5 pede boa luz ou filme rápido",
+   "Filtro de 34 mm, menos comum hoje"
+  ],
+  "dica_usada": "Névoa interna é comum nas Canon de rosca: ilumine por trás com o celular. Se o vidro ficou marcado, a limpeza não resolve.",
+  "preco": {
+   "usd": [
+    60,
+    130
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: CANON 100mm f/3.5 II",
+    "u": "https://global.canon/en/c-museum/product/s57.html"
+   },
+   {
+    "t": "Kamerastore: lentes do sistema, para comparar preços",
+    "u": "https://kamerastore.com/en-us/collections/ltm-m39"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "Com um anel de M39 para Leica M ela entra nas Leica M; em mirrorless basta um adaptador simples."
+ },
+ {
+  "id": "canon-ltm-135-f35",
+  "nome": "Canon 135mm f/3.5 III (rosca M39)",
+  "marca": "Canon",
+  "encaixe": "M39 (rosca)",
+  "tipo": "fixa",
+  "focal_min": 135,
+  "focal_max": 135,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1961,
+  "ano_fim": null,
+  "peso_g": 424,
+  "filtro_mm": 48,
+  "dist_min_foco_m": 1.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "4 elementos em 3 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "A tele barata das telemétricas de rosca. Tem 4 elementos em 3 grupos, pesa 424 g e foca a partir de 1,5 m. Foi lançada em 1961.",
+  "pontos_fortes": [
+   "Preço baixo no mercado de usadas",
+   "Bom alcance para detalhes distantes"
+  ],
+  "pontos_fracos": [
+   "Só foca a partir de 1,5 m",
+   "f/3,5 pede boa luz ou filme rápido",
+   "Filtro de 48 mm, menos comum hoje"
+  ],
+  "dica_usada": "Névoa interna é comum nas Canon de rosca: ilumine por trás com o celular. Se o vidro ficou marcado, a limpeza não resolve.",
+  "preco": {
+   "usd": [
+    40,
+    90
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: CANON 135mm f/3.5 III",
+    "u": "https://global.canon/en/c-museum/product/s61.html"
+   },
+   {
+    "t": "Kamerastore: lentes do sistema, para comparar preços",
+    "u": "https://kamerastore.com/en-us/collections/ltm-m39"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "Com um anel de M39 para Leica M ela entra nas Leica M; em mirrorless basta um adaptador simples."
+ },
+ {
+  "id": "canon-ef-m-18-55",
+  "nome": "Canon EF-M 18-55mm f/3.5-5.6 IS STM",
+  "marca": "Canon",
+  "encaixe": "Canon EF-M",
+  "tipo": "zoom",
+  "focal_min": 18,
+  "focal_max": 55,
+  "ab_max": 3.5,
+  "ab_max_tele": 5.6,
+  "ab_min": 22,
+  "cobertura": "APS-C",
+  "ano": 2012,
+  "ano_fim": null,
+  "peso_g": 210,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 0.25,
+  "foco": "motor na lente",
+  "motor": "STM",
+  "estabilizacao": "IS",
+  "lamelas": 7,
+  "construcao": "13 elementos em 11 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "viagem",
+   "retrato"
+  ],
+  "resumo": "O zoom de kit da primeira EOS M. Tem 13 elementos em 11 grupos, pesa 210 g e foca a partir de 25 cm. Foi lançada em 2012.",
+  "pontos_fortes": [
+   "Estabilização na própria lente",
+   "Foca de perto, a 25 cm",
+   "Das mais baratas do sistema",
+   "Filtro de 52 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "A abertura cai para f/5,6 na ponta tele"
+  ],
+  "dica_usada": "Teste numa EOS M: autofoco, estabilização e, nos zooms, se o tubo recolhe e trava sem folga. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    75,
+    115
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 7 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 88,
+     "max": 101,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-ef-m",
+     "data": "2026-12-24",
+     "obs": "7 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: EF-M18-55mm f/3.5-5.6 IS STM",
+    "u": "https://global.canon/en/c-museum/product/ef422.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/canon-ef-m"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "canon-ef-m-11-22",
+  "nome": "Canon EF-M 11-22mm f/4-5.6 IS STM",
+  "marca": "Canon",
+  "encaixe": "Canon EF-M",
+  "tipo": "zoom",
+  "focal_min": 11,
+  "focal_max": 22,
+  "ab_max": 4,
+  "ab_max_tele": 5.6,
+  "ab_min": 22,
+  "cobertura": "APS-C",
+  "ano": 2013,
+  "ano_fim": null,
+  "peso_g": 220,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 0.15,
+  "foco": "motor na lente",
+  "motor": "STM",
+  "estabilizacao": "IS",
+  "lamelas": 7,
+  "construcao": "12 elementos em 9 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "arquitetura",
+   "viagem"
+  ],
+  "resumo": "A grande-angular do sistema EOS M, com corpo que recolhe. Tem 12 elementos em 9 grupos, pesa 220 g e foca a partir de 15 cm. Foi lançada em 2013.",
+  "pontos_fortes": [
+   "Estabilização na própria lente",
+   "Foca de perto, a 15 cm",
+   "Cobre de 11 a 22 mm numa lente só",
+   "Filtro de 55 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "A abertura cai para f/5,6 na ponta tele"
+  ],
+  "dica_usada": "Teste numa EOS M: autofoco, estabilização e, nos zooms, se o tubo recolhe e trava sem folga. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    175,
+    270
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 220,
+     "max": 246,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-ef-m",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: EF-M11-22mm f/4-5.6 IS STM",
+    "u": "https://global.canon/en/c-museum/product/ef429.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/canon-ef-m"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "canon-ef-m-55-200",
+  "nome": "Canon EF-M 55-200mm f/4.5-6.3 IS STM",
+  "marca": "Canon",
+  "encaixe": "Canon EF-M",
+  "tipo": "zoom",
+  "focal_min": 55,
+  "focal_max": 200,
+  "ab_max": 4.5,
+  "ab_max_tele": 6.3,
+  "ab_min": 22,
+  "cobertura": "APS-C",
+  "ano": 2014,
+  "ano_fim": null,
+  "peso_g": 260,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 1,
+  "foco": "motor na lente",
+  "motor": "STM",
+  "estabilizacao": "IS",
+  "lamelas": 7,
+  "construcao": "17 elementos em 11 grupos",
+  "vedada": null,
+  "uso": [
+   "viagem",
+   "retrato",
+   "esporte",
+   "vida-selvagem"
+  ],
+  "resumo": "O tele-zoom do sistema EOS M. Tem 17 elementos em 11 grupos, pesa 260 g e foca a partir de 1 m. Foi lançada em 2014.",
+  "pontos_fortes": [
+   "Estabilização na própria lente",
+   "Cobre de 55 a 200 mm numa lente só",
+   "Filtro de 52 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "A abertura cai para f/6,3 na ponta tele"
+  ],
+  "dica_usada": "Teste numa EOS M: autofoco, estabilização e, nos zooms, se o tubo recolhe e trava sem folga. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    200,
+    310
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 269,
+     "max": 269,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-ef-m",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: EF-M55-200mm f/4.5-6.3 IS STM",
+    "u": "https://global.canon/en/c-museum/product/ef433.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/canon-ef-m"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "canon-ef-m-15-45",
+  "nome": "Canon EF-M 15-45mm f/3.5-6.3 IS STM",
+  "marca": "Canon",
+  "encaixe": "Canon EF-M",
+  "tipo": "zoom",
+  "focal_min": 15,
+  "focal_max": 45,
+  "ab_max": 3.5,
+  "ab_max_tele": 6.3,
+  "ab_min": 22,
+  "cobertura": "APS-C",
+  "ano": 2015,
+  "ano_fim": null,
+  "peso_g": 130,
+  "filtro_mm": 49,
+  "dist_min_foco_m": 0.25,
+  "foco": "motor na lente",
+  "motor": "STM",
+  "estabilizacao": "IS",
+  "lamelas": 7,
+  "construcao": "10 elementos em 9 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "viagem",
+   "retrato"
+  ],
+  "resumo": "O zoom de kit pequeno das EOS M mais novas. Tem 10 elementos em 9 grupos, pesa 130 g e foca a partir de 25 cm. Foi lançada em 2015.",
+  "pontos_fortes": [
+   "Leve para o sistema: 130 g",
+   "Estabilização na própria lente",
+   "Foca de perto, a 25 cm",
+   "Preço baixo no mercado de usadas"
+  ],
+  "pontos_fracos": [
+   "A abertura cai para f/6,3 na ponta tele"
+  ],
+  "dica_usada": "Teste numa EOS M: autofoco, estabilização e, nos zooms, se o tubo recolhe e trava sem folga. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    45,
+    70
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 5 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 38,
+     "max": 67,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-ef-m",
+     "data": "2026-12-24",
+     "obs": "5 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: EF-M15-45mm f/3.5-6.3 IS STM",
+    "u": "https://global.canon/en/c-museum/product/ef453.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/canon-ef-m"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "canon-ef-m-28-macro",
+  "nome": "Canon EF-M 28mm f/3.5 Macro IS STM",
+  "marca": "Canon",
+  "encaixe": "Canon EF-M",
+  "tipo": "fixa",
+  "focal_min": 28,
+  "focal_max": 28,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 22,
+  "cobertura": "APS-C",
+  "ano": 2016,
+  "ano_fim": null,
+  "peso_g": 130,
+  "filtro_mm": 43,
+  "dist_min_foco_m": 0.097,
+  "foco": "motor na lente",
+  "motor": "STM",
+  "estabilizacao": "IS",
+  "lamelas": 7,
+  "construcao": "11 elementos em 10 grupos",
+  "vedada": null,
+  "uso": [
+   "macro",
+   "produto",
+   "uso-geral",
+   "retrato",
+   "rua"
+  ],
+  "resumo": "Macro com luz embutida na frente da lente. Tem 11 elementos em 10 grupos, pesa 130 g e foca a partir de 9,7 cm. Foi lançada em 2016.",
+  "pontos_fortes": [
+   "Foca a 9,7 cm, para objetos pequenos e detalhes",
+   "Leve para o sistema: 130 g",
+   "Estabilização na própria lente"
+  ],
+  "pontos_fracos": [
+   "f/3,5 pede boa luz"
+  ],
+  "dica_usada": "Teste numa EOS M: autofoco, estabilização e, nos zooms, se o tubo recolhe e trava sem folga.",
+  "preco": {
+   "usd": [
+    195,
+    300
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 6 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 229,
+     "max": 269,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-ef-m",
+     "data": "2026-12-24",
+     "obs": "6 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: EF-M28mm f/3.5 Macro IS STM",
+    "u": "https://global.canon/en/c-museum/product/ef456.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/canon-ef-m"
+   }
+  ],
+  "confianca": "media",
+  "especial": "macro"
+ },
+ {
+  "id": "canon-ef-m-18-150",
+  "nome": "Canon EF-M 18-150mm f/3.5-6.3 IS STM",
+  "marca": "Canon",
+  "encaixe": "Canon EF-M",
+  "tipo": "zoom",
+  "focal_min": 18,
+  "focal_max": 150,
+  "ab_max": 3.5,
+  "ab_max_tele": 6.3,
+  "ab_min": 22,
+  "cobertura": "APS-C",
+  "ano": 2016,
+  "ano_fim": null,
+  "peso_g": 300,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 0.25,
+  "foco": "motor na lente",
+  "motor": "STM",
+  "estabilizacao": "IS",
+  "lamelas": 7,
+  "construcao": "17 elementos em 13 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "viagem",
+   "retrato",
+   "esporte"
+  ],
+  "resumo": "O zoom de viagem do sistema EOS M. Tem 17 elementos em 13 grupos, pesa 300 g e foca a partir de 25 cm. Foi lançada em 2016.",
+  "pontos_fortes": [
+   "Estabilização na própria lente",
+   "Foca de perto, a 25 cm",
+   "Cobre de 18 a 150 mm numa lente só",
+   "Filtro de 55 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "A abertura cai para f/6,3 na ponta tele"
+  ],
+  "dica_usada": "Teste numa EOS M: autofoco, estabilização e, nos zooms, se o tubo recolhe e trava sem folga. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    260,
+    400
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 4 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 251,
+     "max": 370,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-ef-m",
+     "data": "2026-12-24",
+     "obs": "4 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: EF-M18-150mm F3.5-6.3 IS STM",
+    "u": "https://global.canon/en/c-museum/product/ef462.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/canon-ef-m"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "canon-ef-m-32-f14",
+  "nome": "Canon EF-M 32mm f/1.4 STM",
+  "marca": "Canon",
+  "encaixe": "Canon EF-M",
+  "tipo": "fixa",
+  "focal_min": 32,
+  "focal_max": 32,
+  "ab_max": 1.4,
+  "ab_max_tele": 1.4,
+  "ab_min": 16,
+  "cobertura": "APS-C",
+  "ano": 2018,
+  "ano_fim": null,
+  "peso_g": 235,
+  "filtro_mm": 43,
+  "dist_min_foco_m": 0.23,
+  "foco": "motor na lente",
+  "motor": "STM",
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": "14 elementos em 8 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "rua",
+   "baixa-luz"
+  ],
+  "resumo": "A normal clara do sistema EOS M. Tem 14 elementos em 8 grupos, pesa 235 g e foca a partir de 23 cm. Foi lançada em 2018.",
+  "pontos_fortes": [
+   "f/1,4, clara para luz fraca e fundo desfocado",
+   "Foca de perto, a 23 cm"
+  ],
+  "pontos_fracos": [
+   "Das mais caras do sistema"
+  ],
+  "dica_usada": "Teste numa EOS M: autofoco, estabilização e, nos zooms, se o tubo recolhe e trava sem folga.",
+  "preco": {
+   "usd": [
+    330,
+    500
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 438,
+     "max": 438,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-ef-m",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: EF-M32mm f/1.4 STM",
+    "u": "https://global.canon/en/c-museum/product/ef470.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/canon-ef-m"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "canon-rf-24-105-stm",
+  "nome": "Canon RF 24-105mm f/4-7.1 IS STM",
+  "marca": "Canon",
+  "encaixe": "Canon RF",
+  "tipo": "zoom",
+  "focal_min": 24,
+  "focal_max": 105,
+  "ab_max": 4,
+  "ab_max_tele": 7.1,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 2020,
+  "ano_fim": null,
+  "peso_g": 395,
+  "filtro_mm": 67,
+  "dist_min_foco_m": 0.2,
+  "foco": "motor na lente",
+  "motor": "STM",
+  "estabilizacao": "IS",
+  "lamelas": 7,
+  "construcao": "13 elementos em 11 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "viagem",
+   "retrato"
+  ],
+  "resumo": "O zoom de kit barato das EOS R. Tem 13 elementos em 11 grupos, pesa 395 g e foca a partir de 20 cm. Foi lançada em 2020.",
+  "pontos_fortes": [
+   "Estabilização na própria lente",
+   "Foca de perto, a 20 cm",
+   "Cobre de 24 a 105 mm numa lente só",
+   "Filtro de 67 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "A abertura cai para f/7,1 na ponta tele"
+  ],
+  "dica_usada": "Teste o foco automático e a estabilização no corpo, e confira se o tubo não tem folga nem marca de queda no filtro. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    220,
+    340
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 8 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 277,
+     "max": 292,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-rf",
+     "data": "2026-12-24",
+     "obs": "8 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: RF24-105mm F4-7.1 IS STM",
+    "u": "https://global.canon/en/c-museum/product/rf490.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/canon-rf"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "canon-rf-14-35-f4",
+  "nome": "Canon RF 14-35mm f/4L IS USM",
+  "marca": "Canon",
+  "encaixe": "Canon RF",
+  "tipo": "zoom",
+  "focal_min": 14,
+  "focal_max": 35,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 2021,
+  "ano_fim": null,
+  "peso_g": 540,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 0.2,
+  "foco": "motor na lente",
+  "motor": "USM",
+  "estabilizacao": "IS",
+  "lamelas": 9,
+  "construcao": "16 elementos em 12 grupos",
+  "vedada": true,
+  "uso": [
+   "paisagem",
+   "arquitetura",
+   "viagem"
+  ],
+  "resumo": "Zoom grande-angular da série L. Tem 16 elementos em 12 grupos, pesa 540 g e foca a partir de 20 cm. Foi lançada em 2021.",
+  "pontos_fortes": [
+   "f/4 em toda a faixa do zoom",
+   "Estabilização na própria lente",
+   "Série L, com vedação",
+   "Foca de perto, a 20 cm"
+  ],
+  "pontos_fracos": [
+   "Pesada: 540 g",
+   "Das mais caras do sistema"
+  ],
+  "dica_usada": "Teste o foco automático e a estabilização no corpo, e confira se o tubo não tem folga nem marca de queda no filtro. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    930,
+    1400
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 1207,
+     "max": 1270,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-rf",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: RF14-35mm F4 L IS USM",
+    "u": "https://global.canon/en/c-museum/product/rf509.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/canon-rf"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "canon-rf-16-f28",
+  "nome": "Canon RF 16mm f/2.8 STM",
+  "marca": "Canon",
+  "encaixe": "Canon RF",
+  "tipo": "fixa",
+  "focal_min": 16,
+  "focal_max": 16,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 2021,
+  "ano_fim": null,
+  "peso_g": 165,
+  "filtro_mm": 43,
+  "dist_min_foco_m": 0.13,
+  "foco": "motor na lente",
+  "motor": "STM",
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": "9 elementos em 7 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "arquitetura",
+   "viagem"
+  ],
+  "resumo": "Grande-angular clara e barata. Tem 9 elementos em 7 grupos, pesa 165 g e foca a partir de 13 cm. Foi lançada em 2021.",
+  "pontos_fortes": [
+   "Leve para o sistema: 165 g",
+   "Foca de perto, a 13 cm"
+  ],
+  "pontos_fracos": [
+   "Sem estabilização na lente"
+  ],
+  "dica_usada": "Teste o foco automático e a estabilização no corpo, e confira se o tubo não tem folga nem marca de queda no filtro.",
+  "preco": {
+   "usd": [
+    200,
+    260
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: RF16mm F2.8 STM",
+    "u": "https://global.canon/en/c-museum/product/rf510.html"
+   },
+   {
+    "t": "Kamerastore: lentes do sistema, para comparar preços",
+    "u": "https://kamerastore.com/en-us/collections/canon-rf"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "canon-rf-100-400",
+  "nome": "Canon RF 100-400mm f/5.6-8 IS USM",
+  "marca": "Canon",
+  "encaixe": "Canon RF",
+  "tipo": "zoom",
+  "focal_min": 100,
+  "focal_max": 400,
+  "ab_max": 5.6,
+  "ab_max_tele": 8,
+  "ab_min": 32,
+  "cobertura": "full frame",
+  "ano": 2021,
+  "ano_fim": null,
+  "peso_g": 635,
+  "filtro_mm": 67,
+  "dist_min_foco_m": 0.88,
+  "foco": "motor na lente",
+  "motor": "USM",
+  "estabilizacao": "IS",
+  "lamelas": 9,
+  "construcao": "12 elementos em 9 grupos",
+  "vedada": null,
+  "uso": [
+   "viagem",
+   "retrato",
+   "esporte",
+   "vida-selvagem"
+  ],
+  "resumo": "Tele-zoom leve e acessível para as EOS R. Tem 12 elementos em 9 grupos, pesa 635 g e foca a partir de 88 cm. Foi lançada em 2021.",
+  "pontos_fortes": [
+   "Estabilização na própria lente",
+   "Cobre de 100 a 400 mm numa lente só",
+   "Filtro de 67 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 635 g",
+   "A abertura cai para f/8 na ponta tele",
+   "Das mais caras do sistema"
+  ],
+  "dica_usada": "Teste o foco automático e a estabilização no corpo, e confira se o tubo não tem folga nem marca de queda no filtro. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    440,
+    670
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 586,
+     "max": 586,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/canon-100-400mm-f5-6-8-is-usm-canon-rf-t162975",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: RF100-400mm F5.6-8 IS USM",
+    "u": "https://global.canon/en/c-museum/product/rf511.html"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/canon-100-400mm-f5-6-8-is-usm-canon-rf-t162975"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "canon-rf-24-50",
+  "nome": "Canon RF 24-50mm f/4.5-6.3 IS STM",
+  "marca": "Canon",
+  "encaixe": "Canon RF",
+  "tipo": "zoom",
+  "focal_min": 24,
+  "focal_max": 50,
+  "ab_max": 4.5,
+  "ab_max_tele": 6.3,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 2023,
+  "ano_fim": null,
+  "peso_g": 210,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 0.3,
+  "foco": "motor na lente",
+  "motor": "STM",
+  "estabilizacao": "IS",
+  "lamelas": 7,
+  "construcao": "8 elementos em 8 grupos",
+  "vedada": null,
+  "uso": [
+   "viagem"
+  ],
+  "resumo": "Zoom de kit pequeno, que recolhe. Tem 8 elementos em 8 grupos, pesa 210 g e foca a partir de 30 cm. Foi lançada em 2023.",
+  "pontos_fortes": [
+   "Leve para o sistema: 210 g",
+   "Estabilização na própria lente",
+   "Foca de perto, a 30 cm",
+   "Das mais baratas do sistema"
+  ],
+  "pontos_fracos": [
+   "A abertura cai para f/6,3 na ponta tele"
+  ],
+  "dica_usada": "Teste o foco automático e a estabilização no corpo, e confira se o tubo não tem folga nem marca de queda no filtro. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    135,
+    210
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 179,
+     "max": 179,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/canon-24-50mm-f4-5-6-3-is-stm-canon-rf-t161997",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: RF24-50mm F4.5-6.3 IS STM",
+    "u": "https://global.canon/en/c-museum/product/rf523.html"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/canon-24-50mm-f4-5-6-3-is-stm-canon-rf-t161997"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "canon-rf-28-f28",
+  "nome": "Canon RF 28mm f/2.8 STM",
+  "marca": "Canon",
+  "encaixe": "Canon RF",
+  "tipo": "fixa",
+  "focal_min": 28,
+  "focal_max": 28,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 2023,
+  "ano_fim": null,
+  "peso_g": 120,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 0.23,
+  "foco": "motor na lente",
+  "motor": "STM",
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": "8 elementos em 6 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "Panqueca de 120 g para as EOS R. Tem 8 elementos em 6 grupos e foca a partir de 23 cm. Foi lançada em 2023.",
+  "pontos_fortes": [
+   "Panqueca: cabe no bolso, com 120 g",
+   "Foca de perto, a 23 cm",
+   "Filtro de 55 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Sem estabilização na lente"
+  ],
+  "dica_usada": "Teste o foco automático e a estabilização no corpo, e confira se o tubo não tem folga nem marca de queda no filtro.",
+  "preco": {
+   "usd": [
+    210,
+    280
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: RF28mm F2.8 STM",
+    "u": "https://global.canon/en/c-museum/product/rf526.html"
+   },
+   {
+    "t": "Kamerastore: lentes do sistema, para comparar preços",
+    "u": "https://kamerastore.com/en-us/collections/canon-rf"
+   }
+  ],
+  "confianca": "media",
+  "especial": "panqueca"
+ },
+ {
+  "id": "canon-rf-s-18-45",
+  "nome": "Canon RF-S 18-45mm f/4.5-6.3 IS STM",
+  "marca": "Canon",
+  "encaixe": "Canon RF-S",
+  "tipo": "zoom",
+  "focal_min": 18,
+  "focal_max": 45,
+  "ab_max": 4.5,
+  "ab_max_tele": 6.3,
+  "ab_min": 18,
+  "cobertura": "APS-C",
+  "ano": 2022,
+  "ano_fim": null,
+  "peso_g": 130,
+  "filtro_mm": 49,
+  "dist_min_foco_m": 0.2,
+  "foco": "motor na lente",
+  "motor": "STM",
+  "estabilizacao": "IS",
+  "lamelas": 7,
+  "construcao": "7 elementos em 7 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "viagem",
+   "retrato"
+  ],
+  "resumo": "O zoom de kit das EOS R com sensor APS-C. Tem 7 elementos em 7 grupos, pesa 130 g e foca a partir de 20 cm. Foi lançada em 2022.",
+  "pontos_fortes": [
+   "Leve para o sistema: 130 g",
+   "Estabilização na própria lente",
+   "Foca de perto, a 20 cm",
+   "Das mais baratas do sistema"
+  ],
+  "pontos_fracos": [
+   "A abertura cai para f/6,3 na ponta tele"
+  ],
+  "dica_usada": "Teste o foco automático e a estabilização no corpo, e confira se o tubo não tem folga nem marca de queda no filtro. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    75,
+    115
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 14 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 57,
+     "max": 101,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-rf-s",
+     "data": "2026-12-24",
+     "obs": "14 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: RF-S18-45mm F4.5-6.3 IS STM",
+    "u": "https://global.canon/en/c-museum/product/rf514.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/canon-rf-s"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "canon-rf-s-18-150",
+  "nome": "Canon RF-S 18-150mm f/3.5-6.3 IS STM",
+  "marca": "Canon",
+  "encaixe": "Canon RF-S",
+  "tipo": "zoom",
+  "focal_min": 18,
+  "focal_max": 150,
+  "ab_max": 3.5,
+  "ab_max_tele": 6.3,
+  "ab_min": 18,
+  "cobertura": "APS-C",
+  "ano": 2022,
+  "ano_fim": null,
+  "peso_g": 310,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 0.17,
+  "foco": "motor na lente",
+  "motor": "STM",
+  "estabilizacao": "IS",
+  "lamelas": 7,
+  "construcao": "17 elementos em 13 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "viagem",
+   "retrato",
+   "esporte"
+  ],
+  "resumo": "O zoom de viagem das EOS R com sensor APS-C. Tem 17 elementos em 13 grupos, pesa 310 g e foca a partir de 17 cm. Foi lançada em 2022.",
+  "pontos_fortes": [
+   "Estabilização na própria lente",
+   "Foca de perto, a 17 cm",
+   "Cobre de 18 a 150 mm numa lente só",
+   "Filtro de 55 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "A abertura cai para f/6,3 na ponta tele"
+  ],
+  "dica_usada": "Teste o foco automático e a estabilização no corpo, e confira se o tubo não tem folga nem marca de queda no filtro. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    320,
+    490
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 4 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 374,
+     "max": 427,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-rf-s",
+     "data": "2026-12-24",
+     "obs": "4 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: RF-S18-150mm F3.5-6.3 IS STM",
+    "u": "https://global.canon/en/c-museum/product/rf515.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/canon-rf-s"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "canon-rf-s-55-210",
+  "nome": "Canon RF-S 55-210mm f/5-7.1 IS STM",
+  "marca": "Canon",
+  "encaixe": "Canon RF-S",
+  "tipo": "zoom",
+  "focal_min": 55,
+  "focal_max": 210,
+  "ab_max": 5,
+  "ab_max_tele": 7.1,
+  "ab_min": 22,
+  "cobertura": "APS-C",
+  "ano": 2023,
+  "ano_fim": null,
+  "peso_g": 270,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 0.73,
+  "foco": "motor na lente",
+  "motor": "STM",
+  "estabilizacao": "IS",
+  "lamelas": 7,
+  "construcao": "11 elementos em 8 grupos",
+  "vedada": null,
+  "uso": [
+   "viagem",
+   "retrato",
+   "esporte",
+   "vida-selvagem"
+  ],
+  "resumo": "O tele-zoom das EOS R com sensor APS-C. Tem 11 elementos em 8 grupos, pesa 270 g e foca a partir de 73 cm. Foi lançada em 2023.",
+  "pontos_fortes": [
+   "Estabilização na própria lente",
+   "Cobre de 55 a 210 mm numa lente só",
+   "Filtro de 55 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "A abertura cai para f/7,1 na ponta tele"
+  ],
+  "dica_usada": "Teste o foco automático e a estabilização no corpo, e confira se o tubo não tem folga nem marca de queda no filtro. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    200,
+    310
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 4 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 242,
+     "max": 269,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-rf-s",
+     "data": "2026-12-24",
+     "obs": "4 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: RF-S55-210mm F5-7.1 IS STM",
+    "u": "https://global.canon/en/c-museum/product/rf522.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/canon-rf-s"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "canon-rf-s-10-18",
+  "nome": "Canon RF-S 10-18mm f/4.5-6.3 IS STM",
+  "marca": "Canon",
+  "encaixe": "Canon RF-S",
+  "tipo": "zoom",
+  "focal_min": 10,
+  "focal_max": 18,
+  "ab_max": 4.5,
+  "ab_max_tele": 6.3,
+  "ab_min": 22,
+  "cobertura": "APS-C",
+  "ano": 2023,
+  "ano_fim": null,
+  "peso_g": 150,
+  "filtro_mm": 49,
+  "dist_min_foco_m": 0.14,
+  "foco": "motor na lente",
+  "motor": "STM",
+  "estabilizacao": "IS",
+  "lamelas": 7,
+  "construcao": "12 elementos em 10 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "arquitetura",
+   "viagem"
+  ],
+  "resumo": "A grande-angular das EOS R com sensor APS-C. Tem 12 elementos em 10 grupos, pesa 150 g e foca a partir de 14 cm. Foi lançada em 2023.",
+  "pontos_fortes": [
+   "Pequena e leve: 150 g",
+   "Estabilização na própria lente",
+   "Foca de perto, a 14 cm",
+   "Filtro de 49 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "A abertura cai para f/6,3 na ponta tele"
+  ],
+  "dica_usada": "Teste o foco automático e a estabilização no corpo, e confira se o tubo não tem folga nem marca de queda no filtro. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    230,
+    300
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: RF-S10-18mm F4.5-6.3 IS STM",
+    "u": "https://global.canon/en/c-museum/product/rf529.html"
+   },
+   {
+    "t": "Kamerastore: lentes do sistema, para comparar preços",
+    "u": "https://kamerastore.com/en-us/collections/canon-rf-s"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "canon-rf-s-14-30-pz",
+  "nome": "Canon RF-S 14-30mm f/4-6.3 IS STM PZ",
+  "marca": "Canon",
+  "encaixe": "Canon RF-S",
+  "tipo": "zoom",
+  "focal_min": 14,
+  "focal_max": 30,
+  "ab_max": 4,
+  "ab_max_tele": 6.3,
+  "ab_min": 22,
+  "cobertura": "APS-C",
+  "ano": 2025,
+  "ano_fim": null,
+  "peso_g": 181,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 0.15,
+  "foco": "motor na lente",
+  "motor": "STM",
+  "estabilizacao": "IS",
+  "lamelas": 7,
+  "construcao": "10 elementos em 9 grupos",
+  "vedada": null,
+  "uso": [
+   "viagem",
+   "video"
+  ],
+  "resumo": "Zoom motorizado, pensado para vídeo. Tem 10 elementos em 9 grupos, pesa 181 g e foca a partir de 15 cm. Foi lançada em 2025.",
+  "pontos_fortes": [
+   "Pequena e leve: 181 g",
+   "Estabilização na própria lente",
+   "Foca de perto, a 15 cm",
+   "Filtro de 58 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "A abertura cai para f/6,3 na ponta tele"
+  ],
+  "dica_usada": "Teste o foco automático e a estabilização no corpo, e confira se o tubo não tem folga nem marca de queda no filtro. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    140,
+    220
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 4 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 190,
+     "max": 190,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-rf-s",
+     "data": "2026-12-24",
+     "obs": "4 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: RF-S14-30mm F4-6.3 IS STM PZ",
+    "u": "https://global.canon/en/c-museum/product/rf551.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/canon-rf-s"
+   }
+  ],
+  "confianca": "media"
+ }
+]

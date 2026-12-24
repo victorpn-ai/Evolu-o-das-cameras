@@ -32,7 +32,7 @@ const catPt=f=>f<20?0:f<=35?1:f<=70?2:f<=200?3:4;
 function catsOf(a,b){if(!isN(a)||!isN(b))return[];if(a===b)return[catPt(a)];const o=[];CATF.forEach((c,i)=>{if(Math.min(b,c.hi)>Math.max(a,c.lo))o.push(i)});return o.length?o:[catPt(Math.sqrt(a*b))]}
 const ABS=[1.4,1.8,2.8,4];
 /* cobertura: círculo de imagem (diagonal, mm) para o qual a lente foi projetada */
-const COB={"full frame":{n:"Full frame",c:43.3},"APS-C":{n:"APS-C",c:28.4},"APS-H":{n:"APS-H",c:34.5},"Micro 4/3":{n:"Micro 4/3",c:21.6},"Four Thirds":{n:"Four Thirds",c:21.6},"1 polegada":{n:"1 polegada",c:15.9},"médio formato 645":{n:"Médio formato 645",c:69.7},"médio formato 6x6":{n:"Médio formato 6×6",c:79.2},"médio formato 6x7":{n:"Médio formato 6×7",c:89.6},"médio formato 44x33":{n:"Médio formato 44×33",c:54.8}};
+const COB={"full frame":{n:"Full frame",c:43.3},"APS-C":{n:"APS-C",c:28.4},"APS-H":{n:"APS-H",c:34.5},"Micro 4/3":{n:"Micro 4/3",c:21.6},"Four Thirds":{n:"Four Thirds",c:21.6},"1 polegada":{n:"1 polegada",c:15.9},"médio formato 645":{n:"Médio formato 645",c:69.7},"médio formato 6x6":{n:"Médio formato 6×6",c:79.2},"médio formato 6x7":{n:"Médio formato 6×7",c:89.6},"médio formato 44x33":{n:"Médio formato 44×33",c:54.8},"meio-quadro":{n:"Meio-quadro 18×24",c:30}};
 const cobN=c=>(COB[c]||{}).n||(c==null?"—":String(c));
 /* sensores de reserva (usados se dados/guia_lentes.json não trouxer "sensores") */
 const SENS_FB=[{id:"ff",nome:"Full frame",w:36,h:24,crop:1},{id:"apsh",nome:"APS-H Canon",w:28.7,h:19,crop:1.3},{id:"apsc",nome:"APS-C (Nikon, Sony, Fujifilm, Pentax)",w:23.5,h:15.6,crop:1.5},{id:"apsc-canon",nome:"APS-C Canon",w:22.3,h:14.9,crop:1.6},{id:"m43",nome:"Micro 4/3",w:17.3,h:13,crop:2},{id:"1pol",nome:"1 polegada",w:13.2,h:8.8,crop:2.7},{id:"mf44",nome:"Médio formato 44×33",w:43.8,h:32.9,crop:.79},{id:"mf645",nome:"Médio formato 6×4,5",w:56,h:41.5,crop:.62},{id:"mf66",nome:"Médio formato 6×6",w:56,h:56,crop:.55},{id:"mf67",nome:"Médio formato 6×7",w:70,h:56,crop:.48}];
@@ -98,6 +98,7 @@ function fitCalc(l,c){
  if(nat){
   if(cov===false)return mk("nativo-parcial",[ "A lente entra direto, sem adaptador.",m=="Canon RF-S"?"Em câmeras full frame RF a imagem é recortada automaticamente (modo APS-C).":covL,nota]);
   return mk("nativo",["Mesmo encaixe da câmera: entra direto, sem adaptador.",nota])}
+ if(c.mts.some(x=>FLFD(m,x)))return mk("nativo",[FLFDT]);
  if(m=="Canon EF-S"&&c.mts.includes("Canon EF"))return mk("nao",["Lentes EF-S só entram em câmeras APS-C da Canon: a parte traseira delas bate no espelho das câmeras full frame EF."]);
  if(!FLM[m])return mk("?",["O encaixe "+m+" não está na tabela de flanges do site."]);
  const vs=c.mts.filter(x=>FLM[x]).map(x=>({x,v:verdict(m,x)})).sort((a,b)=>"ok mid no".indexOf(a.v.k)-"ok mid no".indexOf(b.v.k));
@@ -350,7 +351,7 @@ function clearF(){const c=ST.f.cam;ST.f=F0();ST.n=PAGE;void c;refresh()}
 
 /* ---------- 10. ficha da lente (janela) ---------- */
 const arr=a=>Array.isArray(a)?a.filter(x=>typeof x==="string"&&x.trim()):[];
-const COBSENS={"full frame":"ff","APS-C":"apsc","APS-H":"apsh","Micro 4/3":"m43","Four Thirds":"m43","1 polegada":"1pol","médio formato 645":"mf645","médio formato 6x6":"mf66","médio formato 6x7":"mf67","médio formato 44x33":"mf44"};
+const COBSENS={"full frame":"ff","APS-C":"apsc","APS-H":"apsh","Micro 4/3":"m43","Four Thirds":"m43","1 polegada":"1pol","médio formato 645":"mf645","médio formato 6x6":"mf66","médio formato 6x7":"mf67","médio formato 44x33":"mf44","meio-quadro":"apsc"};
 const CAR=[["nitidez_aberta","Nitidez com a abertura máxima",0],["vinheta_aberta","Vinheta com a abertura máxima",1],["bokeh","Qualidade do desfoque (bokeh)",0],["aberracao_cromatica","Aberração cromática",1],["flare","Controle de flare e reflexos",0]];
 const SEN_ALL=()=>{const o=sensors().slice();SENS_FB.forEach(s=>{if(!o.some(x=>x.id===s.id))o.push(s)});return o};
 const sensById=id=>SEN_ALL().find(s=>s.id===id)||null;

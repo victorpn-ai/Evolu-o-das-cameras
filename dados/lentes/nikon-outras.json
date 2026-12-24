@@ -1,0 +1,800 @@
+[
+ {
+  "id": "nikon-z-40-f2",
+  "nome": "NIKKOR Z 40mm f/2",
+  "marca": "Nikon",
+  "encaixe": "Nikon Z",
+  "tipo": "fixa",
+  "focal_min": 40,
+  "focal_max": 40,
+  "ab_max": 2,
+  "ab_max_tele": 2,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 2021,
+  "ano_fim": null,
+  "peso_g": 170,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 0.29,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": "6 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "rua",
+   "documental",
+   "viagem",
+   "baixa-luz"
+  ],
+  "resumo": "A lente clara e barata do sistema Z. Tem 6 elementos em 4 grupos, pesa 170 g e foca a partir de 29 cm. Foi lançada em 2021.",
+  "pontos_fortes": [
+   "f/2, clara para luz fraca e fundo desfocado",
+   "Pequena e leve: 170 g",
+   "Foca de perto, a 29 cm",
+   "Filtro de 52 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Sem estabilização na lente"
+  ],
+  "dica_usada": "Confira o baionete e os contatos, teste o foco silencioso perto e longe e peça fotos do vidro de frente contra a luz.",
+  "preco": {
+   "usd": [
+    190,
+    250
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Nikon Z (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Nikon_Z-mount"
+   },
+   {
+    "t": "imaging.nikon.com: ficha da lente",
+    "u": "https://imaging.nikon.com/lineup/lens/z-mount/z_40mmf2/index.htm"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "nikon-z-24-50",
+  "nome": "NIKKOR Z 24-50mm f/4-6.3",
+  "marca": "Nikon",
+  "encaixe": "Nikon Z",
+  "tipo": "zoom",
+  "focal_min": 24,
+  "focal_max": 50,
+  "ab_max": 4,
+  "ab_max_tele": 6.3,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 2020,
+  "ano_fim": null,
+  "peso_g": 195,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 0.35,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": "11 elementos em 10 grupos",
+  "vedada": null,
+  "uso": [
+   "viagem"
+  ],
+  "resumo": "Zoom de kit que recolhe e pesa menos de 200 g. Tem 11 elementos em 10 grupos, pesa 195 g e foca a partir de 35 cm. Foi lançada em 2020.",
+  "pontos_fortes": [
+   "Pequena e leve: 195 g",
+   "Cobre de 24 a 50 mm numa lente só",
+   "Filtro de 52 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "A abertura cai para f/6,3 na ponta tele"
+  ],
+  "dica_usada": "Confira o baionete e os contatos, teste o foco silencioso perto e longe e peça fotos do vidro de frente contra a luz. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    175,
+    270
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 5 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 224,
+     "max": 235,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/nikon-z",
+     "data": "2026-12-24",
+     "obs": "5 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Nikon Z (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Nikon_Z-mount"
+   },
+   {
+    "t": "imaging.nikon.com: ficha da lente",
+    "u": "https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_24-50mmf4-63/"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/nikon-z"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "nikon-z-24-120-f4",
+  "nome": "NIKKOR Z 24-120mm f/4 S",
+  "marca": "Nikon",
+  "encaixe": "Nikon Z",
+  "tipo": "zoom",
+  "focal_min": 24,
+  "focal_max": 120,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 2021,
+  "ano_fim": null,
+  "peso_g": 630,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 0.35,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": "16 elementos em 13 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "viagem",
+   "retrato"
+  ],
+  "resumo": "O zoom para tudo da linha S. Tem 16 elementos em 13 grupos, pesa 630 g e foca a partir de 35 cm. Foi lançada em 2021.",
+  "pontos_fortes": [
+   "f/4 em toda a faixa do zoom",
+   "Cobre de 24 a 120 mm numa lente só",
+   "Filtro de 77 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 630 g",
+   "Das mais caras do sistema"
+  ],
+  "dica_usada": "Confira o baionete e os contatos, teste o foco silencioso perto e longe e peça fotos do vidro de frente contra a luz. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    620,
+    940
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 820,
+     "max": 820,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/nikon-z",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Nikon Z (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Nikon_Z-mount"
+   },
+   {
+    "t": "imaging.nikon.com: ficha da lente",
+    "u": "https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_24-120mmf4s/"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/nikon-z"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "nikon-z-85-f18",
+  "nome": "NIKKOR Z 85mm f/1.8 S",
+  "marca": "Nikon",
+  "encaixe": "Nikon Z",
+  "tipo": "fixa",
+  "focal_min": 85,
+  "focal_max": 85,
+  "ab_max": 1.8,
+  "ab_max_tele": 1.8,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 2019,
+  "ano_fim": null,
+  "peso_g": 470,
+  "filtro_mm": 67,
+  "dist_min_foco_m": 0.8,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": "12 elementos em 8 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "casamento",
+   "baixa-luz"
+  ],
+  "resumo": "A tele de retrato da linha S. Tem 12 elementos em 8 grupos, pesa 470 g e foca a partir de 80 cm. Foi lançada em 2019.",
+  "pontos_fortes": [
+   "f/1,8, clara para luz fraca e fundo desfocado",
+   "Filtro de 67 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 470 g",
+   "Das mais caras do sistema"
+  ],
+  "dica_usada": "Confira o baionete e os contatos, teste o foco silencioso perto e longe e peça fotos do vidro de frente contra a luz.",
+  "preco": {
+   "usd": [
+    500,
+    760
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 663,
+     "max": 663,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/nikon-z",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Nikon Z (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Nikon_Z-mount"
+   },
+   {
+    "t": "imaging.nikon.com: ficha da lente",
+    "u": "https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_85mmf18s/"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/nikon-z"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "nikon-z-dx-12-28",
+  "nome": "NIKKOR Z DX 12-28mm f/3.5-5.6 PZ VR",
+  "marca": "Nikon",
+  "encaixe": "Nikon Z",
+  "tipo": "zoom",
+  "focal_min": 12,
+  "focal_max": 28,
+  "ab_max": 3.5,
+  "ab_max_tele": 5.6,
+  "ab_min": 16,
+  "cobertura": "APS-C",
+  "ano": 2023,
+  "ano_fim": null,
+  "peso_g": 205,
+  "filtro_mm": 67,
+  "dist_min_foco_m": 0.19,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": "VR",
+  "lamelas": 7,
+  "construcao": "12 elementos em 11 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "arquitetura",
+   "viagem",
+   "video"
+  ],
+  "resumo": "Grande-angular com zoom motorizado para as Z de sensor DX. Tem 12 elementos em 11 grupos, pesa 205 g e foca a partir de 19 cm. Foi lançada em 2023.",
+  "pontos_fortes": [
+   "Estabilização na própria lente",
+   "Foca de perto, a 19 cm",
+   "Cobre de 12 a 28 mm numa lente só",
+   "Filtro de 67 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "A abertura cai para f/5,6 na ponta tele"
+  ],
+  "dica_usada": "Confira o baionete e os contatos, teste o foco silencioso perto e longe e peça fotos do vidro de frente contra a luz. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    240,
+    370
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 5 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 325,
+     "max": 325,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/nikon-z",
+     "data": "2026-12-24",
+     "obs": "5 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Nikon Z (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Nikon_Z-mount"
+   },
+   {
+    "t": "imaging.nikon.com: ficha da lente",
+    "u": "https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_dx_12-28mmf35-56_pz_vr/"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/nikon-z"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "nikon-1-10-f28",
+  "nome": "1 NIKKOR 10mm f/2.8",
+  "marca": "Nikon",
+  "encaixe": "Nikon 1 (CX)",
+  "tipo": "fixa",
+  "focal_min": 10,
+  "focal_max": 10,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 11,
+  "cobertura": "1 polegada",
+  "ano": 2011,
+  "ano_fim": null,
+  "peso_g": 77,
+  "filtro_mm": 40,
+  "dist_min_foco_m": 0.2,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "A panqueca grande-angular da estreia do sistema. Tem 6 elementos em 5 grupos, pesa 77 g e foca a partir de 20 cm. O filtro é de 40,5 mm. Foi lançada em 2011.",
+  "pontos_fortes": [
+   "Panqueca: cabe no bolso, com 77 g",
+   "Foca de perto, a 20 cm",
+   "Preço baixo no mercado de usadas"
+  ],
+  "pontos_fracos": [
+   "Filtro de 40,5 mm, menos comum"
+  ],
+  "dica_usada": "Nas primeiras Nikon 1 a abertura pode travar e a câmera mostra erro: fotografe em várias aberturas antes de fechar negócio.",
+  "preco": {
+   "usd": [
+    60,
+    110
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Nikon 1 (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Nikon_1_series"
+   },
+   {
+    "t": "Kamerastore: lentes do sistema, para comparar preços",
+    "u": "https://kamerastore.com/en-us/collections/nikon-1"
+   }
+  ],
+  "confianca": "media",
+  "especial": "panqueca"
+ },
+ {
+  "id": "nikon-1-10-30",
+  "nome": "1 NIKKOR VR 10-30mm f/3.5-5.6",
+  "marca": "Nikon",
+  "encaixe": "Nikon 1 (CX)",
+  "tipo": "zoom",
+  "focal_min": 10,
+  "focal_max": 30,
+  "ab_max": 3.5,
+  "ab_max_tele": 5.6,
+  "ab_min": 16,
+  "cobertura": "1 polegada",
+  "ano": 2011,
+  "ano_fim": null,
+  "peso_g": 115,
+  "filtro_mm": 40,
+  "dist_min_foco_m": 0.2,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": "VR",
+  "lamelas": 7,
+  "construcao": "12 elementos em 9 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "viagem",
+   "retrato"
+  ],
+  "resumo": "O zoom de kit das primeiras Nikon 1. Tem 12 elementos em 9 grupos, pesa 115 g e foca a partir de 20 cm. O filtro é de 40,5 mm. Foi lançada em 2011.",
+  "pontos_fortes": [
+   "Leve para o sistema: 115 g",
+   "Estabilização na própria lente",
+   "Foca de perto, a 20 cm"
+  ],
+  "pontos_fracos": [
+   "A abertura cai para f/5,6 na ponta tele",
+   "Filtro de 40,5 mm, menos comum"
+  ],
+  "dica_usada": "Nas primeiras Nikon 1 a abertura pode travar e a câmera mostra erro: fotografe em várias aberturas antes de fechar negócio. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    100,
+    155
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 134,
+     "max": 134,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/nikon-1",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Nikon 1 (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Nikon_1_series"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/nikon-1"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "nikon-1-30-110",
+  "nome": "1 NIKKOR VR 30-110mm f/3.8-5.6",
+  "marca": "Nikon",
+  "encaixe": "Nikon 1 (CX)",
+  "tipo": "zoom",
+  "focal_min": 30,
+  "focal_max": 110,
+  "ab_max": 3.8,
+  "ab_max_tele": 5.6,
+  "ab_min": 16,
+  "cobertura": "1 polegada",
+  "ano": 2011,
+  "ano_fim": null,
+  "peso_g": 180,
+  "filtro_mm": 40,
+  "dist_min_foco_m": 1,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": "VR",
+  "lamelas": 7,
+  "construcao": "18 elementos em 12 grupos",
+  "vedada": null,
+  "uso": [
+   "viagem",
+   "retrato",
+   "esporte",
+   "vida-selvagem"
+  ],
+  "resumo": "Tele-zoom com alcance de quase 300 mm e só 180 g. Tem 18 elementos em 12 grupos e foca a partir de 1 m. O filtro é de 40,5 mm. Foi lançada em 2011.",
+  "pontos_fortes": [
+   "Pequena e leve: 180 g",
+   "Estabilização na própria lente",
+   "Cobre de 30 a 110 mm numa lente só"
+  ],
+  "pontos_fracos": [
+   "A abertura cai para f/5,6 na ponta tele",
+   "Filtro de 40,5 mm, menos comum"
+  ],
+  "dica_usada": "Nas primeiras Nikon 1 a abertura pode travar e a câmera mostra erro: fotografe em várias aberturas antes de fechar negócio. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    95,
+    145
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 114,
+     "max": 134,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/nikon-1",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Nikon 1 (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Nikon_1_series"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/nikon-1"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "nikon-1-10-100-pd",
+  "nome": "1 NIKKOR VR 10-100mm f/4.5-5.6 PD-ZOOM",
+  "marca": "Nikon",
+  "encaixe": "Nikon 1 (CX)",
+  "tipo": "zoom",
+  "focal_min": 10,
+  "focal_max": 100,
+  "ab_max": 4.5,
+  "ab_max_tele": 5.6,
+  "ab_min": 16,
+  "cobertura": "1 polegada",
+  "ano": 2011,
+  "ano_fim": null,
+  "peso_g": 530,
+  "filtro_mm": 72,
+  "dist_min_foco_m": 0.3,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": "VR",
+  "lamelas": 7,
+  "construcao": "21 elementos em 14 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "viagem",
+   "retrato",
+   "esporte",
+   "video"
+  ],
+  "resumo": "Zoom motorizado pensado para vídeo. Tem 21 elementos em 14 grupos, pesa 530 g e foca a partir de 30 cm. Foi lançada em 2011.",
+  "pontos_fortes": [
+   "Estabilização na própria lente",
+   "Foca de perto, a 30 cm",
+   "Cobre de 10 a 100 mm numa lente só",
+   "Filtro de 72 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 530 g",
+   "A abertura cai para f/5,6 na ponta tele",
+   "Das mais caras do sistema"
+  ],
+  "dica_usada": "Nas primeiras Nikon 1 a abertura pode travar e a câmera mostra erro: fotografe em várias aberturas antes de fechar negócio. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    180,
+    320
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Nikon 1 (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Nikon_1_series"
+   },
+   {
+    "t": "Kamerastore: lentes do sistema, para comparar preços",
+    "u": "https://kamerastore.com/en-us/collections/nikon-1"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "nikon-s-35-f18",
+  "nome": "W-Nikkor 3.5cm f/1.8 (Nikon S)",
+  "marca": "Nikon",
+  "encaixe": "Nikon S",
+  "tipo": "fixa",
+  "focal_min": 35,
+  "focal_max": 35,
+  "ab_max": 1.8,
+  "ab_max_tele": 1.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1956,
+  "ano_fim": null,
+  "peso_g": 160,
+  "filtro_mm": 43,
+  "dist_min_foco_m": 0.91,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "rua",
+   "documental",
+   "viagem",
+   "baixa-luz"
+  ],
+  "resumo": "A 35 mm clara da época das telemétricas Nikon. Tem 7 elementos em 5 grupos, pesa 160 g e foca a partir de 91 cm. Foi lançada em 1956.",
+  "pontos_fortes": [
+   "f/1,8, clara para luz fraca e fundo desfocado",
+   "Pequena e leve: 160 g"
+  ],
+  "pontos_fracos": [
+   "Não foca a menos de 91 cm",
+   "Filtro de 43 mm, menos comum hoje"
+  ],
+  "dica_usada": "É peça de coleção: confira tampas, inscrição e se o foco acompanha o telêmetro. Névoa interna é comum em lente dos anos 50.",
+  "preco": {
+   "usd": [
+    700,
+    1200
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: encaixe Nikon S (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Nikon_S-mount"
+   },
+   {
+    "t": "Kamerastore: lentes do sistema, para comparar preços",
+    "u": "https://kamerastore.com/en-us/collections/nikon-s"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "nikon-s-35-f25",
+  "nome": "W-Nikkor 3.5cm f/2.5 (Nikon S)",
+  "marca": "Nikon",
+  "encaixe": "Nikon S",
+  "tipo": "fixa",
+  "focal_min": 35,
+  "focal_max": 35,
+  "ab_max": 2.5,
+  "ab_max_tele": 2.5,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1952,
+  "ano_fim": null,
+  "peso_g": 111,
+  "filtro_mm": 43,
+  "dist_min_foco_m": 0.91,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "rua",
+   "documental",
+   "viagem"
+  ],
+  "resumo": "A 35 mm mais comum das telemétricas Nikon. Tem 6 elementos em 4 grupos, pesa 111 g e foca a partir de 91 cm. Foi lançada em 1952.",
+  "pontos_fortes": [
+   "Pequena e leve: 111 g",
+   "Ângulo útil no dia a dia do sistema"
+  ],
+  "pontos_fracos": [
+   "Não foca a menos de 91 cm",
+   "Filtro de 43 mm, menos comum hoje"
+  ],
+  "dica_usada": "É peça de coleção: confira tampas, inscrição e se o foco acompanha o telêmetro. Névoa interna é comum em lente dos anos 50.",
+  "preco": {
+   "usd": [
+    200,
+    380
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: encaixe Nikon S (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Nikon_S-mount"
+   },
+   {
+    "t": "Kamerastore: lentes do sistema, para comparar preços",
+    "u": "https://kamerastore.com/en-us/collections/nikon-s"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "nikon-s-28-f35",
+  "nome": "W-Nikkor 2.8cm f/3.5 (Nikon S)",
+  "marca": "Nikon",
+  "encaixe": "Nikon S",
+  "tipo": "fixa",
+  "focal_min": 28,
+  "focal_max": 28,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1952,
+  "ano_fim": null,
+  "peso_g": 145,
+  "filtro_mm": 43,
+  "dist_min_foco_m": 0.91,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "Grande-angular usada com visor externo. Tem 6 elementos em 4 grupos, pesa 145 g e foca a partir de 91 cm. Foi lançada em 1952.",
+  "pontos_fortes": [
+   "Pequena e leve: 145 g",
+   "Ângulo útil no dia a dia do sistema"
+  ],
+  "pontos_fracos": [
+   "Não foca a menos de 91 cm",
+   "f/3,5 pede boa luz ou filme rápido",
+   "Filtro de 43 mm, menos comum hoje"
+  ],
+  "dica_usada": "É peça de coleção: confira tampas, inscrição e se o foco acompanha o telêmetro. Névoa interna é comum em lente dos anos 50.",
+  "preco": {
+   "usd": [
+    250,
+    450
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: encaixe Nikon S (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Nikon_S-mount"
+   },
+   {
+    "t": "Kamerastore: lentes do sistema, para comparar preços",
+    "u": "https://kamerastore.com/en-us/collections/nikon-s"
+   }
+  ],
+  "confianca": "media"
+ }
+]

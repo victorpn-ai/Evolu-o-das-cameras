@@ -84,9 +84,11 @@ const FL = {
   "Leica M": [27.8, 43], "Leica L": [20, 43], "Leica R": [47, 43], "Pentax K": [45.46, 43], "Pentax Q": [9.2, 8], "Micro Four Thirds": [19.25, 22], "Four Thirds": [38.67, 22],
   "Olympus OM": [46, 43], "M42 (rosca)": [45.5, 43], "Contax/Yashica C/Y": [45.5, 43], "Fujifilm X": [17.7, 28], "Fujifilm GF": [26.7, 55], "Hasselblad V": [74.9, 79],
   "Hasselblad H": [61.63, 67], "Hasselblad XCD": [18, 55], "Mamiya 645": [63.3, 70], "Mamiya RB": [111, 90], "Mamiya RZ": [105.7, 90], "Pentax 67": [84.95, 90], "Pentax 645": [70.87, 70],
+  "Canon R": [42, 43], "Nikon S": [34.85, 43], "Olympus Pen F": [28.95, 30], "Contax G": [29, 43], "Contax N": [48, 43], "Contax 645": [64, 70], "Leica S": [53, 54], "Bronica ETR": [69, 70],
+  "Bronica SQ": [85, 79], "Bronica GS": [85, 90], "Mamiya 6": [56.2, 79], "Mamiya 7": [59, 90], "Rollei 6000": [74, 79], "Pentacon Six (baioneta)": [74.1, 79], "Hasselblad 1600F": [82.1, 79],
 };
 const OFICIAL = { "Canon EF>Canon RF": "adaptador oficial EF-EOS R", "Canon EF-S>Canon RF": "adaptador oficial EF-EOS R", "Canon EF>Canon EF-M": "adaptador oficial EF-EOS M", "Canon EF-S>Canon EF-M": "adaptador oficial EF-EOS M", "Nikon F>Nikon Z": "adaptador oficial FTZ", "Sony A (Minolta)>Sony E": "adaptador oficial LA-EA", "Four Thirds>Micro Four Thirds": "adaptador oficial Four Thirds" };
-const COBERTURA = { "full frame": 43, "APS-C": 28, "Micro 4/3": 22, "Four Thirds": 22, "médio formato 6x6": 79, "médio formato 44x33": 55, "médio formato 645": 70, "médio formato 6x7": 90 };
+const COBERTURA = { "full frame": 43, "APS-C": 28, "Micro 4/3": 22, "Four Thirds": 22, "médio formato 6x6": 79, "médio formato 44x33": 55, "médio formato 645": 70, "médio formato 6x7": 90, "meio-quadro": 30 };
 
 export const lenteFixa = (c) => /^(Zoom|Lente)/.test(c.m || "");
 export function encaixesDa(c) {
@@ -117,6 +119,8 @@ export function serve(l, c) {
   if (encs.includes(m) || (m === "Canon RF-S" && encs.includes("Canon RF"))) {
     return cobre ? { k: "direto", txt: `Encaixa direto na ${nomeC}.` } : { k: "recorte", txt: `Encaixa direto na ${nomeC}, mas a imagem fica recortada (a lente é para sensor menor).` };
   }
+  // FL e FD têm a mesma trava; só a medição de luz muda
+  if ((m === "Canon FL" && encs.includes("Canon FD")) || (m === "Canon FD" && encs.includes("Canon FL"))) return { k: "direto", txt: `Encaixa direto na ${nomeC}, com a luz medida na abertura de trabalho.` };
   if (m === "Canon EF-S" && encs.includes("Canon EF")) return { k: "nao", txt: `Lente EF-S não entra na ${nomeC}: bate no espelho das EF full frame.` };
   const fl = FL[m], cams = encs.filter(e => FL[e]);
   if (!fl || !cams.length) return { k: "nao", txt: `Não há adaptador conhecido de ${m} para a ${nomeC}.` };
