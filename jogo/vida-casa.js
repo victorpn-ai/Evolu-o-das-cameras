@@ -11,6 +11,8 @@ import { JANELA, SALA } from "./apartamento.js";
 
 const JP = `"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif`, MAO = `"Segoe Print","Bradley Hand",cursive`;
 const decalque = (w, h, desenha) => mat(0xffffff, .95, 0, { map: pintar(w, h, desenha), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+// mancha grande sobre o chão ou a parede: malha fina, para a luz gravada acompanhar o que está embaixo
+const mancha = (...a) => { const o = placa(...a), [, w, h] = a; o.geometry = new THREE.PlaneGeometry(w, h, Math.ceil(w / .05), Math.ceil(h / .05)); return o; };
 const deitar = (o, giro = 0) => { o.rotation.set(-Math.PI / 2, 0, giro); return o; };
 // pano que balança: o pé anda mais que a cabeça (uv.y = 1 no varão)
 const BRISA = { value: 0 };
@@ -54,14 +56,14 @@ export function porVida(cena, { hora = "noite", panos = {}, aoPor = null } = {})
     for (const x of [-.56, .56]) { const p = cano(a, .0022, .0022, .022, x, 0, .004, PREGO, 10); p.rotation.x = Math.PI / 2; p.position.y = 0; cano(a, .0045, .0045, .0016, x, 0, -.007, PREGO, 14).rotation.x = Math.PI / 2; }
     cabo(a, [[-.56, 0, -.004], ...[-.4, -.2, 0, .2, .4].map(x => [x, cai(x), -.004]), [.56, 0, -.004]], .0011, ARAME, 40); cabo(a, [[.56, 0, -.004], [.575, -.012, -.002], [.57, -.03, .002]], .0011, ARAME, 10);
     for (const [x, t] of [[-.31, .06], [.12, -.1]]) { const g = grupo(a, x, cai(x) + .012, -.004); g.rotation.z = t; for (const l of [-1, 1]) { const q = caixa(g, .0095, .068, .0042, 0, -.052, l * .0034, PINHO, .001); q.rotation.x = l * .05; } const m = cano(g, .0032, .0032, .012, 0, 0, 0, mola, 12); m.rotation.z = Math.PI / 2; m.position.y = -.006; }
-    placa(v, .52, .68, XD - .0015, 1.34, 2.62, decalque(520, 680, (g, w, h) => { // o reboco que a moldura protegeu do sol e do cigarro
+    mancha(v, .52, .68, XD - .0015, 1.34, 2.62, decalque(520, 680, (g, w, h) => { // o reboco que a moldura protegeu do sol e do cigarro
       g.filter = "blur(5px)"; g.fillStyle = "rgba(255,250,236,.42)"; g.fillRect(18, 18, w - 36, h - 36); g.strokeStyle = "rgba(120,88,52,.2)"; g.lineWidth = 9; g.strokeRect(14, 14, w - 28, h - 28); g.filter = "none";
       g.fillStyle = "rgba(40,28,18,.8)"; g.beginPath(); g.arc(w / 2 + 6, 34, 4.5, 0, 7); g.fill(); g.fillStyle = "rgba(90,66,40,.25)"; g.beginPath(); g.ellipse(w / 2 + 6, 52, 4, 18, 0, 0, 7); g.fill();
     })).rotation.y = -Math.PI / 2;
   }
   // tatame desbotado onde o sol bate há anos, e gasto onde sempre se senta
   const claro = (g, w, h) => { const d = g.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, w / 2.05); d.addColorStop(0, "rgba(238,218,160,.55)"); d.addColorStop(1, "rgba(238,218,160,0)"); g.fillStyle = d; g.fillRect(0, 0, w, h); };
-  deitar(placa(v, 1.7, 1.0, 1.75, .0135, 1.65, decalque(256, 256, claro))); deitar(placa(v, .9, .55, .28, .0135, 1.0, decalque(256, 256, claro)));
+  deitar(mancha(v, 1.7, 1.0, 1.75, .0135, 1.65, decalque(256, 256, claro))); deitar(mancha(v, .9, .55, .28, .0135, 1.0, decalque(256, 256, claro)));
 
   porGeladeira(grupo(v, 2.665, 0, 3.68, -Math.PI / 2));
   // ---------- cozinha: louça de molho, pano na porta do armário, arroz no timer ----------

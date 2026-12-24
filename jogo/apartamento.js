@@ -80,8 +80,8 @@ export function montarApartamento(cena, { chuva = false, hora = "noite" } = {}) 
   // rodapés e moldura do teto da sala
   for (const [h, y] of [[.07, 0], [.04, TETO - .04]]) { caixa(cena, XD - XE, h, .014, (XE + XD) / 2, y, ZF + .007, MADEIRA, 0); caixa(cena, .014, h, ZP - ZF, XD - .007, y, (ZF + ZP) / 2, MADEIRA, 0); const w = (y ? XD : VP[0]) - XE; caixa(cena, w, h, .014, XE + w / 2, y, ZP - .007, MADEIRA, 0); }
   // batentes
-  const batenteX = (x0, x1, z, h) => { for (const x of [x0, x1]) caixa(cena, .05, h, E + .04, x, 0, z, MADEIRA, .003); caixa(cena, x1 - x0 + .1, .05, E + .04, (x0 + x1) / 2, h, z, MADEIRA, .003); };
-  batenteX(...VP, ZP + E / 2, VH); for (const z of VB) caixa(cena, E + .04, VH, .05, XC - E / 2, 0, z, BRANCO, .003); caixa(cena, E + .04, .05, VB[1] - VB[0] + .1, XC - E / 2, VH, (VB[0] + VB[1]) / 2, BRANCO, .003);
+  const batenteX = (x0, x1, z, h) => { for (const x of [x0, x1]) caixa(cena, .05, h, E + .04, x, 0, z, MADEIRA, .003); caixa(cena, x1 - x0 + .1, .05, E + .04, (x0 + x1) / 2, h - .004, z, MADEIRA, .003); }; // um fio abaixo da parede: rente, a luz gravada sai preta
+  batenteX(...VP, ZP + E / 2, VH); for (const z of VB) caixa(cena, E + .04, VH, .05, XC - E / 2, 0, z, BRANCO, .003); caixa(cena, E + .04, .05, VB[1] - VB[0] + .1, XC - E / 2, VH - .004, (VB[0] + VB[1]) / 2, BRANCO, .003);
 
   // ---------- janela do poente: caixilho de madeira e vidro de desenho (型板ガラス), que deixa passar a luz e não a vista ----------
   { const { z0, z1, y0, y1 } = JANELA, zc = (z0 + z1) / 2, L = z1 - z0, H = y1 - y0, X = XD + E / 2;
@@ -208,7 +208,11 @@ export function montarApartamento(cena, { chuva = false, hora = "noite" } = {}) 
   const lb = bola(cena, .09, .5, 2.14, 4.7, new THREE.MeshBasicMaterial({ color: 0xfffaf0 })); lb.castShadow = false; lb.scale.y = .6;
   // porta do banheiro aberta, encostada na parede de dentro
   caixa(cena, .035, 1.96, .7, XC - E - .03, .02, VB[1] + .02 - .72 - .36 + .0, BRANCO, .004);
-  const toalha = placa(cena, .34, .62, XC + .02, 1.25, 3.72, mat(0x9db3a6, 1)); toalha.rotation.y = Math.PI / 2; const tb = cano(cena, .008, .008, .44, XC + .035, 0, 3.72, INOX, 12); tb.rotation.x = Math.PI / 2; tb.position.y = 1.57;
+  { // toalha de rosto, de algodão listrado, dobrada no varão e já usada: um lado mais comprido, com ondas
+    const pano = mat(0xffffff, 1, 0, { side: THREE.DoubleSide, normalMap: real("tecido").normalMap, map: pintar(340, 620, (g, w, h) => { g.fillStyle = "#a9bfae"; g.fillRect(0, 0, w, h); for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(${Math.random() < .5 ? "255,255,255" : "40,60,50"},.07)`; g.fillRect(Math.random() * w, Math.random() * h, 2, 3); } g.fillStyle = "#f1ecdd"; for (const [y, a] of [[h - 96, 26], [h - 60, 8], [h - 42, 8]]) g.fillRect(0, y, w, a); g.strokeStyle = "rgba(60,80,66,.5)"; g.lineWidth = 3; g.strokeRect(3, 3, w - 6, h - 6); }) });
+    for (const [L, x, y] of [[.62, .047, 1.268], [.5, .023, 1.328]]) { const geo = new THREE.PlaneGeometry(.34, L, 22, 14), p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const v = .5 - p.getY(i) / L; p.setZ(i, (Math.sin(p.getX(i) * 34 + 1) * .008 + Math.sin(p.getX(i) * 71) * .003) * v * (x > .03 ? 1 : .4) + (x > .03 ? .008 * v : 0)); p.setX(i, p.getX(i) * (1 - .06 * v)); } geo.computeVertexNormals(); const o = new THREE.Mesh(geo, pano); o.rotation.y = Math.PI / 2; o.position.set(XC + x, y, 3.72); o.castShadow = o.receiveShadow = true; cena.add(o); }
+  }
+  const tb = cano(cena, .008, .008, .44, XC + .035, 0, 3.72, INOX, 12); tb.rotation.x = Math.PI / 2; tb.position.y = 1.57;
 
   // ---------- luz: só a da sala faz sombra; as outras são curtas, para não vazar pelas paredes ----------
   // (é a luz de quando não há luz gravada para a hora; ver luz-gravada.js)
