@@ -3,7 +3,7 @@
 //
 // jogo.js só chama andar() a cada quadro; o lugar sai da posição do jogador. Os passeios avisam por evento:
 //   dispatchEvent(new CustomEvent("som:lugar", { detail: { lugar, hora, tempo, evento, acontecimento, estacao, camera, sinal } })); lugar: null ao sair
-//   dispatchEvent(new CustomEvent("som:efeito", { detail: { nome: "trem" | "cancela" | "fogo" | "estacao" | "sino", ligado } }))
+//   dispatchEvent(new CustomEvent("som:efeito", { detail: { nome: "trem" | "cancela" | "fogo" | "correio" | "sino", ligado } }))
 // sinal(): opcional, o aviso sonoro dos semáforos agora: { aberto, x, z, raio }. Ele só toca com o sinal aberto para os pedestres,
 // por isso não entra em "soltos": quem manda é a luz (escada.sinal() na rua da loja).
 // A música obedece ao botão da música; o resto, ao botão "Sons".
@@ -161,7 +161,7 @@ addEventListener("som:efeito", e => {
   if (nome === "cancela") { extras = ligado ? { cancela: .35 } : {}; if (atual) ajustarFundos({ ...atual.fundos, ...extras }); }
   else if (nome === "trem") soltar("trem-perto", .8);
   else if (nome === "fogo") soltar(`fogo-${1 + Math.floor(Math.random() * 3)}`, sorteio(.6, .9), { lado: sorteio(-.4, .4), tom: sorteio(.9, 1.1) });
-  else if (nome === "estacao") soltar("estacao", .6);
+  else if (nome === "correio") soltar("correio", .7);
   else if (nome === "sino") soltar("sino-templo", .6);
 });
 

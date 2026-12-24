@@ -4,7 +4,7 @@
 // O botão "Sons" fica ao lado da música, e a escolha é salva no navegador.
 const CHAVE = "kameraMori.sons";
 const NOMES = ["irasshaimase", "arigatou", "arigatou-gozaimashita", "disparo-espelho", "disparo-espelho-lento", "disparo-central", "disparo-central-lento",
-  "foto-espelho", "foto-cortina", "foto-compacta", "mudo"];
+  "foto-espelho", "foto-cortina", "foto-compacta", "flash", "mudo"];
 const VOLUME = .8;
 let ligados = true; try { ligados = localStorage.getItem(CHAVE) !== "0"; } catch { }
 

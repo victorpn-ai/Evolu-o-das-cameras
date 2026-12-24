@@ -12,12 +12,12 @@ const foto = (l) => new URL(`./carga/${l}.webp`, import.meta.url).href;
 const espera = (ms) => new Promise(ok => setTimeout(ok, ms));
 
 const caixa = document.getElementById("carga");
-caixa.innerHTML = `<div class="cg-tira"></div><div class="cg-texto"><b></b><span></span></div>`;
-const tira = caixa.querySelector(".cg-tira"), titulo = caixa.querySelector("b"), sub = caixa.querySelector("span");
+caixa.innerHTML = `<div class="cg-tira"></div><div class="cg-texto"><b></b><span></span><p class="cg-melodia"></p></div>`;
+const tira = caixa.querySelector(".cg-tira"), titulo = caixa.querySelector("b"), sub = caixa.querySelector("span"), pauta = caixa.querySelector(".cg-melodia");
 const quieto = matchMedia("(prefers-reduced-motion: reduce)");
 for (const l of LUGARES) new Image().src = foto(l); // baixa todas já, para a próxima troca não esperar
 
-let desde = 0, cobrindo = true;
+let desde = 0, cobrindo = true, melodia = null; // melodia: a da estação de partida (melodias.js)
 // de, para: { lugar, marca } (a marca é o número escrito na beirada do filme). Sem "para", a tira fica parada em "de".
 function desenhar({ de, para, texto, detalhe = "" }) {
   const virgens = Array(VIRGENS).fill({}), quadros = [...virgens, de, para || {}, ...virgens];
@@ -32,13 +32,17 @@ function desenhar({ de, para, texto, detalhe = "" }) {
     { duration: quieto.matches ? 0 : 850, delay: quieto.matches ? 0 : 180, easing: "cubic-bezier(.6,0,.2,1)", fill: "both" });
 }
 
+// Um clique ou uma tecla corta a melodia, e a viagem segue assim que o lugar estiver pronto
+const cortar = () => melodia?.parar(); addEventListener("pointerdown", cortar, true); addEventListener("keydown", cortar, true);
+
 // Cobre a tela. Só devolve quando ela está toda coberta: aí dá para trocar de ambiente.
 export async function abrir(quadro) {
-  desenhar(quadro); caixa.classList.add("ver"); desde = performance.now();
+  desenhar(quadro); melodia = quadro.melodia || null; pauta.textContent = melodia ? `♪ ${melodia.nome}` : ""; caixa.classList.add("ver"); desde = performance.now();
   await espera(FADE + 40); cobrindo = true;
 }
 export async function fechar() {
   await espera(Math.max(0, MINIMO + FADE - (performance.now() - desde)));
+  if (melodia) { await melodia.fim; melodia = null; }
   cobrindo = false; caixa.classList.remove("ver");
 }
 export const cobre = () => cobrindo; // a tela está toda coberta? (o jogo aproveita e não desenha)

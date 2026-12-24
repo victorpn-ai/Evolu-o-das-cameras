@@ -1,39 +1,108 @@
-// Encomendas de fotos: revistas, lojas e vizinhos pagam por uma foto de um lugar, de um assunto ou de um jeito.
-// Um pedido novo por dia, até três abertos, cinco dias de prazo. A foto precisa estar revelada para ser entregue.
+// Encomendas de fotos: gente da internet, revistas e lojas pagam por uma foto de um lugar, de um assunto ou de uma pessoa.
+//
+// O caminho de uma encomenda: fotografar, revelar (se for filme), escolher a foto na caixa de correio da rua (correio3d.js e
+// entrega.js) e receber na hora em que o envelope entra. Nada é entregue sozinho: a foto certa espera você mandar.
+// Um pedido novo por dia, até três abertos, cinco dias de prazo. Além desses, alguém que você encontra num passeio pode
+// pedir um retrato ali mesmo (propostaDaRua). Quem pede retrato espera por você no lugar combinado (encontros.js).
 import { gerador } from "./estoque.js";
 import { LUGARES, HORAS, eventosDe } from "./passeios/calendario.js";
 
 const PRAZO = 5, ABERTOS = 3;
-const CAPRICHO = .3; // a mais por foto de filme revelada em casa sem nenhum erro (revelacao.js)
+export const CAPRICHO = .3; // a mais por foto de filme revelada em casa sem nenhum erro (revelacao.js)
+const RETRATO = .45, NA_RUA = .6; // chance de o pedido do dia ser um retrato; e de alguém pedir um num passeio
 const CLIENTES = ["Revista Tabi", "Café Komorebi", "Sra. Ishikawa", "Editora Kaze", "Pousada Umi", "Sr. Nakamura", "Jornal do Bairro", "Galeria Hikari", "Tanaka-san"];
 const SEMPRE = {
   parque: ["Ponte vermelha", "Castelo de Hirosaki", "Pavilhão", "Pessoa à beira do lago"], santuario: ["Portões vermelhos", "Pagode", "Cão-leão de pedra", "Salão do santuário"], shibuya: ["Cruzamento de Shibuya", "Pessoa na esquina", "Estátua do Hachikō", "Rua dos letreiros"],
   rio: ["Ponte de ferro", "Torre", "Pescador"], mar: ["Trem verde", "Passagem de nível", "Estudante na cancela"],
 };
-const um = (l, r) => l[r() * l.length | 0];
+// O que quem pede um retrato gostaria de ter atrás: não é obrigatório, paga a mais.
+export const FUNDOS = { parque: ["Castelo de Hirosaki", "Ponte vermelha"], santuario: ["Portões vermelhos", "Pagode"], shibuya: ["Estátua do Hachikō", "Cruzamento de Shibuya"], rio: ["Ponte de ferro", "Torre"], mar: ["Passagem de nível", "Trem verde"] };
+
+// Quem pede retratos. tipo: o corpo (corpos.js); cores: as da roupa; jeito: como reconhecer a pessoa de longe.
+export const PESSOAS = {
+  aoi: { nome: "Aoi", tipo: "q0", cores: { cor: 0x2f5d8c, acento: 0xf2f0e6, estampa: 6 }, jeito: "quimono azul de bolinhas brancas", motivo: "É para a minha avó. Este quimono era dela." },
+  kenta: { nome: "Kenta", tipo: "jovem", cores: { cor: 0xd8a03c, calca: 0x2b3448, estampa: 0 }, jeito: "moletom amarelo e mochila", motivo: "É para a capa do meu primeiro disco. Vai ter umas doze cópias." },
+  fujita: { nome: "Sra. Fujita", tipo: "senhora", cores: { cor: 0x9a5a5a, calca: 0x4a3f4a, estampa: 0 }, jeito: "cardigã cor de vinho, óculos e cabelo grisalho", motivo: "Faço oitenta anos este mês. Quero uma foto que não seja de documento." },
+  okada: { nome: "Sr. Okada", tipo: "senhor", cores: { cor: 0xcfdcea, calca: 0x3a3a34, estampa: 2 }, jeito: "camisa xadrez clara e chapéu marrom", motivo: "Minha esposa tirou a última, faz dez anos. Já passou da hora." },
+  naomi: { nome: "Naomi", tipo: "executiva", cores: { cor: 0x7a2f3a, calca: 0x7a2f3a, estampa: 0 }, jeito: "terno vinho e pasta", motivo: "Vou abrir o meu escritório e preciso de um retrato para a porta." },
+  daichi: { nome: "Daichi", tipo: "barba", cores: { cor: 0x5d7a5a, calca: 0x3b4a63, estampa: 2 }, jeito: "camisa xadrez verde e barba", motivo: "É para o cardápio do meu restaurante. Foto do cozinheiro dá confiança." },
+  mei: { nome: "Mei", tipo: "vestido", cores: { cor: 0xa8473a, calca: 0xa8473a, estampa: 6 }, jeito: "vestido vermelho de bolinhas", motivo: "É para o convite do meu casamento. Ele fotografa mal, coitado." },
+  ryo: { nome: "Ryo", tipo: "corrida", cores: { cor: 0x2f9a8a, calca: 0x1d2028, estampa: 7, acento: 0xe8e6e0 }, jeito: "camiseta de corrida verde e faixa na cabeça", motivo: "Vou correr a minha primeira maratona. Quero o antes; o depois eu não garanto." },
+  yuna: { nome: "Yuna", tipo: "casaco", cores: { cor: 0xb08a5c, calca: 0x23262e, estampa: 0 }, jeito: "casaco comprido bege", motivo: "Vou me mudar para longe e quero uma foto minha daqui." },
+  leo: { nome: "Leo", tipo: "turista", cores: { cor: 0x3f6fa8, calca: 0xc9bda4, estampa: 6, acento: 0xe8e6e0 }, jeito: "chapéu claro, óculos escuros e bermuda", motivo: "É para mandar para a família no Recife. Selfie eles não aceitam mais." },
+};
+const um = (l, r) => l[r() * l.length | 0], cem = (v) => Math.round(v / 100) * 100;
+const nomeDoRetrato = (id) => `Retrato de ${PESSOAS[id].nome}`;
+
+// Um pedido de retrato. fora: quem já tem um pedido aberto, para a mesma pessoa não pedir duas vezes.
+function pedidoDeRetrato(r, { id, dia, lugar, fora, origem }) {
+  const livres = Object.keys(PESSOAS).filter(k => !fora.includes(k)); if (!livres.length) return null;
+  const quem = um(livres, r), nota = 45 + (r() * 4 | 0) * 5, p = { id, dia, ate: dia + PRAZO, cliente: PESSOAS[quem].nome, lugar, retrato: quem, assunto: nomeDoRetrato(quem), nota, fundo: um(FUNDOS[lugar], r), extra: cem(1200 + r() * 1300), origem };
+  let paga = 3400; if (origem === "internet") { const h = r(); if (h < .35) { p.hora = "noite"; paga += 1600; } else if (h < .5) { p.hora = um(["manha", "tarde"], r); paga += 600; } }
+  p.paga = cem(paga + nota * 25); return p;
+}
+const comRetrato = (s) => s.pedidos.lista.filter(p => p.retrato).map(p => p.retrato);
+
 // Cria os pedidos que faltam até o dia de hoje e tira os vencidos.
 export function atualizarPedidos(s) {
   s.pedidos ||= { ate: s.dia - 1, lista: [], entregues: 0 }; const P = s.pedidos;
   P.lista = P.lista.filter(p => s.dia <= p.ate); for (const p of P.lista) if (p.assunto === "Raposa de pedra") p.assunto = "Cão-leão de pedra"; // nome antigo, em saves de antes de 23/12
   for (let d = Math.max(P.ate + 1, s.dia - 2); d <= s.dia; d++) {
-    if (P.lista.length >= ABERTOS) break;
-    const r = gerador(9000 + d * 37), lugar = um(Object.keys(LUGARES), r), p = { id: d, dia: d, ate: d + PRAZO, cliente: um(CLIENTES, r), lugar, nota: 50 + (r() * 4 | 0) * 5 }; let paga = 2400;
+    if (P.lista.filter(p => p.origem !== "rua").length >= ABERTOS) break;
+    const r = gerador(9000 + d * 37), lugar = um(Object.keys(LUGARES), r);
+    if (gerador(4100 + d * 71)() < RETRATO) { const p = pedidoDeRetrato(r, { id: d, dia: d, lugar, fora: comRetrato(s), origem: "internet" }); if (p) { P.lista.push(p); continue; } }
+    const p = { id: d, dia: d, ate: d + PRAZO, cliente: um(CLIENTES, r), lugar, nota: 50 + (r() * 4 | 0) * 5 }; let paga = 2400;
     p.assunto = um(SEMPRE[lugar], r);
     const jeito = r(); if (jeito < .22) { p.cor = false; paga += 1600; } else if (jeito < .42) { p.hora = um(Object.keys(HORAS), r); paga += p.hora === "noite" ? 1500 : 700; } else if (jeito < .58) { p.tipo = "filme"; paga += 1400; } else if (jeito < .66) { p.tipo = "instantanea"; paga += 1800; }
     // se há um evento grande perto, o pedido pode ser dele
     if (r() < .5) for (let k = d; k <= d + PRAZO; k++) { const e = eventosDe(k)[0]; if (e && e.id !== "chuvas") { p.lugar = um(e.lugares, r); p.evento = e.nome; p.diaDoEvento = k; delete p.assunto; delete p.hora; paga += 2200; break; } }
-    p.paga = Math.round((paga + p.nota * 25) / 100) * 100; P.lista.push(p);
+    p.paga = cem(paga + p.nota * 25); P.lista.push(p);
   }
   P.ate = s.dia; return P.lista;
 }
-export function textoDo(p) {
-  const l = [p.evento ? `${p.evento}, em ${LUGARES[p.lugar].nome}` : `${p.assunto}, em ${LUGARES[p.lugar].nome}`]; if (p.cor === false) l.push("em preto e branco"); if (p.hora) l.push({ manha: "de manhã", tarde: "no fim da tarde", noite: "à noite" }[p.hora]); if (p.tipo) l.push(p.tipo === "filme" ? "em filme" : "instantânea"); return `${l.join(", ")}. Nota ${p.nota} ou mais.`;
+
+// Alguém que você nunca viu pede um retrato no meio do passeio. Devolve o pedido, que só entra na lista com aceitar(), ou null.
+export function propostaDaRua(s, lugar) {
+  atualizarPedidos(s); const id = `r${s.dia}${lugar}`, r = gerador(7000 + s.dia * 53 + Object.keys(LUGARES).indexOf(lugar) * 977);
+  if (r() > NA_RUA || s.pedidos.rua === id || s.pedidos.lista.some(p => p.retrato && p.lugar === lugar)) return null;
+  return pedidoDeRetrato(r, { id, dia: s.dia, lugar, fora: comRetrato(s), origem: "rua" });
 }
-const serve = (f, p) => f.revelada && !f.pedido && f.dia >= p.dia && f.lugar === p.lugar && f.nota >= p.nota && (!p.assunto || f.assuntos?.includes(p.assunto)) && (!p.evento || (f.eventos || []).includes(p.evento) || f.evento === p.evento) && (p.cor !== false || f.cor === false) && (!p.hora || f.hora === p.hora) && (!p.tipo || f.tipo === p.tipo);
-// Entrega as fotos que servem e paga. Pode ser chamada quantas vezes quiser; quem chama salva o save.
-export function entregarPedidos(s) {
-  if (!s.pedidos) return []; const feitos = [];
-  for (const p of [...s.pedidos.lista]) { const f = (s.fotos || []).filter(f => serve(f, p)).sort((a, b) => b.nota - a.nota)[0]; if (!f) continue; f.pedido = p.id; if (f.mestre) p.paga = Math.round(p.paga * (1 + CAPRICHO) / 100) * 100; s.dinheiro += p.paga; s.pedidos.entregues = (s.pedidos.entregues || 0) + 1; s.pedidos.lista = s.pedidos.lista.filter(x => x !== p); feitos.push({ pedido: p, foto: f }); }
-  if (feitos.length) globalThis.dispatchEvent?.(new CustomEvent("pedidos:pagos", { detail: { feitos } })); // o jogo avisa na tela
-  return feitos;
+export function aceitar(s, p) { s.pedidos.rua = p.id; s.pedidos.lista.push(p); }
+export function recusar(s, p) { s.pedidos.rua = p.id; }
+
+const HORA_TXT = { manha: "de manhã", tarde: "no fim da tarde", noite: "à noite" };
+export function textoDo(p) {
+  const l = [p.evento ? `${p.evento}, em ${LUGARES[p.lugar].nome}` : `${p.assunto}, em ${LUGARES[p.lugar].nome}`]; if (p.cor === false) l.push("em preto e branco"); if (p.hora) l.push(HORA_TXT[p.hora]); if (p.tipo) l.push(p.tipo === "filme" ? "em filme" : "instantânea");
+  return `${l.join(", ")}. Nota ${p.nota} ou mais.`;
+}
+// A segunda linha de um retrato: como achar a pessoa e o que paga a mais
+export const pistaDo = (p) => p.retrato ? `Procure por ${PESSOAS[p.retrato].jeito}. Com ${p.fundo} aparecendo atrás, paga mais ¥${p.extra.toLocaleString("en-US")}.` : "";
+
+// ---------- que foto serve ----------
+// O que falta para a foto servir ao pedido: lista de motivos, vazia se ela serve. Só para foto que o jogador já viu.
+export function faltas(f, p) {
+  const l = [];
+  if (p.evento && !(f.eventos || []).includes(p.evento) && f.evento !== p.evento) l.push(`não é de ${p.evento}`);
+  if (p.assunto && !f.assuntos?.includes(p.assunto)) l.push(p.retrato ? `${p.cliente} não aparece com nitidez` : `falta ${p.assunto}`);
+  if (p.hora && f.hora !== p.hora) l.push(`tem de ser ${HORA_TXT[p.hora]}`);
+  if (p.cor === false && f.cor !== false) l.push("tem de ser em preto e branco");
+  if (p.tipo && f.tipo !== p.tipo) l.push(p.tipo === "filme" ? "tem de ser em filme" : "tem de ser instantânea");
+  if (f.nota < p.nota) l.push(`nota ${f.nota}, e o pedido é ${p.nota}`);
+  return l;
+}
+const doPedido = (f, p) => !f.pedido && f.dia >= p.dia && f.lugar === p.lugar;
+// As fotos do lugar pedido, das que servem para as que quase servem: [{ foto, faltas }]
+export const candidatas = (s, p) => (s.fotos || []).filter(f => f.revelada && doPedido(f, p)).map(foto => ({ foto, faltas: faltas(foto, p) })).sort((a, b) => a.faltas.length - b.faltas.length || b.foto.nota - a.foto.nota);
+export const servem = (s, p) => candidatas(s, p).filter(c => !c.faltas.length).map(c => c.foto);
+// Fotos daquele lugar que ainda estão no filme: podem servir, mas ninguém viu
+export const noFilme = (s, p) => p.tipo === "instantanea" ? 0 : (s.fotos || []).filter(f => !f.revelada && doPedido(f, p)).length;
+export const prontos = (s) => (s.pedidos?.lista || []).filter(p => s.dia <= p.ate && servem(s, p).length);
+
+// ---------- entrega ----------
+export const temFundo = (f, p) => !!p.fundo && !!f.assuntos?.includes(p.fundo);
+export const pagamento = (p, f) => cem((p.paga + (temFundo(f, p) ? p.extra : 0)) * (f.mestre ? 1 + CAPRICHO : 1));
+// Põe a foto no correio e recebe. Devolve quanto pagaram, ou 0 se ela não serve. Quem chama salva o save.
+export function entregar(s, p, f) {
+  if (!s.pedidos?.lista.includes(p) || !f.revelada || !doPedido(f, p) || faltas(f, p).length) return 0;
+  const v = pagamento(p, f); f.pedido = p.id; s.dinheiro += v; s.pedidos.entregues = (s.pedidos.entregues || 0) + 1; s.pedidos.lista = s.pedidos.lista.filter(x => x !== p); return v;
 }

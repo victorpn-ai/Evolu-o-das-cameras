@@ -18,3 +18,4 @@
 #carga.parou span { animation: none; color: #ff9b8a; }
 @keyframes cg-respira { from { opacity: 1; } to { opacity: .45; } }
 @media (prefers-reduced-motion: reduce) { #carga span { animation: none; } }
+#carga .cg-melodia { margin: 14px 0 0; min-height: 1.4em; color: #e9b44c; font-size: 15px; }

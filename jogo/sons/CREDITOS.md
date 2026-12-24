@@ -31,3 +31,14 @@ Mudanças nas duas gravações: corte, filtro de graves e volume.
 | --- | --- | --- | --- |
 | Cuco, gravado em Miyoshi, com corte e filtro | hrhk | CC0 | https://freesound.org/people/hrhk/sounds/98154/ |
 | Pintinho, gravado em Quioto, com corte e filtro | MrAuralization | CC BY 4.0 | https://freesound.org/people/MrAuralization/sounds/162144/ |
+
+## Melodias das estações
+
+Tocadas pelo próprio jogo (`ferramentas/melodias.py`), sem gravação de ninguém. As de Shibuya e de Kuramae são originais.
+
+| O que é | Autor | Licença | Endereço |
+| --- | --- | --- | --- |
+| Hana (花), 1900, na estação de Asakusa | Rentarō Taki | Domínio público | |
+| Fuji no Yama (ふじの山), 1910, em Shimoyoshida | canção escolar do Ministério da Educação do Japão | Domínio público | |
+| Umi (海), 1913, em Kamakurakōkō-mae | canção escolar do Ministério da Educação do Japão | Domínio público | |
+| Sakura Sakura, em Hirosaki | tradicional | Domínio público | |
