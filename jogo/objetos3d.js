@@ -7,14 +7,14 @@ import { LUGAR } from "./bancada3d.js";
 import { MeshoptDecoder } from "./vendor/addons/libs/meshopt_decoder.module.js";
 
 const VIRA = Math.PI;
-// [arquivo, x, y, z, giro em y, { espelho: pé esquerdo, deita: giro em x, tomba: giro em z, cor: tinge o modelo, escala }]
+// [arquivo, x, y, z, giro em y, { espelho: pé esquerdo, deita: giro em x, tomba: giro em z, cor: tinge o modelo, pinta: troca a pintura, escala }]
 const CASA = [
   // entrada: sapatos com o bico para a porta, pantufas para dentro
   ["tenis", 1.925, -.13, 5.82, .06], ["tenis", 2.045, -.13, 5.83, -.04, { espelho: true }],
   ["sapato", 2.64, -.13, 6.08, .12], ["sapato", 2.77, -.13, 6.05, -.03, { espelho: true }],
   ["pantufa", 1.93, .008, 5.3, VIRA - .5], ["pantufa", 2.2, .03, 5.12, VIRA + 1.3, { espelho: true, tomba: 1.45 }], ["porta-guarda-chuva", 2.8, -.13, 6.42],
   // cozinha
-  ["frigideira", 2.596, .911, 5.036, Math.PI * .75], ["panela-arroz", 2.75, .835, 4.79, -Math.PI / 2], ["geladeira", 2.665, 0, 3.68, -Math.PI / 2], ["micro-ondas", 2.7, 1.42, 3.68, -Math.PI / 2], ["escorredor", 2.68, .835, 4.13, 0],
+  ["frigideira", 2.596, .911, 5.036, Math.PI * .75], ["panela-arroz", 2.75, .835, 4.79, -Math.PI / 2], ["geladeira", 2.665, 0, 3.68, -Math.PI / 2, { pinta: 0xbcd2c3 }], ["micro-ondas", 2.7, 1.42, 3.68, -Math.PI / 2], ["escorredor", 2.68, .835, 4.13, 0],
   // sala
   ["chaleira-ferro", .42, .42, 1.66, .5], ["controle", .02, .43, 2.02, 1.1, { deita: -Math.PI / 2 }], ["movel-tv", .03, 0, 3.06, VIRA], ["videogame", .49, .34, 3.06, VIRA], ["manete", .33, .367, 3.0, VIRA + .4, { deita: -Math.PI / 2 }], ["despertador", -1.42, .06, 1.9, 2.5, { deita: -Math.PI / 2 }], ["cesto", 2.78, 0, .62, Math.PI / 2],
   ["espada", 2.79, .792, 1.26, 1], ["gato", 2.78, .792, 1.82, -Math.PI / 2],
@@ -51,11 +51,11 @@ export function abrir(nome) {
 }
 
 // Põe os objetos de uma lista na cena conforme chegam e avisa quando todos estão no lugar.
-export function porObjetos(cena, pronto = () => {}, lugares = CASA) {
-  return Promise.all(lugares.map(async ([nome, x, y, z, giro = 0, { espelho, deita = 0, tomba = 0, cor, escala = 1 } = {}]) => {
+export function porObjetos(cena, pronto = () => {}, lugares = CASA, aoPor = null) {
+  return Promise.all(lugares.map(async ([nome, x, y, z, giro = 0, { espelho, deita = 0, tomba = 0, cor, pinta, escala = 1 } = {}], i) => {
     const modelo = await abrir(nome); if (!modelo) return;
     const o = new THREE.Group(); o.add(modelo.clone()); o.position.set(x, y, z); o.rotation.set(deita, giro, tomba, "YXZ"); o.scale.set(espelho ? -escala : escala, escala, escala);
-    o.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; m.userData.glb = true; if (cor) { m.material = m.material.clone(); m.material.color.set(cor); } } }); // glb: o material é compartilhado, não descartar ao sair
-    cena.add(o);
+    o.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; m.userData.glb = true; if (cor) { m.material = m.material.clone(); m.material.color.set(cor); } if (pinta) { m.material = m.material.clone(); Object.assign(m.material, { map: null, metalnessMap: null, roughnessMap: null, metalness: 0, roughness: .28 }); m.material.color.set(pinta); } } }); // glb: o material é compartilhado, não descartar ao sair
+    cena.add(o); aoPor?.(o, `${nome}${i}-`);
   })).then(pronto);
 }

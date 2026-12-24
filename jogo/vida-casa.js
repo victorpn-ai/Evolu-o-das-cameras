@@ -1,11 +1,12 @@
 // Quem mora aqui saiu há pouco. A história, em quatro cantos: ficou até tarde consertando uma câmera (bancada), dormiu demais e jogou
 // o edredom para o lado (cama), comeu uma mexerica anotando o que ia procurar na loja (kotatsu) e saiu tropeçando nas pantufas (entrada).
-// Enquanto estava fora, passaram o carteiro e a encomenda de mexericas da mãe; no pilar, a altura das crianças de quem morou aqui antes.
+// Enquanto estava fora, passaram o carteiro e a encomenda de mexericas da mãe; na parede, o que ficou de quem morou aqui antes, que também fotografava.
 // Nada disso é enfeite solto: peça nova entra se couber na história. Os panos (edredom, coberta, cachecol) saem de ferramentas/casa/panos.py.
 import * as THREE from "three";
 import { mat, caixa, cano, torno, bola, cabo, placa, grupo, pintar } from "./formas3d.js";
 import { real } from "./materiais-casa.js";
 import { abrir } from "./objetos3d.js";
+import { porGeladeira } from "./cozinha-casa.js";
 import { JANELA, SALA } from "./apartamento.js";
 
 const JP = `"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif`, MAO = `"Segoe Print","Bradley Hand",cursive`;
@@ -18,7 +19,7 @@ export function balanca(m, quanto) {
   m.customProgramCacheKey = () => `brisa${quanto}`; return m;
 }
 
-export function porVida(cena, { hora = "noite", panos = {} } = {}) {
+export function porVida(cena, { hora = "noite", panos = {}, aoPor = null } = {}) {
   const v = new THREE.Group(); cena.add(v); const moveis = [], mexe = [], { XD, ZP, XC, ZE, DEGRAU } = SALA, T = .42, tarde = hora === "tarde";
   const solto = (o) => { moveis.push(o); return o; };
   const PRETO = mat(0x1d1c1b, .5), COURO = mat(0x5a3620, .75), ACO = mat(0xbfc2c5, .3, .9), LARANJA = mat(0xe8871e, .55), CASCA = mat(0xef9a3a, .8, 0, { side: THREE.DoubleSide }), LOUCA = mat(0xe9ebe6, .25), PAPELAO = mat(0xb98d5c, .95), BRANCO = mat(0xf4efe2, .85);
@@ -47,14 +48,24 @@ export function porVida(cena, { hora = "noite", panos = {} } = {}) {
   for (const [x, z, r] of [[2.62, .74, .026], [2.42, .56, .022], [2.8, .62, .025]]) { const g = new THREE.IcosahedronGeometry(r, 3), p = g.attributes.position, q = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { q.fromBufferAttribute(p, i); q.multiplyScalar(1 + .16 * Math.sin(q.x * 330 + x * 9) * Math.sin(q.y * 290) + .12 * Math.sin(q.z * 410 + 2)); p.setXYZ(i, q.x, q.y, q.z); } g.computeVertexNormals(); const o = new THREE.Mesh(g, BRANCO); o.position.set(x, x > 2.7 ? .24 : r * .9 + .012, z); o.castShadow = o.receiveShadow = true; v.add(o); }
   const bi = placa(v, .076, .076, 2.56, 1.47, -.262, mat(0xffffff, .85, 0, { map: pintar(200, 200, (g, w, h) => { g.fillStyle = "#f4d94a"; g.fillRect(0, 0, w, h); g.fillStyle = "#2c2a22"; g.font = `34px ${MAO}`; ["falta a", "molinha", "do espelho!"].forEach((s, i) => g.fillText(s, 12, 58 + i * 48)); }) })); bi.rotation.z = .06;
 
-  // ---------- pilar: a altura das crianças de quem morou aqui antes ----------
-  placa(v, .086, .62, XD - .045, 1.04, ZP - .0912, decalque(172, 1240, (g, w) => { g.fillStyle = g.strokeStyle = "rgba(246,226,190,.8)"; g.lineWidth = 6; g.font = `600 36px ${JP}`; [["ゆき 9才", 110], ["ゆき 8才", 270], ["けん 7才", 380], ["ゆき 6才", 590], ["けん 5才", 730], ["けん 4才", 930]].forEach(([s, y], i) => { g.beginPath(); g.moveTo(8, y); g.lineTo(w * (.5 + (i % 3) * .12), y + (i % 2 ? 4 : -3)); g.stroke(); g.fillText(s, 14, y - 12); }); })).rotation.y = Math.PI;
+  // ---------- de quem morou aqui antes: o arame de secar filme, com dois pregadores, e a marca clara de um quadro grande no reboco ----------
+  {
+    const a = grupo(v, 0, 1.9, ZP - .014), ARAME = mat(0x8f8a80, .4, .8), PREGO = mat(0x5f5a52, .5, .7), PINHO = mat(0xc9a673, .85), mola = mat(0xa9acae, .35, .85), cai = (x) => -.035 * (1 - (x / .56) ** 2);
+    for (const x of [-.56, .56]) { const p = cano(a, .0022, .0022, .022, x, 0, .004, PREGO, 10); p.rotation.x = Math.PI / 2; p.position.y = 0; cano(a, .0045, .0045, .0016, x, 0, -.007, PREGO, 14).rotation.x = Math.PI / 2; }
+    cabo(a, [[-.56, 0, -.004], ...[-.4, -.2, 0, .2, .4].map(x => [x, cai(x), -.004]), [.56, 0, -.004]], .0011, ARAME, 40); cabo(a, [[.56, 0, -.004], [.575, -.012, -.002], [.57, -.03, .002]], .0011, ARAME, 10);
+    for (const [x, t] of [[-.31, .06], [.12, -.1]]) { const g = grupo(a, x, cai(x) + .012, -.004); g.rotation.z = t; for (const l of [-1, 1]) { const q = caixa(g, .0095, .068, .0042, 0, -.052, l * .0034, PINHO, .001); q.rotation.x = l * .05; } const m = cano(g, .0032, .0032, .012, 0, 0, 0, mola, 12); m.rotation.z = Math.PI / 2; m.position.y = -.006; }
+    placa(v, .52, .68, XD - .0015, 1.34, 2.62, decalque(520, 680, (g, w, h) => { // o reboco que a moldura protegeu do sol e do cigarro
+      g.filter = "blur(5px)"; g.fillStyle = "rgba(255,250,236,.42)"; g.fillRect(18, 18, w - 36, h - 36); g.strokeStyle = "rgba(120,88,52,.2)"; g.lineWidth = 9; g.strokeRect(14, 14, w - 28, h - 28); g.filter = "none";
+      g.fillStyle = "rgba(40,28,18,.8)"; g.beginPath(); g.arc(w / 2 + 6, 34, 4.5, 0, 7); g.fill(); g.fillStyle = "rgba(90,66,40,.25)"; g.beginPath(); g.ellipse(w / 2 + 6, 52, 4, 18, 0, 0, 7); g.fill();
+    })).rotation.y = -Math.PI / 2;
+  }
   // tatame desbotado onde o sol bate há anos, e gasto onde sempre se senta
   const claro = (g, w, h) => { const d = g.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, w / 2.05); d.addColorStop(0, "rgba(238,218,160,.55)"); d.addColorStop(1, "rgba(238,218,160,0)"); g.fillStyle = d; g.fillRect(0, 0, w, h); };
   deitar(placa(v, 1.7, 1.0, 1.75, .0135, 1.65, decalque(256, 256, claro))); deitar(placa(v, .9, .55, .28, .0135, 1.0, decalque(256, 256, claro)));
 
+  porGeladeira(grupo(v, 2.665, 0, 3.68, -Math.PI / 2));
   // ---------- cozinha: louça de molho, pano na porta do armário, arroz no timer ----------
-  const lz = grupo(v, 2.65, .84, 4.46); torno(lz, [[0, 0], [.03, 0], [.062, .045], [.059, .046], [.028, .005], [0, .005]], .0, 0, .05, mat(0x35506e, .25)); const tig = torno(lz, [[0, 0], [.026, 0], [.05, .04], [.047, .041], [.024, .005], [0, .005]], .06, .012, -.05, LOUCA); tig.rotation.set(.35, 0, .2);
+  const lz = grupo(v, 2.6, .6585, 4.38); torno(lz, [[0, 0], [.03, 0], [.062, .045], [.059, .046], [.028, .005], [0, .005]], .0, 0, .05, mat(0x35506e, .25)); const tig = torno(lz, [[0, 0], [.026, 0], [.05, .04], [.047, .041], [.024, .005], [0, .005]], .06, .012, -.05, LOUCA); tig.rotation.set(.35, 0, .2);
   for (const d of [0, .012]) { const h = cano(lz, .0028, .0018, .22, 0, 0, 0, mat(0x7a2f22, .4), 8); h.rotation.set(Math.PI / 2 - .12, 0, .5 + d * 8); h.position.set(.0 + d, .045, .03); }
   { const geo = new THREE.PlaneGeometry(.24, .4, 24, 8), p = geo.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin(p.getX(i) * 58) * .006 * (1.2 - p.getY(i) * 2)); geo.computeVertexNormals(); const o = new THREE.Mesh(geo, mat(0xffffff, 1, 0, { side: THREE.DoubleSide, map: pintar(240, 400, (g, w, h) => { g.fillStyle = "#eee8da"; g.fillRect(0, 0, w, h); g.fillStyle = "#3f6286"; for (const y of [300, 322, 352]) g.fillRect(0, y, w, y > 340 ? 6 : 12); }) })); o.rotation.y = -Math.PI / 2; o.position.set(2.352, .55, 4.74); o.castShadow = o.receiveShadow = true; v.add(o); }
   const acesa = bola(v, .0035, 2.637, .93, 4.8, new THREE.MeshBasicMaterial({ color: 0xffa030 })); acesa.castShadow = false;
@@ -89,7 +100,7 @@ export function porVida(cena, { hora = "noite", panos = {} } = {}) {
 
   // ---------- os panos ----------
   const PANOS = { edredom: real("tecido", 0x7f93b5, 1.2, 1, { side: THREE.DoubleSide }), cachecol: mat(0xffffff, 1, 0, { side: THREE.DoubleSide, map: pintar(256, 256, (g, w, h) => { g.fillStyle = "#2f4a3c"; g.fillRect(0, 0, w, h); for (const [p, l, c] of [[20, 44, "rgba(24,32,58,.6)"], [140, 44, "rgba(24,32,58,.6)"], [88, 8, "rgba(226,196,110,.8)"], [212, 10, "rgba(176,60,48,.8)"]]) { g.fillStyle = c; g.fillRect(p, 0, l, h); g.fillRect(0, p, w, l); } g.globalAlpha = .12; g.fillStyle = "#000"; for (let i = 0; i < 256; i += 4) g.fillRect(0, i, w, 1.5); }, [1, 1]) }), ...panos };
-  const pronto = Promise.all(Object.entries(PANOS).map(async ([nome, m]) => { const o = await abrir(nome); if (!o) return; const c = o.clone(); c.traverse(q => { if (!q.isMesh) return; q.material = m; q.castShadow = q.receiveShadow = true; q.userData = { glb: true, continuo: true }; if (m.userData.metros && !q.geometry.userData.medido) { const uv = q.geometry.attributes.uv, n = new Float32Array(uv.count * 2); for (let i = 0; i < uv.count; i++) { n[i * 2] = uv.getX(i) / m.userData.metros; n[i * 2 + 1] = uv.getY(i) / m.userData.metros; } q.geometry.setAttribute("uv", new THREE.BufferAttribute(n, 2)); q.geometry.userData.medido = true; } }); cena.add(c); }));
+  const porPanos = () => Promise.all(Object.entries(PANOS).map(async ([nome, m]) => { const o = await abrir(nome); if (!o) return; const c = o.clone(); c.traverse(q => { if (!q.isMesh) return; q.material = m; q.castShadow = q.receiveShadow = true; q.userData = { glb: true, continuo: true }; if (m.userData.metros && !q.geometry.userData.medido) { const uv = q.geometry.attributes.uv, n = new Float32Array(uv.count * 2); for (let i = 0; i < uv.count; i++) { n[i * 2] = uv.getX(i) / m.userData.metros; n[i * 2 + 1] = uv.getY(i) / m.userData.metros; } q.geometry.setAttribute("uv", new THREE.BufferAttribute(n, 2)); q.geometry.userData.medido = true; } }); cena.add(c); aoPor?.(c, `${nome}-`); }));
   let t = 0; const andar = (dt, cam) => { t += dt; BRISA.value = t; mexe.forEach(f => f(t, cam)); }; andar(0);
-  return { andar, moveis, pronto };
+  return { andar, moveis, porPanos };
 }
