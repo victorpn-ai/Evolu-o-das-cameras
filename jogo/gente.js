@@ -15,7 +15,7 @@ const ROUPAS = [
   { camisa: 0xe8e6e0, calca: 0x1d2028, cabelo: 0x0f0d0c, saia: true }, { camisa: 0xd8a03c, calca: 0x4a5a78, cabelo: 0x241710 }, { camisa: 0x6d5a86, calca: 0x2c2c34, cabelo: 0x5a3a22, saia: true }, { camisa: 0x8fb0c8, calca: 0xc9bda4, cabelo: 0x1a1512 },
 ];
 export const roupa = (i) => ROUPAS[i % ROUPAS.length];
-// Quem vem de visita: o próximo gente() com caminhos põe esta pessoa no meio dos que passam
+// Quem vem de visita: o próximo gente() que tiver o caminho dela a põe para andar
 let visita = null; export const convidar = (tipo) => { visita = tipo; };
 
 // ---------- gestos ----------
@@ -36,6 +36,7 @@ const DURA = { reverencia: 1.4, aceno: 2.6 };
 
 // ---------- a multidão ----------
 // caminhos: [{ pts: [[x, z], ...], n, vel?, larg? }]: vai e volta pela linha, pela esquerda. chao(x, z) dá a altura.
+// { pts, n: 0, visita: true }: por onde anda quem vem de visita (convidar); tem de ser um lugar aonde quem joga chega.
 // ou { n, pose(t, i), parado?, tipo?: (i) => nome }: quem tem roteiro próprio; pose devolve { x, z, giro, d: metros andados, anda: 0 a 1, y?, esc? }.
 // Com parado, a pessoa não vai a lugar nenhum e aceita conversa.
 export function gente(cena, caminhos, { chao = () => 0, semente = 1, chuva = false, neve = false, quimonos = 0, sombra = true } = {}) {
@@ -46,10 +47,10 @@ export function gente(cena, caminhos, { chao = () => 0, semente = 1, chuva = fal
       tp: 0, t0: null, ritmo: 1, off: 0, vira: 0, yaw: 0, pitch: 0, g: GESTOS.nada(), gesto: "nada", tg: 0, para: rnd(8, 45), ate: 0, olha: 0, paciencia: 0, cede: -99, x: 0, z: 0, giro: 0, anda: 0 };
     if (!grupos.has(tipo)) grupos.set(tipo, []); grupos.get(tipo).push(p); todos.push(p); return p;
   }
-  for (const c of caminhos) {
+  let rota = null; for (const c of caminhos) {
     if (c.pose) { for (let i = 0; i < c.n; i++) novo({ pose: c.pose, i, parado: !!c.parado }, c.tipo?.(i)); continue; }
     const pts = c.pts.map(([x, z]) => new THREE.Vector2(x, z)), segs = []; let total = 0; for (let i = 1; i < pts.length; i++) { const d = pts[i].distanceTo(pts[i - 1]); segs.push([total, d, pts[i - 1], pts[i]]); total += d; }
-    const larg = c.larg ?? .8; let lider = null;
+    const larg = c.larg ?? .8; let lider = null; if (c.visita) rota = { segs, total };
     for (let i = 0; i < c.n; i++) {
       if (lider && r() < .4) { // anda junto com o anterior: casal, amigos, avó e neto
         const p = novo({ segs, total, fase: lider.fase + rnd(-.06, .06), vel: lider.vel, lado: lider.lado > larg * .5 ? lider.lado - .52 : lider.lado + .52, lider }, r() < .25 ? r() < .5 ? "crianca" : "menina" : undefined); if (TIPOS[p.tipo].alt) p.timido = false; lider.par = p; lider = null; continue;
@@ -57,8 +58,9 @@ export function gente(cena, caminhos, { chao = () => 0, semente = 1, chuva = fal
       const p = novo({ segs, total, fase: r() * total * 2, vel: (c.vel || 1.15) * rnd(.82, 1.2), lado: rnd(.2, 1) * larg }); p.vel *= TIPOS[p.tipo].passo || 1; lider = larg >= .7 ? p : null;
     }
   }
-  if (visita && todos.some(p => p.segs)) { // toma o lugar de alguém que passeia sozinho
-    const p = todos.filter(p => p.segs && !p.lider && !p.par && p.total > 8).sort((a, b) => b.total * b.lado - a.total * a.lado)[0]; if (p) { grupos.get(p.tipo).splice(grupos.get(p.tipo).indexOf(p), 1); Object.assign(p, { tipo: visita, alt: 1.02, timido: false, curioso: .9, ...vestir(visita, r) }); grupos.set(visita, [p]); visita = null; }
+  if (visita && rota) { // quem vem junto (com, em corpos.js) anda ao lado; de vez em quando os dois param e ele tira uma foto dela
+    const eu = { ...rota, fase: rota.total * .35, vel: .95, lado: .31 }, com = TIPOS[visita].com, p = novo(eu, visita); visita = null; Object.assign(p, { alt: 1.02, para: 6 });
+    if (com) p.par = Object.assign(novo({ ...eu, lado: -.27, lider: p, modelo: true }, com), { alt: .98 }); for (const q of [p, p.par]) if (q) Object.assign(q, { timido: false, curioso: .9 });
   }
   const mt = novoMaterial(), lotes = []; let k = 0;
   for (const [tipo, g] of grupos) {
@@ -96,6 +98,7 @@ export function gente(cena, caminhos, { chao = () => 0, semente = 1, chuva = fal
   // ---------- o jeito ----------
   // t: o mesmo relógio de posicionar. j: quem joga { x, z, dx, dz: para onde olha, erguida: câmera no olho, abre: meio ângulo do quadro, mira?: [x, z] de algo bonito }
   // livre(x, z): opcional, diz se dá para pisar ali. Sem ela o desvio é curto.
+  const para = (p, o) => { const a = Math.atan2(o.x - p.x, o.z - p.z) - p.giro; return Math.atan2(Math.sin(a), Math.cos(a)); }; // quanto p vira para ficar de frente para o
   function gesto(p, nome, t = p.t0 ?? 0) { if (p.gesto !== nome) { p.gesto = nome; p.tg = t; } }
   function reagir(t, j, livre = null) {
     const perto = [];
@@ -132,19 +135,23 @@ export function gente(cena, caminhos, { chao = () => 0, semente = 1, chuva = fal
         }
         if (t < p.espera) { if (j.erguida) { quer.ritmo = 0; encara = true; } else { p.espera = 0; gesto(p, "reverencia", t); } } else if (p.espera) { p.espera = 0; gesto(p, "reverencia", t); }
         // de vez em quando para: vê o celular, tira uma foto do lugar ou só olha
-        if (livreDe && !p.lider) { p.para -= p.dt; if (p.para < 0 && !p.ate && p.segs.length && Math.abs(p.off) < .1 && p.lado > .3) { p.ate = t + 4 + p.sorte * 6; p.faz = p.curioso > .6 ? "foto" : p.curioso > .25 ? "celular" : "vista"; } }
+        if (livreDe && !p.lider) { p.para -= p.dt; if (p.para < 0 && !p.ate && p.segs.length && Math.abs(p.off) < .1 && p.lado > .3 && (!p.par?.modelo || p.total - (hora(p, t) * p.vel + p.fase) % p.total > 4)) { p.ate = t + 4 + p.sorte * 6; p.faz = p.par?.modelo || p.curioso > .6 ? "foto" : p.curioso > .25 ? "celular" : "vista"; } }
         const chefe = p.lider || p;
         if (chefe.ate) {
-          if (t > chefe.ate) { if (chefe === p) { p.ate = 0; p.para = 18 + p.sorte * 45; } } else if (chefe === p) {
-            quer.ritmo = 0; if (p.faz === "celular") alvoGesto = "celular"; else { if (j.mira) { const m = Math.atan2(j.mira[0] - p.x, j.mira[1] - p.z) - p.giro; quer.vira = Math.atan2(Math.sin(m), Math.cos(m)); } if (p.faz === "foto") alvoGesto = "foto"; }
+          if (t > chefe.ate) { if (chefe === p) { p.ate = 0; p.para = p.par?.modelo ? 8 + p.sorte * 8 : 18 + p.sorte * 45; } } else if (chefe === p) {
+            quer.ritmo = 0; if (p.par?.modelo) { quer.vira = para(p, p.par); p.yawAlvo = 0; if (p.par.pronta) alvoGesto = "foto"; else p.ate = Math.min(p.ate + p.dt, t + 7); } else if (p.faz === "celular") alvoGesto = "celular"; else { if (j.mira) { const m = Math.atan2(j.mira[0] - p.x, j.mira[1] - p.z) - p.giro; quer.vira = Math.atan2(Math.sin(m), Math.cos(m)); } if (p.faz === "foto") alvoGesto = "foto"; }
           }
+          if (p.pronta) { quer.vira = para(p, chefe); alvoGesto = "paz"; }
         }
         // parados há tempo (esperando o sinal, na praça): alternam celular e olhar em volta
         if (p.pose && !anda && !p.fixo) { const c = (t * .06 + p.sorte * 9) % 1; if (c < .3 + p.sorte * .3 && !encara) alvoGesto = "celular"; }
-        if (p.lider || p.par) { const o = p.lider || p.par, c = Math.floor(t * .25 + p.sorte * 3); if (!alvoGesto && !encara && c % 3 === 0) { const m = Math.atan2(o.x - p.x, o.z - p.z) - p.giro; p.yawAlvo = clamp(Math.atan2(Math.sin(m), Math.cos(m)), -1, 1); if (p.lider && !(p.gesto in DURA) && p.sorte > .4) alvoGesto = "fala"; } else p.yawAlvo = null; }
+        if (p.lider || p.par) { const o = p.lider || p.par, c = Math.floor(t * .25 + p.sorte * 3); if (!alvoGesto && !encara && c % 3 === 0) { const m = Math.atan2(o.x - p.x, o.z - p.z) - p.giro; p.yawAlvo = clamp(Math.atan2(Math.sin(m), Math.cos(m)), -1, 1); if (p.lider && !(p.gesto in DURA) && p.sorte > .4) alvoGesto = "fala"; } else p.yawAlvo = p.pronta || p.par?.pronta ? 0 : null; }
       }
-      if (p.lider && !p.conversa) { quer.ritmo = Math.min(1, p.lider.ritmo); if (Math.abs(p.tp - p.lider.tp) > .05) p.tp += (p.lider.tp - p.tp) * Math.min(1, p.dt * 1.5); }
-      else if (p.par?.conversa) quer.ritmo = 0;
+      if (p.modelo) { // vai uns passos à frente, vira e posa; depois espera por ele e seguem juntos
+        const o = p.lider, foto = o.ate && t < o.ate && !o.conversa, frente = p.tp - o.tp; p.pronta = foto && (p.pronta || frente > 2.6 || Math.hypot(p.x - o.x, p.z - o.z) > 1.9);
+        if (p.conversa || t < p.posa || p.pronta) quer.ritmo = 0; else if (foto) quer.ritmo = 1; else if (frente > .15) quer.ritmo = 0; else { quer.ritmo = Math.min(1, o.ritmo); if (frente < -.05) p.tp -= frente * Math.min(1, p.dt * 1.5); }
+      } else if (p.lider && !p.conversa) { quer.ritmo = Math.min(1, p.lider.ritmo); if (Math.abs(p.tp - p.lider.tp) > .05) p.tp += (p.lider.tp - p.tp) * Math.min(1, p.dt * 1.5); }
+      else if (p.par?.conversa || t < p.par?.posa) quer.ritmo = 0;
 
       // o olhar: nota quem passa perto, olha um instante e segue a vida
       const nota = p.d < 1.8 + 2.4 * p.curioso && Math.abs(ang) < 1.5; if (nota && t > p.olha + 6 + 8 * p.sorte) p.olha = t;

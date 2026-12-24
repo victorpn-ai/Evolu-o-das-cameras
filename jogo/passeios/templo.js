@@ -135,7 +135,7 @@ export function montar({ cena, renderer, sit }) {
 
   // ---------- gente ----------
   const n = noite ? .45 : chuva ? .7 : 1, q = (v) => Math.max(1, Math.round(v * n));
-  const povo = B.gente(cena, [{ pts: [[-4.1, 46], [-4.1, -10.6]], n: q(13), larg: .9, vel: .7 }, { pts: [[4.1, 46], [4.1, -10.6]], n: q(13), larg: .6, vel: .7 }, { pts: [[-4.8, -10], [-4.8, -22.6]], n: q(4), larg: 1.3, vel: .4 }, { pts: [[4.8, -10], [4.8, -22.6]], n: q(4), larg: 1.3, vel: .4 }, { pts: [[-15.6, 43], [-15.6, 17.5]], n: q(5), larg: .7, vel: .6 }, { pts: [[16, 43], [16, 17.5]], n: q(4), larg: .7, vel: .6 },
+  const povo = B.gente(cena, [{ pts: [[4.1, 44], [4.1, -10]], n: 0, visita: true }, { pts: [[-4.1, 46], [-4.1, -10.6]], n: q(13), larg: .9, vel: .7 }, { pts: [[4.1, 46], [4.1, -10.6]], n: q(13), larg: .6, vel: .7 }, { pts: [[-4.8, -10], [-4.8, -22.6]], n: q(4), larg: 1.3, vel: .4 }, { pts: [[4.8, -10], [4.8, -22.6]], n: q(4), larg: 1.3, vel: .4 }, { pts: [[-15.6, 43], [-15.6, 17.5]], n: q(5), larg: .7, vel: .6 }, { pts: [[16, 43], [16, 17.5]], n: q(4), larg: .7, vel: .6 },
     { pts: [[-29.5, 21], [-29.5, 41]], n: q(5), larg: 1, vel: .5 }, { pts: [[-22, 16], [-31, 4], [-27, -14]], n: q(4), larg: .8, vel: .6 }, { pts: [[24.6, 44], [24.6, -14]], n: q(5), larg: .5, vel: .7 }], { chao, semente: 14, chuva, neve, quimonos: .3 });
   // quem já reza, um pouco para os lados: de mãos juntas, de frente para o altar. No pátio, quem para nos balcões e quem olha o pagode.
   const rezando = noite ? [[-3.4, -23.6]] : [[-3.5, -23.6], [3.3, -23.4], [-7.2, -23.8]]; rezando.forEach(([x, z], i) => B.pessoa(cena, x, PISO, z, Math.PI, B.roupa(i * 2 + 1), { braco: "prece" }));

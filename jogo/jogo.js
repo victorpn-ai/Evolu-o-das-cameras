@@ -1194,7 +1194,7 @@ function atualizarMira() {
   mira.classList.toggle("alvo", !!mirando);
   if (inspecao) dica.textContent = inspecao.teste.nome + "…";
   else if (segurando) dica.textContent = "Arraste para girar · números testam · C põe na sacola · roda aproxima · F abre no site · clique ou E devolve";
-  else if (mirando?.fregues) dica.textContent = "Clique ou E para falar com o freguês";
+  else if (mirando?.fregues) dica.textContent = `Clique ou E para falar com ${mirando.fregues.tipo === "tuanny" ? "a Tuanny" : "o freguês"}`;
   else if (mirando?.vendedor) dica.textContent = `Clique ou E para falar com ${VENDEDOR}` + (sacola.length ? ` · B paga ${ieneFmt(totalSacola())}` : "") + (noBalcao() ? " · V negocia" : "");
   else if (mirando) dica.textContent = (estDoAlvo(mirando)?.vitrine && !estDoAlvo(mirando).liberada ? `Clique ou E para pedir ao vendedor · ${mirando.userData.nome || "câmera"}` : `Clique ou E para pegar · ${mirando.userData.nome || "câmera"}`) + (noBalcao() ? " · V negocia" : "");
   else if (sacola.length && pertoDoCaixa()) dica.textContent = `B paga ${ieneFmt(totalSacola())} no caixa · V dá peças na troca · Tab mostra a sacola`;
@@ -1479,7 +1479,7 @@ function andarVendedor(dt) {
 const catalogoOnline = () => [...CATALOGO.filter(c => !MUSEU.has(c.id)).map(c => ({ id: c.id, nome: !c.b || c.b === "URSS" || c.n.includes(c.b) ? c.n : `${c.b} ${c.n}` })), ...Object.values(LENTES)]; // tudo o que se vende na internet
 // ---------- os outros fregueses (fregueses.js) ----------
 const fregueses = criarFregueses({
-  cena, fora: escada.cena, chao: (z, x) => x > ESTACAO.x0 && z < ESTACAO.z ? chaoDaEstacao(z) : escada.chao(z), embora: [[.5, ESTACAO.z + .75], [2.4, ESTACAO.z + 1.15], [ESTACAO.x0 + .7, ESTACAO.z + 1.15], [ESTACAO.x0 + .7, ESTACAO.z - 1.1], [ESTACAO.x0 + .7, .3]], vendedor, pecas: () => pecasAVenda(), porta: { x: (escada.vao.x0 + escada.vao.x1) / 2, fora: 5.2 }, caixa: { x: 1.35, z: -4.75 },
+  cena, fora: escada.cena, chao: (z, x) => x > ESTACAO.x0 && z < ESTACAO.z ? chaoDaEstacao(z) : escada.chao(z), embora: [[.5, ESTACAO.z + .75], [2.4, ESTACAO.z + 1.15], [ESTACAO.x0 + .7, ESTACAO.z + 1.15], [ESTACAO.x0 + .7, ESTACAO.z - 1.1], [ESTACAO.x0 + .7, .3]], vendedor, pecas: () => pecasAVenda(), porta: { x: (escada.vao.x0 + escada.vao.x1) / 2, fora: 5.2 }, caixa: { x: 1.35, z: -4.75 }, canto: { x: 1.42, z: -.72 },
   piso: { x0: XE, x1: XD, z0: -FUNDO, z1: -.3, livre: (x, z, f) => x > XE + f && x < XD - f && z > -FUNDO + f && z < -.1 && !solidos.some(([a, b, c, d]) => x > a - f && x < b + f && z > c - f && z < d + f) },
   podeVir: () => !tutorial.ativo() && !fechou(SAVE) && camera.position.z < 0 && (controles.isLocked || arrasto),
   aceita: (tipo) => !!visitaDe(SAVE.dia, "loja") && tipo === "victor",

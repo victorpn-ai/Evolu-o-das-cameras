@@ -88,7 +88,7 @@ export function montar({ cena, renderer, sit }) {
 
   // ---------- gente ----------
   const obst = [...daRua, ...postes.map(([x, z]) => [x, z, .45]), [-3.7, -5.9, .5], [3.72, 1.4, .7], [-3.55, -2.1, .7]];
-  const povo = B.gente(cena, [{ pts: [[-60, -20], [60, -20]], n: 9, larg: .4, vel: .9 }, { pts: [[-3.2, RUA + .8], [-3.25, 3], [-3.1, -1.2]], n: noite ? 1 : 2, larg: .1, vel: .8 }, { pts: [[-34, RUA + 1.4], [34, RUA + 1.4]], n: 4, larg: .22 }, { pts: [[-40, RUA + 10.32], [40, RUA + 10.32]], n: 5, larg: .16 }], { chao: (x, z) => z < -19 ? .1 : chao(x, z), semente: 33, chuva, neve });
+  const povo = B.gente(cena, [{ pts: [[-3.25, 10], [-3.25, 3], [-3.1, -1]], n: 0, visita: true }, { pts: [[-60, -20], [60, -20]], n: 9, larg: .4, vel: .9 }, { pts: [[-3.2, RUA + .8], [-3.25, 3], [-3.1, -1.2]], n: noite ? 1 : 2, larg: .1, vel: .8 }, { pts: [[-34, RUA + 1.4], [34, RUA + 1.4]], n: 4, larg: .22 }, { pts: [[-40, RUA + 10.32], [40, RUA + 10.32]], n: 5, larg: .16 }], { chao: (x, z) => z < -19 ? .1 : chao(x, z), semente: 33, chuva, neve });
   const aluna = [2.1, -5.1]; B.pessoa(cena, aluna[0], .02, aluna[1], 2.75, { camisa: 0xf2f0ea, calca: 0x2b3550, cabelo: 0x17110d, saia: true }, { braco: chuva ? "guarda" : "solto", guardaChuva: chuva ? 0x8fb7d9 : null, cachecol: sit.estacao === 3 ? 0xb5342b : null }); obst.push([...aluna, .4]);
   if (chuva) B.caindo(cena, "chuva", { n: 2800, centro: [0, -.2, -10] }).claridade(noite ? .3 : .8); if (neve) B.caindo(cena, "neve", { n: 3000, centro: [0, -.2, -10] }).claridade(noite ? .35 : 1);
   L.fechar();

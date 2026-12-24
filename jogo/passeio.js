@@ -12,7 +12,7 @@ import { atualizarPedidos, entregarPedidos, textoDo } from "./pedidos.js";
 import { iene } from "./carteira.js";
 import { valendo, efeitoDe } from "./sorte.js";
 import { tocar } from "./sons.js";
-import { criarPapo, visitaDe, RETRATO_DO_VICTOR } from "./papo.js";
+import { criarPapo, visitaDe, RETRATOS } from "./papo.js";
 import { convidar } from "./gente.js";
 
 export const CARTUCHO = { fotos: 10, preco: 900 }, CARTAO = 60; // instantânea: fotos por cartucho; digital: fotos por passeio
@@ -162,7 +162,7 @@ export function criarPasseios({ renderer, SAVE, FICHAS, LENTES, salvar, avisar, 
     const alguem = () => { const j = jog(); for (const g of povo) { const p = g.alcance(j); if (p) return p; } return null; };
     const posando = []; // [pessoa, assunto da foto]
     const papo = criarPapo({ SAVE, lugar: idLugar, hora, camera: () => P && { nome: P.nome, ano: P.ano, tipo: P.tipo },
-      posar(p) { p.posa = T + RETRATO; const a = { nome: p.tipo === "victor" ? RETRATO_DO_VICTOR : "Retrato na rua", p: [p.x, p.y + 1.3 * p.alt, p.z], r: .7 * p.alt, retrato: true }; lugar.assuntos.push(a); posando.push([p, a]); } });
+      posar(p) { p.posa = T + RETRATO; const a = { nome: RETRATOS[p.tipo] || "Retrato na rua", p: [p.x, p.y + 1.3 * p.alt, p.z], r: .7 * p.alt, retrato: true }; lugar.assuntos.push(a); posando.push([p, a]); } });
     const naCaixa = () => !!rezar && !!lugar.naCaixa?.(camera.position.x, camera.position.z);
     document.body.classList.add("no-passeio"); lugar.posicionar(T); preparar(perfilEscolhido());
     dispatchEvent(new CustomEvent("som:lugar", { detail: { lugar: idLugar, hora, tempo: sit.tempo, evento: sit.eventos[0] || null, acontecimento: sit.acontecimento, estacao: sit.estacao, camera, sinal: () => lugar.sinal?.(T) } }));

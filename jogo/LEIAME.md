@@ -37,7 +37,7 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 - `vendedor.js`: o Mori-san atrás do balcão (boneco low poly montado em código, gestos, cabeça que acompanha você, boca que segue o texto).
 - `corpos.js`: o corpo das pessoas (tipos em `TIPOS`, roupas, penteados, estampas) e o shader das juntas. Cada tipo tem uma malha de perto e outra de longe.
 - `gente.js`: o jeito das pessoas da rua, dos passeios e do templo (caminhar, desviar de você, parar, posar, gestos). `posicionar(t)` só depende do instante, por causa das fotos; as decisões ficam em `reagir()`, uma vez por quadro.
-- `papo.js`: as falas de quem passa e o pedido de retrato. O Victor aparece num lugar por dia (`visitaDe`); com `?victor` no endereço, em todos.
+- `papo.js`: as falas de quem passa e o pedido de retrato. O Victor aparece num lugar por dia (`visitaDe`); com `?victor` no endereço, em todos. A Tuanny vem com ele (`com`, em `corpos.js`): na loja espera perto da porta; nos passeios os dois andam pelo caminho marcado com `visita: true` em cada lugar.
 - `fregueses.js`: os outros clientes da loja (no máximo dois), que andam pelos corredores, olham as vitrines e abrem caminho. Não levam peças do estoque.
 - `conversa.js` e `conversa.css`: o que ele diz e a caixa de diálogo.
 - `ferramentas/conferir-atravessados.js` (na raiz do repositório): abre a loja e lista os objetos que se atravessam. Rode depois de mudar móveis, caixotes ou modelos. Cada modelo 3D precisa do campo `medidas` em `modelos.js`, para a loja reservar o espaço dele.

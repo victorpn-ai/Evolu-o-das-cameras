@@ -5,24 +5,37 @@
 import { TIPOS } from "./corpos.js";
 import { LUGARES, eventosDe, acontecimentoDe, proximos, tempoDe, estacao } from "./passeios/calendario.js";
 
-// O Victor, de quem é a ideia do jogo, está num lugar diferente a cada dia. Com ?victor no endereço, em todos.
+// O Victor, de quem é a ideia do jogo, e a Tuanny, que viaja com ele (com, em corpos.js), estão num lugar diferente a cada dia. Com ?victor no endereço, em todos.
 const RONDA = ["shibuya", "loja", "santuario", "templo", "rio", "parque", "mar"];
 export const visitaDe = (dia, lugar) => RONDA[dia % RONDA.length] === lugar || (typeof location !== "undefined" && /[?&]victor\b/.test(location.search)) ? "victor" : null;
-export const RETRATO_DO_VICTOR = "Retrato do Victor";
-const DO_VICTOR = {
-  oi: ["Opa! Você reparou em mim. Quase ninguém repara.", "E aí! Hoje eu vim de turista."],
-  quem: ["Victor. Este jogo é ideia minha. Começou com uma viagem ao Japão e horas demais dentro de loja de câmera usada.", "Eu apareço cada dia num lugar. Na loja também: o Mori-san já nem estranha."],
-  camera: ["Uma Canon A-1. Comprei aqui no Japão, usada, e não saiu mais do meu pescoço.", "Com ela eu fotografo em filme. A gente erra mais, mas olha melhor antes de clicar."],
+// Quem tem história própria: o cumprimento, as perguntas que se pode fazer, a resposta a quem pede um retrato e o nome dele na foto.
+const PROPRIOS = {
+  victor: {
+    oi: ["Opa! Você reparou em mim. Quase ninguém repara.", "E aí! Hoje eu vim de turista."], retrato: "Claro! Fico aqui paradinho. Assim está bom?", foto: "Retrato do Victor",
+    perguntas: [
+      ["Quem é você?", ["Victor. Este jogo é ideia minha. Começou com uma viagem ao Japão e horas demais dentro de loja de câmera usada.", "Eu apareço cada dia num lugar. Na loja também: o Mori-san já nem estranha."]],
+      ["Quem está com você?", ["A Tuanny, minha namorada. Ela espera em toda loja de câmera em que eu entro, e ainda sai bem em todas as fotos.", "A Tuanny. Todo lugar fica melhor com ela na frente. Aí eu peço só mais uma."]],
+      ["Que câmera é essa?", ["Uma Canon A-1. Comprei aqui no Japão, usada, e não saiu mais do meu pescoço.", "Com ela eu fotografo em filme. A gente erra mais, mas olha melhor antes de clicar."]],
+    ],
+  },
+  tuanny: {
+    oi: ["Oi! Peraí, acho que lá vem mais uma foto minha.", "Oi! Se procura o Victor, é o da câmera no pescoço."], retrato: "Mais uma? Já estou treinada. Assim está bom?", foto: "Retrato da Tuanny",
+    perguntas: [
+      ["Você está com o Victor?", ["Estou. Tuanny, prazer! Ele fotografa o lugar, e eu saio na frente do lugar.", "Viemos juntos. Quando ele entra numa loja de câmera, eu já sei: vou esperar."]],
+      ["Ele tira muita foto sua?", ["Em todo lugar que a gente vai. \"Fica ali, só mais uma.\" Nunca é só mais uma.", "Muitas. O bom é que eu lembro de cada lugar da viagem."]],
+    ],
+  },
 };
+export const RETRATOS = Object.fromEntries(Object.entries(PROPRIOS).map(([k, v]) => [k, v.foto]));
 
 const HORA_TXT = { manha: "de manhã", tarde: "no fim da tarde", noite: "à noite" };
 export const NOMES = {
-  victor: "Victor", aluno: "Estudante", menina: "Menina de vestido", acolchoado: "Pessoa de gorro", vestido: "Moça de vestido", casaco: "Moça de casaco", fones: "Pessoa de fones", corrida: "Pessoa correndo", turista: "Turista de óculos escuros", executiva: "Moça de terno", barba: "Moço de barba",
+  victor: "Victor", tuanny: "Tuanny", aluno: "Estudante", menina: "Menina de vestido", acolchoado: "Pessoa de gorro", vestido: "Moça de vestido", casaco: "Moça de casaco", fones: "Pessoa de fones", corrida: "Pessoa correndo", turista: "Turista de óculos escuros", executiva: "Moça de terno", barba: "Moço de barba",
   jovem: "Rapaz de mochila", moca: "Moça de bolsa", comum: "Alguém passeando", terno: "Moço de terno", mascara: "Pessoa de máscara", bone: "Rapaz de boné", estudante: "Estudante", fotografo: "Fotógrafo de chapéu",
   senhora: "Senhora de óculos", senhor: "Senhor de chapéu", crianca: "Criança de boné", quimono: "Pessoa de quimono",
 };
 const OI = {
-  victor: DO_VICTOR.oi, acolchoado: ["Oi! Não está com frio?", "Opa! Este casaco é um forno."], fones: ["Hã? Ah, desculpe, estava com música.", "Oi! Peraí, deixa eu abaixar o som."], corrida: ["Oi! Só um minuto… ufa.", "Rapidinho, que eu perco o ritmo!"], turista: ["Hi! Quer dizer, oi!", "Oi! Sabe onde fica a estação?"], barba: ["Fala! Tudo certo?", "Opa, bom te ver por aqui."],
+  victor: PROPRIOS.victor.oi, tuanny: PROPRIOS.tuanny.oi, acolchoado: ["Oi! Não está com frio?", "Opa! Este casaco é um forno."], fones: ["Hã? Ah, desculpe, estava com música.", "Oi! Peraí, deixa eu abaixar o som."], corrida: ["Oi! Só um minuto… ufa.", "Rapidinho, que eu perco o ritmo!"], turista: ["Hi! Quer dizer, oi!", "Oi! Sabe onde fica a estação?"], barba: ["Fala! Tudo certo?", "Opa, bom te ver por aqui."],
   jovem: ["Opa, tudo bem?", "E aí! Tirando foto?"], moca: ["Oi! Posso ajudar?", "Olá! Que dia, né?"], comum: ["Boa! Também está passeando?", "Oi, tudo bem?"], terno: ["Pois não? Tenho uns minutos até o trem.", "Sim? Estou no intervalo."],
   mascara: ["Oi! Desculpe a máscara, é alergia.", "Olá, tudo bem?"], bone: ["Fala! Beleza?", "Opa! Essa câmera é de verdade?"], estudante: ["Ah, oi! Eu devia estar estudando.", "Oi! Você é turista?"], fotografo: ["Ah, um colega! Boa luz hoje?", "Também veio fotografar? Fique à vontade, tem lugar para dois."],
   senhora: ["Ora, bom dia para você.", "Que gentileza parar para conversar."], senhor: ["Hum? Ah, olá. Eu venho aqui todo dia.", "Pode chegar, eu não mordo."], crianca: ["Oi! Eu tenho sete anos!", "Você é fotógrafo mesmo?"], quimono: ["Olá! Este quimono demora uma hora para vestir.", "Boa! Devagar, que com estas sandálias eu não corro."],
@@ -42,7 +55,7 @@ export function criarPapo(x) {
   const deHoje = () => { // o que uma pessoa daqui saberia contar
     const d = x.SAVE.dia, l = [], a = acontecimentoDe(d), e = eventosDe(d).filter(e => e.lugares.includes(x.lugar));
     if (a && a.lugar === x.lugar) l.push(a.hora === x.hora ? `Já viu? ${a.txt} É só hoje, corra lá!` : `Se puder, volte ${HORA_TXT[a.hora]}. Dizem que hoje tem uma coisa rara: ${a.nome.toLowerCase()}.`);
-    else if (a) l.push(`Minha irmã está em outro canto hoje: ${LUGARES[a.lugar].nome}. ${HORA_TXT[a.hora][0].toUpperCase() + HORA_TXT[a.hora].slice(1)} vai ter ${a.nome.toLowerCase()} por lá.`);
+    else if (a) l.push(`O melhor de hoje é em outro canto: ${LUGARES[a.lugar].nome}. ${HORA_TXT[a.hora][0].toUpperCase() + HORA_TXT[a.hora].slice(1)} vai ter ${a.nome.toLowerCase()} por lá.`);
     for (const v of e) l.push(`${v.nome}! ${v.txt}`);
     const p = proximos(d, 1)[0]; if (p) l.push(`${p.em === 1 ? "Amanhã" : `Daqui a ${p.em} dias`} tem ${p.e.nome.toLowerCase()}${p.e.lugares.length === 1 && LUGARES[p.e.lugares[0]] ? `, em ${LUGARES[p.e.lugares[0]].nome}` : ""}. Guarde filme para isso.`);
     const t = tempoDe(d); l.push(t === "sol" ? DO_TEMPO.sol[estacao(d)] : DO_TEMPO[t]);
@@ -52,19 +65,19 @@ export function criarPapo(x) {
   function daCamera(p) {
     const c = x.camera?.(); if (!c) return "Você veio passear sem câmera? Às vezes é o melhor jeito de olhar.";
     if (TIPOS[p.tipo]?.alt) return c.tipo === "digital" ? "Deixa eu ver a foto na telinha! Deixa!" : "Cadê a telinha? Quebrou?";
-    const velha = c.ano && c.ano < 1980, dono = ["fotografo", "senhor", "senhora", "victor"].includes(p.tipo);
+    const velha = c.ano && c.ano < 1980, dono = ["fotografo", "senhor", "senhora"].includes(p.tipo);
     if (dono && c.ano) return velha ? `É uma ${c.nome}? De ${c.ano}! ${p.tipo === "fotografo" ? "Não venda nunca. E teste o obturador de vez em quando, para ele não travar." : "Meu irmão tinha uma igual. Faz o mesmo barulhinho até hoje?"}` : `Uma ${c.nome}. Moderna para mim, mas quem faz a foto é o olho.`;
     return c.tipo === "filme" ? `Isso é filme? Uma ${c.nome}! E como você sabe se ficou boa? Ah, não sabe. Que coragem.` : c.tipo === "instantanea" ? "Dessas que cospem a foto? Eu adoro. A minha geladeira é cheia delas." : `Bonita a sua ${c.nome}. Eu só uso o celular, e nunca mais olho as fotos.`;
   }
   const volta = (p, txt) => ({ txt, opcoes: menu(p) });
   function menu(p) {
     const op = [];
-    if (p.tipo === "victor") for (const [pergunta, l] of [["Quem é você?", DO_VICTOR.quem], ["Que câmera é essa?", DO_VICTOR.camera]]) op.push([pergunta, () => { p[pergunta] = (p[pergunta] ?? -1) + 1; return volta(p, l[p[pergunta] % l.length]); }]);
+    const dele = PROPRIOS[p.tipo]; for (const [pergunta, l] of dele?.perguntas || []) op.push([pergunta, () => { p[pergunta] = (p[pergunta] ?? -1) + 1; return volta(p, l[p[pergunta] % l.length]); }]);
     op.push(["O que vale a pena ver aqui?", () => { const l = [...DO_LUGAR[x.lugar] || [], ...deHoje()], i = p.dica = p.dica ?? Math.floor(p.sorte * l.length); p.dica++; return volta(p, l[i % l.length]); }]);
-    op.push([x.camera?.() ? "O que acha da minha câmera?" : "Você fotografa também?", () => volta(p, daCamera(p))]);
+    if (!dele) op.push([x.camera?.() ? "O que acha da minha câmera?" : "Você fotografa também?", () => volta(p, daCamera(p))]);
     if (x.posar && x.camera?.() && !p.negou && !p.topou) op.push(["Posso tirar um retrato seu?", () => {
       if (p.timido) { p.negou = true; return volta(p, um(["Ai, não. Eu saio de olho fechado em todas.", "Melhor não, desculpe. Fotografe a paisagem, ela não pisca."], p)); }
-      p.topou = true; x.posar(p); return { txt: um(["Claro! Fico aqui paradinho. Assim está bom?", "Pode! Deixa eu só arrumar o cabelo. Pronto.", "Um retrato? Faz anos que ninguém me pede. Vamos lá."], p), opcoes: [["Perfeito, fique assim!", null]] };
+      p.topou = true; x.posar(p); return { txt: dele?.retrato || um(["Claro! Fico aqui paradinho. Assim está bom?", "Pode! Deixa eu só arrumar o cabelo. Pronto.", "Um retrato? Faz anos que ninguém me pede. Vamos lá."], p), opcoes: [["Perfeito, fique assim!", null]] };
     }]);
     op.push(["Até mais", null]); return op;
   }
