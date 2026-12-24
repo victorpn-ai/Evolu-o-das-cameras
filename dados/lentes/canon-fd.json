@@ -1,0 +1,1888 @@
+[
+ {
+  "id": "nfd-17-f4",
+  "nome": "Canon New FD 17mm f/4",
+  "marca": "Canon",
+  "encaixe": "Canon FD",
+  "tipo": "fixa",
+  "focal_min": 17,
+  "focal_max": 17,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1979,
+  "ano_fim": null,
+  "peso_g": 360,
+  "filtro_mm": 72,
+  "dist_min_foco_m": 0.25,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 6,
+  "construcao": "11 elementos em 9 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "arquitetura",
+   "viagem"
+  ],
+  "resumo": "A grande-angular extrema 'comum' da linha New FD, com ângulo de visão de 104° na diagonal. Pesa 360 g, menos que os 450 g da versão S.S.C. anterior, e usa filtro de 72 mm.",
+  "pontos_fortes": [
+   "Ângulo muito aberto sem ser olho de peixe",
+   "Foca a 25 cm, bom para exagerar o primeiro plano",
+   "Aceita filtro comum de 72 mm"
+  ],
+  "pontos_fracos": [
+   "f/4 deixa o visor mais escuro",
+   "Filtro de 72 mm, diferente dos 52 mm da maioria das New FD",
+   "Preço alto para uma FD"
+  ],
+  "dica_usada": "O elemento da frente é grande e exposto: procure riscos com a luz de lado. Na AE-1, na A-1 e nas séries T, o automático pede o anel em 'A': veja se ele entra e trava ali.",
+  "preco": {
+   "usd": [
+    330,
+    480
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 5 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 361,
+     "max": 505,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-fd",
+     "data": "2026-12-24",
+     "obs": "5 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: New FD17mm f/4",
+    "u": "https://global.canon/en/c-museum/product/nfd197.html"
+   },
+   {
+    "t": "Lista de especificações das lentes FD (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/canon/fd-lens-info.html"
+   },
+   {
+    "t": "Kamerastore: anúncios de lentes Canon FD",
+    "u": "https://kamerastore.com/en-us/collections/canon-fd"
+   }
+  ],
+  "confianca": "alta",
+  "notas_adaptacao": "Nas EOS de filme e DSLR (flange de 44 mm, contra 42 mm do FD) só foca no infinito com adaptador de vidro corretor, que piora a imagem. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "nfd-20-f28",
+  "nome": "Canon New FD 20mm f/2.8",
+  "marca": "Canon",
+  "encaixe": "Canon FD",
+  "tipo": "fixa",
+  "focal_min": 20,
+  "focal_max": 20,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1979,
+  "ano_fim": null,
+  "peso_g": 305,
+  "filtro_mm": 72,
+  "dist_min_foco_m": 0.25,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 6,
+  "construcao": "10 elementos em 9 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "arquitetura",
+   "rua"
+  ],
+  "resumo": "Grande-angular de 20 mm da linha New FD, com 10 elementos em 9 grupos. Pesa 305 g, 40 g a menos que a FD S.S.C. de 1973, e foca a 25 cm.",
+  "pontos_fortes": [
+   "Bem aberta e ainda luminosa, em f/2,8",
+   "Foco mínimo de 25 cm",
+   "Leve para a abertura"
+  ],
+  "pontos_fracos": [
+   "Filtro de 72 mm, grande para o tamanho da lente",
+   "Pouco oferecida, o que segura o preço"
+  ],
+  "dica_usada": "Olhe o vidro da frente com a luz de lado e confira se o anel de foco gira por igual até os 25 cm. Na AE-1, na A-1 e nas séries T, o automático pede o anel em 'A': veja se ele entra e trava ali.",
+  "preco": {
+   "usd": [
+    300,
+    480
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 480,
+     "max": 480,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-fd",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: New FD20mm f/2.8",
+    "u": "https://global.canon/en/c-museum/product/nfd198.html"
+   },
+   {
+    "t": "Lista de especificações das lentes FD (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/canon/fd-lens-info.html"
+   },
+   {
+    "t": "Kamerastore: anúncios de lentes Canon FD",
+    "u": "https://kamerastore.com/en-us/collections/canon-fd"
+   }
+  ],
+  "confianca": "alta",
+  "notas_adaptacao": "Nas EOS de filme e DSLR (flange de 44 mm, contra 42 mm do FD) só foca no infinito com adaptador de vidro corretor, que piora a imagem. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "nfd-24-f28",
+  "nome": "Canon New FD 24mm f/2.8",
+  "marca": "Canon",
+  "encaixe": "Canon FD",
+  "tipo": "fixa",
+  "focal_min": 24,
+  "focal_max": 24,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1979,
+  "ano_fim": null,
+  "peso_g": 240,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 0.3,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 6,
+  "construcao": "10 elementos em 9 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem",
+   "arquitetura"
+  ],
+  "resumo": "A 24 mm mais acessível da Canon para o encaixe FD. A versão New FD trocou o desenho de 9 elementos por um de 10 e caiu para 240 g. O filtro é o de 52 mm, igual ao das normais da linha.",
+  "pontos_fortes": [
+   "Compacta, com 240 g",
+   "Filtro de 52 mm, comum a quase toda a linha New FD",
+   "Foca a 30 cm"
+  ],
+  "pontos_fracos": [
+   "Seis lâminas, com desfoque anguloso ao fechar",
+   "Custa mais que a 28 mm f/2,8"
+  ],
+  "dica_usada": "Confira fungo e névoa contra a luz e o encaixe firme do filtro de 52 mm: rosca amassada indica queda. Na AE-1, na A-1 e nas séries T, o automático pede o anel em 'A': veja se ele entra e trava ali.",
+  "preco": {
+   "usd": [
+    130,
+    205
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 6 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 170,
+     "max": 213,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-fd",
+     "data": "2026-12-24",
+     "obs": "6 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: New FD24mm f/2.8",
+    "u": "https://global.canon/en/c-museum/product/nfd201.html"
+   },
+   {
+    "t": "Lista de especificações das lentes FD (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/canon/fd-lens-info.html"
+   },
+   {
+    "t": "Kamerastore: anúncios de lentes Canon FD",
+    "u": "https://kamerastore.com/en-us/collections/canon-fd"
+   }
+  ],
+  "confianca": "alta",
+  "notas_adaptacao": "Nas EOS de filme e DSLR (flange de 44 mm, contra 42 mm do FD) só foca no infinito com adaptador de vidro corretor, que piora a imagem. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "nfd-28-f28",
+  "nome": "Canon New FD 28mm f/2.8",
+  "marca": "Canon",
+  "encaixe": "Canon FD",
+  "tipo": "fixa",
+  "focal_min": 28,
+  "focal_max": 28,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1979,
+  "ano_fim": null,
+  "peso_g": 170,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 0.3,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 5,
+  "construcao": "7 elementos em 7 grupos",
+  "vedada": null,
+  "uso": [
+   "rua",
+   "viagem",
+   "paisagem",
+   "uso-geral"
+  ],
+  "resumo": "A grande-angular mais fácil de achar para AE-1 e A-1. Tem 7 elementos em 7 grupos e pesa só 170 g. Existe também uma 28 mm f/2, mais cara, e as antigas de trava por anel.",
+  "pontos_fortes": [
+   "Muito leve: 170 g",
+   "Barata e fácil de encontrar",
+   "Foco mínimo de 30 cm"
+  ],
+  "pontos_fracos": [
+   "Cinco lâminas",
+   "f/2,8 limita as fotos com pouca luz"
+  ],
+  "dica_usada": "É comum no mercado: dá para esperar uma sem fungo e com os anéis macios. Na AE-1, na A-1 e nas séries T, o automático pede o anel em 'A': veja se ele entra e trava ali.",
+  "preco": {
+   "usd": [
+    55,
+    110
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 18 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 59,
+     "max": 155,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-fd",
+     "data": "2026-12-24",
+     "obs": "18 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: New FD28mm f/2.8",
+    "u": "https://global.canon/en/c-museum/product/nfd203.html"
+   },
+   {
+    "t": "Lista de especificações das lentes FD (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/canon/fd-lens-info.html"
+   },
+   {
+    "t": "Kamerastore: anúncios de lentes Canon FD",
+    "u": "https://kamerastore.com/en-us/collections/canon-fd"
+   }
+  ],
+  "confianca": "alta",
+  "notas_adaptacao": "Nas EOS de filme e DSLR (flange de 44 mm, contra 42 mm do FD) só foca no infinito com adaptador de vidro corretor, que piora a imagem. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "nfd-35-f2",
+  "nome": "Canon New FD 35mm f/2",
+  "marca": "Canon",
+  "encaixe": "Canon FD",
+  "tipo": "fixa",
+  "focal_min": 35,
+  "focal_max": 35,
+  "ab_max": 2,
+  "ab_max_tele": 2,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1979,
+  "ano_fim": null,
+  "peso_g": 245,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 0.3,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 8,
+  "construcao": "10 elementos em 8 grupos",
+  "vedada": null,
+  "uso": [
+   "rua",
+   "documental",
+   "baixa-luz",
+   "viagem"
+  ],
+  "resumo": "Grande-angular moderada e luminosa. O desenho New FD tem 10 elementos em 8 grupos, diferente do das FD 35 mm f/2 de trava por anel, e pesa 245 g, 100 g a menos que a última S.S.C.",
+  "pontos_fortes": [
+   "f/2 para luz baixa",
+   "Oito lâminas",
+   "Foca a 30 cm"
+  ],
+  "pontos_fracos": [
+   "Bem mais cara que a 35 mm f/2,8",
+   "Aparece pouco à venda"
+  ],
+  "dica_usada": "Confirme no aro que é a f/2: por fora ela lembra a f/2,8, que vale menos. Teste a abertura em f/2 contra a luz. Na AE-1, na A-1 e nas séries T, o automático pede o anel em 'A': veja se ele entra e trava ali.",
+  "preco": {
+   "usd": [
+    120,
+    220
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 132,
+     "max": 132,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/canon-35mm-f2-fdn-canon-fd-t157765",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: New FD35mm f/2",
+    "u": "https://global.canon/en/c-museum/product/nfd204.html"
+   },
+   {
+    "t": "Lista de especificações das lentes FD (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/canon/fd-lens-info.html"
+   },
+   {
+    "t": "Kamerastore: anúncios de lentes Canon FD",
+    "u": "https://kamerastore.com/en-us/collections/canon-fd"
+   }
+  ],
+  "confianca": "alta",
+  "notas_adaptacao": "Nas EOS de filme e DSLR (flange de 44 mm, contra 42 mm do FD) só foca no infinito com adaptador de vidro corretor, que piora a imagem. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "nfd-35-f28",
+  "nome": "Canon New FD 35mm f/2.8",
+  "marca": "Canon",
+  "encaixe": "Canon FD",
+  "tipo": "fixa",
+  "focal_min": 35,
+  "focal_max": 35,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1979,
+  "ano_fim": null,
+  "peso_g": 165,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 0.35,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 5,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "rua",
+   "viagem",
+   "documental"
+  ],
+  "resumo": "A 35 mm simples da linha New FD: 6 elementos em 5 grupos e 165 g. Foi lançada em junho de 1979 por ¥24.000, uma das lentes mais baratas da linha.",
+  "pontos_fortes": [
+   "Uma das mais leves do sistema: 165 g",
+   "Filtro de 52 mm",
+   "Preço baixo"
+  ],
+  "pontos_fracos": [
+   "Cinco lâminas",
+   "Só um ponto mais aberta que muitos zooms da época"
+  ],
+  "dica_usada": "Lente simples e barata: não vale pagar conserto. Prefira uma já limpa e com as lâminas secas. Na AE-1, na A-1 e nas séries T, o automático pede o anel em 'A': veja se ele entra e trava ali.",
+  "preco": {
+   "usd": [
+    50,
+    95
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 74,
+     "max": 74,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/canon-35mm-f2-8-fdn-canon-fd-t131213",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: New FD35mm f/2.8",
+    "u": "https://global.canon/en/c-museum/product/nfd205.html"
+   },
+   {
+    "t": "Lista de especificações das lentes FD (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/canon/fd-lens-info.html"
+   },
+   {
+    "t": "Kamerastore: anúncios de lentes Canon FD",
+    "u": "https://kamerastore.com/en-us/collections/canon-fd"
+   }
+  ],
+  "confianca": "alta",
+  "notas_adaptacao": "Nas EOS de filme e DSLR (flange de 44 mm, contra 42 mm do FD) só foca no infinito com adaptador de vidro corretor, que piora a imagem. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "nfd-50-f18",
+  "nome": "Canon New FD 50mm f/1.8",
+  "marca": "Canon",
+  "encaixe": "Canon FD",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 1.8,
+  "ab_max_tele": 1.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1979,
+  "ano_fim": null,
+  "peso_g": 170,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 0.6,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 5,
+  "construcao": "6 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "rua",
+   "baixa-luz"
+  ],
+  "resumo": "A normal que acompanhou muitas AE-1 e A-1 e a lente FD mais fácil de achar hoje. Tem 6 elementos em 4 grupos, 170 g e cinco lâminas. É a única New FD sem o tratamento S.S.C., segundo a Wikipédia.",
+  "pontos_fortes": [
+   "A opção mais barata para começar no sistema FD",
+   "Pequena e leve: 170 g",
+   "f/1,8 basta para luz de interior"
+  ],
+  "pontos_fracos": [
+   "Sem o tratamento S.S.C. das outras New FD",
+   "Cinco lâminas",
+   "Foco mínimo de 60 cm"
+  ],
+  "dica_usada": "Existem muitas à venda: recuse fungo, óleo nas lâminas ou anel duro e espere a próxima. Na AE-1, na A-1 e nas séries T, o automático pede o anel em 'A': veja se ele entra e trava ali.",
+  "preco": {
+   "usd": [
+    35,
+    75
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 187 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 32,
+     "max": 116,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-fd",
+     "data": "2026-12-24",
+     "obs": "187 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: New FD50mm f/1.8",
+    "u": "https://global.canon/en/c-museum/product/nfd210.html"
+   },
+   {
+    "t": "Lista de especificações das lentes FD (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/canon/fd-lens-info.html"
+   },
+   {
+    "t": "Kamerastore: anúncios de lentes Canon FD",
+    "u": "https://kamerastore.com/en-us/collections/canon-fd"
+   }
+  ],
+  "confianca": "alta",
+  "notas_adaptacao": "Nas EOS de filme e DSLR (flange de 44 mm, contra 42 mm do FD) só foca no infinito com adaptador de vidro corretor, que piora a imagem. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "fd-50-f18-sc",
+  "nome": "Canon FD 50mm f/1.8 S.C. (versão II)",
+  "marca": "Canon",
+  "encaixe": "Canon FD",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 1.8,
+  "ab_max_tele": 1.8,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1976,
+  "ano_fim": null,
+  "peso_g": 200,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 0.6,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 5,
+  "construcao": "6 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "rua",
+   "baixa-luz"
+  ],
+  "resumo": "A normal de entrada da fase FD de trava por anel, com tratamento S.C. Esta é a segunda versão, de março de 1976, com 200 g e cinco lâminas; a primeira, de 1973, pesa 255 g e tem seis. Veio em kits da AE-1.",
+  "pontos_fortes": [
+   "Costuma ser a FD mais barata de todas",
+   "Serve em qualquer câmera FD",
+   "f/1,8"
+  ],
+  "pontos_fracos": [
+   "Trava por anel é mais lenta que a baioneta das New FD",
+   "Só fecha até f/16",
+   "Foco mínimo de 60 cm"
+  ],
+  "dica_usada": "Gire o anel cromado de trás com a lente fora da câmera: ele deve ficar preso, e só gira ao encaixar. O automático da AE-1 e da A-1 pede o anel na marca verde: veja se ele entra e trava ali.",
+  "preco": {
+   "usd": [
+    30,
+    60
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 88 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 27,
+     "max": 85,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-fd",
+     "data": "2026-12-24",
+     "obs": "88 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: FD50mm f/1.8 S.C. (II)",
+    "u": "https://global.canon/en/c-museum/product/fd155.html"
+   },
+   {
+    "t": "Lista de especificações das lentes FD (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/canon/fd-lens-info.html"
+   },
+   {
+    "t": "Kamerastore: anúncios de lentes Canon FD",
+    "u": "https://kamerastore.com/en-us/collections/canon-fd"
+   }
+  ],
+  "confianca": "alta",
+  "notas_adaptacao": "Nas EOS de filme e DSLR (flange de 44 mm, contra 42 mm do FD) só foca no infinito com adaptador de vidro corretor, que piora a imagem. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "nfd-50-f14",
+  "nome": "Canon New FD 50mm f/1.4",
+  "marca": "Canon",
+  "encaixe": "Canon FD",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 1.4,
+  "ab_max_tele": 1.4,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1979,
+  "ano_fim": null,
+  "peso_g": 235,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 0.45,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 8,
+  "construcao": "7 elementos em 6 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "baixa-luz",
+   "rua",
+   "uso-geral"
+  ],
+  "resumo": "A Canon a chama de 'padrão das lentes padrão', pelo equilíbrio de cor próximo do valor de referência ISO. O desenho vem da FL 50 mm f/1,4 II. Pesa 235 g, contra 305 g da FD S.S.C., e fecha até f/22.",
+  "pontos_fortes": [
+   "f/1,4 com oito lâminas",
+   "Mais leve que a S.S.C. de 1973",
+   "Filtro de 52 mm"
+  ],
+  "pontos_fracos": [
+   "Custa o dobro ou o triplo da f/1,8",
+   "Foco manual exige cuidado em f/1,4"
+  ],
+  "dica_usada": "Compare com a f/1,8 antes de pagar o dobro. Olhe as lâminas em f/22 e o vidro de trás contra a luz. Na AE-1, na A-1 e nas séries T, o automático pede o anel em 'A': veja se ele entra e trava ali.",
+  "preco": {
+   "usd": [
+    90,
+    190
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 15 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 156,
+     "max": 224,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-fd",
+     "data": "2026-12-24",
+     "obs": "15 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: New FD50mm f/1.4",
+    "u": "https://global.canon/en/c-museum/product/nfd209.html"
+   },
+   {
+    "t": "Lista de especificações das lentes FD (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/canon/fd-lens-info.html"
+   },
+   {
+    "t": "Kamerastore: anúncios de lentes Canon FD",
+    "u": "https://kamerastore.com/en-us/collections/canon-fd"
+   }
+  ],
+  "confianca": "alta",
+  "notas_adaptacao": "Nas EOS de filme e DSLR (flange de 44 mm, contra 42 mm do FD) só foca no infinito com adaptador de vidro corretor, que piora a imagem. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "nfd-50-f12l",
+  "nome": "Canon New FD 50mm f/1.2L",
+  "marca": "Canon",
+  "encaixe": "Canon FD",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 1.2,
+  "ab_max_tele": 1.2,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1980,
+  "ano_fim": null,
+  "peso_g": 380,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 0.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 8,
+  "construcao": "8 elementos em 6 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "baixa-luz",
+   "documental"
+  ],
+  "resumo": "A normal da série L no encaixe FD, com 8 elementos em 6 grupos e elemento asférico. Pesa 380 g. Não confunda com a New FD 50 mm f/1,2 sem 'L', de dezembro de 1980, que tem 7 elementos e pesa 315 g.",
+  "pontos_fortes": [
+   "f/1,2",
+   "Elemento asférico da série L",
+   "Compacta para a abertura, com filtro de 52 mm"
+  ],
+  "pontos_fracos": [
+   "Cara",
+   "Profundidade de campo mínima em f/1,2",
+   "Só fecha até f/16"
+  ],
+  "dica_usada": "Confira o 'L' e o filete vermelho na frente: a versão comum vale bem menos. Na AE-1, na A-1 e nas séries T, o automático pede o anel em 'A': veja se ele entra e trava ali.",
+  "preco": {
+   "usd": [
+    500,
+    750
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 741,
+     "max": 741,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/canon-50mm-f1-2-l-fdn-canon-fd-t135646",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: New FD50mm f/1.2L",
+    "u": "https://global.canon/en/c-museum/product/nfd208.html"
+   },
+   {
+    "t": "Lista de especificações das lentes FD (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/canon/fd-lens-info.html"
+   },
+   {
+    "t": "Kamerastore: anúncios de lentes Canon FD",
+    "u": "https://kamerastore.com/en-us/collections/canon-fd"
+   }
+  ],
+  "confianca": "alta",
+  "notas_adaptacao": "Nas EOS de filme e DSLR (flange de 44 mm, contra 42 mm do FD) só foca no infinito com adaptador de vidro corretor, que piora a imagem. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "fd-55-f12-ssc",
+  "nome": "Canon FD 55mm f/1.2 S.S.C.",
+  "marca": "Canon",
+  "encaixe": "Canon FD",
+  "tipo": "fixa",
+  "focal_min": 55,
+  "focal_max": 55,
+  "ab_max": 1.2,
+  "ab_max_tele": 1.2,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1973,
+  "ano_fim": null,
+  "peso_g": 565,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 0.6,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 8,
+  "construcao": "7 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "baixa-luz"
+  ],
+  "resumo": "Normal muito luminosa da fase de trava por anel, com 7 elementos em 5 grupos e tratamento S.S.C. É a versão sem elemento asférico: as 'AL' e 'ASPHERICAL' têm 8 elementos e custam muito mais. A Canon informa 565 g; outra lista traz 510 g.",
+  "pontos_fortes": [
+   "f/1,2 por bem menos que a 50 mm f/1,2L",
+   "Oito lâminas",
+   "Corpo de metal"
+  ],
+  "pontos_fracos": [
+   "Pesada para uma normal",
+   "Foco mínimo de 60 cm",
+   "Filtro de 58 mm"
+  ],
+  "dica_usada": "Leia a inscrição inteira: 'ASPHERICAL' muda o preço por completo. Veja se há névoa nos elementos internos. O automático da AE-1 e da A-1 pede o anel na marca verde: veja se ele entra e trava ali.",
+  "preco": {
+   "usd": [
+    200,
+    320
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 315,
+     "max": 315,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/canon-55mm-f1-2-s-s-c-canon-fd-t162927",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: FD55mm f/1.2 S.S.C.",
+    "u": "https://global.canon/en/c-museum/product/fd159.html"
+   },
+   {
+    "t": "Lista de especificações das lentes FD (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/canon/fd-lens-info.html"
+   },
+   {
+    "t": "Kamerastore: anúncios de lentes Canon FD",
+    "u": "https://kamerastore.com/en-us/collections/canon-fd"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "Nas EOS de filme e DSLR (flange de 44 mm, contra 42 mm do FD) só foca no infinito com adaptador de vidro corretor, que piora a imagem. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "nfd-50-f35-macro",
+  "nome": "Canon New FD 50mm f/3.5 Macro",
+  "marca": "Canon",
+  "encaixe": "Canon FD",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 32,
+  "cobertura": "full frame",
+  "ano": 1979,
+  "ano_fim": null,
+  "peso_g": 235,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 0.232,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 6,
+  "construcao": "6 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "macro",
+   "produto",
+   "documental"
+  ],
+  "resumo": "Macro normal da linha New FD. Sozinha chega à metade do tamanho real, com foco a 23 cm; o tubo FD 25 leva ao tamanho real. Tem 6 elementos em 4 grupos, pesa 235 g e fecha até f/32.",
+  "pontos_fortes": [
+   "Preço baixo para uma macro da Canon",
+   "Boa para copiar documentos e negativos",
+   "Fecha até f/32"
+  ],
+  "pontos_fracos": [
+   "f/3,5 é escura para uso geral",
+   "Precisa do tubo FD 25 para chegar a 1:1"
+  ],
+  "dica_usada": "Pergunte pelo tubo FD 25, vendido à parte, e gire o foco até o fim: o tubo interno não pode ter folga. Na AE-1, na A-1 e nas séries T, o automático pede o anel em 'A': veja se ele entra e trava ali.",
+  "preco": {
+   "usd": [
+    45,
+    85
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 14 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 43,
+     "max": 62,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-fd",
+     "data": "2026-12-24",
+     "obs": "14 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: New Macro FD50mm f/3.5",
+    "u": "https://global.canon/en/c-museum/product/nfd212.html"
+   },
+   {
+    "t": "Lista de especificações das lentes FD (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/canon/fd-lens-info.html"
+   },
+   {
+    "t": "Kamerastore: anúncios de lentes Canon FD",
+    "u": "https://kamerastore.com/en-us/collections/canon-fd"
+   }
+  ],
+  "confianca": "alta",
+  "notas_adaptacao": "Nas EOS de filme e DSLR (flange de 44 mm, contra 42 mm do FD) só foca no infinito com adaptador de vidro corretor, que piora a imagem. Em mirrorless basta um adaptador simples, com foco e abertura manuais.",
+  "especial": "macro"
+ },
+ {
+  "id": "nfd-85-f18",
+  "nome": "Canon New FD 85mm f/1.8",
+  "marca": "Canon",
+  "encaixe": "Canon FD",
+  "tipo": "fixa",
+  "focal_min": 85,
+  "focal_max": 85,
+  "ab_max": 1.8,
+  "ab_max_tele": 1.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1979,
+  "ano_fim": null,
+  "peso_g": 345,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 0.85,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 8,
+  "construcao": "6 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "baixa-luz",
+   "casamento"
+  ],
+  "resumo": "A tele curta de retrato da linha New FD. Mantém os 6 elementos em 4 grupos da FD S.S.C. de 1974 num corpo de 345 g, com filtro de 52 mm e foco a 85 cm.",
+  "pontos_fortes": [
+   "Focal clássica de retrato com f/1,8",
+   "Oito lâminas",
+   "Bem mais leve e barata que a 85 mm f/1,2L"
+  ],
+  "pontos_fracos": [
+   "Procurada: custa várias vezes o preço de uma 50 mm f/1,8",
+   "Aparece pouco em lojas"
+  ],
+  "dica_usada": "Em lente deste preço, fungo e riscos pesam muito: olhe os dois lados contra a luz antes de pagar. Na AE-1, na A-1 e nas séries T, o automático pede o anel em 'A': veja se ele entra e trava ali.",
+  "preco": {
+   "usd": [
+    190,
+    370
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 6 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 199,
+     "max": 416,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-fd",
+     "data": "2026-12-24",
+     "obs": "6 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: New FD85mm f/1.8",
+    "u": "https://global.canon/en/c-museum/product/nfd214.html"
+   },
+   {
+    "t": "Lista de especificações das lentes FD (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/canon/fd-lens-info.html"
+   },
+   {
+    "t": "Kamerastore: anúncios de lentes Canon FD",
+    "u": "https://kamerastore.com/en-us/collections/canon-fd"
+   }
+  ],
+  "confianca": "alta",
+  "notas_adaptacao": "Nas EOS de filme e DSLR (flange de 44 mm, contra 42 mm do FD) só foca no infinito com adaptador de vidro corretor, que piora a imagem. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "nfd-85-f12l",
+  "nome": "Canon New FD 85mm f/1.2L",
+  "marca": "Canon",
+  "encaixe": "Canon FD",
+  "tipo": "fixa",
+  "focal_min": 85,
+  "focal_max": 85,
+  "ab_max": 1.2,
+  "ab_max_tele": 1.2,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1980,
+  "ano_fim": null,
+  "peso_g": 680,
+  "filtro_mm": 72,
+  "dist_min_foco_m": 0.9,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 8,
+  "construcao": "8 elementos em 6 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "baixa-luz",
+   "casamento"
+  ],
+  "resumo": "A lente de retrato da série L no encaixe FD: 8 elementos em 6 grupos, elemento asférico e 680 g. Sucede a FD 85 mm f/1,2 S.S.C. ASPHERICAL, de 1976, hoje peça de colecionador.",
+  "pontos_fortes": [
+   "f/1,2 em 85 mm, com desfoque muito forte",
+   "Elemento asférico da série L",
+   "Oito lâminas"
+  ],
+  "pontos_fracos": [
+   "Pesa quase 700 g",
+   "Filtro de 72 mm",
+   "Foco difícil de acertar em f/1,2"
+  ],
+  "dica_usada": "O vidro de trás fica quase no fim da lente e risca com facilidade: olhe primeiro ali. Na AE-1, na A-1 e nas séries T, o automático pede o anel em 'A': veja se ele entra e trava ali.",
+  "preco": {
+   "usd": [
+    550,
+    850
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 665,
+     "max": 665,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/canon-85mm-f1-2-l-fdn-canon-fd-t153904",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: New FD85mm f/1.2L",
+    "u": "https://global.canon/en/c-museum/product/nfd213.html"
+   },
+   {
+    "t": "Lista de especificações das lentes FD (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/canon/fd-lens-info.html"
+   },
+   {
+    "t": "Kamerastore: anúncios de lentes Canon FD",
+    "u": "https://kamerastore.com/en-us/collections/canon-fd"
+   }
+  ],
+  "confianca": "alta",
+  "notas_adaptacao": "Nas EOS de filme e DSLR (flange de 44 mm, contra 42 mm do FD) só foca no infinito com adaptador de vidro corretor, que piora a imagem. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "fd-100-f28-ssc",
+  "nome": "Canon FD 100mm f/2.8 S.S.C.",
+  "marca": "Canon",
+  "encaixe": "Canon FD",
+  "tipo": "fixa",
+  "focal_min": 100,
+  "focal_max": 100,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1973,
+  "ano_fim": null,
+  "peso_g": 360,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 1,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 8,
+  "construcao": "5 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem",
+   "rua"
+  ],
+  "resumo": "Tele curta da fase de trava por anel, com 5 elementos em 5 grupos e tratamento S.S.C. Pesa 360 g, 70 g menos que a primeira FD 100 mm, de 1971. A New FD de 1979 mantém o desenho de cinco elementos e pesa 270 g.",
+  "pontos_fortes": [
+   "Retrato por menos que uma 85 mm f/1,8",
+   "Oito lâminas",
+   "Filtro de 55 mm, o mesmo da 50 mm S.S.C."
+  ],
+  "pontos_fracos": [
+   "f/2,8 desfoca menos que a 85 mm",
+   "Foco mínimo de 1 m"
+  ],
+  "dica_usada": "Confira o anel de trava, os anéis de foco e abertura e se há névoa entre os elementos. O automático da AE-1 e da A-1 pede o anel na marca verde: veja se ele entra e trava ali.",
+  "preco": {
+   "usd": [
+    80,
+    170
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 10 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 140,
+     "max": 187,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-fd",
+     "data": "2026-12-24",
+     "obs": "10 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: FD100mm f/2.8 S.S.C.",
+    "u": "https://global.canon/en/c-museum/product/fd165.html"
+   },
+   {
+    "t": "Lista de especificações das lentes FD (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/canon/fd-lens-info.html"
+   },
+   {
+    "t": "Kamerastore: anúncios de lentes Canon FD",
+    "u": "https://kamerastore.com/en-us/collections/canon-fd"
+   }
+  ],
+  "confianca": "alta",
+  "notas_adaptacao": "Nas EOS de filme e DSLR (flange de 44 mm, contra 42 mm do FD) só foca no infinito com adaptador de vidro corretor, que piora a imagem. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "nfd-100-f4-macro",
+  "nome": "Canon New FD 100mm f/4 Macro",
+  "marca": "Canon",
+  "encaixe": "Canon FD",
+  "tipo": "fixa",
+  "focal_min": 100,
+  "focal_max": 100,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 32,
+  "cobertura": "full frame",
+  "ano": 1979,
+  "ano_fim": null,
+  "peso_g": 455,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 0.45,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 6,
+  "construcao": "5 elementos em 3 grupos",
+  "vedada": null,
+  "uso": [
+   "macro",
+   "produto",
+   "retrato"
+  ],
+  "resumo": "Macro de 100 mm: 5 elementos em 3 grupos, 455 g e foco a 45 cm. Chega à metade do tamanho real sozinha e a 1:1 com o tubo FD 50. A distância maior que a da 50 mm ajuda a iluminar o assunto.",
+  "pontos_fortes": [
+   "Mais espaço até o assunto que a macro de 50 mm",
+   "Serve também para retrato",
+   "Fecha até f/32"
+  ],
+  "pontos_fracos": [
+   "f/4 escurece o visor",
+   "Precisa do tubo FD 50 para chegar a 1:1"
+  ],
+  "dica_usada": "Estenda o foco até o fim e balance de leve: folga no tubo interno tira a nitidez de perto. Na AE-1, na A-1 e nas séries T, o automático pede o anel em 'A': veja se ele entra e trava ali.",
+  "preco": {
+   "usd": [
+    100,
+    185
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 4 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 165,
+     "max": 190,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-fd",
+     "data": "2026-12-24",
+     "obs": "4 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: New Macro FD100mm f/4",
+    "u": "https://global.canon/en/c-museum/product/nfd218.html"
+   },
+   {
+    "t": "Lista de especificações das lentes FD (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/canon/fd-lens-info.html"
+   },
+   {
+    "t": "Kamerastore: anúncios de lentes Canon FD",
+    "u": "https://kamerastore.com/en-us/collections/canon-fd"
+   }
+  ],
+  "confianca": "alta",
+  "notas_adaptacao": "Nas EOS de filme e DSLR (flange de 44 mm, contra 42 mm do FD) só foca no infinito com adaptador de vidro corretor, que piora a imagem. Em mirrorless basta um adaptador simples, com foco e abertura manuais.",
+  "especial": "macro"
+ },
+ {
+  "id": "nfd-135-f2",
+  "nome": "Canon New FD 135mm f/2",
+  "marca": "Canon",
+  "encaixe": "Canon FD",
+  "tipo": "fixa",
+  "focal_min": 135,
+  "focal_max": 135,
+  "ab_max": 2,
+  "ab_max_tele": 2,
+  "ab_min": 32,
+  "cobertura": "full frame",
+  "ano": 1980,
+  "ano_fim": null,
+  "peso_g": 670,
+  "filtro_mm": 72,
+  "dist_min_foco_m": 1.3,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 8,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "esporte",
+   "baixa-luz"
+  ],
+  "resumo": "Tele luminosa lançada em maio de 1980, com 6 elementos em 5 grupos. A Canon diz que distribuiu a potência entre os elementos para chegar a f/2 num corpo curto. Pesa 670 g (660 g em outra lista) e usa filtro de 72 mm.",
+  "pontos_fortes": [
+   "f/2 em 135 mm, para esporte de salão e retrato",
+   "Oito lâminas",
+   "Curta para a abertura"
+  ],
+  "pontos_fracos": [
+   "Cara e pouco oferecida",
+   "Foco manual exige prática em f/2"
+  ],
+  "dica_usada": "Teste o foco em f/2 num ponto a 2 m e confira batidas no para-sol embutido. Na AE-1, na A-1 e nas séries T, o automático pede o anel em 'A': veja se ele entra e trava ali.",
+  "preco": {
+   "usd": [
+    380,
+    650
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 450,
+     "max": 651,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-fd",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: New FD135mm f/2",
+    "u": "https://global.canon/en/c-museum/product/nfd219.html"
+   },
+   {
+    "t": "Lista de especificações das lentes FD (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/canon/fd-lens-info.html"
+   },
+   {
+    "t": "Kamerastore: anúncios de lentes Canon FD",
+    "u": "https://kamerastore.com/en-us/collections/canon-fd"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "Nas EOS de filme e DSLR (flange de 44 mm, contra 42 mm do FD) só foca no infinito com adaptador de vidro corretor, que piora a imagem. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "nfd-135-f28",
+  "nome": "Canon New FD 135mm f/2.8",
+  "marca": "Canon",
+  "encaixe": "Canon FD",
+  "tipo": "fixa",
+  "focal_min": 135,
+  "focal_max": 135,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 32,
+  "cobertura": "full frame",
+  "ano": 1979,
+  "ano_fim": null,
+  "peso_g": 395,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 1.3,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 8,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem",
+   "esporte"
+  ],
+  "resumo": "Tele média da linha New FD, com 6 elementos em 5 grupos, oito lâminas e 395 g. Fica entre a f/3,5, mais leve e barata, e a f/2, que custa várias vezes mais.",
+  "pontos_fortes": [
+   "Boa abertura por preço baixo",
+   "Oito lâminas",
+   "Filtro de 52 mm"
+  ],
+  "pontos_fracos": [
+   "Foco mínimo de 1,3 m",
+   "70 g a mais que a f/3,5"
+  ],
+  "dica_usada": "Veja se o para-sol embutido desliza e para no lugar, e se há fungo no grupo de trás. Na AE-1, na A-1 e nas séries T, o automático pede o anel em 'A': veja se ele entra e trava ali.",
+  "preco": {
+   "usd": [
+    60,
+    140
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 128,
+     "max": 146,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-fd",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: New FD135mm f/2.8",
+    "u": "https://global.canon/en/c-museum/product/nfd220.html"
+   },
+   {
+    "t": "Lista de especificações das lentes FD (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/canon/fd-lens-info.html"
+   },
+   {
+    "t": "Kamerastore: anúncios de lentes Canon FD",
+    "u": "https://kamerastore.com/en-us/collections/canon-fd"
+   }
+  ],
+  "confianca": "alta",
+  "notas_adaptacao": "Nas EOS de filme e DSLR (flange de 44 mm, contra 42 mm do FD) só foca no infinito com adaptador de vidro corretor, que piora a imagem. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "nfd-135-f35",
+  "nome": "Canon New FD 135mm f/3.5",
+  "marca": "Canon",
+  "encaixe": "Canon FD",
+  "tipo": "fixa",
+  "focal_min": 135,
+  "focal_max": 135,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 32,
+  "cobertura": "full frame",
+  "ano": 1979,
+  "ano_fim": null,
+  "peso_g": 325,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 1.3,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 6,
+  "construcao": "4 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "A 135 mm mais simples da linha New FD: 4 elementos em 4 grupos, seis lâminas e 325 g. Tem quatro elementos, como a FD S.C. (II), de 1976. É uma das teles mais baratas do sistema.",
+  "pontos_fortes": [
+   "Muito barata",
+   "Leve para uma tele: 325 g",
+   "Filtro de 52 mm"
+  ],
+  "pontos_fracos": [
+   "f/3,5 pede luz ou filme rápido",
+   "Seis lâminas"
+  ],
+  "dica_usada": "Custa tão pouco que só vale comprar limpa: conserto sai mais caro que outra lente. Na AE-1, na A-1 e nas séries T, o automático pede o anel em 'A': veja se ele entra e trava ali.",
+  "preco": {
+   "usd": [
+    25,
+    60
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 27,
+     "max": 53,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-fd",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: New FD135mm f/3.5",
+    "u": "https://global.canon/en/c-museum/product/nfd221.html"
+   },
+   {
+    "t": "Lista de especificações das lentes FD (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/canon/fd-lens-info.html"
+   },
+   {
+    "t": "Kamerastore: anúncios de lentes Canon FD",
+    "u": "https://kamerastore.com/en-us/collections/canon-fd"
+   }
+  ],
+  "confianca": "alta",
+  "notas_adaptacao": "Nas EOS de filme e DSLR (flange de 44 mm, contra 42 mm do FD) só foca no infinito com adaptador de vidro corretor, que piora a imagem. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "nfd-200-f4",
+  "nome": "Canon New FD 200mm f/4",
+  "marca": "Canon",
+  "encaixe": "Canon FD",
+  "tipo": "fixa",
+  "focal_min": 200,
+  "focal_max": 200,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 32,
+  "cobertura": "full frame",
+  "ano": 1979,
+  "ano_fim": null,
+  "peso_g": 440,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 1.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 8,
+  "construcao": "7 elementos em 6 grupos",
+  "vedada": null,
+  "uso": [
+   "viagem",
+   "esporte",
+   "vida-selvagem"
+  ],
+  "resumo": "Tele de 200 mm com 7 elementos em 6 grupos. Pesa 440 g, contra 675 g da FD S.S.C., e o foco mínimo caiu de 2,5 para 1,5 m. Usa o filtro de 52 mm da maior parte da linha.",
+  "pontos_fortes": [
+   "200 mm por preço de lente comum",
+   "Leve: 440 g",
+   "Foca a 1,5 m"
+  ],
+  "pontos_fracos": [
+   "f/4 pede luz ou filme rápido",
+   "Exige tempos curtos para não tremer"
+  ],
+  "dica_usada": "Confira o foco no infinito, olhando um ponto bem longe, e se há fungo no vidro de trás. Na AE-1, na A-1 e nas séries T, o automático pede o anel em 'A': veja se ele entra e trava ali.",
+  "preco": {
+   "usd": [
+    35,
+    80
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 3 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 27,
+     "max": 53,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-fd",
+     "data": "2026-12-24",
+     "obs": "3 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: New FD200mm f/4",
+    "u": "https://global.canon/en/c-museum/product/nfd224.html"
+   },
+   {
+    "t": "Lista de especificações das lentes FD (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/canon/fd-lens-info.html"
+   },
+   {
+    "t": "Kamerastore: anúncios de lentes Canon FD",
+    "u": "https://kamerastore.com/en-us/collections/canon-fd"
+   }
+  ],
+  "confianca": "alta",
+  "notas_adaptacao": "Nas EOS de filme e DSLR (flange de 44 mm, contra 42 mm do FD) só foca no infinito com adaptador de vidro corretor, que piora a imagem. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "nfd-300-f4",
+  "nome": "Canon New FD 300mm f/4",
+  "marca": "Canon",
+  "encaixe": "Canon FD",
+  "tipo": "fixa",
+  "focal_min": 300,
+  "focal_max": 300,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 32,
+  "cobertura": "full frame",
+  "ano": 1979,
+  "ano_fim": null,
+  "peso_g": 945,
+  "filtro_mm": 34,
+  "dist_min_foco_m": 3,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": "6 elementos em 6 grupos",
+  "vedada": null,
+  "uso": [
+   "vida-selvagem",
+   "esporte"
+  ],
+  "resumo": "Tele de 300 mm sem elementos especiais, com 6 elementos em 6 grupos e 945 g. O filtro de 34 mm vai numa gaveta perto do encaixe. A versão L, de 1980, tem 7 elementos e pesa 1.060 g.",
+  "pontos_fortes": [
+   "Muito mais barata que as 300 mm da série L",
+   "Nove lâminas",
+   "Menos de 1 kg"
+  ],
+  "pontos_fracos": [
+   "Foco mínimo de 3 m",
+   "Precisa de apoio ou tempo curto",
+   "Filtro de gaveta, de 34 mm"
+  ],
+  "dica_usada": "Confira se a gaveta do filtro está presente e fecha bem: sem ela pode entrar luz. Na AE-1, na A-1 e nas séries T, o automático pede o anel em 'A': veja se ele entra e trava ali.",
+  "preco": {
+   "usd": [
+    90,
+    190
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 94,
+     "max": 94,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/canon-300mm-f4-fdn-canon-fd-t162862",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: New FD300mm f/4",
+    "u": "https://global.canon/en/c-museum/product/nfd227.html"
+   },
+   {
+    "t": "Lista de especificações das lentes FD (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/canon/fd-lens-info.html"
+   },
+   {
+    "t": "Kamerastore: anúncios de lentes Canon FD",
+    "u": "https://kamerastore.com/en-us/collections/canon-fd"
+   }
+  ],
+  "confianca": "alta",
+  "notas_adaptacao": "Nas EOS de filme e DSLR (flange de 44 mm, contra 42 mm do FD) só foca no infinito com adaptador de vidro corretor, que piora a imagem. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "nfd-35-70-f4",
+  "nome": "Canon New FD 35-70mm f/4",
+  "marca": "Canon",
+  "encaixe": "Canon FD",
+  "tipo": "zoom",
+  "focal_min": 35,
+  "focal_max": 70,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1979,
+  "ano_fim": null,
+  "peso_g": 315,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 0.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 6,
+  "construcao": "8 elementos em 8 grupos",
+  "vedada": null,
+  "uso": [
+   "viagem",
+   "uso-geral",
+   "rua"
+  ],
+  "resumo": "Zoom padrão de abertura constante, com 8 elementos em 8 grupos e 315 g. Cobre da grande-angular moderada à tele curta e foca a 50 cm. Houve uma versão com autofoco próprio, a 35-70 mm f/4 AF, de 1981.",
+  "pontos_fortes": [
+   "f/4 em toda a faixa",
+   "Substitui três lentes pequenas",
+   "Barata"
+  ],
+  "pontos_fracos": [
+   "f/4 é escura para interiores",
+   "Seis lâminas"
+  ],
+  "dica_usada": "Gire o zoom com a lente apontada para baixo: se ela correr sozinha, está com folga. Poeira interna é comum em zooms. Na AE-1, na A-1 e nas séries T, o automático pede o anel em 'A': veja se ele entra e trava ali.",
+  "preco": {
+   "usd": [
+    35,
+    75
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 15 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 35,
+     "max": 72,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-fd",
+     "data": "2026-12-24",
+     "obs": "15 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: New FD35-70mm f/4",
+    "u": "https://global.canon/en/c-museum/product/nfd243.html"
+   },
+   {
+    "t": "Lista de especificações das lentes FD (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/canon/fd-lens-info.html"
+   },
+   {
+    "t": "Kamerastore: anúncios de lentes Canon FD",
+    "u": "https://kamerastore.com/en-us/collections/canon-fd"
+   }
+  ],
+  "confianca": "alta",
+  "notas_adaptacao": "Nas EOS de filme e DSLR (flange de 44 mm, contra 42 mm do FD) só foca no infinito com adaptador de vidro corretor, que piora a imagem. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "nfd-35-70-f35-45",
+  "nome": "Canon New FD 35-70mm f/3.5-4.5",
+  "marca": "Canon",
+  "encaixe": "Canon FD",
+  "tipo": "zoom",
+  "focal_min": 35,
+  "focal_max": 70,
+  "ab_max": 3.5,
+  "ab_max_tele": 4.5,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1983,
+  "ano_fim": null,
+  "peso_g": 200,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 0.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 8,
+  "construcao": "9 elementos em 8 grupos",
+  "vedada": null,
+  "uso": [
+   "viagem",
+   "uso-geral"
+  ],
+  "resumo": "Zoom compacto lançado em março de 1983, com 9 elementos em 8 grupos e só 200 g. Era a opção leve e barata para as câmeras das séries A e T.",
+  "pontos_fortes": [
+   "Mais leve que a 50 mm f/1,4: 200 g",
+   "Uma das FD mais baratas",
+   "Filtro de 52 mm"
+  ],
+  "pontos_fracos": [
+   "Abertura cai para f/4,5 na ponta tele",
+   "Construção mais simples que a da 35-70 mm f/4"
+  ],
+  "dica_usada": "Confira folga no tubo do zoom e se a abertura responde nas duas pontas. Na AE-1, na A-1 e nas séries T, o automático pede o anel em 'A': veja se ele entra e trava ali.",
+  "preco": {
+   "usd": [
+    25,
+    55
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 6 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 24,
+     "max": 51,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-fd",
+     "data": "2026-12-24",
+     "obs": "6 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: New FD35-70mm f/3.5-4.5",
+    "u": "https://global.canon/en/c-museum/product/nfd242.html"
+   },
+   {
+    "t": "Lista de especificações das lentes FD (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/canon/fd-lens-info.html"
+   },
+   {
+    "t": "Kamerastore: anúncios de lentes Canon FD",
+    "u": "https://kamerastore.com/en-us/collections/canon-fd"
+   }
+  ],
+  "confianca": "alta",
+  "notas_adaptacao": "Nas EOS de filme e DSLR (flange de 44 mm, contra 42 mm do FD) só foca no infinito com adaptador de vidro corretor, que piora a imagem. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "nfd-35-105-f35",
+  "nome": "Canon New FD 35-105mm f/3.5",
+  "marca": "Canon",
+  "encaixe": "Canon FD",
+  "tipo": "zoom",
+  "focal_min": 35,
+  "focal_max": 105,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1981,
+  "ano_fim": null,
+  "peso_g": 600,
+  "filtro_mm": 72,
+  "dist_min_foco_m": 1.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 5,
+  "construcao": "15 elementos em 13 grupos",
+  "vedada": null,
+  "uso": [
+   "viagem",
+   "uso-geral",
+   "retrato"
+  ],
+  "resumo": "Zoom de faixa longa com f/3,5 constante, 15 elementos em 13 grupos e 600 g. A 35-105 mm f/3,5-4,5, de dezembro de 1985, é outra lente: menor, com 345 g e filtro de 58 mm.",
+  "pontos_fortes": [
+   "De 35 a 105 mm sem perder abertura",
+   "Cobre viagem e retrato"
+  ],
+  "pontos_fracos": [
+   "Pesada e com filtro de 72 mm",
+   "Foco normal só a partir de 1,5 m",
+   "Cinco lâminas"
+  ],
+  "dica_usada": "São 15 elementos: olhe contra a luz nas duas pontas do zoom, porque a névoa interna se esconde numa delas. Na AE-1, na A-1 e nas séries T, o automático pede o anel em 'A': veja se ele entra e trava ali.",
+  "preco": {
+   "usd": [
+    65,
+    130
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 5 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 65,
+     "max": 96,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-fd",
+     "data": "2026-12-24",
+     "obs": "5 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: New FD35-105mm f/3.5",
+    "u": "https://global.canon/en/c-museum/product/nfd245.html"
+   },
+   {
+    "t": "Lista de especificações das lentes FD (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/canon/fd-lens-info.html"
+   },
+   {
+    "t": "Kamerastore: anúncios de lentes Canon FD",
+    "u": "https://kamerastore.com/en-us/collections/canon-fd"
+   }
+  ],
+  "confianca": "alta",
+  "notas_adaptacao": "Nas EOS de filme e DSLR (flange de 44 mm, contra 42 mm do FD) só foca no infinito com adaptador de vidro corretor, que piora a imagem. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ },
+ {
+  "id": "nfd-70-210-f4",
+  "nome": "Canon New FD 70-210mm f/4",
+  "marca": "Canon",
+  "encaixe": "Canon FD",
+  "tipo": "zoom",
+  "focal_min": 70,
+  "focal_max": 210,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 32,
+  "cobertura": "full frame",
+  "ano": 1980,
+  "ano_fim": null,
+  "peso_g": 705,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 1.2,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 8,
+  "construcao": "12 elementos em 9 grupos",
+  "vedada": null,
+  "uso": [
+   "viagem",
+   "esporte",
+   "retrato"
+  ],
+  "resumo": "O tele-zoom popular do sistema FD, com 12 elementos em 9 grupos e f/4 constante, lançado em outubro de 1980. Um único anel de empurrar e girar faz zoom e foco. A Canon informa 705 g; outra lista traz 645 g.",
+  "pontos_fortes": [
+   "f/4 em toda a faixa",
+   "Muito comum e barato",
+   "Foca a 1,2 m"
+  ],
+  "pontos_fracos": [
+   "O anel de empurrar pode correr sozinho com o uso",
+   "Pesado para câmeras pequenas como a AE-1"
+  ],
+  "dica_usada": "Aponte para cima e para baixo: se o anel escorrega, o mecanismo está gasto. É comum, então dá para escolher. Na AE-1, na A-1 e nas séries T, o automático pede o anel em 'A': veja se ele entra e trava ali.",
+  "preco": {
+   "usd": [
+    35,
+    75
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 8 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 39,
+     "max": 85,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/canon-fd",
+     "data": "2026-12-24",
+     "obs": "8 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Canon Camera Museum: New FD70-210mm f/4",
+    "u": "https://global.canon/en/c-museum/product/nfd250.html"
+   },
+   {
+    "t": "Lista de especificações das lentes FD (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/canon/fd-lens-info.html"
+   },
+   {
+    "t": "Kamerastore: anúncios de lentes Canon FD",
+    "u": "https://kamerastore.com/en-us/collections/canon-fd"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "Nas EOS de filme e DSLR (flange de 44 mm, contra 42 mm do FD) só foca no infinito com adaptador de vidro corretor, que piora a imagem. Em mirrorless basta um adaptador simples, com foco e abertura manuais."
+ }
+]

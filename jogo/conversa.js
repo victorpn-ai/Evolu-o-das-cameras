@@ -35,6 +35,13 @@ const PROCURAS = [
   ["Uma digital", (e) => e.camera && e.digital, "digital"],
   ["Uma lente", (e) => !!e.lente, "lente"],
 ];
+// Tipos de lente que o Mori-san procura para uma câmera (distância focal em mm)
+const TIPOS_DE_LENTE = [
+  ["Uma grande-angular", (l) => l.tipo === "fixa" && l.focal_max <= 35],
+  ["Uma normal, de uns 50 mm", (l) => l.tipo === "fixa" && l.focal_max > 35 && l.focal_max <= 60],
+  ["Uma tele", (l) => l.tipo === "fixa" && l.focal_max > 60],
+  ["Um zoom", (l) => l.tipo === "zoom"],
+];
 const DICAS = [
   "Comece pela luz. Segure a lente contra a lâmpada: se aparecer uma teia branca lá dentro, é fungo, e fungo volta.",
   "Dispare em 1 segundo e conte. Mola velha fica preguiçosa, e em 1/1000 você nem percebe.",
@@ -128,7 +135,9 @@ export function criarFalas(x) {
   }
 
   function procurar() {
-    return { txt: "O que você tem em mente?", opcoes: [...PROCURAS.map(([t, f, nome]) => [t, () => achar(f, nome)]), ["Deixa, outra coisa", () => menu("Diga.")]] };
+    // lente para as câmeras que você tem: as três últimas que trocam de lente
+    const minhas = [...new Set(x.SAVE.compras.filter(c => c.tipo !== "lente").map(c => c.id).reverse())].map(id => x.FICHAS[id]).filter(c => c && !lenteFixa(c)).slice(0, 3);
+    return { txt: "O que você tem em mente?", opcoes: [...minhas.map(c => [`Uma lente para a minha ${nomeDe({ camera: c })}`, () => lentePara(c)]), ...PROCURAS.map(([t, f, nome]) => [t, () => achar(f, nome)]), ["Deixa, outra coisa", () => menu("Diga.")]] };
   }
   function achar(filtro, nome) {
     const l = x.pecas().filter(p => filtro(p.est) && !p.est.junk && !p.est.vitrine);
@@ -153,11 +162,20 @@ export function criarFalas(x) {
     if (c && !lenteFixa(c)) r.opcoes.unshift(["Que lente serve nela?", () => lentePara(c)]);
     return r;
   }
-  function lentePara(c) {
-    const l = x.pecas().filter(p => p.est.lente && !p.est.vitrine && serve(p.est.lente, c).k === "direto"), boas = l.filter(p => !p.est.junk);
-    if (l.length) { const p = barata(boas.length ? boas : l); return volta(`Tenho ${l.length} que ${l.length === 1 ? "encaixa" : "encaixam"} direto. A mais em conta${p.est.junk ? " é junk: a" : " é a"} ${nomeDe(p.est)}, ${ondeFica(p)}, por ${p.est.preco}.`); }
+  const serveNela = (p, c) => p.est.lente && !p.est.vitrine && serve(p.est.lente, c).k === "direto";
+  // quais: um dos TIPOS_DE_LENTE, ou nada para qualquer lente
+  function lentePara(c, quais = null) {
+    const l = x.pecas().filter(p => serveNela(p, c) && (!quais || quais(p.est.lente))), boas = l.filter(p => !p.est.junk);
+    if (l.length) {
+      const p = barata(boas.length ? boas : l), f = p.est.lente; x.apontar?.(p);
+      const r = volta(`${quais ? "Desse tipo tenho" : "Tenho"} ${l.length} que ${l.length === 1 ? "encaixa" : "encaixam"} direto. A mais em conta${p.est.junk ? " é junk: a" : " é a"} ${f.nome}, ${ondeFica(p)}, por ${p.est.preco}.` + (quais ? "" : " Quer um tipo certo?"));
+      // os outros tipos que há na loja para essa câmera
+      const todas = quais ? x.pecas().filter(q => serveNela(q, c)) : l;
+      r.opcoes.unshift(...TIPOS_DE_LENTE.filter(([, t]) => t !== quais && todas.some(q => t(q.est.lente))).map(([nome, t]) => [nome, () => lentePara(c, t)]));
+      return r;
+    }
     const a = x.pecas().filter(p => p.est.lente && serve(p.est.lente, c).k === "adaptador");
-    if (a.length) { const p = barata(a); return volta(`Direto, nenhuma hoje. Com adaptador dá para usar a ${nomeDe(p.est)}, ${ondeFica(p)}, por ${p.est.preco}.`); }
+    if (a.length) { const p = barata(a); x.apontar?.(p); return volta(`Direto, nenhuma hoje. Com adaptador dá para usar a ${nomeDe(p.est)}, ${ondeFica(p)}, por ${p.est.preco}.`); }
     return volta("Hoje não tenho nada que sirva nela. Volte outro dia, lente aparece toda hora.");
   }
   const dica = () => { const t = DICAS[m.dica++ % DICAS.length]; x.gravar?.(); return { txt: t, opcoes: [["Tem mais alguma dica?", dica], ["Outra coisa…", () => menu("Diga.")], ["Obrigado, até mais", null]] }; };

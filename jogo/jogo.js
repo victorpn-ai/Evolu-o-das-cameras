@@ -66,7 +66,7 @@ for (const url of ["../dados/cameras.json", "dados/cameras.json"]) {
 }
 for (const c of CATALOGO) FICHAS[c.id] = c;
 // lentes do site: um arquivo por grupo em dados/lentes/ (os que começam com "_" são exemplos)
-const ARQ_LENTES = ["canon", "nikon", "leica-zeiss", "medio-formato", "outras", "vintage"];
+const ARQ_LENTES = ["canon", "canon-fd", "nikon", "leica-zeiss", "medio-formato", "outras", "vintage"];
 const LENTES = {};
 for (const pasta of ["../dados/lentes/", "dados/lentes/"]) {
   const lotes = await Promise.all(ARQ_LENTES.map(a => fetch(pasta + a + ".json").then(r => r.ok ? r.json() : []).catch(() => [])));
@@ -1094,8 +1094,10 @@ function mostrarFicha(u) {
   const cp = q(".compat"); cp.replaceChildren();
   if (l) {
     cp.append(el("h3", "Compatibilidade"));
+    const minhas = [...new Set(SAVE.compras.filter(x => x.tipo !== "lente").map(x => x.id))].map(id => FICHAS[id]).filter(x => x && serve(l, x).k === "direto");
+    if (minhas.length) cp.append(el("div", `Encaixa direto na sua ${minhas.map(nomeCamera).join(", ")}.`, "fit direto"));
     if (ultimaCamera) { const f = serve(l, ultimaCamera); cp.append(el("div", f.txt, "fit " + f.k)); }
-    else cp.append(el("div", "Pegue uma câmera e depois esta lente para ver se servem juntas.", "fraco"));
+    else if (!minhas.length) cp.append(el("div", "Pegue uma câmera e depois esta lente para ver se servem juntas.", "fraco"));
     const cams = [...new Map(naLoja().filter(x => x.camera).map(x => [x.camera.id, x.camera])).values()];
     const dir = cams.filter(x => serve(l, x).k === "direto"), ad = cams.filter(x => serve(l, x).k === "adaptador");
     cp.append(el("div", `Na loja agora: encaixa direto em ${dir.length} ${dir.length === 1 ? "câmera" : "câmeras"}` + (ad.length ? ` e em mais ${ad.length} com adaptador.` : ".") + (dir.length ? ` Ex.: ${dir.slice(0, 3).map(nomeCamera).join(", ")}.` : "")));
@@ -1411,7 +1413,7 @@ const conversa = montarConversa({
 });
 const falas = criarFalas({
   tutorial: () => tutorial.fala(),
-  SAVE, sacola, ultima: () => ultimaPeca, gravar: () => { salvar(SAVE); atualizarBolso(); }, pagar: () => pagar(), abrirBalcao: () => { conversa.fechar(); abrirBalcao(); },
+  SAVE, FICHAS, sacola, ultima: () => ultimaPeca, gravar: () => { salvar(SAVE); atualizarBolso(); }, pagar: () => pagar(), abrirBalcao: () => { conversa.fechar(); abrirBalcao(); },
   apontar: ({ x, y, z }) => { vendedor.gesto("mostra"); vendedor.olhar(x, y, z, 2.5); },
   mudouPreco() { for (const { p, est } of sacola) p.userData.preco = est.preco; salvar(SAVE); atualizarBolso(); },
   // peças à venda agora, com o lugar delas na loja (sem repetir as que têm modelo solto e sem as da sacola)
