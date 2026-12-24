@@ -34,3 +34,12 @@ Segundo o próprio catálogo, são modelos gerados por IA. Páginas em `https://
 | copiadora.glb | office-photocopier |
 | freezer.glb | chest-freezer |
 | lixeiras.glb | public-recycling-bin-station |
+| hortensia.glb | flowering-hydrangea-shrub |
+| geranio.glb | potted-red-geranium |
+| vaso-hortensia.glb | potted-pink-hydrangea |
+| limoeiro.glb | potted-lemon-tree |
+| cica.glb | potted-sago-palm |
+| palmeira.glb | windmill-palm-tree |
+| lontra.glb | sea-otter |
+| gato.glb | tabby-house-cat |
+| gaivota.glb | seagull |
