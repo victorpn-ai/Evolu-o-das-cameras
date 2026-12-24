@@ -49,6 +49,9 @@ export function lentesPara(ficha, compras, LENTES) {
 }
 
 // ---------- câmera ----------
+// Quem tem flash embutido entre as de lente trocável, pela ficha de cada fabricante. DSLR amadora costuma ter; as listas são as exceções.
+const COM_FLASH = new Set("e5 e500 e3000n nf65 nf401 nf601 nf50 nf60 nf80 nd600 nd700 nd750 nd800 nd810 m3 m5 m6 m50 r10 r50 nj1 nj5 nz50 nz50ii pq em10 nex7 a6000 a6100 a6300 a6400 pg1 gh1 gh2 gh3 gh4 gx7 g100 xe1 xt30 xt30ii xt50 xs10 xs20".split(" "));
+const SEM_FLASH = new Set("nd500 k3iii a99 leicaq leicaq2 leicaq3 gr3 rx1rii zv1 zv1ii lx100 lx100ii gfx100rf".split(" "));
 // Perfil pronto para fotografar. compra: a peça do save; ficha: do catálogo; daLente: um item de lentesPara (null = lente do kit).
 export function perfilDe(compra, ficha, daLente = null) {
   const c = ficha, t = c.t || "", y = c.y || 1970, inst = t === "Instantânea", digital = /CMOS|CCD|Sensor/i.test(c.s || "") && !inst, filme = !digital && !inst;
@@ -64,6 +67,7 @@ export function perfilDe(compra, ficha, daLente = null) {
   let isoMax = 0; if (digital) { isoMax = y <= 2003 ? 400 : y <= 2008 ? 1600 : y <= 2013 ? 6400 : y <= 2019 ? 12800 : 25600; if (crop >= 2.5) isoMax = Math.min(isoMax, y <= 2013 ? 1600 : 6400); }
   const isos = []; for (let i = 100; i <= isoMax; i *= 2) isos.push(i);
   const forma = /^DSLR/.test(t) ? "foto-espelho" : slr ? "disparo-espelho" : compacta ? "foto-compacta" : /Mirrorless/.test(t) ? "foto-cortina" : "disparo-central";
+  const flash = !SEM_FLASH.has(c.id) && (COM_FLASH.has(c.id) || compacta && (y >= 1978 || digital) || inst || digital && !medio && c.tr !== "P" && crop > 1.4 && /DSLR/.test(t));
   return {
     id: c.id, nome: compra?.nome || (c.n.startsWith(c.b || "\0") ? c.n : `${c.b || ""} ${c.n}`.trim()), ano: y, tipoNome: t, compra, ficha: c, lente: L, daLente,
     tipo: inst ? "instantanea" : digital ? "digital" : "filme", w, h, crop, formato: medio ? "120" : "135", poses: inst ? 10 : medio ? 12 : /meio-quadro/.test(c.s) ? 48 : 24,
@@ -71,9 +75,19 @@ export function perfilDe(compra, ficha, daLente = null) {
     af: afCamera && !L.manual && !def.has("af"), focoFixo: caixa || inst && y > 1990 ? 1 : 0, zona: visor === "janela" && !afCamera,
     auto: auto && !(def.has("fotometro") && !digital) || soAuto, soAuto, fotometro: fotometro && !def.has("fotometro"), manual: !soAuto,
     tempos: TEMPOS.filter(x => x >= max * .99 && x <= (caixa ? 1 / 50 : compacta && filme || inst ? 2 : digital ? 30 : y < 1955 ? 1 : filme ? 8 : 30)), aberturas: () => [],
-    flash: compacta && (y >= 1978 || digital) || inst || digital && c.tr !== "P" && /DSLR|Mirrorless/.test(t), carimbo: filme && compacta && y >= 1985 && y <= 2008, defeitos: def, morta: def.has("obturador") || def.has("liga"),
+    flash, carimbo: filme && compacta && y >= 1985 && y <= 2008, defeitos: def, morta: def.has("obturador") || def.has("liga"),
+    // o tempo mais curto em que a cortina abre inteira; obturador central sincroniza em qualquer um
+    sinc: slr || /DSLR|Mirrorless|SLT/.test(t) || telem && !compacta ? digital ? 1 / 250 : y < 1980 ? 1 / 60 : 1 / 125 : 0, sapata: !inst && !caixa && y >= 1950 && !(compacta && flash),
   };
 }
+// O flash avulso do quiosque: serve nas câmeras com sapata. gn: número-guia em metros, com ISO 100.
+export const FLASH = { nome: "Flash Hikari 28", preco: 3800, gn: 28 };
+export function comFlash(p, flash) {
+  if (!p) return p; const avulso = !!flash && p.sapata, embutido = p.flash; if (!avulso && !embutido) return p;
+  const caixa = /Caixa/.test(p.tipoNome); return { ...p, flash: true, flashAvulso: avulso, gn: avulso ? FLASH.gn : caixa ? 10 : p.crop > 2 ? 9 : 12, recarga: avulso ? 2.4 : caixa ? 5 : 3.4, dosa: !caixa }; // dosa: mede a própria luz e não estoura quem está perto
+}
+// Até onde o flash alcança, em metros
+export const alcanceDoFlash = (p, n, iso) => p.gn * Math.sqrt(iso / 100) / n;
 export function aberturasEm(p, f) { const a = p.lente.abMax(f); return [a, ...ABERTURAS.filter(x => x > a * 1.08 && x <= p.lente.abMin * 1.01)]; }
 
 // A descartável do quiosque, para quem ainda não tem câmera.
@@ -87,11 +101,11 @@ export const evCamera = (n, t, iso) => Math.log2(n * n / t) - Math.log2(iso / 10
 const perto = (lista, v) => lista.reduce((a, b) => Math.abs(Math.log2(b / v)) < Math.abs(Math.log2(a / v)) ? b : a);
 // Escolhe o que a câmera escolheria. ev: o que o fotômetro leu. fixo: { n, t, iso } que o jogador já escolheu (null = automático).
 export function expor(p, focal, ev, fixo, { flash = false, tripe = false } = {}) {
-  const ab = aberturasEm(p, focal), feq = focal * p.crop, ts = p.tempos, lento = ts[0], rapido = ts[ts.length - 1];
+  const ab = aberturasEm(p, focal), feq = focal * p.crop, ts = flash && p.sinc ? p.tempos.filter(x => x >= p.sinc * .99) : p.tempos, lento = ts[0], rapido = ts[ts.length - 1];
   let iso = fixo.iso || 100, n, t; const tDe = (n) => n * n / Math.pow(2, ev + Math.log2(iso / 100)), mao = tripe ? lento : 1 / Math.max(30, feq) * Math.pow(2, p.lente.is);
   const isoLivre = p.tipo === "digital" && !fixo.isoManual; if (isoLivre) iso = p.isos[0];
   const escolhe = () => { if (fixo.n) { n = fixo.n; t = fixo.t || tDe(n); return; } if (fixo.t) { t = fixo.t; const q = Math.sqrt(t * Math.pow(2, ev + Math.log2(iso / 100))); n = Math.min(ab[ab.length - 1], Math.max(ab[0], q)); return; } n = Math.min(ab[ab.length - 1], Math.max(ab[0], p.crop > 2.5 ? ab[0] : 5.6)); t = tDe(n); if (t > mao) { n = Math.max(ab[0], n * Math.sqrt(mao / t)); t = tDe(n); } if (t < rapido) { n = Math.min(ab[ab.length - 1], n * Math.sqrt(rapido / t)); t = tDe(n); } };
-  escolhe(); if (isoLivre) for (const i of p.isos) { iso = i; escolhe(); if (t <= mao * 1.05 && (!fixo.t || evCamera(n, t, iso) <= ev + .3)) break; }
-  if (flash && !fixo.t) t = Math.min(t, 1 / 60);
+  escolhe(); if (isoLivre) for (const i of flash ? p.isos.filter(x => x <= 400) : p.isos) { iso = i; escolhe(); if (t <= mao * 1.05 && (!fixo.t || evCamera(n, t, iso) <= ev + .3)) break; }
+  if (flash && !fixo.t && !tripe) t = Math.min(t, 1 / 60); // no tripé o tempo fica longo, e o fundo aparece
   t = perto(ts, Math.min(lento, Math.max(rapido, t))); return { n: fixo.n || perto(ab, n), t, iso };
 }
