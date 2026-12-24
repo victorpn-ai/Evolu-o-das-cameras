@@ -41,6 +41,10 @@ export function criarProntos(cena, { noite = false } = {}) {
   function por(nome, lugares) {
     espera.push(abrir(nome).then(modelo => { if (modelo) for (const [x, y, z, giro = 0, cor = null] of lugares) { const o = modelo.clone(); veste(o, cor); o.position.set(x, y, z); o.rotation.y = giro; cena.add(o); } }));
   }
+  // Muitos iguais e parados (vasos, plantas): cada malha do modelo vira uma InstancedMesh. lugares: [[x, y, z, giro]]
+  function varios(nome, lugares) {
+    espera.push(abrir(nome).then(modelo => { if (!modelo) return; modelo.updateMatrixWorld(true); modelo.traverse(m => { if (!m.isMesh) return; const o = new THREE.InstancedMesh(m.geometry, m.material, lugares.length); lugares.forEach(([x, y, z, giro = 0], i) => o.setMatrixAt(i, B.matriz(x, y, z, 0, giro, 0).multiply(m.matrixWorld))); o.castShadow = o.receiveShadow = true; o.userData.glb = true; o.computeBoundingSphere(); cena.add(o); }); }));
+  }
   // Máquinas de bebida: [[x, y, z, giro, qual (0 azul, 1 vermelha)]]; x, z é o meio dela e a frente fica em +z.
   let moldes = null;
   function maquinas(lugares) {
@@ -53,5 +57,5 @@ export function criarProntos(cena, { noite = false } = {}) {
     });
     for (const [x, y, z, giro = 0, qual = 0] of lugares) { const o = moldes[qual % moldes.length].clone(); o.position.set(x, y, z); o.rotation.y = giro; cena.add(o); if (noite) { const l = new THREE.PointLight(0xe8f4ff, 5, 5, 1.6); l.position.set(x + Math.sin(giro) * .9, y + 1.3, z + Math.cos(giro) * .9); if (qual === 0) cena.add(l); } }
   }
-  return { carro, por, maquinas, pronto: () => Promise.all(espera) };
+  return { carro, por, varios, maquinas, pronto: () => Promise.all(espera) };
 }

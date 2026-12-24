@@ -24,6 +24,16 @@ const OBJETOS = {
   "lanterna-de-pedra": ["stone-pagoda-lantern", 2.25, 3500, 512], // santuário Arakurayama
   "pedra": ["mossy-boulder", 1, 500, 512],
   "banco-de-praca": ["slatted-park-bench", .86, 2500, 512],
+  // jardins e a pracinha de Kamakura (passeios/kamakura.js)
+  "hortensia": ["flowering-hydrangea-shrub", 1, 2600, 512],
+  "geranio": ["potted-red-geranium", .46, 1500, 512],
+  "vaso-hortensia": ["potted-pink-hydrangea", .5, 1500, 512],
+  "limoeiro": ["potted-lemon-tree", 1.15, 2200, 512],
+  "cica": ["potted-sago-palm", 1.5, 2000, 512],
+  "palmeira": ["windmill-palm-tree", 4.6, 2200, 512],
+  "lontra": ["sea-otter", .82, 3000, 512, { saturation: .06, brightness: 2.1 }], // vira estátua clara
+  "gato": ["tabby-house-cat", .34, 1800, 512],
+  "gaivota": ["seagull", .4, 1400, 512],
   // carros do dia a dia (carros3d.js)
   "taxi": ["white-taxi-sedan", [1.7, 1.56, 4.6], 6000, 1024],
   "kei-van": ["compact-boxy-minivan", [1.6, 1.88, 3.3], 6000, 1024],
