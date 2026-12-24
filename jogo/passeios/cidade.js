@@ -2,6 +2,7 @@
 // letreiros, vitrines, telões e filas de lojas ao longo de uma rua. As marcas são inventadas.
 import * as THREE from "three";
 import * as B from "./base.js";
+import { criarVitrines, LOJAS } from "./vitrines.js";
 
 export const BAIA = 3.2, ANDAR = 3.5; // cada desenho de fachada tem 4 baias × 4 andares
 const { sin, cos, hypot, atan2, max, min, round, PI } = Math;
@@ -55,17 +56,17 @@ export function criarCidade(cena, L, { rnd, acaso, noite, tarde, neve }) {
   }
 
   // ---------- vitrines e letreiros ----------
-  const VIT = [["#fff3d6", "本  BOOKS"], ["#ffe0a0", "ラーメン  24時間"], ["#e8f4ff", "薬  ドラッグ"], ["#ffd9e2", "コスメ  BEAUTY"], ["#f4ffe8", "コンビニ  もり"], ["#fff0e0", "喫茶  COFFEE"], ["#f3ecff", "スマホ  修理"], ["#ffe9c8", "牛丼  定食"]].map(([c, nome], k) => luz(B.textura(B.tela(512, 256, (g) => { const gr = g.createLinearGradient(0, 62, 0, 256); gr.addColorStop(0, c); gr.addColorStop(1, new THREE.Color(c).multiplyScalar(.72).getStyle()); g.fillStyle = gr; g.fillRect(0, 0, 512, 256);
-    for (let j = 0; j < 3; j++) { g.fillStyle = "rgba(70,55,40,.55)"; g.fillRect(0, 128 + j * 44, 512, 4); for (let x = 6; x < 506;) { const w = rnd(8, 24), h = rnd(14, 32); g.fillStyle = um(acaso, ["#b5342b", "#2f5f8f", "#3d7a4a", "#d8a03c", "#6d5a86", "#444", "#fff", "#e07a9a"]); g.fillRect(x, 128 + j * 44 - h, w, h); x += w + rnd(2, 9); } }
-    for (let i = 0; i < 3; i++) { g.fillStyle = "rgba(30,28,34,.5)"; const x = rnd(40, 470); g.beginPath(); g.arc(x, 128, 11, 0, 7); g.fill(); g.fillRect(x - 14, 138, 28, 92); } g.fillStyle = ["#23262b", "#a8231c", "#1f5f3a", "#8a2050", "#17456f", "#4a2f1c", "#31245a", "#d2691e"][k]; g.fillRect(0, 0, 512, 62); g.fillStyle = "#1a1c1f"; for (const x of [0, 168, 338, 506]) g.fillRect(x, 62, 6, 194); g.fillStyle = "#fff"; g.font = `800 42px ${JP}`; g.textAlign = "center"; g.fillText(nome, 256, 46); }), true), noite ? 1.35 : .82));
+  const vitrine = criarVitrines({ rnd, acaso, forca: noite ? 1.35 : tarde ? .95 : .82 }), VIT = LOJAS.map((_, k) => vitrine(k));
   const LET = [["#e2231a", "#fff", "カラオケ"], ["#0b5fb0", "#fff", "カメラ"], ["#ffd400", "#1a1a1a", "居酒屋"], ["#111", "#ff4fa0", "ネオン酒場"], ["#fff", "#d6001c", "すし"], ["#0d8a4a", "#fff", "漫画"], ["#5a1a8a", "#ffe9a0", "ゲーム"], ["#ff6a00", "#fff", "牛丼"], ["#101828", "#5fe0ff", "音楽"], ["#fff6e0", "#8a1c1c", "森写真機店"], ["#c3002f", "#fff", "靴"], ["#00a0a8", "#fff", "歯科"], ["#ffffff", "#0b5fb0", "英会話"], ["#7a1420", "#ffe2a0", "焼肉"], ["#f7f7f2", "#111", "もんじゃ"], ["#1f8f4a", "#fff", "コンタクト"]];
   const mk = new Map(), letra = (t, f, c, o = {}) => { const k = t + f + c + JSON.stringify(o); if (!mk.has(k)) mk.set(k, luz(B.letreiro(Array.isArray(t) ? t : [t], { fundo: f, cor: c, ...o }), o.forca ? forca * o.forca : forca)); return mk.get(k); };
   const emPe = (i) => { const [f, c, t] = LET[i % LET.length]; return letra(t, f, c, { w: 128, h: 512, emPe: true }); }, deitado = (i) => { const [f, c, t] = LET[i % LET.length]; return letra(t, f, c, { w: 512, h: 128 }); };
   // letreiro vertical que sai da fachada, com as duas faces
   function bandeira(f, u, y, a, m, w = 1.2) { L.por(new THREE.BoxGeometry(.24, a + .1, w + .1), mFerro, f(u, y, .2 + w / 2)); for (const s of [-1, 1]) L.por(new THREE.PlaneGeometry(w, a), m, f(u, y, .2 + w / 2).multiply(B.matriz(s * .13, 0, 0, 0, s * PI / 2, 0)), { sombra: false }); }
+  // vitrines ao longo de uma linha curva, uma loja depois da outra: tipos dá o tamanho da fila
+  function lojas(pts, y0, y1, tipos, sai = .06) { const n = pts.length - 1; tipos.forEach((t, i) => { const p = pts.slice(round(i * n / tipos.length), round((i + 1) * n / tipos.length) + 1); tira(p, y0, y1, VIT[t], { sai, sombra: false }); }); }
   // andar térreo: lojas com vitrine, marquise e pilares
   function terreo(a, b, { h = 3.2, marquise = true, so = null } = {}) {
-    const f = face(a, b), n = max(1, round(f.larg / 5.4)), w = f.larg / n; for (let i = 0; i < n; i++) { const u = (i + .5) * w - f.larg / 2; L.por(new THREE.PlaneGeometry(w - .35, h - .1), VIT[so ?? (acaso() * VIT.length | 0)], f(u, h / 2, .05), { sombra: false }); L.por(new THREE.BoxGeometry(.35, h, .22), mCinza, f(u - w / 2, h / 2, .06)); } L.por(new THREE.BoxGeometry(.35, h, .22), mCinza, f(f.larg / 2 - .17, h / 2, .06)); if (marquise) L.por(new THREE.BoxGeometry(f.larg, .24, 1.15), mFerro, f(0, h + .14, .55)); return f;
+    const f = face(a, b), n = max(1, round(f.larg / 5.4)), w = f.larg / n; for (let i = 0, k = acaso() * VIT.length | 0; i < n; i++, k += 1 + acaso() * (VIT.length - 2) | 0) { const u = (i + .5) * w - f.larg / 2; L.por(new THREE.PlaneGeometry(w - .35, h - .1), VIT[so ?? k % VIT.length], f(u, h / 2, .05), { sombra: false }); L.por(new THREE.BoxGeometry(.35, h, .22), mCinza, f(u - w / 2, h / 2, .06)); } L.por(new THREE.BoxGeometry(.35, h, .22), mCinza, f(f.larg / 2 - .17, h / 2, .06)); if (marquise) L.por(new THREE.BoxGeometry(f.larg, .24, 1.15), mFerro, f(0, h + .14, .55)); return f;
   }
   // painel no alto do prédio, em cima de uma armação, com lâmpadas
   function painelNoTopo(f, u, y, w, h, m, { pe = 1.4, sai = -.6, lampadas = true } = {}) {
@@ -80,5 +81,5 @@ export function criarCidade(cena, L, { rnd, acaso, noite, tarde, neve }) {
       if (placas) placaEm(f, rnd(-.06, .06) * w, 5 + rnd(0, .5), min(w * .7, 7.4), 1.7, deitado(k * 7 + 2)); if (placas > 1 && h > 16) placaEm(f, 0, rnd(9, 13), min(w * .55, 6), 1.5, deitado(k * 11 + 5));
       L.por(new THREE.BoxGeometry(2.6, rnd(1.6, 3), 2.6), mCinza, f(rnd(-w * .25, w * .25), h + 1.2, -prof * .5)); if (acaso() < topos) painelNoTopo(f, 0, h, min(w * .8, 9), rnd(3, 4.6), deitado(k * 3 + 1)); s += w; }
   }
-  return { fach, tira, afasta, face, predio, placaEm, bandeira, terreo, painelNoTopo, fila, letra, emPe, deitado, luz, compr, VIT, mFerro, mBranco, mCinza, mTopo, mLampada, forca };
+  return { fach, tira, afasta, face, predio, placaEm, bandeira, terreo, lojas, porta: vitrine("porta"), painelNoTopo, fila, letra, emPe, deitado, luz, compr, VIT, mFerro, mBranco, mCinza, mTopo, mLampada, forca };
 }

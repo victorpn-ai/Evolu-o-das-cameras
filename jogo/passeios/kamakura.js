@@ -9,6 +9,7 @@ import { gerador } from "../estoque.js";
 
 const PI = Math.PI;
 export const PRACA = { x0: 4.4, x1: 20.6, z0: -4.2, z1: 5.6, y: .35, porta: [-3.1, -.9] }; // a pracinha é plana; entra-se pela calçada
+const GLOBOS = [[12.4, 2.6], [19.2, -3]], POSTES = [25.6, 31.2]; // luzes da pracinha; e as do caminho ao lado dos trilhos, atrás da mureta do prédio
 export const CURVA = 165; // depois daqui, a estrada e os trilhos fazem a curva e somem atrás das casas
 const desvio = (x) => Math.max(0, Math.abs(x) - CURVA) ** 2 / 300;
 
@@ -230,7 +231,7 @@ export function bairro({ cena, L, prontos, chaoY, zTrilho, rua, noite, neve, chu
     prontos.por("banco-de-praca", [[14.6, Y, 3.5, PI], [17.3, Y, 3.5, PI]]); obst.push([14.1, 3.5, .5], [15.1, 3.5, .5], [16.8, 3.5, .5], [17.8, 3.5, .5]); for (const [x, z] of [[8.4, -2.7], [13.4, -2.7]]) { Q.bloco(x, Y, z, 1.7, .42, .5, M.claro, { metros: 1.2 }); obst.push([x - .5, z, .45], [x, z, .45], [x + .5, z, .45]); }
     { const a = 16.6, b = -.4; for (const s of [-1, 1]) { Q.bloco(a, Y, b + s * 1.3, 3.2, .24, .2, M.madeiraClara); Q.bloco(a + s * 1.5, Y, b, .2, .24, 2.5, M.madeiraClara); } Q.bloco(a, Y, b, 2.9, .1, 2.5, M.areia, { metros: 2 }); Q.por(new THREE.ConeGeometry(.42, .34, 14), M.areia, B.matriz(a - .4, Y + .24, b + .2)); Q.cilindro(a + .5, Y + .1, b - .4, .13, .1, .2, M.correio); for (const u of [-1.1, 0, 1.1]) for (const v of [-.8, .2, 1]) obst.push([a + u, b + v, .55]); }
     { const a = 9.9, b = 3.9; Q.bloco(a, Y, b, .28, .82, .28, M.claro); Q.barra([a, Y + .7, b - .12], [a, Y + .7, b - .3], .02, M.aluminio); Q.por(new THREE.CylinderGeometry(.36, .36, .08, 18), M.pisoCim, B.matriz(a, Y + .04, b - .42)); obst.push([a, b, .3], [a, b - .4, .35]); }
-    for (const [a, b] of [[12.4, 2.6], [19.2, -3]]) { Q.cilindro(a, Y, b, .05, .08, 3.4, M.ferro); Q.por(new THREE.SphereGeometry(.2, 16, 12), M.lampada, B.matriz(a, Y + 3.55, b)); obst.push([a, b, .18]); }
+    for (const [a, b] of GLOBOS) { Q.cilindro(a, Y, b, .05, .08, 3.4, M.ferro); Q.por(new THREE.SphereGeometry(.2, 16, 12), M.lampada, B.matriz(a, Y + 3.55, b)); obst.push([a, b, .18]); }
     { const a = 6.6, b = 3.75, q = Q.sub(a, Y, b); q.bloco(0, 0, .2, 3.4, 2.5, 2.7, M.tijolo, { metros: 1.3 }); q.bloco(0, 2.5, .1, 3.9, .16, 3.3, M.calhaClara); q.bloco(0, 2.66, .1, 3.5, .14, 2.9, M.turquesa); for (const [u, t, c] of [[-.85, "男", "#2f5d9c"], [.85, "女", "#c0392b"]]) { q.bloco(u, 0, -1.16, .92, 2.05, .06, M.esquadria); q.bloco(u, .05, -1.2, .78, 1.95, .04, M.fosco); q.bloco(u, .95, -1.23, .06, .3, .03, M.aluminio); q.por(new THREE.PlaneGeometry(.3, .3).rotateY(PI), new THREE.MeshStandardMaterial({ map: B.letreiro([t], { w: 128, h: 128, fundo: c, cor: "#fff" }), roughness: .6 }), B.matriz(u + .62, 1.6, -1.16)); } q.bloco(0, 2.1, -1.2, .3, .12, .12, M.lampada); const P = q.sub(1.7, 0, .2, -PI / 2); for (const u of [-.6, .6]) P.bloco(u, 1.8, -.01, .8, .4, .04, M.fosco); for (let i = 0; i < 5; i++) for (const k of [-.7, .1, .9]) obst.push([a - 1.6 + i * .8, b + k, .6]); }
     B.arvores(cena, [[18.6, Y, 4.2, .8], [19.4, Y, 1.4, .62]], { forma: "pinho", folha: neve ? "neve" : "pinho", semente: 63, moldes: 2, luzPropria: noite ? .02 : .06 }); obst.push([18.6, 4.2, .4], [19.4, 1.4, .4]);
   }
@@ -250,8 +251,9 @@ export function bairro({ cena, L, prontos, chaoY, zTrilho, rua, noite, neve, chu
   bloco(28.6, 15, .9, 9.6, 3); bloco(45.2, 15, -.4, 9.6, 3); bloco(61.8, 15, .9, 9.6, 3); bloco(78.6, 15.4, -.4, 9.6, 3);
   for (const x of [36.9, 53.5, 70.3]) { Q.bloco(x, -.4, 5.6, 1.9, 2.1, 9, M.claro, { metros: 2.4 }); for (let a = 0; a < 3; a++) { Q.bloco(x, 1.72 + a * 2.95, 6, 1.9, .16, 5, M.branco, { metros: 2 }); Q.bloco(x, 1.9 + a * 2.95, 3.55, 1.9, 1, .1, M.branco, { metros: 2 }); } } // passagens com escada entre os blocos
   Q.bloco(53, -.3, -2.3, 65, 1.1, .25, M.claro, { metros: 2.4 }); Q.bloco(53, -.3, -1.3, 65, 1.05, 2, M.terra, { metros: 3 }); for (let x = 21.5; x < 85; x += Math.abs(x) < 50 ? .95 : 1.6) moita(Q, x, .75, -1.8, rnd(.9, 1.3)); vasos.palmeira.push([22.2, .7, -.9, 0], [36.9, .7, -1.2, 2]); vasos.cica.push([24.6, .15, -1.3, 0], [33.6, .15, -1.2, 1]); Q.bloco(53, 1.7, 12.5, 65, .06, 3.4, M.paralelo, { metros: 2.4 }); for (let x = 22; x < 85; x += 2.6) Q.bloco(x, 1.755, 12.4, .08, .02, 2.8, M.placa, { sombra: false });
-  prontos.por("hatch", [[24.6, 1.76, 12.4, PI]]); prontos.por("hibrido", [[29.8, 1.76, 12.4, 0]]); prontos.por("seda-preto", [[37.6, 1.76, 12.4, PI]]);
+  prontos.por("hatch", [[24.6, 1.76, 12.4, PI]]); prontos.por("hibrido", [[29.8, 1.76, 12.4, 0]]); prontos.por("seda-preto", [[37.6, 1.76, 11.95, PI]]);
 
+  for (const x of POSTES) { Q.cilindro(x, 0, -2.05, .04, .06, 3, M.ferro); Q.barra([x, 2.95, -2.05], [x, 3, -2.75], .025, M.ferro); Q.por(new THREE.SphereGeometry(.15, 14, 10), M.lampada, B.matriz(x, 2.86, -2.75)); }
   // ---------- o caminho ao lado dos trilhos: cerca, motos, bueiros, até a entrada da estação ----------
   for (const [a, b] of [[-CURVA, -4.4], [4.4, 34.6]]) { const n = Math.round((b - a) / 2), z = zTrilho + 2.35; for (let i = 0; i <= n; i++) Q.bloco(a + (b - a) * i / n, 0, z, .08, .85, .08, M.marrom); for (const y of [.4, .78]) Q.bloco((a + b) / 2, y, z, b - a, .07, .05, M.marrom); }
   vasos.moto.push([24.5, 0, -4.95, PI / 2 + .15], [26.9, 0, -4.95, PI / 2 + .05], [-20.6, 0, -5, PI / 2]); vasos.bicicleta.push([28.8, 0, -4.8, 1.5], [31, 0, -4.8, 1.64]); for (const x of [24.5, 26.9, 28.8, 31]) for (const k of [-.75, 0, .75]) obst.push([x + k, -4.9, .52]); obst.push([PRACA.x0 + .15, PRACA.porta[0] + 1.1, .12]);
@@ -265,5 +267,5 @@ export function bairro({ cena, L, prontos, chaoY, zTrilho, rua, noite, neve, chu
   // ---------- as duas pontas da estrada da praia: a curva e o morro do cabo ----------
   const alturaCabo = (x, z) => { const a = Math.abs(x), beira = -21.8 + desvio(x) - z; return -4 + 27 * THREE.MathUtils.smoothstep(beira, -.5, 34) * THREE.MathUtils.smoothstep(a, 188, 236) * THREE.MathUtils.smoothstep(z, -88, -52) * (.85 + .15 * Math.sin(x * .11 + z * .07)) + 3.95 * THREE.MathUtils.smoothstep(a, 178, 200) * THREE.MathUtils.smoothstep(beira, -60, .5) * THREE.MathUtils.smoothstep(z, -70, -40); };
   const curva = (z, larg, alt, y, m, metros = 3) => { for (const s of [-1, 1]) for (let i = 0; i < 24; i++) { const a = CURVA + i * 4, b = a + 4, za = z + desvio(a), zb = z + desvio(b), c = Math.hypot(4, zb - za), zm = (za + zb) / 2; L.por(new THREE.BoxGeometry(c + larg * .06, alt, larg), m, B.matriz(s * (a + 2), y + alt / 2 + Math.max(0, chaoY(Math.max(zm, -5)) + .05 * (zm > -5)), zm, 0, -s * Math.atan2(zb - za, 4), 0), { metros, sombra: false }); } };
-  return { M, obst, curva, alturaCabo, desvio };
+  return { M, globos: [...GLOBOS.map(([x, z]) => [x, z, PRACA.y]), ...POSTES.map(x => [x, -3.6, 0])], obst, curva, alturaCabo, desvio };
 }
