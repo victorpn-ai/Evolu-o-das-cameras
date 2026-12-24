@@ -5,11 +5,11 @@
 // brilha é material aceso, para não pesar. O que se mexe fica em andar(dt); o resto entra nos lotes de escada.js.
 // Marcas, lojas e anúncios são inventados.
 import * as THREE from "three";
-import { mergeGeometries } from "./vendor/addons/utils/BufferGeometryUtils.js";
 import { GLTFLoader } from "./vendor/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "./vendor/addons/libs/meshopt_decoder.module.js";
 import { novoCarro } from "./carros3d.js";
-import { gente as multidao } from "./passeios/base.js";
+import { gente as multidao } from "./gente.js";
+import { ESTACAO, chaoDaEstacao } from "./escada.js";
 
 export const PRACA = 21.3;          // a partir deste x a rua se abre no cruzamento
 const VIADUTO = [-31, -26.4];       // x do viaduto
@@ -150,69 +150,71 @@ export function montarShibuya({ fora, f, Q, H, ZF, ZMEIO, ZLA, ZP, obstaculos })
   }
 
   // ---------- gente ----------
-  // Cada parte do corpo é uma malha repetida; as pernas balançam. Uns andam na calçada de lá, a maioria atravessa o cruzamento.
-  const torno = (pts, n = 14) => new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(...p)), n);
-  const junta = (gs) => mergeGeometries(gs.map(g => g.index ? g.toNonIndexed() : g));
-  const braco = (s) => new THREE.CapsuleGeometry(.05, .5, 3, 8).rotateZ(s * .1).translate(s * .235, 1.13, .02);
-  const PARTES = {
-    casaco: junta([torno([[0, .72], [.2, .72], [.215, .8], [.185, 1.05], [.2, 1.28], [.185, 1.4], [.09, 1.47], [0, 1.48]]).scale(1.05, 1, .72), braco(-1), braco(1)]),
-    cachecol: new THREE.TorusGeometry(.078, .036, 8, 14).rotateX(Math.PI / 2).translate(0, 1.485, .008),
-    pele: junta([new THREE.SphereGeometry(.1, 14, 12).scale(.86, 1.12, .95).translate(0, 1.62, .012), new THREE.SphereGeometry(.035, 8, 6).translate(-.262, .84, .03), new THREE.SphereGeometry(.035, 8, 6).translate(.262, .84, .03)]),
-    cabelo: junta([new THREE.SphereGeometry(.116, 16, 12).scale(.9, 1.1, .95).translate(0, 1.64, -.032)]),
-    perna: junta([new THREE.CylinderGeometry(.078, .055, .72, 10).translate(0, -.38, 0), new THREE.BoxGeometry(.085, .07, .23).translate(0, -.77, .04)]),
-  };
-  const gente = [], CASACOS = [0x20242c, 0x2c3a52, 0x5b4a3a, 0x8a7a62, 0x6d2430, 0x3f4a3c, 0xb9ad98, 0x17181b, 0x47506a, 0x94502f];
+  // O corpo e o jeito (desviar, olhar, mexer no celular) vêm de gente.js; aqui fica por onde cada um anda.
+  // Uns só andam na calçada de lá.
+  const gente = [];
   for (let i = 0; i < 13; i++) { const s = i % 2 ? 1 : -1; gente.push({ eixo: "x", s, x: rnd(-25, 20), z: ZLA + (s > 0 ? rnd(.95, 1.05) : rnd(.62, .72)) + .05, de: -26, ate: 21 }); }
-  // no cruzamento, quatro esquinas: esperam o sinal, atravessam todos juntos e param em outra (veja sinal)
-  const ESQUINAS = [[19.7, 21, 5.7, 6.6, H], [19.9, 21, 12.8, 13.7, H], [31.9, 32.7, 12.4, 16, RUA], [32.2, 33.4, 3.4, 6, RUA]];
+  // Os outros têm de onde vir e para onde ir: chegam andando, esperam o sinal, atravessam, seguem viagem e somem longe da vista
+  // (no fim da rua, na escada do metrô ou numa porta). Pouco depois o mesmo lugar traz outra pessoa, com outra roupa e outro rumo.
+  const FIM = -26, deCa = (s) => ZLA + (s > 0 ? rnd(.95, 1.05) : rnd(.62, .72)) + .05; // na calçada de lá, cada sentido tem o seu lado
+  // as quatro esquinas do cruzamento, e o caminho de quem vai embora por ali
+  const ESQUINAS = [[19.7, 21, 5.7, 6.6], [19.9, 21, 12.8, 13.7], [31.9, 32.7, 12.4, 16], [32.2, 33.4, 3.4, 6]];
+  const SAIDAS = [(s) => [[18.9, 6.35], [16.7, 6.3], [16.7, ZF + .1]], (s) => { const z = deCa(s); return [[19, z], [FIM, z]]; }, (s) => { const x = 31.6 + s * .3; return [[x, 17.4], [x, 37]]; }, (s) => { const x = 32.6 - s * .3; return [[x, 2], [x, -21]]; }];
   const lugarNa = (e) => { const [a, b, c, d] = ESQUINAS[e]; return [rnd(a, b), rnd(c, d)]; };
-  for (let i = 0; i < 26; i++) { const esq = i % 4, [x, z] = lugarNa(esq); gente.push({ eixo: "sinal", esq, x, z, atraso: rnd(.2, 2.4), ida: null, volta: -1, giro: 0 }); }
-  // o caminho até outra esquina; quem vai em frente usa a faixa
+  const { x0: MX, x1: MY } = ESTACAO, metro = (s) => { const x = s > 0 ? MY - .55 : MX + .7; return [[x, ZF + .15], [x, ZF - 1.1], [x, ZF - 8.2]]; }; // a escada do metrô: sobe por um lado, desce pelo outro
+  for (let i = 0; i < 44; i++) gente.push({ eixo: "viagem", naFaixa: i < 12, i, esq: i % 4 });
+  // Onde cada um espera o sinal. Na faixa em frente à loja, cada um tem a sua raia, em duas fileiras.
+  const espera = (p) => p.naFaixa ? [4.85 + p.i % 8 * .3, p.esq ? ZLA + .2 + p.i % 2 * .38 : ZMEIO - .32 - p.i % 2 * .4] : lugarNa(p.esq);
+  function chegar(p, jaAqui = false) {
+    const l = p.lugar = p.naFaixa ? (p.esq = acaso() < .5 ? 0 : 1, espera(p)) : (p.esq = acaso() * 4 | 0, espera(p)); p.passos = 0; p.modo = "vem"; p.nova = true;
+    const vem = p.naFaixa ? p.esq ? (() => { const s = acaso() < .75 ? 1 : -1, z = deCa(s); return [[s > 0 ? FIM : 20.8, z], [l[0] - s * .8, z]]; })() : [...metro(1).reverse(), [l[0] + .5, 6.3]] : SAIDAS[p.esq](1).reverse();
+    p.rota = [...vem, l]; const [x, z] = p.rota.shift(); p.x = x; p.z = z; p.espera = rnd(0, p.naFaixa ? 14 : 9);
+    if (jaAqui) { p.espera = 0; if (p.i % 3) { [p.x, p.z] = l; p.rota = []; } else p.espera = rnd(0, 20); }
+  }
   function atravessar(p) {
-    const para = (p.esq + sorteia([1, 2, 2, 3])) % 4, fim = lugarNa(para), par = [p.esq, para].sort().join(""), pts = [[p.x, p.z]];
-    const faixa = par === "01" ? rnd(22.4, 24.2) : par === "23" ? rnd(30.6, 31.6) : 0; if (faixa) pts.push(p.z < 10 ? [faixa, 6.9] : [faixa, 12.8], p.z < 10 ? [faixa, 12.8] : [faixa, 6.9]);
-    pts.push(fim); let c = 0; const trechos = pts.slice(1).map((q, i) => { const [x, z] = pts[i], l = Math.hypot(q[0] - x, q[1] - z); c += l; return { x, z, dx: (q[0] - x) / l, dz: (q[1] - z) / l, l }; });
-    p.ida = { trechos, c, s: 0, v: Math.max(p.v, c / 11.5), para, fim }; // ninguém fica no meio da rua quando abre para os carros
+    const fim = p.naFaixa ? 1 - p.esq : (p.esq + sorteia([1, 2, 2, 3])) % 4, par = [p.esq, fim].sort().join(""), z = p.z; p.esq = fim; const l = espera(p);
+    const faixa = p.naFaixa ? 0 : par === "01" ? rnd(22.4, 24.2) : par === "23" ? rnd(30.6, 31.6) : 0; // quem vai em frente usa a faixa
+    p.rota = [...(faixa ? z < 10 ? [[faixa, 6.9], [faixa, 12.8]] : [[faixa, 12.8], [faixa, 6.9]] : []), l]; p.modo = "atravessa"; p.passos++;
+    let c = 0, x0 = p.x, z0 = p.z; for (const [x, z] of p.rota) { c += Math.hypot(x - x0, z - z0); x0 = x; z0 = z; } p.pressa = Math.max(p.v, c / 11.5); // ninguém fica no meio da rua quando abre para os carros
   }
-  const corpo = (geo, cores, n = gente.length) => { const m = new THREE.InstancedMesh(geo, liso(0xffffff, .85), n), c = new THREE.Color(); for (let i = 0; i < n; i++) m.setColorAt(i, c.set(cores(i % gente.length))); m.frustumCulled = false; m.userData.movel = true; fora.add(m); return m; };
-  gente.forEach(p => Object.assign(p, { v: rnd(.95, 1.5), alt: rnd(.93, 1.06), fase: rnd(0, 6), casaco: sorteia(CASACOS), pele: sorteia([0xe2b48f, 0xd9a680, 0xcf9a74]), cabelo: sorteia([0x17120f, 0x1f1813, 0x2c1f17, 0x6b4a30]), lenco: sorteia([0x9c2f2b, 0xd8cdb4, 0x2c4a6b, 0x20242c]), calca: sorteia([0x16181d, 0x232a3a, 0x3a342f]) }));
-  const I = { casaco: corpo(PARTES.casaco, i => gente[i].casaco), lenco: corpo(PARTES.cachecol, i => gente[i].lenco), pele: corpo(PARTES.pele, i => gente[i].pele), cabelo: corpo(PARTES.cabelo, i => gente[i].cabelo), perna: corpo(PARTES.perna, i => gente[i].calca, gente.length * 2) };
-  const _b = new THREE.Matrix4(), _p = new THREE.Matrix4(), D = Math.SQRT1_2;
+  function partir(p) {
+    p.modo = "vai"; if (!p.naFaixa) { p.rota = SAIDAS[p.esq](-1); return; }
+    if (p.esq) { const s = acaso() < .75 ? -1 : 1, z = deCa(s); p.rota = [[p.x + s * .8, z], [s < 0 ? FIM : 20.8, z]]; } else p.rota = [[p.x + .5, 6.3], ...metro(-1)];
+  }
+  gente.forEach(p => { Object.assign(p, { v: rnd(.95, 1.5), fase: rnd(0, 6), y: H, esc: 1, anda: 1, giro: 0 }); if (p.eixo === "viagem") { chegar(p, true); p.atraso = rnd(.2, 2.4); } });
   function andarGente(dt) {
-    gente.forEach((p, i) => {
-      let y = H, e = p.alt, anda = 1;
+    gente.forEach((p) => {
+      let y = H, e = 1, anda = 1;
       if (p.eixo === "x") {
-        p.x += p.s * p.v * dt; if (p.x > p.ate) p.x = p.de; else if (p.x < p.de) p.x = p.ate; p.fase += p.v * dt * 4.6;
+        p.x += p.s * p.v * dt; if (p.x > p.ate) { p.x = p.de; p.nova = true; } else if (p.x < p.de) { p.x = p.ate; p.nova = true; } p.fase += p.v * dt;
         p.giro = p.s * Math.PI / 2; e *= Math.max(.001, Math.min(1, (p.ate - p.x) / .5, (p.x - p.de) / .5));
-      } else {
-        const ciclo = Math.floor(tempo / CICLO), t = tempo % CICLO;
-        if (!p.ida && p.volta !== ciclo && t > p.atraso && t < 3) { p.volta = ciclo; atravessar(p); }
-        const i = p.ida; anda = i ? 1 : 0;
-        if (i) {
-          i.s = Math.min(i.c, i.s + i.v * dt); p.fase += i.v * dt * 4.6; let r = i.s, k = 0; while (k < i.trechos.length - 1 && r > i.trechos[k].l) r -= i.trechos[k++].l;
-          const q = i.trechos[k]; p.x = q.x + q.dx * r; p.z = q.z + q.dz * r; p.giro = Math.atan2(q.dx, q.dz);
-          if (i.s >= i.c) { p.esq = i.para; p.ida = null; p.giro = Math.atan2(27 - p.x, 10 - p.z) + Math.sin(p.fase) * .5; }
+      } else if ((p.espera -= dt) > 0) { e = .0001; anda = 0; } // ainda não apareceu
+      else {
+        const t = tempo % CICLO; let alvo = p.giro;
+        if (!p.rota.length) {
+          anda = 0; alvo = p.naFaixa ? p.esq ? Math.PI : 0 : Math.atan2(27 - p.x, 10 - p.z); alvo += Math.sin(p.i * 2.7) * .25;
+          if (p.modo === "vai") { chegar(p); e = .0001; }
+          else if (p.modo === "atravessa") { if (p.naFaixa || p.passos > 1 || acaso() < .7) partir(p); else p.modo = "vem"; } // uns poucos ainda atravessam mais uma rua
+          else if (t > p.atraso && t < 3.2) atravessar(p);
         }
-        y = p.x < PRACA && (p.z < ZMEIO || p.z > ZLA - .15) ? H : RUA;
+        if (p.rota.length) {
+          const [x, z] = p.rota[0], dx = x - p.x, dz = z - p.z, l = Math.hypot(dx, dz), passo = (p.modo === "atravessa" ? p.pressa : p.v) * dt; if (l > .01) alvo = Math.atan2(dx, dz);
+          if (l <= passo) { p.x = x; p.z = z; p.rota.shift(); } else { p.x += dx / l * passo; p.z += dz / l * passo; } p.fase += Math.min(l, passo); anda = 1;
+          if (p.modo === "vai" && p.rota.length === 1) e = Math.max(.001, Math.min(1, (l - passo) / .5)); // some no fim do caminho
+          else if (p.modo === "vem" && p.rota.length > 1) { p.surge = Math.min(1, (p.nova ? 0 : p.surge) + passo * 2); e = Math.max(.001, p.surge); }
+        }
+        const g = alvo - p.giro; p.giro += Math.atan2(Math.sin(g), Math.cos(g)) * (1 - Math.exp(-dt * 6));
+        y = p.z < ZF && p.x < PRACA ? chaoDaEstacao(p.z) : p.x < PRACA && (p.z < ZMEIO || p.z > ZLA - .15) ? H : RUA;
       }
-      _b.copy(matriz(p.x, y + anda * Math.abs(Math.sin(p.fase)) * .025, p.z, 0, p.giro, 0, e, e, e));
-      for (const n of ["casaco", "lenco", "pele", "cabelo"]) I[n].setMatrixAt(i, _b);
-      for (const s of [0, 1]) I.perna.setMatrixAt(i * 2 + s, _p.multiplyMatrices(_b, matriz(s ? .085 : -.085, .82, 0, anda * Math.sin(p.fase + s * Math.PI) * .42)));
+      if (p.nova && povo) { p.nova = false; povo.trocar(p.quem); } // outra pessoa, outra roupa
+      p.y = y; p.esc = e; p.anda = anda;
     });
-    for (const m of Object.values(I)) m.instanceMatrix.needsUpdate = true;
   }
-  // Na faixa em frente à loja, cada um tem a sua raia: atravessa num ciclo e volta no outro. Quem encontra o jogador no caminho dá a volta nele.
-  const daFaixa = new THREE.Group(); fora.add(daFaixa); // sem sombra, como o resto da gente: as sombras da rua são paradas
-  const RAIAS = [[4.95, 1.2, .5], [5.6, 1.35, 1.5], [6.28, 1.15, .9], [6.95, 1.28, .3]], jogador = { x: 0, z: 0 }; // x, velocidade, atraso
-  const naFaixa = multidao(daFaixa, [{ n: RAIAS.length, pose(t, i) {
-    const [raia, v, atraso] = RAIAS[i], n = Math.floor(t / CICLO), s = (n + i) % 2 ? -1 : 1, perto = ZMEIO - .3 - (i % 3) * .09, longe = ZLA + .2 + (i % 2) * .07, L = longe - perto; // s: 1 vai para lá, -1 vem para cá
-    const andou = Math.max(0, Math.min(L, (t - n * CICLO - atraso) * v)), chegou = Math.max(0, Math.min(1, (t - n * CICLO - atraso - L / v - .4) / 1.1)); // chegou: meia-volta, para esperar o próximo
-    const z = s > 0 ? perto + andou : longe - andou, dz = z - jogador.z, dx = raia - jogador.x, folga = Math.sqrt(Math.max(0, .42 - dz * dz));
-    return { x: Math.abs(dx) < folga ? jogador.x + (dx < 0 ? -folga : folga) : raia, z, giro: (s > 0 ? 0 : Math.PI) + chegou * Math.PI + Math.sin(i * 2.7) * .12, d: andou, anda: andou > 0 && andou < L ? 1 : 0 };
-  } }], { chao: (x, z) => z > ZMEIO && z < ZLA - .15 ? RUA : H, semente: 4 });
-  daFaixa.traverse(o => { o.castShadow = false; });
-  // as cores das pernas vêm em pares
-  { const c = new THREE.Color(); gente.forEach((p, i) => { I.perna.setColorAt(i * 2, c.set(p.calca)); I.perna.setColorAt(i * 2 + 1, c); }); }
+  const daFaixa = new THREE.Group(), jogador = { x: 0, z: 0 }; fora.add(daFaixa); // sem sombra, como o resto da gente: as sombras da rua são paradas
+  let povo = null; povo = multidao(daFaixa, [{ n: gente.length, pose: (t, i) => {
+    const p = gente[i], q = { x: p.x, z: p.z, y: p.y, esc: p.esc, giro: p.giro, d: p.fase, anda: p.anda }; if (!p.naFaixa || !p.anda || p.z < ZF) return q;
+    const dz = p.z - jogador.z, dx = p.x - jogador.x, folga = Math.sqrt(Math.max(0, .42 - dz * dz)); if (Math.abs(dx) < folga) q.x = jogador.x + (dx < 0 ? -folga : folga); return q; // quem encontra você no caminho dá a volta
+  } }], { semente: 4, sombra: false }); povo.todos.forEach(q => { gente[q.i].quem = q; });
 
   // ---------- carros ----------
   // Lataria, luzes e sorteio dos modelos em carros3d.js; aqui fica só o caminho.
@@ -280,8 +282,9 @@ export function montarShibuya({ fora, f, Q, H, ZF, ZMEIO, ZLA, ZP, obstaculos })
     },
     // o aviso sonoro dos semáforos: só com o boneco verde aceso, sem piscar. x, z, raio: de onde ele sai
     sinal: () => ({ aberto: tempo % CICLO < PISCA, x: 6, z: 10, raio: 3 }),
-    andar(dt, pos) {
-      tempo += dt; andarGente(dt); acenderSinal(); jogador.x = pos.x; jogador.z = pos.z; naFaixa.posicionar(tempo);
+    // pos: de quem joga; olhar: para onde ele olha
+    andar(dt, pos, olhar) {
+      tempo += dt; andarGente(dt); acenderSinal(); jogador.x = pos.x; jogador.z = pos.z; povo.reagir(tempo, { x: pos.x, y: pos.y, z: pos.z, dx: olhar?.x || 0, dz: olhar?.z || 1 }); povo.posicionar(tempo);
       for (const t of teloes) { const q = Math.floor((tempo + t.atraso) / 7) % 4; if (q !== t.quadro) { t.quadro = q; t.t.offset.y = q * .25; } }
       andarCarros(dt);
       const k = (tempo + 20) % 34, z = 62 - k * 13; trem.visible = z > -90; trem.position.z = z;

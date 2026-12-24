@@ -194,10 +194,20 @@ export const PAGINAS = [
     <tr><td>${PEDIDOS.procura.nome}</td><td>A procura na internet por uma peça sua sobe ${pc(PEDIDOS.procura.ajuda)}.</td></tr></tbody></table>
     <p class="gu-nota">É um pedido por dia, e ele vale ${DURA} dias. Um pedido novo toma o lugar do anterior. A ajuda é pequena e não garante nada.</p>` },
 
+  { id: "pessoas", nome: "Pessoas e retratos", corpo: () => `
+    <p class="gu-intro">Na loja e nos passeios, chegue perto de alguém e aperte ${k("E")}. Escolha a resposta pelo número.</p>
+    <div class="gu-duas">${foto("pessoas", "Uma pessoa no Parque de Hirosaki fazendo o sinal de paz para a foto.")}
+    <div>
+    <p class="gu-solto"><b>Dicas de verdade.</b> Nos passeios, quem está ali sabe o que vale a pena ver, o que acontece hoje e o que vem nos próximos dias.</p>
+    <p class="gu-solto"><b>Retratos.</b> Com uma câmera na bolsa, peça para tirar um retrato. Quem topa fica parado, posando, por uns 45 segundos, e conta como assunto da foto. Os tímidos dizem não.</p>
+    <p class="gu-solto"><b>Outros fregueses.</b> Eles entram, olham as vitrines e às vezes compram, mas nenhuma peça some da loja por causa deles.</p>
+    <p class="gu-solto"><b>Preste atenção em quem passa.</b> Há quem apareça num lugar diferente a cada dia, e um retrato dessas pessoas vale uma conquista.</p></div></div>` },
+
   { id: "teclas", nome: "Todas as teclas", corpo: () => `
     <div class="gu-colunas">
     <section><h3>Andando</h3>${teclas([[k("W", "A", "S", "D"), "Andar"], [k("Shift"), "Andar mais rápido"], [k("X"), "Agachar e levantar"], [`Clique ou ${k("E")}`, "Pegar a peça"], [k("Tab"), "Sacola"], [k("L"), "Álbum da coleção"], [k("O"), "Pedidos da internet"], [k("H"), "Atalho para casa, de trem"]])}</section>
     <section><h3>Com a peça na mão</h3>${teclas([["Mouse", "Girar"], ["Roda do mouse", "Aproximar"], [`${k("1")} a ${k("4")}`, "Fazer um teste"], [k("C"), "Pôr na sacola"], [k("F"), "Abrir a ficha no site"], [`Clique ou ${k("E")}`, "Devolver"]])}</section>
+    <section><h3>Com as pessoas</h3>${teclas([[k("E"), "Conversar com quem está perto"], ["Número", "Escolher a resposta"]])}</section>
     <section><h3>No balcão</h3>${teclas([["Clique", "Conversar com o Mori-san. Escolha a resposta pelo número"], [k("B"), "Pagar a sacola"], [k("V"), "Vender e trocar"]])}</section>
     <section><h3>Na assistência</h3>${teclas([[`Clique ou ${k("V")}`, "Avaliar e consertar com o Tanaka-san"]])}</section>
     <section><h3>No templo</h3>${teclas([[`Clique ou ${k("E")}`, "Rezar, perto da caixa de ofertas"], [`${k("1")} a ${k("5")}`, "Escolher o pedido e a moeda"], [k("espaço"), "Fazer cada gesto"]])}</section>

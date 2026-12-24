@@ -14,7 +14,7 @@ import { jogar } from "./minijogos.js";
 import { gerador } from "./estoque.js";
 import { escapou, ajuda } from "./sorte.js";
 import { roloDe, tirarRolo, revelarRolo, anotarFoto, apagarFoto, blobDaFoto, guardarImagem, enderecoDaFoto } from "./fotos.js";
-import { entregarPedidos } from "./pedidos.js";
+import { prontos } from "./pedidos.js";
 import { fotosDoRolo, historiaDo } from "./rolo-achado.js";
 
 export const QUIMICA = 600, LABORATORIO = 2500;  // por rolo
@@ -70,8 +70,9 @@ export async function revelar(s, rolo, { tempo = 0, manchas = 0, mestre = false 
   }
   if (Math.abs(tempo) > .05 || manchas > .05) for (const id of rolo.fotos) { const b = await blobDaFoto(id); if (b) await guardarImagem(id, await marcar(b, tempo, manchas, +id.slice(1))); }
   if (mestre) for (const f of s.fotos || []) if (rolo.fotos.includes(f.id)) { f.mestre = true; if (f.nota) f.nota = Math.min(100, f.nota + MESTRE); }
-  revelarRolo(s, rolo);
-  return entregarPedidos(s); // encomendas de fotos pagas agora (pedidos.js)
+  const antes = new Set(prontos(s).map(p => p.id)); revelarRolo(s, rolo);
+  const novas = prontos(s).filter(p => !antes.has(p.id)); if (novas.length) globalThis.dispatchEvent?.(new CustomEvent("pedidos:prontos", { detail: { pedidos: novas } })); // o jogo avisa que já dá para pôr no correio
+  return novas;
 }
 const emBlob = (c) => new Promise(ok => c.toBlob(ok, "image/jpeg", .88));
 async function marcar(blob, tempo, manchas, semente) {

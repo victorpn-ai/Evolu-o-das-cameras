@@ -59,3 +59,22 @@ body.no-visor #mira, body.no-visor #dica, body.no-visor #bolso, body.no-visor #m
 body.no-passeio #tutorial, body.no-passeio #alfinete { display: none !important; } /* o bilhete do primeiro dia espera a volta */
 @media (max-width: 1100px) { .vi-ajuda { font-size: 10.5px; } .vi-ajuda kbd { font-size: 9.5px; padding: 0 3px; } }
 @media (max-height: 520px) { .vi-ajuda { display: none; } }
+
+/* Caixa de correio (entrega.js) e o flash avulso */
+.es-pronta { display: block; color: #a3201a; font-style: normal; font-weight: 700; font-size: 13px; }
+#estacao [data-flash] { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; margin: 2px 0 8px; padding: 7px 12px; border: 1px solid #9aa39c; border-radius: 5px; background: #fff; text-align: left; cursor: pointer; } #estacao [data-flash]:hover { border-color: var(--tinta); } [data-flash] small { display: block; color: var(--fraca); }
+.es-caixa.correio { width: min(760px, 95vw); border-top-color: #c0201a; } .es-jr.co-marca { background: #c0201a; } .correio .es-saldo { white-space: nowrap; }
+.co-recibos { margin: 0 20px 12px; padding: 10px 14px; border-radius: 6px; background: #dfeee4; list-style: none; } .co-recibos b { color: #0b6135; font-variant-numeric: tabular-nums; }
+.co-lista { margin: 0; padding: 0 20px 14px; list-style: none; } .co-pedido { padding: 14px 0; border-top: 1px solid var(--fio); } .co-pedido p { margin: 4px 0; }
+.co-topo { display: flex; justify-content: space-between; gap: 16px; } .es-caixa .co-topo h3 { margin: 0; font-size: 17px; } .co-topo b { font-size: 17px; font-variant-numeric: tabular-nums; }
+.co-fotos { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; } #estacao .co-fotos button { width: 106px; padding: 4px; border: 2px solid transparent; border-radius: 5px; background: #fff; cursor: pointer; text-align: center; font-size: 12.5px; }
+.co-fotos img { display: block; width: 100%; height: 68px; margin-bottom: 3px; object-fit: cover; background: #ccd1cb; border-radius: 2px; } #estacao .co-fotos button.sim { border-color: #c0201a; } #estacao .co-fotos button:disabled { background: none; color: var(--fraca); cursor: default; } .co-fotos button:disabled img { filter: grayscale(1) opacity(.55); }
+.co-falta { color: var(--fraca); } .co-envio { display: flex; align-items: center; justify-content: flex-end; gap: 14px; } #estacao .co-enviar { padding: 10px 22px; border: 0; border-radius: 6px; background: #c0201a; color: #fff; font-weight: 700; cursor: pointer; } #estacao .co-enviar:hover { background: #9d1813; }
+.co-vazio { padding: 0 20px 20px; }
+
+/* Quem espera por você no passeio (encontros.js) */
+#chamados div { position: fixed; left: 0; top: 0; z-index: 2; max-width: 260px; padding: 5px 11px 6px; border-radius: 6px; background: rgba(20, 19, 16, .82); color: #f3ece0; font-size: 13px; line-height: 1.3; text-align: center; opacity: 0; transition: opacity .25s; pointer-events: none; }
+#chamados div.ver { opacity: 1; } #chamados b { display: block; font-size: 14px; } #chamados span:empty { display: none; } #chamados .fala { background: #f7f6f1; color: #17211d; font-size: 15px; } #chamados .fala b { font-size: 12.5px; color: #a3201a; }
+
+/* O clarão do flash */
+#visor::after { content: ""; position: fixed; inset: 0; background: #fff; opacity: 0; transition: opacity .25s ease-out; } #visor.clarao::after { opacity: .75; transition: none; }

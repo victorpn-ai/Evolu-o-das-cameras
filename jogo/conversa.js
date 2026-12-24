@@ -9,6 +9,7 @@ import { testesDe, testesFeitos, fechou, hora, TARDE } from "./inspecao.js";
 import { iene } from "./carteira.js";
 import { falasDePechincha } from "./pechincha.js";
 import { AVALIACAO } from "./assistencia.js";
+import { LUGARES, eventosDe, proximos, tempoDe } from "./passeios/calendario.js";
 
 export const NOME = "Mori-san";
 const PRESENTE = 8000; // o que ele dá pela foto da abertura da loja
@@ -89,9 +90,24 @@ export function criarFalas(x) {
     else if (fechou(x.SAVE)) t = "Já estou quase baixando a porta. Se quiser levar alguma coisa, ainda dá tempo de pagar.";
     else if (hoje) t = escolhe(["Oi de novo. Achou alguma coisa?", "Diga.", "E aí, sujou muito a mão no junk?"]);
     else if (x.SAVE.compras.length >= 10) t = escolhe([`${x.SAVE.compras.length} peças em casa já? Daqui a pouco você abre uma loja aqui do lado.`, "おかえり! Quer dizer, bem-vindo de volta. Hoje tem coisa nova em toda prateleira."]);
+    else if (m.vezes % 3 && lembrancas().length) t = escolhe(lembrancas()); // duas em cada três visitas ele puxa assunto
     else t = escolhe(["Que bom que voltou! O estoque é outro, pode olhar tudo de novo.", "いらっしゃいませ! Mudou tudo desde a última vez.", x.SAVE.livre ? "Bem-vindo de volta. Hoje estou sem pressa nenhuma." : `Bem-vindo de volta. Hoje fecho às ${hora(TARDE)}, como sempre.`]);
     x.gravar?.();
     return menu(t);
+  }
+
+  // O que ele lembra de você e do dia. Nada disso entrega defeito nem diz se um preço é bom.
+  function lembrancas() {
+    const s = x.SAVE, l = [], u = s.compras.at(-1), p = s.ultimoPasseio, foto = (s.fotos || []).filter(f => f.revelada && f.nota >= 80 && f.lugar !== "achado").at(-1);
+    if (u) l.push(`E a ${u.nome}, como vai? ${u.inspecionado ? "O Tanaka me contou que abriu ela." : "O Tanaka ainda não viu, não é? Ele fica curioso."}`);
+    if (p && LUGARES[p.lugar] && s.passeio === s.dia) l.push(`Você está com cara de quem voltou de passeio: ${LUGARES[p.lugar].nome}. Acertei? Sapato não mente.`);
+    if (foto) l.push(`Me falaram de uma foto sua, ${foto.lugarNome}, com uma ${foto.camera.nome}. Dizem que ficou uma beleza. Um dia eu penduro uma aqui.`);
+    const hoje = eventosDe(s.dia)[0], vem = proximos(s.dia, 1)[0], t = tempoDe(s.dia);
+    if (hoje) l.push(`${hoje.nome} lá fora e você aqui embaixo comigo? Eu agradeço, mas leve uma câmera e vá ver.`);
+    else if (vem?.em <= 2) l.push(`${vem.em === 1 ? "Amanhã" : "Depois de amanhã"} é ${vem.e.nome.toLowerCase()}. Já escolheu a câmera que vai levar?`);
+    if (t === "chuva") l.push("Com essa chuva ninguém desce a escada. Pode olhar com calma, a loja é toda sua.");
+    if (s.compras.length >= 3) { const n = {}; for (const c of s.compras) { const b = c.nome.split(" ")[0]; n[b] = (n[b] || 0) + 1; } const [b, q] = Object.entries(n).sort((a, b) => b[1] - a[1])[0]; if (q >= 3) l.push(`Já são ${q} da ${b} com você. Virou caso de amor, hein?`); }
+    return l;
   }
 
   // o filme esquecido de 1974 (rolo-achado.js) é da abertura desta loja
@@ -118,6 +134,7 @@ export function criarFalas(x) {
     const l = x.pecas().filter(p => filtro(p.est) && !p.est.junk && !p.est.vitrine);
     if (!l.length) return volta(`De ${nome}, hoje não sobrou nada nos armários. Tente no junk, ou volte outro dia.`);
     const p = barata(l), junk = x.pecas().filter(q => filtro(q.est) && q.est.junk).length;
+    x.apontar?.(p);
     const cabe = l.filter(q => q.est.precoNum <= x.SAVE.dinheiro), melhor = cabe.length ? cabe.reduce((a, b) => b.est.precoNum > a.est.precoNum ? b : a) : null;
     return volta(`A mais em conta é a ${nomeDe(p.est)}, ${ondeFica(p)}, por ${p.est.preco}.` + (melhor && melhor !== p ? ` Se quiser gastar mais, tem a ${nomeDe(melhor.est)}, ${ondeFica(melhor)}, por ${melhor.est.preco}.` : "") + (junk ? ` No junk tem mais ${junk}, mas aí é por sua conta.` : ""));
   }
@@ -148,6 +165,15 @@ export function criarFalas(x) {
   return { comecar };
 }
 
+// O que ele solta, sem parar o que está fazendo, quando você pega uma peça perto do balcão.
+export function comentario(est, s) {
+  const f = est.lente || est.camera, ja = s.compras.some(c => c.id === f?.id), r = f?.rr || 1, l = [];
+  if (ja) l.push("Outra dessas? Você já tem uma em casa.");
+  if (r >= 4) l.push("Segure com as duas mãos, hein? Dessas eu vi poucas na vida.");
+  if (est.junk) l.push("Do junk? Coragem. Lave a mão depois."); else if (est.lente) l.push("Lente se olha contra a luz. A lâmpada é de graça."); else if (est.digital) l.push("Essa liga com bateria. A bateria é que são elas."); else l.push("Pode armar e disparar. Câmera parada é que estraga.", "Essa aí eu mesmo pus na prateleira. Só não lembro quando.");
+  return l[(s.semente + est.n) % l.length];
+}
+
 // ---------- a caixa de diálogo ----------
 // aoLetra(l): cada letra que aparece (mexe a boca do vendedor), "" quando a frase termina. aoFechar(despediu)
 export function montarConversa({ aoLetra, aoFechar }) {
@@ -156,6 +182,8 @@ export function montarConversa({ aoLetra, aoFechar }) {
   document.body.append(caixa);
   const fala = caixa.querySelector(".cv-fala"), lista = caixa.querySelector(".cv-opcoes");
   let atual = null, n = 0, acumulado = 0, marcada = 0;
+  // quem está falando: { nome, sub }. Sem isso, é o Mori-san.
+  function apresentar({ nome = NOME, sub = "店主" } = {}) { const c = caixa.querySelector(".cv-nome"); c.textContent = nome + " "; const s = document.createElement("span"); s.textContent = sub; c.append(s); caixa.setAttribute("aria-label", `Conversa com ${nome}`); }
   const aberta = () => !!atual, completa = () => atual && n >= atual.txt.length;
   function mostrar(f) {
     atual = f; n = 0; acumulado = 0; marcada = 0;
@@ -191,5 +219,5 @@ export function montarConversa({ aoLetra, aoFechar }) {
     acumulado += dt * 42; const k = acumulado | 0; if (!k) return;
     acumulado -= k; n = Math.min(atual.txt.length, n + k); aoLetra(atual.txt[n - 1]); escrever();
   }
-  return { mostrar, fechar, aberta, avancar, tecla, roda, andar };
+  return { apresentar, mostrar, fechar, aberta, avancar, tecla, roda, andar };
 }

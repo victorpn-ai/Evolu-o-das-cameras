@@ -113,7 +113,9 @@ export function criarDisparo({ renderer, lugar, cena, camera }) {
     const raio = o.focal / 2000 / o.n, k1 = kDisco(o.focal, o.n, o.foco, altMm), grande = k1 * Math.max(1, Math.abs(o.foco - 1) / 1);
     const K = o.passadas || (t > 1 / 4 ? 64 : grande > .012 || t > 1 / 30 ? 40 : 20), sobra = lugar.ev - evCamera(o.n, t, o.iso),
       // negativo aguenta luz de sobra, e o laboratório corrige na cópia; sombra que não entrou no filme não volta
-      ganho = Math.pow(2, p.tipo === "filme" ? sobra > 0 ? sobra * .38 : sobra * .85 : sobra), gn = p.crop > 2 || p.tipo !== "digital" ? 11 : 13;
+      ganho = Math.pow(2, p.tipo === "filme" ? sobra > 0 ? sobra * .38 : sobra * .85 : sobra), gn = p.gn || 11, dFlash = o.distFlash || o.foco,
+      // o flash que mede a própria luz corta antes, quando o assunto está perto; o da descartável solta tudo sempre
+      potencia = p.dosa ? Math.min(1, (dFlash * o.n) ** 2 / (gn * gn * o.iso / 100)) : 1;
     const treme = o.tripe ? 0 : .02 * Math.pow(2, -p.lente.is) * (.7 + Math.random() * .6), ang = Math.random() * 6.28, ondas = [Math.random() * 6, Math.random() * 6], pan = o.giro && !o.tripe ? o.giro : [0, 0];
     const antigaLimpa = renderer.getClearColor(new THREE.Color()), sombra = renderer.shadowMap;
     renderer.setRenderTarget(soma); renderer.setClearColor(0, 0); renderer.clear(); renderer.setRenderTarget(null);
@@ -125,7 +127,7 @@ export function criarDisparo({ renderer, lugar, cena, camera }) {
       c.quaternion.copy(qBase).multiply(qDelta.setFromEuler(eDelta.set(Math.max(-.12, Math.min(.12, sy)), Math.max(-.12, Math.min(.12, sx)), 0))); if (pan[0] || pan[1]) { qDelta.setFromAxisAngle(eixo.set(0, 1, 0), pan[0] * lim); c.quaternion.premultiply(qDelta); }
       c.position.copy(base).add(eixo.set(dx, dy, 0).applyQuaternion(c.quaternion)); c.updateProjectionMatrix();
       const e = c.projectionMatrix.elements; e[8] += -e[0] * dx / s + (halton(i + 1, 5) - .5) * 2 / W; e[9] += -e[5] * dy / s + (halton(i + 1, 7) - .5) * 2 / H; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); c.updateMatrixWorld();
-      if (o.flash && i === 0) { flash.position.copy(base).add(eixo.set(.06, .1, 0).applyQuaternion(qBase)); flash.intensity = 1.1 * gn * gn * (o.iso / 100) / (o.n * o.n) / Math.max(ganho, 1e-6) * K; } else flash.intensity = 0;
+      if (o.flash && i === 0) { flash.position.copy(base).add(eixo.set(.06, .1, 0).applyQuaternion(qBase)); flash.intensity = 2.4 * potencia * gn * gn * (o.iso / 100) / (o.n * o.n) / Math.max(ganho, 1e-6) * K; } else flash.intensity = 0;
       if (i === 0 || t > 1 / 60) for (const m of lugar.espelhos) m.refletir(renderer, c);
       renderer.setRenderTarget(sub); renderer.setClearColor(0, 1); renderer.clear(); renderer.render(cena, c);
       u.cor.value = sub.texture; u.prof.value = sub.depthTexture; u.asp.value = asp; u.foco.value = o.foco; u.k.value = k1 / Math.sqrt(K) * 1.6; u.maxr.value = Math.min(.03, Math.max(.0004, u.k.value * Math.max(1, Math.abs(o.foco - .6) / .6))); u.giro.value = i * 1.7;
@@ -150,7 +152,9 @@ export function criarDisparo({ renderer, lugar, cena, camera }) {
     for (const a of [sub, soma, saida]) { a.depthTexture?.dispose(); a.dispose(); }
     // o que a nota precisa saber. tremor: quanto a mão borrou, em mil avos da altura
     const kf = o.focal / altMm, borra = o.tripe ? 0 : Math.min(treme * t, .12) * kf * 1000;
-    return { canvas, w: canvas.width, h: canvas.height, medidas: { media: sl / n / 255, claro: claro / n, preto: preto / n, ganho, tremor: borra, k: k1, grade: grelha, asp, altMm, focal: o.focal, foco: o.foco, t } };
+    return { canvas, w: canvas.width, h: canvas.height, medidas: { media: sl / n / 255, claro: claro / n, preto: preto / n, ganho, tremor: borra, k: k1, grade: grelha, asp, altMm, focal: o.focal, foco: o.foco, t, flash: !!o.flash,
+      // a luz média num pedaço do quadro: x e y de -1 a 1, r em frações da altura
+      luzEm(x, y, r) { let s = 0, k = 0; const cx = (x + 1) / 2 * W, cy = (1 - y) / 2 * H, a = Math.max(3, r * H), pulo = Math.max(1, a / 12 | 0); for (let j = Math.max(0, cy - a | 0); j < Math.min(H, cy + a); j += pulo) for (let i = Math.max(0, cx - a * .6 | 0); i < Math.min(W, cx + a * .6); i += pulo) { const q = (j * W + i) * 4; s += img.data[q] * .3 + img.data[q + 1] * .59 + img.data[q + 2] * .11; k++; } return k ? s / k / 255 : 0; } } };
   }
   function descartar() { vis?.depthTexture.dispose(); vis?.dispose(); grade.dispose(); for (const m of [mVisor, mGrade, mSub, mFinal]) m.dispose(); }
   return { visor, medirJa, fotografar, leitura, descartar };
@@ -171,10 +175,11 @@ export function julgar(lugar, camera, m) {
   }
   const valor = (s) => (s.a.unico ? 1.7 : s.a.retrato ? 1.1 : 1) * Math.min(1, s.tam / .3) * (.35 + .65 * s.nitido) * (s.tam > 2.6 ? .7 : 1); vistos.sort((a, b) => valor(b) - valor(a));
   const p = vistos[0], assuntos = [...new Set(vistos.filter(s => s.nitido > .35).map(s => s.a.nome))].slice(0, 4), noite = lugar.ceu.noite;
-  const luz = m.media, piso = noite ? .2 : .26, erro = luz < piso ? Math.min(1, (piso - luz) / (noite ? .13 : .18)) : luz > .68 ? Math.min(1, (luz - .68) / .22) : 0;
+  // num retrato, o que tem de estar claro é a pessoa: fundo escuro atrás de um flash não é defeito
+  const pessoa = p?.a.retrato && m.luzEm && m.luzEm(p.x, p.y, Math.min(.5, p.tam * .3)), luz = m.media, piso = noite ? .2 : .26, erro = pessoa ? pessoa < .28 ? Math.min(1, (.28 - pessoa) / .16) : pessoa > .8 ? Math.min(1, (pessoa - .8) / .14) : 0 : luz < piso ? Math.min(1, (piso - luz) / (noite ? .13 : .18)) : luz > .68 ? Math.min(1, (luz - .68) / .22) : 0;
   const tr = Math.max(0, 1 - Math.max(0, m.tremor - .7) / 4.5), terco = p ? Math.max(0, 1 - Math.min(Math.abs(Math.abs(p.x) - .33), Math.abs(p.x)) * 3) : 0;
   let nota = p ? 10 + 30 * Math.min(1, valor(p) / 1.3) + 14 * p.nitido + 16 * (1 - erro) + 8 * tr + 8 * terco + Math.min(4, (assuntos.length - 1) * 2) + (vistos.some(s => s.a.unico && s.nitido > .35) ? 12 : 0) : 8 + 12 * (1 - erro) + 6 * tr; if (erro > .85) nota *= .45; if (tr < .25) nota *= .7;
   nota = Math.round(Math.max(3, Math.min(100, nota)));
-  const dica = !p ? "Falta um assunto: aponte para algo que conte a história do lugar." : erro > .5 ? luz > .5 ? "Clara demais: feche o diafragma ou use um tempo mais curto." : "Escura demais: abra o diafragma, demore mais ou use outro ISO." : p.nitido < .4 ? `${p.a.nome}: fora de foco.` : tr < .55 ? "A mão tremeu: use tripé (T) ou um tempo mais curto." : p.tam < .13 ? `${p.a.nome} ficou pequeno no quadro: chegue mais perto.` : nota >= 85 ? "Uma foto para o mural." : nota >= 65 ? "Boa foto. Um momento único valeria mais." : "Dá para melhorar: tente outro ângulo.";
+  const dica = !p ? "Falta um assunto: aponte para algo que conte a história do lugar." : erro > .5 ? (pessoa || luz) > .5 ? m.flash ? "O flash estourou: afaste-se um pouco ou feche o diafragma." : "Clara demais: feche o diafragma ou use um tempo mais curto." : pessoa ? `${p.a.nome}: rosto escuro. Use o flash (F), abra o diafragma ou demore mais.` : "Escura demais: abra o diafragma, demore mais ou use outro ISO." : p.nitido < .4 ? `${p.a.nome}: fora de foco.` : tr < .55 ? "A mão tremeu: use tripé (T) ou um tempo mais curto." : p.tam < .13 ? `${p.a.nome} ficou pequeno no quadro: chegue mais perto.` : nota >= 85 ? "Uma foto para o mural." : nota >= 65 ? "Boa foto. Um momento único valeria mais." : "Dá para melhorar: tente outro ângulo.";
   return { nota, assuntos, principal: p?.a.nome || null, unico: !!vistos.find(s => s.a.unico && s.nitido > .35), dica };
 }

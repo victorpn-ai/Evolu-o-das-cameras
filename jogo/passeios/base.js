@@ -53,7 +53,10 @@ export function formas(por) {
 }
 
 // ---------- lotes: junta tudo que é parado e usa o mesmo material numa malha só ----------
-export function criarLotes(cena) {
+// juntar: além disso, os materiais lisos viram uma malha só (cor, aspereza, metal e brilho próprio vão em cada vértice) e os
+// letreiros parados dividem folhas grandes. A imagem é a mesma, com muito menos chamadas de desenho. Só serve se ninguém
+// mexer depois na cor ou no desenho desses materiais.
+export function criarLotes(cena, { juntar = false } = {}) {
   const lotes = new Map();
   // metros: a textura cobre tantos metros do mundo, sem esticar
   function por(geo, m, mx = null, { metros = 0, cor = null, sombra = true } = {}) {
@@ -66,8 +69,39 @@ export function criarLotes(cena) {
     for (const k of Object.keys(g.attributes)) if (!["position", "normal", "uv", ...(m.vertexColors ? ["color"] : [])].includes(k)) g.deleteAttribute(k);
     const chave = m.uuid + sombra; if (!lotes.has(chave)) lotes.set(chave, { m, sombra, l: [] }); lotes.get(chave).l.push(g);
   }
-  function fechar() { for (const { m, sombra, l } of lotes.values()) { const o = new THREE.Mesh(mergeGeometries(l), m); o.castShadow = sombra && !m.isMeshBasicMaterial; o.receiveShadow = true; cena.add(o); l.forEach(g => g.dispose()); } lotes.clear(); }
+  function fechar() { if (juntar) juntarLotes(lotes); for (const { m, sombra, l } of lotes.values()) { const o = new THREE.Mesh(mergeGeometries(l), m); o.castShadow = sombra && !m.isMeshBasicMaterial; o.receiveShadow = true; cena.add(o); l.forEach(g => g.dispose()); } lotes.clear(); }
   return { por, ...formas(por), fechar };
+}
+
+// Reescreve os lotes: vários materiais viram poucos (ver criarLotes).
+function juntarLotes(lotes) {
+  const novos = new Map(), placas = [], original = THREE.Material.prototype.onBeforeCompile, tinge = (g, c) => { const n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b], i * 3); g.setAttribute("color", new THREE.BufferAttribute(a, 3)); };
+  const guarda = (chave, faz, sombra, l) => { if (!novos.has(chave)) novos.set(chave, { m: faz(), sombra, l: [] }); novos.get(chave).l.push(...l); };
+  for (const [k, { m, sombra, l }] of lotes) {
+    if (m.transparent || m.vertexColors || m.flatShading || m.alphaTest || !m.depthWrite || m.polygonOffset || m.onBeforeCompile !== original) continue;
+    if (m.type === "MeshStandardMaterial" && !["map", "normalMap", "bumpMap", "roughnessMap", "metalnessMap", "emissiveMap", "aoMap", "envMap"].some(t => m[t])) {
+      const e = m.emissive.clone().multiplyScalar(m.emissiveIntensity), brilha = e.r + e.g + e.b > 0; lotes.delete(k);
+      for (const g of l) { const n = g.attributes.position.count, rm = new Uint8Array(n * 4); tinge(g, m.color); for (let i = 0; i < n; i++) { rm[i * 4] = m.roughness * 255; rm[i * 4 + 1] = m.metalness * 255; } g.setAttribute("liso", new THREE.BufferAttribute(rm, 4, true)); if (brilha) { const a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([e.r, e.g, e.b], i * 3); g.setAttribute("brilho", new THREE.BufferAttribute(a, 3)); } }
+      guarda(`liso ${sombra} ${brilha} ${m.side} ${m.envMapIntensity}`, () => materialLiso(m, brilha), sombra, l);
+    } else if (m.type === "MeshBasicMaterial" && !m.map) { lotes.delete(k); for (const g of l) tinge(g, m.color); guarda(`aceso ${m.side}`, () => new THREE.MeshBasicMaterial({ vertexColors: true, side: m.side }), false, l);
+    } else if (m.type === "MeshBasicMaterial" && m.map.isCanvasTexture && m.map.wrapS === THREE.ClampToEdgeWrapping && m.map.repeat.equals({ x: 1, y: 1 }) && m.map.image.width <= 1024 && m.map.image.width * m.map.image.height <= 420000 && l.every(g => g.attributes.uv.array.every(v => v > -.001 && v < 1.001))) { lotes.delete(k); placas.push({ m, l }); }
+  }
+  // letreiros: em prateleiras, do mais alto para o mais baixo, com 8 px de borda repetida para as cores não vazarem de longe
+  const L = 2048, P = 8; placas.sort((a, b) => b.m.map.image.height - a.m.map.image.height); let folha = null, x = 0, y = 0, alto = 0; const folhas = [];
+  for (const p of placas) { const { width: w, height: h } = p.m.map.image, W = w + 2 * P, H = h + 2 * P; if (folha && x + W > L) { x = 0; y += alto; alto = 0; } if (!folha || y + H > L) { folha = { l: [], alt: 0 }; folhas.push(folha); x = y = alto = 0; } p.x = x + P; p.y = y + P; folha.l.push(p); alto = Math.max(alto, H); x += W; folha.alt = Math.max(folha.alt, y + alto); }
+  folhas.forEach(({ l, alt }, i) => {
+    const map = textura(tela(L, alt, (g) => { for (const { m, x, y } of l) { const c = m.map.image, { width: w, height: h } = c; g.drawImage(c, 0, 0, 1, h, x - P, y, P, h); g.drawImage(c, w - 1, 0, 1, h, x + w, y, P, h); g.drawImage(c, 0, 0, w, 1, x, y - P, w, P); g.drawImage(c, 0, h - 1, w, 1, x, y + h, w, P); g.drawImage(c, x, y); } }));
+    for (const { m, x, y, l: gs } of l) { const { width: w, height: h } = m.map.image; for (const g of gs) { const uv = g.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setXY(k, (x + uv.getX(k) * w) / L, 1 - (y + (1 - uv.getY(k)) * h) / alt); tinge(g, m.color); } guarda(`placas ${i} ${m.side}`, () => new THREE.MeshBasicMaterial({ map, vertexColors: true, side: m.side }), false, gs); }
+  });
+  for (const [k, v] of novos) lotes.set(k, v);
+}
+function materialLiso(m, brilha) {
+  const n = new THREE.MeshStandardMaterial({ vertexColors: true, side: m.side, envMapIntensity: m.envMapIntensity });
+  n.onBeforeCompile = (s) => {
+    s.vertexShader = `attribute vec4 liso; varying vec2 vLiso; ${brilha ? "attribute vec3 brilho; varying vec3 vBrilho;" : ""}\n` + s.vertexShader.replace("#include <begin_vertex>", `#include <begin_vertex>\n vLiso = liso.xy; ${brilha ? "vBrilho = brilho;" : ""}`);
+    s.fragmentShader = `varying vec2 vLiso; ${brilha ? "varying vec3 vBrilho;" : ""}\n` + s.fragmentShader.replace("#include <roughnessmap_fragment>", "float roughnessFactor = vLiso.x;").replace("#include <metalnessmap_fragment>", "float metalnessFactor = vLiso.y;").replace("#include <emissivemap_fragment>", brilha ? "totalEmissiveRadiance += vBrilho;" : "");
+  };
+  n.customProgramCacheKey = () => "liso" + brilha; return n;
 }
 
 // ---------- céu e luz ----------
@@ -244,6 +278,17 @@ export function arvores(cena, lugares, { forma = "alta", folha = "verde", sement
     for (const o of [a, b]) if (o) { o.castShadow = o.receiveShadow = true; if (brilho && o === b) o.castShadow = false; o.computeBoundingSphere(); cena.add(o); }
   }
 }
+// Arbustos de canteiro, feitos de folhas de verdade em volta de um miolo escuro. lugares: [[x, y, z, raio, altura?]]; flor: cor das flores, ou null.
+export function arbustos(cena, lugares, { folha = "verde", flor = null, semente = 3, luzPropria = .06 } = {}) {
+  const r = gerador(semente * 41 + 7), rnd = (a, b) => a + r() * (b - a), v = new THREE.Vector3(), n = new THREE.Vector3(), q = new THREE.Quaternion();
+  const copa = (quantas, tam, sai) => { const pos = [], nor = [], uv = [], cor = [], idx = []; for (let i = 0; i < quantas; i++) { const a = i * 2.39996, y = (i + .5) / quantas, e = Math.sqrt(1 - y * y); n.set(Math.cos(a) * e, y, Math.sin(a) * e); const c = n.clone().multiplyScalar(sai * rnd(.9, 1.05)), luz = .5 + .5 * y + rnd(-.06, .06), b = pos.length / 3, t = tam * rnd(.8, 1.2); q.setFromUnitVectors(new THREE.Vector3(0, 0, 1), v.copy(n).add(new THREE.Vector3(rnd(-.7, .7), rnd(-.4, .7), rnd(-.7, .7))).normalize());
+    for (const [x, z] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { v.set(x * t / 2, z * t / 2, 0).applyQuaternion(q).add(c); pos.push(v.x, Math.max(0, v.y), v.z); nor.push(n.x * .8, n.y * .8 + .4, n.z * .8); uv.push((x + 1) / 2, (z + 1) / 2); cor.push(luz, luz, luz); } idx.push(b, b + 1, b + 2, b, b + 2, b + 3); }
+    const g = new THREE.BufferGeometry(); for (const [k, l, m] of [["position", pos, 3], ["normal", nor, 3], ["uv", uv, 2], ["color", cor, 3]]) g.setAttribute(k, new THREE.Float32BufferAttribute(l, m)); g.setIndex(idx); return g; };
+  const mf = (tipo, c = 0xffffff) => aoVento(new THREE.MeshStandardMaterial({ map: texFolha(tipo), color: c, alphaTest: .4, side: THREE.DoubleSide, vertexColors: true, roughness: .85, emissive: c, emissiveMap: texFolha(tipo), emissiveIntensity: luzPropria }), .012);
+  const partes = [[new THREE.IcosahedronGeometry(.86, 2), mat(folha === "neve" ? 0xdfe8f0 : 0x2c4420, 1)], [copa(150, .52, .9), mf(folha)], ...(flor ? [[copa(46, .3, 1), mf("sakura", flor)]] : [])], c = new THREE.Color();
+  const mats = lugares.map(([x, y, z, e, h = e * .8]) => matriz(x, y, z, 0, rnd(0, 6.28), 0, e, h, e)), tons = lugares.map(() => rnd(.82, 1.12));
+  for (const [g, m] of partes) { const o = new THREE.InstancedMesh(g, m, lugares.length); mats.forEach((k, i) => { o.setMatrixAt(i, k); o.setColorAt(i, c.setScalar(tons[i])); }); o.castShadow = o.receiveShadow = true; o.computeBoundingSphere(); cena.add(o); }
+}
 // Copa de longe: morro ou mata vista a distância, sem folhas soltas.
 let texCopa = null;
 export function mata(cena, lugares, cores, semente = 9) {
@@ -336,85 +381,9 @@ export function espelho(cena, geo, y, { cor = 0x1d3b3a, ondas = .25, forca = 1, 
   return { o, refletir, esconde: (...l) => { esconder = l; }, descartar: () => alvo.dispose() };
 }
 
-// ---------- gente: bonecos low poly, como o Mori-san ----------
-const ROUPAS = [
-  { camisa: 0x2f3b52, calca: 0x23262e, cabelo: 0x17130f }, { camisa: 0xd9d2c4, calca: 0x3b4a63, cabelo: 0x2a1d14 }, { camisa: 0xa8473a, calca: 0x2a2a2e, cabelo: 0x120f0d }, { camisa: 0x5d7a5a, calca: 0x8a7a5f, cabelo: 0x3a2616 },
-  { camisa: 0xe8e6e0, calca: 0x1d2028, cabelo: 0x0f0d0c, saia: true }, { camisa: 0xd8a03c, calca: 0x4a5a78, cabelo: 0x241710 }, { camisa: 0x6d5a86, calca: 0x2c2c34, cabelo: 0x5a3a22, saia: true }, { camisa: 0x8fb0c8, calca: 0xc9bda4, cabelo: 0x1a1512 },
-];
-export const QUIMONOS = [{ camisa: 0xc23b5a, faixa: 0xf0d38a, cabelo: 0x120f0d }, { camisa: 0x2f5d8c, faixa: 0xf2f0e6, cabelo: 0x120f0d }, { camisa: 0x6b4c9a, faixa: 0xe9b44c, cabelo: 0x1a1210 }, { camisa: 0xe8dcc8, faixa: 0xb83a3a, cabelo: 0x120f0d }, { camisa: 0x2d5a47, faixa: 0xe8a0b0, cabelo: 0x0f0d0c }];
-const PELE = [0xe3b190, 0xd8a27e, 0xf0c5a6];
-function pinta(g, cor) { g = g.index ? g.toNonIndexed() : g; g.deleteAttribute("uv"); const c = new THREE.Color(cor), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b], i * 3); g.setAttribute("color", new THREE.BufferAttribute(a, 3)); g.computeVertexNormals(); return g; }
+// ---------- gente (gente.js): os bonecos, o andar e o jeito de cada um ----------
+export { corpoDe, pessoa, gente, roupa, QUIMONOS } from "../gente.js";
 const geoTorno = (pts, lados = 9) => new THREE.LatheGeometry(pts.map(([a, b]) => new THREE.Vector2(a, b)), lados);
-const geoBola = (x, y, z, a, b = a, c = a, d = 1) => new THREE.IcosahedronGeometry(1, d).applyMatrix4(matriz(x, y, z, 0, 0, 0, a, b, c));
-const tuboEntre = (a, b, r0, r1) => { const va = new THREE.Vector3(...a), vb = new THREE.Vector3(...b), d = vb.clone().sub(va); return new THREE.CylinderGeometry(r1, r0, d.length(), 6).applyMatrix4(new THREE.Matrix4().compose(va.clone().add(vb).multiplyScalar(.5), new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()), new THREE.Vector3(1, 1, 1))); };
-// Geometria de uma pessoa de pé, com os pés em y = 0 e olhando para +z. braco: "solto", "guarda" (segura guarda-chuva), "violao", "foto", "prece" (mãos juntas)
-export function corpoDe(r, { quimono = false, braco = "solto", pele = PELE[0], pernas = false, guardaChuva = null, cachecol = null } = {}) {
-  const l = [], cam = r.camisa;
-  if (quimono) {
-    l.push(pinta(geoTorno([[.001, .04], [.2, .05], [.185, .4], [.17, .8], [.18, .95], [.205, 1.15], [.19, 1.3], [.08, 1.4], [.001, 1.41]], 10), cam), pinta(geoTorno([[.186, .92], [.2, .93], [.2, 1.12], [.19, 1.13]], 10), r.faixa), pinta(new THREE.BoxGeometry(.2, .2, .1).translate(0, 1.04, -.21), r.faixa));
-    for (const s of [-1, 1]) l.push(pinta(tuboEntre([s * .2, 1.3, 0], [s * .16, .98, .17], .075, .1), cam), pinta(new THREE.BoxGeometry(.05, .32, .2).translate(s * .2, .86, .12), cam), pinta(geoBola(s * .1, .96, .22, .042, .042, .042, 0), pele), pinta(new THREE.BoxGeometry(.075, .04, .2).translate(s * .06, .02, .03), 0xefe9dc));
-  } else {
-    l.push(pinta(geoTorno([[.001, .78], [.15, .79], [.165, .95], [.185, 1.15], [.19, 1.28], [.13, 1.38], [.06, 1.42], [.001, 1.43]], 9), cam));
-    if (r.saia) l.push(pinta(geoTorno([[.16, .86], [.25, .5], [.23, .5], [.14, .86]], 10), r.calca));
-    if (pernas) for (const s of [-1, 1]) l.push(...pernaDe(r, s));
-    const mao = braco === "guarda" ? [[.2, 1.3, 0], [.24, 1.08, .12], [.13, 1.24, .24]] : braco === "foto" ? [[.2, 1.3, 0], [.25, 1.2, .18], [.09, 1.5, .24]] : braco === "prece" ? [[.2, 1.3, 0], [.21, 1.08, .13], [.035, 1.25, .25]] : [[.205, 1.31, 0], [.245, 1.06, -.01], [.23, .84, .06]];
-    for (const s of [-1, 1]) { const m = braco === "guarda" && s < 0 ? [[.205, 1.31, 0], [.245, 1.06, -.01], [.23, .84, .06]] : mao; l.push(pinta(tuboEntre([s * m[0][0], ...m[0].slice(1)], [s * m[1][0], ...m[1].slice(1)], .056, .046), cam), pinta(tuboEntre([s * m[1][0], ...m[1].slice(1)], [s * m[2][0], ...m[2].slice(1)], .046, .038), cam), pinta(geoBola(s * m[2][0], m[2][1] - .02, m[2][2], .044, .05, .044, 0), pele)); }
-    if (braco === "foto") l.push(pinta(new THREE.BoxGeometry(.15, .1, .05).translate(0, 1.53, .24), 0x17181a));
-  }
-  l.push(pinta(new THREE.CylinderGeometry(.05, .055, .1, 7).translate(0, 1.43, 0), pele), pinta(geoBola(0, 1.58, .005, .115, .135, .12, 2), pele), pinta(geoBola(0, 1.565, .122, .016, .02, .02, 0), pele));
-  for (const s of [-1, 1]) l.push(pinta(geoBola(s * .042, 1.592, .113, .011, .015, .008, 0), 0x1d1612), pinta(geoBola(s * .118, 1.575, 0, .02, .034, .026, 0), pele));
-  l.push(pinta(geoBola(0, 1.635, -.022, .126, .11, .125, 2), r.cabelo), pinta(geoBola(0, 1.56, -.06, .112, .12, .085, 1), r.cabelo));
-  if (quimono) l.push(pinta(geoBola(0, 1.75, -.06, .06, .055, .06, 1), r.cabelo), pinta(geoBola(.075, 1.72, -.02, .03, .03, .03, 0), r.faixa)); else if (r.saia) l.push(pinta(geoBola(0, 1.47, -.085, .1, .14, .05, 1), r.cabelo));
-  if (cachecol) l.push(pinta(new THREE.TorusGeometry(.085, .035, 6, 10).rotateX(Math.PI / 2).translate(0, 1.42, .005), cachecol));
-  if (guardaChuva) l.push(pinta(tuboEntre([.13, 1.15, .22], [.1, 2.02, .1], .009, .009), 0x9a9a9a), pinta(new THREE.ConeGeometry(.56, .24, 8, 1, true).translate(.1, 1.95, .1), guardaChuva), pinta(new THREE.ConeGeometry(.555, .235, 8, 1, true).scale(-1, 1, 1).translate(.1, 1.948, .1), new THREE.Color(guardaChuva).multiplyScalar(.6)));
-  return mergeGeometries(l.map(g => { const x = g.index ? g.toNonIndexed() : g; x.deleteAttribute("uv"); return x; }));
-}
-function pernaDe(r, s) { const cor = r.saia ? 0xe0b08e : r.calca; return [pinta(new THREE.CylinderGeometry(r.saia ? .05 : .082, r.saia ? .045 : .062, .78, 7).translate(s * .082, .44, 0), cor), pinta(geoBola(s * .085, .045, .035, .052, .045, .115, 1), 0x2a221d)]; }
-const MATGENTE = () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .9, flatShading: true });
-// Pessoa parada (pose): devolve o Mesh, já na cena.
-export function pessoa(cena, x, y, z, giro, roupa, opcoes = {}) {
-  const o = new THREE.Mesh(corpoDe(roupa, { pernas: true, ...opcoes }), MATGENTE()); o.position.set(x, y, z); o.rotation.y = giro; o.castShadow = o.receiveShadow = true; cena.add(o); return o;
-}
-export const roupa = (i) => ROUPAS[i % ROUPAS.length];
-// Multidão que anda. caminhos: [{ pts: [[x, z], ...], n, vel?, larg? }]: vai e volta pela linha. chao(x, z) dá a altura.
-// pose(t, i): opcional no caminho, para quem tem roteiro próprio (pts é dispensado); devolve { x, z, giro, d: metros andados, anda: 0 a 1 }.
-// passo(t): opcional, transforma o tempo em distância andada (por exemplo, para esperar o sinal abrir).
-export function gente(cena, caminhos, { chao = () => 0, semente = 1, chuva = false, neve = false, quimonos = 0, passo = null } = {}) {
-  const r = gerador(semente * 313), rnd = (a, b) => a + r() * (b - a), tipos = 10, grupos = Array.from({ length: tipos }, () => []);
-  const GC = [0x23262e, 0x8fb7d9, 0xc94a4a, 0xf2f2ee, 0x2f5a52, 0xe0b040];
-  for (const c of caminhos) {
-    if (c.pose) { for (let i = 0; i < c.n; i++) grupos[r() * tipos | 0].push({ pose: c.pose, i, alt: rnd(.92, 1.06) }); continue; }
-    const pts = c.pts.map(([x, z]) => new THREE.Vector2(x, z)), segs = []; let total = 0; for (let i = 1; i < pts.length; i++) { const d = pts[i].distanceTo(pts[i - 1]); segs.push([total, d, pts[i - 1], pts[i]]); total += d; }
-    for (let i = 0; i < c.n; i++) grupos[r() * tipos | 0].push({ segs, total, sorte: r(), fase: r() * total * 2, vel: (c.vel || 1.15) * rnd(.82, 1.2), lado: rnd(-1, 1) * (c.larg ?? .8), alt: rnd(.92, 1.06) });
-  }
-  const mt = MATGENTE(), lotes = [];
-  grupos.forEach((g, k) => {
-    if (!g.length) return;
-    const q = k < quimonos * tipos, ro = q ? QUIMONOS[k % QUIMONOS.length] : ROUPAS[k % ROUPAS.length], op = { quimono: q, pele: PELE[k % 3], braco: chuva ? "guarda" : "solto", guardaChuva: chuva ? GC[k % GC.length] : null, cachecol: neve ? GC[(k + 2) % GC.length] : null };
-    const corpo = new THREE.InstancedMesh(corpoDe(ro, op), mt, g.length), pernas = q ? [] : [-1, 1].map(s => new THREE.InstancedMesh(mergeGeometries(pernaDe(ro, s).map(x => { const y = x.index ? x.toNonIndexed() : x; y.deleteAttribute("uv"); return y; })).translate(0, -.82, 0), mt, g.length));
-    for (const o of [corpo, ...pernas]) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; cena.add(o); }
-    lotes.push({ g, corpo, pernas });
-  });
-  const M = new THREE.Matrix4(), B = new THREE.Matrix4();
-  function posicionar(t) {
-    for (const { g, corpo, pernas } of lotes) {
-      const por = (i, p, x, z, giro, f, anda) => {
-        M.copy(matriz(x, chao(x, z) + Math.abs(Math.sin(f)) * .025 * anda, z, 0, giro, 0, p.alt)); corpo.setMatrixAt(i, M);
-        pernas.forEach((o, j) => { B.copy(M).multiply(matriz(0, .82, 0, Math.sin(f + j * Math.PI) * .42 * anda, 0, 0)); o.setMatrixAt(i, B); });
-      };
-      g.forEach((p, i) => {
-        if (p.pose) { const q = p.pose(t, p.i); return por(i, p, q.x, q.z, q.giro, q.d * 4.4 / p.alt, q.anda); }
-        const d = (passo ? passo(t) : t) * p.vel + p.fase, volta = d % (p.total * 2), indo = volta < p.total, s = indo ? volta : p.total * 2 - volta;
-        const seg = p.segs.find(([a, b]) => s <= a + b) || p.segs[p.segs.length - 1], k = (s - seg[0]) / seg[1], dx = seg[3].x - seg[2].x, dz = seg[3].y - seg[2].y, c = Math.hypot(dx, dz);
-        const x = seg[2].x + dx * k - dz / c * p.lado, z = seg[2].y + dz * k + dx / c * p.lado, giro = Math.atan2(dx, dz) + (indo ? 0 : Math.PI), f = d * 4.4 / p.alt;
-        const anda = passo ? Math.min(1, (passo(t + .1) - passo(t - .1)) / .2) : 1;
-        por(i, p, x, z, giro, f, anda);
-      });
-      corpo.instanceMatrix.needsUpdate = true; pernas.forEach(o => { o.instanceMatrix.needsUpdate = true; });
-    }
-  }
-  posicionar(0); return { posicionar };
-}
 
 // ---------- coisas japonesas que aparecem em mais de um lugar ----------
 // Telhado curvo de templo: quatro águas com as pontas levantadas. w, d: beiral; h: altura.
@@ -450,7 +419,24 @@ export function texLanterna(texto, fundo = "#fff1d0", tinta = "#1c1511", faixa =
     g.strokeStyle = "rgba(90,50,20,.28)"; g.lineWidth = 2; for (let y = 34; y < h - 26; y += 12) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
   }));
 }
-export const geoLanterna = (r, h) => geoTorno([[r * .55, 0], [r * .8, h * .06], [r, h * .28], [r, h * .72], [r * .8, h * .94], [r * .55, h]], 16);
+export const juntar = (l) => mergeGeometries(l.map(g => g.index ? g.toNonIndexed() : g));
+// Fechada em cima e embaixo: quem passa por baixo não vê o avesso. grande: mais lados e curva macia, para as dos portões.
+export function geoLanterna(r, h, grande = false) {
+  const pts = [[r * .55, 0], [r * .8, h * .06], [r, h * .28], [r, h * .72], [r * .8, h * .94], [r * .55, h]], tampa = (y, giro) => { const g = new THREE.CircleGeometry(r * .55, grande ? 40 : 16).rotateX(giro).translate(0, y, 0), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, .02, y ? .98 : .02); return g; };
+  const curva = grande ? new THREE.CatmullRomCurve3(pts.map(([a, b]) => new THREE.Vector3(a, b, 0))) : null;
+  return mergeGeometries([geoTorno(grande ? Array.from({ length: 21 }, (_, i) => { const p = curva.getPoint(i / 20); return [p.x, p.y]; }) : pts, grande ? 40 : 16), tampa(0, Math.PI / 2), tampa(h, -Math.PI / 2)]);
+}
+// O fundo das lanternas dos portões, que se vê ao passar por baixo: aro dourado e um dragão entalhado em madeira.
+let texDragao = null;
+export function fundoDeLanterna(L, x, y, z, r, { ouro, escuro }) {
+  texDragao ||= textura(tela(256, 256, (g) => {
+    g.fillStyle = "#2c1a12"; g.fillRect(0, 0, 256, 256); g.lineCap = "round"; const q = gerador(9);
+    for (let i = 0; i < 40; i++) { const a = q() * 6.28, d = 30 + q() * 85; g.strokeStyle = `rgba(${q() < .5 ? "120,74,44" : "20,10,6"},.8)`; g.lineWidth = 5; g.beginPath(); g.arc(128 + Math.cos(a) * d, 128 + Math.sin(a) * d, 7 + q() * 9, a, a + 4); g.stroke(); } // nuvens
+    const p = (t) => { const a = t * 7.6 + .6, d = 96 - t * 74; return [128 + Math.cos(a) * d, 128 + Math.sin(a) * d]; }; for (const [cor, l] of [["#150a06", 32], ["#8a5a35", 23], ["#b27a49", 10]]) for (let i = 0; i < 90; i++) { const [a, b] = p(i / 90), w = l * (.25 + .75 * Math.sin(Math.min(1, i / 60) * 1.57)); g.fillStyle = cor; g.beginPath(); g.arc(a, b, w / 2, 0, 7); g.fill(); }
+    g.fillStyle = "#c08a55"; g.beginPath(); g.ellipse(128, 126, 25, 19, .5, 0, 7); g.fill(); g.fillStyle = "#150a06"; for (const s of [-1, 1]) { g.beginPath(); g.arc(128 + s * 9, 122, 3.6, 0, 7); g.fill(); g.strokeStyle = "#c08a55"; g.lineWidth = 4; g.beginPath(); g.moveTo(128 + s * 12, 112); g.quadraticCurveTo(128 + s * 30, 100, 128 + s * 26, 82); g.stroke(); }
+  }));
+  L.cilindro(x, y - .2, z, r * .62, r * .58, .24, escuro, { lados: 32 }); L.por(new THREE.TorusGeometry(r * .54, r * .055, 8, 36).rotateX(Math.PI / 2), ouro, matriz(x, y - .21, z)); L.por(new THREE.CircleGeometry(r * .5, 32).rotateX(Math.PI / 2), mat(0xffffff, .8, 0, { map: texDragao }), matriz(x, y - .215, z));
+}
 export function letreiro(linhas, { w = 512, h = 160, fundo = "#f4efe2", cor = "#1a1a1a", emPe = false, fonte = JP, borda = null } = {}) {
   return textura(tela(w, h, (g) => {
     g.fillStyle = fundo; g.fillRect(0, 0, w, h); if (borda) { g.strokeStyle = borda; g.lineWidth = Math.min(w, h) * .06; g.strokeRect(0, 0, w, h); }

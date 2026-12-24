@@ -2,9 +2,12 @@
 //
 // - Um pedido por dia, entre quatro. Vale DURA dias e é uma ajuda pequena, sem garantia. Um pedido novo toma o lugar do anterior.
 // - A moeda é oferta, não preço: qualquer valor vale o mesmo, e o jogo diz isso.
-// - Depois de rezar dá para tirar um omikuji. Papel bom reforça um pouco o pedido; nenhum papel tira nada, nem o de azar.
+// - Omikuji: no santuário, um papel depois de rezar. No Sensō-ji, nos balcões (omikuji.js): o tubo solta um palito numerado, o
+//   número diz a gaveta e a gaveta tem o papel; quem tira azar pode amarrar o papel no varal e deixá-lo lá. Um por dia, antes ou
+//   depois de rezar. Papel bom reforça um pouco o pedido; nenhum papel tira nada, nem o de azar.
 // - Nenhum texto mostra ou dá voz a uma divindade. O gesto muda com o lugar (RITOS): no Sensō-ji, budista, mãos juntas em
 //   silêncio, sem palmas; no santuário Arakurayama, xintoísta, duas reverências, duas palmas e mais uma reverência.
+// SAVE.sorteio = { dia, n: número do palito, papel: id, onde: "mao" (falta decidir), "bolso" ou "varal" }; SAVE.nos = [[varal, vaga]]: papéis amarrados
 // SAVE.prece = { pedido, dia, desde, ate, forca, lugar, alvo?: id da peça, nome?: dela, papel?: id do omikuji }
 import { gerador } from "./estoque.js";
 
@@ -25,7 +28,7 @@ export const PAPEIS = {
   shokichi: { nome: "Pequena sorte", jp: "小吉", n: 4, s: 25, forca: 1.1, txt: "Coisas pequenas dão certo primeiro." },
   suesho: { nome: "Pequena sorte adiante", jp: "末小吉", n: 3, s: 0, forca: 1, txt: "Demora um pouco, mas melhora." },
   suekichi: { nome: "Sorte adiante", jp: "末吉", n: 6, s: 17, forca: 1, txt: "Ainda não é hora de pressa." },
-  kyo: { nome: "Azar", jp: "凶", n: 30, s: 8, forca: 1, txt: "Pede paciência, e daqui só melhora. Você amarra o papel no suporte, como manda o costume, e segue em frente. O seu pedido continua valendo." },
+  kyo: { nome: "Azar", jp: "凶", n: 30, s: 8, forca: 1, txt: "Pede paciência, e daqui só melhora. O costume é amarrar o papel no varal do templo e deixar o azar lá. O seu pedido continua valendo." },
 };
 
 // Os passos do gesto em cada lugar: "reverencia" e "palma" são um toque; "maos" é ficar um tempo de mãos juntas, em silêncio.
@@ -48,7 +51,7 @@ export function rezar(s, pedido, peca = null, lugar = "templo") {
   const P = PEDIDOS[pedido]; if (!P || rezouHoje(s) || (precisaDePeca(pedido) && !peca)) return null;
   const desde = s.dia + (P.amanha ? 1 : 0);
   s.prece = { pedido, dia: s.dia, desde, ate: desde + DURA - 1, forca: 1, lugar, ...(precisaDePeca(pedido) ? { alvo: peca.id, nome: peca.nome } : {}) };
-  s.preces = (s.preces || 0) + 1;
+  s.preces = (s.preces || 0) + 1; juntarPapel(s);
   return s.prece;
 }
 export const podeTirar = (s) => rezouHoje(s) && !s.prece.papel && s.dinheiro >= OMIKUJI;
@@ -60,6 +63,29 @@ export function tirarPapel(s) {
   s.prece.papel = id; s.prece.forca = PAPEIS[id].forca;
   return PAPEIS[id];
 }
+
+// ---------- o palito e o varal, no Sensō-ji ----------
+// Cada número tem sempre o mesmo papel, como lá: a tabela é fixa e guarda as proporções de PAPEIS.
+const TABELA = (() => { const l = Object.entries(PAPEIS).flatMap(([id, p]) => Array(p.n).fill(id)), r = gerador(100); for (let i = l.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [l[i], l[j]] = [l[j], l[i]]; } return l; })();
+export const papelDo = (n) => TABELA[n - 1];
+export const VARAL = 1.1, NOS = 40; // força do pedido de quem deixou o azar no varal; quantos papéis seus o jogo lembra
+export const tirouHoje = (s) => s.sorteio?.dia === s.dia;
+export const naMao = (s) => tirouHoje(s) && s.sorteio.onde === "mao";
+// Paga e sorteia o palito. O número sai do save e do dia: recarregar a página não troca nada.
+export function tirarPalito(s) {
+  if (tirouHoje(s) || s.dinheiro < OMIKUJI) return null; s.dinheiro -= OMIKUJI;
+  const n = 1 + (gerador(((s.mundo ??= s.semente) ^ Math.imul(s.dia + 171, 0x85ebca6b)) >>> 0)() * 100 | 0); s.sorteio = { dia: s.dia, n, papel: papelDo(n), onde: "mao" }; juntarPapel(s); return s.sorteio;
+}
+export function guardarPapel(s) { if (naMao(s)) s.sorteio.onde = "bolso"; }
+export function amarrarPapel(s, varal, vagas) {
+  if (!naMao(s)) return null; s.sorteio.onde = "varal"; const k = (s.nos ||= []).filter(([v]) => v === varal).length % vagas; s.nos.push([varal, k]); if (s.nos.length > NOS) s.nos.shift(); juntarPapel(s); return k;
+}
+// O papel do dia conta para o pedido do mesmo dia, em qualquer ordem.
+function juntarPapel(s) {
+  const p = s.prece; if (!p || p.dia !== s.dia || !tirouHoje(s) || p.papel && p.lugar === "santuario") return; const f = PAPEIS[s.sorteio.papel].forca; p.papel = s.sorteio.papel; p.forca = s.sorteio.papel === "kyo" && s.sorteio.onde === "varal" ? VARAL : f;
+}
+const ALGARISMOS = "〇一二三四五六七八九"; // 73 = 七十三
+export const emKanji = (n) => n === 100 ? "百" : (n >= 20 ? ALGARISMOS[n / 10 | 0] : "") + (n >= 10 ? "十" : "") + (n % 10 ? ALGARISMOS[n % 10] : "");
 const pc = (v) => Math.round(v * 100) + "%";
 // O que o pedido faz, com o número de verdade.
 export function efeitoDe(p) {

@@ -1,7 +1,7 @@
 """Grava os sons de ambiente do jogo (jogo/sons/ambiente/*.mp3), usados por jogo/ambiente.js.
 
 Três origens: sintetizados aqui (sinos, trem, cancela, fogos, grilos, pássaros do Japão), vozes do Kokoro-82M
-(a conversa ao fundo da rua e o aviso da estação) e gravações CC0 do OpenGameArt (água, ondas, vento, chuva, cigarras,
+(a conversa ao fundo da rua) e gravações CC0 do OpenGameArt (água, ondas, vento, chuva, cigarras,
 pássaros, estrada, passos) e do freesound (o sinal dos semáforos). Créditos em jogo/LEIAME.md.
 
 Precisa de: ffmpeg, fluidsynth, fluid-soundfont-gm  e  pip install numpy scipy mido  (vozes: kokoro-onnx pyopenjtalk)
@@ -321,15 +321,23 @@ def s_ferramentas():
         solto(f"ferramenta-{n}", sala(montar(1.1, [(.02, a / np.abs(a).max() * .6), (.45, b / np.abs(b).max())]), .35, .25), .4)
 
 
-def s_estacao():
-    """Vinheta de partida (melodia original, em sino eletrônico) e o aviso da plataforma."""
-    notas = [(76, 0), (79, .22), (84, .44), (83, .66), (79, .88), (81, 1.1), (77, 1.32), (79, 1.54), (76, 1.76), (72, 1.98), (74, 2.2), (79, 2.42), (72, 2.75), (76, 2.75), (84, 2.75)]
-    x = montar(5, [(t, sino([(440 * 2 ** ((n - 69) / 12) * k, a, d) for k, a, d in ((1, 1, .7), (2, .35, .4), (3, .12, .2), (4.02, .10, .12))], 2, .004)) for n, t in notas])
-    x = x / np.abs(x).max()
-    if args.kokoro:
-        v = passa(falar("まもなく、でんしゃがまいります。きいろいせんのうちがわで、おまちください。", "jf_tebukuro", .95), "band", [380, 3600])
-        x = montar(4.6 + len(v) / SR + .4, [(0, x * .8), (4.6, v / np.abs(v).max() * .8)])
-    solto("estacao", sala(x, 1.3, .35, 3000), .75)
+def s_correio():
+    """O envelope escorrega pela boca da caixa, a tampa bate e ele cai no fundo."""
+    papel = passa(ruido(.3), "band", [1800, 7000]) * np.sin(np.pi * seg(.3) / .3) ** 2 * .35
+    tampa = sino([(610, 1, .05), (1480, .6, .04), (2950, .35, .03)], .4, .001)
+    fundo = passa(ruido(.2), "low", 260) * np.exp(-seg(.2) / .04) * 3
+    solto("correio", sala(montar(1.1, [(.02, papel), (.33, tampa), (.42, tampa * .35), (.52, fundo)]), .3, .2), .6)
+
+
+def s_flash():
+    """O estalo da lâmpada e o apito fino do capacitor carregando. Vai para jogo/sons, com os sons da câmera (sons.js)."""
+    global SAIDA
+    t = seg(2.3)
+    estalo = passa(ruido(.12), "band", [900, 9000]) * np.exp(-seg(.12) / .012)
+    apito = np.sin(2 * np.pi * np.cumsum(3200 + 5200 * (1 - np.exp(-t / .9))) / SR) * np.minimum(1, t / .15) * np.exp(-t / 1.1) * .05
+    antes, SAIDA = SAIDA, SAIDA.parent
+    solto("flash", montar(2.6, [(.0, estalo / np.abs(estalo).max()), (.12, apito)]), .5)
+    SAIDA = antes
 
 
 def s_passos():
@@ -388,5 +396,5 @@ if __name__ == "__main__":
     args = p.parse_args()
     for n, f in TODOS.items():
         if args.nomes and n[2:] not in args.nomes: continue
-        if (n in DE_GRAVACAO and not args.gravacoes) or (n in ("f_multidao", "s_estacao") and not args.kokoro): continue
+        if (n in DE_GRAVACAO and not args.gravacoes) or (n == "f_multidao" and not args.kokoro): continue
         f()

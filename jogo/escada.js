@@ -25,7 +25,8 @@ export const SAIDA_DA_OFICINA = { x: (OF.porta[0] + OF.porta[1]) / 2, z: ZF + .7
 // a portaria do prédio: porta de vidro e a escada que sobe para os andares (só se vê, não se entra)
 const PT = { x0: 1.38, x1: 2.72, alto: 2.42 };
 // Lugar da entrada da estação, no térreo do prédio vizinho: o vão, com a frente em z olhando para +z, e a fundura livre para dentro.
-export const ESTACAO = { x0: 6.4, x1: 9.6, z: ZF, y: H, alto: 2.9, fundo: 6.9 };
+export const ESTACAO = { x0: 6.4, x1: 9.6, z: ZF, y: H, alto: 2.9, fundo: 6.9, degraus: 20, espelho: .165, piso: .28 };
+export const chaoDaEstacao = (z) => Math.max(H - ESTACAO.degraus * ESTACAO.espelho, H - Math.max(0, ZF - 1.15 - z) / ESTACAO.piso * ESTACAO.espelho);
 // A loja de conveniência (conveniencia.js), no vão do prédio à esquerda da oficina
 export const CONVENIENCIA = { x0: -12.3, x1: -4.9, z: ZF, y: H, alto: 2.95, fundo: 6.9 };
 export const naPortaDaEstacao = (p) => p.z > ZF && p.z < ZF + 1.3 && p.x > ESTACAO.x0 && p.x < ESTACAO.x1;
@@ -575,11 +576,12 @@ export function montarEscada({ cena, renderer, pmrem, M, vao }) {
     cena: fora, fechoEstacao, chao, ALTURA: H, vao, obstaculos, sinal: shibuya.sinal,
     livre: (x, z) => (z > ZL + RAIO || abertura > .8) && livre(x, z, vao),
     // abre a porta para quem chega perto e faz a lâmpada velha falhar
-    andar(dt, pos) {
-      const perto = Math.abs(pos.z) < 1.15 && Math.abs(pos.x - (vao.x0 + vao.x1) / 2) < 1 && pos.y < 2.2;
+    // olhar: para onde o jogador olha; outro: há mais alguém na porta
+    andar(dt, pos, olhar, outro = false) {
+      const perto = outro || Math.abs(pos.z) < 1.15 && Math.abs(pos.x - (vao.x0 + vao.x1) / 2) < 1 && pos.y < 2.2;
       abertura = Math.max(0, Math.min(1, abertura + (perto ? 1 : -1) * dt * 1.7));
       porta.position.x = (larg - .06) * abertura * abertura * (3 - 2 * abertura);
-      if (pos.z > -2.5) shibuya.andar(dt, pos); // do fundo da loja a rua não se vê
+      if (pos.z > -2.5) shibuya.andar(dt, pos, olhar); // do fundo da loja a rua não se vê
       tempo += dt; const f = tempo % 11; luzPisca.color.copy(Q.luz.color).multiplyScalar(f > 9.6 && Math.sin(f * 47) > .1 ? .25 : 1);
     },
     // a rua primeiro, a loja por cima, com a mesma profundidade: uma cobre a outra pela porta

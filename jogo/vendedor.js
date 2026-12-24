@@ -99,12 +99,21 @@ const POSES = {
   parado: () => ({ dobra: 0, e: DESCANSO, d: DESCANSO }),
   fala: (t) => ({ dobra: .03 * Math.sin(t * 2), e: [.5, .25 + .08 * Math.sin(t * 2.3), 1.45 + .25 * Math.sin(t * 3.1), .15], d: [.5 + .1 * Math.sin(t * 1.7), .28, 1.5 + .3 * Math.sin(t * 2.6 + 1), .1] }),
   aceno: (t) => ({ dobra: .3 * Math.sin(Math.min(1, t / 1.5) * Math.PI), e: [.15, .1, .25, 0], d: [.15, .1, .25, 0] }), // reverência
+  // o que ele faz quando ninguém o chama
+  limpa: (t) => ({ dobra: .1, e: [.5, .12, 1.5, .55], d: [.55 + .05 * Math.sin(t * 7), .16 + .05 * Math.cos(t * 7), 1.6, .62] }),   // passa o pano numa câmera
+  anota: (t) => ({ dobra: .16, e: [.45, .2, 1.15, .5], d: [.62 + .02 * Math.sin(t * 11), .1, 1.05, .45 + .06 * Math.sin(t * 5)] }), // escreve etiqueta no balcão
+  relogio: () => ({ dobra: .02, e: [.75, .1, 1.75, .95], d: DESCANSO }),
+  coca: (t) => ({ dobra: 0, e: DESCANSO, d: [1.5, .3, 2.15 + .08 * Math.sin(t * 8), .5] }),                                        // coça a cabeça
+  trabalha: (t) => ({ dobra: .3, e: [.45, .16, 1.25, .5], d: [.5, .14 + .03 * Math.sin(t * 3), 1.35 + .05 * Math.sin(t * 6), .55 + .05 * Math.sin(t * 9)] }),
+  mostra: () => ({ dobra: .05, e: DESCANSO, d: [1.15, .5, .25, 0] }),
   tchau: (t) => ({ dobra: .04, e: DESCANSO, d: [.25, 1.2, 0, -1.75 + .35 * Math.sin(t * 9)] }),
 };
-const DURA = { aceno: 1.5, tchau: 2.4 };
+const DURA = { aceno: 1.5, tchau: 2.4, mostra: 1.8 };
+const TAREFAS = { limpa: [9, 16], anota: [6, 11], coca: [2, 3], relogio: [2, 3], parado: [5, 10], trabalha: [14, 24] }; // quantos segundos cada uma dura
+const OLHA_MAOS = { limpa: .42, anota: .5, relogio: .4, trabalha: .5 };                                           // e quanto a cabeça baixa para as mãos
 
 // giro: para onde o corpo olha (0 = para a porta). cores: as que mudam em relação a COR.
-export function criarVendedor({ cena, lugar = LUGAR, giro: frente = 0, cores: trocas = {}, avental = ["カメラ森", "KAMERA MORI"], visual = "dono" }) {
+export function criarVendedor({ cena, lugar = LUGAR, giro: frente = 0, cores: trocas = {}, avental = ["カメラ森", "KAMERA MORI"], visual = "dono", tarefas = ["limpa", "anota", "parado", "limpa", "coca", "parado"], ve = VE }) {
   cores = { ...COR, ...trocas };
   const no = new THREE.Group(); no.position.set(lugar.x, 0, lugar.z); no.rotation.y = frente; cena.add(no);
   // caixa invisível para a mira
@@ -114,6 +123,16 @@ export function criarVendedor({ cena, lugar = LUGAR, giro: frente = 0, cores: tr
   let gestoAtual = null, t0 = 0, relogio = 0, falando = false, letra = "", proximaPiscada = 2, giro = 0, inclina = 0, sorriso = 0, animo = 0;
   const abre = [1, 0], pose = { dobra: 0, e: [...DESCANSO], d: [...DESCANSO] };
 
+  // a câmera e o pano (ou a chave de fenda) que ele tem nas mãos enquanto trabalha
+  const naMao = grupo(c.tronco, 0, .3, .33), preto = new THREE.MeshStandardMaterial({ color: 0x1d1d20, roughness: .6, flatShading: true }), prata = new THREE.MeshStandardMaterial({ color: 0xc4c5c6, roughness: .4, metalness: .4, flatShading: true });
+  { const p = (g, m, x, y, z) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); naMao.add(o); return o; };
+    p(new THREE.BoxGeometry(.15, .062, .045), preto, 0, 0, 0); p(new THREE.BoxGeometry(.15, .022, .042), prata, 0, .042, 0); p(new THREE.BoxGeometry(.05, .03, .04), prata, 0, .064, 0); p(new THREE.CylinderGeometry(.032, .034, .045, 9).rotateX(Math.PI / 2), preto, 0, .004, .043);
+    naMao.userData.pano = visual === "tecnico" ? p(new THREE.CylinderGeometry(.006, .009, .13, 6).rotateZ(.9), prata, -.1, .07, .02) : p(new THREE.IcosahedronGeometry(.04, 0).scale(1.2, .5, 1), new THREE.MeshStandardMaterial({ color: 0xf0d98a, roughness: 1, flatShading: true }), -.05, .05, .03); naMao.visible = false; }
+  let tarefa = "parado", ateTarefa = 3, vez = 0, olharPara = null, ateOlhar = 0, pressa = false;
+  // olha por um tempo para um ponto (um freguês, a porta)
+  const olhar = (x, y, z, s = 3) => { olharPara = new THREE.Vector3(x, y, z); ateOlhar = relogio + s; };
+  function novaTarefa() { tarefa = pressa && Math.random() < .5 ? "relogio" : tarefas[vez++ % tarefas.length]; const [a, b] = TAREFAS[tarefa]; ateTarefa = relogio + a + Math.random() * (b - a); }
+
   const gesto = (nome) => { gestoAtual = nome; t0 = relogio; };
   // chamada a cada letra que aparece na conversa ("" = terminou a frase)
   function falar(l) { falando = l !== ""; letra = l.toLowerCase(); }
@@ -122,7 +141,10 @@ export function criarVendedor({ cena, lugar = LUGAR, giro: frente = 0, cores: tr
     relogio += dt; const vai = (k) => 1 - Math.exp(-dt * k);
     if (gestoAtual && relogio - t0 > DURA[gestoAtual]) gestoAtual = null;
     animo += ((falando ? 1 : 0) - animo) * vai(3);
-    const alvo = gestoAtual ? POSES[gestoAtual](relogio - t0) : POSES[animo > .35 ? "fala" : "parado"](relogio);
+    _p.copy(camera.position).sub(rosto); const longe = Math.hypot(_p.x, _p.z), chamam = longe < ve || falando || gestoAtual, vendo = olharPara && relogio < ateOlhar; // alguém perto: ele larga o que está fazendo
+    if (chamam) { tarefa = "parado"; ateTarefa = Math.max(ateTarefa, relogio + 2.5); } else if (relogio > ateTarefa) novaTarefa();
+    naMao.visible = !gestoAtual && animo < .3 && (tarefa === "limpa" || tarefa === "trabalha"); if (naMao.visible) { const p = naMao.userData.pano; p.position.x = -.05 + .035 * Math.sin(relogio * 7); }
+    const alvo = gestoAtual ? POSES[gestoAtual](relogio - t0) : POSES[animo > .35 ? "fala" : tarefa](relogio);
     pose.dobra += (alvo.dobra - pose.dobra) * vai(9);
     for (const k of ["e", "d"]) for (let i = 0; i < 4; i++) pose[k][i] += (alvo[k][i] - pose[k][i]) * vai(8);
     const respira = Math.sin(relogio * 1.6);
@@ -132,8 +154,9 @@ export function criarVendedor({ cena, lugar = LUGAR, giro: frente = 0, cores: tr
       b.ombro.rotation.set(-f, 0, b.l * lado); b.cotovelo.rotation.set(-cot, 0, b.l * -dentro, "ZXY");
     }
     // cabeça acompanha você quando está perto; longe, olha a loja devagar
-    _p.copy(camera.position).sub(rosto); const longe = Math.hypot(_p.x, _p.z), perto = longe < VE, lim = THREE.MathUtils.clamp;
-    const y = perto ? lim(THREE.MathUtils.euclideanModulo(Math.atan2(_p.x, _p.z) - frente + Math.PI, Math.PI * 2) - Math.PI, -1, 1) : .5 * Math.sin(relogio * .35), x = perto ? lim(-Math.atan2(_p.y, longe), -.3, .3) : .1;
+    if (vendo && !falando && longe > 1.6) _p.copy(olharPara).sub(rosto);
+    const perto = longe < ve || vendo, dist = Math.hypot(_p.x, _p.z), lim = THREE.MathUtils.clamp, maos = !perto && OLHA_MAOS[tarefa];
+    const y = maos ? tarefa === "relogio" ? .35 : 0 : perto ? lim(THREE.MathUtils.euclideanModulo(Math.atan2(_p.x, _p.z) - frente + Math.PI, Math.PI * 2) - Math.PI, -1, 1) : .5 * Math.sin(relogio * .35), x = maos || (perto ? lim(-Math.atan2(_p.y, dist), -.3, .3) : .1);
     giro += (y - giro) * vai(5); inclina += (x - inclina) * vai(5);
     c.cabeca.rotation.set(inclina - pose.dobra * .3 + animo * .05 * Math.sin(relogio * 4.2), giro, animo * .06 * Math.sin(relogio * 1.9), "YXZ");
     // olhos: pisca, e fecha sorrindo quando você está perto e ele não está falando
@@ -146,5 +169,5 @@ export function criarVendedor({ cena, lugar = LUGAR, giro: frente = 0, cores: tr
     abre[0] += (l - abre[0]) * vai(20); abre[1] += (a - abre[1]) * vai(20);
     c.boca.scale.set(.026 * abre[0], .024 * abre[1], .012);
   }
-  return { no, caixa, rosto, andar, falar, gesto, pronto: () => true };
+  return { no, caixa, rosto, andar, falar, gesto, olhar, apressar: (s) => { pressa = s; }, tarefa: () => tarefa, pronto: () => true };
 }

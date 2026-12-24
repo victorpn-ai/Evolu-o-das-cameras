@@ -58,6 +58,8 @@ export const CONQUISTAS = [
   { id: "instante", nome: "Lugar certo, hora certa", txt: "Fotografar um acontecimento único.", ok: (s) => doPasseio(s).some(f => f.evento) },
   { id: "nota90", nome: "Foto de capa", txt: "Fazer uma foto com nota 90 ou mais.", ok: (s) => doPasseio(s).some(f => f.revelada && f.nota >= 90) },
   { id: "encomendas", nome: "Fotógrafo contratado", txt: "Entregar 5 encomendas de fotos.", ok: (s) => (s.pedidos?.entregues || 0) >= 5 },
+  { id: "victor", nome: "Achou o culpado", txt: "Fazer um retrato de quem teve a ideia do jogo. Procure uma jaqueta caramelo e uma camisa xadrez.", ok: (s) => (s.fotos || []).some(f => f.assuntos?.includes("Retrato do Victor")) },
+  { id: "tuanny", nome: "Só mais uma", txt: "Fazer um retrato da Tuanny, que espera na porta de toda loja de câmera. Ela anda sempre perto da jaqueta caramelo.", ok: (s) => (s.fotos || []).some(f => f.assuntos?.includes("Retrato da Tuanny")) },
   { id: "visto100", nome: "Rato de loja", txt: "Pegar na mão 100 peças diferentes.", ok: (s) => (s.vistas || []).length >= 100 },
 ];
 

@@ -1,10 +1,11 @@
-// Efeitos sonoros: a voz do Mori-san e o som dos testes que disparam a câmera. Os arquivos saem de ferramentas/sons.py.
+// Efeitos sonoros: a voz do Mori-san e o som dos testes que disparam a câmera. Os arquivos saem de ferramentas/sons.py;
+// as palmas da oração são gravações de verdade (sons/CREDITOS.md).
 //
 // O som também é pista: no obturador lento o disparo de 1 s demora quase 3, e no travado só se ouve o botão.
 // O botão "Sons" fica ao lado da música, e a escolha é salva no navegador.
 const CHAVE = "kameraMori.sons";
 const NOMES = ["irasshaimase", "arigatou", "arigatou-gozaimashita", "disparo-espelho", "disparo-espelho-lento", "disparo-central", "disparo-central-lento",
-  "foto-espelho", "foto-cortina", "foto-compacta", "mudo"];
+  "foto-espelho", "foto-cortina", "foto-compacta", "flash", "mudo", "palma-1", "palma-2"];
 const VOLUME = .8;
 let ligados = true; try { ligados = localStorage.getItem(CHAVE) !== "0"; } catch { }
 

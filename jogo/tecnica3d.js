@@ -133,7 +133,7 @@ export function montarTecnica({ env, sombra = () => {} }) {
   const daRua = new THREE.PointLight(0x7f9dff, 1.6, 3.5, 2); daRua.position.set(-.6, 1.6, .5); cena.add(daRua);
   cena.add(new THREE.HemisphereLight(0xfff4e2, 0x4a4238, .55));
 
-  const tecnico = criarVendedor({ cena, lugar: TANAKA, cores: CORES, avental: ["修理", "TANAKA"], visual: "tecnico" });
+  const tecnico = criarVendedor({ cena, lugar: TANAKA, cores: CORES, avental: ["修理", "TANAKA"], visual: "tecnico", tarefas: ["trabalha", "trabalha", "coca"], ve: 1.75 });
   peitoril.receiveShadow = true;
   juntar(cena, [tecnico.no]); sombra();
   const pronto = porObjetos(cena, sombra, OFICINA); // caixa registradora, telefone, rádio, microscópio, ferramentas, banco, planta…
