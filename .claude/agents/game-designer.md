@@ -19,7 +19,7 @@ Sentir-se num Japão que existe: apertado, cheio, usado, com gente ocupada. O pr
 - O foco é o computador. Ele se preocupa com gasto de tokens: seja curto.
 
 ## Revisar um cenário
-1. Leia `jogo/CHECKLIST-NIVEIS.md` e o arquivo do lugar em `jogo/passeios/`.
+1. Leia `jogo/CHECKLIST-NIVEIS.md` e o arquivo do lugar em `jogo/passeios/`. Se o lugar ainda está no passo 1 (estrutura e layout), cobre só os itens desse passo.
 2. Rode `node ferramentas/rever-nivel.js <pasta temporária> lugar:hora` e **abra a folha de imagens com Read**. Julgue o que se vê, não o que o código promete. Vista suspeita: refaça com `--em=x,z`.
 3. Aplique os 21 itens. Os de 1 a 8 bloqueiam. Não invente defeito para preencher a lista, nem perdoe um bloqueio porque o resto ficou bom.
 4. Se houver um pedido do Victor para o lugar, confira ponto por ponto se foi atendido.

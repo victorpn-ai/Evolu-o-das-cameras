@@ -2,7 +2,17 @@
 
 Todo cenário novo ou refeito passa por aqui antes de ser dado como pronto. Ele está pronto quando parece que alguém acabou de sair dali e nada denuncia que é um cenário montado. Versão fechada com o Victor em 24/12/2026.
 
-**Antes de modelar**, preencha a ficha do lugar (modelo no fim) e a linha dele na tabela "Cada nível".
+## Dois passos
+
+Regra do Victor (24/12/2026): todo ambiente novo, ou outra obra grande, sai em dois passos. **Não comece o passo 2 sem o ok dele no passo 1.**
+
+| | Passo 1: estrutura e layout | Passo 2: checklist completo |
+|---|---|---|
+| O que é feito | Ficha do lugar (modelo no fim), planta e volumes simples no tamanho certo, com o caminho do jogador | Material, objetos, rastros, luz, som, movimento, gente e reações |
+| O que o Victor recebe | A ficha curta e umas quatro imagens na altura dos olhos | Prévia para andar pelo lugar |
+| O que vale conferir | T1, T11, T13, T17 a T20, N10, N11, N14, N15 e N19 | Todos os itens |
+| O que ainda pode faltar | Textura, detalhe, luz final, som e gente | Nada |
+| Mudança de ideia | Barata: é só mover volumes | Cara: pode pedir nova gravação da luz |
 
 A referência de construção é o que já ficou bom: a **rua da loja** e o **interior da loja**.
 
@@ -20,7 +30,7 @@ A referência de construção é o que já ficou bom: a **rua da loja** e o **in
 1. `node ferramentas/rever-nivel.js /tmp/revisao shibuya:manha mar:tarde` fotografa a chegada e os pontos mais afastados, nos quatro lados, na altura dos olhos. Para um ponto certo: `--em=x,z`. Para a loja e a rua dela, tire as fotos no próprio jogo.
 2. Olhe **cada** vista, também uma para cima e uma para o chão, e em cada hora em que o lugar abre.
 3. Marque cada item (T1 a T22, N1 a N20): passa, reprova (com o número da vista) ou não se aplica.
-4. Um só N reprova o lugar. O que reprova se conserta; o que ficar, escreva no PR.
+4. No passo 2, um só N reprova o lugar; no passo 1, só os N listados nele. O que reprova se conserta; o que ficar, escreva no PR.
 
 ## Tem que ter
 
