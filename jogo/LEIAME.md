@@ -59,7 +59,7 @@ A cada visita a loja sorteia, entre as câmeras do site, o que vai em cada lugar
 | Lugar | O que vende |
 |---|---|
 | Armário da frente (ミラーレス MIRRORLESS) | mirrorless |
-| Parede esquerda, perto da porta (レンズ LENSES) | só lentes (as 106 do site) |
+| Parede esquerda, perto da porta (レンズ LENSES) | só lentes (as 131 do site) |
 | Parede esquerda, fundo (デジタル一眼 DSLR) | DSLRs |
 | Fundo (レンジファインダー · 中判) | telemétricas e médio formato (TLR, Hasselblad...) |
 | Parede direita (コンパクト COMPACT) | compactas de filme, digitais e instantâneas |
@@ -125,7 +125,8 @@ Fungo, névoa e riscos aparecem desenhados no vidro da lente depois do teste con
 
 ## Lentes e compatibilidade
 A ficha da lente mostra encaixe, focal, abertura e a dica de compra do site. A parte "Compatibilidade" diz se ela serve
-na última câmera que você pegou (direto, com adaptador, com recorte ou não serve) e em quantas câmeras da loja ela encaixa.
+na última câmera que você pegou (direto, com adaptador, com recorte ou não serve) e em quantas câmeras da loja ela encaixa. Se encaixar direto numa câmera sua, a ficha avisa.
+Encaixe com muitas lentes antigas no site (o Canon FD) pesa menos no sorteio, para não tomar as prateleiras: `PESO_ENCAIXE`, em `estoque.js`.
 A ficha da câmera diz quantas lentes da loja servem nela. As regras vêm da mesma tabela de flanges do site.
 F abre a lente na aba Lentes do site.
 
@@ -176,7 +177,7 @@ Comprar junk às cegas para revender dá prejuízo médio de uns ¥1,200 por pe�
 O Mori-san, dono da loja, fica em pé atrás do balcão. Mire nele e clique (ou **E**) para conversar; as opções se escolhem pelo
 número, ou com W/S e E. Conversar não gasta tempo da tarde. As falas ficam em `conversa.js`:
 - **Chegou alguma coisa boa?** A peça mais rara da vitrine e uma pista por visita sobre uma rara que caiu no junk (só a marca e o canto).
-- **Estou procurando…** Acha no estoque de verdade a mais barata do tipo pedido e a melhor que cabe na carteira, e diz onde estão.
+- **Estou procurando…** Acha no estoque de verdade a mais barata do tipo pedido e a melhor que cabe na carteira, e diz onde estão. Para as três últimas câmeras que você comprou, procura lente que encaixa direto, também por tipo (grande-angular, normal, tele ou zoom).
 - **O que me diz da…** Fala da última peça que você pegou e indica uma lente que encaixa nela.
 - Dicas de teste, histórias da loja, e atalhos para pagar e para o balcão de negócios.
 

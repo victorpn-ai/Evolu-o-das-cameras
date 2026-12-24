@@ -64,6 +64,9 @@ export function pesoIdade(ano) {
 // Peso no sorteio pela raridade: uma lendária aparece ~65× menos que uma comum.
 export const PESO_RARIDADE = [1, 1, .55, .25, .08, .015];
 export const pesoRaridade = (x) => PESO_RARIDADE[x.rr || 1] ?? 1;
+// Encaixe com muitas lentes antigas no site tomaria as prateleiras dos outros: cada lente dele pesa menos no sorteio.
+// Com .1, a loja tem por visita umas 240 lentes FD, tantas quanto as Canon EF.
+export const PESO_ENCAIXE = { "Canon FD": .1 };
 // Tamanho do modelo provisório de uma lente: raio pelo filtro, comprimento pelo peso.
 export function tamanhoLente(l) {
   const r = Math.min(.05, Math.max(.022, (l.filtro_mm ? l.filtro_mm / 2000 : .026) + .005));
@@ -126,7 +129,7 @@ export function criarEstoque(cameras, semente = Math.random() * 2 ** 32 | 0, len
   // cada unidade que já está na loja diminui a chance de sair outra igual (1, 1/4, 1/7...): evita repetir, sem deixar
   // de puxar para as antigas. Muito rara e lendária quase nunca têm duas.
   const repetida = (x) => { const n = usadas.get(x.id) || 0; return n && x.rr >= 4 ? .01 : 1 / (1 + 3 * n); };
-  const pesoBase = (x) => pesoIdade(x.y ?? x.ano) * pesoRaridade(x);
+  const pesoBase = (x) => pesoIdade(x.y ?? x.ano) * pesoRaridade(x) * (PESO_ENCAIXE[x.encaixe] || 1);
   const peso = (x) => pesoBase(x) * repetida(x);
   // sorteio ponderado pela idade e pela raridade: as antigas aparecem mais, as raras menos
   function ponderado(lista, peso) {
