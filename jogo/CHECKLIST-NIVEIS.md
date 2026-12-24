@@ -4,12 +4,12 @@ Todo cenário novo ou refeito passa por aqui antes de ser dado como pronto. Ele 
 
 ## Dois passos
 
-Regra do Victor (24/12/2026): todo ambiente novo, ou outra obra grande, sai em dois passos. **Não comece o passo 2 sem o ok dele no passo 1.**
+Regra do Victor (24/12/2026): todo ambiente novo, ou outra obra grande, sai em dois passos. Antes deles vem a **ficha do lugar** (modelo no fim), que o Victor valida. **Nada em 3D começa sem a ficha validada, e o passo 2 não começa sem o ok dele no passo 1.**
 
 | | Passo 1: estrutura e layout | Passo 2: checklist completo |
 |---|---|---|
-| O que é feito | Ficha do lugar (modelo no fim), planta e volumes simples no tamanho certo, com a chegada, o caminho do jogador e a saída. Em lugar real, o mapa e as fotos usadas | Material, objetos, rastros, luz, som, movimento, gente e reações |
-| O que o Victor recebe | A ficha curta e umas quatro imagens na altura dos olhos | Prévia para andar pelo lugar |
+| O que é feito | Com a ficha validada, planta e volumes simples no tamanho certo, com a chegada, o caminho do jogador e a saída. Em lugar real, o mapa e as fotos usadas | Material, objetos, rastros, luz, som, movimento, gente e reações |
+| O que o Victor recebe | Umas quatro imagens na altura dos olhos | Prévia para andar pelo lugar |
 | O que vale conferir | T1, T11, T13, T17 a T20, T23, N10, N11, N14, N15 e N19 | Todos os itens |
 | O que ainda pode faltar | Textura, detalhe, luz final, som e gente | Nada |
 | Mudança de ideia | Barata: é só mover volumes | Cara: pode pedir nova gravação da luz |
