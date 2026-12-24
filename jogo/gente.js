@@ -155,9 +155,9 @@ export function gente(cena, caminhos, { chao = () => 0, semente = 1, chuva = fal
       p.ritmo += (quer.ritmo - p.ritmo) * v(6); if (p.ritmo < .02 && !quer.ritmo) p.ritmo = 0; p.off += clamp((quer.off - p.off) * v(3.2), -1.1 * p.dt, 1.1 * p.dt); p.vira += (quer.vira - p.vira) * v(4);
     }
   }
-  // Quem está na frente de quem joga, perto o bastante para conversar. Quem está atravessando a rua não para.
-  function alcance(j, ate = 2.3) {
-    let m = null, melhor = .9; for (const p of todos) { if (p.pose && (!p.parado || p.anda > .1)) continue; const x = p.x - j.x, z = p.z - j.z, d = Math.hypot(x, z); if (d > ate || d < .1) continue; const c = (x * j.dx + z * j.dz) / d / Math.hypot(j.dx, j.dz); if (c > melhor) { melhor = c; m = p; } } return m;
+  // Quem está na frente de quem joga, perto o bastante para conversar. Quem está atravessando a rua não para. vale(p): opcional, deixa de fora quem não está em cena.
+  function alcance(j, ate = 2.3, vale = null) {
+    let m = null, melhor = .9; for (const p of todos) { if (vale && !vale(p)) continue; if (p.pose && (!p.parado || p.anda > .1)) continue; const x = p.x - j.x, z = p.z - j.z, d = Math.hypot(x, z); if (d > ate || d < .1) continue; const c = (x * j.dx + z * j.dz) / d / Math.hypot(j.dx, j.dz); if (c > melhor) { melhor = c; m = p; } } return m;
   }
   // Quem está parado não deixa você passar por dentro dele. (x, z): para onde você vai; (de, dez): onde está.
   const barra = (x, z, de, dez) => todos.some(p => (p.ritmo < .3 || p.anda < .1) && !(p.t0 < p.cede) && Math.abs(p.x - x) < .36 && Math.hypot(p.x - x, p.z - z) < .36 && Math.hypot(p.x - x, p.z - z) < Math.hypot(p.x - de, p.z - dez));

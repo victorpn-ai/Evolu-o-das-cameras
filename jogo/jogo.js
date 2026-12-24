@@ -18,7 +18,7 @@ import { desenharAlbum, conferirConquistas } from "./album.js";
 import { desenharBalcao, buscarNaOficina, socorro, vender, consertar, contaTroca, entregarNaTroca, impedimento, restam } from "./balcao.js";
 import { montarCasa, CABEM } from "./casa.js";
 import { montarGuia } from "./guia.js";
-import { montarEscada, naPortaDaOficina, SAIDA_DA_OFICINA, ESTACAO, naPortaDaEstacao } from "./escada.js";
+import { montarEscada, naPortaDaOficina, SAIDA_DA_OFICINA, ESTACAO, naPortaDaEstacao, chaoDaEstacao } from "./escada.js";
 import { montarEstacao } from "./estacao3d.js";
 import { LETRA_DE_MAO, CORES_CAIXINHA, PORTA_FUNDOS, texVinil, texFundoArmario, texSaida, texCartoes, texTampo, texMural, foto, caixoteVazado, cestoFurado, caixaDePapelao, caixinha, plasticoAmassado, pano, sombrear, montarFundos } from "./ambientacao.js";
 import { montarConveniencia } from "./conveniencia.js";
@@ -1479,7 +1479,7 @@ function andarVendedor(dt) {
 const catalogoOnline = () => [...CATALOGO.filter(c => !MUSEU.has(c.id)).map(c => ({ id: c.id, nome: !c.b || c.b === "URSS" || c.n.includes(c.b) ? c.n : `${c.b} ${c.n}` })), ...Object.values(LENTES)]; // tudo o que se vende na internet
 // ---------- os outros fregueses (fregueses.js) ----------
 const fregueses = criarFregueses({
-  cena, fora: escada.cena, chao: escada.chao, vendedor, pecas: () => pecasAVenda(), porta: { x: (escada.vao.x0 + escada.vao.x1) / 2, fora: 5.2 }, caixa: { x: 1.35, z: -4.75 },
+  cena, fora: escada.cena, chao: (z, x) => x > ESTACAO.x0 && z < ESTACAO.z ? chaoDaEstacao(z) : escada.chao(z), embora: [[.5, ESTACAO.z + .75], [2.4, ESTACAO.z + 1.15], [ESTACAO.x0 + .7, ESTACAO.z + 1.15], [ESTACAO.x0 + .7, ESTACAO.z - 1.1], [ESTACAO.x0 + .7, .3]], vendedor, pecas: () => pecasAVenda(), porta: { x: (escada.vao.x0 + escada.vao.x1) / 2, fora: 5.2 }, caixa: { x: 1.35, z: -4.75 },
   piso: { x0: XE, x1: XD, z0: -FUNDO, z1: -.3, livre: (x, z, f) => x > XE + f && x < XD - f && z > -FUNDO + f && z < -.1 && !solidos.some(([a, b, c, d]) => x > a - f && x < b + f && z > c - f && z < d + f) },
   podeVir: () => !tutorial.ativo() && !fechou(SAVE) && camera.position.z < 0 && (controles.isLocked || arrasto),
   aceita: (tipo) => !!visitaDe(SAVE.dia, "loja") && tipo === "victor",
