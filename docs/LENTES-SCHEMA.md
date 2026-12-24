@@ -20,7 +20,7 @@ Exemplo de formato: `dados/lentes/_exemplo.json` (não é dado real; confira tud
 | `ab_max` | número | abertura máxima **na ponta larga** (f/1.8 → `1.8`) |
 | `ab_max_tele` | número | abertura máxima **na ponta tele**; fixa e zoom de abertura constante: igual a `ab_max` |
 | `ab_min` | número | abertura mais fechada (ex.: 22) |
-| `cobertura` | `full frame`, `APS-C`, `APS-H`, `Micro 4/3`, `Four Thirds`, `1 polegada`, `médio formato 645`, `médio formato 6x6`, `médio formato 6x7`, `médio formato 44x33` | círculo de imagem para o qual a lente foi projetada |
+| `cobertura` | `full frame`, `APS-C`, `APS-H`, `Micro 4/3`, `Four Thirds`, `1 polegada`, `médio formato 645`, `médio formato 6x6`, `médio formato 6x7`, `médio formato 44x33`, `meio-quadro` | círculo de imagem para o qual a lente foi projetada |
 | `ano` | inteiro | lançamento (da versão listada) |
 | `ano_fim` | inteiro ou `null` | fim de produção, se conhecido |
 | `peso_g` | inteiro | gramas (sem tampas) |
@@ -55,7 +55,7 @@ Exemplo de formato: `dados/lentes/_exemplo.json` (não é dado real; confira tud
 `especial` (`macro`, `olho-de-peixe`, `tilt-shift`, `panqueca`, `catadioptrica`, `soft-focus`), `wiki` (título exato do artigo na Wikipédia em inglês, ou `null`; usado para buscar a foto), `kit_com` (ids de câmeras de `dados/cameras.json` com que a lente foi vendida em kit), `carater` (avaliações editoriais 1–5 ou `null`: `nitidez_aberta`, `vinheta_aberta` [5 = vinheta forte], `bokeh`, `aberracao_cromatica` [5 = muita], `flare`; mais `distorcao` em texto e `fontes` em texto — **só preencha com consenso de ≥2 testes/revisões**), `curiosidade`, `substitui` / `substituida_por` (nomes ou ids), `notas_adaptacao` (ex.: "no Sony E perde o foco automático").
 
 ## Encaixes canônicos (use exatamente estes nomes)
-Canon EF · Canon EF-S · Canon RF · Canon RF-S · Canon EF-M · Canon FD · Canon FL · M39 (rosca) · Nikon F · Nikon Z · Nikon 1 (CX) · Sony E · Sony A (Minolta) · Minolta SR/MD · Leica M · Leica L · Leica R · Pentax K · Pentax Q · Micro Four Thirds · Four Thirds · Olympus OM · M42 (rosca) · Contax/Yashica C/Y · Fujifilm X · Fujifilm GF · Hasselblad V · Hasselblad H · Hasselblad XCD · Mamiya 645 · Mamiya RB · Mamiya RZ · Pentax 67 · Pentax 645
+Canon EF · Canon EF-S · Canon RF · Canon RF-S · Canon EF-M · Canon FD · Canon FL · M39 (rosca) · Nikon F · Nikon Z · Nikon 1 (CX) · Sony E · Sony A (Minolta) · Minolta SR/MD · Leica M · Leica L · Leica R · Pentax K · Pentax Q · Micro Four Thirds · Four Thirds · Olympus OM · M42 (rosca) · Contax/Yashica C/Y · Fujifilm X · Fujifilm GF · Hasselblad V · Hasselblad H · Hasselblad XCD · Mamiya 645 · Mamiya RB · Mamiya RZ · Pentax 67 · Pentax 645 · Canon R · Nikon S · Olympus Pen F · Contax G · Contax N · Contax 645 · Leica S · Bronica ETR · Bronica SQ · Bronica GS · Mamiya 6 · Mamiya 7 · Mamiya TLR (C) · Rollei SL66 · Rollei 6000 · Pentacon Six (baioneta) · Hasselblad 1600F
 
 (Sony FE usa `Sony E`; Nikon AF, AF-D, AF-S e AI/AI-S usam `Nikon F`; Canon EF-S só em câmeras APS-C.)
 

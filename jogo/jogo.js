@@ -66,7 +66,8 @@ for (const url of ["../dados/cameras.json", "dados/cameras.json"]) {
 }
 for (const c of CATALOGO) FICHAS[c.id] = c;
 // lentes do site: um arquivo por grupo em dados/lentes/ (os que começam com "_" são exemplos)
-const ARQ_LENTES = ["canon", "canon-fd", "nikon", "leica-zeiss", "medio-formato", "outras", "vintage"];
+const ARQ_LENTES = ["canon", "canon-fd", "nikon", "leica-zeiss", "medio-formato", "outras", "vintage",
+  "bronica", "mamiya", "hasselblad", "pentax-medio", "contax", "rollei-pentacon", "leica-r-s", "olympus-m43", "minolta", "nikon-outras", "fujifilm", "canon-outras"];
 const LENTES = {};
 for (const pasta of ["../dados/lentes/", "dados/lentes/"]) {
   const lotes = await Promise.all(ARQ_LENTES.map(a => fetch(pasta + a + ".json").then(r => r.ok ? r.json() : []).catch(() => [])));

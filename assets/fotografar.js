@@ -5872,7 +5872,7 @@ function genericas(sn){
  return out}
 
 /* ----- catálogo (DADOS.lentes) ----- */
-const COB={"full frame":43.3,"APS-C":28.4,"APS-H":34.5,"Micro 4/3":21.6,"Four Thirds":21.6,"1 polegada":16,"médio formato 645":70,"médio formato 6x6":79,"médio formato 6x7":90,"médio formato 44x33":55};
+const COB={"full frame":43.3,"APS-C":28.4,"APS-H":34.5,"Micro 4/3":21.6,"Four Thirds":21.6,"1 polegada":16,"médio formato 645":70,"médio formato 6x6":79,"médio formato 6x7":90,"médio formato 44x33":55,"meio-quadro":30};
 function deCatalogo(c,sn,P){
  const cat=typeof DADOS!=="undefined"&&Array.isArray(DADOS.lentes)?DADOS.lentes:[];
  if(!cat.length)return[];

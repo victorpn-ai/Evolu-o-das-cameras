@@ -10,9 +10,11 @@ ENCAIXES = ["Canon EF", "Canon EF-S", "Canon RF", "Canon RF-S", "Canon EF-M", "C
             "Nikon F", "Nikon Z", "Nikon 1 (CX)", "Sony E", "Sony A (Minolta)", "Minolta SR/MD", "Leica M", "Leica L",
             "Leica R", "Pentax K", "Pentax Q", "Micro Four Thirds", "Four Thirds", "Olympus OM", "M42 (rosca)",
             "Contax/Yashica C/Y", "Fujifilm X", "Fujifilm GF", "Hasselblad V", "Hasselblad H", "Hasselblad XCD",
-            "Mamiya 645", "Mamiya RB", "Mamiya RZ", "Pentax 67", "Pentax 645"]
+            "Mamiya 645", "Mamiya RB", "Mamiya RZ", "Pentax 67", "Pentax 645",
+            "Canon R", "Nikon S", "Olympus Pen F", "Contax G", "Contax N", "Contax 645", "Leica S", "Bronica ETR",
+            "Bronica SQ", "Bronica GS", "Mamiya 6", "Mamiya 7", "Mamiya TLR (C)", "Rollei SL66", "Rollei 6000", "Pentacon Six (baioneta)", "Hasselblad 1600F"]
 COBERTURA = ["full frame", "APS-C", "APS-H", "Micro 4/3", "Four Thirds", "1 polegada", "médio formato 645",
-             "médio formato 6x6", "médio formato 6x7", "médio formato 44x33"]
+             "médio formato 6x6", "médio formato 6x7", "médio formato 44x33", "meio-quadro"]
 USO = ["retrato", "paisagem", "rua", "esporte", "vida-selvagem", "casamento", "viagem", "arquitetura", "macro",
        "astrofotografia", "video", "produto", "baixa-luz", "uso-geral", "documental"]
 FOCO = ["manual", "motor no corpo", "motor na lente"]

@@ -83,7 +83,9 @@ def nivel_lente(l):
     p = l.get("preco", {}).get("usd"); y = l.get("ano") or 2000
     nota = (max(0, math.log10(math.sqrt(p[0] * p[1]) / 60)) * 1.1 if p else 0) \
         + (1.6 if y < 1950 else 1 if y < 1970 else .5 if y < 1990 else 0)
-    return 1 if nota < .9 else 2 if nota < 1.5 else 3
+    n = 1 if nota < .9 else 2 if nota < 1.5 else 3
+    # médio formato e a Contax com autofoco venderam pouco: nunca são "comuns"
+    return max(n, 2) if "médio formato" in l.get("cobertura", "") or l["encaixe"] in ("Contax G", "Contax N") else n
 
 def main():
     cams = json.loads((R / "dados/cameras.json").read_text(encoding="utf-8"))["cameras"]

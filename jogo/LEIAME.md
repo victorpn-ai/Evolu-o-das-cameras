@@ -59,7 +59,7 @@ A cada visita a loja sorteia, entre as câmeras do site, o que vai em cada lugar
 | Lugar | O que vende |
 |---|---|
 | Armário da frente (ミラーレス MIRRORLESS) | mirrorless |
-| Parede esquerda, perto da porta (レンズ LENSES) | só lentes (as 131 do site) |
+| Parede esquerda, perto da porta (レンズ LENSES) | só lentes (as 363 do site) |
 | Parede esquerda, fundo (デジタル一眼 DSLR) | DSLRs |
 | Fundo (レンジファインダー · 中判) | telemétricas e médio formato (TLR, Hasselblad...) |
 | Parede direita (コンパクト COMPACT) | compactas de filme, digitais e instantâneas |

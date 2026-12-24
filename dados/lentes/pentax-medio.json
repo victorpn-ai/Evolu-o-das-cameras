@@ -1,0 +1,935 @@
+[
+ {
+  "id": "pentax-67-45-f4",
+  "nome": "SMC Pentax 67 45mm f/4",
+  "marca": "Pentax",
+  "encaixe": "Pentax 67",
+  "tipo": "fixa",
+  "focal_min": 45,
+  "focal_max": 45,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 22,
+  "cobertura": "médio formato 6x7",
+  "ano": 1989,
+  "ano_fim": null,
+  "peso_g": 485,
+  "filtro_mm": 82,
+  "dist_min_foco_m": 0.37,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "9 elementos em 8 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "arquitetura",
+   "viagem"
+  ],
+  "resumo": "A grande-angular mais aberta em ângulo que ainda é retilínea e leve no sistema. Tem 9 elementos em 8 grupos, pesa 485 g e foca a partir de 37 cm. Foi lançada em 1989.",
+  "pontos_fortes": [
+   "Leve para o sistema: 485 g",
+   "Foca de perto, a 37 cm"
+  ],
+  "pontos_fracos": [
+   "Filtro grande e caro, de 82 mm",
+   "Das mais caras do sistema"
+  ],
+  "dica_usada": "Confira a chave que troca abertura automática por manual e o anel de foco, que é grande e resseca. Fungo aparece mais no vidro de trás.",
+  "preco": {
+   "usd": [
+    390,
+    590
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 4 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 465,
+     "max": 516,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/pentax-6x7",
+     "data": "2026-12-24",
+     "obs": "4 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Lentes Pentax 67 (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/pentax67/lens-info.html"
+   },
+   {
+    "t": "Antique Cameras: lentes Pentax 6x7",
+    "u": "https://antiquecameras.net/pentax6x7lenses.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/pentax-6x7"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "pentax-67-55-f4",
+  "nome": "SMC Pentax 67 55mm f/4",
+  "marca": "Pentax",
+  "encaixe": "Pentax 67",
+  "tipo": "fixa",
+  "focal_min": 55,
+  "focal_max": 55,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 22,
+  "cobertura": "médio formato 6x7",
+  "ano": 1986,
+  "ano_fim": null,
+  "peso_g": 725,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 0.35,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "8 elementos em 7 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "Grande-angular da segunda geração, a preferida para paisagem. Tem 8 elementos em 7 grupos, pesa 725 g e foca a partir de 35 cm. Foi lançada em 1986.",
+  "pontos_fortes": [
+   "Foca de perto, a 35 cm",
+   "Filtro de 77 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Das mais caras do sistema",
+   "Foco só manual"
+  ],
+  "dica_usada": "Confira a chave que troca abertura automática por manual e o anel de foco, que é grande e resseca. Fungo aparece mais no vidro de trás.",
+  "preco": {
+   "usd": [
+    440,
+    670
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 561,
+     "max": 609,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/pentax-6x7",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Lentes Pentax 67 (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/pentax67/lens-info.html"
+   },
+   {
+    "t": "Antique Cameras: lentes Pentax 6x7",
+    "u": "https://antiquecameras.net/pentax6x7lenses.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/pentax-6x7"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "pentax-67-takumar-75-f45",
+  "nome": "S-M-C Takumar 6x7 75mm f/4.5",
+  "marca": "Pentax",
+  "encaixe": "Pentax 67",
+  "tipo": "fixa",
+  "focal_min": 75,
+  "focal_max": 75,
+  "ab_max": 4.5,
+  "ab_max_tele": 4.5,
+  "ab_min": 22,
+  "cobertura": "médio formato 6x7",
+  "ano": 1971,
+  "ano_fim": null,
+  "peso_g": 600,
+  "filtro_mm": 82,
+  "dist_min_foco_m": 0.7,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "rua",
+   "documental",
+   "viagem"
+  ],
+  "resumo": "Grande-angular moderada e simples, das mais fáceis de achar. Tem 5 elementos em 4 grupos, pesa 600 g e foca a partir de 70 cm. Foi lançada em 1971.",
+  "pontos_fortes": [
+   "Leve para o sistema: 600 g",
+   "Ângulo útil no dia a dia do sistema"
+  ],
+  "pontos_fracos": [
+   "f/4,5 pede boa luz ou filme rápido",
+   "Filtro grande e caro, de 82 mm"
+  ],
+  "dica_usada": "Confira a chave que troca abertura automática por manual e o anel de foco, que é grande e resseca. Fungo aparece mais no vidro de trás.",
+  "preco": {
+   "usd": [
+    190,
+    290
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 10 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 172,
+     "max": 337,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/pentax-6x7",
+     "data": "2026-12-24",
+     "obs": "10 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Lentes Pentax 67 (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/pentax67/lens-info.html"
+   },
+   {
+    "t": "Antique Cameras: lentes Pentax 6x7",
+    "u": "https://antiquecameras.net/pentax6x7lenses.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/pentax-6x7"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "pentax-67-90-f28",
+  "nome": "SMC Pentax 67 90mm f/2.8",
+  "marca": "Pentax",
+  "encaixe": "Pentax 67",
+  "tipo": "fixa",
+  "focal_min": 90,
+  "focal_max": 90,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "médio formato 6x7",
+  "ano": 1989,
+  "ano_fim": null,
+  "peso_g": 480,
+  "filtro_mm": 67,
+  "dist_min_foco_m": 0.65,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "produto"
+  ],
+  "resumo": "Normal clara e a mais leve do sistema. Tem 7 elementos em 5 grupos, pesa 480 g e foca a partir de 65 cm. Foi lançada em 1989.",
+  "pontos_fortes": [
+   "f/2,8, clara para médio formato",
+   "Leve para o sistema: 480 g",
+   "Filtro de 67 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Das mais caras do sistema",
+   "Foco só manual"
+  ],
+  "dica_usada": "Confira a chave que troca abertura automática por manual e o anel de foco, que é grande e resseca. Fungo aparece mais no vidro de trás.",
+  "preco": {
+   "usd": [
+    530,
+    810
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 4 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 660,
+     "max": 747,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/pentax-6x7",
+     "data": "2026-12-24",
+     "obs": "4 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Lentes Pentax 67 (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/pentax67/lens-info.html"
+   },
+   {
+    "t": "Antique Cameras: lentes Pentax 6x7",
+    "u": "https://antiquecameras.net/pentax6x7lenses.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/pentax-6x7"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "pentax-67-takumar-135-f4-macro",
+  "nome": "S-M-C Macro-Takumar 6x7 135mm f/4",
+  "marca": "Pentax",
+  "encaixe": "Pentax 67",
+  "tipo": "fixa",
+  "focal_min": 135,
+  "focal_max": 135,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 32,
+  "cobertura": "médio formato 6x7",
+  "ano": 1971,
+  "ano_fim": null,
+  "peso_g": 645,
+  "filtro_mm": 67,
+  "dist_min_foco_m": 0.75,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 3 grupos",
+  "vedada": null,
+  "uso": [
+   "macro",
+   "produto",
+   "uso-geral",
+   "retrato"
+  ],
+  "resumo": "Macro antiga e barata, que também serve de tele curta. Tem 5 elementos em 3 grupos, pesa 645 g e foca a partir de 75 cm. Foi lançada em 1971.",
+  "pontos_fortes": [
+   "Foca a 75 cm, para objetos pequenos e detalhes",
+   "Das mais baratas do sistema",
+   "Filtro de 67 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "Confira a chave que troca abertura automática por manual e o anel de foco, que é grande e resseca. Fungo aparece mais no vidro de trás.",
+  "preco": {
+   "usd": [
+    105,
+    160
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 3 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 78,
+     "max": 143,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/pentax-6x7",
+     "data": "2026-12-24",
+     "obs": "3 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Lentes Pentax 67 (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/pentax67/lens-info.html"
+   },
+   {
+    "t": "Antique Cameras: lentes Pentax 6x7",
+    "u": "https://antiquecameras.net/pentax6x7lenses.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/pentax-6x7"
+   }
+  ],
+  "confianca": "alta",
+  "especial": "macro"
+ },
+ {
+  "id": "pentax-67-takumar-150-f28",
+  "nome": "S-M-C Takumar 6x7 150mm f/2.8",
+  "marca": "Pentax",
+  "encaixe": "Pentax 67",
+  "tipo": "fixa",
+  "focal_min": 150,
+  "focal_max": 150,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "médio formato 6x7",
+  "ano": 1971,
+  "ano_fim": null,
+  "peso_g": 768,
+  "filtro_mm": 67,
+  "dist_min_foco_m": 1.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "casamento"
+  ],
+  "resumo": "Tele curta e clara, para retrato com fundo desfocado. Tem 5 elementos em 5 grupos e pesa 768 g. Foi lançada em 1971.",
+  "pontos_fortes": [
+   "f/2,8, clara para médio formato",
+   "Filtro de 67 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Só foca a partir de 1,5 m",
+   "Foco só manual"
+  ],
+  "dica_usada": "Confira a chave que troca abertura automática por manual e o anel de foco, que é grande e resseca. Fungo aparece mais no vidro de trás.",
+  "preco": {
+   "usd": [
+    140,
+    210
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 165,
+     "max": 202,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/pentax-6x7",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Lentes Pentax 67 (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/pentax67/lens-info.html"
+   },
+   {
+    "t": "Antique Cameras: lentes Pentax 6x7",
+    "u": "https://antiquecameras.net/pentax6x7lenses.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/pentax-6x7"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "pentax-67-165-f28",
+  "nome": "SMC Pentax 67 165mm f/2.8",
+  "marca": "Pentax",
+  "encaixe": "Pentax 67",
+  "tipo": "fixa",
+  "focal_min": 165,
+  "focal_max": 165,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "médio formato 6x7",
+  "ano": 1989,
+  "ano_fim": null,
+  "peso_g": 835,
+  "filtro_mm": 67,
+  "dist_min_foco_m": 1.6,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "casamento"
+  ],
+  "resumo": "A tele de retrato que substituiu a 150 mm f/2,8. Tem 6 elementos em 5 grupos, pesa 835 g e foca a partir de 1,6 m. Foi lançada em 1989.",
+  "pontos_fortes": [
+   "f/2,8, clara para médio formato",
+   "Filtro de 67 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Só foca a partir de 1,6 m",
+   "Das mais caras do sistema"
+  ],
+  "dica_usada": "Confira a chave que troca abertura automática por manual e o anel de foco, que é grande e resseca. Fungo aparece mais no vidro de trás.",
+  "preco": {
+   "usd": [
+    310,
+    480
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 4 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 389,
+     "max": 445,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/pentax-6x7",
+     "data": "2026-12-24",
+     "obs": "4 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Lentes Pentax 67 (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/pentax67/lens-info.html"
+   },
+   {
+    "t": "Antique Cameras: lentes Pentax 6x7",
+    "u": "https://antiquecameras.net/pentax6x7lenses.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/pentax-6x7"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "pentax-67-200-f4",
+  "nome": "SMC Pentax 67 200mm f/4",
+  "marca": "Pentax",
+  "encaixe": "Pentax 67",
+  "tipo": "fixa",
+  "focal_min": 200,
+  "focal_max": 200,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 32,
+  "cobertura": "médio formato 6x7",
+  "ano": 1986,
+  "ano_fim": null,
+  "peso_g": 795,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 1.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Tele redesenhada em 1986: foca mais perto que a Takumar antiga e pesa menos. Tem 5 elementos em 4 grupos e pesa 795 g.",
+  "pontos_fortes": [
+   "Filtro de 77 mm, fácil de achar",
+   "Focal clássica de retrato no sistema"
+  ],
+  "pontos_fracos": [
+   "Só foca a partir de 1,5 m",
+   "Foco só manual"
+  ],
+  "dica_usada": "Confira a chave que troca abertura automática por manual e o anel de foco, que é grande e resseca. Fungo aparece mais no vidro de trás.",
+  "preco": {
+   "usd": [
+    150,
+    230
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 3 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 186,
+     "max": 224,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/pentax-6x7",
+     "data": "2026-12-24",
+     "obs": "3 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Lentes Pentax 67 (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/pentax67/lens-info.html"
+   },
+   {
+    "t": "Antique Cameras: lentes Pentax 6x7",
+    "u": "https://antiquecameras.net/pentax6x7lenses.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/pentax-6x7"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "pentax-67-takumar-200-f4",
+  "nome": "S-M-C Takumar 6x7 200mm f/4",
+  "marca": "Pentax",
+  "encaixe": "Pentax 67",
+  "tipo": "fixa",
+  "focal_min": 200,
+  "focal_max": 200,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 22,
+  "cobertura": "médio formato 6x7",
+  "ano": 1971,
+  "ano_fim": null,
+  "peso_g": 900,
+  "filtro_mm": 67,
+  "dist_min_foco_m": 2.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "4 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "A tele antiga do sistema, robusta e barata. Tem 4 elementos em 4 grupos, pesa 900 g e foca a partir de 2,5 m. Foi lançada em 1971.",
+  "pontos_fortes": [
+   "Das mais baratas do sistema",
+   "Filtro de 67 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Só foca a partir de 2,5 m",
+   "Foco só manual"
+  ],
+  "dica_usada": "Confira a chave que troca abertura automática por manual e o anel de foco, que é grande e resseca. Fungo aparece mais no vidro de trás.",
+  "preco": {
+   "usd": [
+    105,
+    160
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 141,
+     "max": 141,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/pentax-200mm-f4-super-multi-coated-takumar-6x7-pentax-6x7-t159703",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Lentes Pentax 67 (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/pentax67/lens-info.html"
+   },
+   {
+    "t": "Antique Cameras: lentes Pentax 6x7",
+    "u": "https://antiquecameras.net/pentax6x7lenses.html"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/pentax-200mm-f4-super-multi-coated-takumar-6x7-pentax-6x7-t159703"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "pentax-67-takumar-300-f4",
+  "nome": "Super-Takumar 6x7 300mm f/4",
+  "marca": "Pentax",
+  "encaixe": "Pentax 67",
+  "tipo": "fixa",
+  "focal_min": 300,
+  "focal_max": 300,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 45,
+  "cobertura": "médio formato 6x7",
+  "ano": 1969,
+  "ano_fim": null,
+  "peso_g": 1425,
+  "filtro_mm": 82,
+  "dist_min_foco_m": 5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Tele longa e pesada, do lançamento do sistema. Tem 5 elementos em 5 grupos, pesa 1.425 g e foca a partir de 5 m. Foi lançada em 1969.",
+  "pontos_fortes": [
+   "Das mais baratas do sistema",
+   "Bom alcance para detalhes distantes"
+  ],
+  "pontos_fracos": [
+   "Pesada: 1.425 g",
+   "Só foca a partir de 5 m",
+   "Filtro grande e caro, de 82 mm"
+  ],
+  "dica_usada": "Confira a chave que troca abertura automática por manual e o anel de foco, que é grande e resseca. Fungo aparece mais no vidro de trás.",
+  "preco": {
+   "usd": [
+    115,
+    175
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 151,
+     "max": 151,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/pentax-300mm-f4-super-takumar-6x7-pentax-6x7-t165213",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Lentes Pentax 67 (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/pentax67/lens-info.html"
+   },
+   {
+    "t": "Antique Cameras: lentes Pentax 6x7",
+    "u": "https://antiquecameras.net/pentax6x7lenses.html"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/pentax-300mm-f4-super-takumar-6x7-pentax-6x7-t165213"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "pentax-67-55-100-f45",
+  "nome": "SMC Pentax 67 55-100mm f/4.5",
+  "marca": "Pentax",
+  "encaixe": "Pentax 67",
+  "tipo": "zoom",
+  "focal_min": 55,
+  "focal_max": 100,
+  "ab_max": 4.5,
+  "ab_max_tele": 4.5,
+  "ab_min": 32,
+  "cobertura": "médio formato 6x7",
+  "ano": 1998,
+  "ano_fim": null,
+  "peso_g": 1210,
+  "filtro_mm": 95,
+  "dist_min_foco_m": 0.6,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "11 elementos em 9 grupos",
+  "vedada": null,
+  "uso": [
+   "viagem"
+  ],
+  "resumo": "Um dos dois únicos zooms do sistema, da fase final da linha. Tem 11 elementos em 9 grupos, pesa 1.210 g e foca a partir de 60 cm. Foi lançada em 1998.",
+  "pontos_fortes": [
+   "f/4,5 em toda a faixa do zoom",
+   "Cobre de 55 a 100 mm numa lente só"
+  ],
+  "pontos_fracos": [
+   "Pesada: 1.210 g",
+   "Filtro grande e caro, de 95 mm",
+   "Das mais caras do sistema"
+  ],
+  "dica_usada": "Confira a chave que troca abertura automática por manual e o anel de foco, que é grande e resseca. Fungo aparece mais no vidro de trás. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    520,
+    800
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 694,
+     "max": 694,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/pentax-55-100mm-f4-5-smc-67-zoom-pentax-6x7-t150860",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Lentes Pentax 67 (Dennis, MIT)",
+    "u": "https://web.mit.edu/dennis/www/pentax67/lens-info.html"
+   },
+   {
+    "t": "Antique Cameras: lentes Pentax 6x7",
+    "u": "https://antiquecameras.net/pentax6x7lenses.html"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/pentax-55-100mm-f4-5-smc-67-zoom-pentax-6x7-t150860"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "pentax-645-fa-75-f28",
+  "nome": "smc Pentax-FA 645 75mm f/2.8",
+  "marca": "Pentax",
+  "encaixe": "Pentax 645",
+  "tipo": "fixa",
+  "focal_min": 75,
+  "focal_max": 75,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "médio formato 645",
+  "ano": 1997,
+  "ano_fim": null,
+  "peso_g": 215,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 0.6,
+  "foco": "motor no corpo",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 8,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "produto"
+  ],
+  "resumo": "A normal com autofoco do sistema: pesa só 215 g e mede menos de 4 cm. Tem 6 elementos em 5 grupos e foca a partir de 60 cm. Foi lançada em 1997.",
+  "pontos_fortes": [
+   "Panqueca: cabe no bolso, com 215 g",
+   "f/2,8, clara para médio formato",
+   "Filtro de 58 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Depende do motor da câmera para focar"
+  ],
+  "dica_usada": "Teste o autofoco numa 645N ou mais nova, perto e longe, e veja se o anel de abertura trava na posição 'A'.",
+  "preco": {
+   "usd": [
+    350,
+    540
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 3 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 415,
+     "max": 985,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/pentax-645",
+     "data": "2026-12-24",
+     "obs": "3 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Ricoh Imaging: smc PENTAX-FA645",
+    "u": "https://www.ricoh-imaging.co.jp/english/products/lens/645/standard/smcpentax-fa645-75/"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/smc-pentax-fa-645-75mm-f28-1997"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/pentax-645"
+   }
+  ],
+  "confianca": "media",
+  "especial": "panqueca"
+ },
+ {
+  "id": "pentax-645-fa-200-f4",
+  "nome": "smc Pentax-FA 645 200mm f/4",
+  "marca": "Pentax",
+  "encaixe": "Pentax 645",
+  "tipo": "fixa",
+  "focal_min": 200,
+  "focal_max": 200,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 32,
+  "cobertura": "médio formato 645",
+  "ano": 1999,
+  "ano_fim": null,
+  "peso_g": 625,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 1.5,
+  "foco": "motor no corpo",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 8,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Tele com autofoco e foco interno: não muda de tamanho ao focar. Tem 6 elementos em 5 grupos e pesa 625 g. Foi lançada em 1999.",
+  "pontos_fortes": [
+   "Filtro de 58 mm, fácil de achar",
+   "Foco automático"
+  ],
+  "pontos_fracos": [
+   "Só foca a partir de 1,5 m",
+   "Depende do motor da câmera para focar"
+  ],
+  "dica_usada": "Teste o autofoco numa 645N ou mais nova, perto e longe, e veja se o anel de abertura trava na posição 'A'.",
+  "preco": {
+   "usd": [
+    250,
+    420
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Ricoh Imaging: smc PENTAX-FA645",
+    "u": "https://www.ricoh-imaging.co.jp/english/products/lens/645/telephoto/smcpentax-fa645-200/"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/smc-pentax-fa-645-200mm-f4-if-1999"
+   }
+  ],
+  "confianca": "media"
+ }
+]

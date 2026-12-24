@@ -1,0 +1,975 @@
+[
+ {
+  "id": "minolta-md-24-f28",
+  "nome": "Minolta MD W.Rokkor 24mm f/2.8",
+  "marca": "Minolta",
+  "encaixe": "Minolta SR/MD",
+  "tipo": "fixa",
+  "focal_min": 24,
+  "focal_max": 24,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1977,
+  "ano_fim": null,
+  "peso_g": 200,
+  "filtro_mm": 49,
+  "dist_min_foco_m": 0.25,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "8 elementos em 8 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "Grande-angular compacta da linha MD. Tem 8 elementos em 8 grupos, pesa 200 g e foca a partir de 25 cm. O ano indicado é o do início da linha MD.",
+  "pontos_fortes": [
+   "Leve para o sistema: 200 g",
+   "Foca de perto, a 25 cm",
+   "Filtro de 49 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "Feche a abertura e mexa a alavanca de trás: as lâminas devem responder na hora. Óleo nas lâminas é o defeito mais comum das Rokkor antigas.",
+  "preco": {
+   "usd": [
+    135,
+    210
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 172,
+     "max": 187,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/minolta-md",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lista de lentes Minolta SR",
+    "u": "https://en.wikipedia.org/wiki/List_of_Minolta_SR-mount_lenses"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/minolta-md"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "minolta-mc-28-f28",
+  "nome": "Minolta MC W.Rokkor 28mm f/2.8",
+  "marca": "Minolta",
+  "encaixe": "Minolta SR/MD",
+  "tipo": "fixa",
+  "focal_min": 28,
+  "focal_max": 28,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1974,
+  "ano_fim": null,
+  "peso_g": 205,
+  "filtro_mm": 49,
+  "dist_min_foco_m": 0.3,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 7 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "Grande-angular leve e fácil de achar. Tem 7 elementos em 7 grupos, pesa 205 g e foca a partir de 30 cm. O preço vem de anúncios da versão MD, que a seguiu. Foi lançada em 1974.",
+  "pontos_fortes": [
+   "Foca de perto, a 30 cm",
+   "Preço baixo no mercado de usadas",
+   "Filtro de 49 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "Feche a abertura e mexa a alavanca de trás: as lâminas devem responder na hora. Óleo nas lâminas é o defeito mais comum das Rokkor antigas.",
+  "preco": {
+   "usd": [
+    65,
+    100
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 14 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 77,
+     "max": 139,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/minolta-md",
+     "data": "2026-12-24",
+     "obs": "14 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lista de lentes Minolta SR",
+    "u": "https://en.wikipedia.org/wiki/List_of_Minolta_SR-mount_lenses"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/minolta-mc-wrokkor-28mm-f28-gen-x-1974"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/minolta-md"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "minolta-mc-35-f28",
+  "nome": "Minolta MC W.Rokkor-HG 35mm f/2.8",
+  "marca": "Minolta",
+  "encaixe": "Minolta SR/MD",
+  "tipo": "fixa",
+  "focal_min": 35,
+  "focal_max": 35,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1966,
+  "ano_fim": null,
+  "peso_g": 215,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 0.4,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 6 grupos",
+  "vedada": null,
+  "uso": [
+   "rua",
+   "documental",
+   "viagem"
+  ],
+  "resumo": "Grande-angular moderada e barata. Tem 7 elementos em 6 grupos, pesa 215 g e foca a partir de 40 cm. As fontes divergem sobre o filtro, de 55 ou 52 mm. O ano indicado é o do início da linha MC.",
+  "pontos_fortes": [
+   "Preço baixo no mercado de usadas",
+   "Filtro de 55 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "Feche a abertura e mexa a alavanca de trás: as lâminas devem responder na hora. Óleo nas lâminas é o defeito mais comum das Rokkor antigas.",
+  "preco": {
+   "usd": [
+    40,
+    65
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 10 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 51,
+     "max": 63,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/minolta-md",
+     "data": "2026-12-24",
+     "obs": "10 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lista de lentes Minolta SR",
+    "u": "https://en.wikipedia.org/wiki/List_of_Minolta_SR-mount_lenses"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/minolta-md"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "minolta-md-50-f14",
+  "nome": "Minolta MD Rokkor 50mm f/1.4",
+  "marca": "Minolta",
+  "encaixe": "Minolta SR/MD",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 1.4,
+  "ab_max_tele": 1.4,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1977,
+  "ano_fim": null,
+  "peso_g": 235,
+  "filtro_mm": 49,
+  "dist_min_foco_m": 0.45,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 6 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "rua",
+   "baixa-luz"
+  ],
+  "resumo": "A normal clara do sistema, um degrau acima da f/1,7. Tem 7 elementos em 6 grupos, pesa 235 g e foca a partir de 45 cm. Foi lançada em 1977.",
+  "pontos_fortes": [
+   "f/1,4, clara para luz fraca e fundo desfocado",
+   "Filtro de 49 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "Feche a abertura e mexa a alavanca de trás: as lâminas devem responder na hora. Óleo nas lâminas é o defeito mais comum das Rokkor antigas.",
+  "preco": {
+   "usd": [
+    110,
+    165
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 14 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 121,
+     "max": 168,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/minolta-md",
+     "data": "2026-12-24",
+     "obs": "14 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lista de lentes Minolta SR",
+    "u": "https://en.wikipedia.org/wiki/List_of_Minolta_SR-mount_lenses"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/minolta-md-rokkor-50mm-f14-1977"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/minolta-md"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "minolta-mc-55-f17",
+  "nome": "Minolta MC Rokkor-PF 55mm f/1.7",
+  "marca": "Minolta",
+  "encaixe": "Minolta SR/MD",
+  "tipo": "fixa",
+  "focal_min": 55,
+  "focal_max": 55,
+  "ab_max": 1.7,
+  "ab_max_tele": 1.7,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1966,
+  "ano_fim": null,
+  "peso_g": 225,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 0.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "rua",
+   "baixa-luz"
+  ],
+  "resumo": "A normal das SR-T, robusta e barata. Tem 6 elementos em 5 grupos, pesa 225 g e foca a partir de 50 cm. As fontes divergem sobre o filtro, de 55 ou 52 mm. Foi lançada em 1966.",
+  "pontos_fortes": [
+   "f/1,7, clara para luz fraca e fundo desfocado",
+   "Preço baixo no mercado de usadas",
+   "Filtro de 55 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "Feche a abertura e mexa a alavanca de trás: as lâminas devem responder na hora. Óleo nas lâminas é o defeito mais comum das Rokkor antigas.",
+  "preco": {
+   "usd": [
+    35,
+    55
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 24 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 32,
+     "max": 96,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/minolta-md",
+     "data": "2026-12-24",
+     "obs": "24 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lista de lentes Minolta SR",
+    "u": "https://en.wikipedia.org/wiki/List_of_Minolta_SR-mount_lenses"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/minolta-mc-rokkor-pf-55mm-f17-1966"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/minolta-md"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "minolta-mc-58-f14",
+  "nome": "Minolta MC Rokkor-PF 58mm f/1.4",
+  "marca": "Minolta",
+  "encaixe": "Minolta SR/MD",
+  "tipo": "fixa",
+  "focal_min": 58,
+  "focal_max": 58,
+  "ab_max": 1.4,
+  "ab_max_tele": 1.4,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1966,
+  "ano_fim": null,
+  "peso_g": 275,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 0.6,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "rua",
+   "baixa-luz"
+  ],
+  "resumo": "Normal clara e um pouco longa, querida para retrato. Tem 6 elementos em 5 grupos, pesa 275 g e foca a partir de 60 cm. Foi lançada em 1966.",
+  "pontos_fortes": [
+   "f/1,4, clara para luz fraca e fundo desfocado",
+   "Filtro de 55 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Não foca a menos de 60 cm",
+   "Foco só manual"
+  ],
+  "dica_usada": "Feche a abertura e mexa a alavanca de trás: as lâminas devem responder na hora. Óleo nas lâminas é o defeito mais comum das Rokkor antigas.",
+  "preco": {
+   "usd": [
+    120,
+    180
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 8 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 98,
+     "max": 192,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/minolta-md",
+     "data": "2026-12-24",
+     "obs": "8 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lista de lentes Minolta SR",
+    "u": "https://en.wikipedia.org/wiki/List_of_Minolta_SR-mount_lenses"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/minolta-mc-rokkor-pf-58mm-f14-1966"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/minolta-md"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "minolta-mc-58-f12",
+  "nome": "Minolta MC Rokkor-PG 58mm f/1.2",
+  "marca": "Minolta",
+  "encaixe": "Minolta SR/MD",
+  "tipo": "fixa",
+  "focal_min": 58,
+  "focal_max": 58,
+  "ab_max": 1.2,
+  "ab_max_tele": 1.2,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1973,
+  "ano_fim": null,
+  "peso_g": 455,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 0.6,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "rua",
+   "baixa-luz"
+  ],
+  "resumo": "A mais famosa das Rokkor claras. Tem 7 elementos em 5 grupos, pesa 455 g e foca a partir de 60 cm. Foi lançada em 1973.",
+  "pontos_fortes": [
+   "f/1,2, clara para luz fraca e fundo desfocado",
+   "Filtro de 55 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 455 g",
+   "Não foca a menos de 60 cm",
+   "Das mais caras do sistema"
+  ],
+  "dica_usada": "Feche a abertura e mexa a alavanca de trás: as lâminas devem responder na hora. Óleo nas lâminas é o defeito mais comum das Rokkor antigas.",
+  "preco": {
+   "usd": [
+    340,
+    530
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 459,
+     "max": 459,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/minolta-58mm-f1-2-mc-rokkor-pg-minolta-md-t164598",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lista de lentes Minolta SR",
+    "u": "https://en.wikipedia.org/wiki/List_of_Minolta_SR-mount_lenses"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/minolta-mc-rokkor-pg-58mm-f12-1973"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/minolta-58mm-f1-2-mc-rokkor-pg-minolta-md-t164598"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "minolta-mc-85-f17",
+  "nome": "Minolta MC Tele Rokkor-PF 85mm f/1.7",
+  "marca": "Minolta",
+  "encaixe": "Minolta SR/MD",
+  "tipo": "fixa",
+  "focal_min": 85,
+  "focal_max": 85,
+  "ab_max": 1.7,
+  "ab_max_tele": 1.7,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1966,
+  "ano_fim": null,
+  "peso_g": 460,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 1,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "casamento",
+   "baixa-luz"
+  ],
+  "resumo": "Tele de retrato clara. Tem 6 elementos em 5 grupos, pesa 460 g e foca a partir de 1 m. O ano indicado é o do início da linha MC.",
+  "pontos_fortes": [
+   "f/1,7, clara para luz fraca e fundo desfocado",
+   "Filtro de 55 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 460 g",
+   "Foco só manual"
+  ],
+  "dica_usada": "Feche a abertura e mexa a alavanca de trás: as lâminas devem responder na hora. Óleo nas lâminas é o defeito mais comum das Rokkor antigas.",
+  "preco": {
+   "usd": [
+    130,
+    200
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 172,
+     "max": 172,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/minolta-85mm-f1-7-mc-rokkor-pf-minolta-md-t157499",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lista de lentes Minolta SR",
+    "u": "https://en.wikipedia.org/wiki/List_of_Minolta_SR-mount_lenses"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/minolta-85mm-f1-7-mc-rokkor-pf-minolta-md-t157499"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "minolta-mc-135-f28",
+  "nome": "Minolta MC Tele Rokkor-PF 135mm f/2.8",
+  "marca": "Minolta",
+  "encaixe": "Minolta SR/MD",
+  "tipo": "fixa",
+  "focal_min": 135,
+  "focal_max": 135,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1966,
+  "ano_fim": null,
+  "peso_g": 425,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 1.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Tele clara e barata para retrato. Tem 6 elementos em 5 grupos, pesa 425 g e foca a partir de 1,5 m. O ano indicado é o do início da linha MC.",
+  "pontos_fortes": [
+   "Preço baixo no mercado de usadas",
+   "Filtro de 55 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Só foca a partir de 1,5 m",
+   "Foco só manual"
+  ],
+  "dica_usada": "Feche a abertura e mexa a alavanca de trás: as lâminas devem responder na hora. Óleo nas lâminas é o defeito mais comum das Rokkor antigas.",
+  "preco": {
+   "usd": [
+    60,
+    90
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 6 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 43,
+     "max": 101,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/minolta-md",
+     "data": "2026-12-24",
+     "obs": "6 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lista de lentes Minolta SR",
+    "u": "https://en.wikipedia.org/wiki/List_of_Minolta_SR-mount_lenses"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/minolta-md"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "minolta-md-135-f35",
+  "nome": "Minolta MD Tele Rokkor 135mm f/3.5",
+  "marca": "Minolta",
+  "encaixe": "Minolta SR/MD",
+  "tipo": "fixa",
+  "focal_min": 135,
+  "focal_max": 135,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1979,
+  "ano_fim": null,
+  "peso_g": 285,
+  "filtro_mm": 49,
+  "dist_min_foco_m": 1.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "A 135 mm compacta da linha MD. Tem 5 elementos em 5 grupos, pesa 285 g e foca a partir de 1,5 m. Foi lançada em 1979.",
+  "pontos_fortes": [
+   "Preço baixo no mercado de usadas",
+   "Filtro de 49 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Só foca a partir de 1,5 m",
+   "f/3,5 pede boa luz ou filme rápido"
+  ],
+  "dica_usada": "Feche a abertura e mexa a alavanca de trás: as lâminas devem responder na hora. Óleo nas lâminas é o defeito mais comum das Rokkor antigas.",
+  "preco": {
+   "usd": [
+    45,
+    65
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 9 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 41,
+     "max": 70,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/minolta-md",
+     "data": "2026-12-24",
+     "obs": "9 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lista de lentes Minolta SR",
+    "u": "https://en.wikipedia.org/wiki/List_of_Minolta_SR-mount_lenses"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/minolta-md-tele-rokkor-135mm-f35-1979"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/minolta-md"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "minolta-af-28-f28",
+  "nome": "Minolta AF 28mm f/2.8",
+  "marca": "Minolta",
+  "encaixe": "Sony A (Minolta)",
+  "tipo": "fixa",
+  "focal_min": 28,
+  "focal_max": 28,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1985,
+  "ano_fim": null,
+  "peso_g": 185,
+  "filtro_mm": 49,
+  "dist_min_foco_m": 0.3,
+  "foco": "motor no corpo",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": "5 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "Grande-angular de estreia do sistema com autofoco, pequena e simples. Tem 5 elementos em 5 grupos, pesa 185 g e foca a partir de 30 cm. Foi lançada em 1985.",
+  "pontos_fortes": [
+   "Leve para o sistema: 185 g",
+   "Foca de perto, a 30 cm",
+   "Preço baixo no mercado de usadas",
+   "Filtro de 49 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Depende do motor da câmera para focar"
+  ],
+  "dica_usada": "O foco usa o motor da câmera: gire o encaixe de trás com uma chave e veja se corre macio. Lâminas com óleo são comuns nas de 1985.",
+  "preco": {
+   "usd": [
+    60,
+    110
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lista de lentes Minolta A",
+    "u": "https://en.wikipedia.org/wiki/List_of_Minolta_A-mount_lenses"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/minolta-af-28mm-f28-1985"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "minolta-af-70-210-f4",
+  "nome": "Minolta AF 70-210mm f/4",
+  "marca": "Minolta",
+  "encaixe": "Sony A (Minolta)",
+  "tipo": "zoom",
+  "focal_min": 70,
+  "focal_max": 210,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 32,
+  "cobertura": "full frame",
+  "ano": 1985,
+  "ano_fim": null,
+  "peso_g": 695,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 1.1,
+  "foco": "motor no corpo",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": "12 elementos em 9 grupos",
+  "vedada": null,
+  "uso": [
+   "viagem",
+   "retrato",
+   "esporte"
+  ],
+  "resumo": "Apelidada de \"beercan\" (lata de cerveja) pelo formato, é o tele-zoom mais famoso da Minolta. Tem 12 elementos em 9 grupos, pesa 695 g e foca a partir de 1,1 m. Foi lançada em 1985.",
+  "pontos_fortes": [
+   "f/4 em toda a faixa do zoom",
+   "Preço baixo no mercado de usadas",
+   "Cobre de 70 a 210 mm numa lente só",
+   "Filtro de 55 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 695 g",
+   "Depende do motor da câmera para focar"
+  ],
+  "dica_usada": "O foco usa o motor da câmera: gire o encaixe de trás com uma chave e veja se corre macio. Lâminas com óleo são comuns nas de 1985. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    60,
+    90
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 8 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 50,
+     "max": 96,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/minolta-af",
+     "data": "2026-12-24",
+     "obs": "8 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lista de lentes Minolta A",
+    "u": "https://en.wikipedia.org/wiki/List_of_Minolta_A-mount_lenses"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/minolta-af-70-210mm-f4-1985"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/minolta-af"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "minolta-af-50-f28-macro",
+  "nome": "Minolta AF 50mm f/2.8 Macro",
+  "marca": "Minolta",
+  "encaixe": "Sony A (Minolta)",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 32,
+  "cobertura": "full frame",
+  "ano": 1985,
+  "ano_fim": null,
+  "peso_g": 292,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 0.2,
+  "foco": "motor no corpo",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": "7 elementos em 6 grupos",
+  "vedada": null,
+  "uso": [
+   "macro",
+   "produto",
+   "uso-geral",
+   "retrato",
+   "rua"
+  ],
+  "resumo": "Macro que chega ao tamanho real (1:1) sem acessório. Tem 7 elementos em 6 grupos, pesa 292 g e foca a partir de 20 cm. Foi lançada em 1985.",
+  "pontos_fortes": [
+   "Foca a 20 cm, para objetos pequenos e detalhes",
+   "Leve para o sistema: 292 g",
+   "Filtro de 55 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Depende do motor da câmera para focar"
+  ],
+  "dica_usada": "O foco usa o motor da câmera: gire o encaixe de trás com uma chave e veja se corre macio. Lâminas com óleo são comuns nas de 1985.",
+  "preco": {
+   "usd": [
+    90,
+    170
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lista de lentes Minolta A",
+    "u": "https://en.wikipedia.org/wiki/List_of_Minolta_A-mount_lenses"
+   },
+   {
+    "t": "en.wikipedia.org: ficha da lente",
+    "u": "https://en.wikipedia.org/wiki/Minolta_AF_Macro_50mm_f/2.8"
+   }
+  ],
+  "confianca": "alta",
+  "especial": "macro"
+ },
+ {
+  "id": "minolta-af-100-f28-macro",
+  "nome": "Minolta AF 100mm f/2.8 Macro",
+  "marca": "Minolta",
+  "encaixe": "Sony A (Minolta)",
+  "tipo": "fixa",
+  "focal_min": 100,
+  "focal_max": 100,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 32,
+  "cobertura": "full frame",
+  "ano": 1986,
+  "ano_fim": null,
+  "peso_g": 519,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 0.35,
+  "foco": "motor no corpo",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 9,
+  "construcao": "8 elementos em 8 grupos",
+  "vedada": null,
+  "uso": [
+   "macro",
+   "produto",
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Macro 1:1 que também funciona muito bem para retrato. Tem 8 elementos em 8 grupos, pesa 519 g e foca a partir de 35 cm. Foi lançada em 1986.",
+  "pontos_fortes": [
+   "Foca a 35 cm, para objetos pequenos e detalhes",
+   "Filtro de 55 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 519 g",
+   "Das mais caras do sistema"
+  ],
+  "dica_usada": "O foco usa o motor da câmera: gire o encaixe de trás com uma chave e veja se corre macio. Lâminas com óleo são comuns nas de 1985.",
+  "preco": {
+   "usd": [
+    180,
+    300
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lista de lentes Minolta A",
+    "u": "https://en.wikipedia.org/wiki/List_of_Minolta_A-mount_lenses"
+   },
+   {
+    "t": "en.wikipedia.org: ficha da lente",
+    "u": "https://en.wikipedia.org/wiki/Minolta_AF_Macro_100mm_f/2.8"
+   }
+  ],
+  "confianca": "alta",
+  "especial": "macro"
+ }
+]

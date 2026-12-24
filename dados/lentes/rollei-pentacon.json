@@ -1,0 +1,610 @@
+[
+ {
+  "id": "rollei-sl66-distagon-50-f4",
+  "nome": "Zeiss Distagon 50mm f/4 (SL66)",
+  "marca": "Rollei",
+  "encaixe": "Rollei SL66",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 32,
+  "cobertura": "médio formato 6x6",
+  "ano": 1966,
+  "ano_fim": null,
+  "peso_g": 555,
+  "filtro_mm": null,
+  "dist_min_foco_m": 0.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 7 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "A grande-angular do lançamento da SL66. Tem 7 elementos em 7 grupos, pesa 555 g e foca a partir de 50 cm. Foi lançada em 1966.",
+  "pontos_fortes": [
+   "Foca de perto, a 50 cm",
+   "Ângulo útil no dia a dia do sistema"
+  ],
+  "pontos_fracos": [
+   "Filtro próprio do sistema, sem rosca comum",
+   "Foco só manual"
+  ],
+  "dica_usada": "Não tem obturador, que fica na câmera: olhe só vidro, lâminas e a abertura automática. Confira se é a versão HFT, que costuma custar mais.",
+  "preco": {
+   "usd": [
+    250,
+    420
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Rolleiflex SL66",
+    "u": "https://en.wikipedia.org/wiki/Rolleiflex_SL66"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/carl-zeiss-distagon-hft-50mm-f4-1966"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "rollei-sl66-planar-80-f28",
+  "nome": "Zeiss Planar 80mm f/2.8 (SL66)",
+  "marca": "Rollei",
+  "encaixe": "Rollei SL66",
+  "tipo": "fixa",
+  "focal_min": 80,
+  "focal_max": 80,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "médio formato 6x6",
+  "ano": 1966,
+  "ano_fim": null,
+  "peso_g": 300,
+  "filtro_mm": null,
+  "dist_min_foco_m": 0.165,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "produto"
+  ],
+  "resumo": "A normal da SL66: com o fole da câmera, foca a cerca de 16 cm sem acessório. Tem 7 elementos em 5 grupos e pesa 300 g. Foi lançada em 1966.",
+  "pontos_fortes": [
+   "f/2,8, clara para médio formato",
+   "Leve para o sistema: 300 g",
+   "Foca de perto, a 16,5 cm"
+  ],
+  "pontos_fracos": [
+   "Filtro próprio do sistema, sem rosca comum",
+   "Das mais caras do sistema"
+  ],
+  "dica_usada": "Não tem obturador, que fica na câmera: olhe só vidro, lâminas e a abertura automática. Confira se é a versão HFT, que costuma custar mais.",
+  "preco": {
+   "usd": [
+    430,
+    650
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 404,
+     "max": 730,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/rollei-sl66",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Rolleiflex SL66",
+    "u": "https://en.wikipedia.org/wiki/Rolleiflex_SL66"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/carl-zeiss-planar-hft-80mm-f28-1966"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/rollei-sl66"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "rollei-sl66-sonnar-150-f4",
+  "nome": "Zeiss Sonnar 150mm f/4 (SL66)",
+  "marca": "Rollei",
+  "encaixe": "Rollei SL66",
+  "tipo": "fixa",
+  "focal_min": 150,
+  "focal_max": 150,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 32,
+  "cobertura": "médio formato 6x6",
+  "ano": 1966,
+  "ano_fim": null,
+  "peso_g": 545,
+  "filtro_mm": null,
+  "dist_min_foco_m": 0.61,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 3 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Tele de retrato que, com o fole, foca a cerca de 60 cm. Tem 5 elementos em 3 grupos e pesa 545 g. Foi lançada em 1966.",
+  "pontos_fortes": [
+   "Focal clássica de retrato no sistema",
+   "Fecha até f/32, bom para paisagem com muita profundidade"
+  ],
+  "pontos_fracos": [
+   "Filtro próprio do sistema, sem rosca comum",
+   "Foco só manual"
+  ],
+  "dica_usada": "Não tem obturador, que fica na câmera: olhe só vidro, lâminas e a abertura automática. Confira se é a versão HFT, que costuma custar mais.",
+  "preco": {
+   "usd": [
+    260,
+    400
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 348,
+     "max": 348,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/rollei-150mm-f4-sonnar-rollei-sl66-t115051",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Rolleiflex SL66",
+    "u": "https://en.wikipedia.org/wiki/Rolleiflex_SL66"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/carl-zeiss-sonnar-hft-150mm-f4-1966"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/rollei-150mm-f4-sonnar-rollei-sl66-t115051"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "rollei-sl66-sonnar-250-f56",
+  "nome": "Zeiss Sonnar 250mm f/5.6 (SL66)",
+  "marca": "Rollei",
+  "encaixe": "Rollei SL66",
+  "tipo": "fixa",
+  "focal_min": 250,
+  "focal_max": 250,
+  "ab_max": 5.6,
+  "ab_max_tele": 5.6,
+  "ab_min": 45,
+  "cobertura": "médio formato 6x6",
+  "ano": 1966,
+  "ano_fim": null,
+  "peso_g": 665,
+  "filtro_mm": null,
+  "dist_min_foco_m": 1.22,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "4 elementos em 3 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Tele longa que, com o fole, foca a cerca de 1,2 m. Tem 4 elementos em 3 grupos e pesa 665 g. Foi lançada em 1966.",
+  "pontos_fortes": [
+   "Bom alcance para detalhes distantes",
+   "Fecha até f/45, bom para paisagem com muita profundidade"
+  ],
+  "pontos_fracos": [
+   "Só foca a partir de 1,22 m",
+   "f/5,6 pede boa luz ou filme rápido",
+   "Filtro próprio do sistema, sem rosca comum"
+  ],
+  "dica_usada": "Não tem obturador, que fica na câmera: olhe só vidro, lâminas e a abertura automática. Confira se é a versão HFT, que costuma custar mais.",
+  "preco": {
+   "usd": [
+    190,
+    290
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 256,
+     "max": 256,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/rollei-250mm-f5-6-sonnar-rollei-sl66-t153602",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Rolleiflex SL66",
+    "u": "https://en.wikipedia.org/wiki/Rolleiflex_SL66"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/carl-zeiss-sonnar-hft-250mm-f56-1966"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/rollei-250mm-f5-6-sonnar-rollei-sl66-t153602"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "rollei-6000-planar-80-f28",
+  "nome": "Rollei Planar HFT 80mm f/2.8 (6000)",
+  "marca": "Rollei",
+  "encaixe": "Rollei 6000",
+  "tipo": "fixa",
+  "focal_min": 80,
+  "focal_max": 80,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "médio formato 6x6",
+  "ano": 1976,
+  "ano_fim": null,
+  "peso_g": 590,
+  "filtro_mm": null,
+  "dist_min_foco_m": 0.9,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "produto"
+  ],
+  "resumo": "A normal do sistema, com o mesmo desenho Zeiss das Hasselblad. Tem 7 elementos em 5 grupos, pesa 590 g e foca a partir de 90 cm. O ano indicado é o do início do sistema.",
+  "pontos_fortes": [
+   "f/2,8, clara para médio formato",
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela"
+  ],
+  "pontos_fracos": [
+   "Filtro próprio do sistema, sem rosca comum",
+   "Foco só manual"
+  ],
+  "dica_usada": "Obturador e abertura são elétricos e ficam na lente: teste no corpo, com bateria carregada, em todos os tempos.",
+  "preco": {
+   "usd": [
+    350,
+    600
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lentes Rolleiflex SLX/6000",
+    "u": "https://en.wikipedia.org/wiki/List_of_lenses_for_Rolleiflex_SLX/6000/Hy6_cameras"
+   },
+   {
+    "t": "heidifoto.net: ficha da lente",
+    "u": "https://heidifoto.net/Rollei/PDF-Documents/Rollei-6000_systemcatalog_e.pdf"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "rollei-6000-sonnar-150-f4",
+  "nome": "Rollei Sonnar HFT 150mm f/4 (6000)",
+  "marca": "Rollei",
+  "encaixe": "Rollei 6000",
+  "tipo": "fixa",
+  "focal_min": 150,
+  "focal_max": 150,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 32,
+  "cobertura": "médio formato 6x6",
+  "ano": 1976,
+  "ano_fim": null,
+  "peso_g": 890,
+  "filtro_mm": null,
+  "dist_min_foco_m": 1.4,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 3 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "A tele de retrato do sistema 6000. Tem 5 elementos em 3 grupos, pesa 890 g e foca a partir de 1,4 m. O ano indicado é o do início do sistema.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Focal clássica de retrato no sistema"
+  ],
+  "pontos_fracos": [
+   "Só foca a partir de 1,4 m",
+   "Filtro próprio do sistema, sem rosca comum"
+  ],
+  "dica_usada": "Obturador e abertura são elétricos e ficam na lente: teste no corpo, com bateria carregada, em todos os tempos.",
+  "preco": {
+   "usd": [
+    300,
+    550
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lentes Rolleiflex SLX/6000",
+    "u": "https://en.wikipedia.org/wiki/List_of_lenses_for_Rolleiflex_SLX/6000/Hy6_cameras"
+   },
+   {
+    "t": "heidifoto.net: ficha da lente",
+    "u": "https://heidifoto.net/Rollei/PDF-Documents/Rollei-6000_systemcatalog_e.pdf"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "rollei-6000-sonnar-250-f56",
+  "nome": "Rollei Sonnar HFT 250mm f/5.6 (6000)",
+  "marca": "Rollei",
+  "encaixe": "Rollei 6000",
+  "tipo": "fixa",
+  "focal_min": 250,
+  "focal_max": 250,
+  "ab_max": 5.6,
+  "ab_max_tele": 5.6,
+  "ab_min": 45,
+  "cobertura": "médio formato 6x6",
+  "ano": 1976,
+  "ano_fim": null,
+  "peso_g": 1200,
+  "filtro_mm": null,
+  "dist_min_foco_m": 2.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "4 elementos em 3 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Tele longa do sistema, com abertura modesta. Tem 4 elementos em 3 grupos, pesa 1.200 g e foca a partir de 2,5 m. O ano indicado é o do início do sistema.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Bom alcance para detalhes distantes"
+  ],
+  "pontos_fracos": [
+   "Pesada: 1.200 g",
+   "Só foca a partir de 2,5 m",
+   "f/5,6 pede boa luz ou filme rápido"
+  ],
+  "dica_usada": "Obturador e abertura são elétricos e ficam na lente: teste no corpo, com bateria carregada, em todos os tempos.",
+  "preco": {
+   "usd": [
+    320,
+    490
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 422,
+     "max": 422,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/rollei-250mm-f5-6-sonnar-hft-rolleiflex-6000-t146354",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lentes Rolleiflex SLX/6000",
+    "u": "https://en.wikipedia.org/wiki/List_of_lenses_for_Rolleiflex_SLX/6000/Hy6_cameras"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/rollei-250mm-f5-6-sonnar-hft-rolleiflex-6000-t146354"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "zeiss-jena-biometar-80-f28-p6",
+  "nome": "Zeiss Jena Biometar 80mm f/2.8 (Pentacon Six)",
+  "marca": "Carl Zeiss Jena",
+  "encaixe": "Pentacon Six (baioneta)",
+  "tipo": "fixa",
+  "focal_min": 80,
+  "focal_max": 80,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "médio formato 6x6",
+  "ano": 1959,
+  "ano_fim": null,
+  "peso_g": 260,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 1,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 8,
+  "construcao": "5 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "produto"
+  ],
+  "resumo": "A normal do sistema, que serve na Pentacon Six e na Kiev 60. Tem 5 elementos em 4 grupos, pesa 260 g e foca a partir de 1 m. Foi lançada em 1959.",
+  "pontos_fortes": [
+   "f/2,8, clara para médio formato",
+   "Filtro de 58 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "Feche a abertura e aperte o pino de trás: as lâminas devem voltar na hora. Óleo nas lâminas e graxa seca no foco são os defeitos comuns.",
+  "preco": {
+   "usd": [
+    170,
+    260
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 4 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 194,
+     "max": 325,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/pentacon-six",
+     "data": "2026-12-24",
+     "obs": "4 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "The Pentacon Six System: lentes alemãs",
+    "u": "https://www.pentaconsix.com/p6data.htm"
+   },
+   {
+    "t": "radojuva.com: ficha da lente",
+    "u": "https://radojuva.com/en/2012/12/carl-zeiss-jena-biometar-2-8-80/"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/pentacon-six"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "zeiss-jena-biometar-120-f28-p6",
+  "nome": "Zeiss Jena Biometar 120mm f/2.8 (Pentacon Six)",
+  "marca": "Carl Zeiss Jena",
+  "encaixe": "Pentacon Six (baioneta)",
+  "tipo": "fixa",
+  "focal_min": 120,
+  "focal_max": 120,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "médio formato 6x6",
+  "ano": 1956,
+  "ano_fim": null,
+  "peso_g": 550,
+  "filtro_mm": 67,
+  "dist_min_foco_m": 1.3,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 8,
+  "construcao": "5 elementos em 3 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "casamento"
+  ],
+  "resumo": "Tele curta e clara, muito querida para retrato em 6×6. Tem 5 elementos em 3 grupos, pesa 550 g e foca a partir de 1,3 m. As fontes divergem sobre a construção. Foi lançada em 1956.",
+  "pontos_fortes": [
+   "f/2,8, clara para médio formato",
+   "Filtro de 67 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Só foca a partir de 1,3 m",
+   "Foco só manual"
+  ],
+  "dica_usada": "Feche a abertura e aperte o pino de trás: as lâminas devem voltar na hora. Óleo nas lâminas e graxa seca no foco são os defeitos comuns.",
+  "preco": {
+   "usd": [
+    220,
+    340
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 3 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 298,
+     "max": 325,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/pentacon-six",
+     "data": "2026-12-24",
+     "obs": "3 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "The Pentacon Six System: lentes alemãs",
+    "u": "https://www.pentaconsix.com/p6data.htm"
+   },
+   {
+    "t": "radojuva.com: ficha da lente",
+    "u": "https://radojuva.com/en/2012/09/biometar-120-mm-f-2-8-obzor/"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/pentacon-six"
+   }
+  ],
+  "confianca": "media"
+ }
+]

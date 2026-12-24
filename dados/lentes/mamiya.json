@@ -1,0 +1,1698 @@
+[
+ {
+  "id": "mamiya-645-c-45-f28",
+  "nome": "Mamiya-Sekor C 45mm f/2.8 S",
+  "marca": "Mamiya",
+  "encaixe": "Mamiya 645",
+  "tipo": "fixa",
+  "focal_min": 45,
+  "focal_max": 45,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "médio formato 645",
+  "ano": 1981,
+  "ano_fim": null,
+  "peso_g": 540,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 0.45,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "9 elementos em 7 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "Grande-angular para paisagem e interiores. Tem 9 elementos em 7 grupos, pesa 540 g e foca a partir de 45 cm. Foi lançada em 1981.",
+  "pontos_fortes": [
+   "f/2,8, clara para médio formato",
+   "Foca de perto, a 45 cm",
+   "Filtro de 77 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 540 g",
+   "Foco só manual"
+  ],
+  "dica_usada": "Feche a abertura e acione a alavanca de trás: as lâminas devem responder na hora. Procure fungo nas bordas, comum em lente de estúdio guardada em estojo.",
+  "preco": {
+   "usd": [
+    280,
+    430
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 374,
+     "max": 374,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/mamiya-45mm-f2-8-sekor-c-mamiya-645-t164979",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Mamiya 645 (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Mamiya_645"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/mamiya-sekor-c-45mm-f28-s-1981"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/mamiya-45mm-f2-8-sekor-c-mamiya-645-t164979"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "mamiya-645-c-55-f28",
+  "nome": "Mamiya-Sekor C 55mm f/2.8",
+  "marca": "Mamiya",
+  "encaixe": "Mamiya 645",
+  "tipo": "fixa",
+  "focal_min": 55,
+  "focal_max": 55,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "médio formato 645",
+  "ano": 1975,
+  "ano_fim": null,
+  "peso_g": 395,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 0.55,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "9 elementos em 6 grupos",
+  "vedada": null,
+  "uso": [
+   "rua",
+   "documental",
+   "viagem"
+  ],
+  "resumo": "Grande-angular moderada que chegou junto com a câmera. Tem 9 elementos em 6 grupos, pesa 395 g e foca a partir de 55 cm. Foi lançada em 1975.",
+  "pontos_fortes": [
+   "f/2,8, clara para médio formato",
+   "Filtro de 58 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "Feche a abertura e acione a alavanca de trás: as lâminas devem responder na hora. Procure fungo nas bordas, comum em lente de estúdio guardada em estojo.",
+  "preco": {
+   "usd": [
+    180,
+    270
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 239,
+     "max": 239,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/mamiya-55mm-f2-8-sekor-c-mamiya-645-t153490",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Mamiya 645 (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Mamiya_645"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/mamiya-sekor-c-55mm-f28-1975"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/mamiya-55mm-f2-8-sekor-c-mamiya-645-t153490"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "mamiya-645-c-80-f28",
+  "nome": "Mamiya-Sekor C 80mm f/2.8",
+  "marca": "Mamiya",
+  "encaixe": "Mamiya 645",
+  "tipo": "fixa",
+  "focal_min": 80,
+  "focal_max": 80,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "médio formato 645",
+  "ano": 1975,
+  "ano_fim": null,
+  "peso_g": 250,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 0.7,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "produto"
+  ],
+  "resumo": "A normal do sistema, muito mais leve e barata que a 80 mm f/1,9. Tem 6 elementos em 5 grupos, pesa 250 g e foca a partir de 70 cm. Foi lançada em 1975.",
+  "pontos_fortes": [
+   "f/2,8, clara para médio formato",
+   "Leve para o sistema: 250 g",
+   "Filtro de 58 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "Feche a abertura e acione a alavanca de trás: as lâminas devem responder na hora. Procure fungo nas bordas, comum em lente de estúdio guardada em estojo.",
+  "preco": {
+   "usd": [
+    125,
+    195
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 169,
+     "max": 169,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/mamiya-80mm-f2-8-sekor-c-mamiya-645-t138913",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Mamiya 645 (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Mamiya_645"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/mamiya-sekor-c-80mm-f28-1975"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/mamiya-80mm-f2-8-sekor-c-mamiya-645-t138913"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "mamiya-645-c-110-f28",
+  "nome": "Mamiya-Sekor C 110mm f/2.8",
+  "marca": "Mamiya",
+  "encaixe": "Mamiya 645",
+  "tipo": "fixa",
+  "focal_min": 110,
+  "focal_max": 110,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "médio formato 645",
+  "ano": 1976,
+  "ano_fim": null,
+  "peso_g": 390,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 1.2,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "casamento"
+  ],
+  "resumo": "Tele curta e clara, feita para retrato. Tem 5 elementos em 5 grupos, pesa 390 g e foca a partir de 1,2 m. Foi lançada em 1976.",
+  "pontos_fortes": [
+   "f/2,8, clara para médio formato",
+   "Filtro de 58 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Só foca a partir de 1,2 m",
+   "Das mais caras do sistema"
+  ],
+  "dica_usada": "Feche a abertura e acione a alavanca de trás: as lâminas devem responder na hora. Procure fungo nas bordas, comum em lente de estúdio guardada em estojo.",
+  "preco": {
+   "usd": [
+    350,
+    540
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 469,
+     "max": 469,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/mamiya-110mm-f2-8-sekor-c-mamiya-645-t106786",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Mamiya 645 (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Mamiya_645"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/mamiya-sekor-c-110mm-f28-1976"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/mamiya-110mm-f2-8-sekor-c-mamiya-645-t106786"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "mamiya-645-c-150-f35",
+  "nome": "Mamiya-Sekor C 150mm f/3.5",
+  "marca": "Mamiya",
+  "encaixe": "Mamiya 645",
+  "tipo": "fixa",
+  "focal_min": 150,
+  "focal_max": 150,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 32,
+  "cobertura": "médio formato 645",
+  "ano": 1981,
+  "ano_fim": null,
+  "peso_g": 415,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 1.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "A tele mais comum do sistema, mais clara que a f/4 que veio antes. Tem 5 elementos em 5 grupos, pesa 415 g e foca a partir de 1,5 m. Foi lançada em 1981.",
+  "pontos_fortes": [
+   "Filtro de 58 mm, fácil de achar",
+   "Focal clássica de retrato no sistema"
+  ],
+  "pontos_fracos": [
+   "Só foca a partir de 1,5 m",
+   "Foco só manual"
+  ],
+  "dica_usada": "Feche a abertura e acione a alavanca de trás: as lâminas devem responder na hora. Procure fungo nas bordas, comum em lente de estúdio guardada em estojo.",
+  "preco": {
+   "usd": [
+    210,
+    320
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 7 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 267,
+     "max": 280,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/mamiya-645",
+     "data": "2026-12-24",
+     "obs": "7 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Mamiya 645 (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Mamiya_645"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/mamiya-sekor-c-150mm-f35-1981"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/mamiya-645"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "mamiya-645-c-210-f4",
+  "nome": "Mamiya-Sekor C 210mm f/4",
+  "marca": "Mamiya",
+  "encaixe": "Mamiya 645",
+  "tipo": "fixa",
+  "focal_min": 210,
+  "focal_max": 210,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 32,
+  "cobertura": "médio formato 645",
+  "ano": 1975,
+  "ano_fim": null,
+  "peso_g": 715,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 2.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Tele longa e simples, disponível desde o lançamento da M645. Tem 5 elementos em 4 grupos, pesa 715 g e foca a partir de 2,5 m. Foi lançada em 1975.",
+  "pontos_fortes": [
+   "Das mais baratas do sistema",
+   "Filtro de 58 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 715 g",
+   "Só foca a partir de 2,5 m"
+  ],
+  "dica_usada": "Feche a abertura e acione a alavanca de trás: as lâminas devem responder na hora. Procure fungo nas bordas, comum em lente de estúdio guardada em estojo.",
+  "preco": {
+   "usd": [
+    80,
+    160
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Mamiya 645 (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Mamiya_645"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/mamiya-sekor-c-210mm-f4-1975"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "mamiya-645-c-300-f56",
+  "nome": "Mamiya-Sekor C 300mm f/5.6",
+  "marca": "Mamiya",
+  "encaixe": "Mamiya 645",
+  "tipo": "fixa",
+  "focal_min": 300,
+  "focal_max": 300,
+  "ab_max": 5.6,
+  "ab_max_tele": 5.6,
+  "ab_min": 32,
+  "cobertura": "médio formato 645",
+  "ano": 1976,
+  "ano_fim": null,
+  "peso_g": 710,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 4,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "paisagem"
+  ],
+  "resumo": "A mais longa das comuns, com peso igual ao da 210 mm. Tem 6 elementos em 5 grupos, pesa 710 g e foca a partir de 4 m. Foi lançada em 1976.",
+  "pontos_fortes": [
+   "Das mais baratas do sistema",
+   "Filtro de 58 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 710 g",
+   "Só foca a partir de 4 m",
+   "f/5,6 pede boa luz ou filme rápido"
+  ],
+  "dica_usada": "Feche a abertura e acione a alavanca de trás: as lâminas devem responder na hora. Procure fungo nas bordas, comum em lente de estúdio guardada em estojo.",
+  "preco": {
+   "usd": [
+    100,
+    200
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Mamiya 645 (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Mamiya_645"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/mamiya-sekor-c-300mm-f56-1976"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "mamiya-rb-c-180-f45",
+  "nome": "Mamiya-Sekor C 180mm f/4.5",
+  "marca": "Mamiya",
+  "encaixe": "Mamiya RB",
+  "tipo": "fixa",
+  "focal_min": 180,
+  "focal_max": 180,
+  "ab_max": 4.5,
+  "ab_max_tele": 4.5,
+  "ab_min": 45,
+  "cobertura": "médio formato 6x7",
+  "ano": 1974,
+  "ano_fim": null,
+  "peso_g": 875,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 0.85,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 3 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "A tele de retrato mais comum da RB67. Tem 5 elementos em 3 grupos e pesa 875 g. A distância mínima, de 85 cm, é medida da frente da lente ao assunto. Foi lançada em 1974.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Filtro de 77 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "f/4,5 pede boa luz ou filme rápido",
+   "Das mais caras do sistema"
+  ],
+  "dica_usada": "O obturador é mecânico e fica na lente: arme e dispare em 1 s e em 1/400. Se o tempo lento engasga, conte com uma revisão no preço.",
+  "preco": {
+   "usd": [
+    240,
+    370
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 8 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 110,
+     "max": 355,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/mamiya-rb67",
+     "data": "2026-12-24",
+     "obs": "8 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Manual da Mamiya RB67",
+    "u": "https://cdn.ecuad.ca/assets/media-resources-pdf/mr_manual_Mamiya_RB67.pdf"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/mamiya-sekor-c-180mm-f45-1974"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/mamiya-rb67"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "mamiya-rb-c-90-f38",
+  "nome": "Mamiya-Sekor C 90mm f/3.8",
+  "marca": "Mamiya",
+  "encaixe": "Mamiya RB",
+  "tipo": "fixa",
+  "focal_min": 90,
+  "focal_max": 90,
+  "ab_max": 3.8,
+  "ab_max_tele": 3.8,
+  "ab_min": 32,
+  "cobertura": "médio formato 6x7",
+  "ano": 1974,
+  "ano_fim": null,
+  "peso_g": 705,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 0.198,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 6 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "produto"
+  ],
+  "resumo": "A normal clássica da RB67. Tem 7 elementos em 6 grupos e pesa 705 g. A distância mínima, de 19,8 cm, é medida da frente da lente ao assunto, com o fole todo aberto. Foi lançada em 1974.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Foca de perto, a 19,8 cm",
+   "Filtro de 77 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "O obturador é mecânico e fica na lente: arme e dispare em 1 s e em 1/400. Se o tempo lento engasga, conte com uma revisão no preço.",
+  "preco": {
+   "usd": [
+    120,
+    220
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Manual da Mamiya RB67",
+    "u": "https://cdn.ecuad.ca/assets/media-resources-pdf/mr_manual_Mamiya_RB67.pdf"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/mamiya-sekor-c-90mm-f38-1974"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "mamiya-rb-c-127-f38",
+  "nome": "Mamiya-Sekor C 127mm f/3.8",
+  "marca": "Mamiya",
+  "encaixe": "Mamiya RB",
+  "tipo": "fixa",
+  "focal_min": 127,
+  "focal_max": 127,
+  "ab_max": 3.8,
+  "ab_max_tele": 3.8,
+  "ab_min": 32,
+  "cobertura": "médio formato 6x7",
+  "ano": 1974,
+  "ano_fim": null,
+  "peso_g": 655,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 0.434,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 3 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "produto"
+  ],
+  "resumo": "Normal um pouco longa, boa para gente. Tem 5 elementos em 3 grupos e pesa 655 g. A distância mínima, de 43 cm, é medida da frente da lente ao assunto. Foi lançada em 1974.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Foca de perto, a 43 cm",
+   "Filtro de 77 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "O obturador é mecânico e fica na lente: arme e dispare em 1 s e em 1/400. Se o tempo lento engasga, conte com uma revisão no preço.",
+  "preco": {
+   "usd": [
+    100,
+    200
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Manual da Mamiya RB67",
+    "u": "https://cdn.ecuad.ca/assets/media-resources-pdf/mr_manual_Mamiya_RB67.pdf"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/mamiya-sekor-c-127mm-f38-1974"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "mamiya-rb-c-250-f45",
+  "nome": "Mamiya-Sekor C 250mm f/4.5",
+  "marca": "Mamiya",
+  "encaixe": "Mamiya RB",
+  "tipo": "fixa",
+  "focal_min": 250,
+  "focal_max": 250,
+  "ab_max": 4.5,
+  "ab_max_tele": 4.5,
+  "ab_min": 45,
+  "cobertura": "médio formato 6x7",
+  "ano": 1974,
+  "ano_fim": null,
+  "peso_g": 1310,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 1.6,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Tele longa e pesada, para tripé. Tem 5 elementos em 4 grupos e pesa 1.310 g. A distância mínima, de 1,6 m, é medida da frente da lente ao assunto; o ano é o da linha C.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Filtro de 77 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 1.310 g",
+   "Só foca a partir de 1,6 m",
+   "f/4,5 pede boa luz ou filme rápido"
+  ],
+  "dica_usada": "O obturador é mecânico e fica na lente: arme e dispare em 1 s e em 1/400. Se o tempo lento engasga, conte com uma revisão no preço.",
+  "preco": {
+   "usd": [
+    120,
+    240
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Manual da Mamiya RB67",
+    "u": "https://cdn.ecuad.ca/assets/media-resources-pdf/mr_manual_Mamiya_RB67.pdf"
+   },
+   {
+    "t": "Kamerastore: lentes do sistema, para comparar preços",
+    "u": "https://kamerastore.com/en-us/collections/mamiya-rb67"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "mamiya-rz-z-65-f4",
+  "nome": "Mamiya-Sekor Z 65mm f/4 W",
+  "marca": "Mamiya",
+  "encaixe": "Mamiya RZ",
+  "tipo": "fixa",
+  "focal_min": 65,
+  "focal_max": 65,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 32,
+  "cobertura": "médio formato 6x7",
+  "ano": 1982,
+  "ano_fim": null,
+  "peso_g": 715,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 0.056,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 7 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "Grande-angular da linha original da RZ. Tem 7 elementos em 7 grupos e pesa 715 g. A distância mínima, de 5,6 cm, é a que sobra entre a lente e o assunto. Foi lançada em 1982.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Foca de perto, a 5,6 cm",
+   "Filtro de 77 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "O obturador fica na lente e é comandado pela câmera: teste numa RZ67 com bateria boa e olhe as lâminas contra a luz, sem óleo.",
+  "preco": {
+   "usd": [
+    360,
+    550
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 482,
+     "max": 482,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/mamiya-65mm-f4-sekor-z-w-mamiya-rz67-t164960",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Emulsive: guia das lentes da RZ67",
+    "u": "https://emulsive.org/reviews/camera-reviews/mamiya-camera-reviews/a-complete-guide-to-the-mamiya-rz67-part-three-lenses-filters-and-accessories"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/mamiya-sekor-z-65mm-f4-w-1982"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/mamiya-65mm-f4-sekor-z-w-mamiya-rz67-t164960"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "mamiya-rz-z-90-f35",
+  "nome": "Mamiya-Sekor Z 90mm f/3.5 W",
+  "marca": "Mamiya",
+  "encaixe": "Mamiya RZ",
+  "tipo": "fixa",
+  "focal_min": 90,
+  "focal_max": 90,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 32,
+  "cobertura": "médio formato 6x7",
+  "ano": 1982,
+  "ano_fim": null,
+  "peso_g": 690,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 0.197,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 6 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "produto"
+  ],
+  "resumo": "Normal de ângulo mais aberto da RZ67. Tem 6 elementos em 6 grupos e pesa 690 g. A distância mínima, de 19,7 cm, é a que sobra entre a lente e o assunto. Foi lançada em 1982.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Foca de perto, a 19,7 cm",
+   "Filtro de 77 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "O obturador fica na lente e é comandado pela câmera: teste numa RZ67 com bateria boa e olhe as lâminas contra a luz, sem óleo.",
+  "preco": {
+   "usd": [
+    430,
+    650
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 505,
+     "max": 629,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/mamiya-rz67",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Emulsive: guia das lentes da RZ67",
+    "u": "https://emulsive.org/reviews/camera-reviews/mamiya-camera-reviews/a-complete-guide-to-the-mamiya-rz67-part-three-lenses-filters-and-accessories"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/mamiya-sekor-z-90mm-f35-w-1982"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/mamiya-rz67"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "mamiya-rz-z-110-f28",
+  "nome": "Mamiya-Sekor Z 110mm f/2.8 W",
+  "marca": "Mamiya",
+  "encaixe": "Mamiya RZ",
+  "tipo": "fixa",
+  "focal_min": 110,
+  "focal_max": 110,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 32,
+  "cobertura": "médio formato 6x7",
+  "ano": 1982,
+  "ano_fim": null,
+  "peso_g": 610,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 0.313,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "produto"
+  ],
+  "resumo": "A lente mais procurada da RZ67: a mais clara e a mais leve da linha. Tem 6 elementos em 5 grupos e pesa 610 g. A distância mínima, de 31 cm, é a que sobra entre a lente e o assunto.",
+  "pontos_fortes": [
+   "f/2,8, clara para médio formato",
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Leve para o sistema: 610 g",
+   "Foca de perto, a 31 cm"
+  ],
+  "pontos_fracos": [
+   "Das mais caras do sistema",
+   "Foco só manual"
+  ],
+  "dica_usada": "O obturador fica na lente e é comandado pela câmera: teste numa RZ67 com bateria boa e olhe as lâminas contra a luz, sem óleo.",
+  "preco": {
+   "usd": [
+    560,
+    860
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 747,
+     "max": 747,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/mamiya-110mm-f2-8-sekor-z-mamiya-rz67-t160004",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Emulsive: guia das lentes da RZ67",
+    "u": "https://emulsive.org/reviews/camera-reviews/mamiya-camera-reviews/a-complete-guide-to-the-mamiya-rz67-part-three-lenses-filters-and-accessories"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/mamiya-sekor-z-110mm-f28-w-1982"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/mamiya-110mm-f2-8-sekor-z-mamiya-rz67-t160004"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "mamiya-rz-z-150-f35",
+  "nome": "Mamiya-Sekor Z 150mm f/3.5 W",
+  "marca": "Mamiya",
+  "encaixe": "Mamiya RZ",
+  "tipo": "fixa",
+  "focal_min": 150,
+  "focal_max": 150,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 32,
+  "cobertura": "médio formato 6x7",
+  "ano": 1988,
+  "ano_fim": null,
+  "peso_g": 825,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 0.584,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Tele curta de retrato que entrou na linha em 1988. Tem 6 elementos em 4 grupos e pesa 825 g. A distância mínima, de 58 cm, é a que sobra entre a lente e o assunto.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Das mais baratas do sistema",
+   "Filtro de 77 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "O obturador fica na lente e é comandado pela câmera: teste numa RZ67 com bateria boa e olhe as lâminas contra a luz, sem óleo.",
+  "preco": {
+   "usd": [
+    180,
+    320
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Emulsive: guia das lentes da RZ67",
+    "u": "https://emulsive.org/reviews/camera-reviews/mamiya-camera-reviews/a-complete-guide-to-the-mamiya-rz67-part-three-lenses-filters-and-accessories"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/mamiya-sekor-z-150mm-f35-w-1988"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "mamiya-rz-apo-210-f45",
+  "nome": "Mamiya APO-Sekor Z 210mm f/4.5",
+  "marca": "Mamiya",
+  "encaixe": "Mamiya RZ",
+  "tipo": "fixa",
+  "focal_min": 210,
+  "focal_max": 210,
+  "ab_max": 4.5,
+  "ab_max_tele": 4.5,
+  "ab_min": 45,
+  "cobertura": "médio formato 6x7",
+  "ano": 1988,
+  "ano_fim": null,
+  "peso_g": 980,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 1.168,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Tele apocromática, feita para reduzir franjas de cor. Tem 7 elementos em 5 grupos e pesa 980 g. A distância mínima, de 1,168 m, é a que sobra entre a lente e o assunto. Foi lançada em 1988.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Filtro de 77 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 980 g",
+   "f/4,5 pede boa luz ou filme rápido"
+  ],
+  "dica_usada": "O obturador fica na lente e é comandado pela câmera: teste numa RZ67 com bateria boa e olhe as lâminas contra a luz, sem óleo.",
+  "preco": {
+   "usd": [
+    300,
+    550
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Emulsive: guia das lentes da RZ67",
+    "u": "https://emulsive.org/reviews/camera-reviews/mamiya-camera-reviews/a-complete-guide-to-the-mamiya-rz67-part-three-lenses-filters-and-accessories"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/mamiya-apo-sekor-z-210mm-f45-1988"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "mamiya-rz-z-250-f45",
+  "nome": "Mamiya-Sekor Z 250mm f/4.5 W",
+  "marca": "Mamiya",
+  "encaixe": "Mamiya RZ",
+  "tipo": "fixa",
+  "focal_min": 250,
+  "focal_max": 250,
+  "ab_max": 4.5,
+  "ab_max_tele": 4.5,
+  "ab_min": 45,
+  "cobertura": "médio formato 6x7",
+  "ano": 1982,
+  "ano_fim": null,
+  "peso_g": 1080,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 1.57,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "A tele longa da linha original da RZ. Tem 5 elementos em 4 grupos e pesa 1.080 g. A distância mínima, de 1,57 m, é a que sobra entre a lente e o assunto. Foi lançada em 1982.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Das mais baratas do sistema",
+   "Filtro de 77 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 1.080 g",
+   "Só foca a partir de 1,57 m",
+   "f/4,5 pede boa luz ou filme rápido"
+  ],
+  "dica_usada": "O obturador fica na lente e é comandado pela câmera: teste numa RZ67 com bateria boa e olhe as lâminas contra a luz, sem óleo.",
+  "preco": {
+   "usd": [
+    170,
+    260
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 4 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 224,
+     "max": 359,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/mamiya-rz67",
+     "data": "2026-12-24",
+     "obs": "4 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Emulsive: guia das lentes da RZ67",
+    "u": "https://emulsive.org/reviews/camera-reviews/mamiya-camera-reviews/a-complete-guide-to-the-mamiya-rz67-part-three-lenses-filters-and-accessories"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/mamiya-sekor-z-250mm-f45-w-1982"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/mamiya-rz67"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "mamiya-7-n-43-f45",
+  "nome": "Mamiya N 43mm f/4.5 L",
+  "marca": "Mamiya",
+  "encaixe": "Mamiya 7",
+  "tipo": "fixa",
+  "focal_min": 43,
+  "focal_max": 43,
+  "ab_max": 4.5,
+  "ab_max_tele": 4.5,
+  "ab_min": 22,
+  "cobertura": "médio formato 6x7",
+  "ano": 1996,
+  "ano_fim": null,
+  "peso_g": 390,
+  "filtro_mm": 67,
+  "dist_min_foco_m": 1,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "10 elementos em 6 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "arquitetura",
+   "viagem"
+  ],
+  "resumo": "A mais aberta em ângulo da Mamiya 7, usada com visor externo. Tem 10 elementos em 6 grupos, pesa 390 g e foca a partir de 1 m. Foi lançada em 1996.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Filtro de 67 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "f/4,5 pede boa luz ou filme rápido",
+   "Foco só manual"
+  ],
+  "dica_usada": "O obturador fica na lente e o foco depende do telêmetro: teste na câmera, num ponto a 2 m e no infinito, e olhe os contatos de trás.",
+  "preco": {
+   "usd": [
+    1200,
+    1900
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Photography Life: lentes Mamiya 7",
+    "u": "https://photographylife.com/lenses/mamiya-43mm-f4-5"
+   },
+   {
+    "t": "Kamerastore: lentes do sistema, para comparar preços",
+    "u": "https://kamerastore.com/en-us/collections/mamiya-7"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "mamiya-7-n-65-f4",
+  "nome": "Mamiya N 65mm f/4 L",
+  "marca": "Mamiya",
+  "encaixe": "Mamiya 7",
+  "tipo": "fixa",
+  "focal_min": 65,
+  "focal_max": 65,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 22,
+  "cobertura": "médio formato 6x7",
+  "ano": 1995,
+  "ano_fim": null,
+  "peso_g": 380,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 1,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "8 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "Grande-angular moderada, com moldura no visor da própria câmera. Tem 8 elementos em 5 grupos, pesa 380 g e foca a partir de 1 m. Foi lançada em 1995.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Filtro de 58 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "O obturador fica na lente e o foco depende do telêmetro: teste na câmera, num ponto a 2 m e no infinito, e olhe os contatos de trás.",
+  "preco": {
+   "usd": [
+    1050,
+    1600
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 1405,
+     "max": 1405,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/mamiya-65mm-f4-l-n-mamiya-7-t164266",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Photography Life: lentes Mamiya 7",
+    "u": "https://photographylife.com/lenses/mamiya-65mm-f4"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/mamiya-65mm-f4-l-n-mamiya-7-t164266"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "mamiya-7-n-80-f4",
+  "nome": "Mamiya N 80mm f/4 L",
+  "marca": "Mamiya",
+  "encaixe": "Mamiya 7",
+  "tipo": "fixa",
+  "focal_min": 80,
+  "focal_max": 80,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 22,
+  "cobertura": "médio formato 6x7",
+  "ano": 1995,
+  "ano_fim": null,
+  "peso_g": 290,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 1,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "rua",
+   "documental",
+   "viagem"
+  ],
+  "resumo": "A normal da Mamiya 7 e a mais leve da linha. Tem 6 elementos em 4 grupos, pesa 290 g e foca a partir de 1 m. Foi lançada em 1995.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Filtro de 58 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "O obturador fica na lente e o foco depende do telêmetro: teste na câmera, num ponto a 2 m e no infinito, e olhe os contatos de trás.",
+  "preco": {
+   "usd": [
+    700,
+    1100
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Photography Life: lentes Mamiya 7",
+    "u": "https://photographylife.com/lenses/mamiya-80mm-f4"
+   },
+   {
+    "t": "Kamerastore: lentes do sistema, para comparar preços",
+    "u": "https://kamerastore.com/en-us/collections/mamiya-7"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "mamiya-6-g-50-f4",
+  "nome": "Mamiya G 50mm f/4 L",
+  "marca": "Mamiya",
+  "encaixe": "Mamiya 6",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 22,
+  "cobertura": "médio formato 6x6",
+  "ano": 1989,
+  "ano_fim": null,
+  "peso_g": 335,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 1,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "8 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "A grande-angular da telemétrica 6×6. Com ela, a lente ainda recolhe no corpo. Tem 8 elementos em 5 grupos, pesa 335 g e foca a partir de 1 m. Foi lançada em 1989.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Filtro de 58 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "O obturador fica na lente e o foco depende do telêmetro: teste na câmera, num ponto a 2 m e no infinito, e veja se o tubo recolhe sem folga.",
+  "preco": {
+   "usd": [
+    600,
+    1000
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Mamiya 6",
+    "u": "https://en.wikipedia.org/wiki/Mamiya_6"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/mamiya-g-50mm-f4-l-1989"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "mamiya-6-g-75-f35",
+  "nome": "Mamiya G 75mm f/3.5 L",
+  "marca": "Mamiya",
+  "encaixe": "Mamiya 6",
+  "tipo": "fixa",
+  "focal_min": 75,
+  "focal_max": 75,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 22,
+  "cobertura": "médio formato 6x6",
+  "ano": 1989,
+  "ano_fim": null,
+  "peso_g": 250,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 1,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "rua",
+   "documental",
+   "viagem"
+  ],
+  "resumo": "A normal da Mamiya 6 e a mais leve das três lentes do sistema. Tem 6 elementos em 4 grupos, pesa 250 g e foca a partir de 1 m. Foi lançada em 1989.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Filtro de 58 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "O obturador fica na lente e o foco depende do telêmetro: teste na câmera, num ponto a 2 m e no infinito, e veja se o tubo recolhe sem folga.",
+  "preco": {
+   "usd": [
+    450,
+    800
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Mamiya 6",
+    "u": "https://en.wikipedia.org/wiki/Mamiya_6"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/mamiya-g-75mm-f35-l-1989"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "mamiya-6-g-150-f45",
+  "nome": "Mamiya G 150mm f/4.5 L",
+  "marca": "Mamiya",
+  "encaixe": "Mamiya 6",
+  "tipo": "fixa",
+  "focal_min": 150,
+  "focal_max": 150,
+  "ab_max": 4.5,
+  "ab_max_tele": 4.5,
+  "ab_min": 32,
+  "cobertura": "médio formato 6x6",
+  "ano": 1989,
+  "ano_fim": null,
+  "peso_g": 480,
+  "filtro_mm": 67,
+  "dist_min_foco_m": 1.8,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "A tele da Mamiya 6, a mais longa das três lentes do sistema. Tem 6 elementos em 5 grupos, pesa 480 g e foca a partir de 1,8 m. Foi lançada em 1989.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Filtro de 67 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Só foca a partir de 1,8 m",
+   "f/4,5 pede boa luz ou filme rápido"
+  ],
+  "dica_usada": "O obturador fica na lente e o foco depende do telêmetro: teste na câmera, num ponto a 2 m e no infinito, e veja se o tubo recolhe sem folga.",
+  "preco": {
+   "usd": [
+    400,
+    620
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 3 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 512,
+     "max": 539,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/mamiya-6",
+     "data": "2026-12-24",
+     "obs": "3 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Mamiya 6",
+    "u": "https://en.wikipedia.org/wiki/Mamiya_6"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/mamiya-6"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "mamiya-tlr-55-f45",
+  "nome": "Mamiya-Sekor 55mm f/4.5 (TLR)",
+  "marca": "Mamiya",
+  "encaixe": "Mamiya TLR (C)",
+  "tipo": "fixa",
+  "focal_min": 55,
+  "focal_max": 55,
+  "ab_max": 4.5,
+  "ab_max_tele": 4.5,
+  "ab_min": 22,
+  "cobertura": "médio formato 6x6",
+  "ano": 1968,
+  "ano_fim": null,
+  "peso_g": 330,
+  "filtro_mm": 46,
+  "dist_min_foco_m": 0.24,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "9 elementos em 7 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "A mais aberta em ângulo das TLR de lentes trocáveis, do fim dos anos 60. Tem 9 elementos em 7 grupos, pesa 330 g e foca a partir de 24 cm. Foi lançada em 1968.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Foca de perto, a 24 cm",
+   "Filtro de 46 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "f/4,5 pede boa luz ou filme rápido",
+   "Foco só manual"
+  ],
+  "dica_usada": "São duas lentes numa placa: confira a de cima e a de baixo contra a luz. Dispare em 1 s e em 1/500 e veja se as lâminas abrem secas.",
+  "preco": {
+   "usd": [
+    180,
+    320
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Mamiya C (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Mamiya_C"
+   },
+   {
+    "t": "medfmt.pages.dev: ficha da lente",
+    "u": "https://medfmt.pages.dev/mf/mamiyaclens.html"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "mamiya-tlr-65-f35",
+  "nome": "Mamiya-Sekor 65mm f/3.5 (TLR)",
+  "marca": "Mamiya",
+  "encaixe": "Mamiya TLR (C)",
+  "tipo": "fixa",
+  "focal_min": 65,
+  "focal_max": 65,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 32,
+  "cobertura": "médio formato 6x6",
+  "ano": 1958,
+  "ano_fim": null,
+  "peso_g": 340,
+  "filtro_mm": 49,
+  "dist_min_foco_m": 0.271,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "rua",
+   "documental",
+   "viagem"
+  ],
+  "resumo": "Grande-angular moderada, em conjunto duplo como todas as da linha: uma lente para ver, outra para fotografar. Tem 6 elementos em 5 grupos, pesa 340 g e foca a partir de 27 cm.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Foca de perto, a 27 cm",
+   "Filtro de 49 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "São duas lentes numa placa: confira a de cima e a de baixo contra a luz. Dispare em 1 s e em 1/500 e veja se as lâminas abrem secas.",
+  "preco": {
+   "usd": [
+    90,
+    180
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Mamiya C (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Mamiya_C"
+   },
+   {
+    "t": "medfmt.pages.dev: ficha da lente",
+    "u": "https://medfmt.pages.dev/mf/mamiyaclens.html"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "mamiya-tlr-135-f45",
+  "nome": "Mamiya-Sekor 135mm f/4.5 (TLR)",
+  "marca": "Mamiya",
+  "encaixe": "Mamiya TLR (C)",
+  "tipo": "fixa",
+  "focal_min": 135,
+  "focal_max": 135,
+  "ab_max": 4.5,
+  "ab_max_tele": 4.5,
+  "ab_min": 45,
+  "cobertura": "médio formato 6x6",
+  "ano": 1957,
+  "ano_fim": null,
+  "peso_g": 370,
+  "filtro_mm": 46,
+  "dist_min_foco_m": 0.902,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "4 elementos em 3 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Tele curta para retrato, presente desde a primeira Mamiyaflex C. Tem 4 elementos em 3 grupos, pesa 370 g e foca a partir de 90 cm. Foi lançada em 1957.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Filtro de 46 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "f/4,5 pede boa luz ou filme rápido",
+   "Foco só manual"
+  ],
+  "dica_usada": "São duas lentes numa placa: confira a de cima e a de baixo contra a luz. Dispare em 1 s e em 1/500 e veja se as lâminas abrem secas.",
+  "preco": {
+   "usd": [
+    200,
+    310
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 267,
+     "max": 267,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/mamiya-135mm-f4-5-sekor-tlr-t163555",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Mamiya C (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Mamiya_C"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/mamiya-135mm-f4-5-sekor-tlr-t163555"
+   }
+  ],
+  "confianca": "media"
+ }
+]

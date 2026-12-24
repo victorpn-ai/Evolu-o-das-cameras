@@ -1,0 +1,1003 @@
+[
+ {
+  "id": "bronica-etr-pe-40-f4",
+  "nome": "Bronica Zenzanon-PE 40mm f/4",
+  "marca": "Bronica",
+  "encaixe": "Bronica ETR",
+  "tipo": "fixa",
+  "focal_min": 40,
+  "focal_max": 40,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 22,
+  "cobertura": "médio formato 645",
+  "ano": 1992,
+  "ano_fim": null,
+  "peso_g": 510,
+  "filtro_mm": 62,
+  "dist_min_foco_m": 0.35,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": null,
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "A grande-angular mais aberta em ângulo entre as PE comuns da ETR. Pesa 510 g e foca a partir de 35 cm. Foi lançada em 1992.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Foca de perto, a 35 cm",
+   "Filtro de 62 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "O obturador fica na lente: dispare em 1 s, 1/60 e 1/500 e ouça se os tempos mudam. Lâminas com óleo ou velocidades lentas que travam pedem revisão.",
+  "preco": {
+   "usd": [
+    250,
+    420
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Tamron: lentes Zenzanon-PE da ETRSi",
+    "u": "https://www.tamron.com/jp/consumer/lenses/data/bronica/etrsi.htm"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/zenza-bronica-zenzanon-pe-40mm-f4-1992"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "bronica-etr-pe-50-f28",
+  "nome": "Bronica Zenzanon-PE 50mm f/2.8",
+  "marca": "Bronica",
+  "encaixe": "Bronica ETR",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "médio formato 645",
+  "ano": 1992,
+  "ano_fim": null,
+  "peso_g": 490,
+  "filtro_mm": 62,
+  "dist_min_foco_m": 0.46,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": null,
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "Grande-angular moderada, um bom segundo passo para quem já tem a 75 mm. Pesa 490 g e foca a partir de 46 cm. Foi lançada em 1992.",
+  "pontos_fortes": [
+   "f/2,8, clara para médio formato",
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Foca de perto, a 46 cm",
+   "Filtro de 62 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "O obturador fica na lente: dispare em 1 s, 1/60 e 1/500 e ouça se os tempos mudam. Lâminas com óleo ou velocidades lentas que travam pedem revisão.",
+  "preco": {
+   "usd": [
+    150,
+    230
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 202,
+     "max": 202,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/zenza-bronica-50mm-f2-8-zenzanon-pe-zenza-bronica-etr-645-t154255",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Tamron: lentes Zenzanon-PE da ETRSi",
+    "u": "https://www.tamron.com/jp/consumer/lenses/data/bronica/etrsi.htm"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/zenza-bronica-zenzanon-pe-50mm-f28-1992"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/zenza-bronica-50mm-f2-8-zenzanon-pe-zenza-bronica-etr-645-t154255"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "bronica-etr-pe-75-f28",
+  "nome": "Bronica Zenzanon-PE 75mm f/2.8",
+  "marca": "Bronica",
+  "encaixe": "Bronica ETR",
+  "tipo": "fixa",
+  "focal_min": 75,
+  "focal_max": 75,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "médio formato 645",
+  "ano": 1992,
+  "ano_fim": null,
+  "peso_g": 440,
+  "filtro_mm": 62,
+  "dist_min_foco_m": 0.42,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": null,
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "produto"
+  ],
+  "resumo": "A normal do sistema, a que costuma vir com a câmera. Pesa 440 g e foca a partir de 42 cm. Foi lançada em 1992.",
+  "pontos_fortes": [
+   "f/2,8, clara para médio formato",
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Foca de perto, a 42 cm",
+   "Filtro de 62 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "O obturador fica na lente: dispare em 1 s, 1/60 e 1/500 e ouça se os tempos mudam. Lâminas com óleo ou velocidades lentas que travam pedem revisão.",
+  "preco": {
+   "usd": [
+    170,
+    260
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 220,
+     "max": 234,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/medium-format-lenses",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Tamron: lentes Zenzanon-PE da ETRSi",
+    "u": "https://www.tamron.com/jp/consumer/lenses/data/bronica/etrsi.htm"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/zenza-bronica-zenzanon-pe-75mm-f28-1992"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/medium-format-lenses"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "bronica-etr-pe-150-f35",
+  "nome": "Bronica Zenzanon-PE 150mm f/3.5",
+  "marca": "Bronica",
+  "encaixe": "Bronica ETR",
+  "tipo": "fixa",
+  "focal_min": 150,
+  "focal_max": 150,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 32,
+  "cobertura": "médio formato 645",
+  "ano": 1992,
+  "ano_fim": null,
+  "peso_g": 635,
+  "filtro_mm": 62,
+  "dist_min_foco_m": 1.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": null,
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "A tele de retrato da linha PE. Pesa 635 g e foca a partir de 1,5 m. O ano indicado é o das outras PE do sistema.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Filtro de 62 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Só foca a partir de 1,5 m",
+   "Foco só manual"
+  ],
+  "dica_usada": "O obturador fica na lente: dispare em 1 s, 1/60 e 1/500 e ouça se os tempos mudam. Lâminas com óleo ou velocidades lentas que travam pedem revisão.",
+  "preco": {
+   "usd": [
+    170,
+    320
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Tamron: lentes Zenzanon-PE da ETRSi",
+    "u": "https://www.tamron.com/jp/consumer/lenses/data/bronica/etrsi.htm"
+   },
+   {
+    "t": "Kamerastore: lentes do sistema, para comparar preços",
+    "u": "https://kamerastore.com/en-us/collections/medium-format-lenses"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "bronica-etr-pe-200-f45",
+  "nome": "Bronica Zenzanon-PE 200mm f/4.5",
+  "marca": "Bronica",
+  "encaixe": "Bronica ETR",
+  "tipo": "fixa",
+  "focal_min": 200,
+  "focal_max": 200,
+  "ab_max": 4.5,
+  "ab_max_tele": 4.5,
+  "ab_min": 32,
+  "cobertura": "médio formato 645",
+  "ano": 1992,
+  "ano_fim": null,
+  "peso_g": 775,
+  "filtro_mm": 62,
+  "dist_min_foco_m": 2,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Tele para detalhes de paisagem e retrato fechado; a versão MC, mais antiga, também aparece bastante. Tem 6 elementos em 5 grupos, pesa 775 g e foca a partir de 2 m. Foi lançada em 1992.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Filtro de 62 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 775 g",
+   "Só foca a partir de 2 m",
+   "f/4,5 pede boa luz ou filme rápido"
+  ],
+  "dica_usada": "O obturador fica na lente: dispare em 1 s, 1/60 e 1/500 e ouça se os tempos mudam. Lâminas com óleo ou velocidades lentas que travam pedem revisão.",
+  "preco": {
+   "usd": [
+    150,
+    280
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Tamron: lentes Zenzanon-PE da ETRSi",
+    "u": "https://www.tamron.com/jp/consumer/lenses/data/bronica/etrsi.htm"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/zenza-bronica-zenzanon-pe-200mm-f45-1992"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "bronica-sq-s-40-f4",
+  "nome": "Bronica Zenzanon-S 40mm f/4",
+  "marca": "Bronica",
+  "encaixe": "Bronica SQ",
+  "tipo": "fixa",
+  "focal_min": 40,
+  "focal_max": 40,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 22,
+  "cobertura": "médio formato 6x6",
+  "ano": 1980,
+  "ano_fim": null,
+  "peso_g": 650,
+  "filtro_mm": 95,
+  "dist_min_foco_m": 0.4,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "11 elementos em 8 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "arquitetura",
+   "viagem"
+  ],
+  "resumo": "A super grande-angular da primeira linha da SQ. Tem 11 elementos em 8 grupos, pesa 650 g e foca a partir de 40 cm. As medidas são as publicadas para a versão PS, que a substituiu.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Foca de perto, a 40 cm"
+  ],
+  "pontos_fracos": [
+   "Filtro grande e caro, de 95 mm",
+   "Das mais caras do sistema"
+  ],
+  "dica_usada": "O obturador fica na lente: com ela na câmera, dispare do tempo mais lento ao 1/500 e veja se as lâminas abrem secas. Confira também os contatos elétricos dourados.",
+  "preco": {
+   "usd": [
+    320,
+    490
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 424,
+     "max": 424,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/zenza-bronica-40mm-f4-zenzanon-s-zenza-bronica-sq-6x6-t152908",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Tamron: lentes da SQ-Ai",
+    "u": "https://www.tamron.com/jp/consumer/lenses/data/bronica/sq_ai.htm"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/zenza-bronica-zenzanon-s-40mm-f4-1980"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/zenza-bronica-40mm-f4-zenzanon-s-zenza-bronica-sq-6x6-t152908"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "bronica-sq-s-50-f35",
+  "nome": "Bronica Zenzanon-S 50mm f/3.5",
+  "marca": "Bronica",
+  "encaixe": "Bronica SQ",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 22,
+  "cobertura": "médio formato 6x6",
+  "ano": 1980,
+  "ano_fim": null,
+  "peso_g": 590,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 0.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "10 elementos em 8 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "A grande-angular clássica do quadro 6×6. Tem 10 elementos em 8 grupos, pesa 590 g e foca a partir de 50 cm. As medidas são as publicadas para a versão PS, que a substituiu. Foi lançada em 1980.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Foca de perto, a 50 cm",
+   "Filtro de 77 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "O obturador fica na lente: com ela na câmera, dispare do tempo mais lento ao 1/500 e veja se as lâminas abrem secas. Confira também os contatos elétricos dourados.",
+  "preco": {
+   "usd": [
+    180,
+    320
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Tamron: lentes da SQ-Ai",
+    "u": "https://www.tamron.com/jp/consumer/lenses/data/bronica/sq_ai.htm"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/zenza-bronica-zenzanon-s-50mm-f35-1980"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "bronica-sq-s-80-f28",
+  "nome": "Bronica Zenzanon-S 80mm f/2.8",
+  "marca": "Bronica",
+  "encaixe": "Bronica SQ",
+  "tipo": "fixa",
+  "focal_min": 80,
+  "focal_max": 80,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "médio formato 6x6",
+  "ano": 1980,
+  "ano_fim": null,
+  "peso_g": 490,
+  "filtro_mm": 67,
+  "dist_min_foco_m": 0.8,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "produto"
+  ],
+  "resumo": "A normal que acompanhou a SQ desde o lançamento. Tem 6 elementos em 5 grupos, pesa 490 g e foca a partir de 80 cm. As medidas são as publicadas para a versão PS, que a substituiu.",
+  "pontos_fortes": [
+   "f/2,8, clara para médio formato",
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Leve para o sistema: 490 g",
+   "Das mais baratas do sistema"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "O obturador fica na lente: com ela na câmera, dispare do tempo mais lento ao 1/500 e veja se as lâminas abrem secas. Confira também os contatos elétricos dourados.",
+  "preco": {
+   "usd": [
+    100,
+    155
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 133,
+     "max": 133,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/zenza-bronica-80mm-f2-8-zenzanon-s-zenza-bronica-sq-6x6-t105922",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Tamron: lentes da SQ-Ai",
+    "u": "https://www.tamron.com/jp/consumer/lenses/data/bronica/sq_ai.htm"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/zenza-bronica-zenzanon-s-80mm-f28-1980"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/zenza-bronica-80mm-f2-8-zenzanon-s-zenza-bronica-sq-6x6-t105922"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "bronica-sq-s-200-f45",
+  "nome": "Bronica Zenzanon-S 200mm f/4.5",
+  "marca": "Bronica",
+  "encaixe": "Bronica SQ",
+  "tipo": "fixa",
+  "focal_min": 200,
+  "focal_max": 200,
+  "ab_max": 4.5,
+  "ab_max_tele": 4.5,
+  "ab_min": 32,
+  "cobertura": "médio formato 6x6",
+  "ano": 1980,
+  "ano_fim": null,
+  "peso_g": 870,
+  "filtro_mm": 67,
+  "dist_min_foco_m": 2.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Tele longa da primeira linha da SQ. Tem 7 elementos em 5 grupos, pesa 870 g e foca a partir de 2,5 m. As medidas são as publicadas para a versão PS, que a substituiu. Foi lançada em 1980.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Filtro de 67 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 870 g",
+   "Só foca a partir de 2,5 m",
+   "f/4,5 pede boa luz ou filme rápido"
+  ],
+  "dica_usada": "O obturador fica na lente: com ela na câmera, dispare do tempo mais lento ao 1/500 e veja se as lâminas abrem secas. Confira também os contatos elétricos dourados.",
+  "preco": {
+   "usd": [
+    150,
+    280
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Tamron: lentes da SQ-Ai",
+    "u": "https://www.tamron.com/jp/consumer/lenses/data/bronica/sq_ai.htm"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/zenza-bronica-zenzanon-s-200mm-f45-1980"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "bronica-sq-s-250-f56",
+  "nome": "Bronica Zenzanon-S 250mm f/5.6",
+  "marca": "Bronica",
+  "encaixe": "Bronica SQ",
+  "tipo": "fixa",
+  "focal_min": 250,
+  "focal_max": 250,
+  "ab_max": 5.6,
+  "ab_max_tele": 5.6,
+  "ab_min": 45,
+  "cobertura": "médio formato 6x6",
+  "ano": 1980,
+  "ano_fim": null,
+  "peso_g": 1010,
+  "filtro_mm": 67,
+  "dist_min_foco_m": 3,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "A tele mais longa das comuns da SQ. Tem 7 elementos em 5 grupos, pesa 1.010 g e foca a partir de 3 m. As medidas são as publicadas para a versão PS, que a substituiu. Foi lançada em 1980.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Filtro de 67 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 1.010 g",
+   "Só foca a partir de 3 m",
+   "f/5,6 pede boa luz ou filme rápido"
+  ],
+  "dica_usada": "O obturador fica na lente: com ela na câmera, dispare do tempo mais lento ao 1/500 e veja se as lâminas abrem secas. Confira também os contatos elétricos dourados.",
+  "preco": {
+   "usd": [
+    140,
+    260
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Tamron: lentes da SQ-Ai",
+    "u": "https://www.tamron.com/jp/consumer/lenses/data/bronica/sq_ai.htm"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/zenza-bronica-zenzanon-s-250mm-f56-1980"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "bronica-gs-pg-50-f45",
+  "nome": "Bronica Zenzanon-PG 50mm f/4.5",
+  "marca": "Bronica",
+  "encaixe": "Bronica GS",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 4.5,
+  "ab_max_tele": 4.5,
+  "ab_min": 22,
+  "cobertura": "médio formato 6x7",
+  "ano": 1983,
+  "ano_fim": null,
+  "peso_g": 790,
+  "filtro_mm": 95,
+  "dist_min_foco_m": 0.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "11 elementos em 8 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "A grande-angular mais aberta em ângulo da GS-1. Tem 11 elementos em 8 grupos, pesa 790 g e foca a partir de 50 cm. Foi lançada em 1983.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Foca de perto, a 50 cm"
+  ],
+  "pontos_fracos": [
+   "f/4,5 pede boa luz ou filme rápido",
+   "Filtro grande e caro, de 95 mm"
+  ],
+  "dica_usada": "O obturador fica na lente e há poucas peças de reposição: teste todos os tempos com a lente na câmera e limpe os contatos antes de recusar.",
+  "preco": {
+   "usd": [
+    300,
+    500
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Manual da Bronica GS-1 (ManualMachine)",
+    "u": "https://manualmachine.com/tamron/bronicags1/1194162-owner-manual"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/zenza-bronica-zenzanon-pg-50mm-f45-1983"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "bronica-gs-pg-65-f4",
+  "nome": "Bronica Zenzanon-PG 65mm f/4",
+  "marca": "Bronica",
+  "encaixe": "Bronica GS",
+  "tipo": "fixa",
+  "focal_min": 65,
+  "focal_max": 65,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 22,
+  "cobertura": "médio formato 6x7",
+  "ano": 1983,
+  "ano_fim": null,
+  "peso_g": 715,
+  "filtro_mm": 72,
+  "dist_min_foco_m": 0.6,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "9 elementos em 7 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "Grande-angular moderada do sistema 6×7 da Bronica. Tem 9 elementos em 7 grupos, pesa 715 g e foca a partir de 60 cm. Foi lançada em 1983.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Filtro de 72 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "O obturador fica na lente e há poucas peças de reposição: teste todos os tempos com a lente na câmera e limpe os contatos antes de recusar.",
+  "preco": {
+   "usd": [
+    200,
+    350
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Manual da Bronica GS-1 (ManualMachine)",
+    "u": "https://manualmachine.com/tamron/bronicags1/1194162-owner-manual"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/zenza-bronica-zenzanon-pg-65mm-f4-1983"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "bronica-gs-pg-100-f35",
+  "nome": "Bronica Zenzanon-PG 100mm f/3.5",
+  "marca": "Bronica",
+  "encaixe": "Bronica GS",
+  "tipo": "fixa",
+  "focal_min": 100,
+  "focal_max": 100,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 22,
+  "cobertura": "médio formato 6x7",
+  "ano": 1983,
+  "ano_fim": null,
+  "peso_g": 630,
+  "filtro_mm": 72,
+  "dist_min_foco_m": 0.75,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "produto"
+  ],
+  "resumo": "A normal da GS-1 e a mais leve da linha. Tem 6 elementos em 4 grupos, pesa 630 g e foca a partir de 75 cm. Foi lançada em 1983.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Filtro de 72 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "O obturador fica na lente e há poucas peças de reposição: teste todos os tempos com a lente na câmera e limpe os contatos antes de recusar.",
+  "preco": {
+   "usd": [
+    180,
+    320
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Manual da Bronica GS-1 (ManualMachine)",
+    "u": "https://manualmachine.com/tamron/bronicags1/1194162-owner-manual"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/zenza-bronica-zenzanon-pg-100mm-f35-1983"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "bronica-gs-pg-110-f4-macro",
+  "nome": "Bronica Zenzanon-PG 110mm f/4 Macro",
+  "marca": "Bronica",
+  "encaixe": "Bronica GS",
+  "tipo": "fixa",
+  "focal_min": 110,
+  "focal_max": 110,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 32,
+  "cobertura": "médio formato 6x7",
+  "ano": 1984,
+  "ano_fim": null,
+  "peso_g": 725,
+  "filtro_mm": 72,
+  "dist_min_foco_m": 0.66,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "macro",
+   "produto",
+   "uso-geral",
+   "retrato"
+  ],
+  "resumo": "A macro do sistema, que chegou um ano depois da câmera. Tem 6 elementos em 4 grupos, pesa 725 g e foca a partir de 66 cm.",
+  "pontos_fortes": [
+   "Foca a 66 cm, para objetos pequenos e detalhes",
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Filtro de 72 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "O obturador fica na lente e há poucas peças de reposição: teste todos os tempos com a lente na câmera e limpe os contatos antes de recusar.",
+  "preco": {
+   "usd": [
+    250,
+    420
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Manual da Bronica GS-1 (ManualMachine)",
+    "u": "https://manualmachine.com/tamron/bronicags1/1194162-owner-manual"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/zenza-bronica-macro-zenzanon-pg-110mm-f4-1984"
+   }
+  ],
+  "confianca": "media",
+  "especial": "macro"
+ },
+ {
+  "id": "bronica-gs-pg-150-f4",
+  "nome": "Bronica Zenzanon-PG 150mm f/4",
+  "marca": "Bronica",
+  "encaixe": "Bronica GS",
+  "tipo": "fixa",
+  "focal_min": 150,
+  "focal_max": 150,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 32,
+  "cobertura": "médio formato 6x7",
+  "ano": 1983,
+  "ano_fim": null,
+  "peso_g": 650,
+  "filtro_mm": 72,
+  "dist_min_foco_m": 1.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Tele curta para retrato, quase tão leve quanto a normal. Tem 5 elementos em 5 grupos, pesa 650 g e foca a partir de 1,5 m. Foi lançada em 1983.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Filtro de 72 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Só foca a partir de 1,5 m",
+   "Foco só manual"
+  ],
+  "dica_usada": "O obturador fica na lente e há poucas peças de reposição: teste todos os tempos com a lente na câmera e limpe os contatos antes de recusar.",
+  "preco": {
+   "usd": [
+    180,
+    320
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Manual da Bronica GS-1 (ManualMachine)",
+    "u": "https://manualmachine.com/tamron/bronicags1/1194162-owner-manual"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/zenza-bronica-zenzanon-pg-150mm-f4-1983"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "bronica-gs-pg-200-f45",
+  "nome": "Bronica Zenzanon-PG 200mm f/4.5",
+  "marca": "Bronica",
+  "encaixe": "Bronica GS",
+  "tipo": "fixa",
+  "focal_min": 200,
+  "focal_max": 200,
+  "ab_max": 4.5,
+  "ab_max_tele": 4.5,
+  "ab_min": 32,
+  "cobertura": "médio formato 6x7",
+  "ano": 1984,
+  "ano_fim": null,
+  "peso_g": 970,
+  "filtro_mm": 82,
+  "dist_min_foco_m": 2,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "A tele da linha PG lançada em 1984. Tem 6 elementos em 5 grupos, pesa 970 g e foca a partir de 2 m.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Focal clássica de retrato no sistema"
+  ],
+  "pontos_fracos": [
+   "Pesada: 970 g",
+   "Só foca a partir de 2 m",
+   "f/4,5 pede boa luz ou filme rápido"
+  ],
+  "dica_usada": "O obturador fica na lente e há poucas peças de reposição: teste todos os tempos com a lente na câmera e limpe os contatos antes de recusar.",
+  "preco": {
+   "usd": [
+    200,
+    350
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Manual da Bronica GS-1 (ManualMachine)",
+    "u": "https://manualmachine.com/tamron/bronicags1/1194162-owner-manual"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/zenza-bronica-zenzanon-pg-200mm-f45-1984"
+   }
+  ],
+  "confianca": "media"
+ }
+]

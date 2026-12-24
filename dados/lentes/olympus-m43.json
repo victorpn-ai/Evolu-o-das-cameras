@@ -1,0 +1,2334 @@
+[
+ {
+  "id": "olympus-om-21-f35",
+  "nome": "Olympus OM Zuiko 21mm f/3.5",
+  "marca": "Olympus",
+  "encaixe": "Olympus OM",
+  "tipo": "fixa",
+  "focal_min": 21,
+  "focal_max": 21,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1972,
+  "ano_fim": null,
+  "peso_g": 180,
+  "filtro_mm": 49,
+  "dist_min_foco_m": 0.2,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 7 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "arquitetura",
+   "viagem"
+  ],
+  "resumo": "Super grande-angular minúscula, no mesmo filtro de 49 mm das normais. Tem 7 elementos em 7 grupos, pesa 180 g e foca a partir de 20 cm. O ano indicado é o do início do sistema.",
+  "pontos_fortes": [
+   "Leve para o sistema: 180 g",
+   "Foca de perto, a 20 cm",
+   "Filtro de 49 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "f/3,5 pede boa luz ou filme rápido",
+   "Das mais caras do sistema"
+  ],
+  "dica_usada": "Gire o anel de abertura, que fica na frente, e aperte o botão de profundidade de campo: as lâminas devem fechar sem demora. Olhe o vidro de trás contra a luz.",
+  "preco": {
+   "usd": [
+    260,
+    400
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 333,
+     "max": 370,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/olympus-om",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: sistema Olympus OM (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Olympus_OM_system"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/olympus-om"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "olympus-om-24-f28",
+  "nome": "Olympus OM Zuiko 24mm f/2.8",
+  "marca": "Olympus",
+  "encaixe": "Olympus OM",
+  "tipo": "fixa",
+  "focal_min": 24,
+  "focal_max": 24,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1972,
+  "ano_fim": null,
+  "peso_g": 180,
+  "filtro_mm": 49,
+  "dist_min_foco_m": 0.25,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "8 elementos em 7 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "Grande-angular pequena e clara, muito procurada para paisagem e rua. Tem 8 elementos em 7 grupos, pesa 180 g e foca a partir de 25 cm. O ano indicado é o do início do sistema.",
+  "pontos_fortes": [
+   "Leve para o sistema: 180 g",
+   "Foca de perto, a 25 cm",
+   "Filtro de 49 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Das mais caras do sistema",
+   "Foco só manual"
+  ],
+  "dica_usada": "Gire o anel de abertura, que fica na frente, e aperte o botão de profundidade de campo: as lâminas devem fechar sem demora. Olhe o vidro de trás contra a luz.",
+  "preco": {
+   "usd": [
+    130,
+    200
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 4 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 137,
+     "max": 224,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/olympus-om",
+     "data": "2026-12-24",
+     "obs": "4 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: sistema Olympus OM (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Olympus_OM_system"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/olympus-om"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "olympus-om-28-f35",
+  "nome": "Olympus OM Zuiko 28mm f/3.5",
+  "marca": "Olympus",
+  "encaixe": "Olympus OM",
+  "tipo": "fixa",
+  "focal_min": 28,
+  "focal_max": 28,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1972,
+  "ano_fim": null,
+  "peso_g": 180,
+  "filtro_mm": 49,
+  "dist_min_foco_m": 0.3,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 7 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "A grande-angular barata do sistema. Tem 7 elementos em 7 grupos, pesa 180 g e foca a partir de 30 cm. Foi lançada em 1972.",
+  "pontos_fortes": [
+   "Leve para o sistema: 180 g",
+   "Foca de perto, a 30 cm",
+   "Filtro de 49 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "f/3,5 pede boa luz ou filme rápido",
+   "Foco só manual"
+  ],
+  "dica_usada": "Gire o anel de abertura, que fica na frente, e aperte o botão de profundidade de campo: as lâminas devem fechar sem demora. Olhe o vidro de trás contra a luz.",
+  "preco": {
+   "usd": [
+    80,
+    125
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 24 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 45,
+     "max": 123,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/olympus-om",
+     "data": "2026-12-24",
+     "obs": "24 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: sistema Olympus OM (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Olympus_OM_system"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/olympus-om-gzuiko-auto-w-28mm-f35-mc-1972"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/olympus-om"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "olympus-om-28-f2",
+  "nome": "Olympus OM Zuiko 28mm f/2",
+  "marca": "Olympus",
+  "encaixe": "Olympus OM",
+  "tipo": "fixa",
+  "focal_min": 28,
+  "focal_max": 28,
+  "ab_max": 2,
+  "ab_max_tele": 2,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1972,
+  "ano_fim": null,
+  "peso_g": 250,
+  "filtro_mm": 49,
+  "dist_min_foco_m": 0.3,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "9 elementos em 8 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem",
+   "baixa-luz"
+  ],
+  "resumo": "A 28 mm clara da linha, bem mais cara que a f/3,5. Tem 9 elementos em 8 grupos, pesa 250 g e foca a partir de 30 cm. O ano indicado é o do início do sistema.",
+  "pontos_fortes": [
+   "f/2, clara para luz fraca e fundo desfocado",
+   "Foca de perto, a 30 cm",
+   "Filtro de 49 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Das mais caras do sistema",
+   "Foco só manual"
+  ],
+  "dica_usada": "Gire o anel de abertura, que fica na frente, e aperte o botão de profundidade de campo: as lâminas devem fechar sem demora. Olhe o vidro de trás contra a luz.",
+  "preco": {
+   "usd": [
+    340,
+    520
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 4 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 436,
+     "max": 468,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/olympus-om",
+     "data": "2026-12-24",
+     "obs": "4 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: sistema Olympus OM (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Olympus_OM_system"
+   },
+   {
+    "t": "lens-db.com: ficha da lente",
+    "u": "https://lens-db.com/olympus-om-zuiko-auto-w-28mm-f2"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/olympus-om"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "olympus-om-35-f28",
+  "nome": "Olympus OM Zuiko 35mm f/2.8",
+  "marca": "Olympus",
+  "encaixe": "Olympus OM",
+  "tipo": "fixa",
+  "focal_min": 35,
+  "focal_max": 35,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1972,
+  "ano_fim": null,
+  "peso_g": 180,
+  "filtro_mm": 49,
+  "dist_min_foco_m": 0.3,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 6 grupos",
+  "vedada": null,
+  "uso": [
+   "rua",
+   "documental",
+   "viagem"
+  ],
+  "resumo": "Grande-angular moderada, boa para o dia a dia. Tem 7 elementos em 6 grupos, pesa 180 g e foca a partir de 30 cm. Foi lançada em 1972.",
+  "pontos_fortes": [
+   "Leve para o sistema: 180 g",
+   "Foca de perto, a 30 cm",
+   "Preço baixo no mercado de usadas",
+   "Filtro de 49 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "Gire o anel de abertura, que fica na frente, e aperte o botão de profundidade de campo: as lâminas devem fechar sem demora. Olhe o vidro de trás contra a luz.",
+  "preco": {
+   "usd": [
+    50,
+    80
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 9 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 48,
+     "max": 138,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/olympus-om",
+     "data": "2026-12-24",
+     "obs": "9 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: sistema Olympus OM (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Olympus_OM_system"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/olympus-om-gzuiko-mc-auto-w-35mm-f28-1972"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/olympus-om"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "olympus-om-50-f18",
+  "nome": "Olympus OM Zuiko 50mm f/1.8",
+  "marca": "Olympus",
+  "encaixe": "Olympus OM",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 1.8,
+  "ab_max_tele": 1.8,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1972,
+  "ano_fim": null,
+  "peso_g": 170,
+  "filtro_mm": 49,
+  "dist_min_foco_m": 0.45,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "rua",
+   "baixa-luz"
+  ],
+  "resumo": "A normal que vinha com quase toda OM, fácil de achar e barata. Tem 6 elementos em 5 grupos, pesa 170 g e foca a partir de 45 cm. O ano indicado é o do início do sistema.",
+  "pontos_fortes": [
+   "f/1,8, clara para luz fraca e fundo desfocado",
+   "Leve para o sistema: 170 g",
+   "Preço baixo no mercado de usadas",
+   "Filtro de 49 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "Gire o anel de abertura, que fica na frente, e aperte o botão de profundidade de campo: as lâminas devem fechar sem demora. Olhe o vidro de trás contra a luz.",
+  "preco": {
+   "usd": [
+    50,
+    80
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 153 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 40,
+     "max": 134,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/olympus-om",
+     "data": "2026-12-24",
+     "obs": "153 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: sistema Olympus OM (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Olympus_OM_system"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/olympus-om"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "olympus-om-50-f35-macro",
+  "nome": "Olympus OM Zuiko 50mm f/3.5 Macro",
+  "marca": "Olympus",
+  "encaixe": "Olympus OM",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1972,
+  "ano_fim": null,
+  "peso_g": 200,
+  "filtro_mm": 49,
+  "dist_min_foco_m": 0.23,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "macro",
+   "produto",
+   "uso-geral",
+   "retrato",
+   "rua"
+  ],
+  "resumo": "Macro compacta, que também funciona como normal. Tem 5 elementos em 4 grupos, pesa 200 g e foca a partir de 23 cm. Foi lançada em 1972.",
+  "pontos_fortes": [
+   "Foca a 23 cm, para objetos pequenos e detalhes",
+   "Leve para o sistema: 200 g",
+   "Preço baixo no mercado de usadas",
+   "Filtro de 49 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "f/3,5 pede boa luz ou filme rápido",
+   "Foco só manual"
+  ],
+  "dica_usada": "Gire o anel de abertura, que fica na frente, e aperte o botão de profundidade de campo: as lâminas devem fechar sem demora. Olhe o vidro de trás contra a luz.",
+  "preco": {
+   "usd": [
+    40,
+    60
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 43,
+     "max": 58,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/olympus-om",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: sistema Olympus OM (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Olympus_OM_system"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/olympus-om-zuiko-auto-macro-50mm-f35-mc-1972"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/olympus-om"
+   }
+  ],
+  "confianca": "media",
+  "especial": "macro"
+ },
+ {
+  "id": "olympus-om-55-f12",
+  "nome": "Olympus OM Zuiko 55mm f/1.2",
+  "marca": "Olympus",
+  "encaixe": "Olympus OM",
+  "tipo": "fixa",
+  "focal_min": 55,
+  "focal_max": 55,
+  "ab_max": 1.2,
+  "ab_max_tele": 1.2,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1972,
+  "ano_fim": null,
+  "peso_g": 310,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 0.45,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 6 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "rua",
+   "baixa-luz"
+  ],
+  "resumo": "A normal mais clara dos primeiros anos do sistema. Tem 7 elementos em 6 grupos, pesa 310 g e foca a partir de 45 cm. Foi lançada em 1972.",
+  "pontos_fortes": [
+   "f/1,2, clara para luz fraca e fundo desfocado",
+   "Filtro de 55 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Das mais caras do sistema",
+   "Foco só manual"
+  ],
+  "dica_usada": "Gire o anel de abertura, que fica na frente, e aperte o botão de profundidade de campo: as lâminas devem fechar sem demora. Olhe o vidro de trás contra a luz.",
+  "preco": {
+   "usd": [
+    310,
+    480
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 4 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 394,
+     "max": 449,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/olympus-om",
+     "data": "2026-12-24",
+     "obs": "4 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: sistema Olympus OM (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Olympus_OM_system"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/olympus-om-gzuiko-mc-auto-s-55mm-f12-1972"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/olympus-om"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "olympus-om-85-f2",
+  "nome": "Olympus OM Zuiko 85mm f/2",
+  "marca": "Olympus",
+  "encaixe": "Olympus OM",
+  "tipo": "fixa",
+  "focal_min": 85,
+  "focal_max": 85,
+  "ab_max": 2,
+  "ab_max_tele": 2,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1972,
+  "ano_fim": null,
+  "peso_g": 260,
+  "filtro_mm": 49,
+  "dist_min_foco_m": 0.85,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "casamento",
+   "baixa-luz"
+  ],
+  "resumo": "Tele de retrato pequena e clara, ainda com filtro de 49 mm. Tem 6 elementos em 4 grupos, pesa 260 g e foca a partir de 85 cm. Foi lançada em 1972.",
+  "pontos_fortes": [
+   "f/2, clara para luz fraca e fundo desfocado",
+   "Filtro de 49 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Das mais caras do sistema",
+   "Foco só manual"
+  ],
+  "dica_usada": "Gire o anel de abertura, que fica na frente, e aperte o botão de profundidade de campo: as lâminas devem fechar sem demora. Olhe o vidro de trás contra a luz.",
+  "preco": {
+   "usd": [
+    280,
+    430
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 3 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 351,
+     "max": 387,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/olympus-om",
+     "data": "2026-12-24",
+     "obs": "3 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: sistema Olympus OM (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Olympus_OM_system"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/olympus-om-fzuiko-auto-t-85mm-f2-1972"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/olympus-om"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "olympus-om-100-f28",
+  "nome": "Olympus OM Zuiko 100mm f/2.8",
+  "marca": "Olympus",
+  "encaixe": "Olympus OM",
+  "tipo": "fixa",
+  "focal_min": 100,
+  "focal_max": 100,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1972,
+  "ano_fim": null,
+  "peso_g": 230,
+  "filtro_mm": 49,
+  "dist_min_foco_m": 1,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Tele curta que cabe no bolso do casaco. Tem 5 elementos em 5 grupos, pesa 230 g e foca a partir de 1 m. Foi lançada em 1972.",
+  "pontos_fortes": [
+   "Filtro de 49 mm, fácil de achar",
+   "Focal clássica de retrato no sistema"
+  ],
+  "pontos_fracos": [
+   "Das mais caras do sistema",
+   "Foco só manual"
+  ],
+  "dica_usada": "Gire o anel de abertura, que fica na frente, e aperte o botão de profundidade de campo: as lâminas devem fechar sem demora. Olhe o vidro de trás contra a luz.",
+  "preco": {
+   "usd": [
+    155,
+    240
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 6 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 103,
+     "max": 224,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/olympus-om",
+     "data": "2026-12-24",
+     "obs": "6 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: sistema Olympus OM (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Olympus_OM_system"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/olympus-om-ezuiko-auto-t-100mm-f28-mc-1972"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/olympus-om"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "olympus-om-135-f35",
+  "nome": "Olympus OM Zuiko 135mm f/3.5",
+  "marca": "Olympus",
+  "encaixe": "Olympus OM",
+  "tipo": "fixa",
+  "focal_min": 135,
+  "focal_max": 135,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1972,
+  "ano_fim": null,
+  "peso_g": 290,
+  "filtro_mm": 49,
+  "dist_min_foco_m": 1.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "A tele barata do sistema. Tem 5 elementos em 4 grupos, pesa 290 g e foca a partir de 1,5 m. Foi lançada em 1972.",
+  "pontos_fortes": [
+   "Preço baixo no mercado de usadas",
+   "Filtro de 49 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Só foca a partir de 1,5 m",
+   "f/3,5 pede boa luz ou filme rápido"
+  ],
+  "dica_usada": "Gire o anel de abertura, que fica na frente, e aperte o botão de profundidade de campo: as lâminas devem fechar sem demora. Olhe o vidro de trás contra a luz.",
+  "preco": {
+   "usd": [
+    40,
+    60
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 20 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 33,
+     "max": 101,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/olympus-om",
+     "data": "2026-12-24",
+     "obs": "20 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: sistema Olympus OM (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Olympus_OM_system"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/olympus-om-ezuiko-auto-t-135mm-f35-mc-1972"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/olympus-om"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "olympus-om-200-f4",
+  "nome": "Olympus OM Zuiko 200mm f/4",
+  "marca": "Olympus",
+  "encaixe": "Olympus OM",
+  "tipo": "fixa",
+  "focal_min": 200,
+  "focal_max": 200,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 32,
+  "cobertura": "full frame",
+  "ano": 1972,
+  "ano_fim": null,
+  "peso_g": 510,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 2.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "esporte"
+  ],
+  "resumo": "A tele de 200 mm mais comum da linha. Tem 5 elementos em 4 grupos, pesa 510 g e foca a partir de 2,5 m. Foi lançada em 1972.",
+  "pontos_fortes": [
+   "Preço baixo no mercado de usadas",
+   "Filtro de 55 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 510 g",
+   "Só foca a partir de 2,5 m",
+   "f/4 pede boa luz ou filme rápido"
+  ],
+  "dica_usada": "Gire o anel de abertura, que fica na frente, e aperte o botão de profundidade de campo: as lâminas devem fechar sem demora. Olhe o vidro de trás contra a luz.",
+  "preco": {
+   "usd": [
+    65,
+    100
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 4 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 60,
+     "max": 146,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/olympus-om",
+     "data": "2026-12-24",
+     "obs": "4 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: sistema Olympus OM (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Olympus_OM_system"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/olympus-om-ezuiko-auto-t-200mm-f4-mc-1972"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/olympus-om"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "olympus-om-300-f45",
+  "nome": "Olympus OM Zuiko 300mm f/4.5",
+  "marca": "Olympus",
+  "encaixe": "Olympus OM",
+  "tipo": "fixa",
+  "focal_min": 300,
+  "focal_max": 300,
+  "ab_max": 4.5,
+  "ab_max_tele": 4.5,
+  "ab_min": 32,
+  "cobertura": "full frame",
+  "ano": 1972,
+  "ano_fim": null,
+  "peso_g": 1100,
+  "filtro_mm": 72,
+  "dist_min_foco_m": 3.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "vida-selvagem",
+   "esporte"
+  ],
+  "resumo": "Tele longa, pesada para uma OM; melhor com tripé. Tem 6 elementos em 4 grupos, pesa 1.100 g e foca a partir de 3,5 m. Foi lançada em 1972.",
+  "pontos_fortes": [
+   "Filtro de 72 mm, fácil de achar",
+   "Bom alcance para detalhes distantes"
+  ],
+  "pontos_fracos": [
+   "Pesada: 1.100 g",
+   "Só foca a partir de 3,5 m",
+   "f/4,5 pede boa luz ou filme rápido"
+  ],
+  "dica_usada": "Gire o anel de abertura, que fica na frente, e aperte o botão de profundidade de campo: as lâminas devem fechar sem demora. Olhe o vidro de trás contra a luz.",
+  "preco": {
+   "usd": [
+    170,
+    260
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 8 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 177,
+     "max": 280,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/olympus-om",
+     "data": "2026-12-24",
+     "obs": "8 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: sistema Olympus OM (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Olympus_OM_system"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/olympus-om-fzuiko-mc-auto-t-300mm-f45-1972"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/olympus-om"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "olympus-om-35-70-f4",
+  "nome": "Olympus OM S Zuiko 35-70mm f/4",
+  "marca": "Olympus",
+  "encaixe": "Olympus OM",
+  "tipo": "zoom",
+  "focal_min": 35,
+  "focal_max": 70,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1980,
+  "ano_fim": null,
+  "peso_g": 385,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 0.75,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 7 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "viagem",
+   "retrato"
+  ],
+  "resumo": "Zoom simples de abertura constante, para quem quer uma lente só. Tem 7 elementos em 7 grupos, pesa 385 g e foca a partir de 75 cm. Foi lançada em 1980.",
+  "pontos_fortes": [
+   "f/4 em toda a faixa do zoom",
+   "Preço baixo no mercado de usadas",
+   "Cobre de 35 a 70 mm numa lente só",
+   "Filtro de 55 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "Gire o anel de abertura, que fica na frente, e aperte o botão de profundidade de campo: as lâminas devem fechar sem demora. Olhe o vidro de trás contra a luz. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    40,
+    55
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 21 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 26,
+     "max": 93,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/olympus-om",
+     "data": "2026-12-24",
+     "obs": "21 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: sistema Olympus OM (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Olympus_OM_system"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/olympus-om-s-zuiko-auto-35-70mm-f4-mc-1980"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/olympus-om"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "olympus-om-75-150-f4",
+  "nome": "Olympus OM Zuiko 75-150mm f/4",
+  "marca": "Olympus",
+  "encaixe": "Olympus OM",
+  "tipo": "zoom",
+  "focal_min": 75,
+  "focal_max": 150,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1972,
+  "ano_fim": null,
+  "peso_g": 440,
+  "filtro_mm": 49,
+  "dist_min_foco_m": 1.6,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "15 elementos em 11 grupos",
+  "vedada": null,
+  "uso": [
+   "viagem",
+   "retrato"
+  ],
+  "resumo": "Tele-zoom compacto com filtro de 49 mm, vendido por pouco. Tem 15 elementos em 11 grupos, pesa 440 g e foca a partir de 1,6 m. Foi lançada em 1972.",
+  "pontos_fortes": [
+   "f/4 em toda a faixa do zoom",
+   "Preço baixo no mercado de usadas",
+   "Cobre de 75 a 150 mm numa lente só",
+   "Filtro de 49 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Só foca a partir de 1,6 m",
+   "Foco só manual"
+  ],
+  "dica_usada": "Gire o anel de abertura, que fica na frente, e aperte o botão de profundidade de campo: as lâminas devem fechar sem demora. Olhe o vidro de trás contra a luz. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    25,
+    35
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 6 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 17,
+     "max": 44,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/olympus-om",
+     "data": "2026-12-24",
+     "obs": "6 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: sistema Olympus OM (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Olympus_OM_system"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/olympus-om-zuiko-auto-zoom-75-150mm-f4-1972"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/olympus-om"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "olympus-pen-25-f4",
+  "nome": "Olympus Pen F E.Zuiko 25mm f/4",
+  "marca": "Olympus",
+  "encaixe": "Olympus Pen F",
+  "tipo": "fixa",
+  "focal_min": 25,
+  "focal_max": 25,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 16,
+  "cobertura": "meio-quadro",
+  "ano": 1963,
+  "ano_fim": null,
+  "peso_g": 120,
+  "filtro_mm": 43,
+  "dist_min_foco_m": 0.25,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "rua",
+   "documental",
+   "viagem"
+  ],
+  "resumo": "Grande-angular da estreia da Pen F. Tem 5 elementos em 5 grupos, pesa 120 g e foca a partir de 25 cm. Foi lançada em 1963.",
+  "pontos_fortes": [
+   "Pequena e leve: 120 g",
+   "Foca de perto, a 25 cm"
+  ],
+  "pontos_fracos": [
+   "f/4 pede boa luz ou filme rápido",
+   "Filtro de 43 mm, menos comum hoje"
+  ],
+  "dica_usada": "Muitas foram usadas em adaptador: confira se o anel de abertura não está frouxo e se o foco chega ao infinito numa Pen F.",
+  "preco": {
+   "usd": [
+    90,
+    180
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Olympus Pen F (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Olympus_Pen_F"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/olympus-ezuiko-auto-w-25mm-f4-1963"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "olympus-pen-38-f18",
+  "nome": "Olympus Pen F F.Zuiko 38mm f/1.8",
+  "marca": "Olympus",
+  "encaixe": "Olympus Pen F",
+  "tipo": "fixa",
+  "focal_min": 38,
+  "focal_max": 38,
+  "ab_max": 1.8,
+  "ab_max_tele": 1.8,
+  "ab_min": 16,
+  "cobertura": "meio-quadro",
+  "ano": 1963,
+  "ano_fim": null,
+  "peso_g": 135,
+  "filtro_mm": 43,
+  "dist_min_foco_m": 0.35,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "rua",
+   "baixa-luz"
+  ],
+  "resumo": "A normal que vinha com a Pen F. Tem 6 elementos em 5 grupos, pesa 135 g e foca a partir de 35 cm. Foi lançada em 1963.",
+  "pontos_fortes": [
+   "f/1,8, clara para luz fraca e fundo desfocado",
+   "Pequena e leve: 135 g",
+   "Preço baixo no mercado de usadas"
+  ],
+  "pontos_fracos": [
+   "Filtro de 43 mm, menos comum hoje",
+   "Foco só manual"
+  ],
+  "dica_usada": "Muitas foram usadas em adaptador: confira se o anel de abertura não está frouxo e se o foco chega ao infinito numa Pen F.",
+  "preco": {
+   "usd": [
+    50,
+    110
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Olympus Pen F (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Olympus_Pen_F"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/olympus-fzuiko-auto-s-38mm-f18-1963"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "olympus-pen-40-f14",
+  "nome": "Olympus Pen F G.Zuiko 40mm f/1.4",
+  "marca": "Olympus",
+  "encaixe": "Olympus Pen F",
+  "tipo": "fixa",
+  "focal_min": 40,
+  "focal_max": 40,
+  "ab_max": 1.4,
+  "ab_max_tele": 1.4,
+  "ab_min": 16,
+  "cobertura": "meio-quadro",
+  "ano": 1963,
+  "ano_fim": null,
+  "peso_g": 165,
+  "filtro_mm": 43,
+  "dist_min_foco_m": 0.35,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 6 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "rua",
+   "baixa-luz"
+  ],
+  "resumo": "A normal clara do sistema, a mais desejada das comuns. Tem 7 elementos em 6 grupos, pesa 165 g e foca a partir de 35 cm. Foi lançada em 1963.",
+  "pontos_fortes": [
+   "f/1,4, clara para luz fraca e fundo desfocado",
+   "Pequena e leve: 165 g"
+  ],
+  "pontos_fracos": [
+   "Filtro de 43 mm, menos comum hoje",
+   "Foco só manual"
+  ],
+  "dica_usada": "Muitas foram usadas em adaptador: confira se o anel de abertura não está frouxo e se o foco chega ao infinito numa Pen F.",
+  "preco": {
+   "usd": [
+    90,
+    180
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Olympus Pen F (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Olympus_Pen_F"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/olympus-gzuiko-auto-s-40mm-f14-1963"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "olympus-pen-38-f28",
+  "nome": "Olympus Pen F E.Zuiko 38mm f/2.8",
+  "marca": "Olympus",
+  "encaixe": "Olympus Pen F",
+  "tipo": "fixa",
+  "focal_min": 38,
+  "focal_max": 38,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 16,
+  "cobertura": "meio-quadro",
+  "ano": 1969,
+  "ano_fim": null,
+  "peso_g": 70,
+  "filtro_mm": 43,
+  "dist_min_foco_m": 0.8,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "rua"
+  ],
+  "resumo": "A panqueca de 70 g do sistema. Tem 5 elementos em 4 grupos e foca a partir de 80 cm. Foi lançada em 1969.",
+  "pontos_fortes": [
+   "Panqueca: cabe no bolso, com 70 g",
+   "Ângulo útil no dia a dia do sistema"
+  ],
+  "pontos_fracos": [
+   "Não foca a menos de 80 cm",
+   "Filtro de 43 mm, menos comum hoje"
+  ],
+  "dica_usada": "Muitas foram usadas em adaptador: confira se o anel de abertura não está frouxo e se o foco chega ao infinito numa Pen F.",
+  "preco": {
+   "usd": [
+    150,
+    280
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Olympus Pen F (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Olympus_Pen_F"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/olympus-ezuiko-auto-s-38mm-f28-1969"
+   }
+  ],
+  "confianca": "media",
+  "especial": "panqueca"
+ },
+ {
+  "id": "olympus-pen-100-f35",
+  "nome": "Olympus Pen F E.Zuiko 100mm f/3.5",
+  "marca": "Olympus",
+  "encaixe": "Olympus Pen F",
+  "tipo": "fixa",
+  "focal_min": 100,
+  "focal_max": 100,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 22,
+  "cobertura": "meio-quadro",
+  "ano": 1963,
+  "ano_fim": null,
+  "peso_g": 250,
+  "filtro_mm": 43,
+  "dist_min_foco_m": 1.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Tele da estreia do sistema. Tem 5 elementos em 4 grupos, pesa 250 g e foca a partir de 1,5 m. Foi lançada em 1963.",
+  "pontos_fortes": [
+   "Bom alcance para detalhes distantes",
+   "Fecha até f/22, bom para paisagem com muita profundidade"
+  ],
+  "pontos_fracos": [
+   "Só foca a partir de 1,5 m",
+   "f/3,5 pede boa luz ou filme rápido",
+   "Filtro de 43 mm, menos comum hoje"
+  ],
+  "dica_usada": "Muitas foram usadas em adaptador: confira se o anel de abertura não está frouxo e se o foco chega ao infinito numa Pen F.",
+  "preco": {
+   "usd": [
+    60,
+    130
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: Olympus Pen F (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Olympus_Pen_F"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/olympus-ezuiko-auto-t-100mm-f35-1963"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "olympus-zd-14-42",
+  "nome": "Olympus Zuiko Digital ED 14-42mm f/3.5-5.6",
+  "marca": "Olympus",
+  "encaixe": "Four Thirds",
+  "tipo": "zoom",
+  "focal_min": 14,
+  "focal_max": 42,
+  "ab_max": 3.5,
+  "ab_max_tele": 5.6,
+  "ab_min": 22,
+  "cobertura": "Four Thirds",
+  "ano": 2006,
+  "ano_fim": null,
+  "peso_g": 190,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 0.25,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": "10 elementos em 8 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "viagem",
+   "retrato"
+  ],
+  "resumo": "O zoom de kit das E-400 em diante. Tem 10 elementos em 8 grupos, pesa 190 g e foca a partir de 25 cm. O ano indicado é o da E-400.",
+  "pontos_fortes": [
+   "Pequena e leve: 190 g",
+   "Foca de perto, a 25 cm",
+   "Preço baixo no mercado de usadas",
+   "Filtro de 58 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "A abertura cai para f/5,6 na ponta tele"
+  ],
+  "dica_usada": "Teste num corpo Four Thirds ou com o adaptador oficial numa Micro 4/3: o autofoco pode ficar lento, mas tem de acertar. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    30,
+    50
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 20 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 20,
+     "max": 44,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/four-thirds",
+     "data": "2026-12-24",
+     "obs": "20 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: sistema Four Thirds (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Four_Thirds_system"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/four-thirds"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "olympus-zd-40-150",
+  "nome": "Olympus Zuiko Digital ED 40-150mm f/4-5.6",
+  "marca": "Olympus",
+  "encaixe": "Four Thirds",
+  "tipo": "zoom",
+  "focal_min": 40,
+  "focal_max": 150,
+  "ab_max": 4,
+  "ab_max_tele": 5.6,
+  "ab_min": 22,
+  "cobertura": "Four Thirds",
+  "ano": 2006,
+  "ano_fim": null,
+  "peso_g": 220,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 1.4,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": "12 elementos em 9 grupos",
+  "vedada": null,
+  "uso": [
+   "viagem",
+   "retrato",
+   "esporte",
+   "vida-selvagem"
+  ],
+  "resumo": "O tele-zoom de kit, leve e muito barato. Tem 12 elementos em 9 grupos, pesa 220 g e foca a partir de 1,4 m. O ano indicado é o da E-400.",
+  "pontos_fortes": [
+   "Preço baixo no mercado de usadas",
+   "Cobre de 40 a 150 mm numa lente só",
+   "Filtro de 58 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Só foca a partir de 1,4 m",
+   "A abertura cai para f/5,6 na ponta tele"
+  ],
+  "dica_usada": "Teste num corpo Four Thirds ou com o adaptador oficial numa Micro 4/3: o autofoco pode ficar lento, mas tem de acertar. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    45,
+    70
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 26 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 43,
+     "max": 67,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/four-thirds",
+     "data": "2026-12-24",
+     "obs": "26 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: sistema Four Thirds (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Four_Thirds_system"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/four-thirds"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "olympus-zd-14-45",
+  "nome": "Olympus Zuiko Digital 14-45mm f/3.5-5.6",
+  "marca": "Olympus",
+  "encaixe": "Four Thirds",
+  "tipo": "zoom",
+  "focal_min": 14,
+  "focal_max": 45,
+  "ab_max": 3.5,
+  "ab_max_tele": 5.6,
+  "ab_min": 22,
+  "cobertura": "Four Thirds",
+  "ano": 2004,
+  "ano_fim": null,
+  "peso_g": 285,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 0.38,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 7,
+  "construcao": "12 elementos em 10 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "viagem",
+   "retrato"
+  ],
+  "resumo": "O zoom de kit das primeiras câmeras do sistema. Tem 12 elementos em 10 grupos, pesa 285 g e foca a partir de 38 cm. O ano indicado é o da E-300.",
+  "pontos_fortes": [
+   "Preço baixo no mercado de usadas",
+   "Cobre de 14 a 45 mm numa lente só",
+   "Filtro de 58 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "A abertura cai para f/5,6 na ponta tele"
+  ],
+  "dica_usada": "Teste num corpo Four Thirds ou com o adaptador oficial numa Micro 4/3: o autofoco pode ficar lento, mas tem de acertar. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    25,
+    40
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 33,
+     "max": 33,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/olympus-14-45mm-f3-5-5-6-zuiko-digital-four-thirds-t156520",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: sistema Four Thirds (tabela de lentes)",
+    "u": "https://en.wikipedia.org/wiki/Four_Thirds_system"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/olympus-14-45mm-f3-5-5-6-zuiko-digital-four-thirds-t156520"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "olympus-mzuiko-12-f2",
+  "nome": "Olympus M.Zuiko Digital ED 12mm f/2",
+  "marca": "Olympus",
+  "encaixe": "Micro Four Thirds",
+  "tipo": "fixa",
+  "focal_min": 12,
+  "focal_max": 12,
+  "ab_max": 2,
+  "ab_max_tele": 2,
+  "ab_min": 22,
+  "cobertura": "Micro 4/3",
+  "ano": 2011,
+  "ano_fim": null,
+  "peso_g": 130,
+  "filtro_mm": 46,
+  "dist_min_foco_m": 0.2,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "11 elementos em 8 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem",
+   "baixa-luz"
+  ],
+  "resumo": "Grande-angular clara e pequena, com corpo de metal. Tem 11 elementos em 8 grupos, pesa 130 g e foca a partir de 20 cm. Foi lançada em 2011.",
+  "pontos_fortes": [
+   "f/2, clara para luz fraca e fundo desfocado",
+   "Pequena e leve: 130 g",
+   "Foca de perto, a 20 cm",
+   "Filtro de 46 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Das mais caras do sistema"
+  ],
+  "dica_usada": "Teste o foco automático e a abertura em várias posições do foco e do zoom. Folga no tubo e poeira interna são os sinais de uso pesado.",
+  "preco": {
+   "usd": [
+    240,
+    370
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 4 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 310,
+     "max": 326,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/micro-four-thirds",
+     "data": "2026-12-24",
+     "obs": "4 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lista de lentes Micro Four Thirds",
+    "u": "https://en.wikipedia.org/wiki/List_of_Micro_Four_Thirds_lenses"
+   },
+   {
+    "t": "left404: tabela de lentes Micro Four Thirds",
+    "u": "https://left404.com/mft-lenses.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/micro-four-thirds"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "olympus-mzuiko-25-f18",
+  "nome": "Olympus M.Zuiko Digital 25mm f/1.8",
+  "marca": "Olympus",
+  "encaixe": "Micro Four Thirds",
+  "tipo": "fixa",
+  "focal_min": 25,
+  "focal_max": 25,
+  "ab_max": 1.8,
+  "ab_max_tele": 1.8,
+  "ab_min": 22,
+  "cobertura": "Micro 4/3",
+  "ano": 2014,
+  "ano_fim": null,
+  "peso_g": 137,
+  "filtro_mm": 46,
+  "dist_min_foco_m": 0.25,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "9 elementos em 7 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "rua",
+   "baixa-luz"
+  ],
+  "resumo": "A normal leve do sistema, com o ângulo de uma 50 mm. Tem 9 elementos em 7 grupos, pesa 137 g e foca a partir de 25 cm. Foi lançada em 2014.",
+  "pontos_fortes": [
+   "f/1,8, clara para luz fraca e fundo desfocado",
+   "Pequena e leve: 137 g",
+   "Foca de perto, a 25 cm",
+   "Filtro de 46 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Sem estabilização na lente"
+  ],
+  "dica_usada": "Teste o foco automático e a abertura em várias posições do foco e do zoom. Folga no tubo e poeira interna são os sinais de uso pesado.",
+  "preco": {
+   "usd": [
+    200,
+    310
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 4 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 270,
+     "max": 270,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/micro-four-thirds",
+     "data": "2026-12-24",
+     "obs": "4 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lista de lentes Micro Four Thirds",
+    "u": "https://en.wikipedia.org/wiki/List_of_Micro_Four_Thirds_lenses"
+   },
+   {
+    "t": "left404: tabela de lentes Micro Four Thirds",
+    "u": "https://left404.com/mft-lenses.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/micro-four-thirds"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "olympus-mzuiko-14-42-ez",
+  "nome": "Olympus M.Zuiko Digital ED 14-42mm f/3.5-5.6 EZ",
+  "marca": "Olympus",
+  "encaixe": "Micro Four Thirds",
+  "tipo": "zoom",
+  "focal_min": 14,
+  "focal_max": 42,
+  "ab_max": 3.5,
+  "ab_max_tele": 5.6,
+  "ab_min": 22,
+  "cobertura": "Micro 4/3",
+  "ano": 2014,
+  "ano_fim": null,
+  "peso_g": 95,
+  "filtro_mm": 37,
+  "dist_min_foco_m": 0.2,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "8 elementos em 7 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "viagem",
+   "retrato"
+  ],
+  "resumo": "Zoom de kit tão fino que parece uma panqueca, com zoom motorizado. Tem 8 elementos em 7 grupos, pesa 95 g e foca a partir de 20 cm. Foi lançada em 2014.",
+  "pontos_fortes": [
+   "Leve para o sistema: 95 g",
+   "Foca de perto, a 20 cm",
+   "Cobre de 14 a 42 mm numa lente só"
+  ],
+  "pontos_fracos": [
+   "A abertura cai para f/5,6 na ponta tele"
+  ],
+  "dica_usada": "Teste o foco automático e a abertura em várias posições do foco e do zoom. Folga no tubo e poeira interna são os sinais de uso pesado. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    140,
+    220
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 14 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 150,
+     "max": 197,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/micro-four-thirds",
+     "data": "2026-12-24",
+     "obs": "14 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lista de lentes Micro Four Thirds",
+    "u": "https://en.wikipedia.org/wiki/List_of_Micro_Four_Thirds_lenses"
+   },
+   {
+    "t": "left404: tabela de lentes Micro Four Thirds",
+    "u": "https://left404.com/mft-lenses.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/micro-four-thirds"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "olympus-mzuiko-40-150-r",
+  "nome": "Olympus M.Zuiko Digital ED 40-150mm f/4-5.6 R",
+  "marca": "Olympus",
+  "encaixe": "Micro Four Thirds",
+  "tipo": "zoom",
+  "focal_min": 40,
+  "focal_max": 150,
+  "ab_max": 4,
+  "ab_max_tele": 5.6,
+  "ab_min": 22,
+  "cobertura": "Micro 4/3",
+  "ano": 2011,
+  "ano_fim": null,
+  "peso_g": 190,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 0.9,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "13 elementos em 10 grupos",
+  "vedada": null,
+  "uso": [
+   "viagem",
+   "retrato",
+   "esporte",
+   "vida-selvagem"
+  ],
+  "resumo": "Tele-zoom barato e leve, o segundo passo natural de quem tem o kit. Tem 13 elementos em 10 grupos, pesa 190 g e foca a partir de 90 cm. Foi lançada em 2011.",
+  "pontos_fortes": [
+   "Pequena e leve: 190 g",
+   "Das mais baratas do sistema",
+   "Cobre de 40 a 150 mm numa lente só",
+   "Filtro de 58 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "A abertura cai para f/5,6 na ponta tele"
+  ],
+  "dica_usada": "Teste o foco automático e a abertura em várias posições do foco e do zoom. Folga no tubo e poeira interna são os sinais de uso pesado. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    90,
+    140
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 5 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 116,
+     "max": 134,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/micro-four-thirds",
+     "data": "2026-12-24",
+     "obs": "5 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lista de lentes Micro Four Thirds",
+    "u": "https://en.wikipedia.org/wiki/List_of_Micro_Four_Thirds_lenses"
+   },
+   {
+    "t": "left404: tabela de lentes Micro Four Thirds",
+    "u": "https://left404.com/mft-lenses.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/micro-four-thirds"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "olympus-mzuiko-75-300-ii",
+  "nome": "Olympus M.Zuiko Digital ED 75-300mm f/4.8-6.7 II",
+  "marca": "Olympus",
+  "encaixe": "Micro Four Thirds",
+  "tipo": "zoom",
+  "focal_min": 75,
+  "focal_max": 300,
+  "ab_max": 4.8,
+  "ab_max_tele": 6.7,
+  "ab_min": 22,
+  "cobertura": "Micro 4/3",
+  "ano": 2013,
+  "ano_fim": null,
+  "peso_g": 423,
+  "filtro_mm": 58,
+  "dist_min_foco_m": 0.9,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "18 elementos em 13 grupos",
+  "vedada": null,
+  "uso": [
+   "viagem",
+   "retrato",
+   "esporte",
+   "vida-selvagem"
+  ],
+  "resumo": "Alcance de 600 mm num zoom de menos de meio quilo. Tem 18 elementos em 13 grupos, pesa 423 g e foca a partir de 90 cm. Foi lançada em 2013.",
+  "pontos_fortes": [
+   "Cobre de 75 a 300 mm numa lente só",
+   "Filtro de 58 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "A abertura cai para f/6,7 na ponta tele",
+   "Das mais caras do sistema"
+  ],
+  "dica_usada": "Teste o foco automático e a abertura em várias posições do foco e do zoom. Folga no tubo e poeira interna são os sinais de uso pesado. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    310,
+    480
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 9 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 374,
+     "max": 438,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/micro-four-thirds",
+     "data": "2026-12-24",
+     "obs": "9 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lista de lentes Micro Four Thirds",
+    "u": "https://en.wikipedia.org/wiki/List_of_Micro_Four_Thirds_lenses"
+   },
+   {
+    "t": "left404: tabela de lentes Micro Four Thirds",
+    "u": "https://left404.com/mft-lenses.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/micro-four-thirds"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "panasonic-lumix-g-14-f25",
+  "nome": "Panasonic Lumix G 14mm f/2.5",
+  "marca": "Panasonic",
+  "encaixe": "Micro Four Thirds",
+  "tipo": "fixa",
+  "focal_min": 14,
+  "focal_max": 14,
+  "ab_max": 2.5,
+  "ab_max_tele": 2.5,
+  "ab_min": 22,
+  "cobertura": "Micro 4/3",
+  "ano": 2010,
+  "ano_fim": null,
+  "peso_g": 55,
+  "filtro_mm": 46,
+  "dist_min_foco_m": 0.18,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "Panqueca grande-angular de 55 g. Tem 6 elementos em 5 grupos e foca a partir de 18 cm. Foi lançada em 2010.",
+  "pontos_fortes": [
+   "Panqueca: cabe no bolso, com 55 g",
+   "Foca de perto, a 18 cm",
+   "Filtro de 46 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Sem estabilização na lente"
+  ],
+  "dica_usada": "Teste o foco automático e a abertura em várias posições do foco e do zoom. Folga no tubo e poeira interna são os sinais de uso pesado.",
+  "preco": {
+   "usd": [
+    130,
+    210
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lista de lentes Micro Four Thirds",
+    "u": "https://en.wikipedia.org/wiki/List_of_Micro_Four_Thirds_lenses"
+   },
+   {
+    "t": "left404: tabela de lentes Micro Four Thirds",
+    "u": "https://left404.com/mft-lenses.html"
+   }
+  ],
+  "confianca": "alta",
+  "especial": "panqueca"
+ },
+ {
+  "id": "panasonic-lumix-g-25-f17",
+  "nome": "Panasonic Lumix G 25mm f/1.7",
+  "marca": "Panasonic",
+  "encaixe": "Micro Four Thirds",
+  "tipo": "fixa",
+  "focal_min": 25,
+  "focal_max": 25,
+  "ab_max": 1.7,
+  "ab_max_tele": 1.7,
+  "ab_min": 16,
+  "cobertura": "Micro 4/3",
+  "ano": 2015,
+  "ano_fim": null,
+  "peso_g": 125,
+  "filtro_mm": 46,
+  "dist_min_foco_m": 0.25,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "8 elementos em 7 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "rua",
+   "baixa-luz"
+  ],
+  "resumo": "A normal clara mais barata do sistema. Tem 8 elementos em 7 grupos, pesa 125 g e foca a partir de 25 cm. Foi lançada em 2015.",
+  "pontos_fortes": [
+   "f/1,7, clara para luz fraca e fundo desfocado",
+   "Pequena e leve: 125 g",
+   "Foca de perto, a 25 cm",
+   "Das mais baratas do sistema"
+  ],
+  "pontos_fracos": [
+   "Sem estabilização na lente"
+  ],
+  "dica_usada": "Teste o foco automático e a abertura em várias posições do foco e do zoom. Folga no tubo e poeira interna são os sinais de uso pesado.",
+  "preco": {
+   "usd": [
+    100,
+    155
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 4 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 113,
+     "max": 145,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/micro-four-thirds",
+     "data": "2026-12-24",
+     "obs": "4 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lista de lentes Micro Four Thirds",
+    "u": "https://en.wikipedia.org/wiki/List_of_Micro_Four_Thirds_lenses"
+   },
+   {
+    "t": "left404: tabela de lentes Micro Four Thirds",
+    "u": "https://left404.com/mft-lenses.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/micro-four-thirds"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "panasonic-lumix-g-425-f17",
+  "nome": "Panasonic Lumix G 42.5mm f/1.7 Power O.I.S.",
+  "marca": "Panasonic",
+  "encaixe": "Micro Four Thirds",
+  "tipo": "fixa",
+  "focal_min": 42.5,
+  "focal_max": 42.5,
+  "ab_max": 1.7,
+  "ab_max_tele": 1.7,
+  "ab_min": 22,
+  "cobertura": "Micro 4/3",
+  "ano": 2015,
+  "ano_fim": null,
+  "peso_g": 130,
+  "filtro_mm": 37,
+  "dist_min_foco_m": 0.31,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": "Power O.I.S.",
+  "lamelas": null,
+  "construcao": "10 elementos em 8 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "casamento",
+   "baixa-luz"
+  ],
+  "resumo": "Tele de retrato pequena e com estabilização na lente. Tem 10 elementos em 8 grupos, pesa 130 g e foca a partir de 31 cm. Foi lançada em 2015.",
+  "pontos_fortes": [
+   "f/1,7, clara para luz fraca e fundo desfocado",
+   "Pequena e leve: 130 g",
+   "Estabilização na própria lente"
+  ],
+  "pontos_fracos": [
+   "Precisa de câmera ligada para focar, até no modo manual"
+  ],
+  "dica_usada": "Teste o foco automático e a abertura em várias posições do foco e do zoom. Folga no tubo e poeira interna são os sinais de uso pesado.",
+  "preco": {
+   "usd": [
+    210,
+    330
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 6 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 266,
+     "max": 303,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/micro-four-thirds",
+     "data": "2026-12-24",
+     "obs": "6 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lista de lentes Micro Four Thirds",
+    "u": "https://en.wikipedia.org/wiki/List_of_Micro_Four_Thirds_lenses"
+   },
+   {
+    "t": "left404: tabela de lentes Micro Four Thirds",
+    "u": "https://left404.com/mft-lenses.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/micro-four-thirds"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "panasonic-lumix-g-12-32",
+  "nome": "Panasonic Lumix G Vario 12-32mm f/3.5-5.6 Mega O.I.S.",
+  "marca": "Panasonic",
+  "encaixe": "Micro Four Thirds",
+  "tipo": "zoom",
+  "focal_min": 12,
+  "focal_max": 32,
+  "ab_max": 3.5,
+  "ab_max_tele": 5.6,
+  "ab_min": 22,
+  "cobertura": "Micro 4/3",
+  "ano": 2013,
+  "ano_fim": null,
+  "peso_g": 70,
+  "filtro_mm": 37,
+  "dist_min_foco_m": 0.2,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": "Mega O.I.S.",
+  "lamelas": null,
+  "construcao": "8 elementos em 7 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "viagem"
+  ],
+  "resumo": "Zoom de kit minúsculo, de 70 g, que recolhe quando não está em uso. Tem 8 elementos em 7 grupos e foca a partir de 20 cm. Foi lançada em 2013.",
+  "pontos_fortes": [
+   "Leve para o sistema: 70 g",
+   "Estabilização na própria lente",
+   "Foca de perto, a 20 cm"
+  ],
+  "pontos_fracos": [
+   "A abertura cai para f/5,6 na ponta tele"
+  ],
+  "dica_usada": "Teste o foco automático e a abertura em várias posições do foco e do zoom. Folga no tubo e poeira interna são os sinais de uso pesado. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    130,
+    200
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 12 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 161,
+     "max": 179,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/micro-four-thirds",
+     "data": "2026-12-24",
+     "obs": "12 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lista de lentes Micro Four Thirds",
+    "u": "https://en.wikipedia.org/wiki/List_of_Micro_Four_Thirds_lenses"
+   },
+   {
+    "t": "left404: tabela de lentes Micro Four Thirds",
+    "u": "https://left404.com/mft-lenses.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/micro-four-thirds"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "panasonic-lumix-g-45-200",
+  "nome": "Panasonic Lumix G Vario 45-200mm f/4-5.6 Mega O.I.S.",
+  "marca": "Panasonic",
+  "encaixe": "Micro Four Thirds",
+  "tipo": "zoom",
+  "focal_min": 45,
+  "focal_max": 200,
+  "ab_max": 4,
+  "ab_max_tele": 5.6,
+  "ab_min": 22,
+  "cobertura": "Micro 4/3",
+  "ano": 2008,
+  "ano_fim": null,
+  "peso_g": 380,
+  "filtro_mm": 52,
+  "dist_min_foco_m": 1,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": "Mega O.I.S.",
+  "lamelas": null,
+  "construcao": "16 elementos em 13 grupos",
+  "vedada": null,
+  "uso": [
+   "viagem",
+   "retrato",
+   "esporte",
+   "vida-selvagem"
+  ],
+  "resumo": "O tele-zoom dos primeiros anos do sistema, com estabilização. Tem 16 elementos em 13 grupos, pesa 380 g e foca a partir de 1 m. Foi lançada em 2008.",
+  "pontos_fortes": [
+   "Estabilização na própria lente",
+   "Cobre de 45 a 200 mm numa lente só",
+   "Filtro de 52 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "A abertura cai para f/5,6 na ponta tele"
+  ],
+  "dica_usada": "Teste o foco automático e a abertura em várias posições do foco e do zoom. Folga no tubo e poeira interna são os sinais de uso pesado. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    150,
+    230
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 7 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 182,
+     "max": 213,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/micro-four-thirds",
+     "data": "2026-12-24",
+     "obs": "7 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lista de lentes Micro Four Thirds",
+    "u": "https://en.wikipedia.org/wiki/List_of_Micro_Four_Thirds_lenses"
+   },
+   {
+    "t": "left404: tabela de lentes Micro Four Thirds",
+    "u": "https://left404.com/mft-lenses.html"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/micro-four-thirds"
+   }
+  ],
+  "confianca": "alta"
+ }
+]

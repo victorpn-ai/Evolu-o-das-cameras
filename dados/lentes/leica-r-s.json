@@ -1,0 +1,880 @@
+[
+ {
+  "id": "leica-s-summarit-70-f25",
+  "nome": "Leica Summarit-S 70mm f/2.5 ASPH.",
+  "marca": "Leica",
+  "encaixe": "Leica S",
+  "tipo": "fixa",
+  "focal_min": 70,
+  "focal_max": 70,
+  "ab_max": 2.5,
+  "ab_max_tele": 2.5,
+  "ab_min": 22,
+  "cobertura": "médio formato 44x33",
+  "ano": 2009,
+  "ano_fim": null,
+  "peso_g": 740,
+  "filtro_mm": 72,
+  "dist_min_foco_m": 0.5,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "8 elementos em 6 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "produto"
+  ],
+  "resumo": "A normal do sistema S. O quadro da câmera, de 45×30 mm, é parecido com o 44×33 usado aqui como cobertura. Tem 8 elementos em 6 grupos, pesa 740 g e foca a partir de 50 cm. Foi lançada em 2009.",
+  "pontos_fortes": [
+   "f/2,5, clara para médio formato",
+   "Foca de perto, a 50 cm",
+   "Filtro de 72 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Sem estabilização na lente"
+  ],
+  "dica_usada": "O motor de foco das lentes S tem histórico de falha: peça nota de conserto ou teste o autofoco muitas vezes seguidas antes de pagar.",
+  "preco": {
+   "usd": [
+    930,
+    1400
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 1236,
+     "max": 1236,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/leica-70mm-f2-5-summarit-s-asph-11055-leica-s-t162241",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Leica: Summarit-S 70 f/2,5 ASPH.",
+    "u": "https://leica-camera.com/en-US/photography/lenses/s/summarit-s-70mm-f2-5-asph"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/leica-70mm-f2-5-summarit-s-asph-11055-leica-s-t162241"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "leica-r-elmarit-24-f28",
+  "nome": "Leica Elmarit-R 24mm f/2.8",
+  "marca": "Leica",
+  "encaixe": "Leica R",
+  "tipo": "fixa",
+  "focal_min": 24,
+  "focal_max": 24,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1974,
+  "ano_fim": 2009,
+  "peso_g": 400,
+  "filtro_mm": null,
+  "dist_min_foco_m": 0.3,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "9 elementos em 7 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "Grande-angular feita sobre um projeto da Minolta, parceira da Leica na época. Tem 9 elementos em 7 grupos, pesa 400 g e foca a partir de 30 cm. Foi lançada em 1974.",
+  "pontos_fortes": [
+   "Leve para o sistema: 400 g",
+   "Foca de perto, a 30 cm"
+  ],
+  "pontos_fracos": [
+   "Filtro próprio do sistema, sem rosca comum",
+   "Das mais caras do sistema"
+  ],
+  "dica_usada": "Conte os cames de trás (1, 2, 3 ou só o terceiro) ou veja se há contatos ROM: isso decide em quais câmeras Leica R ela funciona por completo.",
+  "preco": {
+   "usd": [
+    860,
+    1300
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 719,
+     "max": 1573,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/leica-r",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lentes Leica R",
+    "u": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+   },
+   {
+    "t": "Apotelyt: catálogo de lentes Leica R",
+    "u": "https://www.apotelyt.com/photo-lens/leica-r-catalog"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/leica-r"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "leica-r-elmarit-28-f28",
+  "nome": "Leica Elmarit-R 28mm f/2.8 (I)",
+  "marca": "Leica",
+  "encaixe": "Leica R",
+  "tipo": "fixa",
+  "focal_min": 28,
+  "focal_max": 28,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1970,
+  "ano_fim": 1994,
+  "peso_g": 275,
+  "filtro_mm": 48,
+  "dist_min_foco_m": 0.3,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "8 elementos em 8 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "Grande-angular pequena, em linha por mais de vinte anos. Tem 8 elementos em 8 grupos, pesa 275 g e foca a partir de 30 cm. Foi lançada em 1970.",
+  "pontos_fortes": [
+   "Leve para o sistema: 275 g",
+   "Foca de perto, a 30 cm"
+  ],
+  "pontos_fracos": [
+   "Filtro de 48 mm, menos comum hoje",
+   "Foco só manual"
+  ],
+  "dica_usada": "Conte os cames de trás (1, 2, 3 ou só o terceiro) ou veja se há contatos ROM: isso decide em quais câmeras Leica R ela funciona por completo.",
+  "preco": {
+   "usd": [
+    380,
+    580
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 467,
+     "max": 539,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/leica-r",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lentes Leica R",
+    "u": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+   },
+   {
+    "t": "Apotelyt: catálogo de lentes Leica R",
+    "u": "https://www.apotelyt.com/photo-lens/leica-r-catalog"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/leica-r"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "leica-r-elmarit-35-f28",
+  "nome": "Leica Elmarit-R 35mm f/2.8 (I)",
+  "marca": "Leica",
+  "encaixe": "Leica R",
+  "tipo": "fixa",
+  "focal_min": 35,
+  "focal_max": 35,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1964,
+  "ano_fim": 1974,
+  "peso_g": 400,
+  "filtro_mm": null,
+  "dist_min_foco_m": 0.3,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 6 grupos",
+  "vedada": null,
+  "uso": [
+   "rua",
+   "documental",
+   "viagem"
+  ],
+  "resumo": "A 35 mm lançada junto com a primeira Leicaflex. Tem 7 elementos em 6 grupos, pesa 400 g e foca a partir de 30 cm. Foi lançada em 1964.",
+  "pontos_fortes": [
+   "Leve para o sistema: 400 g",
+   "Foca de perto, a 30 cm"
+  ],
+  "pontos_fracos": [
+   "Filtro próprio do sistema, sem rosca comum",
+   "Foco só manual"
+  ],
+  "dica_usada": "Conte os cames de trás (1, 2, 3 ou só o terceiro) ou veja se há contatos ROM: isso decide em quais câmeras Leica R ela funciona por completo.",
+  "preco": {
+   "usd": [
+    330,
+    510
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 443,
+     "max": 443,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/leica-35mm-f2-8-elmarit-r-type-i-2-cam-11101-leica-r-t143361",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lentes Leica R",
+    "u": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+   },
+   {
+    "t": "Apotelyt: catálogo de lentes Leica R",
+    "u": "https://www.apotelyt.com/photo-lens/leica-r-catalog"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/leica-35mm-f2-8-elmarit-r-type-i-2-cam-11101-leica-r-t143361"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "leica-r-summicron-50-f2",
+  "nome": "Leica Summicron-R 50mm f/2 (I)",
+  "marca": "Leica",
+  "encaixe": "Leica R",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 2,
+  "ab_max_tele": 2,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1964,
+  "ano_fim": 1976,
+  "peso_g": 340,
+  "filtro_mm": null,
+  "dist_min_foco_m": 0.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "rua",
+   "baixa-luz"
+  ],
+  "resumo": "A normal da primeira Leicaflex e a porta de entrada do sistema. Tem 6 elementos em 5 grupos, pesa 340 g e foca a partir de 50 cm. Foi lançada em 1964.",
+  "pontos_fortes": [
+   "f/2, clara para luz fraca e fundo desfocado",
+   "Leve para o sistema: 340 g"
+  ],
+  "pontos_fracos": [
+   "Filtro próprio do sistema, sem rosca comum",
+   "Foco só manual"
+  ],
+  "dica_usada": "Conte os cames de trás (1, 2, 3 ou só o terceiro) ou veja se há contatos ROM: isso decide em quais câmeras Leica R ela funciona por completo.",
+  "preco": {
+   "usd": [
+    340,
+    520
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 6 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 443,
+     "max": 505,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/leica-r",
+     "data": "2026-12-24",
+     "obs": "6 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lentes Leica R",
+    "u": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+   },
+   {
+    "t": "Apotelyt: catálogo de lentes Leica R",
+    "u": "https://www.apotelyt.com/photo-lens/leica-r-catalog"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/leica-r"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "leica-r-summilux-50-f14",
+  "nome": "Leica Summilux-R 50mm f/1.4 (I)",
+  "marca": "Leica",
+  "encaixe": "Leica R",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 1.4,
+  "ab_max_tele": 1.4,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1969,
+  "ano_fim": 1978,
+  "peso_g": 460,
+  "filtro_mm": null,
+  "dist_min_foco_m": 0.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 6 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "rua",
+   "baixa-luz"
+  ],
+  "resumo": "A normal clara do sistema R. Tem 7 elementos em 6 grupos, pesa 460 g e foca a partir de 50 cm. Foi lançada em 1969.",
+  "pontos_fortes": [
+   "f/1,4, clara para luz fraca e fundo desfocado",
+   "Ângulo útil no dia a dia do sistema"
+  ],
+  "pontos_fracos": [
+   "Filtro próprio do sistema, sem rosca comum",
+   "Das mais caras do sistema"
+  ],
+  "dica_usada": "Conte os cames de trás (1, 2, 3 ou só o terceiro) ou veja se há contatos ROM: isso decide em quais câmeras Leica R ela funciona por completo.",
+  "preco": {
+   "usd": [
+    920,
+    1400
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 5 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 1062,
+     "max": 2922,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/leica-r",
+     "data": "2026-12-24",
+     "obs": "5 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lentes Leica R",
+    "u": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+   },
+   {
+    "t": "Apotelyt: catálogo de lentes Leica R",
+    "u": "https://www.apotelyt.com/photo-lens/leica-r-catalog"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/leica-r"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "leica-r-summicron-90-f2",
+  "nome": "Leica Summicron-R 90mm f/2",
+  "marca": "Leica",
+  "encaixe": "Leica R",
+  "tipo": "fixa",
+  "focal_min": 90,
+  "focal_max": 90,
+  "ab_max": 2,
+  "ab_max_tele": 2,
+  "ab_min": 16,
+  "cobertura": "full frame",
+  "ano": 1969,
+  "ano_fim": 1987,
+  "peso_g": 560,
+  "filtro_mm": null,
+  "dist_min_foco_m": 0.7,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "casamento",
+   "baixa-luz"
+  ],
+  "resumo": "Tele de retrato clara. Tem 5 elementos em 4 grupos, pesa 560 g e foca a partir de 70 cm. Foi lançada em 1969.",
+  "pontos_fortes": [
+   "f/2, clara para luz fraca e fundo desfocado",
+   "Focal clássica de retrato no sistema"
+  ],
+  "pontos_fracos": [
+   "Filtro próprio do sistema, sem rosca comum",
+   "Foco só manual"
+  ],
+  "dica_usada": "Conte os cames de trás (1, 2, 3 ou só o terceiro) ou veja se há contatos ROM: isso decide em quais câmeras Leica R ela funciona por completo.",
+  "preco": {
+   "usd": [
+    480,
+    740
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 5 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 576,
+     "max": 961,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/leica-r",
+     "data": "2026-12-24",
+     "obs": "5 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lentes Leica R",
+    "u": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+   },
+   {
+    "t": "Apotelyt: catálogo de lentes Leica R",
+    "u": "https://www.apotelyt.com/photo-lens/leica-r-catalog"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/leica-r"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "leica-r-elmarit-90-f28",
+  "nome": "Leica Elmarit-R 90mm f/2.8 (I)",
+  "marca": "Leica",
+  "encaixe": "Leica R",
+  "tipo": "fixa",
+  "focal_min": 90,
+  "focal_max": 90,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1964,
+  "ano_fim": 1983,
+  "peso_g": 515,
+  "filtro_mm": null,
+  "dist_min_foco_m": 0.7,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": 6,
+  "construcao": "5 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Tele de retrato mais barata que a Summicron, da estreia do sistema. Tem 5 elementos em 4 grupos, pesa 515 g e foca a partir de 70 cm. Foi lançada em 1964.",
+  "pontos_fortes": [
+   "Focal clássica de retrato no sistema",
+   "Fecha até f/22, bom para paisagem com muita profundidade"
+  ],
+  "pontos_fracos": [
+   "Filtro próprio do sistema, sem rosca comum",
+   "Foco só manual"
+  ],
+  "dica_usada": "Conte os cames de trás (1, 2, 3 ou só o terceiro) ou veja se há contatos ROM: isso decide em quais câmeras Leica R ela funciona por completo.",
+  "preco": {
+   "usd": [
+    280,
+    430
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 3 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 344,
+     "max": 374,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/leica-r",
+     "data": "2026-12-24",
+     "obs": "3 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lentes Leica R",
+    "u": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+   },
+   {
+    "t": "Apotelyt: catálogo de lentes Leica R",
+    "u": "https://www.apotelyt.com/photo-lens/leica-r-catalog"
+   },
+   {
+    "t": "wiki.l-camera-forum.com: ficha da lente",
+    "u": "https://wiki.l-camera-forum.com/leica-wiki.en/index.php/90mm_f/2.8_Elmarit-R_I"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/leica-r"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "leica-r-elmarit-135-f28",
+  "nome": "Leica Elmarit-R 135mm f/2.8 (I)",
+  "marca": "Leica",
+  "encaixe": "Leica R",
+  "tipo": "fixa",
+  "focal_min": 135,
+  "focal_max": 135,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1964,
+  "ano_fim": 1968,
+  "peso_g": 730,
+  "filtro_mm": null,
+  "dist_min_foco_m": 1.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "A tele da estreia da Leicaflex, pesada e das mais baratas da linha. Tem 5 elementos em 4 grupos, pesa 730 g e foca a partir de 1,5 m. Foi lançada em 1964.",
+  "pontos_fortes": [
+   "Bom alcance para detalhes distantes",
+   "Fecha até f/22, bom para paisagem com muita profundidade"
+  ],
+  "pontos_fracos": [
+   "Pesada: 730 g",
+   "Só foca a partir de 1,5 m",
+   "Filtro próprio do sistema, sem rosca comum"
+  ],
+  "dica_usada": "Conte os cames de trás (1, 2, 3 ou só o terceiro) ou veja se há contatos ROM: isso decide em quais câmeras Leica R ela funciona por completo.",
+  "preco": {
+   "usd": [
+    240,
+    370
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 3 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 314,
+     "max": 337,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/leica-r",
+     "data": "2026-12-24",
+     "obs": "3 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lentes Leica R",
+    "u": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+   },
+   {
+    "t": "Apotelyt: catálogo de lentes Leica R",
+    "u": "https://www.apotelyt.com/photo-lens/leica-r-catalog"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/leica-r"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "leica-r-elmar-180-f4",
+  "nome": "Leica Elmar-R 180mm f/4",
+  "marca": "Leica",
+  "encaixe": "Leica R",
+  "tipo": "fixa",
+  "focal_min": 180,
+  "focal_max": 180,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1976,
+  "ano_fim": 1995,
+  "peso_g": 540,
+  "filtro_mm": 55,
+  "dist_min_foco_m": 1.8,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "esporte"
+  ],
+  "resumo": "A 180 mm leve da linha, bem mais fácil de carregar que a f/2,8. Tem 5 elementos em 4 grupos, pesa 540 g e foca a partir de 1,8 m. Foi lançada em 1976.",
+  "pontos_fortes": [
+   "Das mais baratas do sistema",
+   "Filtro de 55 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Só foca a partir de 1,8 m",
+   "f/4 pede boa luz ou filme rápido"
+  ],
+  "dica_usada": "Conte os cames de trás (1, 2, 3 ou só o terceiro) ou veja se há contatos ROM: isso decide em quais câmeras Leica R ela funciona por completo.",
+  "preco": {
+   "usd": [
+    125,
+    195
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 168,
+     "max": 168,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/leica-180mm-f4-elmar-r-3-cam-11922-leica-r-t164755",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lentes Leica R",
+    "u": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+   },
+   {
+    "t": "Apotelyt: catálogo de lentes Leica R",
+    "u": "https://www.apotelyt.com/photo-lens/leica-r-catalog"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/leica-180mm-f4-elmar-r-3-cam-11922-leica-r-t164755"
+   }
+  ],
+  "confianca": "alta"
+ },
+ {
+  "id": "leica-r-macro-100-f28",
+  "nome": "Leica APO-Macro-Elmarit-R 100mm f/2.8",
+  "marca": "Leica",
+  "encaixe": "Leica R",
+  "tipo": "fixa",
+  "focal_min": 100,
+  "focal_max": 100,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1987,
+  "ano_fim": 2009,
+  "peso_g": 760,
+  "filtro_mm": 60,
+  "dist_min_foco_m": 0.45,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "8 elementos em 6 grupos",
+  "vedada": null,
+  "uso": [
+   "macro",
+   "produto",
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Macro apocromática, uma das lentes mais respeitadas do sistema. Tem 8 elementos em 6 grupos, pesa 760 g e foca a partir de 45 cm. Foi lançada em 1987.",
+  "pontos_fortes": [
+   "Foca a 45 cm, para objetos pequenos e detalhes",
+   "Focal clássica de retrato no sistema"
+  ],
+  "pontos_fracos": [
+   "Pesada: 760 g",
+   "Das mais caras do sistema"
+  ],
+  "dica_usada": "Conte os cames de trás (1, 2, 3 ou só o terceiro) ou veja se há contatos ROM: isso decide em quais câmeras Leica R ela funciona por completo.",
+  "preco": {
+   "usd": [
+    1000,
+    1550
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 5 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 1264,
+     "max": 1405,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/leica-r",
+     "data": "2026-12-24",
+     "obs": "5 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lentes Leica R",
+    "u": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+   },
+   {
+    "t": "Apotelyt: catálogo de lentes Leica R",
+    "u": "https://www.apotelyt.com/photo-lens/leica-r-catalog"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/leica-r"
+   }
+  ],
+  "confianca": "alta",
+  "especial": "macro"
+ },
+ {
+  "id": "leica-r-vario-70-210-f4",
+  "nome": "Leica Vario-Elmar-R 70-210mm f/4",
+  "marca": "Leica",
+  "encaixe": "Leica R",
+  "tipo": "zoom",
+  "focal_min": 70,
+  "focal_max": 210,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 22,
+  "cobertura": "full frame",
+  "ano": 1984,
+  "ano_fim": 1996,
+  "peso_g": 720,
+  "filtro_mm": 60,
+  "dist_min_foco_m": 1.1,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "12 elementos em 9 grupos",
+  "vedada": null,
+  "uso": [
+   "viagem",
+   "retrato",
+   "esporte"
+  ],
+  "resumo": "Tele-zoom feito sobre um projeto da Minolta. Tem 12 elementos em 9 grupos, pesa 720 g e foca a partir de 1,1 m. Foi lançada em 1984.",
+  "pontos_fortes": [
+   "f/4 em toda a faixa do zoom",
+   "Cobre de 70 a 210 mm numa lente só"
+  ],
+  "pontos_fracos": [
+   "Pesada: 720 g",
+   "Foco só manual"
+  ],
+  "dica_usada": "Conte os cames de trás (1, 2, 3 ou só o terceiro) ou veja se há contatos ROM: isso decide em quais câmeras Leica R ela funciona por completo. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    290,
+    450
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 393,
+     "max": 393,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/leica-70-210mm-f4-vario-elmar-r-e60-3-cam-leica-r-t118729",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Wikipedia: lentes Leica R",
+    "u": "https://en.wikipedia.org/wiki/Leica_R_bayonet"
+   },
+   {
+    "t": "Apotelyt: catálogo de lentes Leica R",
+    "u": "https://www.apotelyt.com/photo-lens/leica-r-catalog"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/leica-70-210mm-f4-vario-elmar-r-e60-3-cam-leica-r-t118729"
+   }
+  ],
+  "confianca": "alta"
+ }
+]

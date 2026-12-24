@@ -1,0 +1,1315 @@
+[
+ {
+  "id": "hasselblad-v-c-40-f4",
+  "nome": "Zeiss Distagon C 40mm f/4 T*",
+  "marca": "Hasselblad",
+  "encaixe": "Hasselblad V",
+  "tipo": "fixa",
+  "focal_min": 40,
+  "focal_max": 40,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 32,
+  "cobertura": "médio formato 6x6",
+  "ano": 1973,
+  "ano_fim": null,
+  "peso_g": 1375,
+  "filtro_mm": null,
+  "dist_min_foco_m": 0.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "10 elementos em 9 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "arquitetura",
+   "viagem"
+  ],
+  "resumo": "Super grande-angular enorme, que usa filtros de 104 mm. Tem 10 elementos em 9 grupos, pesa 1.375 g e foca a partir de 50 cm. O ano é o do início do revestimento T* na linha C.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Foca de perto, a 50 cm"
+  ],
+  "pontos_fracos": [
+   "Pesada: 1.375 g",
+   "Filtro de 104 mm, caro e difícil de achar"
+  ],
+  "dica_usada": "Só tire ou ponha a lente com ela armada: a fenda de trás deve ficar alinhada com o ponto vermelho. Dispare em 1 s: se o tempo arrasta, a revisão custa caro.",
+  "preco": {
+   "usd": [
+    680,
+    1050
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 809,
+     "max": 1011,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/hasselblad-v",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Shutter Muse: lentes Hasselblad V",
+    "u": "https://shuttermuse.com/hasselblad-v-system-lenses-and-specifications/"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/hasselblad-v"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "Existem adaptadores mecânicos para as 645 e para as mirrorless de médio formato; o obturador da lente nem sempre pode ser usado."
+ },
+ {
+  "id": "hasselblad-v-c-50-f4",
+  "nome": "Zeiss Distagon C 50mm f/4 T*",
+  "marca": "Hasselblad",
+  "encaixe": "Hasselblad V",
+  "tipo": "fixa",
+  "focal_min": 50,
+  "focal_max": 50,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 22,
+  "cobertura": "médio formato 6x6",
+  "ano": 1973,
+  "ano_fim": null,
+  "peso_g": 885,
+  "filtro_mm": null,
+  "dist_min_foco_m": 0.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 7 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "rua",
+   "viagem"
+  ],
+  "resumo": "A grande-angular mais comum das Hasselblad antigas. Tem 7 elementos em 7 grupos, pesa 885 g e foca a partir de 50 cm. O ano é o do início do revestimento T* na linha C.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Foca de perto, a 50 cm",
+   "Das mais baratas do sistema"
+  ],
+  "pontos_fracos": [
+   "Pesada: 885 g",
+   "Filtro próprio do sistema, sem rosca comum"
+  ],
+  "dica_usada": "Só tire ou ponha a lente com ela armada: a fenda de trás deve ficar alinhada com o ponto vermelho. Dispare em 1 s: se o tempo arrasta, a revisão custa caro.",
+  "preco": {
+   "usd": [
+    400,
+    610
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 5 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 494,
+     "max": 542,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/hasselblad-v",
+     "data": "2026-12-24",
+     "obs": "5 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Shutter Muse: lentes Hasselblad V",
+    "u": "https://shuttermuse.com/hasselblad-v-system-lenses-and-specifications/"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/hasselblad-v"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "Existem adaptadores mecânicos para as 645 e para as mirrorless de médio formato; o obturador da lente nem sempre pode ser usado."
+ },
+ {
+  "id": "hasselblad-v-c-60-f35",
+  "nome": "Zeiss Distagon C 60mm f/3.5 T*",
+  "marca": "Hasselblad",
+  "encaixe": "Hasselblad V",
+  "tipo": "fixa",
+  "focal_min": 60,
+  "focal_max": 60,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 22,
+  "cobertura": "médio formato 6x6",
+  "ano": 1975,
+  "ano_fim": null,
+  "peso_g": 645,
+  "filtro_mm": null,
+  "dist_min_foco_m": 0.6,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 7 grupos",
+  "vedada": null,
+  "uso": [
+   "rua",
+   "documental",
+   "viagem"
+  ],
+  "resumo": "Grande-angular moderada, próxima do que o olho vê. Tem 7 elementos em 7 grupos, pesa 645 g e foca a partir de 60 cm. Foi lançada em 1975.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Ângulo útil no dia a dia do sistema"
+  ],
+  "pontos_fracos": [
+   "Filtro próprio do sistema, sem rosca comum",
+   "Foco só manual"
+  ],
+  "dica_usada": "Só tire ou ponha a lente com ela armada: a fenda de trás deve ficar alinhada com o ponto vermelho. Dispare em 1 s: se o tempo arrasta, a revisão custa caro.",
+  "preco": {
+   "usd": [
+    600,
+    950
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Shutter Muse: lentes Hasselblad V",
+    "u": "https://shuttermuse.com/hasselblad-v-system-lenses-and-specifications/"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/carl-zeiss-distagon-t-60mm-f35-c-1975"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "Existem adaptadores mecânicos para as 645 e para as mirrorless de médio formato; o obturador da lente nem sempre pode ser usado."
+ },
+ {
+  "id": "hasselblad-v-c-80-f28",
+  "nome": "Zeiss Planar C 80mm f/2.8 T*",
+  "marca": "Hasselblad",
+  "encaixe": "Hasselblad V",
+  "tipo": "fixa",
+  "focal_min": 80,
+  "focal_max": 80,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "médio formato 6x6",
+  "ano": 1973,
+  "ano_fim": null,
+  "peso_g": 465,
+  "filtro_mm": null,
+  "dist_min_foco_m": 0.9,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "7 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "produto"
+  ],
+  "resumo": "A normal das 500 C e 500 C/M. A Planar C existe desde 1957; o ano aqui é o do revestimento T*. Tem 7 elementos em 5 grupos, pesa 465 g e foca a partir de 90 cm.",
+  "pontos_fortes": [
+   "f/2,8, clara para médio formato",
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Leve para o sistema: 465 g"
+  ],
+  "pontos_fracos": [
+   "Filtro próprio do sistema, sem rosca comum",
+   "Foco só manual"
+  ],
+  "dica_usada": "Só tire ou ponha a lente com ela armada: a fenda de trás deve ficar alinhada com o ponto vermelho. Dispare em 1 s: se o tempo arrasta, a revisão custa caro.",
+  "preco": {
+   "usd": [
+    610,
+    930
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 809,
+     "max": 809,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/hasselblad-80mm-f2-8-planar-t-c-20028-hasselblad-v-t133614",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Shutter Muse: lentes Hasselblad V",
+    "u": "https://shuttermuse.com/hasselblad-v-system-lenses-and-specifications/"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/carl-zeiss-planar-t-80mm-f28-c-1957"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/hasselblad-80mm-f2-8-planar-t-c-20028-hasselblad-v-t133614"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "Existem adaptadores mecânicos para as 645 e para as mirrorless de médio formato; o obturador da lente nem sempre pode ser usado."
+ },
+ {
+  "id": "hasselblad-v-cf-100-f35",
+  "nome": "Zeiss Planar CF 100mm f/3.5 T*",
+  "marca": "Hasselblad",
+  "encaixe": "Hasselblad V",
+  "tipo": "fixa",
+  "focal_min": 100,
+  "focal_max": 100,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 22,
+  "cobertura": "médio formato 6x6",
+  "ano": 1982,
+  "ano_fim": null,
+  "peso_g": 605,
+  "filtro_mm": null,
+  "dist_min_foco_m": 0.9,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "produto"
+  ],
+  "resumo": "Normal longa, conhecida pela distorção muito baixa. Tem 5 elementos em 4 grupos, pesa 605 g e foca a partir de 90 cm. Foi lançada em 1982.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Ângulo útil no dia a dia do sistema"
+  ],
+  "pontos_fracos": [
+   "Filtro próprio do sistema, sem rosca comum",
+   "Foco só manual"
+  ],
+  "dica_usada": "Só tire ou ponha a lente com ela armada: a fenda de trás deve ficar alinhada com o ponto vermelho. Dispare em 1 s: se o tempo arrasta, a revisão custa caro.",
+  "preco": {
+   "usd": [
+    700,
+    1100
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Shutter Muse: lentes Hasselblad V",
+    "u": "https://shuttermuse.com/hasselblad-v-system-lenses-and-specifications/"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/carl-zeiss-planar-t-100mm-f35-cf-1982"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "Existem adaptadores mecânicos para as 645 e para as mirrorless de médio formato; o obturador da lente nem sempre pode ser usado."
+ },
+ {
+  "id": "hasselblad-v-cf-120-f4",
+  "nome": "Zeiss Makro-Planar CF 120mm f/4 T*",
+  "marca": "Hasselblad",
+  "encaixe": "Hasselblad V",
+  "tipo": "fixa",
+  "focal_min": 120,
+  "focal_max": 120,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 32,
+  "cobertura": "médio formato 6x6",
+  "ano": 1982,
+  "ano_fim": null,
+  "peso_g": 695,
+  "filtro_mm": null,
+  "dist_min_foco_m": 0.8,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 4 grupos",
+  "vedada": null,
+  "uso": [
+   "macro",
+   "produto",
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Macro que também serve bem para retrato e produto. Tem 6 elementos em 4 grupos, pesa 695 g e foca a partir de 80 cm. Foi lançada em 1982.",
+  "pontos_fortes": [
+   "Foca a 80 cm, para objetos pequenos e detalhes",
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela"
+  ],
+  "pontos_fracos": [
+   "Filtro próprio do sistema, sem rosca comum",
+   "Foco só manual"
+  ],
+  "dica_usada": "Só tire ou ponha a lente com ela armada: a fenda de trás deve ficar alinhada com o ponto vermelho. Dispare em 1 s: se o tempo arrasta, a revisão custa caro.",
+  "preco": {
+   "usd": [
+    500,
+    850
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Shutter Muse: lentes Hasselblad V",
+    "u": "https://shuttermuse.com/hasselblad-v-system-lenses-and-specifications/"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/carl-zeiss-makro-planar-t-120mm-f4-cf-1982"
+   }
+  ],
+  "confianca": "media",
+  "especial": "macro",
+  "notas_adaptacao": "Existem adaptadores mecânicos para as 645 e para as mirrorless de médio formato; o obturador da lente nem sempre pode ser usado."
+ },
+ {
+  "id": "hasselblad-v-c-150-f4",
+  "nome": "Zeiss Sonnar C 150mm f/4",
+  "marca": "Hasselblad",
+  "encaixe": "Hasselblad V",
+  "tipo": "fixa",
+  "focal_min": 150,
+  "focal_max": 150,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 32,
+  "cobertura": "médio formato 6x6",
+  "ano": 1957,
+  "ano_fim": null,
+  "peso_g": 710,
+  "filtro_mm": null,
+  "dist_min_foco_m": 1.4,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "5 elementos em 3 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "A tele de retrato clássica da Hasselblad, das mais fáceis de achar. Tem 5 elementos em 3 grupos, pesa 710 g e foca a partir de 1,4 m. Foi lançada em 1957.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Das mais baratas do sistema"
+  ],
+  "pontos_fracos": [
+   "Só foca a partir de 1,4 m",
+   "Filtro próprio do sistema, sem rosca comum"
+  ],
+  "dica_usada": "Só tire ou ponha a lente com ela armada: a fenda de trás deve ficar alinhada com o ponto vermelho. Dispare em 1 s: se o tempo arrasta, a revisão custa caro.",
+  "preco": {
+   "usd": [
+    230,
+    350
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 6 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 257,
+     "max": 404,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/hasselblad-v",
+     "data": "2026-12-24",
+     "obs": "6 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Shutter Muse: lentes Hasselblad V",
+    "u": "https://shuttermuse.com/hasselblad-v-system-lenses-and-specifications/"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/carl-zeiss-sonnar-t-150mm-f4-c-1957"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/hasselblad-v"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "Existem adaptadores mecânicos para as 645 e para as mirrorless de médio formato; o obturador da lente nem sempre pode ser usado."
+ },
+ {
+  "id": "hasselblad-v-c-250-f56",
+  "nome": "Zeiss Sonnar C 250mm f/5.6 T*",
+  "marca": "Hasselblad",
+  "encaixe": "Hasselblad V",
+  "tipo": "fixa",
+  "focal_min": 250,
+  "focal_max": 250,
+  "ab_max": 5.6,
+  "ab_max_tele": 5.6,
+  "ab_min": 45,
+  "cobertura": "médio formato 6x6",
+  "ano": 1973,
+  "ano_fim": null,
+  "peso_g": 930,
+  "filtro_mm": null,
+  "dist_min_foco_m": 2.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "4 elementos em 3 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Tele longa e ainda fácil de carregar. Tem 4 elementos em 3 grupos, pesa 930 g e foca a partir de 2,5 m. O ano é o do início do revestimento T* na linha C.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Das mais baratas do sistema"
+  ],
+  "pontos_fracos": [
+   "Pesada: 930 g",
+   "Só foca a partir de 2,5 m",
+   "f/5,6 pede boa luz ou filme rápido"
+  ],
+  "dica_usada": "Só tire ou ponha a lente com ela armada: a fenda de trás deve ficar alinhada com o ponto vermelho. Dispare em 1 s: se o tempo arrasta, a revisão custa caro.",
+  "preco": {
+   "usd": [
+    270,
+    410
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 355,
+     "max": 355,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/hasselblad-250mm-f5-6-sonnar-t-c-20079-hasselblad-v-t161361",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Shutter Muse: lentes Hasselblad V",
+    "u": "https://shuttermuse.com/hasselblad-v-system-lenses-and-specifications/"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/hasselblad-250mm-f5-6-sonnar-t-c-20079-hasselblad-v-t161361"
+   }
+  ],
+  "confianca": "media",
+  "notas_adaptacao": "Existem adaptadores mecânicos para as 645 e para as mirrorless de médio formato; o obturador da lente nem sempre pode ser usado."
+ },
+ {
+  "id": "hasselblad-1000f-tessar-80-f28",
+  "nome": "Zeiss Tessar 80mm f/2.8 (1000F)",
+  "marca": "Carl Zeiss",
+  "encaixe": "Hasselblad 1600F",
+  "tipo": "fixa",
+  "focal_min": 80,
+  "focal_max": 80,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 22,
+  "cobertura": "médio formato 6x6",
+  "ano": 1953,
+  "ano_fim": null,
+  "peso_g": 250,
+  "filtro_mm": 57,
+  "dist_min_foco_m": 0.5,
+  "foco": "manual",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "4 elementos em 3 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "produto"
+  ],
+  "resumo": "A normal Zeiss das primeiras Hasselblad, de rosca grossa. Não serve nas 500 C e seguintes, que têm outro encaixe. Tem 4 elementos em 3 grupos, pesa 250 g e foca a partir de 50 cm.",
+  "pontos_fortes": [
+   "f/2,8, clara para médio formato",
+   "Foca de perto, a 50 cm"
+  ],
+  "pontos_fracos": [
+   "Foco só manual"
+  ],
+  "dica_usada": "É peça de coleção: confira a rosca, as lâminas e se o foco gira até o infinito. Teste no corpo 1600F ou 1000F, porque não serve em outro.",
+  "preco": {
+   "usd": [
+    360,
+    560
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 485,
+     "max": 485,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/carl-zeiss-80mm-f2-8-tessar-obtu-8055-hasselblad-early-t152897",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Lista de lentes Hasselblad (Wikipedia)",
+    "u": "https://en.wikipedia.org/wiki/List_of_lenses_for_Hasselblad_cameras"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/carl-zeiss-80mm-f2-8-tessar-obtu-8055-hasselblad-early-t152897"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "hasselblad-h-hc-35-f35",
+  "nome": "Hasselblad HC 35mm f/3.5",
+  "marca": "Hasselblad",
+  "encaixe": "Hasselblad H",
+  "tipo": "fixa",
+  "focal_min": 35,
+  "focal_max": 35,
+  "ab_max": 3.5,
+  "ab_max_tele": 3.5,
+  "ab_min": 32,
+  "cobertura": "médio formato 645",
+  "ano": 2002,
+  "ano_fim": null,
+  "peso_g": 975,
+  "filtro_mm": 95,
+  "dist_min_foco_m": 0.5,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "11 elementos em 10 grupos",
+  "vedada": null,
+  "uso": [
+   "paisagem",
+   "arquitetura",
+   "viagem"
+  ],
+  "resumo": "Grande-angular do lançamento do sistema H. Tem 11 elementos em 10 grupos, pesa 975 g e foca a partir de 50 cm. Foi lançada em 2002.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Foca de perto, a 50 cm",
+   "Das mais baratas do sistema"
+  ],
+  "pontos_fracos": [
+   "Filtro grande e caro, de 95 mm"
+  ],
+  "dica_usada": "Peça o número de disparos do obturador, que fica na lente e é gravado nela. Teste o autofoco e todos os tempos no corpo.",
+  "preco": {
+   "usd": [
+    390,
+    600
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 512,
+     "max": 539,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/hasselblad-h",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Shutter Muse: lentes Hasselblad H",
+    "u": "https://shuttermuse.com/complete-list-of-hasselblad-h-system-lenses-and-specifications/"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/hasselblad-hc-35mm-f35-2002"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/hasselblad-h"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "hasselblad-h-hc-100-f22",
+  "nome": "Hasselblad HC 100mm f/2.2",
+  "marca": "Hasselblad",
+  "encaixe": "Hasselblad H",
+  "tipo": "fixa",
+  "focal_min": 100,
+  "focal_max": 100,
+  "ab_max": 2.2,
+  "ab_max_tele": 2.2,
+  "ab_min": 32,
+  "cobertura": "médio formato 645",
+  "ano": 2004,
+  "ano_fim": null,
+  "peso_g": 780,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 0.9,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "6 elementos em 5 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "produto",
+   "baixa-luz"
+  ],
+  "resumo": "A mais clara do sistema H, muito usada em retrato. Tem 6 elementos em 5 grupos, pesa 780 g e foca a partir de 90 cm. Foi lançada em 2004.",
+  "pontos_fortes": [
+   "f/2,2, clara para médio formato",
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Leve para o sistema: 780 g",
+   "Filtro de 77 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Sem estabilização na lente"
+  ],
+  "dica_usada": "Peça o número de disparos do obturador, que fica na lente e é gravado nela. Teste o autofoco e todos os tempos no corpo.",
+  "preco": {
+   "usd": [
+    700,
+    1200
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Shutter Muse: lentes Hasselblad H",
+    "u": "https://shuttermuse.com/complete-list-of-hasselblad-h-system-lenses-and-specifications/"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/hasselblad-hc-100mm-f22-2004"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "hasselblad-h-hc-150-f32n",
+  "nome": "Hasselblad HC 150mm f/3.2 N",
+  "marca": "Hasselblad",
+  "encaixe": "Hasselblad H",
+  "tipo": "fixa",
+  "focal_min": 150,
+  "focal_max": 150,
+  "ab_max": 3.2,
+  "ab_max_tele": 3.2,
+  "ab_min": 45,
+  "cobertura": "médio formato 645",
+  "ano": 2007,
+  "ano_fim": null,
+  "peso_g": 970,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 1.3,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "9 elementos em 8 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "Tele de retrato, na versão N de 2007. Tem 9 elementos em 8 grupos, pesa 970 g e foca a partir de 1,3 m.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Filtro de 77 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Só foca a partir de 1,3 m"
+  ],
+  "dica_usada": "Peça o número de disparos do obturador, que fica na lente e é gravado nela. Teste o autofoco e todos os tempos no corpo.",
+  "preco": {
+   "usd": [
+    600,
+    1000
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Shutter Muse: lentes Hasselblad H",
+    "u": "https://shuttermuse.com/complete-list-of-hasselblad-h-system-lenses-and-specifications/"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/hasselblad-hc-150mm-f32-n-2007"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "hasselblad-h-hc-210-f4",
+  "nome": "Hasselblad HC 210mm f/4",
+  "marca": "Hasselblad",
+  "encaixe": "Hasselblad H",
+  "tipo": "fixa",
+  "focal_min": 210,
+  "focal_max": 210,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 45,
+  "cobertura": "médio formato 645",
+  "ano": 2003,
+  "ano_fim": null,
+  "peso_g": 1320,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 1.8,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "10 elementos em 6 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "viagem"
+  ],
+  "resumo": "A tele longa do sistema H. Tem 10 elementos em 6 grupos, pesa 1.320 g e foca a partir de 1,8 m. Foi lançada em 2003.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Filtro de 77 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 1.320 g",
+   "Só foca a partir de 1,8 m"
+  ],
+  "dica_usada": "Peça o número de disparos do obturador, que fica na lente e é gravado nela. Teste o autofoco e todos os tempos no corpo.",
+  "preco": {
+   "usd": [
+    500,
+    850
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Shutter Muse: lentes Hasselblad H",
+    "u": "https://shuttermuse.com/complete-list-of-hasselblad-h-system-lenses-and-specifications/"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/hasselblad-hc-210mm-f4-2003"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "hasselblad-h-hc-50-110",
+  "nome": "Hasselblad HC 50-110mm f/3.5-4.5",
+  "marca": "Hasselblad",
+  "encaixe": "Hasselblad H",
+  "tipo": "zoom",
+  "focal_min": 50,
+  "focal_max": 110,
+  "ab_max": 3.5,
+  "ab_max_tele": 4.5,
+  "ab_min": 32,
+  "cobertura": "médio formato 645",
+  "ano": 2002,
+  "ano_fim": null,
+  "peso_g": 1650,
+  "filtro_mm": 95,
+  "dist_min_foco_m": 0.7,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "14 elementos em 9 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "viagem"
+  ],
+  "resumo": "Zoom de estúdio que substitui três lentes fixas. Tem 14 elementos em 9 grupos, pesa 1.650 g e foca a partir de 70 cm. Foi lançada em 2002.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Cobre de 50 a 110 mm numa lente só"
+  ],
+  "pontos_fracos": [
+   "Pesada: 1.650 g",
+   "A abertura cai para f/4,5 na ponta tele",
+   "Filtro grande e caro, de 95 mm"
+  ],
+  "dica_usada": "Peça o número de disparos do obturador, que fica na lente e é gravado nela. Teste o autofoco e todos os tempos no corpo. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    530,
+    820
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 712,
+     "max": 712,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/hasselblad-50-110mm-f3-5-4-5-hc-hasselblad-h-t151915",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Shutter Muse: lentes Hasselblad H",
+    "u": "https://shuttermuse.com/complete-list-of-hasselblad-h-system-lenses-and-specifications/"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/hasselblad-hc-50-110mm-f35-45-2002"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/hasselblad-50-110mm-f3-5-4-5-hc-hasselblad-h-t151915"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "hasselblad-h-hcd-35-90",
+  "nome": "Hasselblad HCD 35-90mm f/4-5.6",
+  "marca": "Hasselblad",
+  "encaixe": "Hasselblad H",
+  "tipo": "zoom",
+  "focal_min": 35,
+  "focal_max": 90,
+  "ab_max": 4,
+  "ab_max_tele": 5.6,
+  "ab_min": 32,
+  "cobertura": "médio formato 44x33",
+  "ano": 2008,
+  "ano_fim": null,
+  "peso_g": 1410,
+  "filtro_mm": 95,
+  "dist_min_foco_m": 0.65,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "13 elementos em 11 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "viagem",
+   "retrato"
+  ],
+  "resumo": "Zoom HCD, desenhado para as costas digitais, com quadro menor que o do filme 645. Tem 13 elementos em 11 grupos, pesa 1.410 g e foca a partir de 65 cm. Foi lançada em 2008.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Cobre de 35 a 90 mm numa lente só"
+  ],
+  "pontos_fracos": [
+   "Pesada: 1.410 g",
+   "A abertura cai para f/5,6 na ponta tele",
+   "Filtro grande e caro, de 95 mm"
+  ],
+  "dica_usada": "Peça o número de disparos do obturador, que fica na lente e é gravado nela. Teste o autofoco e todos os tempos no corpo. Gire o zoom apontando para baixo: ele não pode correr sozinho.",
+  "preco": {
+   "usd": [
+    1000,
+    1550
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de 2 anúncios vistos na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 1146,
+     "max": 1548,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/collections/hasselblad-h",
+     "data": "2026-12-24",
+     "obs": "2 anúncios, em estados variados"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Shutter Muse: lentes Hasselblad H",
+    "u": "https://shuttermuse.com/complete-list-of-hasselblad-h-system-lenses-and-specifications/"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/hasselblad-hcd-35-90mm-f4-56-aspherical-2008"
+   },
+   {
+    "t": "Kamerastore: anúncios do sistema",
+    "u": "https://kamerastore.com/en-us/collections/hasselblad-h"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "hasselblad-xcd-45p-f4",
+  "nome": "Hasselblad XCD 45mm f/4 P",
+  "marca": "Hasselblad",
+  "encaixe": "Hasselblad XCD",
+  "tipo": "fixa",
+  "focal_min": 45,
+  "focal_max": 45,
+  "ab_max": 4,
+  "ab_max_tele": 4,
+  "ab_min": 32,
+  "cobertura": "médio formato 44x33",
+  "ano": 2020,
+  "ano_fim": null,
+  "peso_g": 320,
+  "filtro_mm": 62,
+  "dist_min_foco_m": 0.35,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "9 elementos em 7 grupos",
+  "vedada": null,
+  "uso": [
+   "rua",
+   "documental",
+   "viagem"
+  ],
+  "resumo": "A lente compacta do sistema X, bem mais leve que a 45 mm f/3,5. Tem 9 elementos em 7 grupos, pesa 320 g e foca a partir de 35 cm. Foi lançada em 2020.",
+  "pontos_fortes": [
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Leve para o sistema: 320 g",
+   "Foca de perto, a 35 cm",
+   "Das mais baratas do sistema"
+  ],
+  "pontos_fracos": [
+   "Sem estabilização na lente"
+  ],
+  "dica_usada": "Atualize o firmware e teste o autofoco perto e longe. O obturador fica na lente: dispare em sequência e veja se todas as fotos saem com a mesma luz.",
+  "preco": {
+   "usd": [
+    750,
+    1000
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Shutter Muse: lentes Hasselblad XCD",
+    "u": "https://shuttermuse.com/complete-list-of-hasselblad-xcd-x-system-lenses/"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/hasselblad-xcd-45mm-f4-p-2020"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "hasselblad-xcd-65-f28",
+  "nome": "Hasselblad XCD 65mm f/2.8",
+  "marca": "Hasselblad",
+  "encaixe": "Hasselblad XCD",
+  "tipo": "fixa",
+  "focal_min": 65,
+  "focal_max": 65,
+  "ab_max": 2.8,
+  "ab_max_tele": 2.8,
+  "ab_min": 32,
+  "cobertura": "médio formato 44x33",
+  "ano": 2018,
+  "ano_fim": null,
+  "peso_g": 727,
+  "filtro_mm": 67,
+  "dist_min_foco_m": 0.5,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "10 elementos em 6 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "produto"
+  ],
+  "resumo": "A normal do sistema X, com o ângulo de uma 50 mm. Tem 10 elementos em 6 grupos, pesa 727 g e foca a partir de 50 cm. Foi lançada em 2018.",
+  "pontos_fortes": [
+   "f/2,8, clara para médio formato",
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Foca de perto, a 50 cm",
+   "Das mais baratas do sistema"
+  ],
+  "pontos_fracos": [
+   "Pesada: 727 g"
+  ],
+  "dica_usada": "Atualize o firmware e teste o autofoco perto e longe. O obturador fica na lente: dispare em sequência e veja se todas as fotos saem com a mesma luz.",
+  "preco": {
+   "usd": [
+    1400,
+    2000
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Shutter Muse: lentes Hasselblad XCD",
+    "u": "https://shuttermuse.com/complete-list-of-hasselblad-xcd-x-system-lenses/"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/hasselblad-xcd-65mm-f28-2018"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "hasselblad-xcd-80-f19",
+  "nome": "Hasselblad XCD 80mm f/1.9",
+  "marca": "Hasselblad",
+  "encaixe": "Hasselblad XCD",
+  "tipo": "fixa",
+  "focal_min": 80,
+  "focal_max": 80,
+  "ab_max": 1.9,
+  "ab_max_tele": 1.9,
+  "ab_min": 32,
+  "cobertura": "médio formato 44x33",
+  "ano": 2019,
+  "ano_fim": null,
+  "peso_g": 1044,
+  "filtro_mm": 77,
+  "dist_min_foco_m": 0.7,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "14 elementos em 9 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "produto",
+   "baixa-luz"
+  ],
+  "resumo": "A mais clara do sistema X, para retrato com pouca luz. Tem 14 elementos em 9 grupos, pesa 1.044 g e foca a partir de 70 cm. Foi lançada em 2019.",
+  "pontos_fortes": [
+   "f/1,9, clara para médio formato",
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Filtro de 77 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Pesada: 1.044 g"
+  ],
+  "dica_usada": "Atualize o firmware e teste o autofoco perto e longe. O obturador fica na lente: dispare em sequência e veja se todas as fotos saem com a mesma luz.",
+  "preco": {
+   "usd": [
+    2650,
+    4050
+   ],
+   "ref": "Estimativa editorial para usada em bom estado, a partir de um anúncio visto na Kamerastore (preços em US$, em estados variados).",
+   "data": "2026-12",
+   "vistos": [
+    {
+     "m": "us",
+     "min": 3540,
+     "max": 3540,
+     "fonte": "Kamerastore",
+     "url": "https://kamerastore.com/en-us/products/hasselblad-80mm-f1-9-xcd-hasselblad-x-t134252",
+     "data": "2026-12-24",
+     "obs": "um anúncio"
+    }
+   ]
+  },
+  "fontes": [
+   {
+    "t": "Shutter Muse: lentes Hasselblad XCD",
+    "u": "https://shuttermuse.com/complete-list-of-hasselblad-xcd-x-system-lenses/"
+   },
+   {
+    "t": "Kamerastore: anúncio",
+    "u": "https://kamerastore.com/en-us/products/hasselblad-80mm-f1-9-xcd-hasselblad-x-t134252"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "hasselblad-xcd-55v-f25",
+  "nome": "Hasselblad XCD 55mm f/2.5 V",
+  "marca": "Hasselblad",
+  "encaixe": "Hasselblad XCD",
+  "tipo": "fixa",
+  "focal_min": 55,
+  "focal_max": 55,
+  "ab_max": 2.5,
+  "ab_max_tele": 2.5,
+  "ab_min": 32,
+  "cobertura": "médio formato 44x33",
+  "ano": 2022,
+  "ano_fim": null,
+  "peso_g": 372,
+  "filtro_mm": 72,
+  "dist_min_foco_m": 0.45,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "9 elementos em 8 grupos",
+  "vedada": null,
+  "uso": [
+   "uso-geral",
+   "retrato",
+   "produto"
+  ],
+  "resumo": "Da série V, mais leve e mais clara, lançada em 2022. Tem 9 elementos em 8 grupos, pesa 372 g e foca a partir de 45 cm.",
+  "pontos_fortes": [
+   "f/2,5, clara para médio formato",
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Leve para o sistema: 372 g",
+   "Foca de perto, a 45 cm"
+  ],
+  "pontos_fracos": [
+   "Sem estabilização na lente"
+  ],
+  "dica_usada": "Atualize o firmware e teste o autofoco perto e longe. O obturador fica na lente: dispare em sequência e veja se todas as fotos saem com a mesma luz.",
+  "preco": {
+   "usd": [
+    2200,
+    2900
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Shutter Muse: lentes Hasselblad XCD",
+    "u": "https://shuttermuse.com/complete-list-of-hasselblad-xcd-x-system-lenses/"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/hasselblad-xcd-55mm-f25-v-2022"
+   }
+  ],
+  "confianca": "media"
+ },
+ {
+  "id": "hasselblad-xcd-90v-f25",
+  "nome": "Hasselblad XCD 90mm f/2.5 V",
+  "marca": "Hasselblad",
+  "encaixe": "Hasselblad XCD",
+  "tipo": "fixa",
+  "focal_min": 90,
+  "focal_max": 90,
+  "ab_max": 2.5,
+  "ab_max_tele": 2.5,
+  "ab_min": 32,
+  "cobertura": "médio formato 44x33",
+  "ano": 2022,
+  "ano_fim": null,
+  "peso_g": 551,
+  "filtro_mm": 72,
+  "dist_min_foco_m": 0.67,
+  "foco": "motor na lente",
+  "motor": null,
+  "estabilizacao": null,
+  "lamelas": null,
+  "construcao": "9 elementos em 6 grupos",
+  "vedada": null,
+  "uso": [
+   "retrato",
+   "casamento"
+  ],
+  "resumo": "A tele curta da série V, para retrato. Tem 9 elementos em 6 grupos, pesa 551 g e foca a partir de 67 cm. Foi lançada em 2022.",
+  "pontos_fortes": [
+   "f/2,5, clara para médio formato",
+   "Obturador na lente: o flash sincroniza em qualquer velocidade dela",
+   "Filtro de 72 mm, fácil de achar"
+  ],
+  "pontos_fracos": [
+   "Sem estabilização na lente"
+  ],
+  "dica_usada": "Atualize o firmware e teste o autofoco perto e longe. O obturador fica na lente: dispare em sequência e veja se todas as fotos saem com a mesma luz.",
+  "preco": {
+   "usd": [
+    2500,
+    3300
+   ],
+   "ref": "Estimativa editorial, sem anúncio visto: calculada por lentes parecidas do mesmo sistema.",
+   "data": "2026-12",
+   "vistos": []
+  },
+  "fontes": [
+   {
+    "t": "Shutter Muse: lentes Hasselblad XCD",
+    "u": "https://shuttermuse.com/complete-list-of-hasselblad-xcd-x-system-lenses/"
+   },
+   {
+    "t": "lens-db: ano de lançamento",
+    "u": "https://lens-db.com/hasselblad-xcd-90mm-f25-v-2022"
+   }
+  ],
+  "confianca": "media"
+ }
+]
