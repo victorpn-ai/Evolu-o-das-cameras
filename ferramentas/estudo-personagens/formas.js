@@ -63,6 +63,13 @@ export class Kit {
     const c = new THREE.CatmullRomCurve3(pts.map(([x, y]) => V(x, y, 0)), false, "centripetal"), K = this.n(12, 3), Q = this.relevo > 1 && larg > .1 ? 10 : 4;
     this.poe(malha(Q, K, (u, v) => { const p = c.getPoint(v), t = c.getTangent(v), w = (u - .5) * larg, x = p.x - t.y * w, y = p.y + t.x * w; return V(x, y, costas * (frente(x, y, costas) + (u === 0 || u === 1 || (Q > 4 && (v === 0 || v === 1)) ? -.006 : alto * this.relevo))); }, { fecha: false, centro: V(0, pts[0][1], 0) }), cor, mat);
   }
+  // superfície qualquer, na divisão pedida
+  grade(cor, nu, nv, f, { fecha = false, centro = [0, 0, 0], mat, uv } = {}) { this.poe(malha(nu, nv, (u, v) => V(...f(u, v)), { fecha, centro: centro && V(...centro), uv }), cor, mat); }
+  // uma perna de calça, da cintura à barra: em cima é metade do quadril, e vira cano abaixo do gancho. niveis: [[y, centro x, raio x, raio z], ...] de cima para baixo
+  calca(cor, l, niveis, dobra, { mat } = {}) {
+    const c = [1, 2, 3].map((i) => niveis.map((q) => [-q[0], q[i]])), Y0 = niveis[0][0], Y1 = niveis.at(-1)[0], n = this.n(26), K = this.n(34);
+    this.poe(malha(n, K, (u, v) => { const t = Math.min(1, v * (K / (K - 1))), y = mistura(Y0, Y1, t), [x0, rx, rz] = c.map((q) => tabela(-y, q)), m = Math.min(.8 * Math.PI, Math.acos(-Math.min(1, x0 / rx))), s = u <= .5 ? u : 1 - u, b = s < .36 ? s / .36 * m : mistura(m, Math.PI, (s - .36) / .14), a = u <= .5 ? b : 2 * Math.PI - b, d = v === 1 ? .82 : 1 + dobra(a, t); return V(l * Math.max(-.003, x0 + Math.cos(a) * rx * d), v === 1 ? y + .03 : y, Math.sin(a) * rz * d); }), cor, mat);
+  }
   // correia: fita grossa que passa por pontos no espaço. pts: [[x, y, z], [para onde olha a face de fora]], com a largura atravessada
   correia(cor, pts, larg, esp, { passos = 4, mat } = {}) {
     const c = new THREE.CatmullRomCurve3(pts.map(([p]) => V(...p)), false, "centripetal"), n = pts.length - 1, K = n * passos, S = [[-1, .3], [-.86, 1], [.86, 1], [1, .3], [1, -.6], [-1, -.6]];

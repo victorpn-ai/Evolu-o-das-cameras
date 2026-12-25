@@ -27,6 +27,7 @@ function montar(estilo, fn, clara = null, pele = estilo === 2 && clara || PELE[e
   // tronco: [largura (1 = L), altura (0 quadril, 1 base do pescoço)]
   c.perfil = (l) => l.map(([r, h]) => [r * E.L, E.quad + h * c.H]);
   c.vestir = (l) => { c.p = c.perfil(l); c.raio = (y) => tabela(y, c.p.map(([r, y]) => [y, r])); c.onda = E.novo ? (a, y) => { const p = a - Math.PI, h = (y - E.quad) / c.H; return 1 + .05 * Math.exp(-((p / .95) ** 2) - ((h - .66) / .2) ** 2) - .04 * Math.exp(-(((Math.PI - Math.abs(p)) / .7) ** 2) - ((h - .3) / .2) ** 2) + (h > 0 ? .034 * Math.sin(p * 4 + h * 17) * Math.exp(-(((h - .3) / .28) ** 2)) : .022 * Math.cos(p * 7) * Math.min(1, -h * .8)); } : null; const fr = (x, y, l) => c.onda ? c.onda(l < 0 ? Math.asin(Math.max(-1, Math.min(1, x / c.raio(y)))) : Math.PI + Math.asin(Math.max(-1, Math.min(1, x / c.raio(y)))), y) : 1; c.z = (x, y, l = 1) => fr(x, y, l) * E.fundo * (E.kit.quina ? Math.max(.0004, c.raio(y) ** 5 - Math.abs(x) ** 5) ** .2 : Math.sqrt(Math.max(.0004, c.raio(y) ** 2 - x * x))); };
+  c.S = (g, h, fora = 0) => { const a = Math.PI + g * G, y = c.y(h), r = c.raio(y) * (c.onda ? c.onda(a, y) : 1) + fora; return [Math.sin(g * G) * r, y, Math.cos(g * G) * r * E.fundo]; };
   c.y = (h) => E.quad + h * c.H;
   c.x = (f) => f * E.L;
   // braço: cotovelo e punho em medidas de braço, a partir do ombro
@@ -62,6 +63,9 @@ function montar(estilo, fn, clara = null, pele = estilo === 2 && clara || PELE[e
     return { p: new THREE.Vector3(...P(0, 1.78, .5 + cabo / r)), T };
   };
   c.perna = (l, cor, { barra = 1, abre = 1.08 } = {}) => { const x = E.L * .47, r = E.rp; k.tubo(cor, [[l * x * .9, E.quad + .05, 0], [l * x, E.quad * .55, .004], [l * x * abre, .085, 0]], [r * 1.12, r * .95, r * .84 * barra], { n: 14, passos: E.novo ? 7 : 5, dobra: E.novo ? (t, w) => 1 + .085 * Math.sin(t * 36 + Math.sin(w) * 1.8) * Math.exp(-(((t - .5) / .13) ** 2)) + .1 * Math.sin(t * 52 + Math.cos(w)) * Math.exp(-(((t - .93) / .09) ** 2)) : null }); return l * x * abre; };
+  // calça inteira: quadril e pernas numa peça só, com dobras no gancho, no joelho e na barra. vinco: a prega passada na frente
+  c.calca = (cor, topo, larg, { vinco = 0, mat } = {}) => { for (const l of [-1, 1]) k.calca(cor, l, [[topo, 0, E.L * larg, E.L * larg * E.fundo], [E.quad + .03, .008, E.L * (larg - .06), E.L * larg * .8], [E.quad - .02, .045, E.L * (larg - .1) - .034, E.L * larg * .76], [E.quad - .07, .072, .104, .114], [E.quad - .14, .081, .09, .1], [E.quad * .52, .084, .073, .08], [.2, .087, .069, .074], [.062, .088, .073, .083]],
+    (a, t) => vinco * Math.exp(-(((a - Math.PI / 2) / .2) ** 2)) * Math.min(1, t * 5) + .025 * Math.sin(t * 74 + Math.cos(a) * 2.2) * Math.exp(-(((t - .86) / .05) ** 2)) + .035 * Math.sin(t * 52 + Math.sin(a) * 2) * Math.exp(-(((t - .56) / .07) ** 2)) + .012 * Math.sin(a * 3 + t * 60) * Math.exp(-(((t - .24) / .07) ** 2)), { mat }); };
   c.pe = (l, x, cor, sola) => { const p = E.pe; k.em(x, 0, .03, 0, l * .16, 0, () => { k.bola(cor, 0, .05 * p, .008, .052 * p, .05 * p, .098 * p, { n: 14, e: 2.4 }); if (sola !== undefined) k.bola(sola, 0, .017, .008, .057 * p, .018, .106 * p, { n: 14, e: 3 }); }); };
   c.pescoco = () => k.tubo(escurece(pele, .86), [[0, E.omb.y - .02, 0], [0, E.cab.y - E.cab.b * .75, 0]], [E.pesc * 1.06, E.pesc], { n: 12, reta: true });
   // cabeça num referencial próprio, inclinada
@@ -142,14 +146,28 @@ export function aoi(S) { // no 2, a pele de cada um varia em volta da do Mori-sa
     if (Q === 4) VESTES.aoi(c); else {
     c.vestir([[1.02, -E.quad / c.H + .06], [1.0, -.7 * E.quad / c.H], [.98, 0], [.93, .4], [1.02, .72], [.86, .93], [.5, 1.04]]);
     const chao = E.quad * .1;
+    if (E.novo) {
+      const h0 = (chao - E.quad) / c.H, dots = (dx) => (q) => [((Math.atan2(q.x, q.z / f) + Math.PI) / (2 * Math.PI)) * 7 + dx, q.y * 7.5], S = c.S, abre = (h) => tabela(h, [[h0, -20], [-.5, -27], [.3, -36]]), sobe = (g) => .05 * Math.exp(-(((g - abre(h0)) / 26) ** 2)); // a ponta da aba levanta um pouco e mostra a roupa de baixo
+      c.vestir([[.9, h0], [.955, h0 * .72], [1.0, 0], [.94, .4], [1.02, .72], [.86, .93], [.5, 1.04]]);
+      k.torno(0xf6dfe0, [[.001, chao - .006], [E.L * .87, chao - .006], [E.L * .885, chao + .05]], f, { n: 36, passos: 1 }); // a roupa de baixo, que aparece na barra
+      k.torno(0xffffff, [[E.L * .8, chao + .016], [E.L * .9, chao + .01], ...c.p.slice(1), [.001, c.y(1.05)]], f, { n: 36, passos: 5, onda: c.onda, mat: "bolinhas", uv: (q, u) => [u * 7, q.y * 7.5] });
+      // a aba da esquerda passa por cima da direita, com o forro na beirada
+      k.grade(0xffffff, 18, 16, (u, v) => { const h1 = mistura(h0, .3, v), g = mistura(84, abre(h1), u), h = Math.max(h1, h0 + sobe(g)), p = Math.min(1, u * 6), q = S(g, h, u === 1 ? -.004 : .013 * p); return v === 0 ? [q[0] * .95, q[1] + .004, q[2] * .95] : q; }, { mat: "bolinhas", uv: dots(0) });
+      const beira = []; for (let i = 0; i <= 7; i++) { const h = mistura(.28, h0 + .055, i / 7); beira.push(S(abre(h), h, .009)); } for (const g of [-14, 0, 12, 24, 36, 48, 62]) beira.push(S(g, h0 + sobe(g) + .004, .009)); k.tubo(VERM, beira, [.0055, .0062, .005], { n: 8, passos: 2 });
+      k.torno(0xffffff, [[E.L * .94, c.y(.1)], [E.L * 1.055, c.y(.115)], [E.L * 1.06, c.y(.17)], [E.L * 1.0, c.y(.26)]], f, { n: 36, mat: "bolinhas", uv: (q, u) => [u * 7 + .6, q.y * 7.5] }); // o pano dobrado embaixo do obi
+    } else {
     k.torno(0xffffff, [[.001, chao], [E.L * (S === 3 ? 1.22 : .98), chao], [E.L * (S === 3 ? 1.24 : 1.02), chao + .02], [E.L * (S === 3 ? 1.16 : 1.03), E.quad * .6], [E.L * 1.0, E.quad], [E.L * .93, c.y(.4)], [E.L * 1.0, c.y(.72)], [E.L * .84, c.y(.93)], [E.pesc * 1.25, c.y(1.03)], [.001, c.y(1.05)]], f, { n: 32, passos: E.novo ? 5 : 3, onda: c.onda, mat: "bolinhas", uv: bolinhas });
     k.torno(0x274f79, [[E.L * (S === 3 ? 1.24 : 1.0), chao - .004], [E.L * (S === 3 ? 1.27 : 1.04), chao + .012], [E.L * (S === 3 ? 1.25 : 1.04), chao + .03]], f, { n: 32 }); // barra
     if (E.novo) k.tira(0x24486f, [[-.02, c.y(.2)], [-.052, E.quad * .62], [-.075, chao + .015]], .02, (x, y) => c.z(x, y), .009);
+    }
     // obi, com o cordão e o broche
     const [o0, o1] = S === 3 ? [.2, .62] : [.24, .6]; k.torno(CREME, [[E.L * .9, c.y(o0)], [E.L * 1.05, c.y(o0) + .008], [E.L * 1.04, c.y((o0 + o1) / 2)], [E.L * 1.08, c.y(o1) - .008], [E.L * .92, c.y(o1)]], f * 1.03, { n: 32 });
     const om = c.y((o0 + o1) / 2); k.torno(VERM, [[E.L * 1.02, om - .013], [E.L * 1.085, om], [E.L * 1.02, om + .013]], f * 1.04, { n: 32 }); k.bola(OURO, 0, om, E.L * 1.09 * f * 1.04, .021, .019, .012, { n: 12 });
     // gola em V, a de dentro branca
-    const z = (x, y) => c.z(x, y) + .004, yo = c.y(o1), yt = c.y(1.0), px = E.pesc * 1.02; for (const [l, d] of [[-1, 0], [1, .007]]) { k.tira(BRANCO, [[l * px * .8, yt + .005], [l * px * .45, (yt * .55 + yo * .45)], [-l * .012, yo + .01]], .04, z, .008 + d); k.tira(0x24486f, [[l * (px + .018), yt], [l * (px * .7 + .014), (yt * .55 + yo * .45)], [-l * .006, yo]], .032, z, .016 + d); }
+    if (E.novo) { k.mudo = true; k.grade(PELE[Q], 14, 18, (u, v) => { const h = mistura(.79, 1.045, v), a = tabela(h, [[.79, 3], [.87, 12], [.97, 28], [1.06, 46]]); return c.S(mistura(-a, a, u), h, .008 + .013 * Math.exp(-(((h - 1) / .035) ** 2))); }); k.mudo = false; } // o colo, no decote
+    if (E.novo) for (const [cor, larg, fora, dg, dh] of [[BRANCO, .036, .011, 0, 0], [0x274f79, .034, .023, 9, -.012]]) for (const l of [-1, 1]) { // colarinho: dá a volta na nuca, cruza no peito e entra no obi
+      const L = ([x, y, z]) => [l * x, y, z], R = E.pesc * 1.18 + fora, T = l > 0 ? .006 : 0; k.correia(cor, [[[0, c.y(1.09 + dh), -R - .012], [0, .5, -1]], [[R * .82, c.y(1.085 + dh), -R * .6], [.8, .6, -.6]], [[R * 1.12, c.y(1.05 + dh), .004], [1, .8, .3]], [c.S(dg * .6 + 30, .97, fora + T), [.4, .4, 1]], [c.S(dg + 14, .87, fora + T), [.25, .15, 1]], [c.S(dg + 2, .77, fora + T), [.05, .1, 1]], [c.S(dg - (dg ? 9 : 2), dg ? .53 : .67, fora + T), [-.1, 0, 1]]].map(([p, n]) => [L(p), L(n)]), larg, .008, { passos: 4 }); }
+    const z = (x, y) => c.z(x, y) + .004, yo = c.y(o1), yt = c.y(1.0), px = E.pesc * 1.02; if (!E.novo) for (const [l, d] of [[-1, 0], [1, .007]]) { k.tira(BRANCO, [[l * px * .8, yt + .005], [l * px * .45, (yt * .55 + yo * .45)], [-l * .012, yo + .01]], .04, z, .008 + d); k.tira(0x24486f, [[l * (px + .018), yt], [l * (px * .7 + .014), (yt * .55 + yo * .45)], [-l * .006, yo]], .032, z, .016 + d); }
     // laço enorme nas costas: aparece dos dois lados de quem olha de frente
     const yl = c.y(.66), zl = -E.L * f - .055, w = S === 3 ? .285 : S === 2 ? .3 : .25, h = S === 3 ? .125 : .13;
     for (const l of [-1, 1]) {
@@ -159,8 +177,14 @@ export function aoi(S) { // no 2, a pele de cada um varia em volta da do Mori-sa
     }
     k.bola(escurece(VERM, .9), 0, yl, zl + .01, .05, .056, .05, { n: 14, e: 2.6 });
     // mangas compridas: uma mão acena, a outra segura o leque
-    const A = c.braco(-1, [.36, -.52, .16], [.5, .14, .36], c.tex ? 0xffffff : AZUL, { grosso: 1.12, boca: 1.1, mat: c.tex ? "bolinhas" : undefined }), B = c.braco(1, [.3, -.6, .04], [.16, -.56, .6], c.tex ? 0xffffff : AZUL, { grosso: 1.12, boca: 1.1, mat: c.tex ? "bolinhas" : undefined });
-    for (const [q, cai] of [[A, S === 3 ? .19 : .3], [B, S === 3 ? .17 : .3]]) { const e = new THREE.Vector3(...q.e), m = new THREE.Vector3(...q.m), eixo = m.clone().sub(e), lado = eixo.clone().cross(new THREE.Vector3(0, 1, 0)).normalize();
+    const A = c.braco(-1, E.novo ? [.4, -.44, .12] : [.36, -.52, .16], E.novo ? [.58, .08, .34] : [.5, .14, .36], c.tex ? 0xffffff : AZUL, { grosso: 1.12, boca: E.novo ? .82 : 1.1, mat: c.tex ? "bolinhas" : undefined }), B = c.braco(1, [.3, -.6, .04], [.16, -.56, .6], c.tex ? 0xffffff : AZUL, { grosso: 1.12, boca: E.novo ? .82 : 1.1, mat: c.tex ? "bolinhas" : undefined });
+    if (E.novo) for (const [q, cai] of [[A, .25], [B, .24]]) { // manga larga: envolve o antebraço e cai reta, com a boca aberta e o forro vermelho
+      const e = new THREE.Vector3(...q.e), m = new THREE.Vector3(...q.m), eixo = m.clone().sub(e), T = eixo.clone().setY(0).normalize(), N = new THREE.Vector3(0, 1, 0).cross(T), r = E.rb * 1.26, X = eixo.clone().normalize(), U = N.clone().cross(eixo).normalize(), C = (t) => e.clone().addScaledVector(eixo, mistura(-.12, 1.04, t));
+      const anel = (t, w, k1, k2) => { const o = C(t), s = Math.sin(w), d = s > 0 ? r * s * k1 : -cai * Math.abs(s) ** .55 * k1 * (1 - .1 * (2 * t - 1) ** 4), n = Math.cos(w) * r * (s < 0 ? mistura(1, .66, Math.abs(s)) : 1) * (1 + .05 * Math.sin(t * 9 + s * 3) * (s < 0)) * k2; return s > 0 ? o.addScaledVector(N, n).addScaledVector(U, d * Math.sign(U.y)) : o.addScaledVector(N, n).add(new THREE.Vector3(0, d, 0)); }, K = 9, meio = C(.5).add(new THREE.Vector3(0, -cai * .4, 0)).toArray();
+      k.grade(0xffffff, 18, K + 1, (u, v) => { const j = Math.round(v * (K + 1)), t = Math.max(0, (j - 1) / K); return anel(t, u * 2 * Math.PI, j === 0 ? .1 : 1, j === 0 ? .05 : 1).toArray(); }, { fecha: true, centro: meio, mat: "bolinhas", uv: (p) => [(p.x * (T.x + N.x * .7) + p.z * (T.z + N.z * .7)) * 7, p.y * 7.5] });
+      k.mudo = true; k.grade(VERM, 18, 2, (u, v) => { const w = u * 2 * Math.PI, p = anel(1, w, v === 1 ? .04 : v === .5 ? .9 : 1, v === 1 ? .04 : v === .5 ? .8 : 1); return p.addScaledVector(X, v === 0 ? 0 : -.045).toArray(); }, { fecha: true, centro: C(1).addScaledVector(X, -.3).toArray() }); k.mudo = false;
+    }
+    else for (const [q, cai] of [[A, S === 3 ? .19 : .3], [B, S === 3 ? .17 : .3]]) { const e = new THREE.Vector3(...q.e), m = new THREE.Vector3(...q.m), eixo = m.clone().sub(e), lado = eixo.clone().cross(new THREE.Vector3(0, 1, 0)).normalize();
       const o = e.clone().addScaledVector(eixo, -.05), M = new THREE.Matrix4().makeBasis(eixo.clone().setY(0).normalize(), new THREE.Vector3(0, 1, 0), lado).setPosition(o), H = Math.hypot(eixo.x, eixo.z) * 1.1, sobe = eixo.y * (E.novo ? .8 : 1.05), W = Math.max(H, .14);
       k.dentro(M, () => { k.chapa(0xffffff, (u, v) => new THREE.Vector3(u * W, mistura(u * sobe * (H < .12 ? .8 : 1) + E.rb * .6, -cai + Math.abs(u - .5) ** 3 * .1, v), 0), E.rb * .62, { nu: 9, nv: 8, mat: "bolinhas", uv: (p) => [(p.x + p.z) * 6, p.y * 7.5] }); }); }
     let cabo = null; if (E.novo) { c.maoNova(A, [A.d.x * .4 - .05, 1, .08], [.25, 0, 1], "aberta"); cabo = c.maoNova(B, [-.35, .12, 1], [-1, .1, -.1], "segura", .0075).p; } else { c.mao(A, { giro: -1.2 }); c.mao(B, { fecha: true, giro: .5 }); }
@@ -190,13 +214,26 @@ export function okada(S) {
     if (Q === 4) VESTES.okada(c); else {
     const w = S === 1 ? 1.02 : 1.0; c.vestir([[.9 * w, 0], [1.06 * w, .2], [1.06 * w, .5], [1.0, .75], [.84, .93], [.5, 1.04]]);
     k.torno(0xffffff, [[.001, c.y(-.03)], ...c.p, [.001, c.y(1.06)]], f, { n: 32, passos: E.novo ? 5 : 3, onda: c.onda, mat: "xadrez", uv: xadrez });
-    // calça de cintura alta, cinto e suspensórios
+    // calça de cintura alta e suspensórios
+    if (E.novo) {
+      const top = .25, S = c.S, claro = escurece(CALCA, 1.22), osso = 0xe8dcc0; c.calca(CALCA, c.y(top - .02), 1.12, { vinco: .07 });
+      k.torno(CALCA, [[E.L * 1.02, c.y(top - .1)], [E.L * 1.108, c.y(top - .085)], [E.L * 1.138, c.y(top - .03)], [E.L * 1.13, c.y(top)], [E.L * 1.02, c.y(top) - .002]], f, { n: 40, passos: 1, onda: c.onda }); // cós
+      const Z = (x, y) => { const h = (y - E.quad) / c.H; return E.L * mistura(1.03, 1.135, Math.min(1, Math.max(0, h / .16))) * f * Math.sqrt(Math.max(.01, 1 - (x / (E.L * 1.1)) ** 2)) + .004; };
+      k.tubo(escurece(CALCA, .6), [[0, c.y(top - .09), Z(0, c.y(top - .09))], [.004, E.quad + .01, Z(0, E.quad + .01) - .002], [0, E.quad - .035, Z(0, E.quad) - .018]], [.0032, .0032], { n: 6 }); k.bola(osso, 0, c.y(top - .043), E.L * 1.145 * f * 1.045, .011, .011, .006, { n: 12 });
+      for (const l of [-1, 1]) k.tubo(claro, [[l * .118, c.y(top - .1), Z(.118, c.y(top - .1)) + .002], [l * .142, E.quad + .012, Z(.142, E.quad + .012) + .002]], [.0045, .0045], { n: 7 }); // bolso
+      for (const l of [-1, 1]) { const L = ([x, y, z]) => [l * x, y, z], y = E.omb.y; // sobe pela frente, passa no ombro e cruza nas costas
+        k.correia(VINHO, [[S(33, top + .1, .01), [.5, 0, 1]], [S(33, .45, .01), [.5, 0, 1]], [S(33, .65, .01), [.45, .1, 1]], [S(32, .84, .01), [.35, .3, 1]], [[.106, y + .045, .066], [0, .8, 1]], [[.11, y + .078, 0], [0, 1, 0]], [[.1, y + .05, -.075], [0, .8, -1]], [S(152, .82, .008), [.4, .2, -1]], [S(170, .62, .009), [.1, 0, -1]], [S(184, .52, l > 0 ? .008 : .013), [0, 0, -1]], [S(203, top + .1, .01), [-.4, 0, -1]]].map(([p, n]) => [L(p), L(n)]), .029, .008, { passos: 3 });
+        for (const [g, n] of [[33, [.5, 0, 1]], [204, [-.4, 0, -1]]]) { k.correia(0x5a3622, [[L(S(g, top + .1, .012)), L(n)], [L(S(g, top + .03, .013)), L(n)], [L(S(g, top - .05, .021)), L(n)]], .024, .007, { passos: 2 }); k.bola(0xd9b25a, ...L(S(g, top + .1, .015)), .018, .008, .007, { n: 10, e: 5, ry: l * g * G }); k.bola(0xd9b25a, ...L(S(g, top - .04, .026)), .0075, .0075, .005, { n: 10, ry: l * g * G }); }
+        k.tubo(CALCA, [[l * .088, .1, 0], [l * .088, .055, 0]], [.083, .085], { n: 18, reta: true, oco: true, chato: 1.1, lado: [1, 0, 0] }); // barra dobrada
+        c.pe(l, l * .088, 0x5a3622, 0x2b1b14); }
+    } else {
     k.torno(CALCA, [[.001, E.quad - (S === 3 ? .1 : .085)], [E.L * .78, E.quad - .06], [E.L * 1.03, E.quad + .02], [E.L * 1.13, c.y(.13)], [E.L * 1.16, c.y(.24)], [E.L * 1.1, c.y(.262)]], f * 1.01, { n: 32 });
     for (const l of [-1, 1]) for (const costas of [1, -1]) { k.tira(VINHO, [[l * c.x(.42), c.y(1.0)], [l * c.x(.55), c.y(.7)], [l * c.x(.5), c.y(.28)]], .03, (x, y) => c.z(x, y), .011, { costas }); if (costas > 0) k.bola(0xd9b25a, l * c.x(.5), c.y(.225), c.z(c.x(.5), c.y(.225)) + .02, .014, .014, .007, { n: 9 }); }
+    }
     // colarinho e gravata-borboleta
     const zg = (x, y) => c.z(x, y); for (const l of [-1, 1]) k.em(l * E.pesc * .72, c.y(1.0), E.pesc * .95, -.55, l * .4, l * .5, () => k.chapa(BRANCO, (u, v) => new THREE.Vector3((u - .5) * mistura(.062, .03, v), .015 - v * .062, 0), .006, { nu: 5, nv: 4 }));
     const yb = c.y(.955), zb = Math.max(zg(0, yb), E.pesc) + (S === 3 ? .03 : .022), gb = S === 1 ? 1 : 1.25; for (const l of [-1, 1]) k.em(0, yb, zb, 0, l * .25, 0, () => k.chapa(VINHO, (u, v) => new THREE.Vector3(l * v * .058 * gb, (u - .5) * mistura(.02, .062, Math.sin(v * 1.9)) * gb, 0), .013, { nu: 6, nv: 5 })); k.bola(escurece(VINHO, .8), 0, yb, zb + .006, .014 * gb, .016 * gb, .013, { n: 10 });
-    for (const l of [-1, 1]) { const x = c.perna(l, CALCA, { barra: 1.12 }); c.pe(l, x, 0x5a3622, 0x2b1b14); }
+    if (!E.novo) for (const l of [-1, 1]) { const x = c.perna(l, CALCA, { barra: 1.12 }); c.pe(l, x, 0x5a3622, 0x2b1b14); }
     // uma mão na bengala, a outra na barriga
     const A = c.braco(-1, [.36, -.52, .02], [.42, -.72, .5], 0xffffff, { grosso: 1.08, mat: c.tex ? "xadrez" : undefined }), B = c.braco(1, [.4, -.52, .02], E.novo ? [.1, -.7, .44] : [-.02, -.72, .62], 0xffffff, { grosso: 1.08, mat: c.tex ? "xadrez" : undefined });
     for (const q of [A, B]) { const m = new THREE.Vector3(...q.m), a = m.clone().addScaledVector(q.d, -.012), b = m.clone().addScaledVector(q.d, .014); k.tubo(BRANCO, [a.toArray(), b.toArray()], [E.rb * 1.12, E.rb * 1.1], { n: 14, reta: true, oco: E.novo }); }
@@ -256,8 +293,8 @@ export function kenta(S) {
     for (const l of [-1, 1]) { const x = l * E.pesc * .62, y = c.y(.84), z0 = Math.max(c.z(x, y), 0) + .016; k.tubo(BRANCO, [[x, c.y(.95), z0 + .012], [x * 1.1, y, z0 + .004], [x * 1.05, c.y(.68), c.z(x, c.y(.68)) + .01]], [.0065, .006], { n: 7 }); k.bola(0xd9d2c4, x * 1.05, c.y(.67), c.z(x, c.y(.67)) + .011, .0085, .014, .0085, { n: 8 }); }
     // fones no pescoço
     if (S < 3) { const y = c.y(1.02) + .012, R = E.pesc * 1.95; for (const l of [-1, 1]) k.em(l * R * .72, y - .022, R * .82, .25, l * .55, l * .25, () => { k.bola(0xd2453f, 0, 0, 0, .037, .041, .02, { n: 16, mat: c.tex ? "couro" : undefined }); k.bola(0x2a2b2f, 0, 0, .014, .026, .03, .012, { n: 14 }); }); k.tubo(0xd2453f, [[-R * .85, y, R * .6], [-R * 1.05, y + .012, -R * .2], [0, y + .02, -R * 1.15], [R * 1.05, y + .012, -R * .2], [R * .85, y, R * .6]], [.011, .012, .011], { n: 8 }); }
-    k.torno(JEANS, [[.001, E.quad - .09], [E.L * .78, E.quad - .06], [E.L * .92, E.quad - .01], [.001, E.quad + .01]], f, { n: 24 });
-    for (const l of [-1, 1]) { const x = c.perna(l, JEANS, { barra: 1.02 }); k.tubo(0x6f86ad, [[x, .092, 0], [x, .118, 0]], [E.rp * .98, E.rp * .97], { n: 14, reta: true }); c.pe(l, x, 0xd2453f, BRANCO); k.bola(BRANCO, x + l * .016, .036 * E.pe, .1 * E.pe, .047 * E.pe, .03 * E.pe, .038 * E.pe, { n: 18, e: 2.4 }); for (const i of [0, 1]) k.tubo(BRANCO, [[x - .022, .083 * E.pe - i * .009, (.045 + i * .024) * E.pe], [x + .026, .083 * E.pe - i * .009, (.045 + i * .024) * E.pe]], [.006, .006], { n: 6, reta: true }); }
+    if (E.novo) { c.calca(JEANS, c.y(.03), .98); for (const l of [-1, 1]) { k.tubo(0x6f86ad, [[l * .088, .128, 0], [l * .088, .066, 0]], [.088, .088], { n: 18, reta: true, oco: true, chato: 1.1, lado: [1, 0, 0] }); k.tubo(0xc98a3a, [[l * .154, E.quad - .07, 0], [l * .1545, E.quad * .5, 0], [l * .154, .14, 0]], [.0025, .0025], { n: 5 }); } } else k.torno(JEANS, [[.001, E.quad - .09], [E.L * .78, E.quad - .06], [E.L * .92, E.quad - .01], [.001, E.quad + .01]], f, { n: 24 });
+    for (const l of [-1, 1]) { const x = E.novo ? l * .088 : c.perna(l, JEANS, { barra: 1.02 }); if (!E.novo) k.tubo(0x6f86ad, [[x, .092, 0], [x, .118, 0]], [E.rp * .98, E.rp * .97], { n: 14, reta: true }); c.pe(l, x, 0xd2453f, BRANCO); k.bola(BRANCO, x + l * .016, .036 * E.pe, .1 * E.pe, .047 * E.pe, .03 * E.pe, .038 * E.pe, { n: 18, e: 2.4 }); for (const i of [0, 1]) k.tubo(BRANCO, [[x - .022, .083 * E.pe - i * .009, (.045 + i * .024) * E.pe], [x + .026, .083 * E.pe - i * .009, (.045 + i * .024) * E.pe]], [.006, .006], { n: 6, reta: true }); }
     const A = c.braco(-1, [.42, -.48, .2], [.5, .14, .42], AMAR, { grosso: 1.2, boca: .95 }), B = c.braco(1, [.46, -.46, -.04], E.novo ? [.1, -.42, .39] : [.02, -.5, .5], AMAR, { grosso: 1.2, boca: .95 });
     for (const q of [A, B]) { const m = new THREE.Vector3(...q.m), a = m.clone().addScaledVector(q.d, -.02), b = m.clone().addScaledVector(q.d, .012); k.tubo(esc, [a.toArray(), b.toArray()], (E.novo ? [E.rb * 1.4, E.rb * 1.16] : [E.rb * 1.16, E.rb * 1.02]), { n: 14, reta: true, oco: E.novo, mat: c.tex ? "ribana" : undefined }); }
     if (E.novo) { c.maoNova(A, [A.d.x * .3, 1, .06], [.12, 0, 1], "paz"); c.maoNova(B, [-.9, .38, -.06], [-.1, 0, -1], "alca"); } else { c.mao(A, { paz: true, giro: 0 }); c.mao(B, { fecha: true, giro: .4 }); }
