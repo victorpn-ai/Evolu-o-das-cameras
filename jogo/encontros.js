@@ -22,6 +22,8 @@ export function criarEncontros({ cena, lugar, SAVE, idLugar, hora, chuva = false
   const combinados = atualizarPedidos(SAVE).filter(p => p.retrato && p.lugar === idLugar && (!p.hora || p.hora === hora) && !servem(SAVE, p).length), proposta = temCamera ? propostaDaRua(SAVE, idLugar) : null;
   const usados = [], lista = [], { hypot, atan2, sin, cos, min, max, abs } = Math; for (const pedido of [...combinados, ...(proposta ? [proposta] : [])]) { const e = nova(pedido, pedido === proposta); if (e) lista.push(e); }
 
+  cena.userData.clientes = lista.map(e => e.p); // quem passa desvia deles (gente.js)
+
   // fase: "espera" (perto da chegada), "guia" (anda na frente e espera você), "vai" (combinou de encontrar você lá) ou "chegou"
   // s, v, t: metros andados na rota até o instante t, e a velocidade dali em diante; lado: o desvio de quem vem vindo
   function nova(pedido, rua) {
