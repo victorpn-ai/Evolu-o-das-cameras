@@ -34,6 +34,7 @@ function montar({ veste = "camisa", manga, saia, shorts, meia, sapato = 0xe9e6df
   const fem = !!(saia || quimono && penteado === "coque" || ["cachos", "longo", "rabo", "chiquinhas"].includes(penteado) || penteado === "chanel" && !fones || blusa);
   const solto = braco === "solto" || braco === "guarda", formal = veste === "terno" || veste === "colegial";
   k.tecidos = { t4: "pele", t3: "cabelo", t1: quimono ? "seda" : trico ? "trico" : PANO_DA[veste], t2: veste === "terno" || veste === "farda" || idoso || formal ? "la" : shorts ? "lona" : saia ? "algodao" : "jeans", t5: quimono ? "brocado" : "algodao" };
+  const cinto = veste === "camisa" && idoso && !suspensorio && !saia; // camisa por dentro da calça, com cinto
   const de = (t, luz, g, b) => tom(t, luz, g, b), roupa = de(ROUPA), calca = de(CALCA), pele = de(PELE), cab = de(CABELO), acento = de(ACENTO), escuroR = de(ROUPA, .72);
 
   // ---------- medidas do tronco ----------
@@ -49,6 +50,10 @@ function montar({ veste = "camisa", manga, saia, shorts, meia, sapato = 0xe9e6df
   const anel = (h, alt, d, cor, mat, n = 32) => k.torno(cor, [[raio(Y(h)) - .01, Y(h) - alt / 2], [raio(Y(h)) + d, Y(h) - alt * .42], [raio(Y(h)) + d * 1.25, Y(h)], [raio(Y(h)) + d, Y(h) + alt * .42], [raio(Y(h)) - .01, Y(h) + alt / 2]], f, { n, passos: 1, onda, mat });
   const fita = (cor, pts, larg, esp, mat, passos = 3) => k.correia(cor, pts, larg, esp, { passos: Math.max(1, Math.round(passos * (perto ? 1 : .5))), mat }), noCorpo = (cor, l, larg, esp = .008, d = .004, mat) => fita(cor, l.map(([g, h, e = 0]) => [S(g, h, d + e), normal(g)]), larg, esp, mat);
   const botao = (cor, g, h, d = .008, r = .0075) => { if (perto) k.bola(cor, ...S(g, h, d), r, r, r * .55, { n: 10, ry: g * G }); };
+  // pedaço de pano costurado na roupa (bolso, vista dos botões): centro a g graus, de h1 (em cima) a h0; bico: quanto os cantos de baixo sobem
+  const retalho = (cor, g, h1, h0, larg, d = .008, { bico = 0, mat, nu = 6, nv = 6 } = {}) => k.grade(cor, nu, nv, (u, v) => {
+    const i = Math.round(u * nu), j = Math.round(v * nv), beira = i === 0 || i === nu || j === 0 || j === nv, x = Math.min(1, Math.max(0, (i - 1) / (nu - 2))) * 2 - 1, q = Math.min(1, Math.max(0, (j - 1) / (nv - 2))), h = mistura(h1, h0 + bico * Math.abs(x), q);
+    return S(g + x * larg / 2 / raio(Y(h)) / G, h, beira ? -.008 : d); }, { mat, centro: [0, Y((h0 + h1) / 2), 0] });
   // parte de cima aberta na frente: do ângulo abre(h) de um lado até o outro, com a beirada virada para dentro
   const aberta = (cor, abre, h0, h1, d, mat) => {
     const nu = perto ? 30 : longe ? 12 : 18, nv = perto ? 14 : longe ? 5 : 8;
@@ -59,18 +64,19 @@ function montar({ veste = "camisa", manga, saia, shorts, meia, sapato = 0xe9e6df
   const POSE = { solto: [[.237, .999, -.009], [.242, .81, .04]], guarda: [[.235, 1.0, .11], [.135, 1.1, .235]], foto: [[.24, 1.1, .16], [.085, 1.36, .235]], prece: [[.225, 1.02, .1], [.03, 1.12, .225]] };
   function mao(q, F, N, pose, cabo) { return maoDe(k, pele, q, F, N, pose, cabo, C.mao * 1.2 * (fem ? .92 : 1)); }
   // manga inteira, do ombro ao punho; curta: a manga acaba antes do cotovelo e aparece o braço
-  function mangas(cor, { grosso = 1, curta = 0, punho = null, panoPunho, mat, abre = 0, larguraPunho = 1.16 } = {}) {
+  function mangas(cor, { grosso = 1, curta = 0, punho = null, panoPunho, mat, abre = 0, larguraPunho = 1.16, ombro = cor } = {}) {
     for (const l of [-1, 1]) {
-      const livre = solto && !(braco === "guarda" && l > 0), [c0, m0] = POSE[livre ? "solto" : braco], folga = (grosso - 1) * .03, L = ([x, y, w]) => [l * (x + (livre ? abre + folga : 0)), y, w], { x, y } = C.omb, o = [l * x, y, 0], e = L(c0), m = L(m0), r = C.rb * grosso, dentro = [l * x * .55, y - .012, 0], passos = perto ? 7 : longe ? 2 : 3;
+      const alto = C.omb.y + (grosso - 1) * .05; const cava = ombro !== cor; k.tubo(ombro, [[l * .045, alto + .042, -.012], [l * .1, alto + .024, -.006], [l * (cava ? .142 : .15), alto, 0]], [.036, .047, C.rb * grosso * (cava ? 1.3 : 1.14)], { n: cava ? 18 : 14, passos: perto ? 4 : 2, mat, oco: cava && medio }); // do pescoço ao ombro, sem degrau
+      const livre = solto && !(braco === "guarda" && l > 0), [c0, m0] = POSE[livre ? "solto" : braco], folga = (grosso - 1) * .03, L = ([x, y, w]) => [l * (x + (livre ? abre + folga : 0)), y, w], { x, y } = C.omb, o = [l * x, y, 0], e = L(c0), m = L(m0), r = C.rb * grosso, dentro = [l * x * .62, y - .034, 0], passos = perto ? 7 : longe ? 2 : 3;
       k.na(livre ? par(BRACO, l) : CORPO, () => {
         const d = V(...m).sub(V(...e)).normalize(), ao = (t) => V(...m).addScaledVector(d, t).toArray(), n = longe ? 18 : 14;
         if (curta) {
           const R = C.rb * (fem ? .86 : .96), fim = o.map((v, i) => mistura(v, e[i], curta)); k.tubo(pele, [o, e, m], [R * .84, R * .82, R * .62], { n: 13, passos: perto ? 5 : 2 });
-          k.tubo(cor, [dentro, o, fim], [r * 1.12, r * 1.18, r * 1.24], { n, passos: perto ? 5 : 2, oco: medio, mat });
+          k.tubo(cor, [dentro, o, fim], [r * .95, r * 1.14, r * 1.24], { n, passos: perto ? 5 : 2, oco: medio, mat });
           if (perto) k.tubo(escurece(cor, .82), [fim.map((v, i) => mistura(v, o[i], .1)), fim.map((v, i) => mistura(v, o[i], -.02))], [r * 1.27, r * 1.27], { n: 14, reta: true, oco: true, mat });
         } else {
-          k.tubo(cor, [dentro, o, e, m], [r * 1.12, r * 1.18, r * 1.04, r * .97], { n, passos, dobra: perto ? (t, w) => 1 + .12 * Math.sin(t * 40 + Math.sin(w) * 1.6) * Math.exp(-(((t - .66) / .17) ** 2)) : null, mat, oco: medio });
-          if (punho !== null && medio) k.tubo(punho, [ao(-.022), ao(.012)], [r * larguraPunho * (panoPunho === "ribana" ? 1.12 : 1), r * larguraPunho * .96], { n: 14, reta: true, oco: true, mat: panoPunho, passos: 1 });
+          k.tubo(cor, [dentro, o, e, m], [r * .95, r * 1.12, r * 1.04, r * .97], { n, passos, dobra: perto ? (t, w) => 1 + .12 * Math.sin(t * 40 + Math.sin(w) * 1.6) * Math.exp(-(((t - .66) / .17) ** 2)) : null, mat, oco: medio });
+          if (punho !== null && medio) k.tubo(punho, [ao(-.022), ao(.012)], [r * larguraPunho * (panoPunho === "ribana" ? 1.12 : 1), r * larguraPunho * .96], { n: 14, reta: true, oco: true, rente: true, mat: panoPunho, passos: 1 });
         }
       });
       const q = { m: V(...m).addScaledVector(d_(e, m), curta ? 0 : .008).toArray(), l };
@@ -125,9 +131,9 @@ function montar({ veste = "camisa", manga, saia, shorts, meia, sapato = 0xe9e6df
   else {
     const base = TRONCO[fem ? "mulher" : "homem"];
     if (veste === "moletom") moletom(); else if (veste === "acolchoado") acolchoado(); else if (["jaqueta", "cardigan", "terno", "colegial", "colete", "casaco"].includes(veste)) sobreposta(base); else simples(base);
-    if (saia && veste !== "vestido") { const casacoLongo = veste === "casaco"; saiaDe(calca, .06, casacoLongo ? .36 : veste === "colegial" ? .46 : .4, C.L * .98, casacoLongo ? .19 : .235, veste === "colegial" || veste === "camisa" || trico ? 13 : 0); anel(.07, .03, .006, escurece(calca, .8)); }
-    if (veste === "vestido") saiaDe(roupa, .2, .38, C.L * .9, .25, 0, "algodao");
-    if (saia) pernasNuas(); else if (shorts) { pernasNuas(); calcas(calca, .0, .93, { ate: .43 }); } else if (!suspensorio) calcas(calca, .0, .93, { vinco: formal || idoso ? .07 : 0, barra: ["moletom", "camisa", "camiseta"].includes(veste) && !idoso && !trico ? de(CALCA, 1.7) : null });
+    if (saia && veste !== "vestido") { const casacoLongo = veste === "casaco"; saiaDe(calca, .06, casacoLongo ? .36 : veste === "colegial" ? .46 : .4, C.L * .98, casacoLongo ? .19 : .235, veste === "colegial" || veste === "camisa" || trico ? 13 : 0); if (veste === "camisa" || veste === "camiseta") anel(.07, .03, .006, escurece(calca, .8)); }
+    if (veste === "vestido") saiaDe(roupa, .2, .38, C.L * .97, .25, 0, "algodao");
+    if (saia) pernasNuas(); else if (shorts) { pernasNuas(); calcas(calca, .0, .93, { ate: .43 }); } else if (!suspensorio && !cinto) calcas(calca, .0, .93, { vinco: formal || idoso ? .07 : 0, barra: ["moletom", "camisa", "camiseta"].includes(veste) && !idoso && !trico ? de(CALCA, 1.7) : null });
     pes();
   }
 
@@ -137,31 +143,40 @@ function montar({ veste = "camisa", manga, saia, shorts, meia, sapato = 0xe9e6df
     virada(cor, (v) => { const a = ang(v, 7 + aberto * 400); return [Math.sin(a) * R, y + mistura(.05, .012, v ** 2), -.0 + Math.cos(a) * R * (1 + .16 * v)]; },
       (v) => { const a = ang(v, 30 + aberto * 700), r = R * (1.4 + .16 * v), q = Math.max(0, (v - .55) / .45); return [Math.sin(a) * r, y + .006 - .066 * q ** 1.4, mistura(Math.cos(a) * r, z(.045, y - .05) + .016, q ** 1.5)]; }, .006, undefined);
   }
+  // gola de camisa sem gravata: em pé atrás, dobrada por fora, com as pontas caídas sobre o peito
+  function golaDeCamisa(cor, aberta = 0) {
+    if (longe) return; const R = C.pesc * 1.36, y = Y(1), ang = (v, fim) => (184 - (184 - fim) * v) * G;
+    virada(cor, (v) => { const a = ang(v, aberta - 3); return [Math.sin(a) * R, y + mistura(.068, .008, v ** 2), Math.cos(a) * R * (1 + .2 * v)]; },
+      (v) => { const a = ang(v, 34 + aberta), r = R * (1.62 + .1 * v), q = Math.max(0, (v - .5) / .5), Q = y + .03 - .088 * q ** 1.5; return [Math.sin(a) * r, Q, mistura(Math.cos(a) * r * .95, z(.07, Q) + .02, q ** 1.5)]; }, .008, undefined);
+  }
   function gravataDe(cor) { const y = Y(.97); k.bola(cor, 0, y, z(0, y) + .02, .019, .018, .013, { n: 11, e: 3, mat: "seda" }); const v = [.94, .8, .62, .46]; fita(cor, v.map((h, i) => [[0, Y(h), z(0, Y(h)) + .013], [0, .1, 1]]), .04, .009, "seda"); if (perto) k.bola(cor, 0, Y(.43), z(0, Y(.43)) + .012, .017, .02, .005, { n: 6, mat: "seda" }); }
   function laco(cor, grande = 1) { const y = Y(.955), w = Math.max(z(0, y), C.pesc) + .022; for (const l of [-1, 1]) k.em(0, y, w, 0, l * .25, 0, () => k.chapa(cor, (u, v) => V(l * v * .058 * grande, (u - .5) * mistura(.02, .062, Math.sin(v * 1.9)) * grande, 0), .013, { nu: 6, nv: 5, mat: "seda" })); k.bola(escurece(cor, .8), 0, y, w + .006, .014 * grande, .016 * grande, .013, { n: 10, mat: "seda" }); }
   function zipe(cor, h0, h1) { if (perto) noCorpo(cor, [[0, h0], [0, mistura(h0, h1, .5)], [0, h1]], .012, .006, .012); }
 
   function simples(base) { // camiseta, camisa, farda, vestido
-    vestir(base); const noCos = suspensorio || veste === "vestido"; tronco(roupa, suspensorio ? .17 : noCos ? -.02 : saia ? .055 : veste === "camisa" ? -.1 : -.12);
+    vestir(base); const noCos = suspensorio || veste === "vestido"; tronco(roupa, suspensorio ? .17 : cinto ? .04 : noCos ? .17 : saia ? .055 : veste === "camisa" ? -.1 : -.12);
     const curta = !manga && veste === "camiseta" || veste === "vestido";
     if (veste === "camiseta" && !trico) { if (medio) { k.torno(escuroR, [[C.pesc * 1.2, Y(1.02)], [C.pesc * 1.62, Y(1.015)], [C.pesc * 1.66, Y(1.035)], [C.pesc * 1.3, Y(1.06)]], .95, { n: 22, passos: 1 }); anel(-.105, .022, .003, escurece(roupa, .86)); } }
     if (trico) { k.torno(de(ROUPA, 1.35), [[C.pesc * 1.1, Y(1.0)], [C.pesc * 1.75, Y(1.005)], [C.pesc * 1.72, Y(1.07)], [C.pesc * 1.15, Y(1.08)]], .96, { n: 24, passos: 1, mat: "ribana" }); anel(-.08, .05, .006, de(ROUPA, 1.35), "ribana");
       if (perto) { for (const s of [-1, 1]) for (const g of [17, 44]) noCorpo(de(ROUPA, 1.7), [[s * g, .86], [s * g, .5], [s * g, .02]], .008, .007, .002); for (let i = 0; i < 9; i++) for (const s of [-1, 1]) { const h = .86 - i * .092; noCorpo(de(ROUPA, 1.6), [[s * 8, h, s > 0 ? .004 : 0], [0, h - .046, .004], [-s * 8, h - .092, s > 0 ? 0 : .004]], .013, .012, .003); } } }
     if (veste === "camisa") {
-      colarinho(suspensorio ? BRANCO : de(ROUPA, 1.04)); if (medio) noCorpo(de(ROUPA, .92), [[0, .88], [0, .6], [0, .3], [0, suspensorio ? .24 : -.09]], .026, .005, .002); for (let i = 0; i < (borboleta ? 3 : 5); i++) botao(0xf2efe6, 0, .84 - i * .19);
-      if (perto && !suspensorio && !bolsa) k.em(...S(-32, .66, .004), 0, -32 * G, 0, () => { k.bola(de(ROUPA, .94), 0, 0, 0, .034, .038, .006, { n: 14, e: 7 }); k.bola(de(ROUPA, .84), 0, .032, .003, .035, .009, .006, { n: 12, e: 7 }); }); // bolso
-      if (!suspensorio) anel(-.09, .02, .003, de(ROUPA, .85));
+      if (suspensorio) colarinho(BRANCO); else golaDeCamisa(de(ROUPA, 1.1));
+      const fim = suspensorio ? .24 : cinto ? .1 : saia ? .08 : -.09; if (medio) retalho(de(ROUPA, 1.06), 0, .93, fim, .034, .009, { nv: perto ? 14 : 6, nu: 4 }); for (let i = 0; i < (borboleta ? 3 : 5); i++) botao(0xf2efe6, 0, .84 - i * (cinto || saia ? .165 : .19), .012);
+      if (perto && !suspensorio && !bolsa) { retalho(de(ROUPA, .95), 33, .7, .49, .07, .009, { bico: .035 }); retalho(de(ROUPA, 1.08), 33, .715, .665, .076, .013); botao(0xf2efe6, 33, .688, .016, .006); } // bolso com pala
+      if (!suspensorio && !cinto && !saia) anel(-.09, .02, .003, de(ROUPA, .85));
     }
     if (veste === "farda") { k.torno(de(ROUPA, .85), [[C.pesc * 1.1, Y(.99)], [C.pesc * 1.62, Y(1.0)], [C.pesc * 1.5, Y(1.1)], [C.pesc * 1.05, Y(1.1)]], .97, { n: 22, passos: 1 }); if (medio) noCorpo(de(ROUPA, .78), [[0, .96], [0, .5], [0, -.1]], .012, .006, .002); for (let i = 0; i < 5; i++) botao(OURO, 0, .87 - i * .2, .009, .01); anel(-.09, .03, .005, de(ROUPA, .75)); if (perto) k.bola(OURO, .03, Y(1.05), C.pesc * 1.45, .007, .007, .004, { n: 8 }); }
-    if (veste === "vestido") { if (medio) k.torno(acento, [[C.pesc * 1.25, Y(1.0)], [C.pesc * 1.75, Y(1.0)], [C.pesc * 1.7, Y(1.03)], [C.pesc * 1.3, Y(1.05)]], .96, { n: 22, passos: 1 }); if (medio) laco(acento, .8); anel(.21, .055, .014, acento); if (perto) k.em(...S(180, .22, .016), 0, Math.PI, 0, () => { for (const l of [-1, 1]) k.em(0, 0, 0, 0, 0, l * .5, () => k.chapa(acento, (u, v) => V(l * v * .085, (u - .5) * mistura(.02, .06, Math.sin(v * 1.9)), 0), .009, { nu: 6, nv: 5 })); }); }
-    mangas(roupa, { grosso: trico ? 1.1 : 1, curta: curta ? .62 : 0, punho: trico ? de(ROUPA, 1.35) : curta ? null : de(ROUPA, .9), panoPunho: trico ? "ribana" : undefined });
+    if (veste === "vestido") { if (medio) k.torno(acento, [[C.pesc * 1.25, Y(1.0)], [C.pesc * 1.75, Y(1.0)], [C.pesc * 1.7, Y(1.03)], [C.pesc * 1.3, Y(1.05)]], .96, { n: 22, passos: 1 }); if (medio) laco(acento, .8); anel(.2, .06, .022, acento); if (perto) k.em(...S(180, .21, .036), 0, Math.PI, 0, () => { for (const l of [-1, 1]) k.em(0, 0, 0, 0, 0, l * .5, () => k.chapa(acento, (u, v) => V(l * v * .085, (u - .5) * mistura(.02, .06, Math.sin(v * 1.9)), 0), .009, { nu: 6, nv: 5 })); }); }
+    mangas(roupa, { grosso: trico ? 1.1 : 1, curta: curta ? .62 : 0, punho: trico ? de(ROUPA, 1.35) : curta ? null : veste === "camisa" ? de(ROUPA, 1.06) : de(ROUPA, .9), larguraPunho: veste === "camisa" && !suspensorio ? 1.13 : 1.16, panoPunho: trico ? "ribana" : undefined });
     if (gravata && veste !== "colegial") gravataDe(gravata);
-    if (suspensorio) calcaAlta(); if (borboleta) laco(borboleta, 1);
+    if (suspensorio || cinto) calcaAlta(); if (borboleta) laco(borboleta, 1);
   }
-  function calcaAlta() { // calça de cintura alta e suspensórios de couro, que cruzam nas costas
-    const top = .25, claro = de(CALCA, 1.3), y = C.omb.y; calcas(calca, top - .02, 1.1, { vinco: .07 }); k.torno(calca, [[C.L * 1.02, Y(top - .1)], [C.L * 1.108, Y(top - .085)], [C.L * 1.138, Y(top - .03)], [C.L * 1.13, Y(top)], [C.L * 1.02, Y(top) - .002]], f, { n: 34, passos: 1, onda });
-    const Z = (x, q) => C.L * mistura(1.03, 1.135, Math.min(1, Math.max(0, (q - C.quad) / H / .16))) * f * Math.sqrt(Math.max(.01, 1 - (x / (C.L * 1.1)) ** 2)) + .004;
-    if (perto) { k.tubo(de(CALCA, .5), [[0, Y(top - .09), Z(0, Y(top - .09))], [.004, C.quad + .01, Z(0, C.quad + .01) - .002], [0, C.quad - .035, Z(0, C.quad) - .018]], [.0032, .0032], { n: 6 }); k.bola(OSSO, 0, Y(top - .043), C.L * 1.145 * f * 1.045, .011, .011, .006, { n: 12 }); for (const l of [-1, 1]) k.tubo(claro, [[l * .118, Y(top - .1), Z(.118, Y(top - .1)) + .002], [l * .142, C.quad + .012, Z(.142, C.quad + .012) + .002]], [.0045, .0045], { n: 7 }); }
+  function calcaAlta() { // calça de cintura alta, com cinto ou com suspensórios de couro, que cruzam nas costas
+    const top = cinto ? .14 : .25, W = cinto ? .945 : 1, claro = de(CALCA, 1.3), y = C.omb.y; calcas(calca, top - .02, 1.1 * W, { vinco: .07 }); k.torno(calca, [[C.L * 1.02 * W, Y(top - .1)], [C.L * 1.108 * W, Y(top - .085)], [C.L * 1.138 * W, Y(top - .03)], [C.L * 1.13 * W, Y(top)], [C.L * 1.02 * W, Y(top) - .002]], f, { n: 34, passos: 1, onda });
+    const Z = (x, q) => W * C.L * mistura(1.03, 1.135, Math.min(1, Math.max(0, (q - C.quad) / H / .16))) * f * Math.sqrt(Math.max(.01, 1 - (x / (C.L * 1.1)) ** 2)) + .004;
+    if (perto) { k.tubo(de(CALCA, .5), [[0, Y(top - .09), Z(0, Y(top - .09))], [.004, C.quad + .01, Z(0, C.quad + .01) - .002], [0, C.quad - .035, Z(0, C.quad) - .018]], [.0032, .0032], { n: 6 }); if (!cinto) k.bola(OSSO, 0, Y(top - .043), C.L * 1.145 * f * 1.045, .011, .011, .006, { n: 12 }); for (const l of [-1, 1]) k.tubo(claro, [[l * .118, Y(top - .1), Z(.118, Y(top - .1)) + .002], [l * .142, C.quad + .012, Z(.142, C.quad + .012) + .002]], [.0045, .0045], { n: 7 }); }
+    if (cinto) { const R = C.L * 1.085; k.torno(0x4a2f20, [[R - .02, Y(top - .085)], [R + .004, Y(top - .08)], [R + .007, Y(top - .045)], [R + .004, Y(top - .01)], [R - .02, Y(top - .005)]], f, { n: 34, passos: 1, onda, mat: "couro" }); if (perto) { const w = z(0, Y(top - .045)) * R / raio(Y(top - .045)) + .008; k.bola(OURO, 0, Y(top - .045), w, .026, .021, .006, { n: 14, e: 5 }); k.bola(0x4a2f20, 0, Y(top - .045), w + .003, .017, .012, .006, { n: 12, e: 5, mat: "couro" }); }
+      if (medio) for (const l of [-1, 1]) k.na(par(PERNA, l), () => k.tubo(calca, [[l * .088, .1, 0], [l * .088, .055, 0]], [.083, .085], { n: 18, reta: true, oco: true, chato: 1.1, lado: [1, 0, 0], passos: 1 })); return; }
     for (const l of [-1, 1]) { const L = ([x, a, b]) => [l * x, a, b]; fita(suspensorio, [[S(33, top + .1, .01), [.5, 0, 1]], [S(33, .45, .01), [.5, 0, 1]], [S(33, .65, .01), [.45, .1, 1]], [S(32, .84, .01), [.35, .3, 1]], [[.106, y + .045, .066], [0, .8, 1]], [[.11, y + .078, 0], [0, 1, 0]], [[.1, y + .05, -.075], [0, .8, -1]], [S(152, .82, .008), [.4, .2, -1]], [S(170, .62, .009), [.1, 0, -1]], [S(184, .52, l > 0 ? .008 : .013), [0, 0, -1]], [S(203, top + .1, .01), [-.4, 0, -1]]].map(([q, n]) => [L(q), L(n)]), .029, .008, "seda");
       if (medio) for (const [g, n] of [[33, [.5, 0, 1]], [204, [-.4, 0, -1]]]) { fita(0x5a3622, [[L(S(g, top + .1, .012)), L(n)], [L(S(g, top + .03, .013)), L(n)], [L(S(g, top - .05, .021)), L(n)]], .024, .007, "couro", 2); if (perto) { k.bola(OURO, ...L(S(g, top + .1, .015)), .018, .008, .007, { n: 10, e: 5, ry: l * g * G }); k.bola(OURO, ...L(S(g, top - .04, .026)), .0075, .0075, .005, { n: 10, ry: l * g * G }); } }
       if (medio) k.na(par(PERNA, l), () => k.tubo(calca, [[l * .088, .1, 0], [l * .088, .055, 0]], [.083, .085], { n: 18, reta: true, oco: true, chato: 1.1, lado: [1, 0, 0], passos: 1 })); }
@@ -189,28 +204,34 @@ function montar({ veste = "camisa", manga, saia, shorts, meia, sapato = 0xe9e6df
   }
   function sobreposta(base) { // uma peça por baixo e outra aberta por cima
     const dentro = fora ? roupa : formal ? blusa ? acento : 0xf4f2ec : veste === "colete" ? 0xe4ddcd : acento, cor = fora ?? roupa, beira = fora ? escurece(fora, .78) : escuroR, mat = fora ? "lona" : PANO_DA[veste];
+    const porFora = base.map(([r, h]) => [r + (h < 0 && saia ? .16 : h < .1 && saia ? .07 : .035), h - (h < 0 ? .04 : 0)]);
     vestir(base, longe ? -.014 : 0); tronco(dentro, -.06, "algodao");
     if (veste === "casaco") vestir([[1.34, -.72], [1.2, -.45], [1.1, -.14], [1.08, .1], [1.02, .35], [1.06, .6], [1.1, .75], [.94, .93], [.56, 1.04]]);
-    else if (veste === "jaqueta") vestir([[1.0, -.16], [1.07, -.1], [1.12, .02], [1.09, .3], [1.09, .6], [1.1, .77], [.94, .93], [.58, 1.04]]); else vestir(base.map(([r, h]) => [r + (h < 0 && saia ? .16 : h < .1 && saia ? .07 : .035), h - (h < 0 ? .04 : 0)]), .004);
-    const h0 = { casaco: -.7, jaqueta: -.13, terno: -.17, colegial: -.12, colete: -.06, cardigan: -.12 }[veste], a = { jaqueta: 19, cardigan: 13, terno: .4, colegial: .4, colete: 20, casaco: .4 }[veste], fecha = { terno: .42, colegial: .4, casaco: .52, cardigan: .5 }[veste] ?? -9, alto = { terno: 22, colegial: 22, casaco: 24, cardigan: 24, jaqueta: 25, colete: 26 }[veste];
+    else if (veste === "jaqueta") vestir([[1.0, -.16], [1.07, -.1], [1.12, .02], [1.09, .3], [1.09, .6], [1.1, .77], [.94, .93], [.58, 1.04]]); else vestir(porFora, .004);
+    const h0 = { casaco: -.7, jaqueta: -.13, terno: -.17, colegial: -.12, colete: -.06, cardigan: -.12 }[veste], a = { jaqueta: 19, cardigan: .4, terno: .4, colegial: .4, colete: 20, casaco: .4 }[veste], fecha = { terno: .42, colegial: .4, casaco: .52, cardigan: .56 }[veste] ?? -9, alto = { terno: 22, colegial: 22, casaco: 24, cardigan: 30, jaqueta: 25, colete: 26 }[veste];
     const abre = (h) => h < fecha ? a : mistura(a, alto, Math.min(1, (h - Math.max(fecha, .5)) / .42 > 0 ? (h - Math.max(fecha, .5)) / .42 : 0)); aberta(cor, abre, h0, 1.03, .01, mat);
     if (veste === "jaqueta") { for (const s of medio ? [1] : []) aberta(beira, abre, -.17, -.07, .016, "ribana"); }
     const beirada = (s, hs, larg, d = .015) => noCorpo(beira, hs.map((h) => [s * (abre(h) + 1.5), h]), larg, .008, d, mat);
     if (medio) for (const s of [-1, 1]) {
-      if (!formal && veste !== "casaco") beirada(s, [h0 + .02, .2, .5, .75, .94], .02); else if (s > 0) noCorpo(beira, [h0 + .02, mistura(h0, fecha, .33), mistura(h0, fecha, .66), fecha + .03].map((h) => [-1.5, h]), .007, .006, .014, mat); // o traspasse
+      if (!formal && veste !== "casaco" && veste !== "cardigan") beirada(s, [h0 + .02, .2, .5, .75, .94], .02); else if (s > 0 && veste !== "cardigan") noCorpo(beira, [h0 + .02, mistura(h0, fecha, .33), mistura(h0, fecha, .66), fecha + .03].map((h) => [-.6, h]), .016, .006, .014, mat); // o traspasse
       if (formal || veste === "casaco") { const g = (h) => s * (abre(h) + tabela(h, [[fecha, 2], [.8, 13], [.98, 10]])); fita(formal ? escurece(cor, 1.16) : escurece(cor, 1.08), [fecha + .02, .58, .74, .88, .98].map((h) => [S(g(h), h, .02), [s * .35, .1, 1]]), veste === "casaco" ? .062 : .05, .009, mat); } // lapela
-      if (perto) { const hb = veste === "casaco" ? -.05 : .08; noCorpo(beira, [[s * 34, hb], [s * 58, hb + .01]], .017, .008, .013, mat); if (veste === "terno" && s > 0) noCorpo(blusa ? BRANCO : 0xf4f2ec, [[34, .72], [47, .725]], .02, .006, .012, "seda"); }
+      if (perto && veste !== "cardigan") { const hb = veste === "casaco" ? -.05 : .08; noCorpo(beira, [[s * 34, hb], [s * 58, hb + .01]], .017, .008, .013, mat); if (veste === "terno" && s > 0) noCorpo(blusa ? BRANCO : 0xf4f2ec, [[34, .72], [47, .725]], .02, .006, .012, "seda"); }
     }
     if (formal || veste === "casaco") for (let i = 0; i < (veste === "casaco" ? 3 : 2); i++) botao(veste === "casaco" ? 0x3a2a20 : veste === "colegial" ? OURO : 0x15120f, 3, fecha - .04 - i * (veste === "casaco" ? .2 : .14), .018, .01);
     if (veste === "casaco" && medio) { anel(.3, .05, .017, beira, mat); if (perto) k.bola(0x3a2a20, ...S(0, .3, .027), .02, .026, .006, { n: 12, e: 5, mat: "couro" }); }
-    if (veste === "cardigan") { for (let i = 0; i < 4; i++) botao(OSSO, 13, .42 - i * .15, .02, .009); anel(-.09, .045, .012, beira, "ribana"); }
+    if (veste === "cardigan") { // fechado por cinco botões, com a barra de ribana que sobe pela frente e dá a volta no decote
+      const y = Y(1), d = .02; anel(-.09, .06, .012, beira, "ribana");
+      if (medio) { retalho(beira, 0, fecha + .03, h0 + .02, .04, .02, { mat: "ribana", nv: perto ? 12 : 6, nu: 4 }); for (const s of [-1, 1]) fita(beira, [[S(0, fecha - .02, d), [0, 0, 1]], [S(s * abre(.68), .68, d), [s * .25, .1, 1]], [S(s * abre(.8), .8, d), [s * .35, .2, 1]], [S(s * abre(.92), .92, d), [s * .4, .5, 1]], [[s * .083, y + .022, .02], [s * .5, 1, .3]], [[s * .066, y + .036, -.04], [s * .5, 1, -.3]], [[0, y + .036, -.075], [0, 1, -.5]]], .036, .014, "ribana"); }
+      for (let i = 0; i < 5; i++) botao(OSSO, 0, .5 - i * .135, .024, .0105);
+      if (perto) for (const s of [-1, 1]) { retalho(cor, s * 40, .2, .0, .088, .016, { mat, bico: .012 }); retalho(beira, s * 40, .235, .19, .092, .021, { mat: "ribana" }); }
+      vestir(base); golaDeCamisa(dentro, 3); if (perto) { retalho(escurece(dentro, .95), 0, .93, .5, .026, .008, { nu: 4, nv: 8 }); for (const h of [.86, .72]) botao(0xd8cdb8, 0, h, .011, .006); } vestir(porFora, .004); }
     if (veste === "colete" && medio) for (const s of [-1, 1]) for (const h of [.16, .62]) { k.em(...S(s * 42, h, .02), 0, s * 42 * G, 0, () => { k.bola(cor, 0, 0, 0, .042, h < .3 ? .046 : .036, .014, { n: 14, e: 6, mat }); if (perto) { k.bola(beira, 0, h < .3 ? .034 : .026, .006, .043, .014, .012, { n: 12, e: 6, mat }); k.bola(METAL, 0, h < .3 ? .027 : .019, .018, .006, .006, .003, { n: 8 }); } }); }
     if (gola !== undefined && fora) { // gola de outra cor, aberta sobre a jaqueta (a do Victor)
       const R = C.pesc * 1.75, y = Y(1); for (const l of [-1, 1]) fita(gola, [[[0, y + .04, -R - .01], [0, .8, -1]], [[l * R * .86, y + .038, -R * .5], [l * .9, .8, -.5]], [[l * R * 1.2, y + .02, R * .25], [l * .9, .9, .4]], [[l * .083, y - .026, z(.08, y - .03) + .022], [l * .5, .45, 1]], [[l * .078, y - .082, z(.078, y - .082) + .02], [l * .4, .1, 1]]], .066, .012, "ribana", 4); colarinho(de(ROUPA, .95), .004); for (let i = 0; i < 5; i++) botao(0x15120f, 0, .84 - i * .19, .004);
       if (perto) { for (let i = 0; i < 5; i++) botao(0x4a3a26, abre(0) + 3, .78 - i * .2, .02, .0095); k.em(...S(43, .64, .014), 0, 43 * G, 0, () => { k.bola(fora, 0, 0, 0, .037, .042, .007, { n: 14, e: 7, mat }); k.bola(beira, 0, .034, .004, .039, .013, .007, { n: 12, e: 7, mat }); }); } }
-    else if (!formal) { if (veste === "colete") { vestir(base); colarinho(0xe4ddcd); } else if (veste === "jaqueta" && medio) k.torno(beira, [[C.pesc * 1.3, Y(.97)], [C.pesc * 2.0, Y(.98)], [C.pesc * 1.85, Y(1.06)], [C.pesc * 1.35, Y(1.075)]], .97, { n: 24, passos: 1, mat: "ribana" }); }
+    else if (!formal) { if (veste === "colete") { vestir(base); golaDeCamisa(0xf0eadc, 2); } else if (veste === "jaqueta" && medio) k.torno(beira, [[C.pesc * 1.3, Y(.97)], [C.pesc * 2.0, Y(.98)], [C.pesc * 1.85, Y(1.06)], [C.pesc * 1.35, Y(1.075)]], .97, { n: 24, passos: 1, mat: "ribana" }); }
     if (formal) { colarinho(dentro); if (!blusa) { if (veste === "colegial" && saia) laco(gravata || 0xb83a3a, 1.1); else gravataDe(gravata || 0x7a2f3a); } else if (perto) k.bola(OURO, 0, Y(.97), z(0, Y(.97)) + .01, .006, .006, .004, { n: 8 }); }
-    mangas(veste === "colete" ? 0xe4ddcd : cor, { mat: veste === "colete" ? "algodao" : mat, grosso: veste === "casaco" || fora ? 1.16 : veste === "colete" ? 1 : 1.1, abre: veste === "casaco" || veste === "jaqueta" ? .012 : 0, punho: formal ? 0xf4f2ec : veste === "colete" ? 0xd4ccba : beira, larguraPunho: formal ? .87 : 1.08, panoPunho: formal || veste === "colete" ? "algodao" : veste === "cardigan" || veste === "jaqueta" && !fora ? "ribana" : mat });
+    mangas(veste === "colete" ? 0xe4ddcd : cor, { ombro: cor, mat: veste === "colete" ? "algodao" : mat, grosso: veste === "casaco" || fora ? 1.16 : veste === "colete" ? 1 : 1.1, abre: veste === "casaco" || veste === "jaqueta" ? .012 : 0, punho: formal ? 0xf4f2ec : veste === "colete" ? 0xd4ccba : beira, larguraPunho: formal ? .87 : 1.08, panoPunho: formal || veste === "colete" ? "algodao" : veste === "cardigan" || veste === "jaqueta" && !fora ? "ribana" : mat });
   }
   function quimonoInteiro() {
     const chao = C.quad * .1, h0 = (chao - C.quad) / H, ab = (h) => tabela(h, [[h0, -20], [-.5, -27], [.3, -36]]), sobe = (g) => .05 * Math.exp(-(((g - ab(h0)) / 26) ** 2)), claro = de(ROUPA, .8), forro = flor ? 0xd2453f : acento;
@@ -246,8 +267,8 @@ function montar({ veste = "camisa", manga, saia, shorts, meia, sapato = 0xe9e6df
       if (medio) { fita(V2, [[pe[0], [.5, 0, 1]], [pe[1], [.9, 0, .7]], [pe[2], [1, 0, 0]], [pe[3], [.8, 0, -.7]], [pe[4], [1, 0, -.4]]].map(([q, n]) => [L(q), L(n)]), .022, .007, "lona"); if (perto) k.bola(0x2a2b2f, ...L(S(40, .475, d + .005)), .027, .012, .008, { n: 12, e: 5, ry: l * 40 * G }); } }
   }
   if (bolsa) { // a tiracolo: a alça cruza o peito e as costas
-    const l = bolsaLado, alto = largo + (trico || veste === "cardigan" ? .014 : .004), b2 = escurece(bolsa, .78), d = .012 + largo, L = ([x, y, w]) => [l * x, y, w], y = C.omb.y, X = Math.max(raio(Y(-.05)), saia ? .2 : 0) + .032 + largo, yb = Y(-.14), zb = -.035;
-    fita(bolsa, [[[X - .012, yb + .06, zb + .06], [1, 0, .5]], [S(48, .18, d), [.8, 0, 1]], [S(22, .45, d), [.3, 0, 1]], [S(-6, .7, d), [-.1, .1, 1]], [S(-24, .88, d + .01), [-.3, .4, 1]], [[-.088, y + .05 + alto, .055], [-.2, .9, .5]], [[-.09, y + .062 + alto, .0], [-.2, 1, 0]], [[-.088, y + .05 + alto, -.055], [-.2, .9, -.5]], [S(204, .88, d + .01), [-.3, .4, -1]], [S(180, .65, d), [0, 0, -1]], [S(150, .35, d), [.5, 0, -1]], [[X - .012, yb + .06, zb - .07], [1, 0, -.5]]].map(([q, n]) => [L(q), L(n)]), trico ? .034 : .024, .007, "couro");
+    const l = bolsaLado, alto = largo + (trico || veste === "cardigan" ? .014 : .004), b2 = escurece(bolsa, .78), d = .012 + largo + (veste === "cardigan" ? .017 : 0), L = ([x, y, w]) => [l * x, y, w], y = C.omb.y, X = Math.max(raio(Y(-.05)), saia ? .2 : 0) + .032 + largo, yb = Y(-.14), zb = -.035;
+    fita(bolsa, [[[X - .012, yb + .06, zb + .06], [1, 0, .5]], [S(48, .18, d), [.8, 0, 1]], [S(35, .32, d), [.6, 0, 1]], [S(22, .45, d), [.3, 0, 1]], [S(8, .58, d), [.1, 0, 1]], [S(-6, .7, d), [-.1, .1, 1]], [S(-24, .88, d + .01), [-.3, .4, 1]], [[-.104, y + .054 + alto, .055], [-.2, .9, .5]], [[-.112, y + .07 + alto, .0], [-.3, 1, 0]], [[-.104, y + .054 + alto, -.055], [-.2, .9, -.5]], [S(204, .88, d + .01), [-.3, .4, -1]], [S(193, .77, d + .006), [-.2, .1, -1]], [S(181, .65, d + .006), [0, 0, -1]], [S(170, .54, d + .006), [.2, 0, -1]], [S(159, .43, d + .006), [.35, 0, -1]], [S(147, .32, d + .006), [.5, 0, -1]], [S(133, .18, d + .004), [.7, 0, -1]], [[X - .012, yb + .06, zb - .07], [1, 0, -.5]]].map(([q, n]) => [L(q), L(n)]), trico ? .034 : .024, .007, "couro");
     k.em(l * X, yb, zb, 0, 0, l * .06, () => { k.bola(bolsa, 0, 0, 0, .038, .088, .118, { n: 20, e: 4, mat: "couro" }); if (medio) k.bola(b2, l * .006, .03, 0, .039, .056, .121, { n: 18, e: 4, mat: "couro" }); if (perto) k.bola(OURO, l * .044, -.012, 0, .006, .013, .016, { n: 10, e: 4 }); });
   }
   if (camera) { // no peito, com a alça; a "a1" é a Canon A-1 preta que o Victor trouxe do Japão
