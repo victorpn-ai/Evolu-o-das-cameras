@@ -9,7 +9,7 @@ import { matriz, tela, textura } from "./base.js";
 
 export const PISO = 3.06, LARG = 34.5, FRENTE = -21, FUNDO = -53, ALTO = PISO + 8.6; // salão: piso, largura, paredes da frente e de trás, beiral
 export const PLANTA = {
-  salao: { x: 0, z: -36.5, w: 48.5, d: 43 }, portao: { x: 0, z: 54.4, w: 31.8, d: 18.6 }, pagode: { x: -57.5, z: 41.2 }, incensario: { x: .2, z: 8.7 },
+  salao: { x: 0, z: -36.5, w: 48.5, d: 43 }, portao: { x: 0, z: 54.4, w: 31.8, d: 18.6 }, pagode: { x: -57.5, z: 41.2 }, incensario: { x: .2, z: -.4 },
   fonte: { x: 9.35, z: 6.8, w: 10.3, d: 14 }, // a fonte onde se lavam as mãos (omizuya)
   barracas: [{ x: 10.1, z: 27.3, w: 9.8, d: 14.8 }, { x: -10.1, z: 27.3, w: 9.8, d: 14.6 }, { x: -9.6, z: 7.5, w: 8.4, d: 13.2 }], // papel da sorte, amuletos e incenso
   // Nakamise, a rua das lojas, e o portão Kaminarimon no fim dela. De verdade ela tem 250 m; aqui, uns 65.

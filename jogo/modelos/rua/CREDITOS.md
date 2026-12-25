@@ -70,3 +70,8 @@ coleção [ChrisWu132/real-3d-models](https://github.com/ChrisWu132/real-3d-mode
 | carro-coberto.glb | covered_car |
 | banqueta.glb | metal_stool_02 |
 | mesa-de-cafe.glb | outdoor_table_chair_set_01 |
+
+## Texturas do Sensō-ji (Poly Haven, CC0 1.0, domínio público)
+
+Em `jogo/texturas/templo`, preparadas por `ferramentas/templo/texturas.py`: fine_grained_wood, clay_plaster, granular_concrete,
+rock_tile_floor e concrete_pavement, de [Poly Haven](https://polyhaven.com).
