@@ -4,6 +4,7 @@ import * as THREE from "../../jogo/vendor/three.module.min.js";
 import { Kit, Cabeca, G, mistura, tabela, escurece } from "./formas.js";
 
 // cab: cabeça (raios e altura do centro); omb: ombro; quad: quadril; L: meia largura do tronco; br: braço; r: grossura de braço e perna; mao: tamanho da mão
+const ROSTO = [[21, 2, 11, -.0065], [22, 19, 9, .002], [36, -17, 14, .0085], [0, -5, 9, .004], [0, -27, 13, .003], [0, -41, 7, -.0025], [0, -56, 13, .007]]; // órbitas, sobrancelhas, testa, maçãs, nariz, boca, queixo
 export const ESTILOS = {
   1: { nome: "Os de hoje, melhorados", kit: { finura: .66 }, cab: { a: .143, b: .165, c: .15, e: 2.15, bochecha: .035, queixo: .2, y: 1.455 }, omb: { x: .15, y: 1.215 }, quad: .74, L: .172, fundo: .74, br: .46, rb: .05, rp: .07, mao: .036, pe: 1, pesc: .05 },
   2: { nome: "Estilo Mori-san", kit: { finura: .5, faceta: true }, cab: { a: .192, b: .197, c: .182, e: 2, bochecha: .09, queixo: .05, y: 1.335 }, omb: { x: .162, y: 1.07 }, quad: .56, L: .215, fundo: .84, br: .42, rb: .057, rp: .088, mao: .043, pe: 1.12, pesc: .07 },
@@ -11,37 +12,40 @@ export const ESTILOS = {
   4: { nome: "Kokeshi de madeira", corpo: 3, kit: { finura: .8 }, cab: { a: .238, b: .205, c: .225, e: 2.1, bochecha: .05, queixo: 0, y: .85 }, omb: { x: .15, y: .58 }, quad: .3, L: .18, fundo: 1, br: .24, rb: .036, rp: .06, mao: .04, pe: 1, pesc: .07 },
   5: { nome: "Amigurumi de crochê", corpo: 3, kit: { finura: .7 }, cab: { a: .262, b: .24, c: .24, e: 2.05, bochecha: .05, queixo: 0, y: .93 }, omb: { x: .12, y: .63 }, quad: .3, L: .19, fundo: .92, br: .28, rb: .057, rp: .082, mao: .054, pe: 1.2, pesc: .07 },
   6: { nome: "Bonequinho de blocos", corpo: 3, kit: { finura: .75, quina: 5 }, cab: { a: .225, b: .195, c: .19, e: 5, bochecha: 0, queixo: 0, y: 1.0 }, omb: { x: .165, y: .74 }, quad: .36, L: .172, fundo: .68, br: .33, rb: .05, rp: .072, mao: .05, pe: 1.05, pesc: .07 },
+  // a mistura pedida pelo Victor: a altura da 1 com o volume da 2. 7 é facetada; 8, a mesma escultura alisada
+  7: { nome: "Mistura facetada", corpo: 1, novo: true, kit: { finura: .62, faceta: true, relevo: 1.6, ao: .85 }, cab: { a: .143, b: .165, c: .15, e: 2.15, bochecha: .035, queixo: .2, y: 1.455, escultura: ROSTO, detalhe: 5 }, omb: { x: .15, y: 1.215 }, quad: .74, L: .172, fundo: .8, br: .46, rb: .05, rp: .07, mao: .037, pe: 1.05, pesc: .05 },
+  8: { nome: "Mistura lisa", corpo: 1, novo: true, kit: { finura: .72, relevo: 1.6, ao: .95 }, cab: { a: .143, b: .165, c: .15, e: 2.15, bochecha: .035, queixo: .2, y: 1.455, escultura: ROSTO, detalhe: 5 }, omb: { x: .15, y: 1.215 }, quad: .74, L: .172, fundo: .8, br: .46, rb: .05, rp: .07, mao: .037, pe: 1.05, pesc: .05 },
 };
 const corpoDo = (S) => ESTILOS[S].corpo || S;
 const mistura2 = (a, b, t) => new THREE.Color(a).lerp(new THREE.Color(b), t);
-const PELE = { 1: 0xe9b896, 2: 0xd8a07a, 3: 0xffcfb2, 4: 0xf8cda6, 5: 0xf6cdb0, 6: 0xf4c59c }, ROSA = { 1: 0xdc8c78, 2: 0xcf7560, 3: 0xf0907f, 4: 0xe08468, 5: 0xee9a8e, 6: 0xee9078 }, TINTA = 0x2a1a14, BRANCO = 0xfbf7ee;
+const PELE = { 1: 0xe9b896, 2: 0xd8a07a, 3: 0xffcfb2, 4: 0xf8cda6, 5: 0xf6cdb0, 6: 0xf4c59c, 7: 0xe6b28e, 8: 0xe6b28e }, ROSA = { 1: 0xdc8c78, 2: 0xcf7560, 3: 0xf0907f, 4: 0xe08468, 5: 0xee9a8e, 6: 0xee9078, 7: 0xd9826c, 8: 0xd9826c }, TINTA = 0x2a1a14, BRANCO = 0xfbf7ee;
 
 function montar(estilo, fn, clara = null, pele = estilo === 2 && clara || PELE[estilo]) {
-  const E = ESTILOS[estilo]; const F = corpoDo(estilo), k = new Kit(E.kit), g = new THREE.Group(), c = { k, E, s: estilo, pele, H: E.omb.y + .05 - E.quad };
+  const E = ESTILOS[estilo]; const F = corpoDo(estilo), k = new Kit(E.kit), g = new THREE.Group(), c = { k, E, s: E.novo ? 7 : estilo, pele, H: E.omb.y + .05 - E.quad };
   // tronco: [largura (1 = L), altura (0 quadril, 1 base do pescoço)]
   c.perfil = (l) => l.map(([r, h]) => [r * E.L, E.quad + h * c.H]);
-  c.vestir = (l) => { c.p = c.perfil(l); c.raio = (y) => tabela(y, c.p.map(([r, y]) => [y, r])); c.z = (x, y) => E.fundo * (E.kit.quina ? Math.max(.0004, c.raio(y) ** 5 - Math.abs(x) ** 5) ** .2 : Math.sqrt(Math.max(.0004, c.raio(y) ** 2 - x * x))); };
+  c.vestir = (l) => { c.p = c.perfil(l); c.raio = (y) => tabela(y, c.p.map(([r, y]) => [y, r])); c.onda = E.novo ? (a, y) => { const p = a - Math.PI, h = (y - E.quad) / c.H; return 1 + .05 * Math.exp(-((p / .95) ** 2) - ((h - .66) / .2) ** 2) - .04 * Math.exp(-(((Math.PI - Math.abs(p)) / .7) ** 2) - ((h - .3) / .2) ** 2) + (h > 0 ? .034 * Math.sin(p * 4 + h * 17) * Math.exp(-(((h - .3) / .28) ** 2)) : .022 * Math.cos(p * 7) * Math.min(1, -h * .8)); } : null; const fr = (x, y, l) => c.onda ? c.onda(l < 0 ? Math.asin(Math.max(-1, Math.min(1, x / c.raio(y)))) : Math.PI + Math.asin(Math.max(-1, Math.min(1, x / c.raio(y)))), y) : 1; c.z = (x, y, l = 1) => fr(x, y, l) * E.fundo * (E.kit.quina ? Math.max(.0004, c.raio(y) ** 5 - Math.abs(x) ** 5) ** .2 : Math.sqrt(Math.max(.0004, c.raio(y) ** 2 - x * x))); };
   c.y = (h) => E.quad + h * c.H;
   c.x = (f) => f * E.L;
   // braço: cotovelo e punho em medidas de braço, a partir do ombro
   c.braco = (l, cot, pun, cor, { grosso = 1, boca = 1, curta = 0 } = {}) => {
     const { x, y } = E.omb, o = [l * x, y, 0], P = ([a, b, d]) => [l * (x + a * E.br), y + b * E.br, d * E.br], e = P(cot), m = P(pun), r = E.rb * grosso, dentro = [l * x * .55, y - .012, 0];
     if (curta) k.tubo(pele, [o, e, m], [r * .8, r * .78, r * .62], { n: 12 });
-    k.tubo(cor, curta ? [dentro, o, [mistura(o[0], e[0], curta), mistura(o[1], e[1], curta), mistura(o[2], e[2], curta)]] : [dentro, o, e, m], curta ? [r * 1.1, r * 1.16, r * 1.2] : [r * 1.12, r * 1.16, r * 1.02, r * .95 * boca], { n: 14 });
+    k.tubo(cor, curta ? [dentro, o, [mistura(o[0], e[0], curta), mistura(o[1], e[1], curta), mistura(o[2], e[2], curta)]] : [dentro, o, e, m], curta ? [r * 1.1, r * 1.16, r * 1.2] : [r * 1.12, r * 1.16, r * 1.02, r * .95 * boca], { n: 14, passos: E.novo ? 7 : 5, dobra: E.novo && !curta ? (t, w) => 1 + .12 * Math.sin(t * 40 + Math.sin(w) * 1.6) * Math.exp(-(((t - .66) / .17) ** 2)) : null });
     const d = new THREE.Vector3(...m).sub(new THREE.Vector3(...e)).normalize(); return { e, m, d, l };
   };
   // mão: palma, dedos juntos e polegar; paz: dois dedos abertos
   c.mao = ({ m, d, l }, { paz = false, giro = 0, fecha = false } = {}) => {
     const r = E.mao, q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, -1, 0), d).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), giro));
     k.dentro(new THREE.Matrix4().compose(new THREE.Vector3(...m), q, new THREE.Vector3(1, 1, 1)), () => {
-      if (estilo === 1) k.tubo(pele, [[0, .02, 0], [0, -.03, 0]], [r * .7, r * .74], { n: 10, reta: true });
+      if (F === 1) k.tubo(pele, [[0, .02, 0], [0, -.03, 0]], [r * .7, r * .74], { n: 10, reta: true });
       k.bola(pele, 0, -r * (F === 3 ? .55 : 1.05), 0, r * (F === 3 ? .98 : .92), r * (F === 3 ? .95 : 1.1), r * (F === 3 ? .85 : .62), { n: 14 });
       k.tubo(pele, [[-l * r * .55, -r * .7, r * .25], [-l * r * 1.2, -r * 1.25, r * .4]], [r * .36, r * .28], { n: 8, reta: true });
-      if (paz && estilo < 4) for (const a of [-1, 1]) k.tubo(pele, [[a * r * .35, -r * 1.5, 0], [a * r * .95, -r * (F === 3 ? 2.4 : 3.1), 0]], [r * .34, r * .3], { n: 8, reta: true });
-      else if (estilo === 1) for (const [i, x] of [-.62, -.21, .21, .62].entries()) k.tubo(pele, fecha ? [[x * r, -r * 1.6, r * .1], [x * r, -r * 2.1, r * .5], [x * r, -r * 1.7, r * .95]] : [[x * r, -r * 1.5, 0], [x * r * 1.1, -r * (2.7 - Math.abs(i - 1.4) * .22), r * .18]], [r * .25, r * .2], { n: 8, reta: !fecha });
+      if (paz && (estilo < 4 || E.novo)) for (const a of [-1, 1]) k.tubo(pele, [[a * r * .35, -r * 1.5, 0], [a * r * .95, -r * (F === 3 ? 2.4 : 3.1), 0]], [r * .34, r * .3], { n: 8, reta: true });
+      else if (F === 1) for (const [i, x] of [-.62, -.21, .21, .62].entries()) k.tubo(pele, fecha ? [[x * r, -r * 1.6, r * .1], [x * r, -r * 2.1, r * .5], [x * r, -r * 1.7, r * .95]] : [[x * r, -r * 1.5, 0], [x * r * 1.1, -r * (2.7 - Math.abs(i - 1.4) * .22), r * .18]], [r * .25, r * .2], { n: 8, reta: !fecha });
     });
   };
-  c.perna = (l, cor, { barra = 1, abre = 1.08 } = {}) => { const x = E.L * .47, r = E.rp; k.tubo(cor, [[l * x * .9, E.quad + .05, 0], [l * x, E.quad * .55, .004], [l * x * abre, .085, 0]], [r * 1.12, r * .95, r * .84 * barra], { n: 14 }); return l * x * abre; };
+  c.perna = (l, cor, { barra = 1, abre = 1.08 } = {}) => { const x = E.L * .47, r = E.rp; k.tubo(cor, [[l * x * .9, E.quad + .05, 0], [l * x, E.quad * .55, .004], [l * x * abre, .085, 0]], [r * 1.12, r * .95, r * .84 * barra], { n: 14, passos: E.novo ? 7 : 5, dobra: E.novo ? (t, w) => 1 + .085 * Math.sin(t * 36 + Math.sin(w) * 1.8) * Math.exp(-(((t - .5) / .13) ** 2)) + .1 * Math.sin(t * 52 + Math.cos(w)) * Math.exp(-(((t - .93) / .09) ** 2)) : null }); return l * x * abre; };
   c.pe = (l, x, cor, sola) => { const p = E.pe; k.em(x, 0, .03, 0, l * .16, 0, () => { k.bola(cor, 0, .05 * p, .008, .052 * p, .05 * p, .098 * p, { n: 14, e: 2.4 }); if (sola !== undefined) k.bola(sola, 0, .017, .008, .057 * p, .018, .106 * p, { n: 14, e: 3 }); }); };
   c.pescoco = () => k.tubo(escurece(pele, .86), [[0, E.omb.y - .02, 0], [0, E.cab.y - E.cab.b * .75, 0]], [E.pesc * 1.06, E.pesc], { n: 12, reta: true });
   // cabeça num referencial próprio, inclinada
@@ -61,6 +65,10 @@ function olhos(c, C, [esq, dir], { cilios = false, iris = 0x4a2c1c } = {}) {
     if (S === 2) { const az = l * 21, el = 3.5; // relevo, como no Mori-san
       if (modo === "aberto") { C.bola(TINTA, az, el, -.002, .022, .031, .012, { n: 16 }); C.bola(0xffffff, az + 2, el + 3.5, .0068, .0072, .0078, .005, { n: 10 }); if (cilios) C.traco(TINTA, az, el, [[l * .014, .025], [l * .028, .034], [l * .04, .036]], .0095, { fora: .005 }); }
       else { const pts = [-1, -.6, 0, .6, 1].map((t) => { const p = C.plano(az, el)(t * .03, .022 * (1 - t * t) - .008, .003); return p.toArray(); }); c.k.tubo(TINTA, pts, [.006, .0072, .006], { n: 9, passos: 6 }); } }
+    if (S === 7) { const az = l * 21, el = 1; // olho em relevo dentro da órbita, com pálpebra
+      if (modo === "aberto") { C.oval(0xfffaf2, az, el, .0225, .0265, { n: 34, fora: .001, bojo: .004 }); C.oval(iris, az - l * 1, el - .3, .0185, .024, { n: 34, fora: .003, bojo: .0045 }); C.oval(0x120b08, az - l * 1, el, .0122, .0165, { n: 30, fora: .0072, bojo: .001 }); C.oval(0xffffff, az - l * 1, el, .0062, .0074, { fora: .0092, dx: .0062, dy: .0095 }); C.oval(0xffffff, az - l * 1, el, .003, .0034, { fora: .0088, dx: -.0065, dy: -.0105 });
+        const p = C.plano(az, el), L = [-1, -.55, 0, .55, 1].map((t) => p(t * .0255, .0285 * (1 - t * t * .62) - .002, .0052).toArray()); c.k.tubo(TINTA, L, [.0022, .004, .0036], { n: 7, passos: 4 }); if (cilios) c.k.tubo(TINTA, [p(l * .0235, .012, .005).toArray(), p(l * .037, .021, .006).toArray()], [.0036, .0012], { n: 6, reta: true }); }
+      else c.k.tubo(TINTA, [-1, -.55, 0, .55, 1].map((t) => C.plano(az, el)(t * .025, .017 * (1 - t * t) - .007, .0035).toArray()), [.0032, .0048, .0032], { n: 8, passos: 5 }); }
     if (S === 4) { const az = l * 26, el = -5; // pintado a pincel
       if (modo === "aberto") { C.oval(TINTA, az, el, .017, .021, { fora: .002 }); C.traco(TINTA, az, el, [[-.034, .01], [-.012, .0235], [.012, .0235], [.034, .01]], .0085, { ponta: .3 }); C.oval(0xffffff, az, el, .005, .006, { fora: .004, dx: .005, dy: .008 }); if (cilios) C.traco(TINTA, az, el, [[l * .03, .013], [l * .044, .02]], .007); }
       else C.traco(TINTA, az, el, [[-.034, -.006], [-.016, .012], [.016, .012], [.034, -.006]], .0095, { ponta: .3 }); }
@@ -79,15 +87,19 @@ const sobrancelhas = (c, C, cor, { sobe = 0, inclina = 0, grossa = 1 } = {}) => 
   if (S === 1) C.traco(cor, l * 21, 15.5 + sobe, [[-l * .023, -.002 - inclina], [0, .005], [l * .026, -.003 + inclina]], .0085 * grossa, { fora: .004 });
   if (S === 2) C.bola(cor, l * 21, 21 + sobe, .003, .033, .0095 * grossa, .011, { n: 14, rz: -l * (.2 + inclina * 20) });
   if (S === 3) C.traco(cor, l * 26, 15 + sobe, [[-l * .02, -.002 - inclina], [0, .005], [l * .022, -.004 + inclina]], .0115 * grossa, { fora: .004, ponta: .6 });
+  if (S === 7) { const p = C.plano(l * 22, 19.5 + sobe); c.k.tubo(cor, [[-l * .02, -.001 - inclina], [l * .003, .0055], [l * .025, -.002 + inclina]].map(([x, y]) => p(x, y, .002).toArray()), [.0038 * grossa, .005 * grossa, .0026 * grossa], { n: 8, passos: 4, chato: .8 }); }
   if (S === 4) C.traco(cor, l * 26, 13 + sobe, [[-l * .026, -.004 - inclina], [0, .006], [l * .03, -.006 + inclina]], .009 * grossa, { fora: .004, ponta: .3 });
   if (S === 5) C.traco(cor, l * 29, 15 + sobe, [[-l * .02, -.002 - inclina], [0, .005], [l * .022, -.003 + inclina]], .013 * grossa, { fora: .006, ponta: .8 });
   if (S === 6) C.traco(cor, l * 25, 17 + sobe * .5, [[-l * .022, 0], [0, .002], [l * .024, -.002]], .012 * grossa, { fora: .004, ponta: .9 }); } };
-const bochechas = (c, C) => { for (const l of [-1, 1]) { if (c.s === 1) C.oval(ROSA[1], l * 35, -15, .021, .013, { fora: .0012, mat: "corado" }); if (c.s === 2) C.bola(ROSA[2], l * 38, -18, -.003, .031, .021, .014, { n: 14 }); if (c.s === 3) C.oval(ROSA[3], l * 45, -23, .034, .021, { fora: .0015, mat: "corado" }); if (c.s === 4) C.oval(ROSA[4], l * 43, -21, .03, .03, { fora: .0015, mat: "corado" }); if (c.s === 5) C.oval(ROSA[5], l * 46, -21, .034, .026, { fora: .004, bojo: .006 }); if (c.s === 6) C.oval(ROSA[6], l * 41, -20, .026, .017, { fora: .0015, mat: "corado" }); } };
-const nariz = (c, C, g = 1) => { if (c.s === 1) C.bola(escurece(c.pele, .98), 0, -8, .001, .0145 * g, .0165 * g, .015 * g, { n: 12 }); if (c.s === 2) C.bola(mistura2(c.pele, ROSA[2], .55), 0, -8, .004, .0235 * g, .021 * g, .022 * g, { n: 14 }); if (c.s === 3) C.bola(escurece(c.pele, .96), 0, -15, -.001, .012 * g, .0085 * g, .009 * g, { n: 10 }); if (c.s === 4) C.traco(0xa8683c, 0, -11, [[-.007, 0], [0, -.004], [.007, 0]], .005 * g); if (c.s === 5) C.bola(mistura2(c.pele, ROSA[5], .45), 0, -13, .002, .016 * g, .012 * g, .012 * g, { n: 10 }); };
-const orelhas = (c, C) => { if (c.s === 4) return; const E = c.E.cab; for (const l of [-1, 1]) { const k = c.s >= 3 ? 1.25 : c.s === 2 ? 1.25 : 1; C.bola(c.pele, l * 91, c.s >= 3 ? -10 : -3, -.004, .012 * k * 1.3, .032 * k, .023 * k, { n: 12, ry: 0 }); C.bola(escurece(c.pele, .8), l * 88, c.s >= 3 ? -10 : -3, .009 * k, .006, .018 * k, .012 * k, { n: 10, ry: 0 }); } };
+const bochechas = (c, C) => { for (const l of [-1, 1]) { if (c.s === 7) C.oval(ROSA[7], l * 36, -15, .0235, .0165, { fora: .0006, bojo: .0042, mat: "corado" }); if (c.s === 1) C.oval(ROSA[1], l * 35, -15, .021, .013, { fora: .0012, mat: "corado" }); if (c.s === 2) C.bola(ROSA[2], l * 38, -18, -.003, .031, .021, .014, { n: 14 }); if (c.s === 3) C.oval(ROSA[3], l * 45, -23, .034, .021, { fora: .0015, mat: "corado" }); if (c.s === 4) C.oval(ROSA[4], l * 43, -21, .03, .03, { fora: .0015, mat: "corado" }); if (c.s === 5) C.oval(ROSA[5], l * 46, -21, .034, .026, { fora: .004, bojo: .006 }); if (c.s === 6) C.oval(ROSA[6], l * 41, -20, .026, .017, { fora: .0015, mat: "corado" }); } };
+const nariz = (c, C, g = 1) => { if (c.s === 7) { C.bola(mistura2(c.pele, ROSA[7], .38), 0, -9, .004, .0175 * g, .015 * g, .017 * g, { n: 18 }); } if (c.s === 1) C.bola(escurece(c.pele, .98), 0, -8, .001, .0145 * g, .0165 * g, .015 * g, { n: 12 }); if (c.s === 2) C.bola(mistura2(c.pele, ROSA[2], .55), 0, -8, .004, .0235 * g, .021 * g, .022 * g, { n: 14 }); if (c.s === 3) C.bola(escurece(c.pele, .96), 0, -15, -.001, .012 * g, .0085 * g, .009 * g, { n: 10 }); if (c.s === 4) C.traco(0xa8683c, 0, -11, [[-.007, 0], [0, -.004], [.007, 0]], .005 * g); if (c.s === 5) C.bola(mistura2(c.pele, ROSA[5], .45), 0, -13, .002, .016 * g, .012 * g, .012 * g, { n: 10 }); };
+const orelhas = (c, C) => { if (c.s === 4) return; const E = c.E.cab; for (const l of [-1, 1]) { const k = c.s >= 3 && c.s < 7 ? 1.25 : c.s === 2 ? 1.25 : 1; C.bola(c.pele, l * 91, c.s >= 3 && c.s < 7 ? -10 : -3, -.004, .012 * k * 1.3, .032 * k, .023 * k, { n: 12, ry: 0 }); C.bola(escurece(c.pele, .8), l * 88, c.s >= 3 && c.s < 7 ? -10 : -3, .009 * k, .006, .018 * k, .012 * k, { n: 10, ry: 0 }); } };
 // boca: "sorriso" (traço), "aberta" (meia-lua com língua ou dentes)
 function boca(c, C, modo, { dx = 0, cor = 0x8c3a34 } = {}) {
   if (c.s === 4) { if (modo === "aberta") C.oval(0xcf3f35, 0, -28, .0135, .009, { fora: .0025 }); return C.traco(0xb8352c, 0, -27, [[-.026, .009], [-.012, -.001], [.012, -.001], [.026, .009]], .007, { fora: .004 }); }
+  if (c.s === 7) { const p = C.plano(0, -28), k = c.k, W = .0265, arco = (y, f) => [-1, -.5, 0, .5, 1].map((t) => p(t * W, y * (1 - t * t) + .007, f).toArray());
+    if (modo === "sorriso") return k.tubo(cor, arco(-.011, .003), [.002, .0036, .002], { n: 7, passos: 4 });
+    C.oval(0x641d1e, 0, -28, W * .98, .0225, { topo: 0, dy: .007, n: 30, fora: .003 }); C.oval(0xdc7469, 0, -28, W * .56, .0095, { dy: -.0065, fora: .0046, bojo: .0012 }); if (modo === "dentes") C.oval(BRANCO, 0, -28, W * .86, .0085, { topo: 0, dy: .0065, fora: .005, bojo: .0012 }); const labio = mistura2(c.pele, 0xb84a44, .55); k.tubo(labio, arco(-.0235, .0035), [.002, .0036, .002], { n: 7, passos: 5 }); return k.tubo(labio, arco(.0015, .0035), [.002, .0032, .002], { n: 7, passos: 4 }); }
   if (c.s === 5) return C.traco(0xb04a44, 0, -25, [[-.034, .012], [-.018, -.005], [.018, -.005], [.034, .012]], .011, { fora: .006, ponta: .8 });
   const el = { 1: -27, 2: -28, 3: -26, 6: -24 }[c.s], w = { 1: .024, 2: .031, 3: .036, 6: .034 }[c.s], g = { 1: .0055, 2: .008, 3: .0095, 6: .009 }[c.s];
   if (modo === "sorriso") C.traco(cor, 0, el, [[-w, .006], [-w * .5, -.003], [w * .5, -.003], [w + dx, .007 + dx * .4]], g, { ponta: .6 });
@@ -104,8 +116,9 @@ export function aoi(S) { // no 2, a pele de cada um varia em volta da do Mori-sa
     if (Q === 4) VESTES.aoi(c); else {
     c.vestir([[1.02, -E.quad / c.H + .06], [1.0, -.7 * E.quad / c.H], [.98, 0], [.93, .4], [1.02, .72], [.86, .93], [.5, 1.04]]);
     const chao = E.quad * .1;
-    k.torno(0xffffff, [[.001, chao], [E.L * (S === 3 ? 1.22 : .98), chao], [E.L * (S === 3 ? 1.24 : 1.02), chao + .02], [E.L * (S === 3 ? 1.16 : 1.03), E.quad * .6], [E.L * 1.0, E.quad], [E.L * .93, c.y(.4)], [E.L * 1.0, c.y(.72)], [E.L * .84, c.y(.93)], [E.pesc * 1.25, c.y(1.03)], [.001, c.y(1.05)]], f, { n: 32, mat: "bolinhas", uv: bolinhas });
+    k.torno(0xffffff, [[.001, chao], [E.L * (S === 3 ? 1.22 : .98), chao], [E.L * (S === 3 ? 1.24 : 1.02), chao + .02], [E.L * (S === 3 ? 1.16 : 1.03), E.quad * .6], [E.L * 1.0, E.quad], [E.L * .93, c.y(.4)], [E.L * 1.0, c.y(.72)], [E.L * .84, c.y(.93)], [E.pesc * 1.25, c.y(1.03)], [.001, c.y(1.05)]], f, { n: 32, passos: E.novo ? 5 : 3, onda: c.onda, mat: "bolinhas", uv: bolinhas });
     k.torno(0x274f79, [[E.L * (S === 3 ? 1.24 : 1.0), chao - .004], [E.L * (S === 3 ? 1.27 : 1.04), chao + .012], [E.L * (S === 3 ? 1.25 : 1.04), chao + .03]], f, { n: 32 }); // barra
+    if (E.novo) k.tira(0x24486f, [[-.02, c.y(.2)], [-.052, E.quad * .62], [-.075, chao + .015]], .02, (x, y) => c.z(x, y), .009);
     // obi, com o cordão e o broche
     const [o0, o1] = S === 3 ? [.2, .62] : [.24, .6]; k.torno(CREME, [[E.L * .9, c.y(o0)], [E.L * 1.05, c.y(o0) + .008], [E.L * 1.04, c.y((o0 + o1) / 2)], [E.L * 1.08, c.y(o1) - .008], [E.L * .92, c.y(o1)]], f * 1.03, { n: 32 });
     const om = c.y((o0 + o1) / 2); k.torno(VERM, [[E.L * 1.02, om - .013], [E.L * 1.085, om], [E.L * 1.02, om + .013]], f * 1.04, { n: 32 }); k.bola(OURO, 0, om, E.L * 1.09 * f * 1.04, .021, .019, .012, { n: 12 });
@@ -150,7 +163,7 @@ export function okada(S) {
     const { k, E } = c, f = E.fundo;
     if (Q === 4) VESTES.okada(c); else {
     const w = S === 1 ? 1.02 : 1.0; c.vestir([[.9 * w, 0], [1.06 * w, .2], [1.06 * w, .5], [1.0, .75], [.84, .93], [.5, 1.04]]);
-    k.torno(0xffffff, [[.001, c.y(-.03)], ...c.p, [.001, c.y(1.06)]], f, { n: 32, mat: "xadrez", uv: xadrez });
+    k.torno(0xffffff, [[.001, c.y(-.03)], ...c.p, [.001, c.y(1.06)]], f, { n: 32, passos: E.novo ? 5 : 3, onda: c.onda, mat: "xadrez", uv: xadrez });
     // calça de cintura alta, cinto e suspensórios
     k.torno(CALCA, [[.001, E.quad - (S === 3 ? .1 : .085)], [E.L * .78, E.quad - .06], [E.L * 1.03, E.quad + .02], [E.L * 1.13, c.y(.13)], [E.L * 1.16, c.y(.24)], [E.L * 1.1, c.y(.262)]], f * 1.01, { n: 32 });
     for (const l of [-1, 1]) for (const costas of [1, -1]) { k.tira(VINHO, [[l * c.x(.42), c.y(1.0)], [l * c.x(.55), c.y(.7)], [l * c.x(.5), c.y(.28)]], .03, (x, y) => c.z(x, y), .011, { costas }); if (costas > 0) k.bola(0xd9b25a, l * c.x(.5), c.y(.225), c.z(c.x(.5), c.y(.225)) + .02, .014, .014, .007, { n: 9 }); }
@@ -187,9 +200,9 @@ export function kenta(S) {
     const { k, E } = c, f = E.fundo, esc = escurece(AMAR, .74);
     if (Q === 4) VESTES.kenta(c); else {
     c.vestir([[1.04, -.03], [1.09, .06], [1.14, .16], [1.1, .45], [1.04, .75], [.88, .93], [.5, 1.04]]);
-    k.torno(AMAR, [[.001, c.y(-.03)], ...c.p, [.001, c.y(1.06)]], f, { n: 32 }); k.torno(esc, [[E.L * .9, c.y(-.09)], [E.L * 1.02, c.y(-.08)], [E.L * 1.06, c.y(-.02)], [E.L * 1.085, c.y(.045)], [E.L * 1.0, c.y(.06)]], f * 1.01, { n: 32, onda: S === 1 ? (a) => 1 + .012 * Math.cos(a * 32) : null });
+    k.torno(AMAR, [[.001, c.y(-.03)], ...c.p, [.001, c.y(1.06)]], f, { n: 32, passos: E.novo ? 5 : 3, onda: c.onda }); k.torno(esc, [[E.L * .9, c.y(-.09)], [E.L * 1.02, c.y(-.08)], [E.L * 1.06, c.y(-.02)], [E.L * 1.085, c.y(.045)], [E.L * 1.0, c.y(.06)]], f * 1.01, { n: 32, onda: E.novo ? (a, y) => c.onda(a, y) * (1 + .014 * Math.cos(a * 16)) : S === 1 ? (a) => 1 + .012 * Math.cos(a * 32) : null });
     // bolso canguru, capuz e cordões
-    const zf = (x, y) => c.z(x, y); k.tira(escurece(AMAR, .87), [[0, c.y(.4)], [0, c.y(.24)], [0, c.y(.1)]], E.L * 1.1, zf, .012);
+    const zf = (x, y) => c.z(x, y); k.tira(escurece(AMAR, .87), [[0, c.y(.4)], [0, c.y(.24)], [0, c.y(.1)]], E.L * 1.1, zf, .012); if (E.novo) for (const l of [-1, 1]) k.tira(esc, [[l * E.L * .34, c.y(.4)], [l * E.L * .5, c.y(.25)]], .012, zf, .014);
     k.em(0, c.y(1.0), -.012, .2, 0, 0, () => { const R = E.pesc * 1.45, r = E.pesc * .62; k.tubo(AMAR, [0, 40, 80, 120, 160, 200, 240, 280, 320, 359].map((a) => [Math.sin(a * G) * R * 1.12, .006 - .012 * Math.cos(a * G), Math.cos(a * G) * R]), [r * .8, r, r * 1.2, r, r * .8], { n: 12, passos: 3 }); });
     k.bola(AMAR, 0, c.y(.9), -E.L * f * .82, E.L * .62, E.L * .5, E.L * .34, { n: 18 });
     // mochila e alças
@@ -205,7 +218,7 @@ export function kenta(S) {
     c.mao(A, { paz: true, giro: 0 }); c.mao(B, { fecha: true, giro: .4 });
     if (S < 3) c.pescoco(); }
     c.cabeca(-.03, .04, .1, (C) => {
-      const g = E.cab.a / .15; C.pele(c.pele); orelhas(c, C); olhos(c, C, ["aberto", "sorri"]); sobrancelhas(c, C, CAB, { grossa: 1.35, sobe: 2 }); bochechas(c, C); nariz(c, C, 1); boca(c, C, "dentes");
+      const g = E.cab.a / .15; C.pele(c.pele); orelhas(c, C); olhos(c, C, ["aberto", "sorri"]); sobrancelhas(c, C, CAB, { grossa: 1.35, sobe: E.novo ? 1 : 2 }); bochechas(c, C); nariz(c, C, 1); boca(c, C, "dentes");
       // cabelo bagunçado: casco, franja em pontas e tufos no alto
       C.casca(CAB, (az) => tabela(Math.abs(az), [[0, 44], [40, 36], [62, 20], [80, 4], [96, -6], [120, -30], [180, -36]]), (az, t) => (.018 + .016 * Math.sin(t * Math.PI)) * g);
       const fr = S === 3 ? 13 : 20; for (const [a0, a1, ef, r] of [[-26, -52, fr - 5, 1], [-16, -31, fr - 1, 1.15], [-6, -11, fr + 2, 1.1], [6, 9, fr - 1, 1.15], [16, 30, fr + 3, 1.05], [28, 52, fr - 3, 1]]) C.mecha(CAB, [[a0, 68, .014], [mistura(a0, a1, .6), 46, .034 * g], [a1, ef, .008]], [.026 * g, .03 * g * r, .006 * g], { chato: .55 });
@@ -220,7 +233,7 @@ export function kenta(S) {
 const VESTES = { aoi: aoiKokeshi, okada: okadaKokeshi, kenta: kentaKokeshi };
 const PERFIL = [[.001, 0], [.15, 0], [.168, .018], [.17, .06], [.158, .22], [.166, .4], [.172, .5], [.15, .59], [.1, .645], [.001, .66]];
 function kokeshi(c, faixas) { // faixas: [cor, de, até, material?]: cada cor cobre um trecho do torno
-  c.p = PERFIL.slice(1, -1); c.raio = (y) => tabela(y, c.p.map(([r, y]) => [y, r])); c.z = (x, y) => Math.sqrt(Math.max(.0004, c.raio(y) ** 2 - x * x));
+  c.p = PERFIL.slice(1, -1); c.raio = (y) => tabela(y, c.p.map(([r, y]) => [y, r])); c.onda = E.novo ? (a, y) => { const p = a - Math.PI, h = (y - E.quad) / c.H; return 1 + .05 * Math.exp(-((p / .95) ** 2) - ((h - .66) / .2) ** 2) - .04 * Math.exp(-(((Math.PI - Math.abs(p)) / .7) ** 2) - ((h - .3) / .2) ** 2) + (h > 0 ? .034 * Math.sin(p * 4 + h * 17) * Math.exp(-(((h - .3) / .28) ** 2)) : .022 * Math.cos(p * 7) * Math.min(1, -h * .8)); } : null; const fr = (x, y, l) => c.onda ? c.onda(l < 0 ? Math.asin(Math.max(-1, Math.min(1, x / c.raio(y)))) : Math.PI + Math.asin(Math.max(-1, Math.min(1, x / c.raio(y)))), y) : 1; c.z = (x, y, l = 1) => fr(x, y, l) * Math.sqrt(Math.max(.0004, c.raio(y) ** 2 - x * x));
   for (const [cor, a, b, mat = "liso"] of faixas) { const l = []; for (let i = 0; i <= 14; i++) { const y = mistura(a, b, i / 14); l.push([y < .018 ? .15 + y : c.raio(y), y]); } if (a === 0) l.unshift([.001, 0]); if (b > .64) l.push([.001, .655]); c.k.torno(cor, l, 1, { n: 40, passos: 1, mat, uv: mat === "liso" ? undefined : mat === "bolinhas" ? (q, u) => [u * 8, q.y * 7.5] : (q, u) => [u * 9, q.y * 9] }); }
   for (const y of faixas.slice(1).map((f) => f[1])) c.k.torno(0x5a3a26, [[c.raio(y) - .002, y - .004], [c.raio(y) + .0015, y], [c.raio(y) - .002, y + .004]], 1, { n: 40, passos: 1 }); // o friso do torno
 }

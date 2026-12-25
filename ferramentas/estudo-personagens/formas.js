@@ -28,7 +28,7 @@ function malha(nu, nv, f, { fecha = true, centro = null, uv = null } = {}) {
 
 export class Kit {
   // finura: multiplica a divisão das curvas; faceta: sem alisar; quina: acima de 2, as seções redondas viram quadradas de canto macio
-  constructor({ finura = 1, faceta = false, quina = 0 } = {}) { this.quina = quina; this.f = finura; this.faceta = faceta; this.partes = {}; this.m = new THREE.Matrix4(); this.tris = 0; }
+  constructor({ finura = 1, faceta = false, quina = 0, relevo = 1, ao = 0 } = {}) { this.quina = quina; this.relevo = relevo; this.ao = ao; this.f = finura; this.faceta = faceta; this.partes = {}; this.m = new THREE.Matrix4(); this.tris = 0; }
   quadra(a) { const q = this.quina; return q ? (Math.abs(Math.cos(a)) ** q + Math.abs(Math.sin(a)) ** q) ** (-1 / q) : 1; }
   n(k, min = 4) { return Math.max(min, Math.round(k * this.f)); }
   dentro(m, fn) { const antes = this.m.clone(); this.m.multiply(m); fn(); this.m.copy(antes); }
@@ -45,12 +45,12 @@ export class Kit {
     this.em(x, y, z, rx, ry, rz, () => this.poe(malha(this.n(n, 5), this.n(n * .6, 4), (u, v) => { const t = u * 2 * Math.PI, p = v * Math.PI, d = V(Math.sin(t) * Math.sin(p), Math.cos(p), Math.cos(t) * Math.sin(p)), k = (Math.abs(d.x) ** e + Math.abs(d.y) ** e + Math.abs(d.z) ** e) ** (-1 / e); return V(d.x * k * a, d.y * k * b, d.z * k * c); }), cor, mat));
   }
   // tubo que segue os pontos, com o raio de cada um e as pontas redondas. chato: espessura em relação à largura; lado: para onde vai a largura
-  tubo(cor, pts, raios, { n = 12, passos = 5, chato = 1, lado = null, mat, reta = false, uv = null } = {}) {
+  tubo(cor, pts, raios, { n = 12, passos = 5, chato = 1, lado = null, mat, reta = false, uv = null, dobra = null } = {}) {
     const P = pts.map((p) => V(...p)), c = reta || P.length < 3 ? null : new THREE.CatmullRomCurve3(P, false, "centripetal"), K = this.n((P.length - 1) * passos, P.length - 1), R = (t) => { const s = t * (raios.length - 1), i = Math.min(raios.length - 2, Math.floor(s)); return mistura(raios[i], raios[i + 1], suave(s - i)); };
     const em = (t) => c ? c.getPoint(t) : P[0].clone().lerp(P.at(-1), t), tg = (t) => c ? c.getTangent(t) : P.at(-1).clone().sub(P[0]).normalize();
     const an = []; for (let i = 0; i <= K; i++) an.push([i / K, 1, 0]); const r0 = R(0), r1 = R(1); an.unshift([0, .02, -r0 * .85], [0, .7, -r0 * .6]); an.push([1, .7, r1 * .6], [1, .02, r1 * .85]);
     let ref = lado ? V(...lado) : Math.abs(tg(0).y) > .9 ? V(1, 0, 0) : V(0, 1, 0); const eixos = an.map(([t]) => { const T = tg(t), a = ref.clone().addScaledVector(T, -ref.dot(T)).normalize(); if (!lado) ref = a; return [a, T.clone().cross(a), T]; });
-    this.poe(malha(this.n(n, 5), an.length - 1, (u, v) => { const j = Math.round(v * (an.length - 1)), [t, k, d] = an[j], [a, b, T] = eixos[j], w = u * 2 * Math.PI, r = R(t) * k * this.quadra(w); return em(t).addScaledVector(T, d).addScaledVector(a, Math.cos(w) * r).addScaledVector(b, Math.sin(w) * r * chato); }, { uv }), cor, mat);
+    this.poe(malha(this.n(n, 5), an.length - 1, (u, v) => { const j = Math.round(v * (an.length - 1)), [t, k, d] = an[j], [a, b, T] = eixos[j], w = u * 2 * Math.PI, r = R(t) * k * this.quadra(w) * (dobra ? dobra(t, w) : 1); return em(t).addScaledVector(T, d).addScaledVector(a, Math.cos(w) * r).addScaledVector(b, Math.sin(w) * r * chato); }, { uv }), cor, mat);
   }
   // corpo torneado: perfil [[raio, y], ...] de baixo para cima, alisado; fundo: espessura em relação à largura
   torno(cor, perfil, fundo, { n = 24, passos = 3, mat, uv, quina = false, onda = null } = {}) {
@@ -59,31 +59,39 @@ export class Kit {
   }
   // faixa colada na frente do corpo. frente(x, y): a profundidade ali
   tira(cor, pts, larg, frente, alto = .012, { mat, costas = 1 } = {}) {
-    const c = new THREE.CatmullRomCurve3(pts.map(([x, y]) => V(x, y, 0)), false, "centripetal"), K = this.n(12, 3), Q = 4;
-    this.poe(malha(Q, K, (u, v) => { const p = c.getPoint(v), t = c.getTangent(v), w = (u - .5) * larg, x = p.x - t.y * w, y = p.y + t.x * w; return V(x, y, costas * (frente(x, y) + (u === 0 || u === 1 ? -.006 : alto))); }, { fecha: false, centro: V(0, pts[0][1], 0) }), cor, mat);
+    const c = new THREE.CatmullRomCurve3(pts.map(([x, y]) => V(x, y, 0)), false, "centripetal"), K = this.n(12, 3), Q = this.relevo > 1 && larg > .1 ? 10 : 4;
+    this.poe(malha(Q, K, (u, v) => { const p = c.getPoint(v), t = c.getTangent(v), w = (u - .5) * larg, x = p.x - t.y * w, y = p.y + t.x * w; return V(x, y, costas * (frente(x, y, costas) + (u === 0 || u === 1 || (Q > 4 && (v === 0 || v === 1)) ? -.006 : alto * this.relevo))); }, { fecha: false, centro: V(0, pts[0][1], 0) }), cor, mat);
   }
   // chapa grossa de contorno livre (pano, laço): f(u, v) dá o meio, com a espessura no eixo z local
   chapa(cor, f, esp, { nu = 8, nv = 8, mat, uv } = {}) {
     this.poe(malha(this.n(nu * 2 + 2, 8), this.n(nv, 3), (w, v) => { const a = w * 2 * Math.PI, u = .5 - .5 * Math.cos(a), p = f(u, v); p.z += Math.sin(a) * esp * Math.min(1, 5 * v + .15, 5 * (1 - v) + .15); return p; }, { uv }), cor, mat);
   }
-  fim(materiais) { const g = new THREE.Group(); for (const [k, l] of Object.entries(this.partes)) { const o = new THREE.Mesh(mergeGeometries(l), materiais[k]); o.castShadow = o.receiveShadow = true; o.name = k; g.add(o); } g.userData.tris = this.tris; return g; }
+  // sombra gravada no vértice: de cada ponto saem raios curtos, e o que esbarra no próprio boneco escurece. Não custa nada na hora de desenhar
+  sombrear() {
+    const T = .014, cheio = new Set(), ch = (x, y, z) => Math.floor(x / T + 512) * 1048576 + Math.floor(y / T + 512) * 1024 + Math.floor(z / T + 512), a = V(), b = V(), c = V(), n = V(), d = V();
+    for (const [nome, l] of Object.entries(this.partes)) if (nome !== "tinta" && nome !== "corado") for (const g of l) { const P = g.attributes.position, I = g.index, N = I ? I.count : P.count; for (let i = 0; i < N; i += 3) { [a, b, c].forEach((v, j) => v.fromBufferAttribute(P, I ? I.getX(i + j) : i + j)); const k = Math.max(1, Math.ceil(Math.max(a.distanceTo(b), a.distanceTo(c), b.distanceTo(c)) / (T * .7))); for (let u = 0; u <= k; u++) for (let v = 0; v <= k - u; v++) { const w = k - u - v; cheio.add(ch((a.x * u + b.x * v + c.x * w) / k, (a.y * u + b.y * v + c.y * w) / k, (a.z * u + b.z * v + c.z * w) / k)); } } }
+    const RAIOS = 44, raios = Array.from({ length: RAIOS }, (_, i) => { const y = 1 - (i + .5) / RAIOS * 2, w = i * 2.39996, s = Math.sqrt(1 - y * y); return V(Math.cos(w) * s, y, Math.sin(w) * s); });
+    for (const [nome, l] of Object.entries(this.partes)) if (nome !== "tinta" && nome !== "corado") for (const g of l) { const P = g.attributes.position, N = g.attributes.normal, C = g.attributes.color; for (let i = 0; i < P.count; i++) { a.fromBufferAttribute(P, i); n.fromBufferAttribute(N, i); let soma = 0, peso = 0; for (const q of raios) { const co = d.copy(q).add(n).normalize().dot(n); peso += co; for (let s = .026; s < .24; s += .013) if (cheio.has(ch(a.x + d.x * s, a.y + d.y * s, a.z + d.z * s))) { soma += co * (1 - s / .26); break; } } const o = this.ao * soma / peso; C.setXYZ(i, C.getX(i) * (1 - o * .82), C.getY(i) * (1 - o * .95), C.getZ(i) * (1 - o)); } }
+  }
+  fim(materiais) { if (this.ao) this.sombrear(); const g = new THREE.Group(); for (const [k, l] of Object.entries(this.partes)) { const o = new THREE.Mesh(mergeGeometries(l), materiais[k]); o.castShadow = o.receiveShadow = true; o.name = k; g.add(o); } g.userData.tris = this.tris; return g; }
 }
 
 // A cabeça: uma forma por onde se anda em ângulos (az: para o lado, el: para cima, em graus), para o rosto e o cabelo assentarem nela.
 export class Cabeca {
-  constructor(kit, { a, b, c, e = 2.2, bochecha = 0, queixo = 0 }) { Object.assign(this, { k: kit, a, b, c, e, bochecha, queixo }); }
+  constructor(kit, { a, b, c, e = 2.2, bochecha = 0, queixo = 0, escultura = null, detalhe = 2 }) { Object.assign(this, { k: kit, a, b, c, e, bochecha, queixo, escultura, detalhe }); }
+  // escultura: [[az, el, raio em graus, altura], ...]: órbitas, maçãs do rosto, queixo. Vale para os dois lados
   dir(az, el) { return V(Math.sin(az * G) * Math.cos(el * G), Math.sin(el * G), Math.cos(az * G) * Math.cos(el * G)); }
   em(d, fora = 0) {
-    const { a, b, c, e } = this, r = (Math.abs(d.x / a) ** e + Math.abs(d.y / b) ** e + Math.abs(d.z / c) ** e) ** (-1 / e), p = d.clone().multiplyScalar(r + fora), y = d.y;
+    const { a, b, c, e } = this, r = (Math.abs(d.x / a) ** e + Math.abs(d.y / b) ** e + Math.abs(d.z / c) ** e) ** (-1 / e), y = d.y; let alto = 0; if (this.escultura && d.z > 0) { const az = Math.abs(Math.atan2(d.x, d.z)) / G, el = Math.asin(Math.max(-1, Math.min(1, d.y))) / G; for (const [A, B, s, h] of this.escultura) alto += h * Math.exp(-(((az - A) * Math.cos(el * G)) ** 2 + (el - B) ** 2) / (s * s)); } const p = d.clone().multiplyScalar(r + fora + alto);
     if (y < .1) { const s = Math.min(1, .1 - y); p.x *= 1 + this.bochecha * Math.sin(Math.min(1, s * 1.25) * Math.PI) - this.queixo * s * s; p.z *= 1 - this.queixo * .35 * s * s; } return p;
   }
   pele(cor, n = 32) {
-    if (this.k.faceta) { const g = new THREE.IcosahedronGeometry(1, 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const q = this.em(V(p.getX(i), p.getY(i), p.getZ(i)).normalize()); p.setXYZ(i, q.x, q.y, q.z); } return this.k.poe(g, cor, "liso", 0); } // as mesmas facetas da cabeça do Mori-san
+    if (this.k.faceta) { const g = new THREE.IcosahedronGeometry(1, this.detalhe), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const q = this.em(V(p.getX(i), p.getY(i), p.getZ(i)).normalize()); p.setXYZ(i, q.x, q.y, q.z); } return this.k.poe(g, cor, "liso", 0); } // as mesmas facetas da cabeça do Mori-san
     this.k.poe(malha(this.k.n(n), this.k.n(n * .6), (u, v) => { const el = 90 - v * 180; return this.em(this.dir(u * 360 - 180, el)); }), cor); }
   // adesivo: um disco (ou forma) colado na pele
   plano(az, el) { const d = this.dir(az, el), C = this.em(d), dr = V(Math.cos(az * G), 0, -Math.sin(az * G)), up = d.clone().cross(dr); return (x, y, fora) => this.em(C.clone().addScaledVector(dr, x).addScaledVector(up, y).normalize(), fora); }
-  oval(cor, az, el, rx, ry = rx, { rot = 0, fora = .002, dx = 0, dy = 0, corte = -9, mat = "tinta", n = 20, bojo = 0 } = {}) {
-    const p = this.plano(az, el), c = Math.cos(rot), s = Math.sin(rot); this.k.poe(malha(this.k.n(n, 7), bojo ? 4 : 3, (u, v) => { const t = u * 2 * Math.PI, x = Math.cos(t) * v * rx, y = Math.max(corte * ry, Math.sin(t) * v * ry); return p(dx + x * c - y * s, dy + x * s + y * c, fora + bojo * Math.sqrt(1 - v * v)); }, { centro: V(0, 0, 0) }), cor, mat);
+  oval(cor, az, el, rx, ry = rx, { rot = 0, fora = .002, dx = 0, dy = 0, corte = -9, topo = 9, mat = "tinta", n = 20, bojo = 0 } = {}) {
+    const p = this.plano(az, el), c = Math.cos(rot), s = Math.sin(rot); this.k.poe(malha(this.k.n(n, 7), bojo ? 4 : 3, (u, v) => { const t = u * 2 * Math.PI, x = Math.cos(t) * v * rx, y = Math.min(topo * ry, Math.max(corte * ry, Math.sin(t) * v * ry)); return p(dx + x * c - y * s, dy + x * s + y * c, fora + bojo * Math.sqrt(1 - v * v)); }, { centro: V(0, 0, 0) }), cor, mat);
   }
   // traço de pincel: pts em metros a partir de (az, el), mais fino nas pontas
   traco(cor, az, el, pts, larg, { fora = .0035, ponta = .35, mat = "tinta" } = {}) {

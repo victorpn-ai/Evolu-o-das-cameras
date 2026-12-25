@@ -29,7 +29,7 @@ function materiaisNovos(S) {
   const cola = { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, side: THREE.DoubleSide }, base = { 4: { roughness: .38, map: VEIO }, 5: { roughness: 1, map: TRAMA, bumpMap: RELEVO, bumpScale: 2.2 }, 6: { roughness: .5 } }[S], faz = (o) => new THREE.MeshStandardMaterial({ vertexColors: true, ...base, ...o }), liso = { map: null, bumpMap: null };
   return { liso: faz({}), tinta: faz({ ...cola, ...(S === 5 ? { map: null } : liso), roughness: 1 }), corado: faz({ ...cola, ...liso, transparent: true, opacity: .6 }), conta: faz({ ...liso, roughness: .12 }), bolinhas: faz({ map: S === 5 ? croche(BOLINHAS) : BOLINHAS }), xadrez: faz({ map: S === 5 ? croche(XADREZ) : XADREZ }) };
 }
-const MT = { 1: materiais(1), 2: materiais(2), 3: materiais(3), 4: materiaisNovos(4), 5: materiaisNovos(5), 6: materiaisNovos(6) };
+const MT = { 1: materiais(1), 2: materiais(2), 3: materiais(3), 4: materiaisNovos(4), 5: materiaisNovos(5), 6: materiaisNovos(6), 7: materiais(2), 8: materiais(1) };
 const contorno = new THREE.MeshBasicMaterial({ color: 0x4a2e22, side: THREE.BackSide }); contorno.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\ntransformed += normal * .0048;"); };
 
 function novo(S, nome) {
