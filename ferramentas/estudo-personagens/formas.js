@@ -7,7 +7,7 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z), suave = (t) => t * t * (3 - 2
 export const mistura = (a, b, t) => a + (b - a) * t;
 // valor entre pontos de uma tabela [[x, y], ...], sem quina
 export const tabela = (x, l) => { if (x <= l[0][0]) return l[0][1]; for (let i = 1; i < l.length; i++) if (x <= l[i][0]) return mistura(l[i - 1][1], l[i][1], suave((x - l[i - 1][0]) / (l[i][0] - l[i - 1][0]))); return l.at(-1)[1]; };
-export const escurece = (cor, k) => { const c = new THREE.Color(cor); return new THREE.Color(Math.min(1, c.r * k), Math.min(1, c.g * k), Math.min(1, c.b * k)); };
+export const escurece = (cor, k) => { const c = new THREE.Color(cor); return Object.assign(new THREE.Color(Math.min(1, c.r * k), Math.min(1, c.g * k), Math.min(1, c.b * k)), { de: cor.isColor ? cor.de : cor }); }; // de: a cor de origem, que diz o tecido
 
 // f(u, v) devolve o ponto; u dá a volta (fecha) e v vai de ponta a ponta. centro: de onde se mede o lado de fora
 function malha(nu, nv, f, { fecha = true, centro = null, uv = null } = {}) {
@@ -28,15 +28,16 @@ function malha(nu, nv, f, { fecha = true, centro = null, uv = null } = {}) {
 
 export class Kit {
   // finura: multiplica a divisão das curvas; faceta: sem alisar; quina: acima de 2, as seções redondas viram quadradas de canto macio
-  constructor({ finura = 1, faceta = false, quina = 0, relevo = 1, ao = 0 } = {}) { this.quina = quina; this.relevo = relevo; this.ao = ao; this.f = finura; this.faceta = faceta; this.partes = {}; this.m = new THREE.Matrix4(); this.tris = 0; }
+  constructor({ finura = 1, faceta = false, quina = 0, relevo = 1, ao = 0, varia = 0 } = {}) { this.varia = varia; this.tecidos = null; this.sorte = 7; this.quina = quina; this.relevo = relevo; this.ao = ao; this.f = finura; this.faceta = faceta; this.partes = {}; this.m = new THREE.Matrix4(); this.tris = 0; }
   quadra(a) { const q = this.quina; return q ? (Math.abs(Math.cos(a)) ** q + Math.abs(Math.sin(a)) ** q) ** (-1 / q) : 1; }
   n(k, min = 4) { return Math.max(min, Math.round(k * this.f)); }
   dentro(m, fn) { const antes = this.m.clone(); this.m.multiply(m); fn(); this.m.copy(antes); }
   em(x, y, z, rx, ry, rz, fn) { this.dentro(new THREE.Matrix4().compose(V(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz, "YXZ")), V(1, 1, 1)), fn); }
   poe(g, cor, mat = "liso", sombra = .22) {
+    if (this.tecidos && mat === "liso") mat = this.tecidos[cor.isColor ? cor.de : cor] || mat;
     g = g.applyMatrix4(this.m); if (this.faceta) { if (g.index) g = g.toNonIndexed(); g.computeVertexNormals(); }
     const c = cor.isColor ? cor : new THREE.Color(cor), n = g.attributes.position.count, N = g.attributes.normal, a = new Float32Array(n * 3);
-    for (let i = 0; i < n; i++) { const s = 1 - sombra * Math.max(0, -N.getY(i)); a.set([c.r * s, c.g * s, c.b * s], i * 3); }
+    let tomDaFace = 1; for (let i = 0; i < n; i++) { if (this.varia && mat !== "tinta" && mat !== "corado" && i % 3 === 0) tomDaFace = 1 + this.varia * (((this.sorte = this.sorte * 16807 % 2147483647) / 2147483647) - .5); const s = (1 - sombra * Math.max(0, -N.getY(i))) * tomDaFace; a.set([c.r * s, c.g * s, c.b * s], i * 3); }
     g.setAttribute("color", new THREE.BufferAttribute(a, 3)); this.tris += (g.index ? g.index.count : n) / 3; (this.partes[mat] ||= []).push(g);
   }
   // elipsoide; e > 2 deixa quadradinho
@@ -86,7 +87,7 @@ export class Cabeca {
     if (y < .1) { const s = Math.min(1, .1 - y); p.x *= 1 + this.bochecha * Math.sin(Math.min(1, s * 1.25) * Math.PI) - this.queixo * s * s; p.z *= 1 - this.queixo * .35 * s * s; } return p;
   }
   pele(cor, n = 32) {
-    if (this.k.faceta) { const g = new THREE.IcosahedronGeometry(1, this.detalhe), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const q = this.em(V(p.getX(i), p.getY(i), p.getZ(i)).normalize()); p.setXYZ(i, q.x, q.y, q.z); } return this.k.poe(g, cor, "liso", 0); } // as mesmas facetas da cabeça do Mori-san
+    if (this.k.faceta) { const g = new THREE.IcosahedronGeometry(1, this.detalhe), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const q = this.em(V(p.getX(i), p.getY(i), p.getZ(i)).normalize()); p.setXYZ(i, q.x, q.y, q.z); g.attributes.uv.setXY(i, g.attributes.uv.getX(i) * 9, g.attributes.uv.getY(i) * 4); } return this.k.poe(g, cor, "liso", 0); } // as mesmas facetas da cabeça do Mori-san
     this.k.poe(malha(this.k.n(n), this.k.n(n * .6), (u, v) => { const el = 90 - v * 180; return this.em(this.dir(u * 360 - 180, el)); }), cor); }
   // adesivo: um disco (ou forma) colado na pele
   plano(az, el) { const d = this.dir(az, el), C = this.em(d), dr = V(Math.cos(az * G), 0, -Math.sin(az * G)), up = d.clone().cross(dr); return (x, y, fora) => this.em(C.clone().addScaledVector(dr, x).addScaledVector(up, y).normalize(), fora); }

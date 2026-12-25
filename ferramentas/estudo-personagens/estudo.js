@@ -7,6 +7,7 @@ import { pessoa } from "../../jogo/gente.js";
 import { TIPOS } from "../../jogo/corpos.js";
 import { PESSOAS as CLIENTES } from "../../jogo/pedidos.js";
 import { PESSOAS } from "./pessoas.js";
+import { TECIDOS, tela, mapa, tramada, pincel } from "./texturas.js";
 
 const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); document.body.append(R.domElement);
 R.toneMapping = THREE.ACESFilmicToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap;
@@ -29,7 +30,17 @@ function materiaisNovos(S) {
   const cola = { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, side: THREE.DoubleSide }, base = { 4: { roughness: .38, map: VEIO }, 5: { roughness: 1, map: TRAMA, bumpMap: RELEVO, bumpScale: 2.2 }, 6: { roughness: .5 } }[S], faz = (o) => new THREE.MeshStandardMaterial({ vertexColors: true, ...base, ...o }), liso = { map: null, bumpMap: null };
   return { liso: faz({}), tinta: faz({ ...cola, ...(S === 5 ? { map: null } : liso), roughness: 1 }), corado: faz({ ...cola, ...liso, transparent: true, opacity: .6 }), conta: faz({ ...liso, roughness: .12 }), bolinhas: faz({ map: S === 5 ? croche(BOLINHAS) : BOLINHAS }), xadrez: faz({ map: S === 5 ? croche(XADREZ) : XADREZ }) };
 }
-const MT = { 1: materiais(1), 2: materiais(2), 3: materiais(3), 4: materiaisNovos(4), 5: materiaisNovos(5), 6: materiaisNovos(6), 7: materiais(2), 8: materiais(1) };
+// 9: um tecido para cada peça, na cor e no relevo. 10: pinceladas em tudo
+function texturizados() {
+  const m = materiais(2), P = new THREE.Color(1.16, 1.16, 1.16), faz = (cor, relevo, forca, o = {}) => new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: .92, map: cor, bumpMap: relevo, bumpScale: forca, color: P, ...o });
+  for (const [k, [pinta, forca]] of Object.entries(TECIDOS)) { const c = tela(pinta); m[k] = faz(mapa(c), mapa(c, false), forca, k === "couro" ? { roughness: .5 } : k === "seda" || k === "brocado" ? { roughness: .6 } : k === "cabelo" ? { roughness: .62, color: new THREE.Color(1.55, 1.5, 1.45) } : {}); }
+  m.bolinhas = faz(mapa(tramada(BOLINHAS.image, "seda")), null, 0, { roughness: .65 }); m.xadrez = faz(mapa(tramada(XADREZ.image, "algodao")), null, 0); return m;
+}
+function pintados() {
+  const m = materiais(2), suave = (k) => tela((g) => { g.drawImage(pincel, 0, 0); g.globalAlpha = k; g.fillStyle = "#ece6e0"; g.fillRect(0, 0, 256, 256); }), t = mapa(suave(.3)), P = new THREE.Color(1.2, 1.2, 1.2), faz = (map) => new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 1, map, color: P });
+  for (const k of ["liso", ...Object.keys(TECIDOS)]) m[k] = faz(t); m.pele = faz(mapa(suave(.72))); const sobre = (b) => mapa(tela((g) => { g.drawImage(b, 0, 0, 256, 256); g.globalCompositeOperation = "multiply"; g.drawImage(suave(.3), 0, 0); })); m.bolinhas = faz(sobre(BOLINHAS.image)); m.xadrez = faz(sobre(XADREZ.image)); return m;
+}
+const MT = { 1: materiais(1), 2: materiais(2), 3: materiais(3), 4: materiaisNovos(4), 5: materiaisNovos(5), 6: materiaisNovos(6), 7: materiais(2), 8: materiais(1), 9: texturizados(), 10: pintados() };
 const contorno = new THREE.MeshBasicMaterial({ color: 0x4a2e22, side: THREE.BackSide }); contorno.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\ntransformed += normal * .0048;"); };
 
 function novo(S, nome) {
