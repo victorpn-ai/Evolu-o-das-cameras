@@ -119,7 +119,13 @@ function desenhaBoca(c, C, modo, { dx = 0, cor = 0x8c3a34 } = {}) {
   if (c.s === 4) { if (modo === "aberta") C.oval(0xcf3f35, 0, -28, .0135, .009, { fora: .0025 }); return C.traco(0xb8352c, 0, -27, [[-.026, .009], [-.012, -.001], [.012, -.001], [.026, .009]], .007, { fora: .004 }); }
   if (c.s === 7) { const p = C.plano(0, -28), k = c.k, W = .0265, arco = (y, f) => [-1, -.5, 0, .5, 1].map((t) => p(t * W, y * (1 - t * t) + .007, f).toArray());
     if (modo === "sorriso") return k.tubo(cor, arco(-.011, .003), [.002, .0036, .002], { n: 7, passos: 4 });
-    C.oval(0x641d1e, 0, -28, W * .98, .0225, { topo: 0, dy: .007, n: 30, fora: .003 }); C.oval(0xdc7469, 0, -28, W * .56, .0095, { dy: -.0065, fora: .0046, bojo: .0012 }); if (modo === "dentes") C.oval(BRANCO, 0, -28, W * .86, .0085, { topo: 0, dy: .0065, fora: .005, bojo: .0012 }); const labio = mistura2(c.pele, 0xb84a44, .55); k.tubo(labio, arco(-.0235, .0035), [.002, .0036, .002], { n: 7, passos: 5 }); return k.tubo(labio, arco(.0015, .0035), [.002, .0032, .002], { n: 7, passos: 4 }); }
+    // sorriso aberto: a linha de cima desce de leve no meio, a de baixo é redonda; língua e dentes recortados por elas
+    const [A, D, sobe, torto, linha] = modo === "dentes" ? [.0325, .025, .0068, .0022, 0x4a211c] : [.0215, .0195, .0042, 0, 0x7c2b2c], topo = (s) => sobe * s * s + torto * s, base = (s) => sobe + torto * s - D * (1 - Math.abs(s) ** 2.3) ** .62, el = -26.5;
+    C.folha(0x651f22, 0, el, A, topo, base, .004); C.folha(0xe07a72, 0, el, A * .94, (s) => base(s * .94) + D * .46 * (1 - s * s) ** .5, (s) => base(s * .94) + .0006, .0048);
+    if (modo === "dentes") C.folha(BRANCO, 0, el, A * .9, (s) => topo(s * .9), (s) => Math.max(topo(s * .9) - D * .36 * (1 - Math.abs(s) ** 4), base(s * .9) + .0008), .0054);
+    const q = C.plano(0, el), fio = (y, larg, r, n = 13) => k.tubo(linha, Array.from({ length: n }, (_, i) => { const s = Math.sin((i / (n - 1) - .5) * Math.PI) * larg; return q(s * A, y(s), .0052).toArray(); }), [r * .7, r, r * .7], { n: 8, passos: 2 });
+    fio(base, 1, .0011); fio((s) => topo(s) + (Math.abs(s) > 1 ? (Math.abs(s) - 1) * .012 : 0), 1.1, .0017); // o canto passa um pouco: é o que faz sorrir
+    return; }
   if (c.s === 5) return C.traco(0xb04a44, 0, -25, [[-.034, .012], [-.018, -.005], [.018, -.005], [.034, .012]], .011, { fora: .006, ponta: .8 });
   const el = { 1: -27, 2: -28, 3: -26, 6: -24 }[c.s], w = { 1: .024, 2: .031, 3: .036, 6: .034 }[c.s], g = { 1: .0055, 2: .008, 3: .0095, 6: .009 }[c.s];
   if (modo === "sorriso") C.traco(cor, 0, el, [[-w, .006], [-w * .5, -.003], [w * .5, -.003], [w + dx, .007 + dx * .4]], g, { ponta: .6 });

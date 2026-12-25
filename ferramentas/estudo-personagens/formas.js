@@ -102,6 +102,8 @@ export class Cabeca {
   oval(cor, az, el, rx, ry = rx, { rot = 0, fora = .002, dx = 0, dy = 0, corte = -9, topo = 9, mat = "tinta", n = 20, bojo = 0 } = {}) {
     const p = this.plano(az, el), c = Math.cos(rot), s = Math.sin(rot); this.k.poe(malha(this.k.n(n, 7), bojo ? 4 : 3, (u, v) => { const t = u * 2 * Math.PI, x = Math.cos(t) * v * rx, y = Math.min(topo * ry, Math.max(corte * ry, Math.sin(t) * v * ry)); return p(dx + x * c - y * s, dy + x * s + y * c, fora + bojo * Math.sqrt(1 - v * v)); }, { centro: V(0, 0, 0) }), cor, mat);
   }
+  // folha: a área entre duas curvas (topo e base, em metros, com s de -1 a 1 na largura W), sempre em divisão fina
+  folha(cor, az, el, W, topo, base, fora) { const p = this.plano(az, el); this.k.poe(malha(26, 6, (u, v) => { const s = Math.sin((u - .5) * Math.PI); return p(s * W, mistura(topo(s), Math.min(topo(s), base(s)), v), fora); }, { fecha: false, centro: V(0, 0, 0) }), cor, "tinta"); }
   // traço de pincel: pts em metros a partir de (az, el), mais fino nas pontas
   traco(cor, az, el, pts, larg, { fora = .0035, ponta = .35, mat = "tinta" } = {}) {
     const p = this.plano(az, el), c = new THREE.CatmullRomCurve3(pts.map(([x, y]) => V(x, y, 0))), K = this.k.n(14, 5);
