@@ -63,6 +63,15 @@ export class Kit {
     const c = new THREE.CatmullRomCurve3(pts.map(([x, y]) => V(x, y, 0)), false, "centripetal"), K = this.n(12, 3), Q = this.relevo > 1 && larg > .1 ? 10 : 4;
     this.poe(malha(Q, K, (u, v) => { const p = c.getPoint(v), t = c.getTangent(v), w = (u - .5) * larg, x = p.x - t.y * w, y = p.y + t.x * w; return V(x, y, costas * (frente(x, y, costas) + (u === 0 || u === 1 || (Q > 4 && (v === 0 || v === 1)) ? -.006 : alto * this.relevo))); }, { fecha: false, centro: V(0, pts[0][1], 0) }), cor, mat);
   }
+  // correia: fita grossa que passa por pontos no espaço. pts: [[x, y, z], [para onde olha a face de fora]], com a largura atravessada
+  correia(cor, pts, larg, esp, { passos = 4, mat } = {}) {
+    const c = new THREE.CatmullRomCurve3(pts.map(([p]) => V(...p)), false, "centripetal"), n = pts.length - 1, K = n * passos, S = [[-1, .3], [-.86, 1], [.86, 1], [1, .3], [1, -.6], [-1, -.6]];
+    this.poe(malha(S.length, K + 2, (u, v) => { const j = Math.round(v * (K + 2)), t = Math.min(1, Math.max(0, (j - 1) / K)), e = j === 0 || j === K + 2 ? .02 : 1, i = Math.min(n - 1, Math.floor(t * n)), N = V(...pts[i][1]).normalize().lerp(V(...pts[i + 1][1]).normalize(), t * n - i), T = c.getTangent(t); N.addScaledVector(T, -N.dot(T)).normalize(); const [a, b] = S[Math.round(u * S.length) % S.length]; return c.getPoint(t).addScaledVector(T.cross(N), a * larg / 2 * e).addScaledVector(N, b * esp / 2 * e); }), cor, mat);
+  }
+  // remendo: peça de pano fofa costurada na frente do corpo. meia(v): meia largura na altura v (0 em cima, 1 embaixo)
+  remendo(cor, y0, y1, meia, frente, alto, { mat, nu = 14, nv = 10 } = {}) {
+    this.poe(malha(nu, nv, (u, v) => { const i = Math.round(u * nu), j = Math.round(v * nv), borda = i === 0 || i === nu || j === 0 || j === nv, d = Math.min(i, nu - i, j, nv - j), s = -1 + 2 * Math.min(1, Math.max(0, (i - 1) / (nu - 2))), w = Math.min(1, Math.max(0, (j - 1) / (nv - 2))), x = s * meia(w), y = mistura(y0, y1, w); return V(x, y, frente(x, y) + (borda ? -.012 : alto * (d === 1 ? .55 : d === 2 ? .9 : 1))); }, { fecha: false, centro: V(0, (y0 + y1) / 2, 0) }), cor, mat);
+  }
   // chapa grossa de contorno livre (pano, laço): f(u, v) dá o meio, com a espessura no eixo z local
   chapa(cor, f, esp, { nu = 8, nv = 8, mat, uv } = {}) {
     this.poe(malha(this.n(nu * 2 + 2, 8), this.n(nv, 3), (w, v) => { const a = w * 2 * Math.PI, u = .5 - .5 * Math.cos(a), p = f(u, v); p.z += Math.sin(a) * esp * Math.min(1, 5 * v + .15, 5 * (1 - v) + .15); return p; }, { uv }), cor, mat);
