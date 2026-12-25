@@ -3,7 +3,8 @@
 //   -z é o norte: chega-se pelo portão Hōzōmon, com o salão ao fundo e o pagode de cinco andares à esquerda.
 //      z 50         o vão do portão, por onde se entra e se sai
 //      z 34 a 20    barracas de papel da sorte e amuletos, dos dois lados, com telhado de cobre verde
-//      z 9          o incensário (jōkōro), entre a fonte de lavar as mãos, à direita, e o balcão do incenso
+//      z 7          a fonte de lavar as mãos, à direita, e o balcão do incenso, à esquerda
+//      z 0          o incensário (jōkōro, em incensario.js), diante da escadaria
 //      z -12 a -18  a escadaria; o piso do salão fica 3 m acima do pátio
 //      z -26        a caixa de ofertas; depois dela não se passa
 //
@@ -17,6 +18,7 @@ import { chover, chaoMolhado } from "./chuva.js";
 import * as S from "./sensoji.js";
 import { gerador } from "../estoque.js";
 import { montarNakamise, montarBairro, FIM } from "./nakamise.js";
+import { montarIncensario, MEIO } from "./incensario.js";
 import { montarSalao } from "./salao-do-sensoji.js";
 import { montarBarracas, montarVarais, montarRedor, vidaNoChao, chaoDoRedor, PASSAGENS } from "./redor-do-sensoji.js";
 import { criarProntos } from "./prontos.js";
@@ -105,15 +107,7 @@ export function montar({ cena, renderer, sit }) {
   if (noite) for (const [x, y, z, f, d] of [[0, PISO + 4, FRENTE + 7, 90, 30], [0, 3.6, 27, 60, 24], [0, 4.6, 48, 70, 24]]) luz(x, y, z, 0xffb070, f, d);
   const postes = [[-20.6, 21], [-29.6, 12], [18.4, 13.4]]; for (const [x, z] of postes) { T.cilindro(x, 0, z, .07, .11, 4.6, M.ferro); for (const [a, b] of [[.45, 0], [-.45, 0], [0, .45], [0, -.45]]) { T.barra([x, 4.2, z], [x + a, 4.45, z + b], .03, M.ferro); T.por(new THREE.SphereGeometry(.19, 12, 9), noite ? luzente(0xffdca8, 1.6) : tinta(0xf0ece2, .5), B.matriz(x + a, 4.65, z + b)); } if (noite) luz(x, 5.2, z, 0xffc890, 130, 34); }
 
-  // ---------- incensário (jōkōro): caldeirão de bronze sob um telhadinho, com a fumaça ----------
-  { const { x, z } = FUMO; T.bloco(x, 0, z, 4.6, .24, 4.6, M.pedra, { metros: 2 }); T.cilindro(x, .24, z, .5, .8, .45, M.bronze, { lados: 24 }); T.por(new THREE.LatheGeometry([[.3, 0], [.85, .14], [1.08, .5], [1.0, .82], [1.14, .92], [1.14, 1], [.98, 1], [.94, .86]].map(p => new THREE.Vector2(...p)), 32), M.bronze, B.matriz(x, .66, z)); T.cilindro(x, 1.38, z, .96, .96, .14, tinta(0xb9b4a8, 1), { lados: 28 });
-    for (const s of [-1, 1]) for (const t of [-1, 1]) { T.cilindro(x + s * 1.75, .24, z + t * 1.75, .13, .15, 2.1, M.bronze); T.bloco(x + s * 1.75, .24, z + t * 1.75, .42, .2, .42, M.pedra); } for (const s of [-1, 1]) { T.bloco(x, 2.1, z + s * 1.75, 3.9, .24, .16, M.bronze); T.bloco(x + s * 1.75, 2.1, z, .16, .24, 3.9, M.bronze); }
-    T.por(B.telhado(5.2, 5.2, 1.2, { bico: .4, topo: .04, passos: 10 }), M.cumeC, B.matriz(x, 2.36, z)); T.bloco(x, 2.32, z, 4.8, .07, 4.8, M.bronze); T.por(new THREE.SphereGeometry(.2, 14, 10).scale(1, 1.3, 1), M.ouro, B.matriz(x, 3.7, z));
-    const brasa = B.aceso(0xff5a20, 2.4); for (let i = 0; i < 34; i++) { const a = rnd(0, 6.28), r = Math.sqrt(acaso()) * .75, h = rnd(.1, .24), px = x + Math.cos(a) * r, pz = z + Math.sin(a) * r; T.cilindro(px, 1.5, pz, .008, .008, h, tinta(0x4c6b45, 1), { lados: 5 }); T.por(new THREE.SphereGeometry(.012, 6, 4), brasa, B.matriz(px, 1.5 + h, pz)); }
-    // fumaça: sprites que sobem e somem. A posição só depende do instante, como tudo o que se mexe nos lugares.
-    const tf = B.textura(B.tela(128, 128, (g) => { for (let i = 0; i < 9; i++) { const a = i * .7, px = 64 + Math.cos(a) * 18, py = 64 + Math.sin(a * 1.7) * 18, r = g.createRadialGradient(px, py, 0, px, py, 40); r.addColorStop(0, "rgba(255,255,255,.3)"); r.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = r; g.fillRect(0, 0, 128, 128); } }));
-    const tons = noite ? 0x8d8078 : 0xc9cdd0, n = 26, nuvens = Array.from({ length: n }, (_, i) => { const m = new THREE.SpriteMaterial({ map: tf, color: tons, transparent: true, depthWrite: false, rotation: i }), o = new THREE.Sprite(m); cena.add(o); return o; });
-    anim.push(t => nuvens.forEach((o, i) => { const v = (t / 7.5 + i / n) % 1, a = i * 2.4; o.position.set(x + Math.cos(a) * .45 * (1 - v) + v * v * 1.9 + Math.sin(t * .5 + i) * .25 * v, 1.55 + v * 1.1 + Math.max(0, v - .45) * 3, z + Math.sin(a) * .45 * (1 - v) + (v > .4 ? (v - .4) * 3.4 : 0)); const e = .5 + v * 2; o.scale.set(e, e, 1); o.material.opacity = Math.min(1, v * 8) * (1 - v) * .95; })); }
+  anim.push(montarIncensario({ cena, T, ...FUMO, noite, rnd, acaso })); // o caldeirão de incenso (jōkōro), com a fumaça
 
   // ---------- balcões: amuletos, papel da sorte e incenso ----------
   zona = "barracas"; const mPapel = new THREE.MeshStandardMaterial({ map: B.texLanterna("浅草寺", "#f3dfb4", "#1c1511", "#7a1a12"), emissive: 0xffb060, emissiveIntensity: noite ? .8 : .12, roughness: .8 });
@@ -164,7 +158,7 @@ export function montar({ cena, renderer, sit }) {
 
   // ---------- por onde se anda ----------
   const obst = [...redor.obst, ...compram.map(([x, z]) => [x, z, .3]), ...rezando.map(([x, z]) => [x, z, .35]), ...parados.map(([x, z]) => [x, z, .35]), ...[-8, -2.9, 2.9, 8].map(x => [x, FRENTE + 2.2, .46]), ...VAOS.map(x => [x, FRENTE, .44]), ...postes.map(([x, z]) => [x, z, .14]), [-2.4, Z1 - .1, .12], [2.4, Z1 - .1, .12]];
-  const caixas = [[-17, -12.6, -21.3, -20.8], [12.6, 17, -21.3, -20.8], ...rua.caixas, ...redor.caixas, [FUMO.x - 2.3, FUMO.x + 2.3, FUMO.z - 2.3, FUMO.z + 2.3], ...PLANTA.barracas.map(({ x, z, w, d }) => [x - w / 2 + .85, x + w / 2 - .85, z - d / 2 + .5, z + d / 2 - .5]), ...canteiros.map(([x, z]) => [x - 1.18, x + 1.18, z - 1.18, z + 1.18]), ...VARAIS.map(([x, z]) => [x - 1.8, x + 1.8, z - .16, z + .16]), [-29.62, -19.58, 44.75, 48]]; // incensário, balcões, árvores, papéis e a casinha perto do portão
+  const caixas = [[-17, -12.6, -21.3, -20.8], [12.6, 17, -21.3, -20.8], ...rua.caixas, ...redor.caixas, [FUMO.x - MEIO, FUMO.x + MEIO, FUMO.z - MEIO, FUMO.z + MEIO], ...PLANTA.barracas.map(({ x, z, w, d }) => [x - w / 2 + .85, x + w / 2 - .85, z - d / 2 + .5, z + d / 2 - .5]), ...canteiros.map(([x, z]) => [x - 1.18, x + 1.18, z - 1.18, z + 1.18]), ...VARAIS.map(([x, z]) => [x - 1.8, x + 1.8, z - .16, z + .16]), [-29.62, -19.58, 44.75, 48]]; // incensário, balcões, árvores, papéis e a casinha perto do portão
   { const { x, z, w, d } = PLANTA.fonte; caixas.push([x - 2.45, x + 2.45, z - 2.45, z + 2.45]); for (const u of [-1, 0, 1]) for (const v of [-1, 0, 1]) if (u || v) obst.push([x + u * (w / 2 - 1.7), z + v * (d / 2 - 1.7), .28]); }
   // o pátio, o salão, o vão do portão com a rua das lojas, o jardim e o lado leste: anda-se na soma deles
   const noSalao = (x, z, r) => Math.abs(x) < 16.5 - r && z < (Math.abs(x) > DEG.m - .3 ? Z1 - .45 - r : Z1 + .1) && z > (Math.abs(x) > 6.4 ? -26.6 + r : CAIXA.z + CAIXA.d / 2 + r);
@@ -180,7 +174,7 @@ export function montar({ cena, renderer, sit }) {
   const pontos = [...feira.sorte, ...salao.sorte];
   return {
     pronto: Promise.all([prontos.pronto(), redor.pronto(), vida.pronto()]), ceu, ev: ceu.ev, inicio: { x: .6, z: 43, giro: 0 }, saida: [0, 0, 49.6], volta: true, assuntos: [], espelhos: agua ? [agua] : [], chao, livre, caixa: CAIXA, sorte: pontos, varais,
-    alcancar: [["Caixa de ofertas", 0, CAIXA.z + 1.4], ["Incensário", 0, 11.8], ["Balcão de omikuji", -5.4, 27], ["Suporte dos papéis", 10.6, -6.6], ["Fonte", 9.35, 10], ["Largo do pagode", -31, 34], ["Portão", 0, 49.6], ["Fim da rua das lojas", 0, FIM - 1], ["Ponte de pedra", -45, -12.5], ["Yōgōdō", -56, -51], ["Buda do jardim", -65.6, -12.9], ["Portão Nitenmon", 66, -5.5], ["Santuário Asakusa", 57.5, -56], ["Descanso", 36, 26], ["Balcão do salão", 11.2, -25.6]],
+    alcancar: [["Caixa de ofertas", 0, CAIXA.z + 1.4], ["Incensário", 0, FUMO.z + 1.5], ["Balcão de omikuji", -5.4, 27], ["Suporte dos papéis", 10.6, -6.6], ["Fonte", 9.35, 10], ["Largo do pagode", -31, 34], ["Portão", 0, 49.6], ["Fim da rua das lojas", 0, FIM - 1], ["Ponte de pedra", -45, -12.5], ["Yōgōdō", -56, -51], ["Buda do jardim", -65.6, -12.9], ["Portão Nitenmon", 66, -5.5], ["Santuário Asakusa", 57.5, -56], ["Descanso", 36, 26], ["Balcão do salão", 11.2, -25.6]],
     // perto da caixa de ofertas, de frente para ela; e no vão do portão ou no fim da rua das lojas, para sair
     naCaixa: (x, z) => Math.abs(x) < 2.6 && z < CAIXA.z + 3 && z > CAIXA.z, naSaida: (x, z) => z > 47.6 && z < 52 && Math.abs(x) < 2.4 || z > FIM - 4,
     posicionar(t) { povo.posicionar(t); for (const f of anim) f(t); for (const f of redor.anim) f(t); vida.mover(t); }, perto: (x, z) => vida.assustar(x, z),
