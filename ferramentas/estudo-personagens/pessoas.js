@@ -72,7 +72,10 @@ function montar(estilo, fn, clara = null, pele = estilo === 2 && clara || PELE[e
 
 // ---------- rostos ----------
 // olho: "aberto", "sorri" (arco) ou "pisca". O tamanho e a posição são de cada estilo
-function olhos(c, C, [esq, dir], { cilios = false, iris = 0x4a2c1c } = {}) {
+// cílio, sobrancelha e lábio já são traço: não ganham contorno por cima
+const semTraco = (fn) => (c, ...a) => { c.k.mudo = true; fn(c, ...a); c.k.mudo = false; };
+const olhos = semTraco(desenhaOlhos), boca = semTraco(desenhaBoca);
+function desenhaOlhos(c, C, [esq, dir], { cilios = false, iris = 0x4a2c1c } = {}) {
   const S = c.s;
   for (const l of [-1, 1]) {
     const modo = l < 0 ? esq : dir;
@@ -100,19 +103,19 @@ function olhos(c, C, [esq, dir], { cilios = false, iris = 0x4a2c1c } = {}) {
       else C.traco(TINTA, az, el, [[-.038, -.008], [-.02, .015], [.02, .015], [.038, -.008]], .013, { ponta: .55 }); }
   }
 }
-const sobrancelhas = (c, C, cor, { sobe = 0, inclina = 0, grossa = 1 } = {}) => { const S = c.s; for (const l of [-1, 1]) {
+const sobrancelhas = semTraco((c, C, cor, { sobe = 0, inclina = 0, grossa = 1 } = {}) => { const S = c.s; for (const l of [-1, 1]) {
   if (S === 1) C.traco(cor, l * 21, 15.5 + sobe, [[-l * .023, -.002 - inclina], [0, .005], [l * .026, -.003 + inclina]], .0085 * grossa, { fora: .004 });
   if (S === 2) C.bola(cor, l * 21, 21 + sobe, .003, .033, .0095 * grossa, .011, { n: 14, rz: -l * (.2 + inclina * 20) });
   if (S === 3) C.traco(cor, l * 26, 15 + sobe, [[-l * .02, -.002 - inclina], [0, .005], [l * .022, -.004 + inclina]], .0115 * grossa, { fora: .004, ponta: .6 });
   if (S === 7) { const p = C.plano(l * 22, 19.5 + sobe); c.k.tubo(cor, [[-l * .02, -.001 - inclina], [l * .003, .0055], [l * .025, -.002 + inclina]].map(([x, y]) => p(x, y, .002).toArray()), [.0038 * grossa, .005 * grossa, .0026 * grossa], { n: 8, passos: 4, chato: .8 }); }
   if (S === 4) C.traco(cor, l * 26, 13 + sobe, [[-l * .026, -.004 - inclina], [0, .006], [l * .03, -.006 + inclina]], .009 * grossa, { fora: .004, ponta: .3 });
   if (S === 5) C.traco(cor, l * 29, 15 + sobe, [[-l * .02, -.002 - inclina], [0, .005], [l * .022, -.003 + inclina]], .013 * grossa, { fora: .006, ponta: .8 });
-  if (S === 6) C.traco(cor, l * 25, 17 + sobe * .5, [[-l * .022, 0], [0, .002], [l * .024, -.002]], .012 * grossa, { fora: .004, ponta: .9 }); } };
+  if (S === 6) C.traco(cor, l * 25, 17 + sobe * .5, [[-l * .022, 0], [0, .002], [l * .024, -.002]], .012 * grossa, { fora: .004, ponta: .9 }); } });
 const bochechas = (c, C) => { for (const l of [-1, 1]) { if (c.s === 7) C.oval(ROSA[7], l * 36, -15, .0235, .0165, { fora: .0006, bojo: .0042, mat: "corado" }); if (c.s === 1) C.oval(ROSA[1], l * 35, -15, .021, .013, { fora: .0012, mat: "corado" }); if (c.s === 2) C.bola(ROSA[2], l * 38, -18, -.003, .031, .021, .014, { n: 14 }); if (c.s === 3) C.oval(ROSA[3], l * 45, -23, .034, .021, { fora: .0015, mat: "corado" }); if (c.s === 4) C.oval(ROSA[4], l * 43, -21, .03, .03, { fora: .0015, mat: "corado" }); if (c.s === 5) C.oval(ROSA[5], l * 46, -21, .034, .026, { fora: .004, bojo: .006 }); if (c.s === 6) C.oval(ROSA[6], l * 41, -20, .026, .017, { fora: .0015, mat: "corado" }); } };
 const nariz = (c, C, g = 1) => { if (c.s === 7) { C.bola(mistura2(c.pele, ROSA[7], .38), 0, -9, .004, .0175 * g, .015 * g, .017 * g, { n: 18 }); } if (c.s === 1) C.bola(escurece(c.pele, .98), 0, -8, .001, .0145 * g, .0165 * g, .015 * g, { n: 12 }); if (c.s === 2) C.bola(mistura2(c.pele, ROSA[2], .55), 0, -8, .004, .0235 * g, .021 * g, .022 * g, { n: 14 }); if (c.s === 3) C.bola(escurece(c.pele, .96), 0, -15, -.001, .012 * g, .0085 * g, .009 * g, { n: 10 }); if (c.s === 4) C.traco(0xa8683c, 0, -11, [[-.007, 0], [0, -.004], [.007, 0]], .005 * g); if (c.s === 5) C.bola(mistura2(c.pele, ROSA[5], .45), 0, -13, .002, .016 * g, .012 * g, .012 * g, { n: 10 }); };
 const orelhas = (c, C) => { if (c.s === 4) return; const E = c.E.cab; for (const l of [-1, 1]) { const k = c.s >= 3 && c.s < 7 ? 1.25 : c.s === 2 ? 1.25 : 1; C.bola(c.pele, l * 91, c.s >= 3 && c.s < 7 ? -10 : -3, -.004, .012 * k * 1.3, .032 * k, .023 * k, { n: 12, ry: 0 }); C.bola(escurece(c.pele, .8), l * 88, c.s >= 3 && c.s < 7 ? -10 : -3, .009 * k, .006, .018 * k, .012 * k, { n: 10, ry: 0 }); } };
 // boca: "sorriso" (traço), "aberta" (meia-lua com língua ou dentes)
-function boca(c, C, modo, { dx = 0, cor = 0x8c3a34 } = {}) {
+function desenhaBoca(c, C, modo, { dx = 0, cor = 0x8c3a34 } = {}) {
   if (c.s === 4) { if (modo === "aberta") C.oval(0xcf3f35, 0, -28, .0135, .009, { fora: .0025 }); return C.traco(0xb8352c, 0, -27, [[-.026, .009], [-.012, -.001], [.012, -.001], [.026, .009]], .007, { fora: .004 }); }
   if (c.s === 7) { const p = C.plano(0, -28), k = c.k, W = .0265, arco = (y, f) => [-1, -.5, 0, .5, 1].map((t) => p(t * W, y * (1 - t * t) + .007, f).toArray());
     if (modo === "sorriso") return k.tubo(cor, arco(-.011, .003), [.002, .0036, .002], { n: 7, passos: 4 });

@@ -38,7 +38,7 @@ export class Kit {
     g = g.applyMatrix4(this.m); if (this.faceta) { if (g.index) g = g.toNonIndexed(); g.computeVertexNormals(); }
     const c = cor.isColor ? cor : new THREE.Color(cor), n = g.attributes.position.count, N = g.attributes.normal, a = new Float32Array(n * 3);
     let tomDaFace = 1; for (let i = 0; i < n; i++) { if (this.varia && mat !== "tinta" && mat !== "corado" && i % 3 === 0) tomDaFace = 1 + this.varia * (((this.sorte = this.sorte * 16807 % 2147483647) / 2147483647) - .5); const s = (1 - sombra * Math.max(0, -N.getY(i))) * tomDaFace; a.set([c.r * s, c.g * s, c.b * s], i * 3); }
-    g.setAttribute("color", new THREE.BufferAttribute(a, 3)); this.tris += (g.index ? g.index.count : n) / 3; (this.partes[mat] ||= []).push(g);
+    g.setAttribute("color", new THREE.BufferAttribute(a, 3)); this.tris += (g.index ? g.index.count : n) / 3; g.userData.mudo = !!this.mudo; (this.partes[mat] ||= []).push(g);
   }
   // elipsoide; e > 2 deixa quadradinho
   bola(cor, x, y, z, a, b = a, c = a, { rx = 0, ry = 0, rz = 0, n = 16, e = 2, mat } = {}) {
@@ -74,7 +74,15 @@ export class Kit {
     const RAIOS = 44, raios = Array.from({ length: RAIOS }, (_, i) => { const y = 1 - (i + .5) / RAIOS * 2, w = i * 2.39996, s = Math.sqrt(1 - y * y); return V(Math.cos(w) * s, y, Math.sin(w) * s); });
     for (const [nome, l] of Object.entries(this.partes)) if (nome !== "tinta" && nome !== "corado") for (const g of l) { const P = g.attributes.position, N = g.attributes.normal, C = g.attributes.color; for (let i = 0; i < P.count; i++) { a.fromBufferAttribute(P, i); n.fromBufferAttribute(N, i); let soma = 0, peso = 0; for (const q of raios) { const co = d.copy(q).add(n).normalize().dot(n); peso += co; for (let s = .026; s < .24; s += .013) if (cheio.has(ch(a.x + d.x * s, a.y + d.y * s, a.z + d.z * s))) { soma += co * (1 - s / .26); break; } } const o = this.ao * soma / peso; C.setXYZ(i, C.getX(i) * (1 - o * .82), C.getY(i) * (1 - o * .95), C.getZ(i) * (1 - o)); } }
   }
-  fim(materiais) { if (this.ao) this.sombrear(); const g = new THREE.Group(); for (const [k, l] of Object.entries(this.partes)) { const o = new THREE.Mesh(mergeGeometries(l), materiais[k]); o.castShadow = o.receiveShadow = true; o.name = k; g.add(o); } g.userData.tris = this.tris; return g; }
+  // para o contorno: em cada ponto, a direção média das faces que se encontram ali (sem ela o traço se abre nas quinas). Peça miúda, como cílio e botão, fica sem traço
+  tracar() {
+    for (const l of Object.values(this.partes)) for (const g of l) {
+      const P = g.attributes.position, N = g.attributes.normal, soma = new Map(), ch = (i) => [P.getX(i), P.getY(i), P.getZ(i)].map((v) => Math.round(v * 2e4)).join(), v = V(), t = new Float32Array(P.count * 3); g.computeBoundingBox(); const grande = !g.userData.mudo && g.boundingBox.getSize(V()).length() > .062;
+      if (grande) { for (let i = 0; i < P.count; i++) { const k = ch(i); if (!soma.has(k)) soma.set(k, V()); soma.get(k).add(v.fromBufferAttribute(N, i)); } for (let i = 0; i < P.count; i++) v.copy(soma.get(ch(i))).normalize().toArray(t, i * 3); }
+      g.setAttribute("traco", new THREE.BufferAttribute(t, 3));
+    }
+  }
+  fim(materiais) { this.tracar(); if (this.ao) this.sombrear(); const g = new THREE.Group(); for (const [k, l] of Object.entries(this.partes)) { const o = new THREE.Mesh(mergeGeometries(l), materiais[k]); o.castShadow = o.receiveShadow = true; o.name = k; g.add(o); } g.userData.tris = this.tris; return g; }
 }
 
 // A cabeça: uma forma por onde se anda em ângulos (az: para o lado, el: para cima, em graus), para o rosto e o cabelo assentarem nela.

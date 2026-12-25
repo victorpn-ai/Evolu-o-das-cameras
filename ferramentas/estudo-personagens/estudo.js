@@ -43,9 +43,11 @@ function pintados() {
 const MT = { 1: materiais(1), 2: materiais(2), 3: materiais(3), 4: materiaisNovos(4), 5: materiaisNovos(5), 6: materiaisNovos(6), 7: materiais(2), 8: materiais(1), 9: texturizados(), 10: pintados() };
 const contorno = new THREE.MeshBasicMaterial({ color: 0x4a2e22, side: THREE.BackSide }); contorno.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\ntransformed += normal * .0048;"); };
 
+// 11 e 12: a 9 com contorno, fino e marcado
+const TRACOS = Object.fromEntries([[11, .0024], [12, .005]].map(([S, larg]) => { const m = new THREE.MeshBasicMaterial({ color: 0x2c1a14, side: THREE.BackSide }); m.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute vec3 traco;").replace("#include <begin_vertex>", `#include <begin_vertex>\ntransformed += traco * ${larg};`); }; m.customProgramCacheKey = () => `traco${larg}`; return [S, m]; }));
 function novo(S, nome) {
-  const { k } = PESSOAS[nome](S), g = k.fim(MT[S]);
-  if (S === 3) for (const o of [...g.children]) if (o.name !== "tinta" && o.name !== "corado") { const c = new THREE.Mesh(o.geometry, contorno); g.add(c); }
+  const base = TRACOS[S] ? 9 : S, { k } = PESSOAS[nome](base), g = k.fim(MT[base]), traco = TRACOS[S] || (S === 3 && contorno);
+  if (traco) for (const o of [...g.children]) if (o.name !== "tinta" && o.name !== "corado") g.add(new THREE.Mesh(o.geometry, traco));
   if (S === 3) for (const o of g.children) o.receiveShadow = false; // no desenho animado a sombra é só a do degrau
   return g;
 }
