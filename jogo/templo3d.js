@@ -27,6 +27,6 @@ export function montarTemplo({ renderer, dia, hora, de, papo = null, conversando
     desenhar(r) { if (quadros++ % 3 === 0) r.shadowMap.needsUpdate = true; for (const e of lugar.espelhos) e.refletir(r, camera); r.render(cena, camera); },
     roda(dy) { camera.fov = Math.max(26, Math.min(70, camera.fov + dy * .03)); camera.updateProjectionMatrix(); },
     redimensionar() { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); },
-    encerrar() { for (const e of lugar.espelhos) e.descartar(); cena.userData.descartar?.(); dispatchEvent(new CustomEvent("som:lugar", { detail: { lugar: null } })); },
+    encerrar() { for (const e of lugar.espelhos) e.descartar(); cena.userData.descartar?.(); lugar.descartar?.(); dispatchEvent(new CustomEvent("som:lugar", { detail: { lugar: null } })); },
   };
 }
