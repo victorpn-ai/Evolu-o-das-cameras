@@ -11,7 +11,8 @@ export const escurece = (cor, k) => { const c = new THREE.Color(cor); return new
 
 // f(u, v) devolve o ponto; u dá a volta (fecha) e v vai de ponta a ponta. centro: de onde se mede o lado de fora
 function malha(nu, nv, f, { fecha = true, centro = null, uv = null } = {}) {
-  const p = [], t = [], ix = [], L = nu + 1;
+  const p = [], t = [], ix = [], L = nu + 1, volta = (v) => { let s = 0, a = f(0, v); for (let i = 1; i <= 8; i++) { const b = f(i / 8, v); s += b.distanceTo(a); a = b; } return s; }, comp = () => { let s = 0, a = f(0, 0); for (let i = 1; i <= 8; i++) { const b = f(0, i / 8); s += b.distanceTo(a); a = b; } return s; };
+  uv ||= ((a, b) => (_, u, v) => [u * a, v * b])(Math.max(1, Math.round(Math.max(volta(.5), volta(.25)) * 10)), comp() * 10);
   for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const q = f(i / nu, j / nv); p.push(q.x, q.y, q.z); t.push(...(uv ? uv(q, i / nu, j / nv) : [0, 0])); }
   for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * L + i; ix.push(a, a + 1, a + L, a + 1, a + L + 1, a + L); }
   const c = centro || V(0, 0, 0); if (!centro) { for (let i = 0; i < p.length; i += 3) c.add(V(p[i], p[i + 1], p[i + 2])); c.divideScalar(p.length / 3); }
@@ -26,8 +27,9 @@ function malha(nu, nv, f, { fecha = true, centro = null, uv = null } = {}) {
 }
 
 export class Kit {
-  // finura: multiplica a divisão das curvas; faceta: sem alisar
-  constructor({ finura = 1, faceta = false } = {}) { this.f = finura; this.faceta = faceta; this.partes = {}; this.m = new THREE.Matrix4(); this.tris = 0; }
+  // finura: multiplica a divisão das curvas; faceta: sem alisar; quina: acima de 2, as seções redondas viram quadradas de canto macio
+  constructor({ finura = 1, faceta = false, quina = 0 } = {}) { this.quina = quina; this.f = finura; this.faceta = faceta; this.partes = {}; this.m = new THREE.Matrix4(); this.tris = 0; }
+  quadra(a) { const q = this.quina; return q ? (Math.abs(Math.cos(a)) ** q + Math.abs(Math.sin(a)) ** q) ** (-1 / q) : 1; }
   n(k, min = 4) { return Math.max(min, Math.round(k * this.f)); }
   dentro(m, fn) { const antes = this.m.clone(); this.m.multiply(m); fn(); this.m.copy(antes); }
   em(x, y, z, rx, ry, rz, fn) { this.dentro(new THREE.Matrix4().compose(V(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz, "YXZ")), V(1, 1, 1)), fn); }
@@ -39,6 +41,7 @@ export class Kit {
   }
   // elipsoide; e > 2 deixa quadradinho
   bola(cor, x, y, z, a, b = a, c = a, { rx = 0, ry = 0, rz = 0, n = 16, e = 2, mat } = {}) {
+    e = Math.max(e, this.quina);
     this.em(x, y, z, rx, ry, rz, () => this.poe(malha(this.n(n, 5), this.n(n * .6, 4), (u, v) => { const t = u * 2 * Math.PI, p = v * Math.PI, d = V(Math.sin(t) * Math.sin(p), Math.cos(p), Math.cos(t) * Math.sin(p)), k = (Math.abs(d.x) ** e + Math.abs(d.y) ** e + Math.abs(d.z) ** e) ** (-1 / e); return V(d.x * k * a, d.y * k * b, d.z * k * c); }), cor, mat));
   }
   // tubo que segue os pontos, com o raio de cada um e as pontas redondas. chato: espessura em relação à largura; lado: para onde vai a largura
@@ -47,12 +50,12 @@ export class Kit {
     const em = (t) => c ? c.getPoint(t) : P[0].clone().lerp(P.at(-1), t), tg = (t) => c ? c.getTangent(t) : P.at(-1).clone().sub(P[0]).normalize();
     const an = []; for (let i = 0; i <= K; i++) an.push([i / K, 1, 0]); const r0 = R(0), r1 = R(1); an.unshift([0, .02, -r0 * .85], [0, .7, -r0 * .6]); an.push([1, .7, r1 * .6], [1, .02, r1 * .85]);
     let ref = lado ? V(...lado) : Math.abs(tg(0).y) > .9 ? V(1, 0, 0) : V(0, 1, 0); const eixos = an.map(([t]) => { const T = tg(t), a = ref.clone().addScaledVector(T, -ref.dot(T)).normalize(); if (!lado) ref = a; return [a, T.clone().cross(a), T]; });
-    this.poe(malha(this.n(n, 5), an.length - 1, (u, v) => { const j = Math.round(v * (an.length - 1)), [t, k, d] = an[j], [a, b, T] = eixos[j], r = R(t) * k, w = u * 2 * Math.PI; return em(t).addScaledVector(T, d).addScaledVector(a, Math.cos(w) * r).addScaledVector(b, Math.sin(w) * r * chato); }, { uv }), cor, mat);
+    this.poe(malha(this.n(n, 5), an.length - 1, (u, v) => { const j = Math.round(v * (an.length - 1)), [t, k, d] = an[j], [a, b, T] = eixos[j], w = u * 2 * Math.PI, r = R(t) * k * this.quadra(w); return em(t).addScaledVector(T, d).addScaledVector(a, Math.cos(w) * r).addScaledVector(b, Math.sin(w) * r * chato); }, { uv }), cor, mat);
   }
   // corpo torneado: perfil [[raio, y], ...] de baixo para cima, alisado; fundo: espessura em relação à largura
   torno(cor, perfil, fundo, { n = 24, passos = 3, mat, uv, quina = false, onda = null } = {}) {
     const c = new THREE.CatmullRomCurve3(perfil.map(([r, y]) => V(r, y, 0)), false, "centripetal"), K = quina ? perfil.length - 1 : this.n((perfil.length - 1) * passos, perfil.length - 1);
-    this.poe(malha(this.n(n, 8), K, (u, v) => { const p = quina ? V(...perfil[Math.round(v * K)], 0) : c.getPoint(v), a = u * 2 * Math.PI, r = Math.max(.0005, p.x) * (onda ? onda(a, p.y) : 1); return V(-Math.sin(a) * r, p.y, -Math.cos(a) * r * fundo); }, { uv }), cor, mat);
+    this.poe(malha(this.n(n, 8), K, (u, v) => { const p = quina ? V(...perfil[Math.round(v * K)], 0) : c.getPoint(v), a = u * 2 * Math.PI, r = Math.max(.0005, p.x) * (onda ? onda(a, p.y) : 1) * this.quadra(a); return V(-Math.sin(a) * r, p.y, -Math.cos(a) * r * fundo); }, { uv }), cor, mat);
   }
   // faixa colada na frente do corpo. frente(x, y): a profundidade ali
   tira(cor, pts, larg, frente, alto = .012, { mat, costas = 1 } = {}) {
@@ -93,6 +96,7 @@ export class Cabeca {
     const R = new THREE.Matrix4().makeRotationX(giro);
     this.k.poe(malha(this.k.n(nu, 12), this.k.n(nv, 5), (u, v) => { const az = u * 360 - 180, t = Math.min(1, v * 1.12), el = mistura(90, borda(az), t), d = this.dir(az, el).applyMatrix4(R); return this.em(d, v > .95 ? -.012 : esp(az, t)); }, { centro: V(0, 0, 0) }), cor);
   }
+  // raso: entalhado na madeira, quase sem volume
   // mecha: caminho [az, el, fora] sobre a cabeça
-  mecha(cor, pts, raios, { chato = .5, n = 9, passos = 4 } = {}) { const l = pts.map(([az, el, f = 0]) => this.em(this.dir(az, el), f)), m = l[l.length >> 1], T = l.at(-1).clone().sub(l[0]).normalize(), s = T.cross(m.clone().normalize()).normalize(); this.k.tubo(cor, l.map((p) => p.toArray()), raios, { chato, n, passos, lado: s.toArray() }); }
+  mecha(cor, pts, raios, { chato = .5, n = 9, passos = 4 } = {}) { if (this.raso) { chato *= .45; pts = pts.map(([a, b, f = 0]) => [a, b, f * .5]); } if (this.k.quina) raios = raios.map((v, i) => i === raios.length - 1 ? Math.max(v, raios[1] * .62) : v); const l = pts.map(([az, el, f = 0]) => this.em(this.dir(az, el), f)), m = l[l.length >> 1], T = l.at(-1).clone().sub(l[0]).normalize(), s = T.cross(m.clone().normalize()).normalize(); this.k.tubo(cor, l.map((p) => p.toArray()), raios, { chato, n, passos, lado: s.toArray() }); }
 }

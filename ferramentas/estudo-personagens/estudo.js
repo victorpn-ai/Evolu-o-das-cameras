@@ -20,7 +20,16 @@ function materiais(S) {
   const faz = (o) => S === 3 ? new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: degraus, color: new THREE.Color(1.22, 1.2, 1.18), ...o }) : new THREE.MeshStandardMaterial({ vertexColors: true, roughness: S === 1 ? .8 : .9, flatShading: S === 2, ...o }), cola = { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, side: THREE.DoubleSide };
   return { liso: faz({}), tinta: S === 3 ? faz(cola) : new THREE.MeshStandardMaterial({ vertexColors: true, roughness: S === 1 ? .35 : .7, ...cola }), corado: faz({ ...cola, transparent: true, opacity: .62 }), bolinhas: faz({ map: BOLINHAS }), xadrez: faz({ map: XADREZ }) };
 }
-const MT = { 1: materiais(1), 2: materiais(2), 3: materiais(3) };
+// 4: madeira laqueada, com veio. 5: ponto de crochê, na cor e no relevo. 6: plástico fosco de brinquedo
+const VEIO = tecido("#ffffff", (g) => { for (let i = 0; i < 26; i++) { g.fillStyle = `rgba(120,70,30,${.03 + (i * 7 % 5) * .016})`; g.fillRect(i * 5 + (i * 3 % 4), 0, 1 + i % 3, 128); } });
+const ponto = (g, n, relevo) => { const s = 128 / n; g.lineCap = "round"; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) for (const l of [-1, 1]) { const X = (x + .5) * s, Y = (y + .5) * s; g.strokeStyle = relevo ? "#fff" : "rgba(255,255,255,.9)"; g.lineWidth = s * .36; g.beginPath(); g.moveTo(X + l * s * .3, Y - s * .42); g.lineTo(X + l * s * .1, Y + s * .42); g.stroke(); } };
+const TRAMA = tecido("#cdc5c1", (g) => ponto(g, 6)), RELEVO = tecido("#000000", (g) => ponto(g, 6, true)); RELEVO.colorSpace = THREE.NoColorSpace;
+const croche = (fundo) => { const t = tecido("#fff", (g) => { g.drawImage(fundo.image, 0, 0); g.globalCompositeOperation = "multiply"; const c = document.createElement("canvas"); c.width = c.height = 128; const h = c.getContext("2d"); h.fillStyle = "#cdc5c1"; h.fillRect(0, 0, 128, 128); ponto(h, 8); g.drawImage(c, 0, 0); }); return t; };
+function materiaisNovos(S) {
+  const cola = { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, side: THREE.DoubleSide }, base = { 4: { roughness: .38, map: VEIO }, 5: { roughness: 1, map: TRAMA, bumpMap: RELEVO, bumpScale: 2.2 }, 6: { roughness: .5 } }[S], faz = (o) => new THREE.MeshStandardMaterial({ vertexColors: true, ...base, ...o }), liso = { map: null, bumpMap: null };
+  return { liso: faz({}), tinta: faz({ ...cola, ...(S === 5 ? { map: null } : liso), roughness: 1 }), corado: faz({ ...cola, ...liso, transparent: true, opacity: .6 }), conta: faz({ ...liso, roughness: .12 }), bolinhas: faz({ map: S === 5 ? croche(BOLINHAS) : BOLINHAS }), xadrez: faz({ map: S === 5 ? croche(XADREZ) : XADREZ }) };
+}
+const MT = { 1: materiais(1), 2: materiais(2), 3: materiais(3), 4: materiaisNovos(4), 5: materiaisNovos(5), 6: materiaisNovos(6) };
 const contorno = new THREE.MeshBasicMaterial({ color: 0x4a2e22, side: THREE.BackSide }); contorno.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\ntransformed += normal * .0048;"); };
 
 function novo(S, nome) {
