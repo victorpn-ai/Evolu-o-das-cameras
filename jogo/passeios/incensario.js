@@ -81,12 +81,18 @@ export function montarIncensario({ cena, T, x, z, noite, rnd, acaso }) {
     if (i % 3 === 0) sobe(new THREE.CylinderGeometry(.0125, .0125, .003, 8), hp + hv + .0125, brasa);
   }
 
+  // um feixe acabado de acender: mais alto que os outros, com o papel inteiro e a ponta em brasa. O da avó já está lá (rastros.js); o de quem joga entra com acender()
+  const novo = (px, pz, giro) => { const o = new THREE.Group(), poe = (g, y, m) => { const k = new THREE.Mesh(g, m); k.position.y = y; k.castShadow = true; o.add(k); }; poe(new THREE.CylinderGeometry(.017, .017, .1, 10), .04, papel[0]); poe(new THREE.CylinderGeometry(.0178, .0178, .018, 10), .05, B.mat(0xc8281e, .8)); poe(new THREE.CylinderGeometry(.0162, .0162, .1, 10), .14, verde); poe(new THREE.CylinderGeometry(.0155, .0162, .012, 10), .196, po); poe(new THREE.CylinderGeometry(.0148, .0148, .004, 10), .203, brasa); o.position.set(x + px, CINZA - .01, z + pz); o.rotation.set(giro, 0, giro * .6); cena.add(o); return new THREE.Vector3(x + px, CINZA + .2, z + pz); };
+  const fios = [], fio = (p) => { for (let i = 0; i < 9; i++) { const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: tf, color: noite ? 0xb8aca2 : 0xeef0f0, transparent: true, depthWrite: false })); cena.add(o); fios.push([o, p, i / 9]); } };
+
   // ---------- fumaça: sobe, bate no telhadinho e sai pelos lados. A posição só depende do instante ----------
   const tf = B.textura(B.tela(128, 128, (g) => { for (let i = 0; i < 9; i++) { const a = i * .7, px = 64 + cos(a) * 18, py = 64 + sin(a * 1.7) * 18, r = g.createRadialGradient(px, py, 0, px, py, 40); r.addColorStop(0, "rgba(255,255,255,.3)"); r.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = r; g.fillRect(0, 0, 128, 128); } }));
   const n = noite ? 14 : 30, nuvens = Array.from({ length: n }, (_, i) => { const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: tf, color: noite ? 0x8d8078 : 0xd2d6d8, transparent: true, depthWrite: false, rotation: i })); cena.add(o); return o; });
-  return (t) => nuvens.forEach((o, i) => {
+  fio(novo(.1, .46, .1)); let seus = 0;
+  const mover = (t) => { for (const [o, p, f] of fios) { const v = (t / 2.6 + f) % 1, e = .02 + v * .13; o.position.set(p.x + sin(t * 1.7 - v * 5) * .05 * v, p.y + v * .62, p.z + cos(t * 1.3 - v * 4) * .04 * v); o.scale.set(e, e * 1.7, 1); o.material.opacity = Math.min(1, v * 10) * (1 - v) * .8; } nuvens.forEach((o, i) => {
     const v = (t / 8 + i / n) % 1, a = i * 2.4, fora = Math.max(0, v - .4) / .6, e = .3 + v * 1.5;
     o.position.set(x + cos(a) * (.4 * (1 - v) + fora * .9) + fora * fora * 1.7 + sin(t * .5 + i) * .12 * v, 1 + Math.min(v, .4) * 2.4 + fora * fora * 1.8, z + sin(a) * (.4 * (1 - v) + fora * .9) + fora * fora * 1.1);
-    o.scale.set(e, e, 1); o.material.opacity = Math.min(1, v * 8) * (1 - v) * (noite ? .55 : .8);
-  });
+    o.scale.set(e, e, 1); o.material.opacity = Math.min(1, v * 8) * (1 - v) * (noite ? .6 : .95) * (.62 + .42 * sin(t * .42 - v * 1.6)); // em ondas: ora esconde o salão, ora se abre e ele aparece
+  }); };
+  mover.acender = () => { fio(novo(-.16 + (seus % 4) * .085, .5 - (seus % 2) * .05, -.06 + seus % 3 * .06)); seus++; }; return mover;
 }

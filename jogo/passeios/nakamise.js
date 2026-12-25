@@ -88,7 +88,7 @@ export function montarNakamise({ cena, L, T, M, luzente, tinta, noite, tarde, ne
     const p = (a, z) => { const v = new THREE.Vector3(a, 0, z).applyMatrix4(F); return [v.x, v.z]; }; atende.push([...p(x + rnd(-.5, .5), -2.35), .1, -s * PI / 2]); if (acaso() < (noite ? .3 : .55)) { const [a, b] = p(x + rnd(-.7, .7), .62); compra.push([a, b, 0, s * PI / 2 + rnd(-.25, .25)]); }
   }
   const G = (l) => { const g = B.criarLotes(cena), todas = l; for (const q of todas) g.por(q, mLoja, null, { sombra: false }); g.fechar(); };
-  for (const s of [-1, 1]) for (let b = 0; b < QUANTAS; b += 9) { trecho = []; for (let i = b; i < b + 9; i++) loja(s, i, (i * 3 + (s > 0 ? 0 : 4)) % 8, noite && (i * 7 + (s > 0 ? 2 : 0)) % 5 < 2); G(trecho); }
+  for (const s of [-1, 1]) for (let b = 0; b < QUANTAS; b += 9) { trecho = []; for (let i = b; i < b + 9; i++) loja(s, i, (i * 3 + (s > 0 ? 0 : 4)) % 8, noite && ![4, 11].includes(s > 0 ? i : i + 5)); G(trecho); }
   // a construção: pilares, laje, telhado de cobre, globos de luz e os fundos
   const globo = noite ? luzente(0xfff0d0, 2.2) : tinta(0xf4f1ea, .4), mAr = tinta(0xc9ccce, .6);
   for (const s of [-1, 1]) for (let b = 0; b < 2; b++) { const a = zDaLoja(b * 9) - LARG / 2, c = zDaLoja(b * 9 + 8) + LARG / 2, zm = (a + c) / 2, C = c - a, X = s * (FRENTE + FUNDO / 2);
