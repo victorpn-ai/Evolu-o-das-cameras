@@ -46,10 +46,10 @@ export class Kit {
     this.em(x, y, z, rx, ry, rz, () => this.poe(malha(this.n(n, 5), this.n(n * .6, 4), (u, v) => { const t = u * 2 * Math.PI, p = v * Math.PI, d = V(Math.sin(t) * Math.sin(p), Math.cos(p), Math.cos(t) * Math.sin(p)), k = (Math.abs(d.x) ** e + Math.abs(d.y) ** e + Math.abs(d.z) ** e) ** (-1 / e); return V(d.x * k * a, d.y * k * b, d.z * k * c); }), cor, mat));
   }
   // tubo que segue os pontos, com o raio de cada um e as pontas redondas. chato: espessura em relação à largura; lado: para onde vai a largura
-  tubo(cor, pts, raios, { n = 12, passos = 5, chato = 1, lado = null, mat, reta = false, uv = null, dobra = null } = {}) {
+  tubo(cor, pts, raios, { n = 12, passos = 5, chato = 1, lado = null, mat, reta = false, uv = null, dobra = null, oco = false } = {}) { // oco: a ponta final é uma boca de manga, funda, e não uma ponta redonda
     const P = pts.map((p) => V(...p)), c = reta || P.length < 3 ? null : new THREE.CatmullRomCurve3(P, false, "centripetal"), K = this.n((P.length - 1) * passos, P.length - 1), R = (t) => { const s = t * (raios.length - 1), i = Math.min(raios.length - 2, Math.floor(s)); return mistura(raios[i], raios[i + 1], suave(s - i)); };
     const em = (t) => c ? c.getPoint(t) : P[0].clone().lerp(P.at(-1), t), tg = (t) => c ? c.getTangent(t) : P.at(-1).clone().sub(P[0]).normalize();
-    const an = []; for (let i = 0; i <= K; i++) an.push([i / K, 1, 0]); const r0 = R(0), r1 = R(1); an.unshift([0, .02, -r0 * .85], [0, .7, -r0 * .6]); an.push([1, .7, r1 * .6], [1, .02, r1 * .85]);
+    const an = []; for (let i = 0; i <= K; i++) an.push([i / K, 1, 0]); const r0 = R(0), r1 = R(1); an.unshift([0, .02, -r0 * .85], [0, .7, -r0 * .6]); an.push(...(oco ? [[1, .82, -.001], [1, .74, -.032], [1, .02, -.05]] : [[1, .7, r1 * .6], [1, .02, r1 * .85]]));
     let ref = lado ? V(...lado) : Math.abs(tg(0).y) > .9 ? V(1, 0, 0) : V(0, 1, 0); const eixos = an.map(([t]) => { const T = tg(t), a = ref.clone().addScaledVector(T, -ref.dot(T)).normalize(); if (!lado) ref = a; return [a, T.clone().cross(a), T]; });
     this.poe(malha(this.n(n, 5), an.length - 1, (u, v) => { const j = Math.round(v * (an.length - 1)), [t, k, d] = an[j], [a, b, T] = eixos[j], w = u * 2 * Math.PI, r = R(t) * k * this.quadra(w) * (dobra ? dobra(t, w) : 1); return em(t).addScaledVector(T, d).addScaledVector(a, Math.cos(w) * r).addScaledVector(b, Math.sin(w) * r * chato); }, { uv }), cor, mat);
   }

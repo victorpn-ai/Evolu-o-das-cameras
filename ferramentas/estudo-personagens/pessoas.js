@@ -33,7 +33,7 @@ function montar(estilo, fn, clara = null, pele = estilo === 2 && clara || PELE[e
   c.braco = (l, cot, pun, cor, { grosso = 1, boca = 1, curta = 0, mat } = {}) => {
     const { x, y } = E.omb, o = [l * x, y, 0], P = ([a, b, d]) => [l * (x + a * E.br), y + b * E.br, d * E.br], e = P(cot), m = P(pun), r = E.rb * grosso, dentro = [l * x * .55, y - .012, 0];
     if (curta) k.tubo(pele, [o, e, m], [r * .8, r * .78, r * .62], { n: 12 });
-    k.tubo(cor, curta ? [dentro, o, [mistura(o[0], e[0], curta), mistura(o[1], e[1], curta), mistura(o[2], e[2], curta)]] : [dentro, o, e, m], curta ? [r * 1.1, r * 1.16, r * 1.2] : [r * 1.12, r * 1.16, r * 1.02, r * .95 * boca], { n: 14, passos: E.novo ? 7 : 5, dobra: E.novo && !curta ? (t, w) => 1 + .12 * Math.sin(t * 40 + Math.sin(w) * 1.6) * Math.exp(-(((t - .66) / .17) ** 2)) : null, mat });
+    k.tubo(cor, curta ? [dentro, o, [mistura(o[0], e[0], curta), mistura(o[1], e[1], curta), mistura(o[2], e[2], curta)]] : [dentro, o, e, m], curta ? [r * 1.1, r * 1.16, r * 1.2] : [r * 1.12, r * 1.16, r * 1.02, r * .95 * boca], { n: 14, passos: E.novo ? 7 : 5, dobra: E.novo && !curta ? (t, w) => 1 + .12 * Math.sin(t * 40 + Math.sin(w) * 1.6) * Math.exp(-(((t - .66) / .17) ** 2)) : null, mat, oco: E.novo });
     const d = new THREE.Vector3(...m).sub(new THREE.Vector3(...e)).normalize(); return { e, m, d, l };
   };
   // mão: palma, dedos juntos e polegar; paz: dois dedos abertos
@@ -46,6 +46,20 @@ function montar(estilo, fn, clara = null, pele = estilo === 2 && clara || PELE[e
       if (paz && (estilo < 4 || E.novo)) for (const a of [-1, 1]) k.tubo(pele, [[a * r * .35, -r * 1.5, 0], [a * r * .95, -r * (F === 3 ? 2.4 : 3.1), 0]], [r * .34, r * .3], { n: 8, reta: true });
       else if (F === 1) for (const [i, x] of [-.62, -.21, .21, .62].entries()) k.tubo(pele, fecha ? [[x * r, -r * 1.6, r * .1], [x * r, -r * 2.1, r * .5], [x * r, -r * 1.7, r * .95]] : [[x * r, -r * 1.5, 0], [x * r * 1.1, -r * (2.7 - Math.abs(i - 1.4) * .22), r * .18]], [r * .25, r * .2], { n: 8, reta: !fecha });
     });
+  };
+  // A mão nova. F: para onde vão os dedos; N: para onde olha a palma; o polegar sai do lado certo de cada mão.
+  // pose: "aberta", "solta", "alca", "paz" ou "segura". Devolve o ponto e a direção de um cabo dentro da mão fechada, com o raio dado
+  c.maoNova = ({ m, l }, F, N, pose, cabo = .01) => {
+    const r = E.mao * 1.2, O = new THREE.Vector3(...m); F = new THREE.Vector3(...F).normalize(); N = new THREE.Vector3(...N); N.addScaledVector(F, -N.dot(F)).normalize(); const T = l < 0 ? F.clone().cross(N) : N.clone().cross(F);
+    const P = (t, f, n) => O.clone().addScaledVector(T, t * r).addScaledVector(F, f * r).addScaledVector(N, n * r).toArray(), lado = T.toArray(), tubo = (pts, raios, op) => k.tubo(pele, pts, raios.map((v) => v * r), { n: 11, ...op });
+    tubo([P(0, -.62, 0), P(0, .1, 0), P(.02, .9, 0), P(0, 1.72, .02)], [.56, .66, .92, .9], { chato: .5, lado, passos: 2, n: 16 });
+    const seg = pose === "segura" ? [.62, .78, .62] : [.62, .56, .5], tam = [.92, 1.02, .95, .78];
+    for (let i = 0; i < 4; i++) {
+      const t0 = [.66, .22, -.22, -.63][i], esticado = pose === "aberta" || (pose === "paz" && i < 2), dobra = esticado ? [.06, .1, .1] : pose === "solta" ? [.22 + i * .04, .32, .28] : pose === "alca" ? [.3 + i * .04, .85, .7] : pose === "paz" ? [1.45, 1.6, .9] : [.95, 1.35, .75], abre = pose === "paz" && i < 2 ? [.17, -.2][i] : esticado ? [.2, .06, -.08, -.24][i] : [.04, .01, -.02, -.06][i];
+      let a = 0, f = 1.55, n = .02, t = t0; const pts = [P(t, f - .25, n), P(t, f, n)]; for (let j = 0; j < 3; j++) { a += dobra[j]; const s = seg[j] * tam[i] * (esticado ? 1.12 : 1); f += Math.cos(a) * s; n += Math.sin(a) * s; t += abre * s; pts.push(P(t, f, n)); } tubo(pts, [.27, .275, .265, .25, .215], { passos: 2 });
+    }
+    tubo(pose === "aberta" ? [P(.3, .1, .05), P(.88, .62, .12), P(1.32, 1.15, .22), P(1.5, 1.72, .26)] : pose === "solta" || pose === "alca" ? [P(.3, .1, .08), P(.85, .65, .2), P(1.08, 1.25, .34), P(1.05, 1.8, .42)] : pose === "paz" ? [P(.3, .1, .1), P(.85, .7, .4), P(.55, 1.3, .9), P(-.05, 1.6, 1.12)] : [P(.3, .1, .1), P(.92, .62, .42), P(1.02, 1.25, .95), P(.82, 1.72, 1.3)], [.4, .37, .3, .24], { passos: 2 });
+    return { p: new THREE.Vector3(...P(0, 1.78, .5 + cabo / r)), T };
   };
   c.perna = (l, cor, { barra = 1, abre = 1.08 } = {}) => { const x = E.L * .47, r = E.rp; k.tubo(cor, [[l * x * .9, E.quad + .05, 0], [l * x, E.quad * .55, .004], [l * x * abre, .085, 0]], [r * 1.12, r * .95, r * .84 * barra], { n: 14, passos: E.novo ? 7 : 5, dobra: E.novo ? (t, w) => 1 + .085 * Math.sin(t * 36 + Math.sin(w) * 1.8) * Math.exp(-(((t - .5) / .13) ** 2)) + .1 * Math.sin(t * 52 + Math.cos(w)) * Math.exp(-(((t - .93) / .09) ** 2)) : null }); return l * x * abre; };
   c.pe = (l, x, cor, sola) => { const p = E.pe; k.em(x, 0, .03, 0, l * .16, 0, () => { k.bola(cor, 0, .05 * p, .008, .052 * p, .05 * p, .098 * p, { n: 14, e: 2.4 }); if (sola !== undefined) k.bola(sola, 0, .017, .008, .057 * p, .018, .106 * p, { n: 14, e: 3 }); }); };
@@ -138,11 +152,11 @@ export function aoi(S) { // no 2, a pele de cada um varia em volta da do Mori-sa
     // mangas compridas: uma mão acena, a outra segura o leque
     const A = c.braco(-1, [.36, -.52, .16], [.5, .14, .36], c.tex ? 0xffffff : AZUL, { grosso: 1.12, boca: 1.1, mat: c.tex ? "bolinhas" : undefined }), B = c.braco(1, [.3, -.6, .04], [.16, -.56, .6], c.tex ? 0xffffff : AZUL, { grosso: 1.12, boca: 1.1, mat: c.tex ? "bolinhas" : undefined });
     for (const [q, cai] of [[A, S === 3 ? .19 : .3], [B, S === 3 ? .17 : .3]]) { const e = new THREE.Vector3(...q.e), m = new THREE.Vector3(...q.m), eixo = m.clone().sub(e), lado = eixo.clone().cross(new THREE.Vector3(0, 1, 0)).normalize();
-      const o = e.clone().addScaledVector(eixo, -.05), M = new THREE.Matrix4().makeBasis(eixo.clone().setY(0).normalize(), new THREE.Vector3(0, 1, 0), lado).setPosition(o), H = Math.hypot(eixo.x, eixo.z) * 1.1, sobe = eixo.y * 1.05, W = Math.max(H, .14);
+      const o = e.clone().addScaledVector(eixo, -.05), M = new THREE.Matrix4().makeBasis(eixo.clone().setY(0).normalize(), new THREE.Vector3(0, 1, 0), lado).setPosition(o), H = Math.hypot(eixo.x, eixo.z) * 1.1, sobe = eixo.y * (E.novo ? .8 : 1.05), W = Math.max(H, .14);
       k.dentro(M, () => { k.chapa(0xffffff, (u, v) => new THREE.Vector3(u * W, mistura(u * sobe * (H < .12 ? .8 : 1) + E.rb * .6, -cai + Math.abs(u - .5) ** 3 * .1, v), 0), E.rb * .62, { nu: 9, nv: 8, mat: "bolinhas", uv: (p) => [(p.x + p.z) * 6, p.y * 7.5] }); }); }
-    c.mao(A, { giro: -1.2 }); c.mao(B, { fecha: true, giro: .5 });
+    let cabo = null; if (E.novo) { c.maoNova(A, [A.d.x * .4 - .05, 1, .08], [.25, 0, 1], "aberta"); cabo = c.maoNova(B, [-.35, .12, 1], [-1, .1, -.1], "segura", .0075).p; } else { c.mao(A, { giro: -1.2 }); c.mao(B, { fecha: true, giro: .5 }); }
     // leque redondo
-    const [mx, my, mz] = B.m, R = S === 3 ? .088 : .092; k.em(mx - .01, my + .015, mz + .035, .05, -.2, -.1, () => { k.tubo(0xc99a5a, [[0, -.05, 0], [0, .16, 0]], [.0075, .0075], { n: 7, reta: true }); k.bola(BRANCO, 0, .165, 0, R, R * .94, .007, { n: 26 }); k.bola(VERM, 0, .165, .005, R * .5, R * .5, .0055, { n: 20 }); k.tubo(0xc99a5a, [[0, .09, .003], [0, .1, .003]], [.011, .011], { n: 7, reta: true }); });
+    const [mx, my, mz] = B.m, R = S === 3 ? .088 : .092; k.em(...(cabo ? [cabo.x, cabo.y + .02, cabo.z] : [mx - .01, my + .015, mz + .035]), .05, -.2, -.1, () => { k.tubo(0xc99a5a, [[0, -.05, 0], [0, .16, 0]], [.0075, .0075], { n: 7, reta: true }); k.bola(BRANCO, 0, .165, 0, R, R * .94, .007, { n: 26 }); k.bola(VERM, 0, .165, .005, R * .5, R * .5, .0055, { n: 20 }); k.tubo(0xc99a5a, [[0, .09, .003], [0, .1, .003]], [.011, .011], { n: 7, reta: true }); });
     // tabi e sandália
     for (const l of [-1, 1]) { const x = l * E.L * .42; k.bola(BRANCO, x, Q === 6 ? .036 : .052, .055 * E.pe, .045 * E.pe, Q === 6 ? .024 : .04, .085 * E.pe, { n: 14 }); k.bola(0x7a4a2c, x, .016, .06 * E.pe, .052 * E.pe, .017, .1 * E.pe, { n: 14, e: 3.4 }); k.tubo(VERM, [[x - .035, .07, .06], [x, .088, .105 * E.pe], [x + .035, .07, .06]], [.008, .008], { n: 6 }); }
     if (S < 3) c.pescoco(); }
@@ -175,10 +189,10 @@ export function okada(S) {
     const yb = c.y(.955), zb = Math.max(zg(0, yb), E.pesc) + (S === 3 ? .03 : .022), gb = S === 1 ? 1 : 1.25; for (const l of [-1, 1]) k.em(0, yb, zb, 0, l * .25, 0, () => k.chapa(VINHO, (u, v) => new THREE.Vector3(l * v * .058 * gb, (u - .5) * mistura(.02, .062, Math.sin(v * 1.9)) * gb, 0), .013, { nu: 6, nv: 5 })); k.bola(escurece(VINHO, .8), 0, yb, zb + .006, .014 * gb, .016 * gb, .013, { n: 10 });
     for (const l of [-1, 1]) { const x = c.perna(l, CALCA, { barra: 1.12 }); c.pe(l, x, 0x5a3622, 0x2b1b14); }
     // uma mão na bengala, a outra na barriga
-    const A = c.braco(-1, [.36, -.52, .02], [.42, -.72, .5], 0xffffff, { grosso: 1.08, mat: c.tex ? "xadrez" : undefined }), B = c.braco(1, [.4, -.52, .02], [-.02, -.72, .62], 0xffffff, { grosso: 1.08, mat: c.tex ? "xadrez" : undefined });
-    for (const q of [A, B]) { const m = new THREE.Vector3(...q.m), a = m.clone().addScaledVector(q.d, -.012), b = m.clone().addScaledVector(q.d, .014); k.tubo(BRANCO, [a.toArray(), b.toArray()], [E.rb * 1.12, E.rb * 1.1], { n: 14, reta: true }); }
-    c.mao(A, { fecha: true, giro: .4 }); c.mao(B, { giro: .6 });
-    const [bx, by, bz] = A.m, X = bx, Z = bz + E.mao * .9, top = by - E.mao * .2; k.tubo(0x7a4a2a, [[X, .01, Z + .03], [X, top, Z], [X, top + .045, Z + .012], [X, top + .062, Z + .05], [X, top + .035, Z + .082]], [.0125, .0125, .0145, .0145, .0135], { n: 9, passos: 6 }); k.tubo(0x2b1b14, [[X, .003, Z + .03], [X, .04, Z + .029]], [.017, .015], { n: 8, reta: true });
+    const A = c.braco(-1, [.36, -.52, .02], [.42, -.72, .5], 0xffffff, { grosso: 1.08, mat: c.tex ? "xadrez" : undefined }), B = c.braco(1, [.4, -.52, .02], E.novo ? [.1, -.7, .44] : [-.02, -.72, .62], 0xffffff, { grosso: 1.08, mat: c.tex ? "xadrez" : undefined });
+    for (const q of [A, B]) { const m = new THREE.Vector3(...q.m), a = m.clone().addScaledVector(q.d, -.012), b = m.clone().addScaledVector(q.d, .014); k.tubo(BRANCO, [a.toArray(), b.toArray()], [E.rb * 1.12, E.rb * 1.1], { n: 14, reta: true, oco: E.novo }); }
+    let cabo = null; if (E.novo) { cabo = c.maoNova(A, [.1, -.1, 1], [1, 0, .05], "segura", .0135).p; c.maoNova(B, [-1, -.12, -.02], [-.1, 0, -1], "solta"); } else { c.mao(A, { fecha: true, giro: .4 }); c.mao(B, { giro: .6 }); }
+    const [bx, by, bz] = A.m, X = cabo ? cabo.x : bx, Z = cabo ? cabo.z : bz + E.mao * .9, top = cabo ? cabo.y + .035 : by - E.mao * .2; k.tubo(0x7a4a2a, [[X, .01, Z + .03], [X, top, Z], [X, top + .045, Z + .012], [X, top + .062, Z + .05], [X, top + .035, Z + .082]], [.0125, .0125, .0145, .0145, .0135], { n: 9, passos: 6 }); k.tubo(0x2b1b14, [[X, .003, Z + .03], [X, .04, Z + .029]], [.017, .015], { n: 8, reta: true });
     if (S < 3) c.pescoco(); }
     c.cabeca(.02, -.06, .05, (C) => {
       const g = E.cab.a / .15, t = S === 3 ? .8 : 1; C.pele(c.pele); orelhas(c, C); olhos(c, C, ["sorri", "sorri"]); bochechas(c, C); nariz(c, C, 1.45); sobrancelhas(c, C, GRIS, { grossa: 1.7, sobe: S === 3 ? 0 : -1.5 });
@@ -217,9 +231,9 @@ export function kenta(S) {
     if (S < 3) { const y = c.y(1.02) + .012, R = E.pesc * 1.95; for (const l of [-1, 1]) k.em(l * R * .72, y - .022, R * .82, .25, l * .55, l * .25, () => { k.bola(0xd2453f, 0, 0, 0, .037, .041, .02, { n: 16, mat: c.tex ? "couro" : undefined }); k.bola(0x2a2b2f, 0, 0, .014, .026, .03, .012, { n: 14 }); }); k.tubo(0xd2453f, [[-R * .85, y, R * .6], [-R * 1.05, y + .012, -R * .2], [0, y + .02, -R * 1.15], [R * 1.05, y + .012, -R * .2], [R * .85, y, R * .6]], [.011, .012, .011], { n: 8 }); }
     k.torno(JEANS, [[.001, E.quad - .09], [E.L * .78, E.quad - .06], [E.L * .92, E.quad - .01], [.001, E.quad + .01]], f, { n: 24 });
     for (const l of [-1, 1]) { const x = c.perna(l, JEANS, { barra: 1.02 }); k.tubo(0x6f86ad, [[x, .092, 0], [x, .118, 0]], [E.rp * .98, E.rp * .97], { n: 14, reta: true }); c.pe(l, x, 0xd2453f, BRANCO); k.bola(BRANCO, x + l * .016, .036 * E.pe, .1 * E.pe, .047 * E.pe, .03 * E.pe, .038 * E.pe, { n: 18, e: 2.4 }); for (const i of [0, 1]) k.tubo(BRANCO, [[x - .022, .083 * E.pe - i * .009, (.045 + i * .024) * E.pe], [x + .026, .083 * E.pe - i * .009, (.045 + i * .024) * E.pe]], [.006, .006], { n: 6, reta: true }); }
-    const A = c.braco(-1, [.42, -.48, .2], [.5, .14, .42], AMAR, { grosso: 1.2, boca: .95 }), B = c.braco(1, [.46, -.46, -.04], [.02, -.5, .5], AMAR, { grosso: 1.2, boca: .95 });
-    for (const q of [A, B]) { const m = new THREE.Vector3(...q.m), a = m.clone().addScaledVector(q.d, -.02), b = m.clone().addScaledVector(q.d, .012); k.tubo(esc, [a.toArray(), b.toArray()], [E.rb * 1.16, E.rb * 1.02], { n: 14, reta: true, mat: c.tex ? "ribana" : undefined }); }
-    c.mao(A, { paz: true, giro: 0 }); c.mao(B, { fecha: true, giro: .4 });
+    const A = c.braco(-1, [.42, -.48, .2], [.5, .14, .42], AMAR, { grosso: 1.2, boca: .95 }), B = c.braco(1, [.46, -.46, -.04], E.novo ? [.1, -.42, .39] : [.02, -.5, .5], AMAR, { grosso: 1.2, boca: .95 });
+    for (const q of [A, B]) { const m = new THREE.Vector3(...q.m), a = m.clone().addScaledVector(q.d, -.02), b = m.clone().addScaledVector(q.d, .012); k.tubo(esc, [a.toArray(), b.toArray()], (E.novo ? [E.rb * 1.27, E.rb * 1.12] : [E.rb * 1.16, E.rb * 1.02]), { n: 14, reta: true, oco: E.novo, mat: c.tex ? "ribana" : undefined }); }
+    if (E.novo) { c.maoNova(A, [A.d.x * .3, 1, .06], [.12, 0, 1], "paz"); c.maoNova(B, [-.9, .38, -.06], [-.1, 0, -1], "alca"); } else { c.mao(A, { paz: true, giro: 0 }); c.mao(B, { fecha: true, giro: .4 }); }
     if (S < 3) c.pescoco(); }
     c.cabeca(-.03, .04, .1, (C) => {
       const g = E.cab.a / .15; C.pele(c.pele); orelhas(c, C); olhos(c, C, ["aberto", "sorri"]); sobrancelhas(c, C, CAB, { grossa: 1.35, sobe: E.novo ? 1 : 2 }); bochechas(c, C); nariz(c, C, 1); boca(c, C, "dentes");
