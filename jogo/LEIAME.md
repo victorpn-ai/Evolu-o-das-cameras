@@ -38,8 +38,10 @@ Fica separado do site: nada aqui passa pelo `construir.py`. O service worker do 
 - `conveniencia.js`: a loja de conveniência アオゾラ (AOZORA, marca inventada) na calçada, que se vê pelo vidro mas não abre. Lugar em `CONVENIENCIA`, em `escada.js`.
 - `assado.js`: luz calculada na montagem, por vértice, para ambientes que só se veem de fora (conveniência, estação e depósito). Não acende lâmpada nenhuma na cena.
 - `escada.js`: o lado de fora da loja (patamar, escada até a calçada e a rua à noite) e a porta de correr. Veja "Lado de fora".
-- `vendedor.js`: o Mori-san atrás do balcão (boneco low poly montado em código, gestos, cabeça que acompanha você, boca que segue o texto).
-- `corpos.js`: o corpo das pessoas (tipos em `TIPOS`, roupas, penteados, estampas) e o shader das juntas. Cada tipo tem uma malha de perto e outra de longe.
+- `vendedor.js`: o Mori-san atrás do balcão (corpo em código, no mesmo padrão das outras pessoas; gestos, cabeça que acompanha você, boca que segue o texto).
+- `corpos.js`: os tipos de pessoa (`TIPOS`), o shader das juntas e os lotes instanciados. Cada tipo tem três malhas: de perto (dedos, tecido em relevo e contorno), média e de longe. As distâncias `traco` e `perto` ficam em `qualidade.js`. `estatua()` devolve uma pessoa parada, para o que se vê só de fora.
+- `figurino.js`: de que cada corpo é feito: rosto, penteados, roupas, mãos e acessórios. Peça nova entra aqui. `formas.js` tem as formas básicas (tornos, tubos, painéis) e as cores; `tecidos.js` desenha os tecidos em código e o contorno fino.
+- Para ver uma pessoa de perto, em qualquer ângulo, gesto e nível: `ferramentas/desfile/`. Confira cada peça de frente, de lado e de costas.
 - `gente.js`: o jeito das pessoas da rua, dos passeios e do templo (caminhar, desviar de você, parar, posar, gestos). `posicionar(t)` só depende do instante, por causa das fotos; as decisões ficam em `reagir()`, uma vez por quadro.
 - `papo.js`: as falas de quem passa e o pedido de retrato. O Victor aparece num lugar por dia (`visitaDe`); com `?victor` no endereço, em todos. A Tuanny vem com ele (`com`, em `corpos.js`): na loja espera perto da porta; nos passeios os dois andam pelo caminho marcado com `visita: true` em cada lugar.
 - `fregueses.js`: os outros clientes da loja (no máximo dois), que andam pelos corredores, olham as vitrines e abrem caminho. Não levam peças do estoque.
@@ -187,7 +189,7 @@ número, ou com W/S e E. Conversar não gasta tempo da tarde. As falas ficam em 
 
 Ele não conta defeito nem diz se o preço é bom antes da compra: isso é o jogo.
 
-É um senhor low poly montado em código, sem arquivo de modelo: as cores ficam em `COR` e os gestos em `POSES` (`vendedor.js`).
+É um senhor montado em código com as peças de `figurino.js`, sem arquivo de modelo: as cores ficam em `COR` e os gestos em `POSES` (`vendedor.js`).
 
 ## Bancada em casa e venda online
 Em casa, **B** (ou clique na mesa) abre a bancada e **V** (ou clique no notebook) abre a venda online. As regras ficam em `oficina.js`,
