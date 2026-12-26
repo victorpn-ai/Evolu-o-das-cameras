@@ -17,6 +17,7 @@ import * as B from "./base.js";
 import { chover, chaoMolhado } from "./chuva.js";
 import * as S from "./sensoji.js";
 import { gerador } from "../estoque.js";
+import { abrir } from "../carros3d.js";
 import { montarNakamise, montarBairro, FIM } from "./nakamise.js";
 import { montarIncensario, MEIO } from "./incensario.js";
 import { montarSalao } from "./salao-do-sensoji.js";
@@ -24,6 +25,7 @@ import { montarBarracas, montarVarais, montarRedor, vidaNoChao, chaoDoRedor, PAS
 import { criarProntos } from "./prontos.js";
 import { vestir, medir, prontas } from "../materiais-templo.js";
 import { luzDoTemplo } from "../luz-templo.js";
+import { CASA_A_MAIS, montarVolta } from "./volta-do-sensoji.js";
 import { criarFolhagem } from "./folhagem.js";
 import { conchaEsquecida, papelDoMenino, marcasDeUso, aoVento } from "./rastros.js";
 
@@ -45,13 +47,14 @@ export function montar({ cena, renderer, sit }) {
   // À noite, a luz dos refletores vem pintada em cada ponto (iluminar, em sensoji.js), igual à que se vê da varanda.
   const refletido = (m) => { if (!noite) return m; m.vertexColors = true; m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace("#include <color_fragment>", "").replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\n totalEmissiveRadiance += diffuseColor.rgb * vColor.rgb;"); }; return m; };
   const cores = S.coresDe(noite), cor = (n, r, me = 0, c = cores[n]) => refletido(B.mat(c, r, me)), comMapa = (map, r, me = 0, extra = {}) => refletido(new THREE.MeshStandardMaterial({ map, roughness: r, metalness: me, ...extra }));
-  const M = { verm: cor("verm", .5), vermE: cor("vermE", .6), branco: cor("branco", .9), ouro: cor("ouro", .3, noite ? .3 : .9), cume: cor("cume", .6, .2, neve ? 0xe8edf2 : S.CORES.cume), cumeC: cor("cumeC", .6, .2, neve ? 0xe4ece8 : S.CORES.cumeC), grade: cor("grade", .7), porta: cor("porta", .7), escuro: cor("escuro", .9),
+  const M = { verm: cor("verm", .5), vermE: cor("vermE", .6), branco: cor("branco", .9), ouro: cor("ouro", .3, noite ? .3 : .9), cume: cor("cume", .6, .2, neve ? 0xe8edf2 : S.CORES.cume), cumeC: cor("cumeC", .6, .2, neve ? 0xe4ece8 : S.CORES.cumeC), grade: cor("grade", .7), jade: cor("jade", .55), porta: cor("porta", .7), escuro: cor("escuro", .9),
     pedra: comMapa(B.chaoTex("#a7a49c", ["#b9b6ad", "#8f8c85", "#c4c0b6"], rnd), .92), telha: comMapa(S.texTelha(S.TELHA, neve), .62, .15, { side: THREE.DoubleSide }), cobre: comMapa(S.texTelha(S.COBRE, neve), .7, 0, { side: THREE.DoubleSide }), forro: comMapa(S.texForro(noite), .75) };
   Object.assign(M, { preto: B.mat(0x1f1c1a, .6), bronze: B.mat(0x55574a, .45, .75), ferro: B.mat(0x2b2d2e, .5, .6), polido: B.mat(0x8d8a84, .24, .9), madeira: B.mat(0x6a4a33, .75), palha: B.mat(0xc4a468, .95), corda: B.mat(0x94723c, .95) }); // o que não pega refletor
   // De perto, cada superfície é de um material: madeira laqueada, tábua, reboco, granito. A neve e o bronze ficam como estão.
   for (const n of ["verm", "vermE", "grade", "porta"]) vestir(M[n], "laca"); vestir(M.branco, "reboco"); vestir(M.madeira, "tabua"); M.pedra = vestir(cor("pedra", .95), "granito"); M.pedra0 = vestir(B.mat(neve ? 0xc9ced2 : 0xa29f96, .95), "granito"); vestir(M.bronze, "granito", { soRelevo: true, relevo: .5 });
+  M.arame = new THREE.MeshStandardMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, roughness: .6, map: B.textura(B.tela(128, 128, (g) => { g.clearRect(0, 0, 128, 128); g.strokeStyle = "rgba(96,84,70,.85)"; g.lineWidth = 6; for (const [a, b, c, d] of [[0, 0, 64, 32], [64, 32, 128, 0], [64, 32, 64, 96], [64, 96, 0, 128], [64, 96, 128, 128]]) { g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); } })) }); M.arame.map.repeat.set(30, 26); // a tela dos nichos do portão
   let zona = "salao"; const T = { por(g, m, mx = null, o = {}) { if (m.userData.veste) { g = g.index ? g.toNonIndexed() : g.clone(); if (mx) g.applyMatrix4(mx); if (!g.attributes.normal) g.computeVertexNormals(); medir(g, m.userData.veste); mx = null; o = { ...o, metros: 0 }; } if (!m.vertexColors) { L.por(g, m, mx, o); return; } const q = g.index ? g.toNonIndexed() : g.clone(); if (mx) q.applyMatrix4(mx); if (!q.attributes.normal) q.computeVertexNormals(); L.por(S.iluminar(q, zona), m, null, o); } }; Object.assign(T, B.formas(T.por));
-  S.construir(T, M, { zona: (n) => { zona = n; } });
+  S.construir(T, M, { zona: (n) => { zona = n; }, pular: sit.esboco ? CASA_A_MAIS : undefined });
 
   // ---------- chão: lajes claras no caminho do meio, pedrisco nos lados, cerca viva em volta ----------
   const lajes = B.textura(B.tela(1024, 1024, (g) => { g.fillStyle = neve ? "#dfe5ea" : "#8d8a83"; g.fillRect(0, 0, 1024, 1024); for (let j = 0; j < 8; j++) for (let i = -1; i < 5; i++) { const v = rnd(-11, 11) + (neve ? 58 : 0); g.fillStyle = `rgb(${178 + v},${175 + v},${167 + v})`; g.fillRect(i * 256 + (j % 2) * 128 + 3, j * 128 + 3, 250, 122); } for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(${acaso() < .5 ? "255,255,255" : "40,38,34"},${rnd(.02, .09)})`; g.fillRect(rnd(0, 1024), rnd(0, 1024), rnd(1, 4), rnd(1, 3)); } }), true);
@@ -112,7 +115,7 @@ export function montar({ cena, renderer, sit }) {
 
   const luz = (x, y, z, cor, f, d) => { const l = new THREE.PointLight(cor, f, d, 1.6); l.position.set(x, y, z); cena.add(l); };
   const gravadas = [], fixa = (x, y, z, c, f, d) => gravadas.push({ pos: [x, y, z], cor: new THREE.Color(c).toArray().map(k => k * f), alcance: d, queda: 1.6 }); // estas só existem na gravação (luz-templo.js)
-  fixa(0, PISO + 4.6, -32.9, 0xffd2a0, noite ? 60 : 62, 18); fixa(0, PISO + 5.4, -25, 0xffdcb4, noite ? 62 : 58, 20); for (const s of [-1, 1]) { fixa(s * 11.2, PISO + 2.8, -28.6, 0xffe2bc, noite ? 22 : 24, 10); fixa(s * 11.2, PISO + 5.4, -24.4, 0xffdcb4, noite ? 40 : 40, 14); fixa(s * 5.6, 5.4, 54.4, 0xffdcb4, noite ? 20 : 16, 16); }
+  fixa(0, PISO + 4.6, -32.9, 0xffd2a0, noite ? 60 : 62, 18); fixa(0, PISO + 5.4, -25, 0xffdcb4, noite ? 62 : 58, 20); for (const s of [-1, 1]) { fixa(s * 11.2, PISO + 2.8, -28.6, 0xffe2bc, noite ? 22 : 24, 10); fixa(s * 11.2, PISO + 5.4, -24.4, 0xffdcb4, noite ? 40 : 40, 14); fixa(s * 5.6, 5.4, 54.4, 0xffdcb4, noite ? 20 : 16, 16); fixa(s * 8.1, 4.4, 58.1, 0xfff0dc, noite ? 46 : 60, 8); } // a última é a luz do nicho do guardião
   if (noite) for (const [x, y, z, f, d] of [[0, PISO + 4, FRENTE + 7, 90, 30], [0, 3.6, 27, 60, 24], [0, 4.6, 48, 70, 24]]) luz(x, y, z, 0xffb070, f, d);
   const postes = [[-20.6, 21], [-29.6, 12], [18.4, 13.4]]; for (const [x, z] of postes) { T.cilindro(x, 0, z, .07, .11, 4.6, M.ferro); for (const [a, b] of [[.45, 0], [-.45, 0], [0, .45], [0, -.45]]) { T.barra([x, 4.2, z], [x + a, 4.45, z + b], .03, M.ferro); T.por(new THREE.SphereGeometry(.19, 12, 9), noite ? luzente(0xffdca8, 1.6) : tinta(0xf0ece2, .5), B.matriz(x + a, 4.65, z + b)); } if (noite) luz(x, 5.2, z, 0xffc890, 130, 34); }
 
@@ -138,8 +141,12 @@ export function montar({ cena, renderer, sit }) {
       T.por(B.geoLanterna(.62, 2.5), M.bronze, B.matriz(s * 4.6, 3.7, z)); T.cilindro(s * 4.6, 6.2, z, .04, .04, 1.4, M.ferro); }
     T.por(B.geoLanterna(1.35, 3.6, true), new THREE.MeshStandardMaterial({ map: B.texLanterna("小舟町", "#c9281c", "#f3e3b8", "#1c1511"), roughness: .75, emissive: 0xff3a1c, emissiveIntensity: noite ? .5 : .12 }), B.matriz(0, 2.9, z, 0, Math.PI, 0)); B.fundoDeLanterna(T, 0, 2.9, z, 1.35, { ouro: M.ouro, escuro: M.preto }); T.cilindro(0, 6.46, z, .7, .8, .24, M.ouro, { lados: 28 }); T.cilindro(0, 6.7, z, .05, .05, .9, M.ferro); }
 
+  // os dois guardiões Niō, nos nichos do lado da rua, cada um com um gesto; a placa de madeira conta quem são
+  const guardioes = Promise.all([["nio-un", -1], ["nio-a", 1]].map(([n, s]) => abrir(n).then(m => { if (!m) return; const o = m.clone(); o.position.set(s * 8.5 + s * .06, .48, PLANTA.portao.z + 2.1); o.scale.multiplyScalar(1.12); o.traverse(k => { if (k.isMesh) k.castShadow = k.receiveShadow = true; }); cena.add(o); })));
+  zona = "portao"; for (const s of [-1, 1]) T.por(new THREE.PlaneGeometry(.62, .36), new THREE.MeshStandardMaterial({ map: B.letreiro(["仁王尊像"], { w: 384, h: 224, fundo: "#c9a26a", cor: "#2a1c12", fonte: B.MINCHO }), roughness: .8 }), B.matriz(s * 9.72, 1.96, PLANTA.portao.z + 4.16));
+
   // ---------- árvores: as do pátio têm canteiro de pedra; as de longe são só a copa ----------
-  const perto = [], jardim = [], longe = [], canteiros = []; for (const a of S.ARVORES) if (Math.hypot(a.x + 3, a.z - 15) < 45) perto.push(a); else if (a.z > -60 && a.z < 50 && a.x > -80 && a.x < 80) jardim.push(a); else longe.push(a);
+  const perto = [], jardim = [], longe = [], canteiros = []; for (const a of S.ARVORES) if (Math.hypot(a.x + 3, a.z - 15) < 45) perto.push(a); else if (a.z > -60 && a.z < 50 && a.x > -80 && a.x < 80) jardim.push(a); else if (!(sit.esboco && a.x > -56 && a.x < 56 && (a.z < -60 && a.z > -113 || a.z > 50))) longe.push(a);
   for (const { x, z } of perto) if (x > X0 && x < X1 && z > Z0 && z < Z2) { canteiros.push([x, z]); T.bloco(x, 0, z, 2.3, .38, 2.3, M.pedra0, { metros: 2 }); for (const [a, b, e] of [[-.6, .5, .5], [.55, .6, .42], [.5, -.6, .5], [-.55, -.5, .4]]) folhagem.moita(x + a, .5, z + b, e); }
   const lug = (l) => l.map(({ x, z, e }) => [x, 0, z, e * 1.25]), folha = neve ? "neve" : null;
   B.arvores(cena, lug(perto.filter(a => a.perene)), { folha: folha || "verde", semente: 21, densidade: .7 }); B.arvores(cena, lug(perto.filter(a => !a.perene)), { forma: est === 0 ? "sakura" : "alta", folha: folha || ["sakura", "verde", "seca", null][est], semente: 22, densidade: .7 });
@@ -148,10 +155,11 @@ export function montar({ cena, renderer, sit }) {
   B.mata(cena, longe.flatMap(({ x, z, e }) => [[x, 5.4 * e, z, 4 * e], [x + 1.6, 7.6 * e, z - 1, 2.9 * e]]), neve ? ["#e9eff2", "#c6d3cf"] : est === 2 ? ["#4d6b35", "#a8742f", "#8a7a34"] : ["#4d6b35", "#5f8040", "#466238"]); for (const { x, z, e } of longe) T.cilindro(x, 0, z, .22, .34, 3.4 * e, M.madeira, { lados: 6 });
 
   // ---------- em volta: o jardim, o lado leste e o chão ----------
-  zona = "redor"; const prontos = criarProntos(cena, { noite }), redor = montarRedor({ cena, T, M, tinta, luzente, noite, neve, est, rnd, acaso, placa: placaB, mSebe, sebe, mLaje, prontos, folhagem, temBone: !sit.boneDevolvido });
+  zona = "redor"; const prontos = criarProntos(cena, { noite }), redor = montarRedor({ cena, T, M, tinta, luzente, noite, neve, est, rnd, acaso, placa: placaB, mSebe, sebe, mLaje, prontos, folhagem, temBone: !sit.boneDevolvido, esboco: sit.esboco });
+  const daVolta = []; if (sit.esboco) montarVolta({ cena, T, M, tinta, mLaje, rnd, est, junto: (n, l) => daVolta.push(abrir(n).then(m => { if (m) for (const mx of l) { const o = m.clone(); o.applyMatrix4(mx); o.traverse(k => { if (k.isMesh) k.castShadow = k.receiveShadow = true; }); cena.add(o); } })) });
 
   // ---------- fora do templo: a rua das lojas e o bairro (nakamise.js), o hotel alto a oeste e a Skytree ----------
-  zona = "redor"; const rua = montarNakamise({ cena, L, T, M, luzente, tinta, noite, tarde, neve, rnd, acaso }); montarBairro({ cena, L, T, noite, tarde, neve, rnd, acaso, tinta }); B.predios(cena, [[-255, 24, 16, 46, 82]], { noite, tarde, semente: 12, y: -.2 });
+  zona = "redor"; const rua = montarNakamise({ cena, L, T, M, luzente, tinta, noite, tarde, neve, rnd, acaso }); montarBairro({ cena, L, T, noite, tarde, neve, rnd, acaso, tinta, colina: sit.esboco }); B.predios(cena, [[-255, 24, 16, 46, 82]], { noite, tarde, semente: 12, y: -.2 });
   { const { x, z, alto } = PLANTA.skytree, k = 330 / Math.hypot(x, z), claro = noite ? { emissive: 0xffffff, emissiveIntensity: .75 } : {}, trelica = S.texSkytree(noite); S.skytree(L.por, { trelica: new THREE.MeshStandardMaterial({ map: trelica, roughness: .6, ...claro, ...(noite ? { emissiveMap: trelica } : {}) }), escuro: tinta(noite ? 0x4c4338 : 0x9fb0be, .6), luz: noite ? B.aceso(0xffeec4, 1) : tinta(0xe8eef2, .5), antena: noite ? B.aceso(0xd9b878, .9) : tinta(0xd5dde3, .5) }, x * k, -1, z * k, alto * k); }
 
   // ---------- gente ----------
@@ -184,7 +192,7 @@ export function montar({ cena, renderer, sit }) {
   folhagem.fechar({ noite }); L.fechar(); const gravada = sit.gravar ? null : luzDoTemplo(noite); gravada?.ligar(cena);
   const pontos = [...feira.sorte, ...salao.sorte];
   return {
-    pronto: Promise.all([prontos.pronto(), redor.pronto(), vida.pronto(), prontas(), gravada?.pronto]).then(() => gravada?.ligar(cena)), ceu, ev: ceu.ev, inicio: { x: .6, z: 43, giro: 0 }, saida: [0, 0, 49.6], volta: true, assuntos: [], espelhos: agua ? [agua] : [], chao, livre, caixa: CAIXA, sorte: pontos, varais,
+    pronto: Promise.all([prontos.pronto(), redor.pronto(), vida.pronto(), prontas(), guardioes, ...daVolta, gravada?.pronto]).then(() => gravada?.ligar(cena)), ceu, ev: ceu.ev, inicio: { x: .6, z: 43, giro: 0 }, saida: [0, 0, 49.6], volta: true, assuntos: [], espelhos: agua ? [agua] : [], chao, livre, caixa: CAIXA, sorte: pontos, varais,
     alcancar: [["Caixa de ofertas", 0, CAIXA.z + 1.4], ["Incensário", 0, FUMO.z + 1.5], ["Balcão de omikuji", -5.4, 27], ["Suporte dos papéis", 10.6, -6.6], ["Fonte", 9.35, 10], ["Largo do pagode", -31, 34], ["Portão", 0, 49.6], ["Fim da rua das lojas", 0, FIM - 1], ["Ponte de pedra", -45, -12.5], ["Yōgōdō", -56, -51], ["Buda do jardim", -65.6, -12.9], ["Portão Nitenmon", 66, -5.5], ["Santuário Asakusa", 57.5, -56], ["Descanso", 36, 26], ["Balcão do salão", 11.2, -25.6]],
     // cada canto tem o seu som: as vozes ficam na rua das lojas e nos balcões, a água na fonte, os monges no salão
     ouvir(x, z) { const em = (a, b, r, k) => Math.max(0, 1 - Math.max(0, Math.hypot(x - a, z - b) - k) / r), dentroDo = THREE.MathUtils.smoothstep(-z, 14, 23) * (Math.abs(x) < 18 ? 1 : 0), rua = THREE.MathUtils.smoothstep(z, 50, 72), jardim = THREE.MathUtils.smoothstep(-x, 30, 40);

@@ -15,3 +15,9 @@ Por que caixas de pontos, e não uma imagem por peça como na casa: o templo tem
 - `patio`: só quanto do céu cada canto enxerga. Vale de manhã, à tarde e à noite, porque o sol continua ao vivo.
 - `salao` e `portao`: a luz em cor, uma de dia e outra de noite. A tarde usa a do dia.
 - As lâmpadas gravadas estão na lista `gravadas`, em `jogo/passeios/templo.js`; elas não existem ao vivo.
+
+## Guardiões Niō do portão
+`nio.mjs` prepara os dois modelos do museu (espelha, reduz, pinta) e grava `jogo/modelos/rua/nio-a.glb` e `nio-un.glb`. Uso: `node nio.mjs <pasta com a/ e un/ baixados> <pasta de saída>`. Fonte e licença em `jogo/modelos/rua/CREDITOS.md`.
+
+## Volta do templo (layout em volumes)
+`jogo/passeios/volta-do-sensoji.js` só é montado com `esboco: true` na situação do passeio: é a proposta de layout atrás do salão e a leste do portão, à espera do ok. No jogo normal nada disso aparece.

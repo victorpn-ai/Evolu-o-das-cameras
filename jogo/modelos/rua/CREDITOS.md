@@ -71,6 +71,14 @@ coleção [ChrisWu132/real-3d-models](https://github.com/ChrisWu132/real-3d-mode
 | banqueta.glb | metal_stool_02 |
 | mesa-de-cafe.glb | outdoor_table_chair_set_01 |
 
+## Museu de Arte de Cleveland (CC0 1.0, domínio público)
+Os dois guardiões Niō do portão Hōzōmon, em `ferramentas/templo/nio.mjs`: espelhados, reduzidos e pintados como os do Sensō-ji.
+
+| Arquivo | Original no Sketchfab (clevelandart) |
+|---|---|
+| nio-a.glb | 1972.158.1 Guardian Figure: Nio, edc2b197b0114e11b5815eb07cbf5f7a |
+| nio-un.glb | 1972.158.2 Guardian Figure: Nio, e639779b520a415d982d77e3823687d4 |
+
 ## Texturas do Sensō-ji (Poly Haven, CC0 1.0, domínio público)
 
 Em `jogo/texturas/templo`, preparadas por `ferramentas/templo/texturas.py`: fine_grained_wood, clay_plaster, granular_concrete,
