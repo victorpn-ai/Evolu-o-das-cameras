@@ -30,7 +30,7 @@ const LUGARES = {
 };
 const PASSEIOS = {
   parque: { musica: "parque", fundos: { folhas: .7, passaros: .6, agua: .18 }, soltos: [], piso: "cascalho" },
-  templo: { musica: "santuario", vol: .7, fundos: { folhas: .3, multidao: .4 }, soltos: [[["sino-templo"], .45, 40, 80]], piso: "pedra" },
+  templo: { musica: "santuario", vol: .7, fundos: { folhas: .3, multidao: .4 }, soltos: [], piso: "pedra" },
   santuario: { musica: "santuario", fundos: { folhas: .8, passaros: .25 }, soltos: [[["sino-templo"], .5, 35, 70], [["bambu"], .4, 12, 28]], piso: "pedra" },
   shibuya: { musica: "shibuya", fundos: { cidade: .5, multidao: .9 }, sinal: CUCO, soltos: [[["carro-1", "carro-2"], .15, 12, 30, CARRO_LONGE], [["trem"], .3, 40, 80]], piso: "pedra" },
   rio: { musica: "rio", fundos: { agua: .6, cidade: .3 }, soltos: [[["trem"], .25, 40, 80]], piso: "pedra" },

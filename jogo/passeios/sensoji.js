@@ -22,7 +22,7 @@ export const PLANTA = {
 const CASAS = [
   [-46.6, -34.6, 19.4, 72.1, 4.4, 3.4], [-48.4, -33.4, 32.6, 49.8, 6, 5.4], [-70, -45, 19.4, 29.2, 4.2, 3.1], [-78.3, -45, 62.3, 72.1, 4.2, 3.1], [-78.3, -68.8, 43.1, 72, 4.2, 3.1], // o tōin, que cerca o pé do pagode
   [-36.7, -25, 53.5, 62.4, 3.9, 2.7], [-26.2, -17.4, 52.1, 63.9, 4.4, 3.2], [-108.4, -68.6, 14.8, 43.2, 6, 7.4], // a ligação com o portão e o prédio a oeste
-  [-75.5, -45.1, -75.3, -55.1, 6, 7.2], [-87, -78.3, -41.6, -32.6, 4, 3.8], [-106, -92, -99, -85, 4.4, 4.2], [-32, -10, 68, 94, 5.4, 6], [56, 74, 62, 78, 5, 5], [61, 73, 38, 47, 5.6, 3], [28, 42, 53, 68, 4.4, 3.4], // Yōgōdō e as capelas
+  [-75.5, -45.1, -75.3, -55.1, 6, 7.2], [-87, -78.3, -41.6, -32.6, 4, 3.8], [-106, -92, -99, -85, 4.4, 4.2], [-32, -10, 68, 94, 5.4, 6], [56, 74, 62, 78, 5, 5], [61, 73, 38, 47, 5.6, 3], // Yōgōdō e as capelas
   [48.6, 68, -76, -62, 5, 5.6, "escuro"], [52, 64, -95, -78, 6, 5.4, "escuro"], [69, 81, -36, -25, 5, 4.2, "escuro"], [70.8, 82, -12, .6, 5.6, 4.4], // o santuário Asakusa, o palco da kagura e o portão Nitenmon
   [-30, -19.2, 44.4, 48.2, 3, 1.5, "cobre"],
 ];
@@ -57,7 +57,7 @@ export function iluminar(g, zona, cor = null) {
 // ---------- o templo ----------
 // L: { por, bloco, cilindro, barra } (base.js); M: um material para cada nome de CORES, mais telha, cobre e forro. zona(nome) avisa
 // de qual prédio são as peças que vêm a seguir, para a luz. fino: mais recortes nas curvas, para quem chega perto.
-export function construir(L, M, { fino = true, zona = () => {}, pular = () => false } = {}) {
+export function construir(L, M, { fino = true, zona = () => {} } = {}) {
   const { por, bloco, cilindro, barra } = L, cubo = new THREE.BoxGeometry(1, 1, 1), N = fino ? 24 : 10;
   const apagado = cubo.clone().setAttribute("color", new THREE.Float32BufferAttribute(new Float32Array(72).fill(.6), 3)); // peça do alto, aonde chega menos luz
   function geo(faces) { // faces: [[colunas, fileiras, (u: -1 a 1, t: 0 a 1) => [x, y, z, texU, texV, sombra], de baixo?]]
@@ -168,7 +168,7 @@ export function construir(L, M, { fino = true, zona = () => {}, pular = () => fa
   { const { x, z, w, d } = PLANTA.fonte, a = w / 2 - 1.7, b = d / 2 - 1.7; for (const u of [-1, 0, 1]) for (const v of [-1, 0, 1]) if (u || v) cilindro(x + u * a, 0, z + v * b, .24, .26, 4, M.verm, { lados: 12 }); for (const t of [-1, 1]) for (const y of [3.1, 3.8]) { bloco(x + t * a, y, z, .3, .34, 2 * b + .3, M.verm); bloco(x, y, z + t * b, 2 * a + .3, .34, .3, M.verm); }
     bloco(x, 4, z, 2 * a, .1, 2 * b, M.branco); forro(x, 4.4, z, w, d, 2 * a + .4, 2 * b + .4, .5, .5); aguas(x, 4.4, z, d, w, 4, { cume: d - w, bico: .5, metros: 1.6, m: M.cobre, mc: M.cumeC, giro: Math.PI / 2 }); for (const v of [-1, 1]) por(new THREE.SphereGeometry(.42, 12, 10), M.cumeC, matriz(x, 8.8, z + v * (d - w) / 2, 0, 0, 0, 1, 1.25, 1)); }
 
-  zona("redor"); for (const c of CASAS) if (!pular(c)) casa(...c);
+  zona("redor"); for (const c of CASAS) casa(...c);
 }
 
 // ---------- a Tokyo Skytree, ao fundo dos dois ----------

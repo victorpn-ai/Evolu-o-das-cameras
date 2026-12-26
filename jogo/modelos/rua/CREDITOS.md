@@ -79,6 +79,9 @@ Os dois guardiões Niō do portão Hōzōmon, em `ferramentas/templo/nio.mjs`: e
 | nio-a.glb | 1972.158.1 Guardian Figure: Nio, edc2b197b0114e11b5815eb07cbf5f7a |
 | nio-un.glb | 1972.158.2 Guardian Figure: Nio, e639779b520a415d982d77e3823687d4 |
 
+## Feitos para o jogo
+`bodisatva-prece.glb`, `bodisatva-lotus.glb`, `trono-de-lotus.glb`, `danjuro.glb`, `jizo-da-paz.glb` e `jizo-pequeno.glb`: esculpidos em código por `ferramentas/templo/esculpir.mjs`, a partir de fotos dos originais, que servem só de referência.
+
 ## Texturas do Sensō-ji (Poly Haven, CC0 1.0, domínio público)
 
 Em `jogo/texturas/templo`, preparadas por `ferramentas/templo/texturas.py`: fine_grained_wood, clay_plaster, granular_concrete,

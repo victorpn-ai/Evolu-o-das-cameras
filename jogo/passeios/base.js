@@ -189,6 +189,7 @@ const FOLHAS = {
   momiji: { cores: ["#d8301c", "#e8502a", "#b81f18", "#f07a2c"], tinta: [0xffffff, 0xffd9b0, 0xffb9a0, 0xffe7a0] },
   verde: { cores: ["#5f8f3a", "#7aa648", "#466f2c", "#94b85c"], tinta: [0xffffff, 0xdfeccf, 0xcfe0c0] },
   broto: { cores: ["#8fb95a", "#a9cc6e", "#7aa648", "#c3dc8a"], tinta: [0xffffff, 0xf3ffd9] },
+  ginkgo: { cores: ["#f0c42c", "#e3ad1e", "#f7d95a", "#cf9a1c"], tinta: [0xffffff, 0xfff0c0, 0xffe39a] },
   seca: { cores: ["#b07a3a", "#c98f45", "#8f5f2c", "#d9a75a"], tinta: [0xffffff, 0xffe6c0] },
   pinho: { cores: ["#2f5a36", "#3f6f42", "#24472b", "#4f7f4a"], tinta: [0xffffff, 0xe0ecd8] },
   neve: { cores: ["#ffffff", "#eef4fa", "#dfe9f3", "#f7fbff"], tinta: [0xffffff] },
