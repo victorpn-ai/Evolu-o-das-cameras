@@ -576,7 +576,7 @@ function armario(cx, cz, giro, larg, { alt = 1.95, prof = .45, prat = alt > 1.9 
       const cx = girada(p.cx, ry), z = Math.min(frenteMax - cx.max.z, .05);
       p.por(base.clone().multiply(mat(x - cx.min.x, y + .006, z, ry)));
       naFrente.push([x, x + cx.max.x - cx.min.x, z + cx.min.z]);
-      if (est !== undefined) { if (est && remarcadas.includes(k)) est.remarcada = true; etiquetaPreco(base, x + (cx.max.x - cx.min.x) / 2 + rnd(-.005, .005), y + .0285, zf - rnd(.056, .07), .032, est); }
+      if (est !== undefined) { if (est && remarcadas.includes(k)) { est.remarcada = true; if (ITENS[p.id]) ITENS[p.id].remarcada = true; } etiquetaPreco(base, x + (cx.max.x - cx.min.x) / 2 + rnd(-.005, .005), y + .0285, zf - rnd(.056, .07), .032, est); }
       return cx.max.x - cx.min.x;
     };
     for (let x = -larg / 2 + .05; x < fim;) {
