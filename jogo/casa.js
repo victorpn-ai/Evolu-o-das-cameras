@@ -8,7 +8,7 @@ import { montarMesa, LUGAR, MESA } from "./bancada3d.js";
 import { montarApartamento, ZF } from "./apartamento.js";
 import { montarVista } from "./vista3d.js";
 import { porObjetos } from "./objetos3d.js";
-import { montarMural, montarLaboratorio } from "./laboratorio3d.js";
+import { MURAL, montarMural, montarLaboratorio } from "./laboratorio3d.js";
 import { mat, caixa, cano, torno, bola, placa, grupo, pintar, juntar } from "./formas3d.js";
 import { real, tamanhoReal, texturasProntas } from "./materiais-casa.js";
 import { porVida } from "./vida-casa.js";
@@ -123,6 +123,9 @@ export function montarCasa({ pecas, env, abrirModelo, ferramentas = [], fotos = 
     if (falta) console.warn(`Luz gravada: ${falta} peças não batem (${luz.faltou()}) com a gravação. Rode ferramentas/casa/gravar.sh.`);
     if (luz && renderer) { // as lâmpadas de verdade só servem ao que se mexe; as da casa já estão na gravação
       const lampadas = []; parado.traverse(o => o.isLight && !o.userData.fica && lampadas.push(o)); lampadas.forEach(l => { l.dispose?.(); l.removeFromParent(); });
+      // câmeras da estante e fotos do mural mudam durante o jogo: ficam fora da gravação e ganham luz própria, que não toca no resto
+      parado.traverse(o => { if (o.isSpotLight && o.userData.fica) { o.color.set(0xfff0de); o.intensity = 10; } });
+      const m = new THREE.SpotLight(0xfff0de, hora === "noite" ? 4.5 : 5, 4, .85, .7, 1.4); m.position.set(MURAL.x, MURAL.y + .35, MURAL.z - 1.5); m.target.position.set(MURAL.x, MURAL.y, MURAL.z); cena.add(m, m.target);
       const tira = [...vista.moveis, ...vida.moveis]; tira.forEach(o => { o.visible = false; }); reflexo = luz.refletir(renderer, cena, [[.9, 1.35, 1.1], [1.95, 1.35, 4.9], [.75, 1.4, 4.4]]); tira.forEach(o => { o.visible = true; });
       cena.environment = reflexo.textura; cena.environmentIntensity = 1;
     }
