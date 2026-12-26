@@ -169,7 +169,7 @@ export function montarFundos({ cena, FUNDO }) {
   cx(1.36, 1.74, 0, .34, z0 - .85, z0 - .45); cx(1.36, 1.7, .345, .62, z0 - .82, z0 - .5); cx(2.24, 2.56, 0, .3, z1 + .3, z1 + .72);
   A.cano(cor, [1.95, teto, z0 - 1.15], [1.95, 1.96, z0 - 1.15], .006, { cor: 0x222222 }); A.geo(cor, new THREE.SphereGeometry(.05, 14, 10), new THREE.Matrix4().makeTranslation(1.95, 1.9, z0 - 1.15), { cor: 0xffd890, luz: 2, ganho: 2.4 });
   // batente
-  for (const x of [x0, x1]) A.caixa(cor, x - .03, x + .03, 0, alto + .03, z0 - .1, z0 + .02, { cor: 0xffffff, ganho: .9, luz: 2 }); A.caixa(cor, x0 - .03, x1 + .03, alto, alto + .05, z0 - .1, z0 + .02, { cor: 0xffffff, ganho: .85, luz: 2 });
+  for (const x of [x0, x1]) A.caixa(cor, x - .03, x + .03, 0, alto + .03, z0 - .1, z0 + .02, { cor: 0xffffff, ganho: .72, luz: 2 }); A.caixa(cor, x0 - .03, x1 + .03, alto, alto + .05, z0 - .1, z0 + .02, { cor: 0xffffff, ganho: .68, luz: 2 });
   A.fechar(cena);
   // noren curto, em duas folhas
   const l = (x1 - x0 - .08) / 2; for (const i of [0, 1]) { const m = new THREE.Mesh(pano(i), new THREE.MeshStandardMaterial({ map: tela(256, 256, (g) => { g.fillStyle = "#1f3358"; g.fillRect(0, 0, 256, 256); graos(g, 256, 256, 2200, .1); g.font = `900 170px ${FONTE}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#efe8d6"; g.fillText("森写"[i], 128, 136); }), roughness: .95, side: THREE.DoubleSide })); m.scale.set(l, .34, 1); m.position.set(x0 + .04 + l * (i + .5), alto - .19, z0 + .06); m.castShadow = true; m.receiveShadow = true; m.userData.nome = "noren"; cena.add(m); }

@@ -44,6 +44,7 @@ import { montarConversa, criarFalas, comentario, NOME as VENDEDOR } from "./conv
 import { falante, visitaDe } from "./papo.js";
 import { mercado } from "./demanda.js";
 import { criarFregueses } from "./fregueses.js";
+import { criarLuzDaLoja, TOM as LUZ_DA_LOJA } from "./luz-loja.js";
 import { receberOnline } from "./oficina.js";
 import { montarTelaBancada, noticiasOnline } from "./bancada.js";
 import { atualizarPedidosOnline, abertos as pedidosAbertos, combina, textoDo as textoDoPedido } from "./compradores.js";
@@ -105,7 +106,7 @@ const nomeItem = (it) => it?.lente ? it.lente.nome : nomeCamera(it?.camera);
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
 // Resolução adaptativa: começa na maior do nível de qualidade e baixa sozinha se o computador não segurar ~50 quadros/s.
 const limites = () => { const [a, b] = qualidade.Q().res, max = Math.min(devicePixelRatio, b); return [Math.min(a, max), max]; };
-let resAtual = limites()[1];
+let resAtual = limites()[1], luzLoja = null; // luzLoja: a luz gravada da loja (luz-loja.js)
 renderer.setPixelRatio(resAtual);
 renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -115,14 +116,14 @@ renderer.shadowMap.type = THREE.PCFShadowMap;
 // A loja é parada: as sombras são calculadas só quando algo muda (montagem, modelo novo, pegar/devolver),
 // e não a cada quadro. Antes, as 3 lâmpadas com sombra redesenhavam a loja inteira 18 vezes por quadro.
 renderer.shadowMap.autoUpdate = false;
-const atualizarSombras = () => { renderer.shadowMap.needsUpdate = true; };
+const atualizarSombras = () => { renderer.shadowMap.needsUpdate = true; luzLoja?.conferir(); };
 document.body.prepend(renderer.domElement);
 
 const cena = new THREE.Scene();
 const MAT_MIRA = new THREE.MeshBasicMaterial();
 renderer.setClearColor(0x101214); // sem fundo próprio: pela porta aparece a cena da rua (escada.js)
 const pmrem = new THREE.PMREMGenerator(renderer);
-cena.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const REFLEXO = cena.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; // a loja depois troca pelo reflexo dela mesma
 cena.environmentIntensity = 0.45;
 
 const camera = new THREE.PerspectiveCamera(72, innerWidth / innerHeight, 0.03, 80);
@@ -755,10 +756,10 @@ quadro(placa(["MORI", ["正規販売店", .5]], { w: 256, h: 160, fundo: "#f5d21
     plano(.36, .36, matTex(texGrade, .05), x, ALT - .161, z, 0, Math.PI / 2);
   }
   for (const [x, z] of [[-.4, -1.0], [1.4, -4.6]]) { const d = new THREE.Mesh(new THREE.CylinderGeometry(.06, .07, .035, 20), M.branco); d.position.set(x, ALT - .018, z); cena.add(d); }
-  const pts = [[-.2, -1.2, true], [-1.3, -3.4, true], [.9, -3.6, false], [-.3, -5.8, true], [1.7, -6.0, false]];
-  // A luz de verdade vem dos tubos compridos: a sombra de cada ponto é parcial e de borda macia, senão a parede atrás das pilhas fica preta e serrilhada.
+  // A luz dos tubos vem gravada (luz-loja.js). Ao vivo ficam três lâmpadas com metade da luz direta do teto, para a sombra nítida embaixo das peças.
+  const pts = [[-1.45, -2.1, true], [.6, -1.45, true], [1.3, -5.0, true]];
   for (const [x, z, sombra] of pts) {
-    const l = new THREE.PointLight(0xf6f7ff, 3.0, 0, 2); l.position.set(x, ALT - .12, z);
+    const l = new THREE.PointLight(0xf6f7ff, 4.5, 0, 2); l.position.set(x, ALT - .2, z);
     if (sombra) { l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.radius = 8; l.shadow.intensity = .5; l.shadow.bias = -.003; l.shadow.camera.near = .05; l.shadow.camera.far = 7; }
     cena.add(l);
   }
@@ -795,6 +796,11 @@ sombrear({ LARG, FUNDO, ALT, chao: chaoLoja, forro: forroLoja, volumes: [...VOLU
 
 montarInstancias();
 montarEtiquetas();
+luzLoja = criarLuzDaLoja(cena);
+luzLoja.pronto.then(tem => { // sem a gravação, a loja fica com as lâmpadas e a sombra dos cantos de antes
+  if (tem) { for (const m of [chaoLoja, forroLoja, paredeE, paredeD, paredeF]) m.material.aoMapIntensity = .4; cena.traverse(o => { if (o.isPointLight && o.castShadow) { o.intensity = LUZ_DA_LOJA.vivas; o.shadow.intensity = .9; } }); }
+  atualizarSombras();
+});
 SINAIS.montar();
 // o que você já comprou nesta visita não volta para a prateleira quando a página recarrega
 const LEVADAS = new Set(SAVE.levadas);
@@ -802,7 +808,7 @@ const LEVADAS = new Set(SAVE.levadas);
 for (const est of [...Object.values(ITENS), ...DESTAQUES]) aplicarCombinado(SAVE, est); // preços já combinados nesta visita
 atualizarSombras();
 
-const objetosDaLoja = porObjetos(cena, () => { atualizarSombras(); espelhoDaLoja(renderer); }, LOJA); // caixa registradora, telefone, extintor…
+const objetosDaLoja = porObjetos(cena, () => { atualizarSombras(); luzLoja.pronto.then(tem => { if (tem) luzLoja.refletir(renderer, pmrem); espelhoDaLoja(renderer); }); }, LOJA); // caixa registradora, telefone, extintor…
 
 // ---------- carregar modelos GLB ----------
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder); // os .glb vêm compactados com meshopt
@@ -1553,7 +1559,8 @@ qualidade.aoTrocar(() => { mudarResolucao(limites()[1]); graduar(); ajustes.atua
 async function aquecer() {
   qualidade.chegou(); graduar(); // os mapas de sombra já no tamanho certo
   const cenas = casa ? [casa.cena] : [escada.cena, cena], cam = casa ? casa.camera : camera;
-  await Promise.race([espera(8000), Promise.allSettled([...glbs.values(), casa ? casa.pronto : objetosDaLoja]).then(() => espera(0))]);
+  await Promise.race([espera(8000), Promise.allSettled([...glbs.values(), casa ? casa.pronto : objetosDaLoja, luzLoja.pronto]).then(() => espera(0))]);
+  luzLoja.vestirTudo(); // antes de compilar os materiais
   await Promise.race([espera(8000), Promise.allSettled(cenas.map(c => renderer.compileAsync(c, cam)))]);
   if (!casa) lotes.atualizar(cam, true);
   for (const c of cenas) { // desenha uma vez também o que está fora da vista
@@ -1577,7 +1584,7 @@ function viajarParaTecnica() {
   if (passando) return;
   viajar({ de: naFita("rua"), para: naFita("tecnica"), texto: "Assistência técnica", detalhe: `${TECNICO} está na bancada` }, () => {
     painel.classList.remove("ver"); painelSacola.classList.remove("ver");
-    casa = montarTecnica({ env: cena.environment, sombra: atualizarSombras });
+    casa = montarTecnica({ env: REFLEXO, sombra: atualizarSombras });
     controles.object = casa.camera; agachado = false; altura = OLHO; alvoCasa = null; dica.classList.remove("ver"); retomarCasa(false);
   });
 }
@@ -1651,7 +1658,7 @@ function irParaCasa({ pelaPorta = false, acordou = false } = {}) {
     return { ...c, linha2: `${"◆".repeat(c.rr)} ${NOTAS[c.nota]?.jp || ""}${c.n > 1 ? " ×" + c.n : ""}`, cor: nv?.cor || "#888",
       forma: f ? formaDe(f) : "lente", antiga: (f?.y || 2000) < 1988, modelo: f ? COM_MODELO.get(c.id) : null };
   });
-  casa = montarCasa({ pecas, env: cena.environment, ferramentas: SAVE.ferramentas, fotos: noMural(SAVE), chuva: CHOVE, hora: CHOVE || fechou(SAVE) ? "noite" : "tarde", renderer, sombra: atualizarSombras, pelaPorta, acordou, abrirModelo: (m) => abrirGlb({ arquivo: m.perto || m.arquivo }).then(obj => { if (obj) normalizar(obj, m.tamanho); return obj; }) });
+  casa = montarCasa({ pecas, env: REFLEXO, ferramentas: SAVE.ferramentas, fotos: noMural(SAVE), chuva: CHOVE, hora: CHOVE || fechou(SAVE) ? "noite" : "tarde", renderer, sombra: atualizarSombras, pelaPorta, acordou, abrirModelo: (m) => abrirGlb({ arquivo: m.perto || m.arquivo }).then(obj => { if (obj) normalizar(obj, m.tamanho); return obj; }) });
   // a pé, com os mesmos controles da loja: o mouse passa a girar a câmera da casa
   controles.object = casa.camera; agachado = false; altura = OLHO; alvoCasa = null;
   entrada.style.display = "none"; dica.classList.remove("ver"); retomarCasa(false);
@@ -1955,4 +1962,4 @@ aquecer().finally(carga.fechar).then(() => { if (chegada) setTimeout(() => avisa
 addEventListener("resize", () => { casa?.redimensionar(); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
 // Para testes: window.loja expõe a cena e as funções principais.
-window.loja = { ajustes, abrirAjustes, qualidade, atualizarBolso, fregueses, conversarCom, oracao, omikuji, abrirCorreio, viajarParaTemplo, sairDoTemplo, passeios, abrirEstacao, voltarDoPasseio, tutorial, frame, pecasAVenda, lotes, escada, vendedor, conversa, conversar, falas, guia, abrirGuia, abrirBalcao, fecharBalcao, bancada, abrirBancada, telaFotos, abrirFotos, dormir, aquecer, viajarParaTecnica, sairDaTecnica, troca, irParaCasa, voltarDaCasa, casa: () => casa, SAVE, sacola, porNaSacola, pagar, tirarDaSacola, THREE, cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, inst, malhasInst, ETIQUETAS, livre, pegavelDeItem, testar, testesDe };
+window.loja = { luzLoja, ajustes, abrirAjustes, qualidade, atualizarBolso, fregueses, conversarCom, oracao, omikuji, abrirCorreio, viajarParaTemplo, sairDoTemplo, passeios, abrirEstacao, voltarDoPasseio, tutorial, frame, pecasAVenda, lotes, escada, vendedor, conversa, conversar, falas, guia, abrirGuia, abrirBalcao, fecharBalcao, bancada, abrirBancada, telaFotos, abrirFotos, dormir, aquecer, viajarParaTecnica, sairDaTecnica, troca, irParaCasa, voltarDaCasa, casa: () => casa, SAVE, sacola, porNaSacola, pagar, tirarDaSacola, THREE, cena, camera, renderer, colocarModelo, VAGAS, pegaveis, pegar, devolver, FICHAS, LENTES, ESTOQUE, ITENS, inst, malhasInst, ETIQUETAS, livre, pegavelDeItem, testar, testesDe };
