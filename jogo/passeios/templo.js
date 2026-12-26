@@ -191,6 +191,10 @@ export function montar({ cena, renderer, sit }) {
   }
   const vida = vidaNoChao({ cena, T, M, tinta, noite, neve, chuva, est, rnd, acaso, livre, pombos: noite || chuva ? [] : POMBOS });
   folhagem.fechar({ noite }); L.fechar(); const gravada = sit.gravar ? null : luzDoTemplo(noite); gravada?.ligar(cena);
+  // a sombra do sol cobre uns 100 m: no pátio fica parada; na rua das lojas, atrás do salão e na colina de Benten ela vai junto, em saltos
+  { const { sol, dir } = ceu, casa = sol.target.position.clone(), c = casa.clone(), f = new THREE.Vector3(), salto = (v) => Math.round(v / 4) * 4, lim = THREE.MathUtils.clamp;
+    cena.onBeforeRender = (r, _, cam) => { const S = r.shadowMap; if (!S.needsUpdate && !S.autoUpdate) return; const x = cam.matrixWorld.elements[12], z = cam.matrixWorld.elements[14]; cam.getWorldDirection(f); c.z = z < -56 ? lim(casa.z + salto(z - f.z * 6 - casa.z), -84, -60) : casa.z + lim(salto(z + Math.sign(f.z) * 16 - 14 - casa.z), 0, 146); c.x = casa.x + salto(Math.abs(x - casa.x) > 24 ? x - casa.x - Math.sign(x - casa.x) * 14 : 0);
+      if (c.equals(sol.target.position)) return; sol.target.position.copy(c); sol.position.copy(c).addScaledVector(dir, 90); sol.updateMatrixWorld(); sol.target.updateMatrixWorld(); }; }
   const pontos = [...feira.sorte, ...salao.sorte];
   return {
     pronto: Promise.all([prontos.pronto(), redor.pronto(), vida.pronto(), prontas(), guardioes, volta.pronto(), gravada?.pronto]).then(() => gravada?.ligar(cena)), ceu, ev: ceu.ev, inicio: { x: .6, z: 43, giro: 0 }, saida: [0, 0, 49.6], volta: true, assuntos: volta.assuntos, espelhos: agua ? [agua] : [], chao, livre, caixa: CAIXA, sorte: pontos, varais,
