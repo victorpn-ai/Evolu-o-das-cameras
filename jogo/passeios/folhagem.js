@@ -24,7 +24,7 @@ export function criarFolhagem(cena, { neve = false, est = 1, rnd, corpo }) {
       for (const [area, f] of faces) for (let i = 0; i < area * 40; i++) { const [a, b, c, ...v] = f(); folha(x + a * .985, y + b - .03, z + c * .985, ...v, .3, .5 + .5 * b / h); }
     },
     moita(x, y, z, r, achata = .8, { miolo = true, tom = 1 } = {}) {
-      if (miolo) corpo(torta(new THREE.IcosahedronGeometry(1, 2), .1), B.matriz(x, y, z, 0, x * 5, 0, r * .9, r * achata * .9, r * .9));
+      if (miolo) corpo(torta(new THREE.IcosahedronGeometry(1, 1), .1), B.matriz(x, y, z, 0, x * 5, 0, r * .9, r * achata * .9, r * .9));
       const k = Math.min(170, Math.round(80 * r * r + 22)); for (let i = 0; i < k; i++) { const v = 1 - 1.55 * (i + .5) / k, a = i * 2.4 + x, s = Math.sqrt(Math.max(0, 1 - v * v)); folha(x + Math.cos(a) * s * r * .97, y + v * r * achata * .97, z + Math.sin(a) * s * r * .97, Math.cos(a) * s, v, Math.sin(a) * s, .2 + r * .2, tom * (.62 + .38 * (v * .5 + .5))); }
     },
     fechar({ noite = false } = {}) {
