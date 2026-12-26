@@ -157,7 +157,7 @@ export function montar({ cena, renderer, sit }) {
 
   // ---------- em volta: o jardim, o lado leste e o chão ----------
   zona = "redor"; const prontos = criarProntos(cena, { noite }), redor = montarRedor({ cena, T, M, tinta, luzente, noite, neve, est, rnd, acaso, placa: placaB, mSebe, sebe, mLaje, prontos, folhagem, temBone: !sit.boneDevolvido });
-  const volta = montarVolta({ cena, T, M, tinta, luzente, mLaje, rnd, acaso, est, noite, neve, chuva, folhagem, prontos }); if (!sit.gravar) volta.pessoas();
+  const cantos = B.criarLotesPorCanto(cena, (x, z) => z < -50 ? (x < -28 ? "danjuro" : x < 28 ? "atras" : "leste-n") : z < 34 ? "leste" : x < 30 ? "budas" : x < 55 ? "heinai" : "benten"), volta = montarVolta({ cena, T: cantos, M, tinta, luzente, mLaje, rnd, acaso, est, noite, neve, chuva, folhagem, prontos }); if (!sit.gravar) volta.pessoas();
 
   // ---------- fora do templo: a rua das lojas e o bairro (nakamise.js), o hotel alto a oeste e a Skytree ----------
   zona = "redor"; const rua = montarNakamise({ cena, L, T, M, luzente, tinta, noite, tarde, neve, rnd, acaso }); montarBairro({ cena, L, T, noite, tarde, neve, rnd, acaso, tinta }); B.predios(cena, [[-255, 24, 16, 46, 82]], { noite, tarde, semente: 12, y: -.2 });
@@ -190,7 +190,7 @@ export function montar({ cena, renderer, sit }) {
     return !caixas.some(([a, b, c, d]) => x > a - r && x < b + r && z > c - r && z < d + r) && !obst.some(([a, b, q]) => Math.hypot(x - a, z - b) < q + r * .5);
   }
   const vida = vidaNoChao({ cena, T, M, tinta, noite, neve, chuva, est, rnd, acaso, livre, pombos: noite || chuva ? [] : POMBOS });
-  folhagem.fechar({ noite }); L.fechar(); const gravada = sit.gravar ? null : luzDoTemplo(noite); gravada?.ligar(cena);
+  folhagem.fechar({ noite }); L.fechar(); cantos.fechar(); const gravada = sit.gravar ? null : luzDoTemplo(noite); gravada?.ligar(cena);
   // a sombra do sol cobre uns 100 m: no pátio fica parada; na rua das lojas, atrás do salão e na colina de Benten ela vai junto, em saltos
   { const { sol, dir } = ceu, casa = sol.target.position.clone(), c = casa.clone(), f = new THREE.Vector3(), salto = (v) => Math.round(v / 4) * 4, lim = THREE.MathUtils.clamp;
     cena.onBeforeRender = (r, _, cam) => { const S = r.shadowMap; if (!S.needsUpdate && !S.autoUpdate) return; const x = cam.matrixWorld.elements[12], z = cam.matrixWorld.elements[14]; cam.getWorldDirection(f); c.z = z < -56 ? lim(casa.z + salto(z - f.z * 6 - casa.z), -84, -60) : casa.z + lim(salto(z + Math.sign(f.z) * 16 - 14 - casa.z), 0, 146); c.x = casa.x + salto(Math.abs(x - casa.x) > 24 ? x - casa.x - Math.sign(x - casa.x) * 14 : 0);

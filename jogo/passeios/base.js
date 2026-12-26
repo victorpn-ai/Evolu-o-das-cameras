@@ -74,6 +74,16 @@ export function criarLotes(cena, { juntar = false } = {}) {
   return { por, ...formas(por), fechar };
 }
 
+// Lotes separados por canto (regiao(x, z) devolve o nome do canto): o canto que não aparece na tela não é desenhado.
+export function criarLotesPorCanto(cena, regiao, opcoes) {
+  const cantos = new Map(), onde = new THREE.Box3(), c = new THREE.Vector3();
+  function por(geo, m, mx = null, o) {
+    if (mx) c.setFromMatrixPosition(mx); else onde.setFromBufferAttribute(geo.attributes.position).getCenter(c);
+    const k = regiao(c.x, c.z); if (!cantos.has(k)) cantos.set(k, criarLotes(cena, opcoes)); cantos.get(k).por(geo, m, mx, o);
+  }
+  return { por, ...formas(por), fechar: () => cantos.forEach(l => l.fechar()) };
+}
+
 // Reescreve os lotes: vários materiais viram poucos (ver criarLotes).
 function juntarLotes(lotes) {
   const novos = new Map(), placas = [], original = THREE.Material.prototype.onBeforeCompile, tinge = (g, c) => { const n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b], i * 3); g.setAttribute("color", new THREE.BufferAttribute(a, 3)); };
