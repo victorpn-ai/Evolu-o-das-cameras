@@ -23,9 +23,18 @@ export function carregarLuz(hora) {
   return guardado.get(hora);
 }
 
+// Acerto de tom por cima da gravação, para a casa conversar com a loja e com a rua. Mudar aqui não pede gravar de novo.
+// cor: 1 é a cor gravada, 0 é luz branca. contraste: abaixo de 1, abre a sombra e segura o sol em torno do meio. tinta: esfria ou esquenta tudo.
+const TOM = {
+  tarde: { cor: .5, contraste: .72, meio: 1.6, tinta: [.93, 1, 1.13] },
+  noite: { cor: .45, contraste: .72, meio: 1.6, tinta: [.92, 1, 1.15] },
+};
+
 const semLampadas = THREE.ShaderChunk.lights_fragment_begin.replace(/#if \( NUM_(DIR|POINT|SPOT|RECT_AREA|HEMI)_LIGHTS > 0 \)/g, "#if 0");
 const somaLuz = (deOnde) => THREE.ShaderChunk.lights_fragment_maps.replace(/iblIrradiance \+= getIBLIrradiance\( geometryNormal \);/, "").replace("#include <lightmap_pars_fragment>", "") + `
   { vec3 gravada = ${deOnde}; gravada *= gravada * luzForca;
+    float claro = max( dot( gravada, vec3( .2126, .7152, .0722 ) ), 1e-4 );
+    gravada = mix( vec3( claro ), gravada, luzTom.x ) * pow( claro / luzTom.z, luzTom.y - 1.0 ) * luzTinta;
     float relevo = clamp( 1.0 + .9 * dot( geometryNormal - normalize( vNormal ), normalize( ( viewMatrix * vec4( luzDe, 0.0 ) ).xyz ) ), .4, 1.7 );
     irradiance += gravada * relevo;
     #if defined( RE_IndirectSpecular )
@@ -33,17 +42,18 @@ const somaLuz = (deOnde) => THREE.ShaderChunk.lights_fragment_maps.replace(/iblI
     #endif
   }`;
 
-export function criarLuz({ uv, cor, mapa }) {
+export function criarLuz({ uv, cor, mapa }, hora) {
+  const T = TOM[hora], tom = { value: new THREE.Vector3(T.cor, T.contraste, T.meio) }, tinta = { value: new THREE.Vector3(...T.tinta) };
   const trocas = new Map(), ZONAS = [new Map(), new Map(), new Map()]; // sala, corredor e banheiro refletem cada um o seu
   const forca = { value: Math.PI * cor.topo * cor.ganho }, forcaMapa = { value: Math.PI * cor.topoMapa * cor.ganho }, de = { value: new THREE.Vector3(...cor.de) }, faltou = [];
   function material(m, tipo, zona) {
     const k = ZONAS[zona], chave = m.uuid + tipo; if (k.has(chave)) return k.get(chave);
     const n = m.clone(), antes = m.onBeforeCompile, antesKey = m.customProgramCacheKey(); n.userData = { ...m.userData }; n.emissiveIntensity = m.emissiveIntensity; k.set(chave, n);
     n.onBeforeCompile = (s, r) => {
-      antes?.call(m, s, r); s.uniforms.luzForca = tipo === "L" ? forcaMapa : forca; s.uniforms.luzDe = de; if (tipo === "L") s.uniforms.luzMapa = { value: mapa };
+      antes?.call(m, s, r); s.uniforms.luzForca = tipo === "L" ? forcaMapa : forca; s.uniforms.luzDe = de; s.uniforms.luzTom = tom; s.uniforms.luzTinta = tinta; if (tipo === "L") s.uniforms.luzMapa = { value: mapa };
       const passa = tipo === "L" ? "vec2" : "vec3";
       s.vertexShader = `attribute ${passa} luzv;\nvarying ${passa} vLuz;\n` + s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n vLuz = luzv;");
-      s.fragmentShader = `uniform float luzForca; uniform vec3 luzDe; varying ${passa} vLuz;${tipo === "L" ? " uniform sampler2D luzMapa;" : ""}\n` + s.fragmentShader.replace("#include <lights_fragment_begin>", semLampadas).replace("#include <lights_fragment_maps>", somaLuz(tipo === "L" ? "texture2D( luzMapa, vLuz ).rgb" : "vLuz"));
+      s.fragmentShader = `uniform float luzForca; uniform vec3 luzDe; uniform vec3 luzTom; uniform vec3 luzTinta; varying ${passa} vLuz;${tipo === "L" ? " uniform sampler2D luzMapa;" : ""}\n` + s.fragmentShader.replace("#include <lights_fragment_begin>", semLampadas).replace("#include <lights_fragment_maps>", somaLuz(tipo === "L" ? "texture2D( luzMapa, vLuz ).rgb" : "vLuz"));
     };
     n.customProgramCacheKey = () => `luz${tipo}${antesKey}`; return n;
   }

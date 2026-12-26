@@ -116,7 +116,7 @@ export function montarCasa({ pecas, env, abrirModelo, ferramentas = [], fotos = 
   const arrumarMural = (l) => mural.arrumar(l).then(sombra); let luz = null, reflexo = null, falta = 0;
   function chegou(o, nome) { marcar(o, nome); if (!luz) return; const l = []; o.traverse(m => m.isMesh && l.push(m)); falta += luz.aplicar(l); }
   const pronto = (async () => {
-    const dados = gravando ? null : await carregarLuz(hora); luz = dados && criarLuz(dados);
+    const dados = gravando ? null : await carregarLuz(hora); luz = dados && criarLuz(dados, hora);
     if (luz) { const l = []; parado.traverse(o => o.isMesh && l.push(o)); falta = luz.aplicar(l); }
     if (!gravando) juntar(parado);
     await Promise.all([porObjetos(parado, undefined, undefined, chegou), vida.porPanos(), texturasProntas(), arrumarMural(fotos)]);
@@ -170,5 +170,5 @@ export function montarCasa({ pecas, env, abrirModelo, ferramentas = [], fotos = 
   // roda do mouse: aproxima o olhar, sem andar
   function roda(dy) { camera.fov = Math.max(26, Math.min(66, camera.fov + dy * .03)); camera.updateProjectionMatrix(); }
   function redimensionar() { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
-  return { cena, camera, mirar, livre, chao: ap.chao, andar(dt) { vista.andar(dt); vida.andar(dt, camera); }, arrumarMesa, arrumarMural, roda, redimensionar, pronto, lugarDaCama: ap.cama.position.clone().setY(.75), total: pecas.length, parado, mesa: () => mesa, descartar: () => reflexo?.descartar() };
+  return { cena, camera, mirar, livre, chao: ap.chao, andar(dt) { vista.andar(dt); vida.andar(dt, camera); }, arrumarMesa, arrumarMural, roda, redimensionar, pronto, lugarDaCama: ap.cama.position.clone().setY(.75), total: pecas.length, imoveis: parado, mesa: () => mesa, descartar: () => reflexo?.descartar() };
 }
