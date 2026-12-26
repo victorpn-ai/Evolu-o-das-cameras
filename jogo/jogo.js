@@ -34,6 +34,7 @@ import { valendo as preceValendo, naMao, guardarPapel, efeitoDe, prazoDe } from 
 import { montarTecnica } from "./tecnica3d.js";
 import { porObjetos, LOJA } from "./objetos3d.js";
 import { criarVendedor } from "./vendedor.js";
+import { montarVidaDaLoja } from "./loja-vida.js";
 import { tocar, pararTeste, tocarTeste } from "./sons.js";
 import * as ambiente from "./ambiente.js";
 import { desenharAssistencia, avaliarMinha, falaLaudo, TECNICO } from "./assistencia.js";
@@ -710,22 +711,9 @@ filaCaixotes(-1.36, -.465 - .23, 1.08, Math.PI, .2);
 quadro(placa(["ジャンク", ["JUNK ¥500〜", .6]], { w: 256, h: 160, fundo: "#f2d23c", cor: "#1a1a1a", borda: "#1a1a1a", inclina: -.05 }), .26, .16, XE + .45 + .45, ALT_JUNK - .12, -3.4, Math.PI / 2);
 quadro(placa(["ジャンク", ["現状品 · ¥1,000", .5]], { w: 256, h: 160, fundo: "#f2d23c", cor: "#1a1a1a", borda: "#1a1a1a", inclina: .04 }), .26, .16, .1 + .45, ALT_JUNK - .12, -2.6, Math.PI / 2);
 
-// Lado direito, perto da porta: pilha de caixas de papelão e gaveteiros de plástico transparente.
-{
-  const x0 = XD - .5;
-  for (let z = -.5; z > -2; z -= .45) {
-    let y = 0;
-    while (y < ALT - .45) {
-      const h = rnd(.22, .4), transp = acaso() < .35 && y < 1;
-      const b = mat(x0 + .23 + rnd(-.01, .01), y, z - .2, rnd(-.03, .03));
-      if (transp) { peca("caixote", b, 0, h / 2 + .003, 0, .44, h, .42, C(0xdfe8ee)); for (let i = 0; i < 4; i++) peca("saco", b, (i % 2 - .5) * .22, .048, ((i >> 1) - .5) * .2, .06, .04, .06, C(0xffffff)); }
-      else peca("papelao", b, 0, h / 2, 0, rnd(.38, .46), h, rnd(.34, .42), sorteia(TONS_PAPELAO));
-      y += h + .005;
-    }
-  }
-  solido(x0 - .02, XD, -2.3, -.3, ALT - .3);
-  quadro(placa(["MORI", ["正規販売店", .5]], { w: 256, h: 160, fundo: "#f5d21a", cor: "#111" }), .34, .2, x0 - .01, 1.75, -2.45, -Math.PI / 2);
-}
+// O que se juntou em cinquenta anos: pilhas perto da porta, mala da família, balcão cheio, cartazes e o piso (loja-vida.js).
+montarVidaDaLoja({ pai: cena, caixa, plano, solido, XE, XD, FUNDO, ALT });
+quadro(placa(["MORI", ["正規販売店", .5]], { w: 256, h: 160, fundo: "#f5d21a", cor: "#111" }), .34, .2, XD - .51, 1.75, -2.45, -Math.PI / 2);
 
 // Balcão no canto do fundo à direita: vitrine baixa, tapete verde de corte, papelada, caixa registradora.
 {
