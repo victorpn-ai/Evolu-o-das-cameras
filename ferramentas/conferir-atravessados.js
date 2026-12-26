@@ -19,7 +19,8 @@ function conferir(FOLGA) {
   for (const [k, l] of Object.entries(inst)) if (!k.startsWith("v_")) l.forEach((it, i) => {
     // peça escondida (um modelo 3D entrou no lugar) não conta
     const mi = new THREE.Matrix4(); loja.malhasInst[k].getMatrixAt(i, mi); if (Math.abs(mi.determinant()) < 1e-15) return;
-    const dono = it.id >= 0 ? "i" + it.id : "s" + solto++;
+    if (k === "saco" && it.id < 0) return; // plástico solto e mole, que se acomoda entre as peças
+    const dono = it.id >= 0 ? "i" + it.id : it.dono ? "e" + it.dono : "s" + solto++;
     if (k === "caixote") { // vazado em cima: fundo e quatro paredes
       const parede = (...a) => poe("caixote", dono, it.m.clone().multiply(T(...a)));
       parede(0, -.49, 0, 1, .02, 1); for (const s of [-1, 1]) { parede(s * .495, 0, 0, .01, 1, 1); parede(0, 0, s * .495, 1, 1, .01); }
@@ -44,7 +45,7 @@ function conferir(FOLGA) {
     o.children.forEach(anda);
   };
   cena.children.forEach(anda);
-  for (const [i, t] of (loja.ETIQUETAS || []).entries()) poe("etiqueta", "e" + i, t.m, [t.larg / 2, t.alt / 2, 0]);
+  for (const [i, t] of (loja.ETIQUETAS || []).entries()) poe("etiqueta", "p" + i, t.m, [t.larg / 2, t.alt / 2, 0]);
   const fundura = (a, b) => {
     const d = b.c.clone().sub(a.c); let min = 9;
     const eixo = (x) => { const n = x.length(); if (n < 1e-4) return true; x = x.clone().divideScalar(n); let s = 0; for (const o of [a, b]) for (let i = 0; i < 3; i++) s += Math.abs(o.eixos[i].dot(x)) * o.meias[i]; const p = s - Math.abs(d.dot(x)); min = Math.min(min, p); return p > 0; };
