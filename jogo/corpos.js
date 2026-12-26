@@ -66,18 +66,23 @@ export function vestir(tipo, r) {
 // itom: roupa, calça, cabelo e pele, cada cor num número só; iest: estampa e a segunda cor
 // Braço e perna são peças inteiras, sem emenda: a força da dobra vem da altura do vértice, e cresce devagar em volta da junta.
 const m = (v) => (v * ESCALA).toFixed(4), JOELHO = C.quad * .52, COTOVELO = .999;
-const JUNTAS_DEF = `attribute vec4 marca; attribute vec4 ia; attribute vec4 ib; attribute vec3 ic;
+// Cada metro andado gira a passada tantos radianos: é o que mantém o pé parado no chão enquanto o corpo passa. No quimono o passo é curto (passinho: metros à frente e atrás)
+const PASSINHO = .18; export const PASSADA = { solta: 4.4, quimono: 1.1 / PASSINHO };
+const JUNTAS_DEF = `#define PASSINHO ${PASSINHO}
+attribute vec4 marca; attribute vec4 ia; attribute vec4 ib; attribute vec3 ic;
 vec3 girX(vec3 p, vec3 o, float a) { float s = sin(a), c = cos(a); p -= o; return o + vec3(p.x, c * p.y - s * p.z, s * p.y + c * p.z); }
 vec3 girY(vec3 p, vec3 o, float a) { float s = sin(a), c = cos(a); p -= o; return o + vec3(c * p.x + s * p.z, p.y, c * p.z - s * p.x); }
 vec3 girZ(vec3 p, vec3 o, float a) { float s = sin(a), c = cos(a); p -= o; return o + vec3(c * p.x - s * p.y, s * p.x + c * p.y, p.z); }
-vec3 juntar(vec3 g) { float q = floor(marca.x + .5), y = g.y, cintura = smoothstep(${m(.55)}, ${m(.9)}, y); bool braco = q > 4.5 && q < 6.5 || q > 9.5 && q < 11.5 || q > 12.5;
+vec3 juntar(vec3 g) { float q = floor(marca.x + .5), y = g.y, cintura = smoothstep(${m(.55)}, ${m(.9)}, y); bool braco = q > 4.5 && q < 6.5 || q > 9.5 && q < 11.5 || q > 12.5 && q < 14.5;
   if (q > .5 && q < 2.5) { float k = q < 1.5 ? 1. : -1.; g = girX(g, vec3(0., ${m(JOELHO)}, 0.), .85 * max(0., -k * ia.y) * smoothstep(${m(JOELHO + .055)}, ${m(JOELHO - .055)}, y)); return girX(g, vec3(0., ${m(C.quad)}, 0.), .42 * k * ia.x * smoothstep(${m(C.quad + .05)}, ${m(C.quad - .1)}, y)); }
+  if (q > 14.5 && q < 16.5) { float k = q < 15.5 ? 1. : -1., sobe = max(0., -k * ia.y); g = girX(g, vec3(0., .02, -.05), .35 * sobe); return g + vec3(0., .035 * sobe, -k * PASSINHO * ia.x); }
+  if (q > 16.5) { float h = clamp(1. - y / ${m(C.quad)}, 0., 1.); g.z += .72 * PASSINHO * ia.x * clamp(g.x / ${m(.09)}, -1., 1.) * h * sqrt(h); }
   if (braco) { float k = q > 5.5 && q < 6.5 ? -1. : 1., sobe = k > 0. ? ib.x : ib.y, dobra = k > 0. ? ib.z : ib.w, preso = max(smoothstep(${m(.07)}, ${m(.14)}, abs(g.x)), smoothstep(${m(C.omb.y - .03)}, ${m(C.omb.y - .09)}, y)); vec3 ombro = vec3(-k * ${m(C.omb.x)}, ${m(C.omb.y)}, 0.);
     g = girX(g, vec3(-k * ${m(.237)}, ${m(COTOVELO)}, ${m(-.009)}), (-dobra - .3 * max(0., k * ia.x)) * smoothstep(${m(COTOVELO + .055)}, ${m(COTOVELO - .055)}, y));
     g = girX(g, ombro, (-sobe - .34 * k * ia.x * max(0., 1. - sobe)) * preso); if (k > 0.) g = girZ(g, ombro, -ic.z * preso); cintura = 1.; }
   else if (q > 8.5 && q < 9.5) { vec3 nuca = vec3(0., ${m(1.29)}, -.01); g = girX(g, nuca, ia.w); g = girY(g, nuca, ia.z); }
   return girX(g, vec3(0., ${m(C.quad + .06)}, 0.), ic.x * cintura); }
-bool guardado() { float q = floor(marca.x + .5), h = floor(ic.y + .5); return q > 9.5 && (q < 10.5 ? h != 1. : q < 11.5 ? h != 2. : q < 12.5 ? h == 1. : q < 13.5 ? h > .5 : h != 3.); }`;
+bool guardado() { float q = floor(marca.x + .5), h = floor(ic.y + .5); return q > 9.5 && (q < 10.5 ? h != 1. : q < 11.5 ? h != 2. : q < 12.5 ? h == 1. : q < 13.5 ? h > .5 : q < 14.5 && h != 3.); }`;
 const JUNTAS = `transformed = guardado() ? vec3(-.2, 1.2, 0.) : juntar(position);`;
 const TOM_DEF = `attribute vec4 itom; attribute vec2 iest; varying vec3 vCorpo; varying vec3 vAcento; varying float vEst; varying vec2 vPeca;
 vec3 abreCor(float v) { return pow(vec3(floor(v / 65536.), mod(floor(v / 256.), 256.), mod(v, 256.)) / 255., vec3(2.2)); }`;

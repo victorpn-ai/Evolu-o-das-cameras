@@ -5,7 +5,7 @@
 // jeito:   reagir(), uma vez por quadro, muda só o que é da pessoa: o ritmo do relógio dela, o desvio para o lado, o olhar e o gesto.
 import * as THREE from "three";
 import { gerador } from "./estoque.js";
-import { TIPOS, QUIMONOS, matriz, vestir, corpoDe, lote, mudou, colorir } from "./corpos.js";
+import { TIPOS, QUIMONOS, PASSADA, matriz, vestir, corpoDe, lote, mudou, colorir } from "./corpos.js";
 import { Q } from "./qualidade.js";
 export { TIPOS, QUIMONOS, corpoDe };
 
@@ -35,6 +35,11 @@ const GESTOS = {
 };
 // o cotovelo nunca fica reto; quem veste quimono anda com as mãos à frente (mole)
 const cotovelo = (dobra, mole) => Math.max(dobra + .08, mole);
+// Sombra de contato: em todo lugar, a mancha escura nos pés prende a pessoa ao chão, também à sombra, à noite e onde o sol gravado não alcança.
+let _mancha = null; function mancha() {
+  if (_mancha) return _mancha; const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d"), d = g.createRadialGradient(32, 32, 2, 32, 32, 32); for (const [k, a] of [[0, .62], [.3, .5], [.62, .18], [1, 0]]) d.addColorStop(k, `rgba(0,0,0,${a})`); g.fillStyle = d; g.fillRect(0, 0, 64, 64);
+  return _mancha = { geo: new THREE.PlaneGeometry(.86, .74).rotateX(-PI / 2), mat: new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }) };
+}
 const DURA = { reverencia: 1.4, aceno: 2.6 };
 
 // ---------- a multidão ----------
@@ -69,7 +74,7 @@ export function gente(cena, caminhos, { chao = () => 0, semente = 1, chuva = fal
   for (const [tipo, g] of grupos) {
     if (!g.length) continue; k++;
     const op = { ...TIPOS[tipo].op, braco: chuva ? "guarda" : "solto", guardaChuva: chuva ? GC[k % GC.length] : null, cachecol: neve ? GC[(k + 2) % GC.length] : null };
-    lotes.push({ g, idoso: op.idoso ? 1 : 0, mole: op.quimono ? .9 : .08, os: [0, 1, 2].map((nivel) => { const o = lote(op, nivel, g.length); o.castShadow = sombra; cena.add(o); return o; }) });
+    lotes.push({ g, idoso: op.idoso ? 1 : 0, mole: op.quimono ? .9 : .08, passada: op.quimono ? PASSADA.quimono : PASSADA.solta, os: [0, 1, 2].map((nivel) => { const o = lote(op, nivel, g.length); o.castShadow = sombra; cena.add(o); return o; }) });
   }
   // onde a pessoa está no instante t, sem o desvio
   const hora = (p, t) => p.t0 === null ? t : p.tp + (t - p.t0) * p.ritmo;
@@ -85,25 +90,21 @@ export function gente(cena, caminhos, { chao = () => 0, semente = 1, chuva = fal
   // Na qualidade baixa e na média, só uma parte de quem está de passagem sai de casa. Quem tem o que fazer ali (vendedor, retrato, visita) fica sempre.
   const some = (p) => p.vez > Q().gente && !p.parado && !p.fixo && !p.modelo && !p.par?.modelo && !p.conversa && !(p.t0 < p.posa) && !["victor", "tuanny"].includes(p.tipo);
   // Quem está longe e fora do campo de visão não precisa ser desenhado (de perto, a sombra dele ainda pode aparecer). olho: de quem joga (reagir)
-  // Sem sombra viva (qualidade baixa), cada um leva uma mancha escura nos pés, para não parecer que flutua.
-  let pes = null; function manchas() {
-    const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d"), d = g.createRadialGradient(32, 32, 3, 32, 32, 32); d.addColorStop(0, "rgba(0,0,0,.5)"); d.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = d; g.fillRect(0, 0, 64, 64);
-    pes = new THREE.InstancedMesh(new THREE.PlaneGeometry(.8, .8).rotateX(-PI / 2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), todos.length); pes.frustumCulled = false; pes.userData.pessoas = true; cena.add(pes);
-  }
+  let pes = null;
   let olho = null; const naVista = (x, z) => { if (!olho) return true; const a = x - olho.x, b = z - olho.z, d = Math.hypot(a, b); return d < 12 || a * olho.dx + b * olho.dz > d * olho.cos; };
   const M = new THREE.Matrix4();
   function posicionar(t) {
     const zoom = olho?.zoom || 1, perto = Q().perto * zoom, colado = Q().traco * zoom, sombraViva = sombra && Q().passo > 0;
-    let nPes = 0; const mancha = sombra && !sombraViva; if (mancha && !pes) manchas();
-    for (const { g, os, idoso, mole } of lotes) {
+    let nPes = 0; if (sombra && !pes) { const s = mancha(); pes = new THREE.InstancedMesh(s.geo, s.mat, todos.length); pes.frustumCulled = false; pes.userData.pessoas = true; cena.add(pes); }
+    for (const { g, os, idoso, mole, passada } of lotes) {
       for (const o of os) o.count = 0;
       g.forEach((p) => {
-        const q = base(p, t), f = q.d * 4.4 / p.alt, nx = Math.cos(q.giro), nz = -Math.sin(q.giro), x = q.x + nx * p.off, z = q.z + nz * p.off, giro = q.giro + p.vira, G = p.g;
+        const q = base(p, t), f = q.d * passada / p.alt, nx = Math.cos(q.giro), nz = -Math.sin(q.giro), x = q.x + nx * p.off, z = q.z + nz * p.off, giro = q.giro + p.vira, G = p.g;
         p.bx = q.x; p.bz = q.z; p.x = x; p.z = z; p.giro = q.giro; p.anda = q.anda; p.y = q.y ?? chao(x, z);
         p.some = some(p); if (p.some || !naVista(x, z)) return;
-        const o = os[p.d > perto ? 2 : p.d > colado ? 1 : 0], a = o.geometry.attributes, i = o.count++; if (mancha) pes.setMatrixAt(nPes++, M.makeTranslation(x, p.y + .015, z).scale(_um.setScalar(q.esc ?? 1)));
-        const vivo = Math.sin(t * 1.5 + p.sorte * 40), e = p.alt * (q.esc ?? 1);
-        o.setMatrixAt(i, M.copy(matriz(x, p.y + Math.abs(Math.sin(f)) * .02 * q.anda, z, 0, giro, (1 - q.anda) * vivo * .008, e * p.largo, e, e * p.largo))); colorir(a, i, p);
+        const o = os[p.d > perto ? 2 : p.d > colado ? 1 : 0], a = o.geometry.attributes, i = o.count++;
+        const vivo = Math.sin(t * 1.5 + p.sorte * 40), e = p.alt * (q.esc ?? 1); if (pes) pes.setMatrixAt(nPes++, matriz(x, p.y + .015, z, 0, giro, 0, e, 1, e));
+        o.setMatrixAt(i, M.copy(matriz(x, p.y + (mole > .5 ? Math.abs(Math.cos(f)) * .008 : Math.abs(Math.sin(f)) * .02) * q.anda, z, 0, giro, (1 - q.anda) * vivo * .008, e * p.largo, e, e * p.largo))); colorir(a, i, p);
         a.ia.setXYZW(i, Math.sin(f) * q.anda, Math.cos(f) * q.anda, p.yaw, p.pitch + G[7] + .06 * idoso); a.ib.setXYZW(i, G[0], G[1], cotovelo(G[2], mole * (1 - clamp(G[6], 0, 1))), cotovelo(G[3], mole)); a.ic.setXYZ(i, G[4] + .14 * idoso + vivo * .006, G[5], G[6]);
       });
       for (const o of os) { o.castShadow = sombraViva; o.visible = o.count > 0; if (o.visible) mudou(o); }
@@ -197,7 +198,7 @@ export function pessoa(cena, x, y, z, giro, r, { fala = null, ...opcoes } = {}) 
   const op = { veste, penteado: opcoes.quimono ? k % 3 ? "coque" : "curto" : penteado, saia: r.saia, ...opcoes }, o = new THREE.Group(), os = [], I = new THREE.Matrix4(), ocupado = opcoes.braco && opcoes.braco !== "solto" && opcoes.braco !== "guarda", mole = op.quimono ? .9 : .08; let m = null;
   const cores = { cor: r.camisa ?? 0xffffff, calca: r.calca ?? 0x23262e, cabelo: r.cabelo, pele: opcoes.pele ?? [0xe3b190, 0xf0c5a6, 0xd8a27e][k % 3], estampa: r.estampa ?? (opcoes.quimono ? k % 2 * 6 : veste === "camisa" ? k % 4 : 0), acento: r.faixa ?? 0xe8e6e0 };
   const versao = (nivel) => { if (!os[nivel]) { const l = os[nivel] = lote(op, nivel, 1); l.setMatrixAt(0, I); colorir(l.geometry.attributes, 0, cores); l.geometry.attributes.ib.setXYZW(0, 0, 0, cotovelo(0, mole), cotovelo(0, mole)); o.add(l); } m = os[nivel]; for (const l of os) if (l) l.visible = l === m; };
-  for (const nivel of [0, 1, 2]) versao(nivel); o.position.set(x, y, z); o.rotation.y = giro; o.userData.pessoas = true; cena.add(o);
+  const pes = new THREE.Mesh(mancha().geo, mancha().mat); pes.position.y = .015; pes.userData.pessoas = true; o.add(pes); for (const nivel of [0, 1, 2]) versao(nivel); o.position.set(x, y, z); o.rotation.y = giro; o.userData.pessoas = true; cena.add(o);
   const p = { tipo: opcoes.quimono ? "q0" : "comum", o, x, z, y, alt: 1, giro, sorte: Math.abs(Math.sin(x * 12.9 + z * 78.2)), yaw: 0, pitch: 0, vira: 0, g: GESTOS.nada(), gesto: "nada", tg: 0, t: 0, timido: false };
   p.curioso = 1 - p.sorte;
   function posicionar() {}
