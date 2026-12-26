@@ -300,6 +300,7 @@ Quem mexer na loja não precisa mexer lá: `jogo.js` só usa `livre` (onde dá p
   Aperte P para ver quadros por segundo, resolução e triângulos.
 - Qualidade gráfica (`qualidade.js`): cada parte pergunta por `Q()` a cada quadro, então a troca vale na hora.
   - O Automático começa na Alta. Se nem na menor resolução o jogo chega a 42 quadros/s, desce um nível; se descer não adiantar, volta.
+  - Material de gente é o mesmo em todos os lugares: o lugar que mexer nele devolve como era em `descartar()` (como `luz-templo.js`). Toda pessoa leva a mancha de contato nos pés (`gente.js`); em lugar comprido, `solSegue` (`passeios/base.js`) leva a sombra do sol junto com quem joga.
   - Lugar novo: chamar `graduar(cena, { posicionar })` ao montar e `antesDoQuadro(...)` antes de cada desenho. O que se move é achado sozinho e, na Baixa, não faz sombra.
   - Nunca muda: a luz gravada, os sinais de vida, as câmeras na mão e a foto, que sai sempre como na Alta (`naFoto`), com a mesma gente que estava no visor.
   - Shibuya à noite com chuva, por quadro: Alta 1,77 milhão de triângulos e 672 chamadas; Média 1,18 e 478; Baixa 0,59 e 237.

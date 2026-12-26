@@ -12,8 +12,8 @@ const H = C.omb.y + .05 - C.quad, Y = (h) => C.quad + h * H, V = (x, y, z) => ne
 const ROSTO = [[21, 2, 11, -.0065], [22, 19, 9, .002], [36, -17, 14, .0085], [0, -5, 9, .004], [0, -27, 13, .003], [0, -41, 7, -.0025], [0, -56, 13, .007]]; // órbitas, sobrancelhas, testa, maçãs, nariz, boca, queixo
 const CAB = { a: .143, b: .165, c: .15, e: 2.15, bochecha: .035, queixo: .2, y: 1.455, escultura: ROSTO, detalhe: 5 };
 // Que junta dobra cada peça (JUNTAS_DEF, em corpos.js) e de quem é a cor. A direita da pessoa é x negativo.
-export const PARTE = { CORPO: 0, PERNA: 1, BRACO: 5, CABECA: 9, TELA: 10, PAZ: 11, PEITO: 12, SOLTA: 13, ABERTA: 14 };
-const { CORPO, PERNA, BRACO, CABECA, TELA, PAZ, PEITO, SOLTA, ABERTA } = PARTE, par = (base, s) => base + (s > 0 ? 1 : 0);
+export const PARTE = { CORPO: 0, PERNA: 1, BRACO: 5, CABECA: 9, TELA: 10, PAZ: 11, PEITO: 12, SOLTA: 13, ABERTA: 14, PE: 15, BARRA: 17 }; // PE e BARRA: os pés e a saia de quem veste quimono, que anda de passo curto
+const { CORPO, PERNA, BRACO, CABECA, TELA, PAZ, PEITO, SOLTA, ABERTA, PE, BARRA } = PARTE, par = (base, s) => base + (s > 0 ? 1 : 0);
 const ROUPA = 1, CALCA = 2, CABELO = 3, PELE = 4, ACENTO = 5;
 const TINTA = 0x1d1310, BRANCO = 0xf6f2e8, METAL = 0xb9b4a8, OURO = 0xd9b25a, OSSO = 0xe8dcc0, PRETO = 0x17181a;
 const TRONCO = { homem: [[1.0, -.14], [1.03, 0], [1.0, .25], [1.02, .55], [1.04, .75], [.88, .93], [.5, 1.04]], mulher: [[1.06, -.14], [1.02, 0], [.87, .33], [.94, .6], [.98, .74], [.82, .93], [.46, 1.04]] };
@@ -252,11 +252,11 @@ function montar({ veste = "camisa", manga, saia, shorts, meia, sapato = 0xe9e6df
   }
   function quimonoInteiro() {
     const chao = C.quad * .1, h0 = (chao - C.quad) / H, ab = (h) => tabela(h, [[h0, -20], [-.5, -27], [.3, -36]]), sobe = (g) => .05 * Math.exp(-(((g - ab(h0)) / 26) ** 2)), claro = de(ROUPA, .8), forro = flor ? 0xd2453f : acento;
-    vestir([[.9, h0], [.955, h0 * .72], [1.0, 0], [.94, .4], [1.02, .72], [.86, .93], [.5, 1.04]]); k.torno(0xf6dfe0, [[.001, chao - .006], [C.L * .87, chao - .006], [C.L * .885, chao + .05]], f, { n: 30, passos: 1 });
+    vestir([[.9, h0], [.955, h0 * .72], [1.0, 0], [.94, .4], [1.02, .72], [.86, .93], [.5, 1.04]]); k.na(BARRA, () => { k.torno(0xf6dfe0, [[.001, chao - .006], [C.L * .87, chao - .006], [C.L * .885, chao + .05]], f, { n: 30, passos: 1 });
     k.torno(roupa, [[C.L * .8, chao + .016], [C.L * .9, chao + .01], ...p.slice(1), [.001, Y(1.05)]], f, { n: 34, passos: perto ? 4 : longe ? 1 : 2, onda });
     if (medio) { k.grade(roupa, perto ? 16 : 9, perto ? 14 : 7, (u, v) => { const h1 = mistura(h0, .3, v), g = mistura(84, ab(h1), u), h = Math.max(h1, h0 + sobe(g)), q = S(g, h, u === 1 ? -.004 : .013 * Math.min(1, u * 6)); return v === 0 ? [q[0] * .95, q[1] + .004, q[2] * .95] : q; }); // a aba da esquerda passa por cima da direita
       const b = []; for (let i = 0; i <= 7; i++) { const h = mistura(.28, h0 + .055, i / 7); b.push(S(ab(h), h, .009)); } for (const g of [-14, 0, 12, 24, 36, 48, 62]) b.push(S(g, h0 + sobe(g) + .004, .009)); k.tubo(forro, b, [.0055, .0062, .005], { n: 8, passos: perto ? 2 : 1, mat: "seda" });
-      if (fem) k.torno(roupa, [[C.L * .94, Y(.1)], [C.L * 1.055, Y(.115)], [C.L * 1.06, Y(.17)], [C.L, Y(.26)]], f, { n: 32, passos: perto ? 3 : 1 }); }
+      if (fem) k.torno(roupa, [[C.L * .94, Y(.1)], [C.L * 1.055, Y(.115)], [C.L * 1.06, Y(.17)], [C.L, Y(.26)]], f, { n: 32, passos: perto ? 3 : 1 }); } });
     const [o0, o1] = fem ? [.24, .6] : [.14, .3], om = Y((o0 + o1) / 2); k.torno(acento, [[C.L * .9, Y(o0)], [C.L * 1.05, Y(o0) + .008], [C.L * 1.05, om], [C.L * 1.08, Y(o1) - .008], [C.L * .92, Y(o1)]], f * 1.03, { n: 32, passos: perto ? 3 : 1 });
     if (fem) { const VERM = flor ? 0xd2453f : claro; k.torno(VERM, [[C.L * 1.02, om - .013], [C.L * 1.085, om], [C.L * 1.02, om + .013]], f * 1.04, { n: 32, passos: perto ? 2 : 1, mat: "seda" }); if (perto) k.bola(OURO, 0, om, C.L * 1.09 * f * 1.04, .021, .019, .012, { n: 12 });
       const L = flor ? 0xd2453f : acento, yl = Y(.66), zl = -C.L * f - .055, w = .25, h = .13; for (const l of [-1, 1]) { k.em(l * .012, yl, zl, 0, l * .25, l * .22, () => k.chapa(L, (u, v) => { const a = mistura(.32, 1.12, Math.sin(v * Math.PI * .62)) * Math.sqrt(1 - .72 * Math.max(0, (v - .55) / .45) ** 2.4); return V(l * v * w, (u - .5) * 2 * h * a, -.02 * Math.sin(v * Math.PI)); }, .036, { nu: 9, nv: 9, mat: "seda" })); k.em(l * .05, yl - .02, zl - .01, 0, 0, l * .28, () => k.chapa(escurece(L, .84), (u, v) => V((u - .5) * mistura(.07, .13, v), -v * w * 1.15, 0), .014, { nu: 6, nv: 6, mat: "seda" })); } k.bola(escurece(L, .9), 0, yl, zl + .01, .05, .056, .05, { n: 14, e: 2.6, mat: "seda" }); }
@@ -269,7 +269,7 @@ function montar({ veste = "camisa", manga, saia, shorts, meia, sapato = 0xe9e6df
       const an = (t, w, k1, k2) => { const s = Math.sin(w); return e.clone().addScaledVector(X, mistura(-.12, 1.02, t)).addScaledVector(D, s > 0 ? -r * s * k1 : cai * Math.abs(s) ** .55 * k1 * (1 - .1 * (2 * t - 1) ** 4)).addScaledVector(N, Math.cos(w) * r * (s < 0 ? mistura(1, .6, -s) : 1) * k2); }, K = perto ? 8 : 3, meio = e.clone().addScaledVector(X, .5).addScaledVector(D, cai * .4).toArray(), nu = longe ? 8 : 16;
       k.na(livre ? par(BRACO, l) : CORPO, () => { k.grade(roupa, nu, K + 1, (u, v) => { const j = Math.round(v * (K + 1)); return an(Math.max(0, (j - 1) / K), u * 2 * Math.PI, j === 0 ? .1 : 1, j === 0 ? .05 : 1).toArray(); }, { fecha: true, centro: meio, uv: (q) => [q.clone().sub(e).dot(D) * 10, q.clone().sub(e).dot(U) * 10] });
         k.calado(() => k.grade(flor ? 0xd2453f : escurece(acento, .85), nu, 2, (u, v) => an(1, u * 2 * Math.PI, v === 1 ? .04 : v === .5 ? .9 : 1, v === 1 ? .04 : v === .5 ? .8 : 1).addScaledVector(U, v === 0 ? 0 : -.04).toArray(), { fecha: true, centro: e.clone().addScaledVector(X, -1).toArray(), mat: "seda" })); }); }
-    for (const l of [-1, 1]) { const x = l * C.L * .42; k.bola(BRANCO, x, .052, .055 * C.pe, .045 * C.pe, .04, .085 * C.pe, { n: 14, mat: "algodao" }); k.bola(0x7a4a2c, x, .016, .06 * C.pe, .052 * C.pe, .017, .1 * C.pe, { n: 14, e: 3.4, mat: "madeira" }); if (perto) k.tubo(flor ? 0xd2453f : acento, [[x - .035, .07, .06], [x, .088, .105 * C.pe], [x + .035, .07, .06]], [.008, .008], { n: 6, mat: "seda" }); }
+    for (const l of [-1, 1]) k.na(par(PE, l), () => { const x = l * C.L * .42; k.bola(BRANCO, x, .052, .055 * C.pe, .045 * C.pe, .04, .085 * C.pe, { n: 14, mat: "algodao" }); k.bola(0x7a4a2c, x, .016, .06 * C.pe, .052 * C.pe, .017, .1 * C.pe, { n: 14, e: 3.4, mat: "madeira" }); if (perto) k.tubo(flor ? 0xd2453f : acento, [[x - .035, .07, .06], [x, .088, .105 * C.pe], [x + .035, .07, .06]], [.008, .008], { n: 6, mat: "seda" }); });
   }
 
   // ---------- o que se carrega ----------
